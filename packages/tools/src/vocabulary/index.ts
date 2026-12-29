@@ -43,7 +43,7 @@ export async function generate(dir: string = VOCABULARY_DIR): Promise<Generated>
 	const p = plan(source);
 	const files = new Map<string, string>();
 	if (p.issues.length > 0) return { plan: p, files };
-	files.set(AUGMENTATION, await formatSource(join(dir, AUGMENTATION), augmentation(source, p)));
+	files.set(AUGMENTATION, await formatSource(join(dir, AUGMENTATION), augmentation(source, p, unfitRestated(dir))));
 	files.set(FEATURES_INDEX, await formatSource(join(dir, FEATURES_INDEX), featuresIndex(p)));
 	for (const [file, text] of restatedSources(dir, p)) files.set(file, text);
 	for (const [file, text] of restatedTests(dir, source, p)) files.set(file, await formatSource(join(dir, file), text));
@@ -65,9 +65,13 @@ function restatedSources(dir: string, p: Plan): Map<string, string> {
 	return out;
 }
 
+function unfitRestated(dir: string): UnfitRestated {
+	const file = join(dir, UNFIT_RESTATED);
+	return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
+}
+
 function restatedTests(dir: string, source: VocabularySource, p: Plan): Map<string, string> {
-	const unfitFile = join(dir, UNFIT_RESTATED);
-	const unfit: UnfitRestated = existsSync(unfitFile) ? JSON.parse(readFileSync(unfitFile, 'utf8')) : {};
+	const unfit = unfitRestated(dir);
 	const featuresOf = composedFeatures(source);
 	const checked = new Set<string>();
 	const out = new Map<string, string>();

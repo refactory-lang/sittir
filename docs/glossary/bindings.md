@@ -2545,6 +2545,10 @@ The `PlanSubjects` of reached items, read through `PlanItems`: a subject reads t
 
 Whether a portable read entry's condition holds for a value: its plan, run by `holds` over the subjects (`planSubjects`) of everything its `via` steps reach from the value (`reachedBy`). An empty reach leaves every subject empty, so a negated plan over it holds.
 
+### `packages/codegen/src/bindings/read-entries.ts::portableKindOfPath`
+
+The part of a path that names its kind, without the facts after it (`kindOfPath` over the generated `vocabularyNamespaces`).
+
 ### `packages/codegen/src/bindings/read-entries.ts::portablePathHasFacts`
 
 Whether a read path names every fact in a guard path (`pathHasFacts`), over the generated `vocabularyNamespaces` and `vocabularyNestedValues`. Namespace kind admission and the paths each guard holds for ask it at generation; no guard compares paths by their parts at run time.

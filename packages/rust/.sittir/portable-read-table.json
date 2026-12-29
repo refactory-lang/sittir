@@ -3,11 +3,17 @@
 		"argument": {
 			"ids": [
 				433
+			],
+			"reads": [
+				"argument"
 			]
 		},
 		"attribute": {
 			"ids": [
 				195
+			],
+			"reads": [
+				"attribute"
 			]
 		},
 		"clause": {
@@ -23,6 +29,17 @@
 				249,
 				229,
 				231
+			],
+			"reads": [
+				"clause.bounds.higher_ranked",
+				"clause.bounds.removed",
+				"clause.bounds.use",
+				"clause.case.match",
+				"clause.import.list",
+				"clause.import.list.scoped",
+				"clause.import.wildcard",
+				"clause.let",
+				"clause.let.chain"
 			]
 		},
 		"clause.bounds": {
@@ -30,21 +47,35 @@
 				219,
 				220,
 				249
+			],
+			"reads": [
+				"clause.bounds.higher_ranked",
+				"clause.bounds.removed",
+				"clause.bounds.use"
 			]
 		},
 		"clause.bounds.higher_ranked": {
 			"ids": [
 				219
+			],
+			"reads": [
+				"clause.bounds.higher_ranked"
 			]
 		},
 		"clause.bounds.removed": {
 			"ids": [
 				220
+			],
+			"reads": [
+				"clause.bounds.removed"
 			]
 		},
 		"clause.bounds.use": {
 			"ids": [
 				249
+			],
+			"reads": [
+				"clause.bounds.use"
 			]
 		},
 		"clause.case": {
@@ -52,6 +83,9 @@
 				295,
 				407,
 				406
+			],
+			"reads": [
+				"clause.case.match"
 			]
 		},
 		"clause.case.match": {
@@ -59,6 +93,9 @@
 				295,
 				407,
 				406
+			],
+			"reads": [
+				"clause.case.match"
 			]
 		},
 		"clause.import": {
@@ -66,33 +103,55 @@
 				228,
 				229,
 				231
+			],
+			"reads": [
+				"clause.import.list",
+				"clause.import.list.scoped",
+				"clause.import.wildcard"
 			]
 		},
 		"clause.import.list": {
 			"ids": [
 				228,
 				229
+			],
+			"reads": [
+				"clause.import.list",
+				"clause.import.list.scoped"
 			]
 		},
 		"clause.import.list.scoped": {
 			"ids": [
 				228
+			],
+			"reads": [
+				"clause.import.list.scoped"
 			]
 		},
 		"clause.import.wildcard": {
 			"ids": [
 				231
+			],
+			"reads": [
+				"clause.import.wildcard"
 			]
 		},
 		"clause.let": {
 			"ids": [
 				289,
 				288
+			],
+			"reads": [
+				"clause.let",
+				"clause.let.chain"
 			]
 		},
 		"clause.let.chain": {
 			"ids": [
 				289
+			],
+			"reads": [
+				"clause.let.chain"
 			]
 		},
 		"comment": {
@@ -104,36 +163,69 @@
 				337,
 				408,
 				157
+			],
+			"reads": [
+				"comment.block",
+				"comment.block.doc",
+				"comment.block.doc.inner",
+				"comment.line",
+				"comment.line.doc",
+				"comment.line.doc.inner",
+				"comment.text"
 			]
 		},
 		"comment.block": {
 			"ids": [
 				340
+			],
+			"reads": [
+				"comment.block",
+				"comment.block.doc",
+				"comment.block.doc.inner"
 			]
 		},
 		"comment.block.doc": {
 			"ids": [
 				340
+			],
+			"reads": [
+				"comment.block.doc",
+				"comment.block.doc.inner"
 			]
 		},
 		"comment.block.doc.inner": {
 			"ids": [
 				340
+			],
+			"reads": [
+				"comment.block.doc.inner"
 			]
 		},
 		"comment.line": {
 			"ids": [
 				337
+			],
+			"reads": [
+				"comment.line",
+				"comment.line.doc",
+				"comment.line.doc.inner"
 			]
 		},
 		"comment.line.doc": {
 			"ids": [
 				337
+			],
+			"reads": [
+				"comment.line.doc",
+				"comment.line.doc.inner"
 			]
 		},
 		"comment.line.doc.inner": {
 			"ids": [
 				337
+			],
+			"reads": [
+				"comment.line.doc.inner"
 			]
 		},
 		"comment.text": {
@@ -143,6 +235,9 @@
 				168,
 				408,
 				157
+			],
+			"reads": [
+				"comment.text"
 			]
 		},
 		"declaration": {
@@ -187,6 +282,159 @@
 				230,
 				234
 			],
+			"reads": [
+				"attribute",
+				"declaration.constant",
+				"declaration.constant.private",
+				"declaration.constant.public",
+				"declaration.constant.public.internal",
+				"declaration.constant.public.restricted",
+				"declaration.extension",
+				"declaration.function",
+				"declaration.function.extern",
+				"declaration.function.extern.private",
+				"declaration.function.extern.public",
+				"declaration.function.extern.public.internal",
+				"declaration.function.extern.public.restricted",
+				"declaration.function.private",
+				"declaration.function.public",
+				"declaration.function.public.internal",
+				"declaration.function.public.restricted",
+				"declaration.function.signature",
+				"declaration.function.signature.extern",
+				"declaration.function.signature.extern.private",
+				"declaration.function.signature.extern.public",
+				"declaration.function.signature.extern.public.internal",
+				"declaration.function.signature.extern.public.restricted",
+				"declaration.function.signature.private",
+				"declaration.function.signature.public",
+				"declaration.function.signature.public.internal",
+				"declaration.function.signature.public.restricted",
+				"declaration.import.package",
+				"declaration.import.package.private",
+				"declaration.import.package.public",
+				"declaration.import.package.public.internal",
+				"declaration.import.package.public.restricted",
+				"declaration.import.specifier",
+				"declaration.macro",
+				"declaration.macro.brace",
+				"declaration.macro.bracket",
+				"declaration.macro.paren",
+				"declaration.member.enum_member",
+				"declaration.member.enum_member.private",
+				"declaration.member.enum_member.public",
+				"declaration.member.enum_member.public.internal",
+				"declaration.member.enum_member.public.restricted",
+				"declaration.member.enum_member.struct",
+				"declaration.member.enum_member.struct.private",
+				"declaration.member.enum_member.struct.public",
+				"declaration.member.enum_member.struct.public.internal",
+				"declaration.member.enum_member.struct.public.restricted",
+				"declaration.member.enum_member.tuple",
+				"declaration.member.enum_member.tuple.private",
+				"declaration.member.enum_member.tuple.public",
+				"declaration.member.enum_member.tuple.public.internal",
+				"declaration.member.enum_member.tuple.public.restricted",
+				"declaration.member.field",
+				"declaration.member.field.private",
+				"declaration.member.field.public",
+				"declaration.member.field.public.internal",
+				"declaration.member.field.public.restricted",
+				"declaration.member.method",
+				"declaration.member.method.extern",
+				"declaration.member.method.extern.private",
+				"declaration.member.method.extern.public",
+				"declaration.member.method.extern.public.internal",
+				"declaration.member.method.extern.public.restricted",
+				"declaration.member.method.private",
+				"declaration.member.method.public",
+				"declaration.member.method.public.internal",
+				"declaration.member.method.public.restricted",
+				"declaration.member.method.signature",
+				"declaration.member.method.signature.extern",
+				"declaration.member.method.signature.extern.private",
+				"declaration.member.method.signature.extern.public",
+				"declaration.member.method.signature.extern.public.internal",
+				"declaration.member.method.signature.extern.public.restricted",
+				"declaration.member.method.signature.private",
+				"declaration.member.method.signature.public",
+				"declaration.member.method.signature.public.internal",
+				"declaration.member.method.signature.public.restricted",
+				"declaration.member.method.signature.static",
+				"declaration.member.method.signature.static.extern",
+				"declaration.member.method.signature.static.extern.private",
+				"declaration.member.method.signature.static.extern.public",
+				"declaration.member.method.signature.static.extern.public.internal",
+				"declaration.member.method.signature.static.extern.public.restricted",
+				"declaration.member.method.signature.static.private",
+				"declaration.member.method.signature.static.public",
+				"declaration.member.method.signature.static.public.internal",
+				"declaration.member.method.signature.static.public.restricted",
+				"declaration.member.method.static",
+				"declaration.member.method.static.extern",
+				"declaration.member.method.static.extern.private",
+				"declaration.member.method.static.extern.public",
+				"declaration.member.method.static.extern.public.internal",
+				"declaration.member.method.static.extern.public.restricted",
+				"declaration.member.method.static.private",
+				"declaration.member.method.static.public",
+				"declaration.member.method.static.public.internal",
+				"declaration.member.method.static.public.restricted",
+				"declaration.module",
+				"declaration.module.foreign",
+				"declaration.module.private",
+				"declaration.module.public",
+				"declaration.module.public.internal",
+				"declaration.module.public.restricted",
+				"declaration.parameter",
+				"declaration.parameter.receiver",
+				"declaration.parameter.variadic",
+				"declaration.type.enum",
+				"declaration.type.enum.private",
+				"declaration.type.enum.public",
+				"declaration.type.enum.public.internal",
+				"declaration.type.enum.public.restricted",
+				"declaration.type.interface.trait",
+				"declaration.type.interface.trait.private",
+				"declaration.type.interface.trait.public",
+				"declaration.type.interface.trait.public.internal",
+				"declaration.type.interface.trait.public.restricted",
+				"declaration.type.struct",
+				"declaration.type.struct.private",
+				"declaration.type.struct.public",
+				"declaration.type.struct.public.internal",
+				"declaration.type.struct.public.restricted",
+				"declaration.type.struct.tuple",
+				"declaration.type.struct.tuple.private",
+				"declaration.type.struct.tuple.public",
+				"declaration.type.struct.tuple.public.internal",
+				"declaration.type.struct.tuple.public.restricted",
+				"declaration.type.struct.unit",
+				"declaration.type.struct.unit.private",
+				"declaration.type.struct.unit.public",
+				"declaration.type.struct.unit.public.internal",
+				"declaration.type.struct.unit.public.restricted",
+				"declaration.type.type_alias",
+				"declaration.type.type_alias.associated",
+				"declaration.type.type_alias.private",
+				"declaration.type.type_alias.public",
+				"declaration.type.type_alias.public.internal",
+				"declaration.type.type_alias.public.restricted",
+				"declaration.type.union",
+				"declaration.type.union.private",
+				"declaration.type.union.public",
+				"declaration.type.union.public.internal",
+				"declaration.type.union.public.restricted",
+				"declaration.type_parameter",
+				"declaration.type_parameter.lifetime",
+				"declaration.type_parameter.value",
+				"declaration.variable",
+				"declaration.variable.private",
+				"declaration.variable.public",
+				"declaration.variable.public.internal",
+				"declaration.variable.public.restricted",
+				"expression.call.macro"
+			],
 			"targets": [
 				"attribute",
 				"declaration.constant",
@@ -197,177 +445,372 @@
 		"declaration.constant": {
 			"ids": [
 				208
+			],
+			"reads": [
+				"declaration.constant",
+				"declaration.constant.private",
+				"declaration.constant.public",
+				"declaration.constant.public.internal",
+				"declaration.constant.public.restricted"
 			]
 		},
 		"declaration.constant.private": {
 			"ids": [
 				208
+			],
+			"reads": [
+				"declaration.constant.private"
 			]
 		},
 		"declaration.constant.public": {
 			"ids": [
 				208
+			],
+			"reads": [
+				"declaration.constant.public",
+				"declaration.constant.public.internal",
+				"declaration.constant.public.restricted"
 			]
 		},
 		"declaration.constant.public.internal": {
 			"ids": [
 				208
+			],
+			"reads": [
+				"declaration.constant.public.internal"
 			]
 		},
 		"declaration.constant.public.restricted": {
 			"ids": [
 				208
+			],
+			"reads": [
+				"declaration.constant.public.restricted"
 			]
 		},
 		"declaration.extension": {
 			"ids": [
 				215
+			],
+			"reads": [
+				"declaration.extension"
 			]
 		},
 		"declaration.function": {
 			"ids": [
 				211,
 				212
+			],
+			"reads": [
+				"declaration.function",
+				"declaration.function.extern",
+				"declaration.function.extern.private",
+				"declaration.function.extern.public",
+				"declaration.function.extern.public.internal",
+				"declaration.function.extern.public.restricted",
+				"declaration.function.private",
+				"declaration.function.public",
+				"declaration.function.public.internal",
+				"declaration.function.public.restricted",
+				"declaration.function.signature",
+				"declaration.function.signature.extern",
+				"declaration.function.signature.extern.private",
+				"declaration.function.signature.extern.public",
+				"declaration.function.signature.extern.public.internal",
+				"declaration.function.signature.extern.public.restricted",
+				"declaration.function.signature.private",
+				"declaration.function.signature.public",
+				"declaration.function.signature.public.internal",
+				"declaration.function.signature.public.restricted"
 			]
 		},
 		"declaration.function.extern": {
 			"ids": [
 				211,
 				212
+			],
+			"reads": [
+				"declaration.function.extern",
+				"declaration.function.extern.private",
+				"declaration.function.extern.public",
+				"declaration.function.extern.public.internal",
+				"declaration.function.extern.public.restricted",
+				"declaration.function.signature.extern",
+				"declaration.function.signature.extern.private",
+				"declaration.function.signature.extern.public",
+				"declaration.function.signature.extern.public.internal",
+				"declaration.function.signature.extern.public.restricted"
 			]
 		},
 		"declaration.function.extern.private": {
 			"ids": [
 				211,
 				212
+			],
+			"reads": [
+				"declaration.function.extern.private",
+				"declaration.function.signature.extern.private"
 			]
 		},
 		"declaration.function.extern.public": {
 			"ids": [
 				211,
 				212
+			],
+			"reads": [
+				"declaration.function.extern.public",
+				"declaration.function.extern.public.internal",
+				"declaration.function.extern.public.restricted",
+				"declaration.function.signature.extern.public",
+				"declaration.function.signature.extern.public.internal",
+				"declaration.function.signature.extern.public.restricted"
 			]
 		},
 		"declaration.function.extern.public.internal": {
 			"ids": [
 				211,
 				212
+			],
+			"reads": [
+				"declaration.function.extern.public.internal",
+				"declaration.function.signature.extern.public.internal"
 			]
 		},
 		"declaration.function.extern.public.restricted": {
 			"ids": [
 				211,
 				212
+			],
+			"reads": [
+				"declaration.function.extern.public.restricted",
+				"declaration.function.signature.extern.public.restricted"
 			]
 		},
 		"declaration.function.private": {
 			"ids": [
 				211,
 				212
+			],
+			"reads": [
+				"declaration.function.extern.private",
+				"declaration.function.private",
+				"declaration.function.signature.extern.private",
+				"declaration.function.signature.private"
 			]
 		},
 		"declaration.function.public": {
 			"ids": [
 				211,
 				212
+			],
+			"reads": [
+				"declaration.function.extern.public",
+				"declaration.function.extern.public.internal",
+				"declaration.function.extern.public.restricted",
+				"declaration.function.public",
+				"declaration.function.public.internal",
+				"declaration.function.public.restricted",
+				"declaration.function.signature.extern.public",
+				"declaration.function.signature.extern.public.internal",
+				"declaration.function.signature.extern.public.restricted",
+				"declaration.function.signature.public",
+				"declaration.function.signature.public.internal",
+				"declaration.function.signature.public.restricted"
 			]
 		},
 		"declaration.function.public.internal": {
 			"ids": [
 				211,
 				212
+			],
+			"reads": [
+				"declaration.function.extern.public.internal",
+				"declaration.function.public.internal",
+				"declaration.function.signature.extern.public.internal",
+				"declaration.function.signature.public.internal"
 			]
 		},
 		"declaration.function.public.restricted": {
 			"ids": [
 				211,
 				212
+			],
+			"reads": [
+				"declaration.function.extern.public.restricted",
+				"declaration.function.public.restricted",
+				"declaration.function.signature.extern.public.restricted",
+				"declaration.function.signature.public.restricted"
 			]
 		},
 		"declaration.function.signature": {
 			"ids": [
 				212
+			],
+			"reads": [
+				"declaration.function.signature",
+				"declaration.function.signature.extern",
+				"declaration.function.signature.extern.private",
+				"declaration.function.signature.extern.public",
+				"declaration.function.signature.extern.public.internal",
+				"declaration.function.signature.extern.public.restricted",
+				"declaration.function.signature.private",
+				"declaration.function.signature.public",
+				"declaration.function.signature.public.internal",
+				"declaration.function.signature.public.restricted"
 			]
 		},
 		"declaration.function.signature.extern": {
 			"ids": [
 				212
+			],
+			"reads": [
+				"declaration.function.signature.extern",
+				"declaration.function.signature.extern.private",
+				"declaration.function.signature.extern.public",
+				"declaration.function.signature.extern.public.internal",
+				"declaration.function.signature.extern.public.restricted"
 			]
 		},
 		"declaration.function.signature.extern.private": {
 			"ids": [
 				212
+			],
+			"reads": [
+				"declaration.function.signature.extern.private"
 			]
 		},
 		"declaration.function.signature.extern.public": {
 			"ids": [
 				212
+			],
+			"reads": [
+				"declaration.function.signature.extern.public",
+				"declaration.function.signature.extern.public.internal",
+				"declaration.function.signature.extern.public.restricted"
 			]
 		},
 		"declaration.function.signature.extern.public.internal": {
 			"ids": [
 				212
+			],
+			"reads": [
+				"declaration.function.signature.extern.public.internal"
 			]
 		},
 		"declaration.function.signature.extern.public.restricted": {
 			"ids": [
 				212
+			],
+			"reads": [
+				"declaration.function.signature.extern.public.restricted"
 			]
 		},
 		"declaration.function.signature.private": {
 			"ids": [
 				212
+			],
+			"reads": [
+				"declaration.function.signature.extern.private",
+				"declaration.function.signature.private"
 			]
 		},
 		"declaration.function.signature.public": {
 			"ids": [
 				212
+			],
+			"reads": [
+				"declaration.function.signature.extern.public",
+				"declaration.function.signature.extern.public.internal",
+				"declaration.function.signature.extern.public.restricted",
+				"declaration.function.signature.public",
+				"declaration.function.signature.public.internal",
+				"declaration.function.signature.public.restricted"
 			]
 		},
 		"declaration.function.signature.public.internal": {
 			"ids": [
 				212
+			],
+			"reads": [
+				"declaration.function.signature.extern.public.internal",
+				"declaration.function.signature.public.internal"
 			]
 		},
 		"declaration.function.signature.public.restricted": {
 			"ids": [
 				212
+			],
+			"reads": [
+				"declaration.function.signature.extern.public.restricted",
+				"declaration.function.signature.public.restricted"
 			]
 		},
 		"declaration.import": {
 			"ids": [
 				207,
 				230
+			],
+			"reads": [
+				"declaration.import.package",
+				"declaration.import.package.private",
+				"declaration.import.package.public",
+				"declaration.import.package.public.internal",
+				"declaration.import.package.public.restricted",
+				"declaration.import.specifier"
 			]
 		},
 		"declaration.import.package": {
 			"ids": [
 				207
+			],
+			"reads": [
+				"declaration.import.package",
+				"declaration.import.package.private",
+				"declaration.import.package.public",
+				"declaration.import.package.public.internal",
+				"declaration.import.package.public.restricted"
 			]
 		},
 		"declaration.import.package.private": {
 			"ids": [
 				207
+			],
+			"reads": [
+				"declaration.import.package.private"
 			]
 		},
 		"declaration.import.package.public": {
 			"ids": [
 				207
+			],
+			"reads": [
+				"declaration.import.package.public",
+				"declaration.import.package.public.internal",
+				"declaration.import.package.public.restricted"
 			]
 		},
 		"declaration.import.package.public.internal": {
 			"ids": [
 				207
+			],
+			"reads": [
+				"declaration.import.package.public.internal"
 			]
 		},
 		"declaration.import.package.public.restricted": {
 			"ids": [
 				207
+			],
+			"reads": [
+				"declaration.import.package.public.restricted"
 			]
 		},
 		"declaration.import.specifier": {
 			"ids": [
 				230
+			],
+			"reads": [
+				"declaration.import.specifier"
 			]
 		},
 		"declaration.macro": {
@@ -375,21 +818,36 @@
 				427,
 				426,
 				425
+			],
+			"reads": [
+				"declaration.macro",
+				"declaration.macro.brace",
+				"declaration.macro.bracket",
+				"declaration.macro.paren"
 			]
 		},
 		"declaration.macro.brace": {
 			"ids": [
 				427
+			],
+			"reads": [
+				"declaration.macro.brace"
 			]
 		},
 		"declaration.macro.bracket": {
 			"ids": [
 				426
+			],
+			"reads": [
+				"declaration.macro.bracket"
 			]
 		},
 		"declaration.macro.paren": {
 			"ids": [
 				425
+			],
+			"reads": [
+				"declaration.macro.paren"
 			]
 		},
 		"declaration.member": {
@@ -405,6 +863,81 @@
 				504,
 				210
 			],
+			"reads": [
+				"attribute",
+				"declaration.constant",
+				"declaration.constant.private",
+				"declaration.constant.public",
+				"declaration.constant.public.internal",
+				"declaration.constant.public.restricted",
+				"declaration.member.enum_member",
+				"declaration.member.enum_member.private",
+				"declaration.member.enum_member.public",
+				"declaration.member.enum_member.public.internal",
+				"declaration.member.enum_member.public.restricted",
+				"declaration.member.enum_member.struct",
+				"declaration.member.enum_member.struct.private",
+				"declaration.member.enum_member.struct.public",
+				"declaration.member.enum_member.struct.public.internal",
+				"declaration.member.enum_member.struct.public.restricted",
+				"declaration.member.enum_member.tuple",
+				"declaration.member.enum_member.tuple.private",
+				"declaration.member.enum_member.tuple.public",
+				"declaration.member.enum_member.tuple.public.internal",
+				"declaration.member.enum_member.tuple.public.restricted",
+				"declaration.member.field",
+				"declaration.member.field.private",
+				"declaration.member.field.public",
+				"declaration.member.field.public.internal",
+				"declaration.member.field.public.restricted",
+				"declaration.member.method",
+				"declaration.member.method.extern",
+				"declaration.member.method.extern.private",
+				"declaration.member.method.extern.public",
+				"declaration.member.method.extern.public.internal",
+				"declaration.member.method.extern.public.restricted",
+				"declaration.member.method.private",
+				"declaration.member.method.public",
+				"declaration.member.method.public.internal",
+				"declaration.member.method.public.restricted",
+				"declaration.member.method.signature",
+				"declaration.member.method.signature.extern",
+				"declaration.member.method.signature.extern.private",
+				"declaration.member.method.signature.extern.public",
+				"declaration.member.method.signature.extern.public.internal",
+				"declaration.member.method.signature.extern.public.restricted",
+				"declaration.member.method.signature.private",
+				"declaration.member.method.signature.public",
+				"declaration.member.method.signature.public.internal",
+				"declaration.member.method.signature.public.restricted",
+				"declaration.member.method.signature.static",
+				"declaration.member.method.signature.static.extern",
+				"declaration.member.method.signature.static.extern.private",
+				"declaration.member.method.signature.static.extern.public",
+				"declaration.member.method.signature.static.extern.public.internal",
+				"declaration.member.method.signature.static.extern.public.restricted",
+				"declaration.member.method.signature.static.private",
+				"declaration.member.method.signature.static.public",
+				"declaration.member.method.signature.static.public.internal",
+				"declaration.member.method.signature.static.public.restricted",
+				"declaration.member.method.static",
+				"declaration.member.method.static.extern",
+				"declaration.member.method.static.extern.private",
+				"declaration.member.method.static.extern.public",
+				"declaration.member.method.static.extern.public.internal",
+				"declaration.member.method.static.extern.public.restricted",
+				"declaration.member.method.static.private",
+				"declaration.member.method.static.public",
+				"declaration.member.method.static.public.internal",
+				"declaration.member.method.static.public.restricted",
+				"declaration.type.type_alias",
+				"declaration.type.type_alias.associated",
+				"declaration.type.type_alias.private",
+				"declaration.type.type_alias.public",
+				"declaration.type.type_alias.public.internal",
+				"declaration.type.type_alias.public.restricted",
+				"expression.call.macro"
+			],
 			"namespace": true,
 			"targets": [
 				"attribute",
@@ -417,6 +950,9 @@
 			"ids": [
 				195
 			],
+			"reads": [
+				"attribute"
+			],
 			"namespace": true,
 			"targets": [
 				"attribute"
@@ -426,6 +962,13 @@
 			"ids": [
 				208
 			],
+			"reads": [
+				"declaration.constant",
+				"declaration.constant.private",
+				"declaration.constant.public",
+				"declaration.constant.public.internal",
+				"declaration.constant.public.restricted"
+			],
 			"namespace": true,
 			"targets": [
 				"declaration.constant"
@@ -434,111 +977,220 @@
 		"declaration.member.enum_member": {
 			"ids": [
 				203
+			],
+			"reads": [
+				"declaration.member.enum_member",
+				"declaration.member.enum_member.private",
+				"declaration.member.enum_member.public",
+				"declaration.member.enum_member.public.internal",
+				"declaration.member.enum_member.public.restricted",
+				"declaration.member.enum_member.struct",
+				"declaration.member.enum_member.struct.private",
+				"declaration.member.enum_member.struct.public",
+				"declaration.member.enum_member.struct.public.internal",
+				"declaration.member.enum_member.struct.public.restricted",
+				"declaration.member.enum_member.tuple",
+				"declaration.member.enum_member.tuple.private",
+				"declaration.member.enum_member.tuple.public",
+				"declaration.member.enum_member.tuple.public.internal",
+				"declaration.member.enum_member.tuple.public.restricted"
 			]
 		},
 		"declaration.member.enum_member.private": {
 			"ids": [
 				203
+			],
+			"reads": [
+				"declaration.member.enum_member.private",
+				"declaration.member.enum_member.struct.private",
+				"declaration.member.enum_member.tuple.private"
 			]
 		},
 		"declaration.member.enum_member.public": {
 			"ids": [
 				203
+			],
+			"reads": [
+				"declaration.member.enum_member.public",
+				"declaration.member.enum_member.public.internal",
+				"declaration.member.enum_member.public.restricted",
+				"declaration.member.enum_member.struct.public",
+				"declaration.member.enum_member.struct.public.internal",
+				"declaration.member.enum_member.struct.public.restricted",
+				"declaration.member.enum_member.tuple.public",
+				"declaration.member.enum_member.tuple.public.internal",
+				"declaration.member.enum_member.tuple.public.restricted"
 			]
 		},
 		"declaration.member.enum_member.public.internal": {
 			"ids": [
 				203
+			],
+			"reads": [
+				"declaration.member.enum_member.public.internal",
+				"declaration.member.enum_member.struct.public.internal",
+				"declaration.member.enum_member.tuple.public.internal"
 			]
 		},
 		"declaration.member.enum_member.public.restricted": {
 			"ids": [
 				203
+			],
+			"reads": [
+				"declaration.member.enum_member.public.restricted",
+				"declaration.member.enum_member.struct.public.restricted",
+				"declaration.member.enum_member.tuple.public.restricted"
 			]
 		},
 		"declaration.member.enum_member.struct": {
 			"ids": [
 				203
+			],
+			"reads": [
+				"declaration.member.enum_member.struct",
+				"declaration.member.enum_member.struct.private",
+				"declaration.member.enum_member.struct.public",
+				"declaration.member.enum_member.struct.public.internal",
+				"declaration.member.enum_member.struct.public.restricted"
 			]
 		},
 		"declaration.member.enum_member.struct.private": {
 			"ids": [
 				203
+			],
+			"reads": [
+				"declaration.member.enum_member.struct.private"
 			]
 		},
 		"declaration.member.enum_member.struct.public": {
 			"ids": [
 				203
+			],
+			"reads": [
+				"declaration.member.enum_member.struct.public",
+				"declaration.member.enum_member.struct.public.internal",
+				"declaration.member.enum_member.struct.public.restricted"
 			]
 		},
 		"declaration.member.enum_member.struct.public.internal": {
 			"ids": [
 				203
+			],
+			"reads": [
+				"declaration.member.enum_member.struct.public.internal"
 			]
 		},
 		"declaration.member.enum_member.struct.public.restricted": {
 			"ids": [
 				203
+			],
+			"reads": [
+				"declaration.member.enum_member.struct.public.restricted"
 			]
 		},
 		"declaration.member.enum_member.tuple": {
 			"ids": [
 				203
+			],
+			"reads": [
+				"declaration.member.enum_member.tuple",
+				"declaration.member.enum_member.tuple.private",
+				"declaration.member.enum_member.tuple.public",
+				"declaration.member.enum_member.tuple.public.internal",
+				"declaration.member.enum_member.tuple.public.restricted"
 			]
 		},
 		"declaration.member.enum_member.tuple.private": {
 			"ids": [
 				203
+			],
+			"reads": [
+				"declaration.member.enum_member.tuple.private"
 			]
 		},
 		"declaration.member.enum_member.tuple.public": {
 			"ids": [
 				203
+			],
+			"reads": [
+				"declaration.member.enum_member.tuple.public",
+				"declaration.member.enum_member.tuple.public.internal",
+				"declaration.member.enum_member.tuple.public.restricted"
 			]
 		},
 		"declaration.member.enum_member.tuple.public.internal": {
 			"ids": [
 				203
+			],
+			"reads": [
+				"declaration.member.enum_member.tuple.public.internal"
 			]
 		},
 		"declaration.member.enum_member.tuple.public.restricted": {
 			"ids": [
 				203
+			],
+			"reads": [
+				"declaration.member.enum_member.tuple.public.restricted"
 			]
 		},
 		"declaration.member.field": {
 			"ids": [
 				434,
 				205
+			],
+			"reads": [
+				"declaration.member.field",
+				"declaration.member.field.private",
+				"declaration.member.field.public",
+				"declaration.member.field.public.internal",
+				"declaration.member.field.public.restricted"
 			]
 		},
 		"declaration.member.field.private": {
 			"ids": [
 				434,
 				205
+			],
+			"reads": [
+				"declaration.member.field.private"
 			]
 		},
 		"declaration.member.field.public": {
 			"ids": [
 				434,
 				205
+			],
+			"reads": [
+				"declaration.member.field.public",
+				"declaration.member.field.public.internal",
+				"declaration.member.field.public.restricted"
 			]
 		},
 		"declaration.member.field.public.internal": {
 			"ids": [
 				434,
 				205
+			],
+			"reads": [
+				"declaration.member.field.public.internal"
 			]
 		},
 		"declaration.member.field.public.restricted": {
 			"ids": [
 				434,
 				205
+			],
+			"reads": [
+				"declaration.member.field.public.restricted"
 			]
 		},
 		"declaration.member.macro": {
 			"ids": [
 				259
+			],
+			"reads": [
+				"expression.call.macro"
 			],
 			"namespace": true,
 			"targets": [
@@ -549,226 +1201,611 @@
 			"ids": [
 				502,
 				504
+			],
+			"reads": [
+				"declaration.member.method",
+				"declaration.member.method.extern",
+				"declaration.member.method.extern.private",
+				"declaration.member.method.extern.public",
+				"declaration.member.method.extern.public.internal",
+				"declaration.member.method.extern.public.restricted",
+				"declaration.member.method.private",
+				"declaration.member.method.public",
+				"declaration.member.method.public.internal",
+				"declaration.member.method.public.restricted",
+				"declaration.member.method.signature",
+				"declaration.member.method.signature.extern",
+				"declaration.member.method.signature.extern.private",
+				"declaration.member.method.signature.extern.public",
+				"declaration.member.method.signature.extern.public.internal",
+				"declaration.member.method.signature.extern.public.restricted",
+				"declaration.member.method.signature.private",
+				"declaration.member.method.signature.public",
+				"declaration.member.method.signature.public.internal",
+				"declaration.member.method.signature.public.restricted",
+				"declaration.member.method.signature.static",
+				"declaration.member.method.signature.static.extern",
+				"declaration.member.method.signature.static.extern.private",
+				"declaration.member.method.signature.static.extern.public",
+				"declaration.member.method.signature.static.extern.public.internal",
+				"declaration.member.method.signature.static.extern.public.restricted",
+				"declaration.member.method.signature.static.private",
+				"declaration.member.method.signature.static.public",
+				"declaration.member.method.signature.static.public.internal",
+				"declaration.member.method.signature.static.public.restricted",
+				"declaration.member.method.static",
+				"declaration.member.method.static.extern",
+				"declaration.member.method.static.extern.private",
+				"declaration.member.method.static.extern.public",
+				"declaration.member.method.static.extern.public.internal",
+				"declaration.member.method.static.extern.public.restricted",
+				"declaration.member.method.static.private",
+				"declaration.member.method.static.public",
+				"declaration.member.method.static.public.internal",
+				"declaration.member.method.static.public.restricted"
 			]
 		},
 		"declaration.member.method.extern": {
 			"ids": [
 				502,
 				504
+			],
+			"reads": [
+				"declaration.member.method.extern",
+				"declaration.member.method.extern.private",
+				"declaration.member.method.extern.public",
+				"declaration.member.method.extern.public.internal",
+				"declaration.member.method.extern.public.restricted",
+				"declaration.member.method.signature.extern",
+				"declaration.member.method.signature.extern.private",
+				"declaration.member.method.signature.extern.public",
+				"declaration.member.method.signature.extern.public.internal",
+				"declaration.member.method.signature.extern.public.restricted",
+				"declaration.member.method.signature.static.extern",
+				"declaration.member.method.signature.static.extern.private",
+				"declaration.member.method.signature.static.extern.public",
+				"declaration.member.method.signature.static.extern.public.internal",
+				"declaration.member.method.signature.static.extern.public.restricted",
+				"declaration.member.method.static.extern",
+				"declaration.member.method.static.extern.private",
+				"declaration.member.method.static.extern.public",
+				"declaration.member.method.static.extern.public.internal",
+				"declaration.member.method.static.extern.public.restricted"
 			]
 		},
 		"declaration.member.method.extern.private": {
 			"ids": [
 				502,
 				504
+			],
+			"reads": [
+				"declaration.member.method.extern.private",
+				"declaration.member.method.signature.extern.private",
+				"declaration.member.method.signature.static.extern.private",
+				"declaration.member.method.static.extern.private"
 			]
 		},
 		"declaration.member.method.extern.public": {
 			"ids": [
 				502,
 				504
+			],
+			"reads": [
+				"declaration.member.method.extern.public",
+				"declaration.member.method.extern.public.internal",
+				"declaration.member.method.extern.public.restricted",
+				"declaration.member.method.signature.extern.public",
+				"declaration.member.method.signature.extern.public.internal",
+				"declaration.member.method.signature.extern.public.restricted",
+				"declaration.member.method.signature.static.extern.public",
+				"declaration.member.method.signature.static.extern.public.internal",
+				"declaration.member.method.signature.static.extern.public.restricted",
+				"declaration.member.method.static.extern.public",
+				"declaration.member.method.static.extern.public.internal",
+				"declaration.member.method.static.extern.public.restricted"
 			]
 		},
 		"declaration.member.method.extern.public.internal": {
 			"ids": [
 				502,
 				504
+			],
+			"reads": [
+				"declaration.member.method.extern.public.internal",
+				"declaration.member.method.signature.extern.public.internal",
+				"declaration.member.method.signature.static.extern.public.internal",
+				"declaration.member.method.static.extern.public.internal"
 			]
 		},
 		"declaration.member.method.extern.public.restricted": {
 			"ids": [
 				502,
 				504
+			],
+			"reads": [
+				"declaration.member.method.extern.public.restricted",
+				"declaration.member.method.signature.extern.public.restricted",
+				"declaration.member.method.signature.static.extern.public.restricted",
+				"declaration.member.method.static.extern.public.restricted"
 			]
 		},
 		"declaration.member.method.private": {
 			"ids": [
 				502,
 				504
+			],
+			"reads": [
+				"declaration.member.method.extern.private",
+				"declaration.member.method.private",
+				"declaration.member.method.signature.extern.private",
+				"declaration.member.method.signature.private",
+				"declaration.member.method.signature.static.extern.private",
+				"declaration.member.method.signature.static.private",
+				"declaration.member.method.static.extern.private",
+				"declaration.member.method.static.private"
 			]
 		},
 		"declaration.member.method.public": {
 			"ids": [
 				502,
 				504
+			],
+			"reads": [
+				"declaration.member.method.extern.public",
+				"declaration.member.method.extern.public.internal",
+				"declaration.member.method.extern.public.restricted",
+				"declaration.member.method.public",
+				"declaration.member.method.public.internal",
+				"declaration.member.method.public.restricted",
+				"declaration.member.method.signature.extern.public",
+				"declaration.member.method.signature.extern.public.internal",
+				"declaration.member.method.signature.extern.public.restricted",
+				"declaration.member.method.signature.public",
+				"declaration.member.method.signature.public.internal",
+				"declaration.member.method.signature.public.restricted",
+				"declaration.member.method.signature.static.extern.public",
+				"declaration.member.method.signature.static.extern.public.internal",
+				"declaration.member.method.signature.static.extern.public.restricted",
+				"declaration.member.method.signature.static.public",
+				"declaration.member.method.signature.static.public.internal",
+				"declaration.member.method.signature.static.public.restricted",
+				"declaration.member.method.static.extern.public",
+				"declaration.member.method.static.extern.public.internal",
+				"declaration.member.method.static.extern.public.restricted",
+				"declaration.member.method.static.public",
+				"declaration.member.method.static.public.internal",
+				"declaration.member.method.static.public.restricted"
 			]
 		},
 		"declaration.member.method.public.internal": {
 			"ids": [
 				502,
 				504
+			],
+			"reads": [
+				"declaration.member.method.extern.public.internal",
+				"declaration.member.method.public.internal",
+				"declaration.member.method.signature.extern.public.internal",
+				"declaration.member.method.signature.public.internal",
+				"declaration.member.method.signature.static.extern.public.internal",
+				"declaration.member.method.signature.static.public.internal",
+				"declaration.member.method.static.extern.public.internal",
+				"declaration.member.method.static.public.internal"
 			]
 		},
 		"declaration.member.method.public.restricted": {
 			"ids": [
 				502,
 				504
+			],
+			"reads": [
+				"declaration.member.method.extern.public.restricted",
+				"declaration.member.method.public.restricted",
+				"declaration.member.method.signature.extern.public.restricted",
+				"declaration.member.method.signature.public.restricted",
+				"declaration.member.method.signature.static.extern.public.restricted",
+				"declaration.member.method.signature.static.public.restricted",
+				"declaration.member.method.static.extern.public.restricted",
+				"declaration.member.method.static.public.restricted"
 			]
 		},
 		"declaration.member.method.signature": {
 			"ids": [
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature",
+				"declaration.member.method.signature.extern",
+				"declaration.member.method.signature.extern.private",
+				"declaration.member.method.signature.extern.public",
+				"declaration.member.method.signature.extern.public.internal",
+				"declaration.member.method.signature.extern.public.restricted",
+				"declaration.member.method.signature.private",
+				"declaration.member.method.signature.public",
+				"declaration.member.method.signature.public.internal",
+				"declaration.member.method.signature.public.restricted",
+				"declaration.member.method.signature.static",
+				"declaration.member.method.signature.static.extern",
+				"declaration.member.method.signature.static.extern.private",
+				"declaration.member.method.signature.static.extern.public",
+				"declaration.member.method.signature.static.extern.public.internal",
+				"declaration.member.method.signature.static.extern.public.restricted",
+				"declaration.member.method.signature.static.private",
+				"declaration.member.method.signature.static.public",
+				"declaration.member.method.signature.static.public.internal",
+				"declaration.member.method.signature.static.public.restricted"
 			]
 		},
 		"declaration.member.method.signature.extern": {
 			"ids": [
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature.extern",
+				"declaration.member.method.signature.extern.private",
+				"declaration.member.method.signature.extern.public",
+				"declaration.member.method.signature.extern.public.internal",
+				"declaration.member.method.signature.extern.public.restricted",
+				"declaration.member.method.signature.static.extern",
+				"declaration.member.method.signature.static.extern.private",
+				"declaration.member.method.signature.static.extern.public",
+				"declaration.member.method.signature.static.extern.public.internal",
+				"declaration.member.method.signature.static.extern.public.restricted"
 			]
 		},
 		"declaration.member.method.signature.extern.private": {
 			"ids": [
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature.extern.private",
+				"declaration.member.method.signature.static.extern.private"
 			]
 		},
 		"declaration.member.method.signature.extern.public": {
 			"ids": [
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature.extern.public",
+				"declaration.member.method.signature.extern.public.internal",
+				"declaration.member.method.signature.extern.public.restricted",
+				"declaration.member.method.signature.static.extern.public",
+				"declaration.member.method.signature.static.extern.public.internal",
+				"declaration.member.method.signature.static.extern.public.restricted"
 			]
 		},
 		"declaration.member.method.signature.extern.public.internal": {
 			"ids": [
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature.extern.public.internal",
+				"declaration.member.method.signature.static.extern.public.internal"
 			]
 		},
 		"declaration.member.method.signature.extern.public.restricted": {
 			"ids": [
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature.extern.public.restricted",
+				"declaration.member.method.signature.static.extern.public.restricted"
 			]
 		},
 		"declaration.member.method.signature.private": {
 			"ids": [
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature.extern.private",
+				"declaration.member.method.signature.private",
+				"declaration.member.method.signature.static.extern.private",
+				"declaration.member.method.signature.static.private"
 			]
 		},
 		"declaration.member.method.signature.public": {
 			"ids": [
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature.extern.public",
+				"declaration.member.method.signature.extern.public.internal",
+				"declaration.member.method.signature.extern.public.restricted",
+				"declaration.member.method.signature.public",
+				"declaration.member.method.signature.public.internal",
+				"declaration.member.method.signature.public.restricted",
+				"declaration.member.method.signature.static.extern.public",
+				"declaration.member.method.signature.static.extern.public.internal",
+				"declaration.member.method.signature.static.extern.public.restricted",
+				"declaration.member.method.signature.static.public",
+				"declaration.member.method.signature.static.public.internal",
+				"declaration.member.method.signature.static.public.restricted"
 			]
 		},
 		"declaration.member.method.signature.public.internal": {
 			"ids": [
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature.extern.public.internal",
+				"declaration.member.method.signature.public.internal",
+				"declaration.member.method.signature.static.extern.public.internal",
+				"declaration.member.method.signature.static.public.internal"
 			]
 		},
 		"declaration.member.method.signature.public.restricted": {
 			"ids": [
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature.extern.public.restricted",
+				"declaration.member.method.signature.public.restricted",
+				"declaration.member.method.signature.static.extern.public.restricted",
+				"declaration.member.method.signature.static.public.restricted"
 			]
 		},
 		"declaration.member.method.signature.static": {
 			"ids": [
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature.static",
+				"declaration.member.method.signature.static.extern",
+				"declaration.member.method.signature.static.extern.private",
+				"declaration.member.method.signature.static.extern.public",
+				"declaration.member.method.signature.static.extern.public.internal",
+				"declaration.member.method.signature.static.extern.public.restricted",
+				"declaration.member.method.signature.static.private",
+				"declaration.member.method.signature.static.public",
+				"declaration.member.method.signature.static.public.internal",
+				"declaration.member.method.signature.static.public.restricted"
 			]
 		},
 		"declaration.member.method.signature.static.extern": {
 			"ids": [
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature.static.extern",
+				"declaration.member.method.signature.static.extern.private",
+				"declaration.member.method.signature.static.extern.public",
+				"declaration.member.method.signature.static.extern.public.internal",
+				"declaration.member.method.signature.static.extern.public.restricted"
 			]
 		},
 		"declaration.member.method.signature.static.extern.private": {
 			"ids": [
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature.static.extern.private"
 			]
 		},
 		"declaration.member.method.signature.static.extern.public": {
 			"ids": [
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature.static.extern.public",
+				"declaration.member.method.signature.static.extern.public.internal",
+				"declaration.member.method.signature.static.extern.public.restricted"
 			]
 		},
 		"declaration.member.method.signature.static.extern.public.internal": {
 			"ids": [
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature.static.extern.public.internal"
 			]
 		},
 		"declaration.member.method.signature.static.extern.public.restricted": {
 			"ids": [
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature.static.extern.public.restricted"
 			]
 		},
 		"declaration.member.method.signature.static.private": {
 			"ids": [
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature.static.extern.private",
+				"declaration.member.method.signature.static.private"
 			]
 		},
 		"declaration.member.method.signature.static.public": {
 			"ids": [
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature.static.extern.public",
+				"declaration.member.method.signature.static.extern.public.internal",
+				"declaration.member.method.signature.static.extern.public.restricted",
+				"declaration.member.method.signature.static.public",
+				"declaration.member.method.signature.static.public.internal",
+				"declaration.member.method.signature.static.public.restricted"
 			]
 		},
 		"declaration.member.method.signature.static.public.internal": {
 			"ids": [
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature.static.extern.public.internal",
+				"declaration.member.method.signature.static.public.internal"
 			]
 		},
 		"declaration.member.method.signature.static.public.restricted": {
 			"ids": [
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature.static.extern.public.restricted",
+				"declaration.member.method.signature.static.public.restricted"
 			]
 		},
 		"declaration.member.method.static": {
 			"ids": [
 				502,
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature.static",
+				"declaration.member.method.signature.static.extern",
+				"declaration.member.method.signature.static.extern.private",
+				"declaration.member.method.signature.static.extern.public",
+				"declaration.member.method.signature.static.extern.public.internal",
+				"declaration.member.method.signature.static.extern.public.restricted",
+				"declaration.member.method.signature.static.private",
+				"declaration.member.method.signature.static.public",
+				"declaration.member.method.signature.static.public.internal",
+				"declaration.member.method.signature.static.public.restricted",
+				"declaration.member.method.static",
+				"declaration.member.method.static.extern",
+				"declaration.member.method.static.extern.private",
+				"declaration.member.method.static.extern.public",
+				"declaration.member.method.static.extern.public.internal",
+				"declaration.member.method.static.extern.public.restricted",
+				"declaration.member.method.static.private",
+				"declaration.member.method.static.public",
+				"declaration.member.method.static.public.internal",
+				"declaration.member.method.static.public.restricted"
 			]
 		},
 		"declaration.member.method.static.extern": {
 			"ids": [
 				502,
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature.static.extern",
+				"declaration.member.method.signature.static.extern.private",
+				"declaration.member.method.signature.static.extern.public",
+				"declaration.member.method.signature.static.extern.public.internal",
+				"declaration.member.method.signature.static.extern.public.restricted",
+				"declaration.member.method.static.extern",
+				"declaration.member.method.static.extern.private",
+				"declaration.member.method.static.extern.public",
+				"declaration.member.method.static.extern.public.internal",
+				"declaration.member.method.static.extern.public.restricted"
 			]
 		},
 		"declaration.member.method.static.extern.private": {
 			"ids": [
 				502,
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature.static.extern.private",
+				"declaration.member.method.static.extern.private"
 			]
 		},
 		"declaration.member.method.static.extern.public": {
 			"ids": [
 				502,
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature.static.extern.public",
+				"declaration.member.method.signature.static.extern.public.internal",
+				"declaration.member.method.signature.static.extern.public.restricted",
+				"declaration.member.method.static.extern.public",
+				"declaration.member.method.static.extern.public.internal",
+				"declaration.member.method.static.extern.public.restricted"
 			]
 		},
 		"declaration.member.method.static.extern.public.internal": {
 			"ids": [
 				502,
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature.static.extern.public.internal",
+				"declaration.member.method.static.extern.public.internal"
 			]
 		},
 		"declaration.member.method.static.extern.public.restricted": {
 			"ids": [
 				502,
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature.static.extern.public.restricted",
+				"declaration.member.method.static.extern.public.restricted"
 			]
 		},
 		"declaration.member.method.static.private": {
 			"ids": [
 				502,
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature.static.extern.private",
+				"declaration.member.method.signature.static.private",
+				"declaration.member.method.static.extern.private",
+				"declaration.member.method.static.private"
 			]
 		},
 		"declaration.member.method.static.public": {
 			"ids": [
 				502,
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature.static.extern.public",
+				"declaration.member.method.signature.static.extern.public.internal",
+				"declaration.member.method.signature.static.extern.public.restricted",
+				"declaration.member.method.signature.static.public",
+				"declaration.member.method.signature.static.public.internal",
+				"declaration.member.method.signature.static.public.restricted",
+				"declaration.member.method.static.extern.public",
+				"declaration.member.method.static.extern.public.internal",
+				"declaration.member.method.static.extern.public.restricted",
+				"declaration.member.method.static.public",
+				"declaration.member.method.static.public.internal",
+				"declaration.member.method.static.public.restricted"
 			]
 		},
 		"declaration.member.method.static.public.internal": {
 			"ids": [
 				502,
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature.static.extern.public.internal",
+				"declaration.member.method.signature.static.public.internal",
+				"declaration.member.method.static.extern.public.internal",
+				"declaration.member.method.static.public.internal"
 			]
 		},
 		"declaration.member.method.static.public.restricted": {
 			"ids": [
 				502,
 				504
+			],
+			"reads": [
+				"declaration.member.method.signature.static.extern.public.restricted",
+				"declaration.member.method.signature.static.public.restricted",
+				"declaration.member.method.static.extern.public.restricted",
+				"declaration.member.method.static.public.restricted"
 			]
 		},
 		"declaration.member.type_alias": {
 			"ids": [
 				217,
 				210
+			],
+			"reads": [
+				"declaration.type.type_alias",
+				"declaration.type.type_alias.associated",
+				"declaration.type.type_alias.private",
+				"declaration.type.type_alias.public",
+				"declaration.type.type_alias.public.internal",
+				"declaration.type.type_alias.public.restricted"
 			],
 			"namespace": true,
 			"targets": [
@@ -780,35 +1817,60 @@
 				197,
 				396,
 				397
+			],
+			"reads": [
+				"declaration.module",
+				"declaration.module.foreign",
+				"declaration.module.private",
+				"declaration.module.public",
+				"declaration.module.public.internal",
+				"declaration.module.public.restricted"
 			]
 		},
 		"declaration.module.foreign": {
 			"ids": [
 				197
+			],
+			"reads": [
+				"declaration.module.foreign"
 			]
 		},
 		"declaration.module.private": {
 			"ids": [
 				396,
 				397
+			],
+			"reads": [
+				"declaration.module.private"
 			]
 		},
 		"declaration.module.public": {
 			"ids": [
 				396,
 				397
+			],
+			"reads": [
+				"declaration.module.public",
+				"declaration.module.public.internal",
+				"declaration.module.public.restricted"
 			]
 		},
 		"declaration.module.public.internal": {
 			"ids": [
 				396,
 				397
+			],
+			"reads": [
+				"declaration.module.public.internal"
 			]
 		},
 		"declaration.module.public.restricted": {
 			"ids": [
 				396,
 				397
+			],
+			"reads": [
+				"declaration.module.public.restricted"
 			]
 		},
 		"declaration.parameter": {
@@ -820,6 +1882,11 @@
 				458,
 				233,
 				234
+			],
+			"reads": [
+				"declaration.parameter",
+				"declaration.parameter.receiver",
+				"declaration.parameter.variadic"
 			]
 		},
 		"declaration.parameter.receiver": {
@@ -827,11 +1894,17 @@
 				235,
 				458,
 				233
+			],
+			"reads": [
+				"declaration.parameter.receiver"
 			]
 		},
 		"declaration.parameter.variadic": {
 			"ids": [
 				234
+			],
+			"reads": [
+				"declaration.parameter.variadic"
 			]
 		},
 		"declaration.type": {
@@ -845,61 +1918,148 @@
 				210,
 				200
 			],
+			"reads": [
+				"declaration.type.enum",
+				"declaration.type.enum.private",
+				"declaration.type.enum.public",
+				"declaration.type.enum.public.internal",
+				"declaration.type.enum.public.restricted",
+				"declaration.type.interface.trait",
+				"declaration.type.interface.trait.private",
+				"declaration.type.interface.trait.public",
+				"declaration.type.interface.trait.public.internal",
+				"declaration.type.interface.trait.public.restricted",
+				"declaration.type.struct",
+				"declaration.type.struct.private",
+				"declaration.type.struct.public",
+				"declaration.type.struct.public.internal",
+				"declaration.type.struct.public.restricted",
+				"declaration.type.struct.tuple",
+				"declaration.type.struct.tuple.private",
+				"declaration.type.struct.tuple.public",
+				"declaration.type.struct.tuple.public.internal",
+				"declaration.type.struct.tuple.public.restricted",
+				"declaration.type.struct.unit",
+				"declaration.type.struct.unit.private",
+				"declaration.type.struct.unit.public",
+				"declaration.type.struct.unit.public.internal",
+				"declaration.type.struct.unit.public.restricted",
+				"declaration.type.type_alias",
+				"declaration.type.type_alias.associated",
+				"declaration.type.type_alias.private",
+				"declaration.type.type_alias.public",
+				"declaration.type.type_alias.public.internal",
+				"declaration.type.type_alias.public.restricted",
+				"declaration.type.union",
+				"declaration.type.union.private",
+				"declaration.type.union.public",
+				"declaration.type.union.public.internal",
+				"declaration.type.union.public.restricted"
+			],
 			"namespace": true
 		},
 		"declaration.type.enum": {
 			"ids": [
 				201
+			],
+			"reads": [
+				"declaration.type.enum",
+				"declaration.type.enum.private",
+				"declaration.type.enum.public",
+				"declaration.type.enum.public.internal",
+				"declaration.type.enum.public.restricted"
 			]
 		},
 		"declaration.type.enum.private": {
 			"ids": [
 				201
+			],
+			"reads": [
+				"declaration.type.enum.private"
 			]
 		},
 		"declaration.type.enum.public": {
 			"ids": [
 				201
+			],
+			"reads": [
+				"declaration.type.enum.public",
+				"declaration.type.enum.public.internal",
+				"declaration.type.enum.public.restricted"
 			]
 		},
 		"declaration.type.enum.public.internal": {
 			"ids": [
 				201
+			],
+			"reads": [
+				"declaration.type.enum.public.internal"
 			]
 		},
 		"declaration.type.enum.public.restricted": {
 			"ids": [
 				201
+			],
+			"reads": [
+				"declaration.type.enum.public.restricted"
 			]
 		},
 		"declaration.type.interface": {
 			"ids": [
 				216
+			],
+			"reads": [
+				"declaration.type.interface.trait",
+				"declaration.type.interface.trait.private",
+				"declaration.type.interface.trait.public",
+				"declaration.type.interface.trait.public.internal",
+				"declaration.type.interface.trait.public.restricted"
 			]
 		},
 		"declaration.type.interface.trait": {
 			"ids": [
 				216
+			],
+			"reads": [
+				"declaration.type.interface.trait",
+				"declaration.type.interface.trait.private",
+				"declaration.type.interface.trait.public",
+				"declaration.type.interface.trait.public.internal",
+				"declaration.type.interface.trait.public.restricted"
 			]
 		},
 		"declaration.type.interface.trait.private": {
 			"ids": [
 				216
+			],
+			"reads": [
+				"declaration.type.interface.trait.private"
 			]
 		},
 		"declaration.type.interface.trait.public": {
 			"ids": [
 				216
+			],
+			"reads": [
+				"declaration.type.interface.trait.public",
+				"declaration.type.interface.trait.public.internal",
+				"declaration.type.interface.trait.public.restricted"
 			]
 		},
 		"declaration.type.interface.trait.public.internal": {
 			"ids": [
 				216
+			],
+			"reads": [
+				"declaration.type.interface.trait.public.internal"
 			]
 		},
 		"declaration.type.interface.trait.public.restricted": {
 			"ids": [
 				216
+			],
+			"reads": [
+				"declaration.type.interface.trait.public.restricted"
 			]
 		},
 		"declaration.type.struct": {
@@ -907,6 +2067,23 @@
 				452,
 				453,
 				454
+			],
+			"reads": [
+				"declaration.type.struct",
+				"declaration.type.struct.private",
+				"declaration.type.struct.public",
+				"declaration.type.struct.public.internal",
+				"declaration.type.struct.public.restricted",
+				"declaration.type.struct.tuple",
+				"declaration.type.struct.tuple.private",
+				"declaration.type.struct.tuple.public",
+				"declaration.type.struct.tuple.public.internal",
+				"declaration.type.struct.tuple.public.restricted",
+				"declaration.type.struct.unit",
+				"declaration.type.struct.unit.private",
+				"declaration.type.struct.unit.public",
+				"declaration.type.struct.unit.public.internal",
+				"declaration.type.struct.unit.public.restricted"
 			]
 		},
 		"declaration.type.struct.private": {
@@ -914,6 +2091,11 @@
 				452,
 				453,
 				454
+			],
+			"reads": [
+				"declaration.type.struct.private",
+				"declaration.type.struct.tuple.private",
+				"declaration.type.struct.unit.private"
 			]
 		},
 		"declaration.type.struct.public": {
@@ -921,6 +2103,17 @@
 				452,
 				453,
 				454
+			],
+			"reads": [
+				"declaration.type.struct.public",
+				"declaration.type.struct.public.internal",
+				"declaration.type.struct.public.restricted",
+				"declaration.type.struct.tuple.public",
+				"declaration.type.struct.tuple.public.internal",
+				"declaration.type.struct.tuple.public.restricted",
+				"declaration.type.struct.unit.public",
+				"declaration.type.struct.unit.public.internal",
+				"declaration.type.struct.unit.public.restricted"
 			]
 		},
 		"declaration.type.struct.public.internal": {
@@ -928,6 +2121,11 @@
 				452,
 				453,
 				454
+			],
+			"reads": [
+				"declaration.type.struct.public.internal",
+				"declaration.type.struct.tuple.public.internal",
+				"declaration.type.struct.unit.public.internal"
 			]
 		},
 		"declaration.type.struct.public.restricted": {
@@ -935,112 +2133,205 @@
 				452,
 				453,
 				454
+			],
+			"reads": [
+				"declaration.type.struct.public.restricted",
+				"declaration.type.struct.tuple.public.restricted",
+				"declaration.type.struct.unit.public.restricted"
 			]
 		},
 		"declaration.type.struct.tuple": {
 			"ids": [
 				453
+			],
+			"reads": [
+				"declaration.type.struct.tuple",
+				"declaration.type.struct.tuple.private",
+				"declaration.type.struct.tuple.public",
+				"declaration.type.struct.tuple.public.internal",
+				"declaration.type.struct.tuple.public.restricted"
 			]
 		},
 		"declaration.type.struct.tuple.private": {
 			"ids": [
 				453
+			],
+			"reads": [
+				"declaration.type.struct.tuple.private"
 			]
 		},
 		"declaration.type.struct.tuple.public": {
 			"ids": [
 				453
+			],
+			"reads": [
+				"declaration.type.struct.tuple.public",
+				"declaration.type.struct.tuple.public.internal",
+				"declaration.type.struct.tuple.public.restricted"
 			]
 		},
 		"declaration.type.struct.tuple.public.internal": {
 			"ids": [
 				453
+			],
+			"reads": [
+				"declaration.type.struct.tuple.public.internal"
 			]
 		},
 		"declaration.type.struct.tuple.public.restricted": {
 			"ids": [
 				453
+			],
+			"reads": [
+				"declaration.type.struct.tuple.public.restricted"
 			]
 		},
 		"declaration.type.struct.unit": {
 			"ids": [
 				454
+			],
+			"reads": [
+				"declaration.type.struct.unit",
+				"declaration.type.struct.unit.private",
+				"declaration.type.struct.unit.public",
+				"declaration.type.struct.unit.public.internal",
+				"declaration.type.struct.unit.public.restricted"
 			]
 		},
 		"declaration.type.struct.unit.private": {
 			"ids": [
 				454
+			],
+			"reads": [
+				"declaration.type.struct.unit.private"
 			]
 		},
 		"declaration.type.struct.unit.public": {
 			"ids": [
 				454
+			],
+			"reads": [
+				"declaration.type.struct.unit.public",
+				"declaration.type.struct.unit.public.internal",
+				"declaration.type.struct.unit.public.restricted"
 			]
 		},
 		"declaration.type.struct.unit.public.internal": {
 			"ids": [
 				454
+			],
+			"reads": [
+				"declaration.type.struct.unit.public.internal"
 			]
 		},
 		"declaration.type.struct.unit.public.restricted": {
 			"ids": [
 				454
+			],
+			"reads": [
+				"declaration.type.struct.unit.public.restricted"
 			]
 		},
 		"declaration.type.type_alias": {
 			"ids": [
 				217,
 				210
+			],
+			"reads": [
+				"declaration.type.type_alias",
+				"declaration.type.type_alias.associated",
+				"declaration.type.type_alias.private",
+				"declaration.type.type_alias.public",
+				"declaration.type.type_alias.public.internal",
+				"declaration.type.type_alias.public.restricted"
 			]
 		},
 		"declaration.type.type_alias.associated": {
 			"ids": [
 				217
+			],
+			"reads": [
+				"declaration.type.type_alias.associated"
 			]
 		},
 		"declaration.type.type_alias.private": {
 			"ids": [
 				210
+			],
+			"reads": [
+				"declaration.type.type_alias.private"
 			]
 		},
 		"declaration.type.type_alias.public": {
 			"ids": [
 				210
+			],
+			"reads": [
+				"declaration.type.type_alias.public",
+				"declaration.type.type_alias.public.internal",
+				"declaration.type.type_alias.public.restricted"
 			]
 		},
 		"declaration.type.type_alias.public.internal": {
 			"ids": [
 				210
+			],
+			"reads": [
+				"declaration.type.type_alias.public.internal"
 			]
 		},
 		"declaration.type.type_alias.public.restricted": {
 			"ids": [
 				210
+			],
+			"reads": [
+				"declaration.type.type_alias.public.restricted"
 			]
 		},
 		"declaration.type.union": {
 			"ids": [
 				200
+			],
+			"reads": [
+				"declaration.type.union",
+				"declaration.type.union.private",
+				"declaration.type.union.public",
+				"declaration.type.union.public.internal",
+				"declaration.type.union.public.restricted"
 			]
 		},
 		"declaration.type.union.private": {
 			"ids": [
 				200
+			],
+			"reads": [
+				"declaration.type.union.private"
 			]
 		},
 		"declaration.type.union.public": {
 			"ids": [
 				200
+			],
+			"reads": [
+				"declaration.type.union.public",
+				"declaration.type.union.public.internal",
+				"declaration.type.union.public.restricted"
 			]
 		},
 		"declaration.type.union.public.internal": {
 			"ids": [
 				200
+			],
+			"reads": [
+				"declaration.type.union.public.internal"
 			]
 		},
 		"declaration.type.union.public.restricted": {
 			"ids": [
 				200
+			],
+			"reads": [
+				"declaration.type.union.public.restricted"
 			]
 		},
 		"declaration.type_parameter": {
@@ -1048,42 +2339,74 @@
 				222,
 				224,
 				223
+			],
+			"reads": [
+				"declaration.type_parameter",
+				"declaration.type_parameter.lifetime",
+				"declaration.type_parameter.value"
 			]
 		},
 		"declaration.type_parameter.lifetime": {
 			"ids": [
 				224
+			],
+			"reads": [
+				"declaration.type_parameter.lifetime"
 			]
 		},
 		"declaration.type_parameter.value": {
 			"ids": [
 				222
+			],
+			"reads": [
+				"declaration.type_parameter.value"
 			]
 		},
 		"declaration.variable": {
 			"ids": [
 				225,
 				209
+			],
+			"reads": [
+				"declaration.variable",
+				"declaration.variable.private",
+				"declaration.variable.public",
+				"declaration.variable.public.internal",
+				"declaration.variable.public.restricted"
 			]
 		},
 		"declaration.variable.private": {
 			"ids": [
 				209
+			],
+			"reads": [
+				"declaration.variable.private"
 			]
 		},
 		"declaration.variable.public": {
 			"ids": [
 				209
+			],
+			"reads": [
+				"declaration.variable.public",
+				"declaration.variable.public.internal",
+				"declaration.variable.public.restricted"
 			]
 		},
 		"declaration.variable.public.internal": {
 			"ids": [
 				209
+			],
+			"reads": [
+				"declaration.variable.public.internal"
 			]
 		},
 		"declaration.variable.public.restricted": {
 			"ids": [
 				209
+			],
+			"reads": [
+				"declaration.variable.public.restricted"
 			]
 		},
 		"element": {
@@ -1096,22 +2419,41 @@
 				251,
 				394,
 				395
+			],
+			"reads": [
+				"element.attributed",
+				"element.predicate",
+				"element.predicate.lifetime",
+				"element.struct.base",
+				"element.struct.field",
+				"element.type_argument",
+				"element.type_binding"
 			]
 		},
 		"element.attributed": {
 			"ids": [
 				374
+			],
+			"reads": [
+				"element.attributed"
 			]
 		},
 		"element.predicate": {
 			"ids": [
 				394,
 				395
+			],
+			"reads": [
+				"element.predicate",
+				"element.predicate.lifetime"
 			]
 		},
 		"element.predicate.lifetime": {
 			"ids": [
 				394
+			],
+			"reads": [
+				"element.predicate.lifetime"
 			]
 		},
 		"element.struct": {
@@ -1119,27 +2461,43 @@
 				286,
 				285,
 				284
+			],
+			"reads": [
+				"element.struct.base",
+				"element.struct.field"
 			]
 		},
 		"element.struct.base": {
 			"ids": [
 				286
+			],
+			"reads": [
+				"element.struct.base"
 			]
 		},
 		"element.struct.field": {
 			"ids": [
 				285,
 				284
+			],
+			"reads": [
+				"element.struct.field"
 			]
 		},
 		"element.type_argument": {
 			"ids": [
 				435
+			],
+			"reads": [
+				"element.type_argument"
 			]
 		},
 		"element.type_binding": {
 			"ids": [
 				251
+			],
+			"reads": [
+				"element.type_binding"
 			]
 		},
 		"expression": {
@@ -1221,6 +2579,103 @@
 				297,
 				275
 			],
+			"reads": [
+				"expression.assignment",
+				"expression.assignment.compound",
+				"expression.assignment.compound.add",
+				"expression.assignment.compound.bitwise_and",
+				"expression.assignment.compound.bitwise_or",
+				"expression.assignment.compound.bitwise_xor",
+				"expression.assignment.compound.divide",
+				"expression.assignment.compound.modulo",
+				"expression.assignment.compound.multiply",
+				"expression.assignment.compound.shift_left",
+				"expression.assignment.compound.shift_right",
+				"expression.assignment.compound.subtract",
+				"expression.await",
+				"expression.binary",
+				"expression.binary.arithmetic.add",
+				"expression.binary.arithmetic.divide",
+				"expression.binary.arithmetic.modulo",
+				"expression.binary.arithmetic.multiply",
+				"expression.binary.arithmetic.subtract",
+				"expression.binary.bitwise.and",
+				"expression.binary.bitwise.or",
+				"expression.binary.bitwise.xor",
+				"expression.binary.comparison.equal",
+				"expression.binary.comparison.greater",
+				"expression.binary.comparison.greater_equal",
+				"expression.binary.comparison.less",
+				"expression.binary.comparison.less_equal",
+				"expression.binary.comparison.not_equal",
+				"expression.binary.logical.and",
+				"expression.binary.logical.or",
+				"expression.binary.shift.left",
+				"expression.binary.shift.right",
+				"expression.call",
+				"expression.call.macro",
+				"expression.call.member",
+				"expression.call.qualified",
+				"expression.cast.conversion",
+				"expression.collection.list",
+				"expression.collection.list.repeat",
+				"expression.collection.struct",
+				"expression.collection.tuple",
+				"expression.instantiation",
+				"expression.lambda",
+				"expression.member",
+				"expression.parenthesized",
+				"expression.propagate",
+				"expression.range",
+				"expression.range.exclusive",
+				"expression.range.inclusive",
+				"expression.range.inclusive.legacy",
+				"expression.reference",
+				"expression.subscript",
+				"expression.unary",
+				"expression.unary.deref",
+				"expression.unary.negation",
+				"expression.unary.not",
+				"expression.unit",
+				"expression.yield",
+				"identifier",
+				"identifier.label",
+				"identifier.lifetime",
+				"identifier.qualified",
+				"identifier.receiver",
+				"literal.boolean",
+				"literal.boolean.false",
+				"literal.boolean.true",
+				"literal.character",
+				"literal.number.float",
+				"literal.number.integer",
+				"literal.number.integer.binary",
+				"literal.number.integer.hex",
+				"literal.number.integer.octal",
+				"literal.number.negative",
+				"literal.string",
+				"literal.string.bytes",
+				"literal.string.bytes.raw",
+				"literal.string.c",
+				"literal.string.c.raw",
+				"literal.string.escape",
+				"literal.string.raw",
+				"literal.string.text",
+				"statement.block",
+				"statement.block.async",
+				"statement.block.const",
+				"statement.block.generator",
+				"statement.block.try",
+				"statement.block.unsafe",
+				"statement.break",
+				"statement.continue",
+				"statement.if",
+				"statement.loop",
+				"statement.loop.for_each",
+				"statement.loop.while",
+				"statement.match",
+				"statement.return"
+			],
 			"targets": [
 				"identifier",
 				"literal",
@@ -1237,190 +2692,353 @@
 			"ids": [
 				271,
 				272
+			],
+			"reads": [
+				"expression.assignment",
+				"expression.assignment.compound",
+				"expression.assignment.compound.add",
+				"expression.assignment.compound.bitwise_and",
+				"expression.assignment.compound.bitwise_or",
+				"expression.assignment.compound.bitwise_xor",
+				"expression.assignment.compound.divide",
+				"expression.assignment.compound.modulo",
+				"expression.assignment.compound.multiply",
+				"expression.assignment.compound.shift_left",
+				"expression.assignment.compound.shift_right",
+				"expression.assignment.compound.subtract"
 			]
 		},
 		"expression.assignment.compound": {
 			"ids": [
 				272
+			],
+			"reads": [
+				"expression.assignment.compound",
+				"expression.assignment.compound.add",
+				"expression.assignment.compound.bitwise_and",
+				"expression.assignment.compound.bitwise_or",
+				"expression.assignment.compound.bitwise_xor",
+				"expression.assignment.compound.divide",
+				"expression.assignment.compound.modulo",
+				"expression.assignment.compound.multiply",
+				"expression.assignment.compound.shift_left",
+				"expression.assignment.compound.shift_right",
+				"expression.assignment.compound.subtract"
 			]
 		},
 		"expression.assignment.compound.add": {
 			"ids": [
 				272
+			],
+			"reads": [
+				"expression.assignment.compound.add"
 			]
 		},
 		"expression.assignment.compound.bitwise_and": {
 			"ids": [
 				272
+			],
+			"reads": [
+				"expression.assignment.compound.bitwise_and"
 			]
 		},
 		"expression.assignment.compound.bitwise_or": {
 			"ids": [
 				272
+			],
+			"reads": [
+				"expression.assignment.compound.bitwise_or"
 			]
 		},
 		"expression.assignment.compound.bitwise_xor": {
 			"ids": [
 				272
+			],
+			"reads": [
+				"expression.assignment.compound.bitwise_xor"
 			]
 		},
 		"expression.assignment.compound.divide": {
 			"ids": [
 				272
+			],
+			"reads": [
+				"expression.assignment.compound.divide"
 			]
 		},
 		"expression.assignment.compound.modulo": {
 			"ids": [
 				272
+			],
+			"reads": [
+				"expression.assignment.compound.modulo"
 			]
 		},
 		"expression.assignment.compound.multiply": {
 			"ids": [
 				272
+			],
+			"reads": [
+				"expression.assignment.compound.multiply"
 			]
 		},
 		"expression.assignment.compound.shift_left": {
 			"ids": [
 				272
+			],
+			"reads": [
+				"expression.assignment.compound.shift_left"
 			]
 		},
 		"expression.assignment.compound.shift_right": {
 			"ids": [
 				272
+			],
+			"reads": [
+				"expression.assignment.compound.shift_right"
 			]
 		},
 		"expression.assignment.compound.subtract": {
 			"ids": [
 				272
+			],
+			"reads": [
+				"expression.assignment.compound.subtract"
 			]
 		},
 		"expression.await": {
 			"ids": [
 				307
+			],
+			"reads": [
+				"expression.await"
 			]
 		},
 		"expression.binary": {
 			"ids": [
 				270
+			],
+			"reads": [
+				"expression.binary",
+				"expression.binary.arithmetic.add",
+				"expression.binary.arithmetic.divide",
+				"expression.binary.arithmetic.modulo",
+				"expression.binary.arithmetic.multiply",
+				"expression.binary.arithmetic.subtract",
+				"expression.binary.bitwise.and",
+				"expression.binary.bitwise.or",
+				"expression.binary.bitwise.xor",
+				"expression.binary.comparison.equal",
+				"expression.binary.comparison.greater",
+				"expression.binary.comparison.greater_equal",
+				"expression.binary.comparison.less",
+				"expression.binary.comparison.less_equal",
+				"expression.binary.comparison.not_equal",
+				"expression.binary.logical.and",
+				"expression.binary.logical.or",
+				"expression.binary.shift.left",
+				"expression.binary.shift.right"
 			]
 		},
 		"expression.binary.arithmetic": {
 			"ids": [
 				270
 			],
+			"reads": [
+				"expression.binary.arithmetic.add",
+				"expression.binary.arithmetic.divide",
+				"expression.binary.arithmetic.modulo",
+				"expression.binary.arithmetic.multiply",
+				"expression.binary.arithmetic.subtract"
+			],
 			"namespace": true
 		},
 		"expression.binary.arithmetic.add": {
 			"ids": [
 				270
+			],
+			"reads": [
+				"expression.binary.arithmetic.add"
 			]
 		},
 		"expression.binary.arithmetic.divide": {
 			"ids": [
 				270
+			],
+			"reads": [
+				"expression.binary.arithmetic.divide"
 			]
 		},
 		"expression.binary.arithmetic.modulo": {
 			"ids": [
 				270
+			],
+			"reads": [
+				"expression.binary.arithmetic.modulo"
 			]
 		},
 		"expression.binary.arithmetic.multiply": {
 			"ids": [
 				270
+			],
+			"reads": [
+				"expression.binary.arithmetic.multiply"
 			]
 		},
 		"expression.binary.arithmetic.subtract": {
 			"ids": [
 				270
+			],
+			"reads": [
+				"expression.binary.arithmetic.subtract"
 			]
 		},
 		"expression.binary.bitwise": {
 			"ids": [
 				270
 			],
+			"reads": [
+				"expression.binary.bitwise.and",
+				"expression.binary.bitwise.or",
+				"expression.binary.bitwise.xor"
+			],
 			"namespace": true
 		},
 		"expression.binary.bitwise.and": {
 			"ids": [
 				270
+			],
+			"reads": [
+				"expression.binary.bitwise.and"
 			]
 		},
 		"expression.binary.bitwise.or": {
 			"ids": [
 				270
+			],
+			"reads": [
+				"expression.binary.bitwise.or"
 			]
 		},
 		"expression.binary.bitwise.xor": {
 			"ids": [
 				270
+			],
+			"reads": [
+				"expression.binary.bitwise.xor"
 			]
 		},
 		"expression.binary.comparison": {
 			"ids": [
 				270
 			],
+			"reads": [
+				"expression.binary.comparison.equal",
+				"expression.binary.comparison.greater",
+				"expression.binary.comparison.greater_equal",
+				"expression.binary.comparison.less",
+				"expression.binary.comparison.less_equal",
+				"expression.binary.comparison.not_equal"
+			],
 			"namespace": true
 		},
 		"expression.binary.comparison.equal": {
 			"ids": [
 				270
+			],
+			"reads": [
+				"expression.binary.comparison.equal"
 			]
 		},
 		"expression.binary.comparison.greater": {
 			"ids": [
 				270
+			],
+			"reads": [
+				"expression.binary.comparison.greater"
 			]
 		},
 		"expression.binary.comparison.greater_equal": {
 			"ids": [
 				270
+			],
+			"reads": [
+				"expression.binary.comparison.greater_equal"
 			]
 		},
 		"expression.binary.comparison.less": {
 			"ids": [
 				270
+			],
+			"reads": [
+				"expression.binary.comparison.less"
 			]
 		},
 		"expression.binary.comparison.less_equal": {
 			"ids": [
 				270
+			],
+			"reads": [
+				"expression.binary.comparison.less_equal"
 			]
 		},
 		"expression.binary.comparison.not_equal": {
 			"ids": [
 				270
+			],
+			"reads": [
+				"expression.binary.comparison.not_equal"
 			]
 		},
 		"expression.binary.logical": {
 			"ids": [
 				270
+			],
+			"reads": [
+				"expression.binary.logical.and",
+				"expression.binary.logical.or"
 			]
 		},
 		"expression.binary.logical.and": {
 			"ids": [
 				270
+			],
+			"reads": [
+				"expression.binary.logical.and"
 			]
 		},
 		"expression.binary.logical.or": {
 			"ids": [
 				270
+			],
+			"reads": [
+				"expression.binary.logical.or"
 			]
 		},
 		"expression.binary.shift": {
 			"ids": [
 				270
 			],
+			"reads": [
+				"expression.binary.shift.left",
+				"expression.binary.shift.right"
+			],
 			"namespace": true
 		},
 		"expression.binary.shift.left": {
 			"ids": [
 				270
+			],
+			"reads": [
+				"expression.binary.shift.left"
 			]
 		},
 		"expression.binary.shift.right": {
 			"ids": [
 				270
+			],
+			"reads": [
+				"expression.binary.shift.right"
 			]
 		},
 		"expression.block": {
@@ -1433,6 +3051,14 @@
 				312,
 				309
 			],
+			"reads": [
+				"statement.block",
+				"statement.block.async",
+				"statement.block.const",
+				"statement.block.generator",
+				"statement.block.try",
+				"statement.block.unsafe"
+			],
 			"namespace": true,
 			"targets": [
 				"statement.block"
@@ -1441,6 +3067,9 @@
 		"expression.break": {
 			"ids": [
 				304
+			],
+			"reads": [
+				"statement.break"
 			],
 			"namespace": true,
 			"targets": [
@@ -1451,31 +3080,52 @@
 			"ids": [
 				276,
 				259
+			],
+			"reads": [
+				"expression.call",
+				"expression.call.macro",
+				"expression.call.member",
+				"expression.call.qualified"
 			]
 		},
 		"expression.call.macro": {
 			"ids": [
 				259
+			],
+			"reads": [
+				"expression.call.macro"
 			]
 		},
 		"expression.call.member": {
 			"ids": [
 				276
+			],
+			"reads": [
+				"expression.call.member"
 			]
 		},
 		"expression.call.qualified": {
 			"ids": [
 				276
+			],
+			"reads": [
+				"expression.call.qualified"
 			]
 		},
 		"expression.cast": {
 			"ids": [
 				273
+			],
+			"reads": [
+				"expression.cast.conversion"
 			]
 		},
 		"expression.cast.conversion": {
 			"ids": [
 				273
+			],
+			"reads": [
+				"expression.cast.conversion"
 			]
 		},
 		"expression.collection": {
@@ -1485,32 +3135,54 @@
 				282,
 				280
 			],
+			"reads": [
+				"expression.collection.list",
+				"expression.collection.list.repeat",
+				"expression.collection.struct",
+				"expression.collection.tuple"
+			],
 			"namespace": true
 		},
 		"expression.collection.list": {
 			"ids": [
 				451,
 				450
+			],
+			"reads": [
+				"expression.collection.list",
+				"expression.collection.list.repeat"
 			]
 		},
 		"expression.collection.list.repeat": {
 			"ids": [
 				450
+			],
+			"reads": [
+				"expression.collection.list.repeat"
 			]
 		},
 		"expression.collection.struct": {
 			"ids": [
 				282
+			],
+			"reads": [
+				"expression.collection.struct"
 			]
 		},
 		"expression.collection.tuple": {
 			"ids": [
 				280
+			],
+			"reads": [
+				"expression.collection.tuple"
 			]
 		},
 		"expression.continue": {
 			"ids": [
 				305
+			],
+			"reads": [
+				"statement.continue"
 			],
 			"namespace": true,
 			"targets": [
@@ -1530,6 +3202,13 @@
 				503,
 				129
 			],
+			"reads": [
+				"identifier",
+				"identifier.label",
+				"identifier.lifetime",
+				"identifier.qualified",
+				"identifier.receiver"
+			],
 			"namespace": true,
 			"targets": [
 				"identifier"
@@ -1539,6 +3218,9 @@
 			"ids": [
 				287
 			],
+			"reads": [
+				"statement.if"
+			],
 			"namespace": true,
 			"targets": [
 				"statement.if"
@@ -1547,12 +3229,18 @@
 		"expression.instantiation": {
 			"ids": [
 				245
+			],
+			"reads": [
+				"expression.instantiation"
 			]
 		},
 		"expression.lambda": {
 			"ids": [
 				381,
 				382
+			],
+			"reads": [
+				"expression.lambda"
 			]
 		},
 		"expression.literal": {
@@ -1580,6 +3268,26 @@
 				332,
 				118
 			],
+			"reads": [
+				"literal.boolean",
+				"literal.boolean.false",
+				"literal.boolean.true",
+				"literal.character",
+				"literal.number.float",
+				"literal.number.integer",
+				"literal.number.integer.binary",
+				"literal.number.integer.hex",
+				"literal.number.integer.octal",
+				"literal.number.negative",
+				"literal.string",
+				"literal.string.bytes",
+				"literal.string.bytes.raw",
+				"literal.string.c",
+				"literal.string.c.raw",
+				"literal.string.escape",
+				"literal.string.raw",
+				"literal.string.text"
+			],
 			"namespace": true,
 			"targets": [
 				"literal"
@@ -1591,6 +3299,11 @@
 				298,
 				297
 			],
+			"reads": [
+				"statement.loop",
+				"statement.loop.for_each",
+				"statement.loop.while"
+			],
 			"namespace": true,
 			"targets": [
 				"statement.loop"
@@ -1600,6 +3313,9 @@
 			"ids": [
 				292
 			],
+			"reads": [
+				"statement.match"
+			],
 			"namespace": true,
 			"targets": [
 				"statement.match"
@@ -1608,16 +3324,25 @@
 		"expression.member": {
 			"ids": [
 				308
+			],
+			"reads": [
+				"expression.member"
 			]
 		},
 		"expression.parenthesized": {
 			"ids": [
 				279
+			],
+			"reads": [
+				"expression.parenthesized"
 			]
 		},
 		"expression.propagate": {
 			"ids": [
 				268
+			],
+			"reads": [
+				"expression.propagate"
 			]
 		},
 		"expression.range": {
@@ -1626,6 +3351,12 @@
 				402,
 				404,
 				403
+			],
+			"reads": [
+				"expression.range",
+				"expression.range.exclusive",
+				"expression.range.inclusive",
+				"expression.range.inclusive.legacy"
 			]
 		},
 		"expression.range.exclusive": {
@@ -1634,17 +3365,27 @@
 				402,
 				404,
 				403
+			],
+			"reads": [
+				"expression.range.exclusive"
 			]
 		},
 		"expression.range.inclusive": {
 			"ids": [
 				401,
 				403
+			],
+			"reads": [
+				"expression.range.inclusive",
+				"expression.range.inclusive.legacy"
 			]
 		},
 		"expression.range.inclusive.legacy": {
 			"ids": [
 				401
+			],
+			"reads": [
+				"expression.range.inclusive.legacy"
 			]
 		},
 		"expression.reference": {
@@ -1653,11 +3394,17 @@
 				385,
 				383,
 				384
+			],
+			"reads": [
+				"expression.reference"
 			]
 		},
 		"expression.return": {
 			"ids": [
 				274
+			],
+			"reads": [
+				"statement.return"
 			],
 			"namespace": true,
 			"targets": [
@@ -1667,41 +3414,68 @@
 		"expression.subscript": {
 			"ids": [
 				306
+			],
+			"reads": [
+				"expression.subscript"
 			]
 		},
 		"expression.unary": {
 			"ids": [
 				267
+			],
+			"reads": [
+				"expression.unary",
+				"expression.unary.deref",
+				"expression.unary.negation",
+				"expression.unary.not"
 			]
 		},
 		"expression.unary.deref": {
 			"ids": [
 				267
+			],
+			"reads": [
+				"expression.unary.deref"
 			]
 		},
 		"expression.unary.negation": {
 			"ids": [
 				267
+			],
+			"reads": [
+				"expression.unary.negation"
 			]
 		},
 		"expression.unary.not": {
 			"ids": [
 				267
+			],
+			"reads": [
+				"expression.unary.not"
 			]
 		},
 		"expression.unit": {
 			"ids": [
 				281
+			],
+			"reads": [
+				"expression.unit"
 			]
 		},
 		"expression.yield": {
 			"ids": [
 				275
+			],
+			"reads": [
+				"expression.yield"
 			]
 		},
 		"file": {
 			"ids": [
 				179
+			],
+			"reads": [
+				"file"
 			]
 		},
 		"identifier": {
@@ -1716,16 +3490,29 @@
 				128,
 				503,
 				129
+			],
+			"reads": [
+				"identifier",
+				"identifier.label",
+				"identifier.lifetime",
+				"identifier.qualified",
+				"identifier.receiver"
 			]
 		},
 		"identifier.label": {
 			"ids": [
 				303
+			],
+			"reads": [
+				"identifier.label"
 			]
 		},
 		"identifier.lifetime": {
 			"ids": [
 				240
+			],
+			"reads": [
+				"identifier.lifetime"
 			]
 		},
 		"identifier.qualified": {
@@ -1733,11 +3520,17 @@
 				263,
 				265,
 				264
+			],
+			"reads": [
+				"identifier.qualified"
 			]
 		},
 		"identifier.receiver": {
 			"ids": [
 				128
+			],
+			"reads": [
+				"identifier.receiver"
 			]
 		},
 		"literal": {
@@ -1764,22 +3557,53 @@
 				159,
 				332,
 				118
+			],
+			"reads": [
+				"literal.boolean",
+				"literal.boolean.false",
+				"literal.boolean.true",
+				"literal.character",
+				"literal.number.float",
+				"literal.number.integer",
+				"literal.number.integer.binary",
+				"literal.number.integer.hex",
+				"literal.number.integer.octal",
+				"literal.number.negative",
+				"literal.string",
+				"literal.string.bytes",
+				"literal.string.bytes.raw",
+				"literal.string.c",
+				"literal.string.c.raw",
+				"literal.string.escape",
+				"literal.string.raw",
+				"literal.string.text"
 			]
 		},
 		"literal.boolean": {
 			"ids": [
 				119,
 				118
+			],
+			"reads": [
+				"literal.boolean",
+				"literal.boolean.false",
+				"literal.boolean.true"
 			]
 		},
 		"literal.boolean.false": {
 			"ids": [
 				119
+			],
+			"reads": [
+				"literal.boolean.false"
 			]
 		},
 		"literal.boolean.true": {
 			"ids": [
 				118
+			],
+			"reads": [
+				"literal.boolean.true"
 			]
 		},
 		"literal.character": {
@@ -1790,6 +3614,9 @@
 				151,
 				150,
 				147
+			],
+			"reads": [
+				"literal.character"
 			]
 		},
 		"literal.number": {
@@ -1800,11 +3627,22 @@
 				144,
 				146,
 				330
+			],
+			"reads": [
+				"literal.number.float",
+				"literal.number.integer",
+				"literal.number.integer.binary",
+				"literal.number.integer.hex",
+				"literal.number.integer.octal",
+				"literal.number.negative"
 			]
 		},
 		"literal.number.float": {
 			"ids": [
 				164
+			],
+			"reads": [
+				"literal.number.float"
 			]
 		},
 		"literal.number.integer": {
@@ -1813,26 +3651,44 @@
 				143,
 				144,
 				146
+			],
+			"reads": [
+				"literal.number.integer",
+				"literal.number.integer.binary",
+				"literal.number.integer.hex",
+				"literal.number.integer.octal"
 			]
 		},
 		"literal.number.integer.binary": {
 			"ids": [
 				145
+			],
+			"reads": [
+				"literal.number.integer.binary"
 			]
 		},
 		"literal.number.integer.hex": {
 			"ids": [
 				144
+			],
+			"reads": [
+				"literal.number.integer.hex"
 			]
 		},
 		"literal.number.integer.octal": {
 			"ids": [
 				146
+			],
+			"reads": [
+				"literal.number.integer.octal"
 			]
 		},
 		"literal.number.negative": {
 			"ids": [
 				330
+			],
+			"reads": [
+				"literal.number.negative"
 			]
 		},
 		"literal.string": {
@@ -1845,28 +3701,52 @@
 				162,
 				159,
 				332
+			],
+			"reads": [
+				"literal.string",
+				"literal.string.bytes",
+				"literal.string.bytes.raw",
+				"literal.string.c",
+				"literal.string.c.raw",
+				"literal.string.escape",
+				"literal.string.raw",
+				"literal.string.text"
 			]
 		},
 		"literal.string.bytes": {
 			"ids": [
 				333,
 				332
+			],
+			"reads": [
+				"literal.string.bytes",
+				"literal.string.bytes.raw"
 			]
 		},
 		"literal.string.bytes.raw": {
 			"ids": [
 				333
+			],
+			"reads": [
+				"literal.string.bytes.raw"
 			]
 		},
 		"literal.string.c": {
 			"ids": [
 				333,
 				332
+			],
+			"reads": [
+				"literal.string.c",
+				"literal.string.c.raw"
 			]
 		},
 		"literal.string.c.raw": {
 			"ids": [
 				333
+			],
+			"reads": [
+				"literal.string.c.raw"
 			]
 		},
 		"literal.string.escape": {
@@ -1875,17 +3755,28 @@
 				153,
 				155,
 				154
+			],
+			"reads": [
+				"literal.string.escape"
 			]
 		},
 		"literal.string.raw": {
 			"ids": [
 				333
+			],
+			"reads": [
+				"literal.string.bytes.raw",
+				"literal.string.c.raw",
+				"literal.string.raw"
 			]
 		},
 		"literal.string.text": {
 			"ids": [
 				162,
 				159
+			],
+			"reads": [
+				"literal.string.text"
 			]
 		},
 		"macro": {
@@ -1904,11 +3795,44 @@
 				416,
 				415,
 				414
+			],
+			"reads": [
+				"macro.clause.case.match",
+				"macro.group",
+				"macro.group.brace",
+				"macro.group.bracket",
+				"macro.group.paren",
+				"macro.identifier.metavariable",
+				"macro.identifier.metavariable.block",
+				"macro.identifier.metavariable.expression",
+				"macro.identifier.metavariable.expression.edition_2021",
+				"macro.identifier.metavariable.identifier",
+				"macro.identifier.metavariable.item",
+				"macro.identifier.metavariable.lifetime",
+				"macro.identifier.metavariable.literal",
+				"macro.identifier.metavariable.meta",
+				"macro.identifier.metavariable.path",
+				"macro.identifier.metavariable.pattern",
+				"macro.identifier.metavariable.pattern.parameter",
+				"macro.identifier.metavariable.statement",
+				"macro.identifier.metavariable.token_tree",
+				"macro.identifier.metavariable.type",
+				"macro.identifier.metavariable.visibility",
+				"macro.repetition.one_or_more",
+				"macro.repetition.zero_or_more",
+				"macro.repetition.zero_or_one",
+				"macro.token_tree",
+				"macro.token_tree.brace",
+				"macro.token_tree.bracket",
+				"macro.token_tree.paren"
 			]
 		},
 		"macro.clause": {
 			"ids": [
 				184
+			],
+			"reads": [
+				"macro.clause.case.match"
 			],
 			"namespace": true
 		},
@@ -1916,11 +3840,17 @@
 			"ids": [
 				184
 			],
+			"reads": [
+				"macro.clause.case.match"
+			],
 			"namespace": true
 		},
 		"macro.clause.case.match": {
 			"ids": [
 				184
+			],
+			"reads": [
+				"macro.clause.case.match"
 			]
 		},
 		"macro.group": {
@@ -1928,21 +3858,36 @@
 				422,
 				421,
 				420
+			],
+			"reads": [
+				"macro.group",
+				"macro.group.brace",
+				"macro.group.bracket",
+				"macro.group.paren"
 			]
 		},
 		"macro.group.brace": {
 			"ids": [
 				422
+			],
+			"reads": [
+				"macro.group.brace"
 			]
 		},
 		"macro.group.bracket": {
 			"ids": [
 				421
+			],
+			"reads": [
+				"macro.group.bracket"
 			]
 		},
 		"macro.group.paren": {
 			"ids": [
 				420
+			],
+			"reads": [
+				"macro.group.paren"
 			]
 		},
 		"macro.identifier": {
@@ -1950,111 +3895,208 @@
 				131,
 				187
 			],
+			"reads": [
+				"macro.identifier.metavariable",
+				"macro.identifier.metavariable.block",
+				"macro.identifier.metavariable.expression",
+				"macro.identifier.metavariable.expression.edition_2021",
+				"macro.identifier.metavariable.identifier",
+				"macro.identifier.metavariable.item",
+				"macro.identifier.metavariable.lifetime",
+				"macro.identifier.metavariable.literal",
+				"macro.identifier.metavariable.meta",
+				"macro.identifier.metavariable.path",
+				"macro.identifier.metavariable.pattern",
+				"macro.identifier.metavariable.pattern.parameter",
+				"macro.identifier.metavariable.statement",
+				"macro.identifier.metavariable.token_tree",
+				"macro.identifier.metavariable.type",
+				"macro.identifier.metavariable.visibility"
+			],
 			"namespace": true
 		},
 		"macro.identifier.metavariable": {
 			"ids": [
 				131,
 				187
+			],
+			"reads": [
+				"macro.identifier.metavariable",
+				"macro.identifier.metavariable.block",
+				"macro.identifier.metavariable.expression",
+				"macro.identifier.metavariable.expression.edition_2021",
+				"macro.identifier.metavariable.identifier",
+				"macro.identifier.metavariable.item",
+				"macro.identifier.metavariable.lifetime",
+				"macro.identifier.metavariable.literal",
+				"macro.identifier.metavariable.meta",
+				"macro.identifier.metavariable.path",
+				"macro.identifier.metavariable.pattern",
+				"macro.identifier.metavariable.pattern.parameter",
+				"macro.identifier.metavariable.statement",
+				"macro.identifier.metavariable.token_tree",
+				"macro.identifier.metavariable.type",
+				"macro.identifier.metavariable.visibility"
 			]
 		},
 		"macro.identifier.metavariable.block": {
 			"ids": [
 				187
+			],
+			"reads": [
+				"macro.identifier.metavariable.block"
 			]
 		},
 		"macro.identifier.metavariable.expression": {
 			"ids": [
 				187
+			],
+			"reads": [
+				"macro.identifier.metavariable.expression",
+				"macro.identifier.metavariable.expression.edition_2021"
 			]
 		},
 		"macro.identifier.metavariable.expression.edition_2021": {
 			"ids": [
 				187
+			],
+			"reads": [
+				"macro.identifier.metavariable.expression.edition_2021"
 			]
 		},
 		"macro.identifier.metavariable.identifier": {
 			"ids": [
 				187
+			],
+			"reads": [
+				"macro.identifier.metavariable.identifier"
 			]
 		},
 		"macro.identifier.metavariable.item": {
 			"ids": [
 				187
+			],
+			"reads": [
+				"macro.identifier.metavariable.item"
 			]
 		},
 		"macro.identifier.metavariable.lifetime": {
 			"ids": [
 				187
+			],
+			"reads": [
+				"macro.identifier.metavariable.lifetime"
 			]
 		},
 		"macro.identifier.metavariable.literal": {
 			"ids": [
 				187
+			],
+			"reads": [
+				"macro.identifier.metavariable.literal"
 			]
 		},
 		"macro.identifier.metavariable.meta": {
 			"ids": [
 				187
+			],
+			"reads": [
+				"macro.identifier.metavariable.meta"
 			]
 		},
 		"macro.identifier.metavariable.path": {
 			"ids": [
 				187
+			],
+			"reads": [
+				"macro.identifier.metavariable.path"
 			]
 		},
 		"macro.identifier.metavariable.pattern": {
 			"ids": [
 				187
+			],
+			"reads": [
+				"macro.identifier.metavariable.pattern",
+				"macro.identifier.metavariable.pattern.parameter"
 			]
 		},
 		"macro.identifier.metavariable.pattern.parameter": {
 			"ids": [
 				187
+			],
+			"reads": [
+				"macro.identifier.metavariable.pattern.parameter"
 			]
 		},
 		"macro.identifier.metavariable.statement": {
 			"ids": [
 				187
+			],
+			"reads": [
+				"macro.identifier.metavariable.statement"
 			]
 		},
 		"macro.identifier.metavariable.token_tree": {
 			"ids": [
 				187
+			],
+			"reads": [
+				"macro.identifier.metavariable.token_tree"
 			]
 		},
 		"macro.identifier.metavariable.type": {
 			"ids": [
 				187
+			],
+			"reads": [
+				"macro.identifier.metavariable.type"
 			]
 		},
 		"macro.identifier.metavariable.visibility": {
 			"ids": [
 				187
+			],
+			"reads": [
+				"macro.identifier.metavariable.visibility"
 			]
 		},
 		"macro.repetition": {
 			"ids": [
 				191,
 				188
+			],
+			"reads": [
+				"macro.repetition.one_or_more",
+				"macro.repetition.zero_or_more",
+				"macro.repetition.zero_or_one"
 			]
 		},
 		"macro.repetition.one_or_more": {
 			"ids": [
 				191,
 				188
+			],
+			"reads": [
+				"macro.repetition.one_or_more"
 			]
 		},
 		"macro.repetition.zero_or_more": {
 			"ids": [
 				191,
 				188
+			],
+			"reads": [
+				"macro.repetition.zero_or_more"
 			]
 		},
 		"macro.repetition.zero_or_one": {
 			"ids": [
 				191,
 				188
+			],
+			"reads": [
+				"macro.repetition.zero_or_one"
 			]
 		},
 		"macro.token_tree": {
@@ -2065,24 +4107,39 @@
 				416,
 				415,
 				414
+			],
+			"reads": [
+				"macro.token_tree",
+				"macro.token_tree.brace",
+				"macro.token_tree.bracket",
+				"macro.token_tree.paren"
 			]
 		},
 		"macro.token_tree.brace": {
 			"ids": [
 				419,
 				416
+			],
+			"reads": [
+				"macro.token_tree.brace"
 			]
 		},
 		"macro.token_tree.bracket": {
 			"ids": [
 				418,
 				415
+			],
+			"reads": [
+				"macro.token_tree.bracket"
 			]
 		},
 		"macro.token_tree.paren": {
 			"ids": [
 				417,
 				414
+			],
+			"reads": [
+				"macro.token_tree.paren"
 			]
 		},
 		"pattern": {
@@ -2140,6 +4197,48 @@
 				318,
 				440
 			],
+			"reads": [
+				"identifier",
+				"identifier.label",
+				"identifier.lifetime",
+				"identifier.qualified",
+				"identifier.receiver",
+				"literal.boolean",
+				"literal.boolean.false",
+				"literal.boolean.true",
+				"literal.character",
+				"literal.number.float",
+				"literal.number.integer",
+				"literal.number.integer.binary",
+				"literal.number.integer.hex",
+				"literal.number.integer.octal",
+				"literal.number.negative",
+				"literal.string",
+				"literal.string.bytes",
+				"literal.string.bytes.raw",
+				"literal.string.c",
+				"literal.string.c.raw",
+				"literal.string.escape",
+				"literal.string.raw",
+				"literal.string.text",
+				"pattern.declaration.variable",
+				"pattern.element.struct.base",
+				"pattern.element.struct.field",
+				"pattern.expression.binary.logical.or",
+				"pattern.expression.call.construct",
+				"pattern.expression.call.macro",
+				"pattern.expression.collection.list",
+				"pattern.expression.collection.tuple",
+				"pattern.expression.instantiation",
+				"pattern.expression.parenthesized",
+				"pattern.expression.range",
+				"pattern.expression.range.exclusive",
+				"pattern.expression.range.inclusive",
+				"pattern.expression.range.inclusive.legacy",
+				"pattern.expression.reference",
+				"pattern.statement.block.const",
+				"pattern.wildcard"
+			],
 			"targets": [
 				"identifier",
 				"literal",
@@ -2152,6 +4251,9 @@
 				322,
 				324
 			],
+			"reads": [
+				"pattern.declaration.variable"
+			],
 			"namespace": true
 		},
 		"pattern.declaration.variable": {
@@ -2159,6 +4261,9 @@
 				325,
 				322,
 				324
+			],
+			"reads": [
+				"pattern.declaration.variable"
 			]
 		},
 		"pattern.element": {
@@ -2167,6 +4272,10 @@
 				423,
 				321
 			],
+			"reads": [
+				"pattern.element.struct.base",
+				"pattern.element.struct.field"
+			],
 			"namespace": true
 		},
 		"pattern.element.struct": {
@@ -2174,17 +4283,27 @@
 				424,
 				423,
 				321
+			],
+			"reads": [
+				"pattern.element.struct.base",
+				"pattern.element.struct.field"
 			]
 		},
 		"pattern.element.struct.base": {
 			"ids": [
 				321
+			],
+			"reads": [
+				"pattern.element.struct.base"
 			]
 		},
 		"pattern.element.struct.field": {
 			"ids": [
 				424,
 				423
+			],
+			"reads": [
+				"pattern.element.struct.field"
 			]
 		},
 		"pattern.expression": {
@@ -2202,11 +4321,28 @@
 				316,
 				318
 			],
+			"reads": [
+				"pattern.expression.binary.logical.or",
+				"pattern.expression.call.construct",
+				"pattern.expression.call.macro",
+				"pattern.expression.collection.list",
+				"pattern.expression.collection.tuple",
+				"pattern.expression.instantiation",
+				"pattern.expression.parenthesized",
+				"pattern.expression.range",
+				"pattern.expression.range.exclusive",
+				"pattern.expression.range.inclusive",
+				"pattern.expression.range.inclusive.legacy",
+				"pattern.expression.reference"
+			],
 			"namespace": true
 		},
 		"pattern.expression.binary": {
 			"ids": [
 				444
+			],
+			"reads": [
+				"pattern.expression.binary.logical.or"
 			],
 			"namespace": true
 		},
@@ -2214,11 +4350,17 @@
 			"ids": [
 				444
 			],
+			"reads": [
+				"pattern.expression.binary.logical.or"
+			],
 			"namespace": true
 		},
 		"pattern.expression.binary.logical.or": {
 			"ids": [
 				444
+			],
+			"reads": [
+				"pattern.expression.binary.logical.or"
 			]
 		},
 		"pattern.expression.call": {
@@ -2227,17 +4369,27 @@
 				319,
 				318
 			],
+			"reads": [
+				"pattern.expression.call.construct",
+				"pattern.expression.call.macro"
+			],
 			"namespace": true
 		},
 		"pattern.expression.call.construct": {
 			"ids": [
 				319,
 				318
+			],
+			"reads": [
+				"pattern.expression.call.construct"
 			]
 		},
 		"pattern.expression.call.macro": {
 			"ids": [
 				500
+			],
+			"reads": [
+				"pattern.expression.call.macro"
 			]
 		},
 		"pattern.expression.collection": {
@@ -2245,26 +4397,42 @@
 				317,
 				316
 			],
+			"reads": [
+				"pattern.expression.collection.list",
+				"pattern.expression.collection.tuple"
+			],
 			"namespace": true
 		},
 		"pattern.expression.collection.list": {
 			"ids": [
 				317
+			],
+			"reads": [
+				"pattern.expression.collection.list"
 			]
 		},
 		"pattern.expression.collection.tuple": {
 			"ids": [
 				316
+			],
+			"reads": [
+				"pattern.expression.collection.tuple"
 			]
 		},
 		"pattern.expression.instantiation": {
 			"ids": [
 				315
+			],
+			"reads": [
+				"pattern.expression.instantiation"
 			]
 		},
 		"pattern.expression.parenthesized": {
 			"ids": [
 				441
+			],
+			"reads": [
+				"pattern.expression.parenthesized"
 			]
 		},
 		"pattern.expression.range": {
@@ -2272,6 +4440,12 @@
 				429,
 				430,
 				428
+			],
+			"reads": [
+				"pattern.expression.range",
+				"pattern.expression.range.exclusive",
+				"pattern.expression.range.inclusive",
+				"pattern.expression.range.inclusive.legacy"
 			]
 		},
 		"pattern.expression.range.exclusive": {
@@ -2279,22 +4453,35 @@
 				429,
 				430,
 				428
+			],
+			"reads": [
+				"pattern.expression.range.exclusive"
 			]
 		},
 		"pattern.expression.range.inclusive": {
 			"ids": [
 				429,
 				428
+			],
+			"reads": [
+				"pattern.expression.range.inclusive",
+				"pattern.expression.range.inclusive.legacy"
 			]
 		},
 		"pattern.expression.range.inclusive.legacy": {
 			"ids": [
 				429
+			],
+			"reads": [
+				"pattern.expression.range.inclusive.legacy"
 			]
 		},
 		"pattern.expression.reference": {
 			"ids": [
 				326
+			],
+			"reads": [
+				"pattern.expression.reference"
 			]
 		},
 		"pattern.identifier": {
@@ -2309,6 +4496,13 @@
 				128,
 				503,
 				129
+			],
+			"reads": [
+				"identifier",
+				"identifier.label",
+				"identifier.lifetime",
+				"identifier.qualified",
+				"identifier.receiver"
 			],
 			"namespace": true,
 			"targets": [
@@ -2340,6 +4534,26 @@
 				332,
 				118
 			],
+			"reads": [
+				"literal.boolean",
+				"literal.boolean.false",
+				"literal.boolean.true",
+				"literal.character",
+				"literal.number.float",
+				"literal.number.integer",
+				"literal.number.integer.binary",
+				"literal.number.integer.hex",
+				"literal.number.integer.octal",
+				"literal.number.negative",
+				"literal.string",
+				"literal.string.bytes",
+				"literal.string.bytes.raw",
+				"literal.string.c",
+				"literal.string.c.raw",
+				"literal.string.escape",
+				"literal.string.raw",
+				"literal.string.text"
+			],
 			"namespace": true,
 			"targets": [
 				"literal"
@@ -2348,6 +4562,9 @@
 		"pattern.or": {
 			"ids": [
 				444
+			],
+			"reads": [
+				"pattern.expression.binary.logical.or"
 			],
 			"namespace": true,
 			"targets": [
@@ -2358,22 +4575,34 @@
 			"ids": [
 				497
 			],
+			"reads": [
+				"pattern.statement.block.const"
+			],
 			"namespace": true
 		},
 		"pattern.statement.block": {
 			"ids": [
 				497
 			],
+			"reads": [
+				"pattern.statement.block.const"
+			],
 			"namespace": true
 		},
 		"pattern.statement.block.const": {
 			"ids": [
 				497
+			],
+			"reads": [
+				"pattern.statement.block.const"
 			]
 		},
 		"pattern.wildcard": {
 			"ids": [
 				440
+			],
+			"reads": [
+				"pattern.wildcard"
 			]
 		},
 		"statement": {
@@ -2495,6 +4724,259 @@
 				297,
 				275
 			],
+			"reads": [
+				"attribute",
+				"declaration.constant",
+				"declaration.constant.private",
+				"declaration.constant.public",
+				"declaration.constant.public.internal",
+				"declaration.constant.public.restricted",
+				"declaration.extension",
+				"declaration.function",
+				"declaration.function.extern",
+				"declaration.function.extern.private",
+				"declaration.function.extern.public",
+				"declaration.function.extern.public.internal",
+				"declaration.function.extern.public.restricted",
+				"declaration.function.private",
+				"declaration.function.public",
+				"declaration.function.public.internal",
+				"declaration.function.public.restricted",
+				"declaration.function.signature",
+				"declaration.function.signature.extern",
+				"declaration.function.signature.extern.private",
+				"declaration.function.signature.extern.public",
+				"declaration.function.signature.extern.public.internal",
+				"declaration.function.signature.extern.public.restricted",
+				"declaration.function.signature.private",
+				"declaration.function.signature.public",
+				"declaration.function.signature.public.internal",
+				"declaration.function.signature.public.restricted",
+				"declaration.import.package",
+				"declaration.import.package.private",
+				"declaration.import.package.public",
+				"declaration.import.package.public.internal",
+				"declaration.import.package.public.restricted",
+				"declaration.import.specifier",
+				"declaration.macro",
+				"declaration.macro.brace",
+				"declaration.macro.bracket",
+				"declaration.macro.paren",
+				"declaration.member.enum_member",
+				"declaration.member.enum_member.private",
+				"declaration.member.enum_member.public",
+				"declaration.member.enum_member.public.internal",
+				"declaration.member.enum_member.public.restricted",
+				"declaration.member.enum_member.struct",
+				"declaration.member.enum_member.struct.private",
+				"declaration.member.enum_member.struct.public",
+				"declaration.member.enum_member.struct.public.internal",
+				"declaration.member.enum_member.struct.public.restricted",
+				"declaration.member.enum_member.tuple",
+				"declaration.member.enum_member.tuple.private",
+				"declaration.member.enum_member.tuple.public",
+				"declaration.member.enum_member.tuple.public.internal",
+				"declaration.member.enum_member.tuple.public.restricted",
+				"declaration.member.field",
+				"declaration.member.field.private",
+				"declaration.member.field.public",
+				"declaration.member.field.public.internal",
+				"declaration.member.field.public.restricted",
+				"declaration.member.method",
+				"declaration.member.method.extern",
+				"declaration.member.method.extern.private",
+				"declaration.member.method.extern.public",
+				"declaration.member.method.extern.public.internal",
+				"declaration.member.method.extern.public.restricted",
+				"declaration.member.method.private",
+				"declaration.member.method.public",
+				"declaration.member.method.public.internal",
+				"declaration.member.method.public.restricted",
+				"declaration.member.method.signature",
+				"declaration.member.method.signature.extern",
+				"declaration.member.method.signature.extern.private",
+				"declaration.member.method.signature.extern.public",
+				"declaration.member.method.signature.extern.public.internal",
+				"declaration.member.method.signature.extern.public.restricted",
+				"declaration.member.method.signature.private",
+				"declaration.member.method.signature.public",
+				"declaration.member.method.signature.public.internal",
+				"declaration.member.method.signature.public.restricted",
+				"declaration.member.method.signature.static",
+				"declaration.member.method.signature.static.extern",
+				"declaration.member.method.signature.static.extern.private",
+				"declaration.member.method.signature.static.extern.public",
+				"declaration.member.method.signature.static.extern.public.internal",
+				"declaration.member.method.signature.static.extern.public.restricted",
+				"declaration.member.method.signature.static.private",
+				"declaration.member.method.signature.static.public",
+				"declaration.member.method.signature.static.public.internal",
+				"declaration.member.method.signature.static.public.restricted",
+				"declaration.member.method.static",
+				"declaration.member.method.static.extern",
+				"declaration.member.method.static.extern.private",
+				"declaration.member.method.static.extern.public",
+				"declaration.member.method.static.extern.public.internal",
+				"declaration.member.method.static.extern.public.restricted",
+				"declaration.member.method.static.private",
+				"declaration.member.method.static.public",
+				"declaration.member.method.static.public.internal",
+				"declaration.member.method.static.public.restricted",
+				"declaration.module",
+				"declaration.module.foreign",
+				"declaration.module.private",
+				"declaration.module.public",
+				"declaration.module.public.internal",
+				"declaration.module.public.restricted",
+				"declaration.parameter",
+				"declaration.parameter.receiver",
+				"declaration.parameter.variadic",
+				"declaration.type.enum",
+				"declaration.type.enum.private",
+				"declaration.type.enum.public",
+				"declaration.type.enum.public.internal",
+				"declaration.type.enum.public.restricted",
+				"declaration.type.interface.trait",
+				"declaration.type.interface.trait.private",
+				"declaration.type.interface.trait.public",
+				"declaration.type.interface.trait.public.internal",
+				"declaration.type.interface.trait.public.restricted",
+				"declaration.type.struct",
+				"declaration.type.struct.private",
+				"declaration.type.struct.public",
+				"declaration.type.struct.public.internal",
+				"declaration.type.struct.public.restricted",
+				"declaration.type.struct.tuple",
+				"declaration.type.struct.tuple.private",
+				"declaration.type.struct.tuple.public",
+				"declaration.type.struct.tuple.public.internal",
+				"declaration.type.struct.tuple.public.restricted",
+				"declaration.type.struct.unit",
+				"declaration.type.struct.unit.private",
+				"declaration.type.struct.unit.public",
+				"declaration.type.struct.unit.public.internal",
+				"declaration.type.struct.unit.public.restricted",
+				"declaration.type.type_alias",
+				"declaration.type.type_alias.associated",
+				"declaration.type.type_alias.private",
+				"declaration.type.type_alias.public",
+				"declaration.type.type_alias.public.internal",
+				"declaration.type.type_alias.public.restricted",
+				"declaration.type.union",
+				"declaration.type.union.private",
+				"declaration.type.union.public",
+				"declaration.type.union.public.internal",
+				"declaration.type.union.public.restricted",
+				"declaration.type_parameter",
+				"declaration.type_parameter.lifetime",
+				"declaration.type_parameter.value",
+				"declaration.variable",
+				"declaration.variable.private",
+				"declaration.variable.public",
+				"declaration.variable.public.internal",
+				"declaration.variable.public.restricted",
+				"expression.assignment",
+				"expression.assignment.compound",
+				"expression.assignment.compound.add",
+				"expression.assignment.compound.bitwise_and",
+				"expression.assignment.compound.bitwise_or",
+				"expression.assignment.compound.bitwise_xor",
+				"expression.assignment.compound.divide",
+				"expression.assignment.compound.modulo",
+				"expression.assignment.compound.multiply",
+				"expression.assignment.compound.shift_left",
+				"expression.assignment.compound.shift_right",
+				"expression.assignment.compound.subtract",
+				"expression.await",
+				"expression.binary",
+				"expression.binary.arithmetic.add",
+				"expression.binary.arithmetic.divide",
+				"expression.binary.arithmetic.modulo",
+				"expression.binary.arithmetic.multiply",
+				"expression.binary.arithmetic.subtract",
+				"expression.binary.bitwise.and",
+				"expression.binary.bitwise.or",
+				"expression.binary.bitwise.xor",
+				"expression.binary.comparison.equal",
+				"expression.binary.comparison.greater",
+				"expression.binary.comparison.greater_equal",
+				"expression.binary.comparison.less",
+				"expression.binary.comparison.less_equal",
+				"expression.binary.comparison.not_equal",
+				"expression.binary.logical.and",
+				"expression.binary.logical.or",
+				"expression.binary.shift.left",
+				"expression.binary.shift.right",
+				"expression.call",
+				"expression.call.macro",
+				"expression.call.member",
+				"expression.call.qualified",
+				"expression.cast.conversion",
+				"expression.collection.list",
+				"expression.collection.list.repeat",
+				"expression.collection.struct",
+				"expression.collection.tuple",
+				"expression.instantiation",
+				"expression.lambda",
+				"expression.member",
+				"expression.parenthesized",
+				"expression.propagate",
+				"expression.range",
+				"expression.range.exclusive",
+				"expression.range.inclusive",
+				"expression.range.inclusive.legacy",
+				"expression.reference",
+				"expression.subscript",
+				"expression.unary",
+				"expression.unary.deref",
+				"expression.unary.negation",
+				"expression.unary.not",
+				"expression.unit",
+				"expression.yield",
+				"identifier",
+				"identifier.label",
+				"identifier.lifetime",
+				"identifier.qualified",
+				"identifier.receiver",
+				"literal.boolean",
+				"literal.boolean.false",
+				"literal.boolean.true",
+				"literal.character",
+				"literal.number.float",
+				"literal.number.integer",
+				"literal.number.integer.binary",
+				"literal.number.integer.hex",
+				"literal.number.integer.octal",
+				"literal.number.negative",
+				"literal.string",
+				"literal.string.bytes",
+				"literal.string.bytes.raw",
+				"literal.string.c",
+				"literal.string.c.raw",
+				"literal.string.escape",
+				"literal.string.raw",
+				"literal.string.text",
+				"statement.block",
+				"statement.block.async",
+				"statement.block.const",
+				"statement.block.generator",
+				"statement.block.try",
+				"statement.block.unsafe",
+				"statement.break",
+				"statement.continue",
+				"statement.empty",
+				"statement.if",
+				"statement.import",
+				"statement.import.private",
+				"statement.import.public",
+				"statement.import.public.internal",
+				"statement.import.public.restricted",
+				"statement.loop",
+				"statement.loop.for_each",
+				"statement.loop.while",
+				"statement.match",
+				"statement.return"
+			],
 			"targets": [
 				"attribute",
 				"declaration",
@@ -2517,6 +4999,9 @@
 			"ids": [
 				195
 			],
+			"reads": [
+				"attribute"
+			],
 			"namespace": true,
 			"targets": [
 				"attribute"
@@ -2531,41 +5016,70 @@
 				373,
 				312,
 				309
+			],
+			"reads": [
+				"statement.block",
+				"statement.block.async",
+				"statement.block.const",
+				"statement.block.generator",
+				"statement.block.try",
+				"statement.block.unsafe"
 			]
 		},
 		"statement.block.async": {
 			"ids": [
 				310
+			],
+			"reads": [
+				"statement.block.async"
 			]
 		},
 		"statement.block.const": {
 			"ids": [
 				300
+			],
+			"reads": [
+				"statement.block.const"
 			]
 		},
 		"statement.block.generator": {
 			"ids": [
 				311
+			],
+			"reads": [
+				"statement.block.generator"
 			]
 		},
 		"statement.block.try": {
 			"ids": [
 				312
+			],
+			"reads": [
+				"statement.block.try"
 			]
 		},
 		"statement.block.unsafe": {
 			"ids": [
 				309
+			],
+			"reads": [
+				"statement.block.unsafe"
 			]
 		},
 		"statement.break": {
 			"ids": [
 				304
+			],
+			"reads": [
+				"statement.break"
 			]
 		},
 		"statement.continue": {
 			"ids": [
 				305
+			],
+			"reads": [
+				"statement.continue"
 			]
 		},
 		"statement.declaration": {
@@ -2610,6 +5124,159 @@
 				230,
 				234
 			],
+			"reads": [
+				"attribute",
+				"declaration.constant",
+				"declaration.constant.private",
+				"declaration.constant.public",
+				"declaration.constant.public.internal",
+				"declaration.constant.public.restricted",
+				"declaration.extension",
+				"declaration.function",
+				"declaration.function.extern",
+				"declaration.function.extern.private",
+				"declaration.function.extern.public",
+				"declaration.function.extern.public.internal",
+				"declaration.function.extern.public.restricted",
+				"declaration.function.private",
+				"declaration.function.public",
+				"declaration.function.public.internal",
+				"declaration.function.public.restricted",
+				"declaration.function.signature",
+				"declaration.function.signature.extern",
+				"declaration.function.signature.extern.private",
+				"declaration.function.signature.extern.public",
+				"declaration.function.signature.extern.public.internal",
+				"declaration.function.signature.extern.public.restricted",
+				"declaration.function.signature.private",
+				"declaration.function.signature.public",
+				"declaration.function.signature.public.internal",
+				"declaration.function.signature.public.restricted",
+				"declaration.import.package",
+				"declaration.import.package.private",
+				"declaration.import.package.public",
+				"declaration.import.package.public.internal",
+				"declaration.import.package.public.restricted",
+				"declaration.import.specifier",
+				"declaration.macro",
+				"declaration.macro.brace",
+				"declaration.macro.bracket",
+				"declaration.macro.paren",
+				"declaration.member.enum_member",
+				"declaration.member.enum_member.private",
+				"declaration.member.enum_member.public",
+				"declaration.member.enum_member.public.internal",
+				"declaration.member.enum_member.public.restricted",
+				"declaration.member.enum_member.struct",
+				"declaration.member.enum_member.struct.private",
+				"declaration.member.enum_member.struct.public",
+				"declaration.member.enum_member.struct.public.internal",
+				"declaration.member.enum_member.struct.public.restricted",
+				"declaration.member.enum_member.tuple",
+				"declaration.member.enum_member.tuple.private",
+				"declaration.member.enum_member.tuple.public",
+				"declaration.member.enum_member.tuple.public.internal",
+				"declaration.member.enum_member.tuple.public.restricted",
+				"declaration.member.field",
+				"declaration.member.field.private",
+				"declaration.member.field.public",
+				"declaration.member.field.public.internal",
+				"declaration.member.field.public.restricted",
+				"declaration.member.method",
+				"declaration.member.method.extern",
+				"declaration.member.method.extern.private",
+				"declaration.member.method.extern.public",
+				"declaration.member.method.extern.public.internal",
+				"declaration.member.method.extern.public.restricted",
+				"declaration.member.method.private",
+				"declaration.member.method.public",
+				"declaration.member.method.public.internal",
+				"declaration.member.method.public.restricted",
+				"declaration.member.method.signature",
+				"declaration.member.method.signature.extern",
+				"declaration.member.method.signature.extern.private",
+				"declaration.member.method.signature.extern.public",
+				"declaration.member.method.signature.extern.public.internal",
+				"declaration.member.method.signature.extern.public.restricted",
+				"declaration.member.method.signature.private",
+				"declaration.member.method.signature.public",
+				"declaration.member.method.signature.public.internal",
+				"declaration.member.method.signature.public.restricted",
+				"declaration.member.method.signature.static",
+				"declaration.member.method.signature.static.extern",
+				"declaration.member.method.signature.static.extern.private",
+				"declaration.member.method.signature.static.extern.public",
+				"declaration.member.method.signature.static.extern.public.internal",
+				"declaration.member.method.signature.static.extern.public.restricted",
+				"declaration.member.method.signature.static.private",
+				"declaration.member.method.signature.static.public",
+				"declaration.member.method.signature.static.public.internal",
+				"declaration.member.method.signature.static.public.restricted",
+				"declaration.member.method.static",
+				"declaration.member.method.static.extern",
+				"declaration.member.method.static.extern.private",
+				"declaration.member.method.static.extern.public",
+				"declaration.member.method.static.extern.public.internal",
+				"declaration.member.method.static.extern.public.restricted",
+				"declaration.member.method.static.private",
+				"declaration.member.method.static.public",
+				"declaration.member.method.static.public.internal",
+				"declaration.member.method.static.public.restricted",
+				"declaration.module",
+				"declaration.module.foreign",
+				"declaration.module.private",
+				"declaration.module.public",
+				"declaration.module.public.internal",
+				"declaration.module.public.restricted",
+				"declaration.parameter",
+				"declaration.parameter.receiver",
+				"declaration.parameter.variadic",
+				"declaration.type.enum",
+				"declaration.type.enum.private",
+				"declaration.type.enum.public",
+				"declaration.type.enum.public.internal",
+				"declaration.type.enum.public.restricted",
+				"declaration.type.interface.trait",
+				"declaration.type.interface.trait.private",
+				"declaration.type.interface.trait.public",
+				"declaration.type.interface.trait.public.internal",
+				"declaration.type.interface.trait.public.restricted",
+				"declaration.type.struct",
+				"declaration.type.struct.private",
+				"declaration.type.struct.public",
+				"declaration.type.struct.public.internal",
+				"declaration.type.struct.public.restricted",
+				"declaration.type.struct.tuple",
+				"declaration.type.struct.tuple.private",
+				"declaration.type.struct.tuple.public",
+				"declaration.type.struct.tuple.public.internal",
+				"declaration.type.struct.tuple.public.restricted",
+				"declaration.type.struct.unit",
+				"declaration.type.struct.unit.private",
+				"declaration.type.struct.unit.public",
+				"declaration.type.struct.unit.public.internal",
+				"declaration.type.struct.unit.public.restricted",
+				"declaration.type.type_alias",
+				"declaration.type.type_alias.associated",
+				"declaration.type.type_alias.private",
+				"declaration.type.type_alias.public",
+				"declaration.type.type_alias.public.internal",
+				"declaration.type.type_alias.public.restricted",
+				"declaration.type.union",
+				"declaration.type.union.private",
+				"declaration.type.union.public",
+				"declaration.type.union.public.internal",
+				"declaration.type.union.public.restricted",
+				"declaration.type_parameter",
+				"declaration.type_parameter.lifetime",
+				"declaration.type_parameter.value",
+				"declaration.variable",
+				"declaration.variable.private",
+				"declaration.variable.public",
+				"declaration.variable.public.internal",
+				"declaration.variable.public.restricted",
+				"expression.call.macro"
+			],
 			"namespace": true,
 			"targets": [
 				"attribute",
@@ -2622,6 +5289,9 @@
 		"statement.empty": {
 			"ids": [
 				181
+			],
+			"reads": [
+				"statement.empty"
 			]
 		},
 		"statement.expression": {
@@ -2703,6 +5373,103 @@
 				297,
 				275
 			],
+			"reads": [
+				"expression.assignment",
+				"expression.assignment.compound",
+				"expression.assignment.compound.add",
+				"expression.assignment.compound.bitwise_and",
+				"expression.assignment.compound.bitwise_or",
+				"expression.assignment.compound.bitwise_xor",
+				"expression.assignment.compound.divide",
+				"expression.assignment.compound.modulo",
+				"expression.assignment.compound.multiply",
+				"expression.assignment.compound.shift_left",
+				"expression.assignment.compound.shift_right",
+				"expression.assignment.compound.subtract",
+				"expression.await",
+				"expression.binary",
+				"expression.binary.arithmetic.add",
+				"expression.binary.arithmetic.divide",
+				"expression.binary.arithmetic.modulo",
+				"expression.binary.arithmetic.multiply",
+				"expression.binary.arithmetic.subtract",
+				"expression.binary.bitwise.and",
+				"expression.binary.bitwise.or",
+				"expression.binary.bitwise.xor",
+				"expression.binary.comparison.equal",
+				"expression.binary.comparison.greater",
+				"expression.binary.comparison.greater_equal",
+				"expression.binary.comparison.less",
+				"expression.binary.comparison.less_equal",
+				"expression.binary.comparison.not_equal",
+				"expression.binary.logical.and",
+				"expression.binary.logical.or",
+				"expression.binary.shift.left",
+				"expression.binary.shift.right",
+				"expression.call",
+				"expression.call.macro",
+				"expression.call.member",
+				"expression.call.qualified",
+				"expression.cast.conversion",
+				"expression.collection.list",
+				"expression.collection.list.repeat",
+				"expression.collection.struct",
+				"expression.collection.tuple",
+				"expression.instantiation",
+				"expression.lambda",
+				"expression.member",
+				"expression.parenthesized",
+				"expression.propagate",
+				"expression.range",
+				"expression.range.exclusive",
+				"expression.range.inclusive",
+				"expression.range.inclusive.legacy",
+				"expression.reference",
+				"expression.subscript",
+				"expression.unary",
+				"expression.unary.deref",
+				"expression.unary.negation",
+				"expression.unary.not",
+				"expression.unit",
+				"expression.yield",
+				"identifier",
+				"identifier.label",
+				"identifier.lifetime",
+				"identifier.qualified",
+				"identifier.receiver",
+				"literal.boolean",
+				"literal.boolean.false",
+				"literal.boolean.true",
+				"literal.character",
+				"literal.number.float",
+				"literal.number.integer",
+				"literal.number.integer.binary",
+				"literal.number.integer.hex",
+				"literal.number.integer.octal",
+				"literal.number.negative",
+				"literal.string",
+				"literal.string.bytes",
+				"literal.string.bytes.raw",
+				"literal.string.c",
+				"literal.string.c.raw",
+				"literal.string.escape",
+				"literal.string.raw",
+				"literal.string.text",
+				"statement.block",
+				"statement.block.async",
+				"statement.block.const",
+				"statement.block.generator",
+				"statement.block.try",
+				"statement.block.unsafe",
+				"statement.break",
+				"statement.continue",
+				"statement.if",
+				"statement.loop",
+				"statement.loop.for_each",
+				"statement.loop.while",
+				"statement.match",
+				"statement.return"
+			],
 			"namespace": true,
 			"targets": [
 				"expression",
@@ -2720,31 +5487,55 @@
 		"statement.if": {
 			"ids": [
 				287
+			],
+			"reads": [
+				"statement.if"
 			]
 		},
 		"statement.import": {
 			"ids": [
 				226
+			],
+			"reads": [
+				"statement.import",
+				"statement.import.private",
+				"statement.import.public",
+				"statement.import.public.internal",
+				"statement.import.public.restricted"
 			]
 		},
 		"statement.import.private": {
 			"ids": [
 				226
+			],
+			"reads": [
+				"statement.import.private"
 			]
 		},
 		"statement.import.public": {
 			"ids": [
 				226
+			],
+			"reads": [
+				"statement.import.public",
+				"statement.import.public.internal",
+				"statement.import.public.restricted"
 			]
 		},
 		"statement.import.public.internal": {
 			"ids": [
 				226
+			],
+			"reads": [
+				"statement.import.public.internal"
 			]
 		},
 		"statement.import.public.restricted": {
 			"ids": [
 				226
+			],
+			"reads": [
+				"statement.import.public.restricted"
 			]
 		},
 		"statement.loop": {
@@ -2752,26 +5543,43 @@
 				299,
 				298,
 				297
+			],
+			"reads": [
+				"statement.loop",
+				"statement.loop.for_each",
+				"statement.loop.while"
 			]
 		},
 		"statement.loop.for_each": {
 			"ids": [
 				299
+			],
+			"reads": [
+				"statement.loop.for_each"
 			]
 		},
 		"statement.loop.while": {
 			"ids": [
 				297
+			],
+			"reads": [
+				"statement.loop.while"
 			]
 		},
 		"statement.match": {
 			"ids": [
 				292
+			],
+			"reads": [
+				"statement.match"
 			]
 		},
 		"statement.return": {
 			"ids": [
 				274
+			],
+			"reads": [
+				"statement.return"
 			]
 		},
 		"type": {
@@ -2845,6 +5653,60 @@
 				244,
 				72
 			],
+			"reads": [
+				"identifier",
+				"identifier.label",
+				"identifier.lifetime",
+				"identifier.qualified",
+				"identifier.receiver",
+				"literal.boolean",
+				"literal.boolean.false",
+				"literal.boolean.true",
+				"literal.character",
+				"literal.number.float",
+				"literal.number.integer",
+				"literal.number.integer.binary",
+				"literal.number.integer.hex",
+				"literal.number.integer.octal",
+				"literal.number.negative",
+				"literal.string",
+				"literal.string.bytes",
+				"literal.string.bytes.raw",
+				"literal.string.c",
+				"literal.string.c.raw",
+				"literal.string.escape",
+				"literal.string.raw",
+				"literal.string.text",
+				"type.abstract",
+				"type.dynamic",
+				"type.dynamic.bare",
+				"type.expression.call.macro",
+				"type.expression.collection.list",
+				"type.expression.collection.list.sized",
+				"type.expression.collection.tuple",
+				"type.expression.function",
+				"type.expression.function.extern",
+				"type.expression.instantiation",
+				"type.expression.instantiation.turbofish",
+				"type.expression.member",
+				"type.expression.parenthesized",
+				"type.expression.reference",
+				"type.expression.reference.raw",
+				"type.expression.unit",
+				"type.primitive",
+				"type.primitive.boolean",
+				"type.primitive.character",
+				"type.primitive.floating.float32",
+				"type.primitive.floating.float64",
+				"type.primitive.integral.int128",
+				"type.primitive.integral.int16",
+				"type.primitive.integral.int32",
+				"type.primitive.integral.int64",
+				"type.primitive.integral.int8",
+				"type.primitive.integral.size",
+				"type.primitive.never",
+				"type.primitive.string"
+			],
 			"targets": [
 				"identifier",
 				"literal"
@@ -2853,17 +5715,27 @@
 		"type.abstract": {
 			"ids": [
 				255
+			],
+			"reads": [
+				"type.abstract"
 			]
 		},
 		"type.dynamic": {
 			"ids": [
 				248,
 				256
+			],
+			"reads": [
+				"type.dynamic",
+				"type.dynamic.bare"
 			]
 		},
 		"type.dynamic.bare": {
 			"ids": [
 				248
+			],
+			"reads": [
+				"type.dynamic.bare"
 			]
 		},
 		"type.expression": {
@@ -2883,17 +5755,38 @@
 				367,
 				243,
 				244
+			],
+			"reads": [
+				"type.expression.call.macro",
+				"type.expression.collection.list",
+				"type.expression.collection.list.sized",
+				"type.expression.collection.tuple",
+				"type.expression.function",
+				"type.expression.function.extern",
+				"type.expression.instantiation",
+				"type.expression.instantiation.turbofish",
+				"type.expression.member",
+				"type.expression.parenthesized",
+				"type.expression.reference",
+				"type.expression.reference.raw",
+				"type.expression.unit"
 			]
 		},
 		"type.expression.call": {
 			"ids": [
 				501
 			],
+			"reads": [
+				"type.expression.call.macro"
+			],
 			"namespace": true
 		},
 		"type.expression.call.macro": {
 			"ids": [
 				501
+			],
+			"reads": [
+				"type.expression.call.macro"
 			]
 		},
 		"type.expression.collection": {
@@ -2902,55 +5795,90 @@
 				367,
 				243
 			],
+			"reads": [
+				"type.expression.collection.list",
+				"type.expression.collection.list.sized",
+				"type.expression.collection.tuple"
+			],
 			"namespace": true
 		},
 		"type.expression.collection.list": {
 			"ids": [
 				241,
 				367
+			],
+			"reads": [
+				"type.expression.collection.list",
+				"type.expression.collection.list.sized"
 			]
 		},
 		"type.expression.collection.list.sized": {
 			"ids": [
 				241
+			],
+			"reads": [
+				"type.expression.collection.list.sized"
 			]
 		},
 		"type.expression.collection.tuple": {
 			"ids": [
 				243
+			],
+			"reads": [
+				"type.expression.collection.tuple"
 			]
 		},
 		"type.expression.function": {
 			"ids": [
 				393,
 				392
+			],
+			"reads": [
+				"type.expression.function",
+				"type.expression.function.extern"
 			]
 		},
 		"type.expression.function.extern": {
 			"ids": [
 				393
+			],
+			"reads": [
+				"type.expression.function.extern"
 			]
 		},
 		"type.expression.instantiation": {
 			"ids": [
 				246,
 				247
+			],
+			"reads": [
+				"type.expression.instantiation",
+				"type.expression.instantiation.turbofish"
 			]
 		},
 		"type.expression.instantiation.turbofish": {
 			"ids": [
 				247
+			],
+			"reads": [
+				"type.expression.instantiation.turbofish"
 			]
 		},
 		"type.expression.member": {
 			"ids": [
 				239
+			],
+			"reads": [
+				"type.expression.member"
 			]
 		},
 		"type.expression.parenthesized": {
 			"ids": [
 				437,
 				365
+			],
+			"reads": [
+				"type.expression.parenthesized"
 			]
 		},
 		"type.expression.reference": {
@@ -2958,17 +5886,27 @@
 				398,
 				399,
 				252
+			],
+			"reads": [
+				"type.expression.reference",
+				"type.expression.reference.raw"
 			]
 		},
 		"type.expression.reference.raw": {
 			"ids": [
 				398,
 				399
+			],
+			"reads": [
+				"type.expression.reference.raw"
 			]
 		},
 		"type.expression.unit": {
 			"ids": [
 				244
+			],
+			"reads": [
+				"type.expression.unit"
 			]
 		},
 		"type.identifier": {
@@ -2983,6 +5921,13 @@
 				128,
 				503,
 				129
+			],
+			"reads": [
+				"identifier",
+				"identifier.label",
+				"identifier.lifetime",
+				"identifier.qualified",
+				"identifier.receiver"
 			],
 			"namespace": true,
 			"targets": [
@@ -3014,6 +5959,26 @@
 				332,
 				118
 			],
+			"reads": [
+				"literal.boolean",
+				"literal.boolean.false",
+				"literal.boolean.true",
+				"literal.character",
+				"literal.number.float",
+				"literal.number.integer",
+				"literal.number.integer.binary",
+				"literal.number.integer.hex",
+				"literal.number.integer.octal",
+				"literal.number.negative",
+				"literal.string",
+				"literal.string.bytes",
+				"literal.string.bytes.raw",
+				"literal.string.c",
+				"literal.string.c.raw",
+				"literal.string.escape",
+				"literal.string.raw",
+				"literal.string.text"
+			],
 			"namespace": true,
 			"targets": [
 				"literal"
@@ -3039,32 +6004,63 @@
 				67,
 				61,
 				72
+			],
+			"reads": [
+				"type.primitive",
+				"type.primitive.boolean",
+				"type.primitive.character",
+				"type.primitive.floating.float32",
+				"type.primitive.floating.float64",
+				"type.primitive.integral.int128",
+				"type.primitive.integral.int16",
+				"type.primitive.integral.int32",
+				"type.primitive.integral.int64",
+				"type.primitive.integral.int8",
+				"type.primitive.integral.size",
+				"type.primitive.never",
+				"type.primitive.string"
 			]
 		},
 		"type.primitive.boolean": {
 			"ids": [
 				75
+			],
+			"reads": [
+				"type.primitive.boolean"
 			]
 		},
 		"type.primitive.character": {
 			"ids": [
 				77
+			],
+			"reads": [
+				"type.primitive.character"
 			]
 		},
 		"type.primitive.floating": {
 			"ids": [
 				73,
 				74
+			],
+			"reads": [
+				"type.primitive.floating.float32",
+				"type.primitive.floating.float64"
 			]
 		},
 		"type.primitive.floating.float32": {
 			"ids": [
 				73
+			],
+			"reads": [
+				"type.primitive.floating.float32"
 			]
 		},
 		"type.primitive.floating.float64": {
 			"ids": [
 				74
+			],
+			"reads": [
+				"type.primitive.floating.float64"
 			]
 		},
 		"type.primitive.integral": {
@@ -3081,52 +6077,84 @@
 				67,
 				61,
 				72
+			],
+			"reads": [
+				"type.primitive.integral.int128",
+				"type.primitive.integral.int16",
+				"type.primitive.integral.int32",
+				"type.primitive.integral.int64",
+				"type.primitive.integral.int8",
+				"type.primitive.integral.size"
 			]
 		},
 		"type.primitive.integral.int128": {
 			"ids": [
 				70,
 				69
+			],
+			"reads": [
+				"type.primitive.integral.int128"
 			]
 		},
 		"type.primitive.integral.int16": {
 			"ids": [
 				64,
 				63
+			],
+			"reads": [
+				"type.primitive.integral.int16"
 			]
 		},
 		"type.primitive.integral.int32": {
 			"ids": [
 				66,
 				65
+			],
+			"reads": [
+				"type.primitive.integral.int32"
 			]
 		},
 		"type.primitive.integral.int64": {
 			"ids": [
 				68,
 				67
+			],
+			"reads": [
+				"type.primitive.integral.int64"
 			]
 		},
 		"type.primitive.integral.int8": {
 			"ids": [
 				62,
 				61
+			],
+			"reads": [
+				"type.primitive.integral.int8"
 			]
 		},
 		"type.primitive.integral.size": {
 			"ids": [
 				71,
 				72
+			],
+			"reads": [
+				"type.primitive.integral.size"
 			]
 		},
 		"type.primitive.never": {
 			"ids": [
 				254
+			],
+			"reads": [
+				"type.primitive.never"
 			]
 		},
 		"type.primitive.string": {
 			"ids": [
 				76
+			],
+			"reads": [
+				"type.primitive.string"
 			]
 		}
 	},

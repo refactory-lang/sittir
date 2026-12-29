@@ -45,9 +45,10 @@ export type {
 	PortableCarry,
 	PortableModules,
 	PortableGuard,
+	PortableSurfaceGuards,
 	PortableKind,
 	PortableNamespace,
-	PortableSurface
+	PortableTypes
 } from './portable.ts';
 export type { PortableDecimalParts, StepAnchor } from './query-plan.ts';
 import type { Admit, ListItems, NodeMarker, WithRefusedWords } from './node-surface.ts';
@@ -1650,8 +1651,9 @@ export type {
 	FacetOf,
 	EngineIdentity,
 	CreateEngineOptions,
-	PortableEngine,
-	PortableEngineOptions,
+	PortableSurface,
+	PortableSurfaceOptions,
+	WithFeatures,
 	PortableLanguage,
 	PortableLanguageAPI,
 	EngineOptions,

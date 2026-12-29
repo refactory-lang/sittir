@@ -58,8 +58,8 @@ const SCM = [
 describe('portableReadTable', () => {
 	it("holds each path's kind ids, and each kind's entries in read order with placements nearest first", async () => {
 		const { paths, entries } = await table(SCM);
-		expect(paths['expression']).toEqual({ ids: [IDS.assign, IDS.binary, IDS.call] });
-		expect(paths['expression.call.nested']).toEqual({ ids: [IDS.call] });
+		expect(paths['expression']).toEqual({ ids: [IDS.assign, IDS.binary, IDS.call], reads: ['expression.assignment.add', 'expression.binary', 'expression.binary.add', 'expression.call', 'expression.call.nested'] });
+		expect(paths['expression.call.nested']).toEqual({ ids: [IDS.call], reads: ['expression.call.nested'] });
 		expect(entries[IDS.binary]).toEqual([
 			{ path: 'expression.binary.add', within: [], test: [{ up: 0, via: [], plan: { op: 'eq', text: '+', slots: { [IDS.binary]: 0 } } }], refines: ['expression.binary'] },
 			{ path: 'expression.binary', within: [], test: [] }
@@ -82,7 +82,7 @@ describe('portableReadTable', () => {
 			}), {})
 		});
 		const { paths, entries } = await table('(call) @literal.string.raw', { routes, root: namespaceTree(routes.readEntries), namespaces: new Set(['literal.string']), typeOf: () => IDS.call });
-		expect(paths['literal.string']).toEqual({ ids: [IDS.call], namespace: true });
+		expect(paths['literal.string']).toEqual({ ids: [IDS.call], reads: ['literal.string.raw'], namespace: true });
 		expect(entries).toEqual({ [IDS.call]: [{ path: 'literal.string.raw', within: [], test: [] }] });
 	});
 

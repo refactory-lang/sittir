@@ -24,6 +24,7 @@ export const PORTABLE_IS_FILE = 'portable/is.ts';
 export const PORTABLE_QUERY_FILE = 'portable/query.ts';
 
 export const PORTABLE_PROJECT_FILE = 'portable/project.ts';
+export const PORTABLE_STRUCTURES_FILE = 'portable/structures.ts';
 
 export const PORTABLE_MAP_FILE = 'portable/map.ts';
 

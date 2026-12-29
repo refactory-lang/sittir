@@ -13530,7 +13530,15 @@ What a grammar's guards module (`portable/is.ts`) is emitted from: its paths, an
 
 ### `packages/codegen/src/emitters/inputs/portable-is.ts::GuardedPath`
 
-One path a guard is written for: the kinds that decide it, those of which only some nodes read there, and, where there are any of those, the name of its test, which the guards module declares and the query module imports. `texts` are the texts a claim reads there, which no kind spells (`guarded-paths.ts::textsClaimedAt`).
+One path a guard is written for: the kinds that decide it, those of which only some nodes read there, and, where there are any of those, the name of its test, which the guards module declares and the query module imports. `texts` are the texts a claim reads there, which no kind spells (`guarded-paths.ts::textsClaimedAt`). `structure` is how the structures module tests a structure's `$path` there (`composedReads`); it is absent where the path holds only itself.
+
+### `packages/codegen/src/emitters/inputs/portable-structures.ts::PortableStructuresEmitInput`
+
+What a grammar's structures module (`portable/structures.ts`) is emitted from: its guarded paths, of which it reads each path and how its structures are tested.
+
+### `packages/codegen/src/emitters/pinned/portable-structures.ts::emitPortableStructures`
+
+Writes a grammar's structures module through the pinned builders: `portableStructures(is)`, the guards of the portable surface, which is the language's guard at each path wrapped so that it also holds for a structure read as that path (`structureGuard`). A path's test lists the `$path`s of its own and calls the tests of the paths under it that it holds whole, so each listed `$path` is written once down a branch; paths that list and call the same share one function. It is a module of its own so that only a program that makes a portable surface loads it.
 
 ### `packages/codegen/src/emitters/inputs/portable-is.ts::GuardedKind`
 

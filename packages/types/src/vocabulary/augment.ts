@@ -3,6 +3,7 @@ import type { GrammarMap, Text } from './map.ts';
 import type * as gate from './utils.ts';
 import type * as V from './index.ts';
 import type * as features from './features/index.ts';
+import type { AliasAt, PathAt, SpaceAt, TreeMode } from './contract.ts';
 import type * as abstractAccessors from './features/methods/accessors/abstract-accessors/index.ts';
 import type * as abstractClasses from './features/methods/classes/abstract-classes/index.ts';
 import type * as abstractFields from './features/methods/classes/abstract-classes/abstract-fields/index.ts';
@@ -29361,5 +29362,6994 @@ declare module './utils.ts' {
 		readonly 'type.primitive.integral.int64': { readonly unsigned: object };
 		readonly 'type.primitive.integral.int8': { readonly unsigned: object };
 		readonly 'type.primitive.integral.size': { readonly unsigned: object };
+	}
+}
+
+declare module './contract.ts' {
+	interface FeatureOf {
+		readonly 'abstract-accessors': features.AbstractAccessors;
+		readonly 'abstract-classes': features.AbstractClasses;
+		readonly 'abstract-fields': features.AbstractFields;
+		readonly 'accessor-annotations': features.AccessorAnnotations;
+		readonly 'accessor-overrides': features.AccessorOverrides;
+		readonly 'accessor-signatures': features.AccessorSignatures;
+		readonly accessors: features.Accessors;
+		readonly 'algebraic-data-types': features.AlgebraicDataTypes;
+		readonly 'ambient-declarations': features.AmbientDeclarations;
+		readonly annotated: features.Annotated;
+		readonly 'annotated-constants': features.AnnotatedConstants;
+		readonly 'annotated-function-expressions': features.AnnotatedFunctionExpressions;
+		readonly 'annotated-lambdas': features.AnnotatedLambdas;
+		readonly 'arbitrary-precision-integers': features.ArbitraryPrecisionIntegers;
+		readonly arguments: features.Arguments;
+		readonly 'array-creation-expressions': features.ArrayCreationExpressions;
+		readonly 'array-dimensions': features.ArrayDimensions;
+		readonly assertions: features.Assertions;
+		readonly 'associated-types': features.AssociatedTypes;
+		readonly 'async-await': features.AsyncAwait;
+		readonly 'async-blocks': features.AsyncBlocks;
+		readonly 'async-contexts': features.AsyncContexts;
+		readonly 'async-function-expressions': features.AsyncFunctionExpressions;
+		readonly 'async-function-signatures': features.AsyncFunctionSignatures;
+		readonly 'async-iteration': features.AsyncIteration;
+		readonly 'async-lambdas': features.AsyncLambdas;
+		readonly 'async-resources': features.AsyncResources;
+		readonly asynchronous: features.Asynchronous;
+		readonly 'attribute-arguments': features.AttributeArguments;
+		readonly 'attribute-targets': features.AttributeTargets;
+		readonly 'attributed-types': features.AttributedTypes;
+		readonly attributes: features.Attributes;
+		readonly 'auto-accessors': features.AutoAccessors;
+		readonly 'bare-new-expressions': features.BareNewExpressions;
+		readonly 'bare-trait-objects': features.BareTraitObjects;
+		readonly 'bare-tuples': features.BareTuples;
+		readonly 'base-lists': features.BaseLists;
+		readonly 'big-integer-radixes': features.BigIntegerRadixes;
+		readonly 'block-comments': features.BlockComments;
+		readonly 'bottom-types': features.BottomTypes;
+		readonly 'bound-clauses': features.BoundClauses;
+		readonly 'bounded-quantification': features.BoundedQuantification;
+		readonly 'byte-strings': features.ByteStrings;
+		readonly 'c-family-unary-operators': features.CFamilyUnaryOperators;
+		readonly 'c-like': features.CLike;
+		readonly 'c-strings': features.CStrings;
+		readonly characters: features.Characters;
+		readonly 'checked-arithmetic': features.CheckedArithmetic;
+		readonly 'class-attributes': features.ClassAttributes;
+		readonly 'class-literals': features.ClassLiterals;
+		readonly 'class-visibility': features.ClassVisibility;
+		readonly 'class-where-clauses': features.ClassWhereClauses;
+		readonly classes: features.Classes;
+		readonly 'coalescing-assignment': features.CoalescingAssignment;
+		readonly 'coercive-equality': features.CoerciveEquality;
+		readonly 'compile-time-evaluation': features.CompileTimeEvaluation;
+		readonly 'complex-numbers': features.ComplexNumbers;
+		readonly 'composite-literals': features.CompositeLiterals;
+		readonly 'comprehension-clauses': features.ComprehensionClauses;
+		readonly comprehensions: features.Comprehensions;
+		readonly 'computed-keys': features.ComputedKeys;
+		readonly 'conditional-casts': features.ConditionalCasts;
+		readonly 'conditional-expressions': features.ConditionalExpressions;
+		readonly 'const-generics': features.ConstGenerics;
+		readonly 'constant-attributes': features.ConstantAttributes;
+		readonly 'constant-bindings': features.ConstantBindings;
+		readonly 'constant-declarator-lists': features.ConstantDeclaratorLists;
+		readonly 'constant-parameters': features.ConstantParameters;
+		readonly constants: features.Constants;
+		readonly 'constrained-type-parameters': features.ConstrainedTypeParameters;
+		readonly 'constructor-initializers': features.ConstructorInitializers;
+		readonly 'constructor-names': features.ConstructorNames;
+		readonly 'constructor-patterns': features.ConstructorPatterns;
+		readonly 'constructor-signatures': features.ConstructorSignatures;
+		readonly 'conversion-expressions': features.ConversionExpressions;
+		readonly coroutines: features.Coroutines;
+		readonly 'counted-loop-lists': features.CountedLoopLists;
+		readonly 'counted-loops': features.CountedLoops;
+		readonly 'csharp-declarations': features.CsharpDeclarations;
+		readonly 'csharp-expressions': features.CsharpExpressions;
+		readonly 'csharp-patterns': features.CsharpPatterns;
+		readonly 'csharp-statements': features.CsharpStatements;
+		readonly 'csharp-types': features.CsharpTypes;
+		readonly 'debugger-statements': features.DebuggerStatements;
+		readonly 'declaration-patterns': features.DeclarationPatterns;
+		readonly 'declarator-lists': features.DeclaratorLists;
+		readonly decorators: features.Decorators;
+		readonly 'default-arguments': features.DefaultArguments;
+		readonly 'deferred-execution': features.DeferredExecution;
+		readonly 'definite-assignments': features.DefiniteAssignments;
+		readonly destructors: features.Destructors;
+		readonly destructuring: features.Destructuring;
+		readonly 'disposable-declarations': features.DisposableDeclarations;
+		readonly 'doc-comments': features.DocComments;
+		readonly 'dynamic-scope': features.DynamicScope;
+		readonly elisions: features.Elisions;
+		readonly 'ellipsis-literal': features.EllipsisLiteral;
+		readonly encapsulation: features.Encapsulation;
+		readonly 'enum-conformance': features.EnumConformance;
+		readonly 'enum-member-attributes': features.EnumMemberAttributes;
+		readonly 'enum-underlying-types': features.EnumUnderlyingTypes;
+		readonly enumerations: features.Enumerations;
+		readonly 'error-propagation': features.ErrorPropagation;
+		readonly events: features.Events;
+		readonly 'exception-filters': features.ExceptionFilters;
+		readonly 'exception-specifications': features.ExceptionSpecifications;
+		readonly exceptions: features.Exceptions;
+		readonly 'exec-statements': features.ExecStatements;
+		readonly 'executable-class-bodies': features.ExecutableClassBodies;
+		readonly 'explicit-fallthrough': features.ExplicitFallthrough;
+		readonly 'explicit-interface-implementations': features.ExplicitInterfaceImplementations;
+		readonly 'explicit-overrides': features.ExplicitOverrides;
+		readonly 'explicit-receivers': features.ExplicitReceivers;
+		readonly 'exponentiation-and-membership': features.ExponentiationAndMembership;
+		readonly 'expression-bodied-members': features.ExpressionBodiedMembers;
+		readonly 'external-modules': features.ExternalModules;
+		readonly 'field-attributes': features.FieldAttributes;
+		readonly 'field-declarator-lists': features.FieldDeclaratorLists;
+		readonly 'field-encapsulation': features.FieldEncapsulation;
+		readonly 'field-signatures': features.FieldSignatures;
+		readonly 'fields-and-modifiers': features.FieldsAndModifiers;
+		readonly 'file-attributes': features.FileAttributes;
+		readonly 'file-visibility': features.FileVisibility;
+		readonly 'final-classes': features.FinalClasses;
+		readonly 'for-each-targets': features.ForEachTargets;
+		readonly 'foreign-function-interface': features.ForeignFunctionInterface;
+		readonly 'foreign-functions': features.ForeignFunctions;
+		readonly 'foreign-modules': features.ForeignModules;
+		readonly 'format-specifiers': features.FormatSpecifiers;
+		readonly 'format-strings': features.FormatStrings;
+		readonly 'from-imports': features.FromImports;
+		readonly 'function-attributes': features.FunctionAttributes;
+		readonly 'function-expression-parameters': features.FunctionExpressionParameters;
+		readonly 'function-expressions': features.FunctionExpressions;
+		readonly 'function-pointer-types': features.FunctionPointerTypes;
+		readonly 'function-receivers': features.FunctionReceivers;
+		readonly 'function-return-types': features.FunctionReturnTypes;
+		readonly 'function-signatures': features.FunctionSignatures;
+		readonly 'function-types': features.FunctionTypes;
+		readonly 'generator-blocks': features.GeneratorBlocks;
+		readonly 'generator-functions': features.GeneratorFunctions;
+		readonly generators: features.Generators;
+		readonly generic: features.Generic;
+		readonly 'generic-calls': features.GenericCalls;
+		readonly 'generic-classes': features.GenericClasses;
+		readonly 'generic-constructors': features.GenericConstructors;
+		readonly 'generic-expressions': features.GenericExpressions;
+		readonly 'generic-function-types': features.GenericFunctionTypes;
+		readonly 'generic-functions': features.GenericFunctions;
+		readonly 'generic-items': features.GenericItems;
+		readonly 'generic-lambdas': features.GenericLambdas;
+		readonly 'generic-signatures': features.GenericSignatures;
+		readonly 'generic-type-aliases': features.GenericTypeAliases;
+		readonly 'go-declarations': features.GoDeclarations;
+		readonly 'go-expressions': features.GoExpressions;
+		readonly 'go-statements': features.GoStatements;
+		readonly 'go-types': features.GoTypes;
+		readonly 'goto-statements': features.GotoStatements;
+		readonly 'hexadecimal-floats': features.HexadecimalFloats;
+		readonly 'higher-rank-polymorphism': features.HigherRankPolymorphism;
+		readonly 'html-comments': features.HtmlComments;
+		readonly 'identity-comparison': features.IdentityComparison;
+		readonly 'if-alternative': features.IfAlternative;
+		readonly 'imaginary-integer-radixes': features.ImaginaryIntegerRadixes;
+		readonly 'implicit-concatenation': features.ImplicitConcatenation;
+		readonly 'import-aliases': features.ImportAliases;
+		readonly 'import-bindings': features.ImportBindings;
+		readonly 'import-lists': features.ImportLists;
+		readonly 'import-paths': features.ImportPaths;
+		readonly 'import-trees': features.ImportTrees;
+		readonly 'inclusive-ranges': features.InclusiveRanges;
+		readonly 'increment-decrement': features.IncrementDecrement;
+		readonly indexers: features.Indexers;
+		readonly 'inferred-construction': features.InferredConstruction;
+		readonly 'inferred-types': features.InferredTypes;
+		readonly 'inner-doc-comments': features.InnerDocComments;
+		readonly 'instantiation-expressions': features.InstantiationExpressions;
+		readonly 'interface-conformance': features.InterfaceConformance;
+		readonly 'interface-extends': features.InterfaceExtends;
+		readonly 'interface-visibility': features.InterfaceVisibility;
+		readonly interfaces: features.Interfaces;
+		readonly 'internal-visibility': features.InternalVisibility;
+		readonly 'interpolated-strings': features.InterpolatedStrings;
+		readonly 'intersection-types': features.IntersectionTypes;
+		readonly 'intersection-visibility': features.IntersectionVisibility;
+		readonly 'item-where-clauses': features.ItemWhereClauses;
+		readonly 'java-declarations': features.JavaDeclarations;
+		readonly 'java-expressions': features.JavaExpressions;
+		readonly 'java-modules': features.JavaModules;
+		readonly 'java-patterns': features.JavaPatterns;
+		readonly 'java-statements': features.JavaStatements;
+		readonly 'javascript-bindings': features.JavaScriptBindings;
+		readonly 'javascript-classes': features.JavaScriptClasses;
+		readonly 'javascript-expressions': features.JavaScriptExpressions;
+		readonly 'javascript-modules': features.JavaScriptModules;
+		readonly 'javascript-operators': features.JavaScriptOperators;
+		readonly 'javascript-statements': features.JavaScriptStatements;
+		readonly 'key-value-pairs': features.KeyValuePairs;
+		readonly 'key-value-patterns': features.KeyValuePatterns;
+		readonly 'labeled-control-flow': features.LabeledControlFlow;
+		readonly 'labeled-statements': features.LabeledStatements;
+		readonly 'lazy-imports': features.LazyImports;
+		readonly 'leading-point-floats': features.LeadingPointFloats;
+		readonly 'let-patterns': features.LetPatterns;
+		readonly lifetimes: features.Lifetimes;
+		readonly 'line-doc-comments': features.LineDocComments;
+		readonly 'literal-facets': features.LiteralFacets;
+		readonly 'literal-suffixes': features.LiteralSuffixes;
+		readonly 'lock-statements': features.LockStatements;
+		readonly 'loop-labels': features.LoopLabels;
+		readonly 'manifest-typing': features.ManifestTyping;
+		readonly 'map-literals': features.MapLiterals;
+		readonly 'map-types': features.MapTypes;
+		readonly 'mapped-types': features.MappedTypes;
+		readonly 'mapping-patterns': features.MappingPatterns;
+		readonly 'match-expressions': features.MatchExpressions;
+		readonly 'member-overrides': features.MemberOverrides;
+		readonly 'member-references': features.MemberReferences;
+		readonly 'method-return-types': features.MethodReturnTypes;
+		readonly 'method-signatures': features.MethodSignatures;
+		readonly methods: features.Methods;
+		readonly 'module-declarations': features.ModuleDeclarations;
+		readonly 'module-visibility': features.ModuleVisibility;
+		readonly modules: features.Modules;
+		readonly 'multiline-byte-strings': features.MultilineByteStrings;
+		readonly 'multiline-strings': features.MultilineStrings;
+		readonly 'multiway-branch': features.MultiwayBranch;
+		readonly 'named-accessors': features.NamedAccessors;
+		readonly 'named-arguments': features.NamedArguments;
+		readonly 'named-imports': features.NamedImports;
+		readonly 'named-tuple-members': features.NamedTupleMembers;
+		readonly 'namespace-imports': features.NamespaceImports;
+		readonly 'nested-types': features.NestedTypes;
+		readonly 'new-expressions': features.NewExpressions;
+		readonly 'non-null-assertions': features.NonNullAssertions;
+		readonly 'nullable-types': features.NullableTypes;
+		readonly 'nullish-coalescing': features.NullishCoalescing;
+		readonly 'object-initializers': features.ObjectInitializers;
+		readonly 'object-literals': features.ObjectLiterals;
+		readonly 'object-oriented': features.ObjectOriented;
+		readonly 'object-patterns': features.ObjectPatterns;
+		readonly 'object-types': features.ObjectTypes;
+		readonly 'octal-suffixes': features.OctalSuffixes;
+		readonly 'open-modules': features.OpenModules;
+		readonly 'open-type-extension': features.OpenTypeExtension;
+		readonly 'operator-overloading': features.OperatorOverloading;
+		readonly 'optional-calls': features.OptionalCalls;
+		readonly 'optional-chaining': features.OptionalChaining;
+		readonly 'optional-members': features.OptionalMembers;
+		readonly overloading: features.Overloading;
+		readonly 'package-clauses': features.PackageClauses;
+		readonly 'param-specs': features.ParamSpecs;
+		readonly 'parametric-polymorphism': features.ParametricPolymorphism;
+		readonly 'parenthesized-types': features.ParenthesizedTypes;
+		readonly 'path-aliases': features.PathAliases;
+		readonly 'pattern-cases': features.PatternCases;
+		readonly 'pattern-declarations': features.PatternDeclarations;
+		readonly 'pattern-matching': features.PatternMatching;
+		readonly 'pattern-variables': features.PatternVariables;
+		readonly 'pointer-member-access': features.PointerMemberAccess;
+		readonly 'post-test-loops': features.PostTestLoops;
+		readonly 'primary-constructors': features.PrimaryConstructors;
+		readonly 'primitive-character-types': features.PrimitiveCharacterTypes;
+		readonly 'primitive-integer-types': features.PrimitiveIntegerTypes;
+		readonly 'primitive-object-types': features.PrimitiveObjectTypes;
+		readonly 'primitive-pointer-sized-integer-types': features.PrimitivePointerSizedIntegerTypes;
+		readonly 'primitive-sized-number-types': features.PrimitiveSizedNumberTypes;
+		readonly 'primitive-string-types': features.PrimitiveStringTypes;
+		readonly 'primitive-types': features.PrimitiveTypes;
+		readonly 'primitive-void-types': features.PrimitiveVoidTypes;
+		readonly 'primitive-wide-integer-types': features.PrimitiveWideIntegerTypes;
+		readonly 'print-statements': features.PrintStatements;
+		readonly 'property-accessors': features.PropertyAccessors;
+		readonly 'property-annotations': features.PropertyAnnotations;
+		readonly 'python-declarations': features.PythonDeclarations;
+		readonly 'python-destructuring': features.PythonDestructuring;
+		readonly 'python-operators': features.PythonOperators;
+		readonly 'python-statements': features.PythonStatements;
+		readonly 'python-type-forms': features.PythonTypeForms;
+		readonly 'query-expressions': features.QueryExpressions;
+		readonly 'range-expressions': features.RangeExpressions;
+		readonly 'raw-interpolated-strings': features.RawInterpolatedStrings;
+		readonly 'raw-pointer-types': features.RawPointerTypes;
+		readonly 'raw-string-forms': features.RawStringForms;
+		readonly 'raw-strings': features.RawStrings;
+		readonly 'readonly-members': features.ReadonlyMembers;
+		readonly 'readonly-methods': features.ReadonlyMethods;
+		readonly 'reassignable-bindings': features.ReassignableBindings;
+		readonly 'receiver-parameters': features.ReceiverParameters;
+		readonly 'receiver-references': features.ReceiverReferences;
+		readonly records: features.Records;
+		readonly 'reference-parameters': features.ReferenceParameters;
+		readonly 'reference-types': features.ReferenceTypes;
+		readonly references: features.References;
+		readonly 'regular-expressions': features.RegularExpressions;
+		readonly 'resource-management': features.ResourceManagement;
+		readonly 'resource-statements': features.ResourceStatements;
+		readonly 'rest-patterns': features.RestPatterns;
+		readonly 'rust-declarations': features.RustDeclarations;
+		readonly 'rust-expressions': features.RustExpressions;
+		readonly 'scope-declarations': features.ScopeDeclarations;
+		readonly 'scoped-visibility': features.ScopedVisibility;
+		readonly 'selection-initializers': features.SelectionInitializers;
+		readonly 'sequence-expressions': features.SequenceExpressions;
+		readonly 'set-literals': features.SetLiterals;
+		readonly 'single-inheritance': features.SingleInheritance;
+		readonly 'sized-array-types': features.SizedArrayTypes;
+		readonly 'sizeof-expressions': features.SizeofExpressions;
+		readonly 'slice-expressions': features.SliceExpressions;
+		readonly 'special-methods': features.SpecialMethods;
+		readonly specialization: features.Specialization;
+		readonly 'spread-types': features.SpreadTypes;
+		readonly spreads: features.Spreads;
+		readonly 'standalone-attributes': features.StandaloneAttributes;
+		readonly 'static-accessors': features.StaticAccessors;
+		readonly 'static-classes': features.StaticClasses;
+		readonly 'static-imports': features.StaticImports;
+		readonly 'static-initializers': features.StaticInitializers;
+		readonly 'static-lambdas': features.StaticLambdas;
+		readonly 'static-members': features.StaticMembers;
+		readonly 'static-methods': features.StaticMethods;
+		readonly 'static-properties': features.StaticProperties;
+		readonly 'static-storage': features.StaticStorage;
+		readonly 'static-types': features.StaticTypes;
+		readonly 'string-interpolation': features.StringInterpolation;
+		readonly 'struct-attributes': features.StructAttributes;
+		readonly 'struct-conformance': features.StructConformance;
+		readonly 'struct-field-initializers': features.StructFieldInitializers;
+		readonly 'struct-literals': features.StructLiterals;
+		readonly 'struct-members': features.StructMembers;
+		readonly 'struct-patterns': features.StructPatterns;
+		readonly 'struct-visibility': features.StructVisibility;
+		readonly structs: features.Structs;
+		readonly 'structural-conformance': features.StructuralConformance;
+		readonly 'superclass-references': features.SuperclassReferences;
+		readonly 'switch-expressions': features.SwitchExpressions;
+		readonly 'switch-patterns': features.SwitchPatterns;
+		readonly 'syntactic-metaprogramming': features.SyntacticMetaprogramming;
+		readonly 'systems-types': features.SystemsTypes;
+		readonly 'tagged-templates': features.TaggedTemplates;
+		readonly 'throw-expressions': features.ThrowExpressions;
+		readonly 'top-level-visibility': features.TopLevelVisibility;
+		readonly traits: features.Traits;
+		readonly 'tuple-patterns': features.TuplePatterns;
+		readonly 'tuple-structs': features.TupleStructs;
+		readonly 'tuple-types': features.TupleTypes;
+		readonly tuples: features.Tuples;
+		readonly 'type-algebra': features.TypeAlgebra;
+		readonly 'type-aliases': features.TypeAliases;
+		readonly 'type-annotations': features.TypeAnnotations;
+		readonly 'type-assertions': features.TypeAssertions;
+		readonly 'type-attributes': features.TypeAttributes;
+		readonly 'type-expressions': features.TypeExpressions;
+		readonly 'type-only-imports': features.TypeOnlyImports;
+		readonly 'type-operators': features.TypeOperators;
+		readonly 'type-patterns': features.TypePatterns;
+		readonly 'type-tests': features.TypeTests;
+		readonly 'type-visibility': features.TypeVisibility;
+		readonly typeclasses: features.Typeclasses;
+		readonly 'typed-receivers': features.TypedReceivers;
+		readonly 'typescript-declarations': features.TypeScriptDeclarations;
+		readonly 'typescript-types': features.TypeScriptTypes;
+		readonly 'undefined-value': features.UndefinedValue;
+		readonly 'unicode-strings': features.UnicodeStrings;
+		readonly 'union-types': features.UnionTypes;
+		readonly 'union-visibility': features.UnionVisibility;
+		readonly 'unit-values': features.UnitValues;
+		readonly 'unsafe-code': features.UnsafeCode;
+		readonly 'unsigned-shift': features.UnsignedShift;
+		readonly 'untagged-unions': features.UntaggedUnions;
+		readonly 'valued-blocks': features.ValuedBlocks;
+		readonly 'valued-breaks': features.ValuedBreaks;
+		readonly 'variadic-parameters': features.VariadicParameters;
+		readonly 'variadic-type-parameters': features.VariadicTypeParameters;
+		readonly 'variance-annotations': features.VarianceAnnotations;
+		readonly 'verbatim-strings': features.VerbatimStrings;
+		readonly 'virtual-members': features.VirtualMembers;
+		readonly visibility: features.Visibility;
+		readonly 'volatile-fields': features.VolatileFields;
+		readonly 'where-clauses': features.WhereClauses;
+		readonly 'wildcard-imports': features.WildcardImports;
+		readonly 'wildcard-patterns': features.WildcardPatterns;
+		readonly 'wildcard-types': features.WildcardTypes;
+	}
+	interface PathTree<G extends GrammarMap, M extends TreeMode> {
+		readonly argument: PathAt<G, 'argument', M, 'argument' | `argument.${string}`> & {
+			readonly input: PathAt<G, 'argument.input', M, 'argument.input' | `argument.input.${string}`>;
+			readonly input_output: PathAt<
+				G,
+				'argument.input_output',
+				M,
+				'argument.input_output' | `argument.input_output.${string}`
+			>;
+			readonly named: PathAt<G, 'argument.named', M, 'argument.named' | `argument.named.${string}`>;
+			readonly output: PathAt<G, 'argument.output', M, 'argument.output' | `argument.output.${string}`>;
+			readonly positional: PathAt<G, 'argument.positional', M, 'argument.positional' | `argument.positional.${string}`>;
+		};
+		readonly attribute: PathAt<G, 'attribute', M, 'attribute' | `attribute.${string}`> & {
+			readonly list: PathAt<G, 'attribute.list', M, 'attribute.list' | `attribute.list.${string}`>;
+		};
+		readonly clause: PathAt<G, 'clause', M, 'clause' | `clause.${string}`> & {
+			readonly bounds: PathAt<G, 'clause.bounds', M, 'clause.bounds' | `clause.bounds.${string}`> & {
+				readonly constructor: PathAt<G, 'clause.bounds.constructor', M, `clause.bounds.${string}`>;
+				readonly higher_ranked: PathAt<G, 'clause.bounds.higher_ranked', M, `clause.bounds.${string}`>;
+				readonly non_null: PathAt<G, 'clause.bounds.non_null', M, `clause.bounds.${string}`>;
+				readonly reference_type: PathAt<G, 'clause.bounds.reference_type', M, `clause.bounds.${string}`>;
+				readonly removed: PathAt<G, 'clause.bounds.removed', M, `clause.bounds.${string}`>;
+				readonly unmanaged: PathAt<G, 'clause.bounds.unmanaged', M, `clause.bounds.${string}`>;
+				readonly use: PathAt<G, 'clause.bounds.use', M, `clause.bounds.${string}`>;
+				readonly value_type: PathAt<G, 'clause.bounds.value_type', M, `clause.bounds.${string}`>;
+			};
+			readonly case: PathAt<G, 'clause.case', M, 'clause.case' | `clause.case.${string}`> & {
+				readonly label: SpaceAt<'clause.case.label', M, `clause.case.${string}`> & {
+					readonly default: PathAt<G, 'clause.case.label.default', M, `clause.case.${string}`>;
+				};
+				readonly match: PathAt<G, 'clause.case.match', M, `clause.case.${string}`>;
+				readonly select: PathAt<G, 'clause.case.select', M, `clause.case.${string}`>;
+				readonly switch: PathAt<G, 'clause.case.switch', M, `clause.case.${string}`> & {
+					readonly rule: PathAt<G, 'clause.case.switch.rule', M, `clause.case.${string}`>;
+				};
+			};
+			readonly catch: PathAt<G, 'clause.catch', M, 'clause.catch' | `clause.catch.${string}`>;
+			readonly comprehension: PathAt<
+				G,
+				'clause.comprehension',
+				M,
+				'clause.comprehension' | `clause.comprehension.${string}`
+			> & {
+				readonly for: PathAt<G, 'clause.comprehension.for', M, `clause.comprehension.${string}`>;
+				readonly group: PathAt<G, 'clause.comprehension.group', M, `clause.comprehension.${string}`>;
+				readonly if: PathAt<G, 'clause.comprehension.if', M, `clause.comprehension.${string}`>;
+				readonly into: PathAt<G, 'clause.comprehension.into', M, `clause.comprehension.${string}`>;
+				readonly join: PathAt<G, 'clause.comprehension.join', M, `clause.comprehension.${string}`>;
+				readonly let: PathAt<G, 'clause.comprehension.let', M, `clause.comprehension.${string}`>;
+				readonly sort: PathAt<G, 'clause.comprehension.sort', M, `clause.comprehension.${string}`>;
+			};
+			readonly extends: PathAt<G, 'clause.extends', M, 'clause.extends' | `clause.extends.${string}`> & {
+				readonly type: PathAt<G, 'clause.extends.type', M, `clause.extends.${string}`>;
+			};
+			readonly implements: PathAt<G, 'clause.implements', M, 'clause.implements' | `clause.implements.${string}`>;
+			readonly import: PathAt<G, 'clause.import', M, 'clause.import' | `clause.import.${string}`> & {
+				readonly attributes: PathAt<G, 'clause.import.attributes', M, `clause.import.${string}`> & {
+					readonly legacy: PathAt<G, 'clause.import.attributes.legacy', M, `clause.import.${string}`>;
+				};
+				readonly list: PathAt<G, 'clause.import.list', M, `clause.import.${string}`> & {
+					readonly scoped: PathAt<G, 'clause.import.list.scoped', M, `clause.import.${string}`>;
+				};
+				readonly relative: PathAt<G, 'clause.import.relative', M, `clause.import.${string}`>;
+				readonly wildcard: PathAt<G, 'clause.import.wildcard', M, `clause.import.${string}`>;
+			};
+			readonly let: PathAt<G, 'clause.let', M, 'clause.let' | `clause.let.${string}`> & {
+				readonly chain: PathAt<G, 'clause.let.chain', M, `clause.let.${string}`>;
+			};
+			readonly module: SpaceAt<'clause.module', M, `clause.module.${string}`> & {
+				readonly exports: PathAt<
+					G,
+					'clause.module.exports',
+					M,
+					'clause.module.exports' | `clause.module.exports.${string}`
+				>;
+				readonly opens: PathAt<G, 'clause.module.opens', M, 'clause.module.opens' | `clause.module.opens.${string}`>;
+				readonly provides: PathAt<
+					G,
+					'clause.module.provides',
+					M,
+					'clause.module.provides' | `clause.module.provides.${string}`
+				>;
+				readonly requires: PathAt<
+					G,
+					'clause.module.requires',
+					M,
+					'clause.module.requires' | `clause.module.requires.${string}`
+				>;
+				readonly uses: PathAt<G, 'clause.module.uses', M, 'clause.module.uses' | `clause.module.uses.${string}`>;
+			};
+		};
+		readonly comment: PathAt<G, 'comment', M, 'comment' | `comment.${string}`> & {
+			readonly block: PathAt<G, 'comment.block', M, 'comment.block' | `comment.block.${string}`> & {
+				readonly doc: PathAt<G, 'comment.block.doc', M, `comment.block.${string}`> & {
+					readonly inner: PathAt<G, 'comment.block.doc.inner', M, `comment.block.${string}`>;
+				};
+			};
+			readonly html: PathAt<G, 'comment.html', M, 'comment.html' | `comment.html.${string}`>;
+			readonly line: PathAt<G, 'comment.line', M, 'comment.line' | `comment.line.${string}`> & {
+				readonly doc: PathAt<G, 'comment.line.doc', M, `comment.line.${string}`> & {
+					readonly inner: PathAt<G, 'comment.line.doc.inner', M, `comment.line.${string}`>;
+				};
+			};
+			readonly text: PathAt<G, 'comment.text', M, 'comment.text' | `comment.text.${string}`>;
+		};
+		readonly declaration: PathAt<
+			G,
+			'declaration',
+			M,
+			| 'declaration'
+			| `declaration.${string}`
+			| 'attribute'
+			| `attribute.${string}`
+			| 'declaration.constant'
+			| `declaration.constant.${string}`
+			| 'declaration.type'
+			| `declaration.type.${string}`
+			| 'declaration.type.type_alias'
+			| `declaration.type.type_alias.${string}`
+			| `expression.call.${string}`
+			| 'expression.class'
+			| `expression.class.${string}`
+			| 'expression.function'
+			| `expression.function.${string}`
+			| 'identifier'
+			| `identifier.${string}`
+			| 'pattern.element.spread'
+			| `pattern.element.spread.${string}`
+			| `statement.switch.${string}`
+			| `type.expression.${string}`,
+			'$value'
+		> & {
+			readonly class_expression: gate.In<
+				G,
+				features.JavaScriptClasses,
+				AliasAt<
+					'declaration.class_expression',
+					M,
+					PathAt<
+						G,
+						'expression.class',
+						M,
+						`declaration.class_expression.${string}` | 'expression.class' | `expression.class.${string}`
+					>
+				>
+			>;
+			readonly constant: PathAt<
+				G,
+				'declaration.constant',
+				M,
+				'declaration.constant' | `declaration.constant.${string}`
+			> & {
+				readonly private: PathAt<G, 'declaration.constant.private', M, `declaration.constant.${string}`> & {
+					readonly protected: PathAt<G, 'declaration.constant.private.protected', M, `declaration.constant.${string}`>;
+				};
+				readonly protected: PathAt<G, 'declaration.constant.protected', M, `declaration.constant.${string}`> & {
+					readonly internal: PathAt<G, 'declaration.constant.protected.internal', M, `declaration.constant.${string}`>;
+				};
+				readonly public: PathAt<G, 'declaration.constant.public', M, `declaration.constant.${string}`> & {
+					readonly internal: PathAt<G, 'declaration.constant.public.internal', M, `declaration.constant.${string}`>;
+					readonly restricted: PathAt<G, 'declaration.constant.public.restricted', M, `declaration.constant.${string}`>;
+				};
+			};
+			readonly export: PathAt<G, 'declaration.export', M, 'declaration.export' | `declaration.export.${string}`> & {
+				readonly namespace: PathAt<G, 'declaration.export.namespace', M, `declaration.export.${string}`>;
+				readonly specifier: PathAt<G, 'declaration.export.specifier', M, `declaration.export.${string}`>;
+			};
+			readonly extension: PathAt<
+				G,
+				'declaration.extension',
+				M,
+				'declaration.extension' | `declaration.extension.${string}`
+			>;
+			readonly function: PathAt<
+				G,
+				'declaration.function',
+				M,
+				'declaration.function' | `declaration.function.${string}`
+			> & {
+				readonly extern: PathAt<G, 'declaration.function.extern', M, `declaration.function.${string}`> & {
+					readonly private: PathAt<G, 'declaration.function.extern.private', M, `declaration.function.${string}`>;
+					readonly public: PathAt<G, 'declaration.function.extern.public', M, `declaration.function.${string}`> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.function.extern.public.internal',
+							M,
+							`declaration.function.${string}`
+						>;
+						readonly restricted: PathAt<
+							G,
+							'declaration.function.extern.public.restricted',
+							M,
+							`declaration.function.${string}`
+						>;
+					};
+				};
+				readonly private: PathAt<G, 'declaration.function.private', M, `declaration.function.${string}`>;
+				readonly public: PathAt<G, 'declaration.function.public', M, `declaration.function.${string}`> & {
+					readonly internal: PathAt<G, 'declaration.function.public.internal', M, `declaration.function.${string}`>;
+					readonly restricted: PathAt<G, 'declaration.function.public.restricted', M, `declaration.function.${string}`>;
+				};
+				readonly signature: PathAt<G, 'declaration.function.signature', M, `declaration.function.${string}`> & {
+					readonly extern: PathAt<G, 'declaration.function.signature.extern', M, `declaration.function.${string}`> & {
+						readonly private: PathAt<
+							G,
+							'declaration.function.signature.extern.private',
+							M,
+							`declaration.function.${string}`
+						>;
+						readonly public: PathAt<
+							G,
+							'declaration.function.signature.extern.public',
+							M,
+							`declaration.function.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.function.signature.extern.public.internal',
+								M,
+								`declaration.function.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.function.signature.extern.public.restricted',
+								M,
+								`declaration.function.${string}`
+							>;
+						};
+					};
+					readonly private: PathAt<G, 'declaration.function.signature.private', M, `declaration.function.${string}`>;
+					readonly public: PathAt<G, 'declaration.function.signature.public', M, `declaration.function.${string}`> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.function.signature.public.internal',
+							M,
+							`declaration.function.${string}`
+						>;
+						readonly restricted: PathAt<
+							G,
+							'declaration.function.signature.public.restricted',
+							M,
+							`declaration.function.${string}`
+						>;
+					};
+				};
+			};
+			readonly function_expression: gate.In<
+				G,
+				features.FunctionExpressions,
+				AliasAt<
+					'declaration.function_expression',
+					M,
+					PathAt<
+						G,
+						'expression.function',
+						M,
+						`declaration.function_expression.${string}` | 'expression.function' | `expression.function.${string}`
+					>
+				>
+			>;
+			readonly import: PathAt<G, 'declaration.import', M, 'declaration.import' | `declaration.import.${string}`> & {
+				readonly alias: PathAt<G, 'declaration.import.alias', M, `declaration.import.${string}`>;
+				readonly clause: PathAt<G, 'declaration.import.clause', M, `declaration.import.${string}`>;
+				readonly namespace: PathAt<G, 'declaration.import.namespace', M, `declaration.import.${string}`>;
+				readonly package: PathAt<G, 'declaration.import.package', M, `declaration.import.${string}`> & {
+					readonly private: PathAt<G, 'declaration.import.package.private', M, `declaration.import.${string}`>;
+					readonly public: PathAt<G, 'declaration.import.package.public', M, `declaration.import.${string}`> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.import.package.public.internal',
+							M,
+							`declaration.import.${string}`
+						>;
+						readonly restricted: PathAt<
+							G,
+							'declaration.import.package.public.restricted',
+							M,
+							`declaration.import.${string}`
+						>;
+					};
+				};
+				readonly specifier: PathAt<G, 'declaration.import.specifier', M, `declaration.import.${string}`>;
+			};
+			readonly macro: PathAt<G, 'declaration.macro', M, 'declaration.macro' | `declaration.macro.${string}`> & {
+				readonly brace: PathAt<G, 'declaration.macro.brace', M, `declaration.macro.${string}`>;
+				readonly bracket: PathAt<G, 'declaration.macro.bracket', M, `declaration.macro.${string}`>;
+				readonly paren: PathAt<G, 'declaration.macro.paren', M, `declaration.macro.${string}`>;
+			};
+			readonly member: SpaceAt<
+				'declaration.member',
+				M,
+				| `declaration.member.${string}`
+				| 'attribute'
+				| `attribute.${string}`
+				| 'declaration.constant'
+				| `declaration.constant.${string}`
+				| 'declaration.type'
+				| `declaration.type.${string}`
+				| 'declaration.type.type_alias'
+				| `declaration.type.type_alias.${string}`
+				| `expression.call.${string}`
+			> & {
+				readonly accessor: SpaceAt<'declaration.member.accessor', M, `declaration.member.accessor.${string}`> & {
+					readonly adder: PathAt<
+						G,
+						'declaration.member.accessor.adder',
+						M,
+						'declaration.member.accessor.adder' | `declaration.member.accessor.adder.${string}`
+					> & {
+						readonly private: PathAt<
+							G,
+							'declaration.member.accessor.adder.private',
+							M,
+							`declaration.member.accessor.adder.${string}`
+						> & {
+							readonly protected: PathAt<
+								G,
+								'declaration.member.accessor.adder.private.protected',
+								M,
+								`declaration.member.accessor.adder.${string}`
+							>;
+						};
+						readonly private_name: PathAt<
+							G,
+							'declaration.member.accessor.adder.private_name',
+							M,
+							`declaration.member.accessor.adder.${string}`
+						>;
+						readonly protected: PathAt<
+							G,
+							'declaration.member.accessor.adder.protected',
+							M,
+							`declaration.member.accessor.adder.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.accessor.adder.protected.internal',
+								M,
+								`declaration.member.accessor.adder.${string}`
+							>;
+						};
+						readonly public: PathAt<
+							G,
+							'declaration.member.accessor.adder.public',
+							M,
+							`declaration.member.accessor.adder.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.accessor.adder.public.internal',
+								M,
+								`declaration.member.accessor.adder.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.member.accessor.adder.public.restricted',
+								M,
+								`declaration.member.accessor.adder.${string}`
+							>;
+						};
+						readonly signature: PathAt<
+							G,
+							'declaration.member.accessor.adder.signature',
+							M,
+							`declaration.member.accessor.adder.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.accessor.adder.signature.private',
+								M,
+								`declaration.member.accessor.adder.${string}`
+							> & {
+								readonly protected: PathAt<
+									G,
+									'declaration.member.accessor.adder.signature.private.protected',
+									M,
+									`declaration.member.accessor.adder.${string}`
+								>;
+							};
+							readonly private_name: PathAt<
+								G,
+								'declaration.member.accessor.adder.signature.private_name',
+								M,
+								`declaration.member.accessor.adder.${string}`
+							>;
+							readonly protected: PathAt<
+								G,
+								'declaration.member.accessor.adder.signature.protected',
+								M,
+								`declaration.member.accessor.adder.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.accessor.adder.signature.protected.internal',
+									M,
+									`declaration.member.accessor.adder.${string}`
+								>;
+							};
+							readonly public: PathAt<
+								G,
+								'declaration.member.accessor.adder.signature.public',
+								M,
+								`declaration.member.accessor.adder.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.accessor.adder.signature.public.internal',
+									M,
+									`declaration.member.accessor.adder.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.accessor.adder.signature.public.restricted',
+									M,
+									`declaration.member.accessor.adder.${string}`
+								>;
+							};
+						};
+					};
+					readonly getter: PathAt<
+						G,
+						'declaration.member.accessor.getter',
+						M,
+						'declaration.member.accessor.getter' | `declaration.member.accessor.getter.${string}`
+					> & {
+						readonly private: PathAt<
+							G,
+							'declaration.member.accessor.getter.private',
+							M,
+							`declaration.member.accessor.getter.${string}`
+						> & {
+							readonly protected: PathAt<
+								G,
+								'declaration.member.accessor.getter.private.protected',
+								M,
+								`declaration.member.accessor.getter.${string}`
+							>;
+						};
+						readonly private_name: PathAt<
+							G,
+							'declaration.member.accessor.getter.private_name',
+							M,
+							`declaration.member.accessor.getter.${string}`
+						>;
+						readonly protected: PathAt<
+							G,
+							'declaration.member.accessor.getter.protected',
+							M,
+							`declaration.member.accessor.getter.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.accessor.getter.protected.internal',
+								M,
+								`declaration.member.accessor.getter.${string}`
+							>;
+						};
+						readonly public: PathAt<
+							G,
+							'declaration.member.accessor.getter.public',
+							M,
+							`declaration.member.accessor.getter.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.accessor.getter.public.internal',
+								M,
+								`declaration.member.accessor.getter.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.member.accessor.getter.public.restricted',
+								M,
+								`declaration.member.accessor.getter.${string}`
+							>;
+						};
+						readonly signature: PathAt<
+							G,
+							'declaration.member.accessor.getter.signature',
+							M,
+							`declaration.member.accessor.getter.${string}`
+						> & {
+							readonly abstract: PathAt<
+								G,
+								'declaration.member.accessor.getter.signature.abstract',
+								M,
+								`declaration.member.accessor.getter.${string}`
+							> & {
+								readonly private: PathAt<
+									G,
+									'declaration.member.accessor.getter.signature.abstract.private',
+									M,
+									`declaration.member.accessor.getter.${string}`
+								> & {
+									readonly protected: PathAt<
+										G,
+										'declaration.member.accessor.getter.signature.abstract.private.protected',
+										M,
+										`declaration.member.accessor.getter.${string}`
+									>;
+								};
+								readonly protected: PathAt<
+									G,
+									'declaration.member.accessor.getter.signature.abstract.protected',
+									M,
+									`declaration.member.accessor.getter.${string}`
+								> & {
+									readonly internal: PathAt<
+										G,
+										'declaration.member.accessor.getter.signature.abstract.protected.internal',
+										M,
+										`declaration.member.accessor.getter.${string}`
+									>;
+								};
+								readonly public: PathAt<
+									G,
+									'declaration.member.accessor.getter.signature.abstract.public',
+									M,
+									`declaration.member.accessor.getter.${string}`
+								> & {
+									readonly internal: PathAt<
+										G,
+										'declaration.member.accessor.getter.signature.abstract.public.internal',
+										M,
+										`declaration.member.accessor.getter.${string}`
+									>;
+									readonly restricted: PathAt<
+										G,
+										'declaration.member.accessor.getter.signature.abstract.public.restricted',
+										M,
+										`declaration.member.accessor.getter.${string}`
+									>;
+								};
+							};
+							readonly private: PathAt<
+								G,
+								'declaration.member.accessor.getter.signature.private',
+								M,
+								`declaration.member.accessor.getter.${string}`
+							> & {
+								readonly protected: PathAt<
+									G,
+									'declaration.member.accessor.getter.signature.private.protected',
+									M,
+									`declaration.member.accessor.getter.${string}`
+								>;
+							};
+							readonly private_name: PathAt<
+								G,
+								'declaration.member.accessor.getter.signature.private_name',
+								M,
+								`declaration.member.accessor.getter.${string}`
+							>;
+							readonly protected: PathAt<
+								G,
+								'declaration.member.accessor.getter.signature.protected',
+								M,
+								`declaration.member.accessor.getter.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.accessor.getter.signature.protected.internal',
+									M,
+									`declaration.member.accessor.getter.${string}`
+								>;
+							};
+							readonly public: PathAt<
+								G,
+								'declaration.member.accessor.getter.signature.public',
+								M,
+								`declaration.member.accessor.getter.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.accessor.getter.signature.public.internal',
+									M,
+									`declaration.member.accessor.getter.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.accessor.getter.signature.public.restricted',
+									M,
+									`declaration.member.accessor.getter.${string}`
+								>;
+							};
+						};
+					};
+					readonly remover: PathAt<
+						G,
+						'declaration.member.accessor.remover',
+						M,
+						'declaration.member.accessor.remover' | `declaration.member.accessor.remover.${string}`
+					> & {
+						readonly private: PathAt<
+							G,
+							'declaration.member.accessor.remover.private',
+							M,
+							`declaration.member.accessor.remover.${string}`
+						> & {
+							readonly protected: PathAt<
+								G,
+								'declaration.member.accessor.remover.private.protected',
+								M,
+								`declaration.member.accessor.remover.${string}`
+							>;
+						};
+						readonly private_name: PathAt<
+							G,
+							'declaration.member.accessor.remover.private_name',
+							M,
+							`declaration.member.accessor.remover.${string}`
+						>;
+						readonly protected: PathAt<
+							G,
+							'declaration.member.accessor.remover.protected',
+							M,
+							`declaration.member.accessor.remover.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.accessor.remover.protected.internal',
+								M,
+								`declaration.member.accessor.remover.${string}`
+							>;
+						};
+						readonly public: PathAt<
+							G,
+							'declaration.member.accessor.remover.public',
+							M,
+							`declaration.member.accessor.remover.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.accessor.remover.public.internal',
+								M,
+								`declaration.member.accessor.remover.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.member.accessor.remover.public.restricted',
+								M,
+								`declaration.member.accessor.remover.${string}`
+							>;
+						};
+						readonly signature: PathAt<
+							G,
+							'declaration.member.accessor.remover.signature',
+							M,
+							`declaration.member.accessor.remover.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.accessor.remover.signature.private',
+								M,
+								`declaration.member.accessor.remover.${string}`
+							> & {
+								readonly protected: PathAt<
+									G,
+									'declaration.member.accessor.remover.signature.private.protected',
+									M,
+									`declaration.member.accessor.remover.${string}`
+								>;
+							};
+							readonly private_name: PathAt<
+								G,
+								'declaration.member.accessor.remover.signature.private_name',
+								M,
+								`declaration.member.accessor.remover.${string}`
+							>;
+							readonly protected: PathAt<
+								G,
+								'declaration.member.accessor.remover.signature.protected',
+								M,
+								`declaration.member.accessor.remover.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.accessor.remover.signature.protected.internal',
+									M,
+									`declaration.member.accessor.remover.${string}`
+								>;
+							};
+							readonly public: PathAt<
+								G,
+								'declaration.member.accessor.remover.signature.public',
+								M,
+								`declaration.member.accessor.remover.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.accessor.remover.signature.public.internal',
+									M,
+									`declaration.member.accessor.remover.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.accessor.remover.signature.public.restricted',
+									M,
+									`declaration.member.accessor.remover.${string}`
+								>;
+							};
+						};
+					};
+					readonly setter: PathAt<
+						G,
+						'declaration.member.accessor.setter',
+						M,
+						'declaration.member.accessor.setter' | `declaration.member.accessor.setter.${string}`
+					> & {
+						readonly init: PathAt<
+							G,
+							'declaration.member.accessor.setter.init',
+							M,
+							`declaration.member.accessor.setter.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.accessor.setter.init.private',
+								M,
+								`declaration.member.accessor.setter.${string}`
+							> & {
+								readonly protected: PathAt<
+									G,
+									'declaration.member.accessor.setter.init.private.protected',
+									M,
+									`declaration.member.accessor.setter.${string}`
+								>;
+							};
+							readonly private_name: PathAt<
+								G,
+								'declaration.member.accessor.setter.init.private_name',
+								M,
+								`declaration.member.accessor.setter.${string}`
+							>;
+							readonly protected: PathAt<
+								G,
+								'declaration.member.accessor.setter.init.protected',
+								M,
+								`declaration.member.accessor.setter.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.accessor.setter.init.protected.internal',
+									M,
+									`declaration.member.accessor.setter.${string}`
+								>;
+							};
+							readonly public: PathAt<
+								G,
+								'declaration.member.accessor.setter.init.public',
+								M,
+								`declaration.member.accessor.setter.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.accessor.setter.init.public.internal',
+									M,
+									`declaration.member.accessor.setter.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.accessor.setter.init.public.restricted',
+									M,
+									`declaration.member.accessor.setter.${string}`
+								>;
+							};
+							readonly signature: PathAt<
+								G,
+								'declaration.member.accessor.setter.init.signature',
+								M,
+								`declaration.member.accessor.setter.${string}`
+							> & {
+								readonly private: PathAt<
+									G,
+									'declaration.member.accessor.setter.init.signature.private',
+									M,
+									`declaration.member.accessor.setter.${string}`
+								> & {
+									readonly protected: PathAt<
+										G,
+										'declaration.member.accessor.setter.init.signature.private.protected',
+										M,
+										`declaration.member.accessor.setter.${string}`
+									>;
+								};
+								readonly private_name: PathAt<
+									G,
+									'declaration.member.accessor.setter.init.signature.private_name',
+									M,
+									`declaration.member.accessor.setter.${string}`
+								>;
+								readonly protected: PathAt<
+									G,
+									'declaration.member.accessor.setter.init.signature.protected',
+									M,
+									`declaration.member.accessor.setter.${string}`
+								> & {
+									readonly internal: PathAt<
+										G,
+										'declaration.member.accessor.setter.init.signature.protected.internal',
+										M,
+										`declaration.member.accessor.setter.${string}`
+									>;
+								};
+								readonly public: PathAt<
+									G,
+									'declaration.member.accessor.setter.init.signature.public',
+									M,
+									`declaration.member.accessor.setter.${string}`
+								> & {
+									readonly internal: PathAt<
+										G,
+										'declaration.member.accessor.setter.init.signature.public.internal',
+										M,
+										`declaration.member.accessor.setter.${string}`
+									>;
+									readonly restricted: PathAt<
+										G,
+										'declaration.member.accessor.setter.init.signature.public.restricted',
+										M,
+										`declaration.member.accessor.setter.${string}`
+									>;
+								};
+							};
+						};
+						readonly private: PathAt<
+							G,
+							'declaration.member.accessor.setter.private',
+							M,
+							`declaration.member.accessor.setter.${string}`
+						> & {
+							readonly protected: PathAt<
+								G,
+								'declaration.member.accessor.setter.private.protected',
+								M,
+								`declaration.member.accessor.setter.${string}`
+							>;
+						};
+						readonly private_name: PathAt<
+							G,
+							'declaration.member.accessor.setter.private_name',
+							M,
+							`declaration.member.accessor.setter.${string}`
+						>;
+						readonly protected: PathAt<
+							G,
+							'declaration.member.accessor.setter.protected',
+							M,
+							`declaration.member.accessor.setter.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.accessor.setter.protected.internal',
+								M,
+								`declaration.member.accessor.setter.${string}`
+							>;
+						};
+						readonly public: PathAt<
+							G,
+							'declaration.member.accessor.setter.public',
+							M,
+							`declaration.member.accessor.setter.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.accessor.setter.public.internal',
+								M,
+								`declaration.member.accessor.setter.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.member.accessor.setter.public.restricted',
+								M,
+								`declaration.member.accessor.setter.${string}`
+							>;
+						};
+						readonly signature: PathAt<
+							G,
+							'declaration.member.accessor.setter.signature',
+							M,
+							`declaration.member.accessor.setter.${string}`
+						> & {
+							readonly abstract: PathAt<
+								G,
+								'declaration.member.accessor.setter.signature.abstract',
+								M,
+								`declaration.member.accessor.setter.${string}`
+							> & {
+								readonly private: PathAt<
+									G,
+									'declaration.member.accessor.setter.signature.abstract.private',
+									M,
+									`declaration.member.accessor.setter.${string}`
+								> & {
+									readonly protected: PathAt<
+										G,
+										'declaration.member.accessor.setter.signature.abstract.private.protected',
+										M,
+										`declaration.member.accessor.setter.${string}`
+									>;
+								};
+								readonly protected: PathAt<
+									G,
+									'declaration.member.accessor.setter.signature.abstract.protected',
+									M,
+									`declaration.member.accessor.setter.${string}`
+								> & {
+									readonly internal: PathAt<
+										G,
+										'declaration.member.accessor.setter.signature.abstract.protected.internal',
+										M,
+										`declaration.member.accessor.setter.${string}`
+									>;
+								};
+								readonly public: PathAt<
+									G,
+									'declaration.member.accessor.setter.signature.abstract.public',
+									M,
+									`declaration.member.accessor.setter.${string}`
+								> & {
+									readonly internal: PathAt<
+										G,
+										'declaration.member.accessor.setter.signature.abstract.public.internal',
+										M,
+										`declaration.member.accessor.setter.${string}`
+									>;
+									readonly restricted: PathAt<
+										G,
+										'declaration.member.accessor.setter.signature.abstract.public.restricted',
+										M,
+										`declaration.member.accessor.setter.${string}`
+									>;
+								};
+							};
+							readonly private: PathAt<
+								G,
+								'declaration.member.accessor.setter.signature.private',
+								M,
+								`declaration.member.accessor.setter.${string}`
+							> & {
+								readonly protected: PathAt<
+									G,
+									'declaration.member.accessor.setter.signature.private.protected',
+									M,
+									`declaration.member.accessor.setter.${string}`
+								>;
+							};
+							readonly private_name: PathAt<
+								G,
+								'declaration.member.accessor.setter.signature.private_name',
+								M,
+								`declaration.member.accessor.setter.${string}`
+							>;
+							readonly protected: PathAt<
+								G,
+								'declaration.member.accessor.setter.signature.protected',
+								M,
+								`declaration.member.accessor.setter.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.accessor.setter.signature.protected.internal',
+									M,
+									`declaration.member.accessor.setter.${string}`
+								>;
+							};
+							readonly public: PathAt<
+								G,
+								'declaration.member.accessor.setter.signature.public',
+								M,
+								`declaration.member.accessor.setter.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.accessor.setter.signature.public.internal',
+									M,
+									`declaration.member.accessor.setter.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.accessor.setter.signature.public.restricted',
+									M,
+									`declaration.member.accessor.setter.${string}`
+								>;
+							};
+						};
+					};
+				};
+				readonly attribute: gate.In<
+					G,
+					features.RustDeclarations,
+					AliasAt<
+						'declaration.member.attribute',
+						M,
+						PathAt<G, 'attribute', M, `declaration.member.attribute.${string}` | 'attribute' | `attribute.${string}`>
+					>
+				>;
+				readonly constant: gate.In<
+					G,
+					features.Constants,
+					AliasAt<
+						'declaration.member.constant',
+						M,
+						PathAt<
+							G,
+							'declaration.constant',
+							M,
+							`declaration.member.constant.${string}` | 'declaration.constant' | `declaration.constant.${string}`
+						>
+					>
+				>;
+				readonly constructor: PathAt<
+					G,
+					'declaration.member.constructor',
+					M,
+					'declaration.member.constructor' | `declaration.member.constructor.${string}`
+				> & {
+					readonly compact: PathAt<
+						G,
+						'declaration.member.constructor.compact',
+						M,
+						`declaration.member.constructor.${string}`
+					> & {
+						readonly extern: PathAt<
+							G,
+							'declaration.member.constructor.compact.extern',
+							M,
+							`declaration.member.constructor.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.constructor.compact.extern.private',
+								M,
+								`declaration.member.constructor.${string}`
+							> & {
+								readonly protected: PathAt<
+									G,
+									'declaration.member.constructor.compact.extern.private.protected',
+									M,
+									`declaration.member.constructor.${string}`
+								>;
+							};
+							readonly protected: PathAt<
+								G,
+								'declaration.member.constructor.compact.extern.protected',
+								M,
+								`declaration.member.constructor.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.constructor.compact.extern.protected.internal',
+									M,
+									`declaration.member.constructor.${string}`
+								>;
+							};
+							readonly public: PathAt<
+								G,
+								'declaration.member.constructor.compact.extern.public',
+								M,
+								`declaration.member.constructor.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.constructor.compact.extern.public.internal',
+									M,
+									`declaration.member.constructor.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.constructor.compact.extern.public.restricted',
+									M,
+									`declaration.member.constructor.${string}`
+								>;
+							};
+						};
+						readonly private: PathAt<
+							G,
+							'declaration.member.constructor.compact.private',
+							M,
+							`declaration.member.constructor.${string}`
+						> & {
+							readonly protected: PathAt<
+								G,
+								'declaration.member.constructor.compact.private.protected',
+								M,
+								`declaration.member.constructor.${string}`
+							>;
+						};
+						readonly protected: PathAt<
+							G,
+							'declaration.member.constructor.compact.protected',
+							M,
+							`declaration.member.constructor.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.constructor.compact.protected.internal',
+								M,
+								`declaration.member.constructor.${string}`
+							>;
+						};
+						readonly public: PathAt<
+							G,
+							'declaration.member.constructor.compact.public',
+							M,
+							`declaration.member.constructor.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.constructor.compact.public.internal',
+								M,
+								`declaration.member.constructor.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.member.constructor.compact.public.restricted',
+								M,
+								`declaration.member.constructor.${string}`
+							>;
+						};
+					};
+					readonly extern: PathAt<
+						G,
+						'declaration.member.constructor.extern',
+						M,
+						`declaration.member.constructor.${string}`
+					> & {
+						readonly private: PathAt<
+							G,
+							'declaration.member.constructor.extern.private',
+							M,
+							`declaration.member.constructor.${string}`
+						> & {
+							readonly protected: PathAt<
+								G,
+								'declaration.member.constructor.extern.private.protected',
+								M,
+								`declaration.member.constructor.${string}`
+							>;
+						};
+						readonly protected: PathAt<
+							G,
+							'declaration.member.constructor.extern.protected',
+							M,
+							`declaration.member.constructor.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.constructor.extern.protected.internal',
+								M,
+								`declaration.member.constructor.${string}`
+							>;
+						};
+						readonly public: PathAt<
+							G,
+							'declaration.member.constructor.extern.public',
+							M,
+							`declaration.member.constructor.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.constructor.extern.public.internal',
+								M,
+								`declaration.member.constructor.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.member.constructor.extern.public.restricted',
+								M,
+								`declaration.member.constructor.${string}`
+							>;
+						};
+					};
+					readonly private: PathAt<
+						G,
+						'declaration.member.constructor.private',
+						M,
+						`declaration.member.constructor.${string}`
+					> & {
+						readonly protected: PathAt<
+							G,
+							'declaration.member.constructor.private.protected',
+							M,
+							`declaration.member.constructor.${string}`
+						>;
+					};
+					readonly protected: PathAt<
+						G,
+						'declaration.member.constructor.protected',
+						M,
+						`declaration.member.constructor.${string}`
+					> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.member.constructor.protected.internal',
+							M,
+							`declaration.member.constructor.${string}`
+						>;
+					};
+					readonly public: PathAt<
+						G,
+						'declaration.member.constructor.public',
+						M,
+						`declaration.member.constructor.${string}`
+					> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.member.constructor.public.internal',
+							M,
+							`declaration.member.constructor.${string}`
+						>;
+						readonly restricted: PathAt<
+							G,
+							'declaration.member.constructor.public.restricted',
+							M,
+							`declaration.member.constructor.${string}`
+						>;
+					};
+					readonly signature: PathAt<
+						G,
+						'declaration.member.constructor.signature',
+						M,
+						`declaration.member.constructor.${string}`
+					> & {
+						readonly extern: PathAt<
+							G,
+							'declaration.member.constructor.signature.extern',
+							M,
+							`declaration.member.constructor.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.constructor.signature.extern.private',
+								M,
+								`declaration.member.constructor.${string}`
+							> & {
+								readonly protected: PathAt<
+									G,
+									'declaration.member.constructor.signature.extern.private.protected',
+									M,
+									`declaration.member.constructor.${string}`
+								>;
+							};
+							readonly protected: PathAt<
+								G,
+								'declaration.member.constructor.signature.extern.protected',
+								M,
+								`declaration.member.constructor.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.constructor.signature.extern.protected.internal',
+									M,
+									`declaration.member.constructor.${string}`
+								>;
+							};
+							readonly public: PathAt<
+								G,
+								'declaration.member.constructor.signature.extern.public',
+								M,
+								`declaration.member.constructor.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.constructor.signature.extern.public.internal',
+									M,
+									`declaration.member.constructor.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.constructor.signature.extern.public.restricted',
+									M,
+									`declaration.member.constructor.${string}`
+								>;
+							};
+						};
+						readonly private: PathAt<
+							G,
+							'declaration.member.constructor.signature.private',
+							M,
+							`declaration.member.constructor.${string}`
+						> & {
+							readonly protected: PathAt<
+								G,
+								'declaration.member.constructor.signature.private.protected',
+								M,
+								`declaration.member.constructor.${string}`
+							>;
+						};
+						readonly protected: PathAt<
+							G,
+							'declaration.member.constructor.signature.protected',
+							M,
+							`declaration.member.constructor.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.constructor.signature.protected.internal',
+								M,
+								`declaration.member.constructor.${string}`
+							>;
+						};
+						readonly public: PathAt<
+							G,
+							'declaration.member.constructor.signature.public',
+							M,
+							`declaration.member.constructor.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.constructor.signature.public.internal',
+								M,
+								`declaration.member.constructor.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.member.constructor.signature.public.restricted',
+								M,
+								`declaration.member.constructor.${string}`
+							>;
+						};
+					};
+				};
+				readonly destructor: PathAt<
+					G,
+					'declaration.member.destructor',
+					M,
+					'declaration.member.destructor' | `declaration.member.destructor.${string}`
+				> & {
+					readonly extern: PathAt<
+						G,
+						'declaration.member.destructor.extern',
+						M,
+						`declaration.member.destructor.${string}`
+					>;
+				};
+				readonly enum_member: PathAt<
+					G,
+					'declaration.member.enum_member',
+					M,
+					'declaration.member.enum_member' | `declaration.member.enum_member.${string}`
+				> & {
+					readonly private: PathAt<
+						G,
+						'declaration.member.enum_member.private',
+						M,
+						`declaration.member.enum_member.${string}`
+					>;
+					readonly public: PathAt<
+						G,
+						'declaration.member.enum_member.public',
+						M,
+						`declaration.member.enum_member.${string}`
+					> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.member.enum_member.public.internal',
+							M,
+							`declaration.member.enum_member.${string}`
+						>;
+						readonly restricted: PathAt<
+							G,
+							'declaration.member.enum_member.public.restricted',
+							M,
+							`declaration.member.enum_member.${string}`
+						>;
+					};
+					readonly struct: PathAt<
+						G,
+						'declaration.member.enum_member.struct',
+						M,
+						`declaration.member.enum_member.${string}`
+					> & {
+						readonly private: PathAt<
+							G,
+							'declaration.member.enum_member.struct.private',
+							M,
+							`declaration.member.enum_member.${string}`
+						>;
+						readonly public: PathAt<
+							G,
+							'declaration.member.enum_member.struct.public',
+							M,
+							`declaration.member.enum_member.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.enum_member.struct.public.internal',
+								M,
+								`declaration.member.enum_member.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.member.enum_member.struct.public.restricted',
+								M,
+								`declaration.member.enum_member.${string}`
+							>;
+						};
+					};
+					readonly tuple: PathAt<
+						G,
+						'declaration.member.enum_member.tuple',
+						M,
+						`declaration.member.enum_member.${string}`
+					> & {
+						readonly private: PathAt<
+							G,
+							'declaration.member.enum_member.tuple.private',
+							M,
+							`declaration.member.enum_member.${string}`
+						>;
+						readonly public: PathAt<
+							G,
+							'declaration.member.enum_member.tuple.public',
+							M,
+							`declaration.member.enum_member.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.enum_member.tuple.public.internal',
+								M,
+								`declaration.member.enum_member.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.member.enum_member.tuple.public.restricted',
+								M,
+								`declaration.member.enum_member.${string}`
+							>;
+						};
+					};
+				};
+				readonly event: PathAt<
+					G,
+					'declaration.member.event',
+					M,
+					'declaration.member.event' | `declaration.member.event.${string}`
+				> & {
+					readonly extern: PathAt<G, 'declaration.member.event.extern', M, `declaration.member.event.${string}`> & {
+						readonly private: PathAt<
+							G,
+							'declaration.member.event.extern.private',
+							M,
+							`declaration.member.event.${string}`
+						> & {
+							readonly protected: PathAt<
+								G,
+								'declaration.member.event.extern.private.protected',
+								M,
+								`declaration.member.event.${string}`
+							>;
+						};
+						readonly protected: PathAt<
+							G,
+							'declaration.member.event.extern.protected',
+							M,
+							`declaration.member.event.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.event.extern.protected.internal',
+								M,
+								`declaration.member.event.${string}`
+							>;
+						};
+						readonly public: PathAt<
+							G,
+							'declaration.member.event.extern.public',
+							M,
+							`declaration.member.event.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.event.extern.public.internal',
+								M,
+								`declaration.member.event.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.member.event.extern.public.restricted',
+								M,
+								`declaration.member.event.${string}`
+							>;
+						};
+					};
+					readonly private: PathAt<G, 'declaration.member.event.private', M, `declaration.member.event.${string}`> & {
+						readonly protected: PathAt<
+							G,
+							'declaration.member.event.private.protected',
+							M,
+							`declaration.member.event.${string}`
+						>;
+					};
+					readonly protected: PathAt<
+						G,
+						'declaration.member.event.protected',
+						M,
+						`declaration.member.event.${string}`
+					> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.member.event.protected.internal',
+							M,
+							`declaration.member.event.${string}`
+						>;
+					};
+					readonly public: PathAt<G, 'declaration.member.event.public', M, `declaration.member.event.${string}`> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.member.event.public.internal',
+							M,
+							`declaration.member.event.${string}`
+						>;
+						readonly restricted: PathAt<
+							G,
+							'declaration.member.event.public.restricted',
+							M,
+							`declaration.member.event.${string}`
+						>;
+					};
+					readonly signature: SpaceAt<'declaration.member.event.signature', M, `declaration.member.event.${string}`> & {
+						readonly abstract: PathAt<
+							G,
+							'declaration.member.event.signature.abstract',
+							M,
+							`declaration.member.event.${string}`
+						> & {
+							readonly extern: PathAt<
+								G,
+								'declaration.member.event.signature.abstract.extern',
+								M,
+								`declaration.member.event.${string}`
+							> & {
+								readonly private: PathAt<
+									G,
+									'declaration.member.event.signature.abstract.extern.private',
+									M,
+									`declaration.member.event.${string}`
+								> & {
+									readonly protected: PathAt<
+										G,
+										'declaration.member.event.signature.abstract.extern.private.protected',
+										M,
+										`declaration.member.event.${string}`
+									>;
+								};
+								readonly protected: PathAt<
+									G,
+									'declaration.member.event.signature.abstract.extern.protected',
+									M,
+									`declaration.member.event.${string}`
+								> & {
+									readonly internal: PathAt<
+										G,
+										'declaration.member.event.signature.abstract.extern.protected.internal',
+										M,
+										`declaration.member.event.${string}`
+									>;
+								};
+								readonly public: PathAt<
+									G,
+									'declaration.member.event.signature.abstract.extern.public',
+									M,
+									`declaration.member.event.${string}`
+								> & {
+									readonly internal: PathAt<
+										G,
+										'declaration.member.event.signature.abstract.extern.public.internal',
+										M,
+										`declaration.member.event.${string}`
+									>;
+									readonly restricted: PathAt<
+										G,
+										'declaration.member.event.signature.abstract.extern.public.restricted',
+										M,
+										`declaration.member.event.${string}`
+									>;
+								};
+							};
+							readonly private: PathAt<
+								G,
+								'declaration.member.event.signature.abstract.private',
+								M,
+								`declaration.member.event.${string}`
+							> & {
+								readonly protected: PathAt<
+									G,
+									'declaration.member.event.signature.abstract.private.protected',
+									M,
+									`declaration.member.event.${string}`
+								>;
+							};
+							readonly protected: PathAt<
+								G,
+								'declaration.member.event.signature.abstract.protected',
+								M,
+								`declaration.member.event.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.event.signature.abstract.protected.internal',
+									M,
+									`declaration.member.event.${string}`
+								>;
+							};
+							readonly public: PathAt<
+								G,
+								'declaration.member.event.signature.abstract.public',
+								M,
+								`declaration.member.event.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.event.signature.abstract.public.internal',
+									M,
+									`declaration.member.event.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.event.signature.abstract.public.restricted',
+									M,
+									`declaration.member.event.${string}`
+								>;
+							};
+						};
+					};
+				};
+				readonly field: PathAt<
+					G,
+					'declaration.member.field',
+					M,
+					'declaration.member.field' | `declaration.member.field.${string}`
+				> & {
+					readonly definite: PathAt<G, 'declaration.member.field.definite', M, `declaration.member.field.${string}`> & {
+						readonly private: PathAt<
+							G,
+							'declaration.member.field.definite.private',
+							M,
+							`declaration.member.field.${string}`
+						> & {
+							readonly protected: PathAt<
+								G,
+								'declaration.member.field.definite.private.protected',
+								M,
+								`declaration.member.field.${string}`
+							>;
+						};
+						readonly private_name: PathAt<
+							G,
+							'declaration.member.field.definite.private_name',
+							M,
+							`declaration.member.field.${string}`
+						>;
+						readonly protected: PathAt<
+							G,
+							'declaration.member.field.definite.protected',
+							M,
+							`declaration.member.field.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.field.definite.protected.internal',
+								M,
+								`declaration.member.field.${string}`
+							>;
+						};
+						readonly public: PathAt<
+							G,
+							'declaration.member.field.definite.public',
+							M,
+							`declaration.member.field.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.field.definite.public.internal',
+								M,
+								`declaration.member.field.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.member.field.definite.public.restricted',
+								M,
+								`declaration.member.field.${string}`
+							>;
+						};
+					};
+					readonly event: PathAt<G, 'declaration.member.field.event', M, `declaration.member.field.${string}`> & {
+						readonly extern: PathAt<
+							G,
+							'declaration.member.field.event.extern',
+							M,
+							`declaration.member.field.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.field.event.extern.private',
+								M,
+								`declaration.member.field.${string}`
+							> & {
+								readonly protected: PathAt<
+									G,
+									'declaration.member.field.event.extern.private.protected',
+									M,
+									`declaration.member.field.${string}`
+								>;
+							};
+							readonly private_name: PathAt<
+								G,
+								'declaration.member.field.event.extern.private_name',
+								M,
+								`declaration.member.field.${string}`
+							>;
+							readonly protected: PathAt<
+								G,
+								'declaration.member.field.event.extern.protected',
+								M,
+								`declaration.member.field.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.field.event.extern.protected.internal',
+									M,
+									`declaration.member.field.${string}`
+								>;
+							};
+							readonly public: PathAt<
+								G,
+								'declaration.member.field.event.extern.public',
+								M,
+								`declaration.member.field.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.field.event.extern.public.internal',
+									M,
+									`declaration.member.field.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.field.event.extern.public.restricted',
+									M,
+									`declaration.member.field.${string}`
+								>;
+							};
+						};
+						readonly private: PathAt<
+							G,
+							'declaration.member.field.event.private',
+							M,
+							`declaration.member.field.${string}`
+						> & {
+							readonly protected: PathAt<
+								G,
+								'declaration.member.field.event.private.protected',
+								M,
+								`declaration.member.field.${string}`
+							>;
+						};
+						readonly private_name: PathAt<
+							G,
+							'declaration.member.field.event.private_name',
+							M,
+							`declaration.member.field.${string}`
+						>;
+						readonly protected: PathAt<
+							G,
+							'declaration.member.field.event.protected',
+							M,
+							`declaration.member.field.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.field.event.protected.internal',
+								M,
+								`declaration.member.field.${string}`
+							>;
+						};
+						readonly public: PathAt<
+							G,
+							'declaration.member.field.event.public',
+							M,
+							`declaration.member.field.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.field.event.public.internal',
+								M,
+								`declaration.member.field.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.member.field.event.public.restricted',
+								M,
+								`declaration.member.field.${string}`
+							>;
+						};
+					};
+					readonly optional: PathAt<G, 'declaration.member.field.optional', M, `declaration.member.field.${string}`> & {
+						readonly private: PathAt<
+							G,
+							'declaration.member.field.optional.private',
+							M,
+							`declaration.member.field.${string}`
+						> & {
+							readonly protected: PathAt<
+								G,
+								'declaration.member.field.optional.private.protected',
+								M,
+								`declaration.member.field.${string}`
+							>;
+						};
+						readonly private_name: PathAt<
+							G,
+							'declaration.member.field.optional.private_name',
+							M,
+							`declaration.member.field.${string}`
+						>;
+						readonly protected: PathAt<
+							G,
+							'declaration.member.field.optional.protected',
+							M,
+							`declaration.member.field.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.field.optional.protected.internal',
+								M,
+								`declaration.member.field.${string}`
+							>;
+						};
+						readonly public: PathAt<
+							G,
+							'declaration.member.field.optional.public',
+							M,
+							`declaration.member.field.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.field.optional.public.internal',
+								M,
+								`declaration.member.field.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.member.field.optional.public.restricted',
+								M,
+								`declaration.member.field.${string}`
+							>;
+						};
+					};
+					readonly private: PathAt<G, 'declaration.member.field.private', M, `declaration.member.field.${string}`> & {
+						readonly protected: PathAt<
+							G,
+							'declaration.member.field.private.protected',
+							M,
+							`declaration.member.field.${string}`
+						>;
+					};
+					readonly private_name: PathAt<
+						G,
+						'declaration.member.field.private_name',
+						M,
+						`declaration.member.field.${string}`
+					>;
+					readonly protected: PathAt<
+						G,
+						'declaration.member.field.protected',
+						M,
+						`declaration.member.field.${string}`
+					> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.member.field.protected.internal',
+							M,
+							`declaration.member.field.${string}`
+						>;
+					};
+					readonly public: PathAt<G, 'declaration.member.field.public', M, `declaration.member.field.${string}`> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.member.field.public.internal',
+							M,
+							`declaration.member.field.${string}`
+						>;
+						readonly restricted: PathAt<
+							G,
+							'declaration.member.field.public.restricted',
+							M,
+							`declaration.member.field.${string}`
+						>;
+					};
+					readonly signature: PathAt<
+						G,
+						'declaration.member.field.signature',
+						M,
+						`declaration.member.field.${string}`
+					> & {
+						readonly private: PathAt<
+							G,
+							'declaration.member.field.signature.private',
+							M,
+							`declaration.member.field.${string}`
+						> & {
+							readonly protected: PathAt<
+								G,
+								'declaration.member.field.signature.private.protected',
+								M,
+								`declaration.member.field.${string}`
+							>;
+						};
+						readonly private_name: PathAt<
+							G,
+							'declaration.member.field.signature.private_name',
+							M,
+							`declaration.member.field.${string}`
+						>;
+						readonly protected: PathAt<
+							G,
+							'declaration.member.field.signature.protected',
+							M,
+							`declaration.member.field.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.field.signature.protected.internal',
+								M,
+								`declaration.member.field.${string}`
+							>;
+						};
+						readonly public: PathAt<
+							G,
+							'declaration.member.field.signature.public',
+							M,
+							`declaration.member.field.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.field.signature.public.internal',
+								M,
+								`declaration.member.field.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.member.field.signature.public.restricted',
+								M,
+								`declaration.member.field.${string}`
+							>;
+						};
+					};
+				};
+				readonly index: PathAt<
+					G,
+					'declaration.member.index',
+					M,
+					'declaration.member.index' | `declaration.member.index.${string}`
+				> & {
+					readonly extern: PathAt<G, 'declaration.member.index.extern', M, `declaration.member.index.${string}`> & {
+						readonly private: PathAt<
+							G,
+							'declaration.member.index.extern.private',
+							M,
+							`declaration.member.index.${string}`
+						> & {
+							readonly protected: PathAt<
+								G,
+								'declaration.member.index.extern.private.protected',
+								M,
+								`declaration.member.index.${string}`
+							>;
+						};
+						readonly protected: PathAt<
+							G,
+							'declaration.member.index.extern.protected',
+							M,
+							`declaration.member.index.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.index.extern.protected.internal',
+								M,
+								`declaration.member.index.${string}`
+							>;
+						};
+						readonly public: PathAt<
+							G,
+							'declaration.member.index.extern.public',
+							M,
+							`declaration.member.index.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.index.extern.public.internal',
+								M,
+								`declaration.member.index.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.member.index.extern.public.restricted',
+								M,
+								`declaration.member.index.${string}`
+							>;
+						};
+					};
+					readonly private: PathAt<G, 'declaration.member.index.private', M, `declaration.member.index.${string}`> & {
+						readonly protected: PathAt<
+							G,
+							'declaration.member.index.private.protected',
+							M,
+							`declaration.member.index.${string}`
+						>;
+					};
+					readonly protected: PathAt<
+						G,
+						'declaration.member.index.protected',
+						M,
+						`declaration.member.index.${string}`
+					> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.member.index.protected.internal',
+							M,
+							`declaration.member.index.${string}`
+						>;
+					};
+					readonly public: PathAt<G, 'declaration.member.index.public', M, `declaration.member.index.${string}`> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.member.index.public.internal',
+							M,
+							`declaration.member.index.${string}`
+						>;
+						readonly restricted: PathAt<
+							G,
+							'declaration.member.index.public.restricted',
+							M,
+							`declaration.member.index.${string}`
+						>;
+					};
+					readonly signature: SpaceAt<'declaration.member.index.signature', M, `declaration.member.index.${string}`> & {
+						readonly abstract: PathAt<
+							G,
+							'declaration.member.index.signature.abstract',
+							M,
+							`declaration.member.index.${string}`
+						> & {
+							readonly extern: PathAt<
+								G,
+								'declaration.member.index.signature.abstract.extern',
+								M,
+								`declaration.member.index.${string}`
+							> & {
+								readonly private: PathAt<
+									G,
+									'declaration.member.index.signature.abstract.extern.private',
+									M,
+									`declaration.member.index.${string}`
+								> & {
+									readonly protected: PathAt<
+										G,
+										'declaration.member.index.signature.abstract.extern.private.protected',
+										M,
+										`declaration.member.index.${string}`
+									>;
+								};
+								readonly protected: PathAt<
+									G,
+									'declaration.member.index.signature.abstract.extern.protected',
+									M,
+									`declaration.member.index.${string}`
+								> & {
+									readonly internal: PathAt<
+										G,
+										'declaration.member.index.signature.abstract.extern.protected.internal',
+										M,
+										`declaration.member.index.${string}`
+									>;
+								};
+								readonly public: PathAt<
+									G,
+									'declaration.member.index.signature.abstract.extern.public',
+									M,
+									`declaration.member.index.${string}`
+								> & {
+									readonly internal: PathAt<
+										G,
+										'declaration.member.index.signature.abstract.extern.public.internal',
+										M,
+										`declaration.member.index.${string}`
+									>;
+									readonly restricted: PathAt<
+										G,
+										'declaration.member.index.signature.abstract.extern.public.restricted',
+										M,
+										`declaration.member.index.${string}`
+									>;
+								};
+							};
+							readonly private: PathAt<
+								G,
+								'declaration.member.index.signature.abstract.private',
+								M,
+								`declaration.member.index.${string}`
+							> & {
+								readonly protected: PathAt<
+									G,
+									'declaration.member.index.signature.abstract.private.protected',
+									M,
+									`declaration.member.index.${string}`
+								>;
+							};
+							readonly protected: PathAt<
+								G,
+								'declaration.member.index.signature.abstract.protected',
+								M,
+								`declaration.member.index.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.index.signature.abstract.protected.internal',
+									M,
+									`declaration.member.index.${string}`
+								>;
+							};
+							readonly public: PathAt<
+								G,
+								'declaration.member.index.signature.abstract.public',
+								M,
+								`declaration.member.index.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.index.signature.abstract.public.internal',
+									M,
+									`declaration.member.index.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.index.signature.abstract.public.restricted',
+									M,
+									`declaration.member.index.${string}`
+								>;
+							};
+						};
+					};
+				};
+				readonly macro: gate.In<
+					G,
+					features.SyntacticMetaprogramming,
+					AliasAt<
+						'declaration.member.macro',
+						M,
+						PathAt<G, 'expression.call.macro', M, `declaration.member.macro.${string}` | `expression.call.${string}`>
+					>
+				>;
+				readonly method: PathAt<
+					G,
+					'declaration.member.method',
+					M,
+					'declaration.member.method' | `declaration.member.method.${string}`
+				> & {
+					readonly class: PathAt<G, 'declaration.member.method.class', M, `declaration.member.method.${string}`> & {
+						readonly private: PathAt<
+							G,
+							'declaration.member.method.class.private',
+							M,
+							`declaration.member.method.${string}`
+						> & {
+							readonly protected: PathAt<
+								G,
+								'declaration.member.method.class.private.protected',
+								M,
+								`declaration.member.method.${string}`
+							>;
+						};
+						readonly private_name: PathAt<
+							G,
+							'declaration.member.method.class.private_name',
+							M,
+							`declaration.member.method.${string}`
+						>;
+						readonly protected: PathAt<
+							G,
+							'declaration.member.method.class.protected',
+							M,
+							`declaration.member.method.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.method.class.protected.internal',
+								M,
+								`declaration.member.method.${string}`
+							>;
+						};
+						readonly public: PathAt<
+							G,
+							'declaration.member.method.class.public',
+							M,
+							`declaration.member.method.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.method.class.public.internal',
+								M,
+								`declaration.member.method.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.member.method.class.public.restricted',
+								M,
+								`declaration.member.method.${string}`
+							>;
+						};
+					};
+					readonly extern: PathAt<G, 'declaration.member.method.extern', M, `declaration.member.method.${string}`> & {
+						readonly private: PathAt<
+							G,
+							'declaration.member.method.extern.private',
+							M,
+							`declaration.member.method.${string}`
+						> & {
+							readonly protected: PathAt<
+								G,
+								'declaration.member.method.extern.private.protected',
+								M,
+								`declaration.member.method.${string}`
+							>;
+						};
+						readonly private_name: PathAt<
+							G,
+							'declaration.member.method.extern.private_name',
+							M,
+							`declaration.member.method.${string}`
+						>;
+						readonly protected: PathAt<
+							G,
+							'declaration.member.method.extern.protected',
+							M,
+							`declaration.member.method.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.method.extern.protected.internal',
+								M,
+								`declaration.member.method.${string}`
+							>;
+						};
+						readonly public: PathAt<
+							G,
+							'declaration.member.method.extern.public',
+							M,
+							`declaration.member.method.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.method.extern.public.internal',
+								M,
+								`declaration.member.method.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.member.method.extern.public.restricted',
+								M,
+								`declaration.member.method.${string}`
+							>;
+						};
+					};
+					readonly private: PathAt<G, 'declaration.member.method.private', M, `declaration.member.method.${string}`> & {
+						readonly protected: PathAt<
+							G,
+							'declaration.member.method.private.protected',
+							M,
+							`declaration.member.method.${string}`
+						>;
+					};
+					readonly private_name: PathAt<
+						G,
+						'declaration.member.method.private_name',
+						M,
+						`declaration.member.method.${string}`
+					>;
+					readonly protected: PathAt<
+						G,
+						'declaration.member.method.protected',
+						M,
+						`declaration.member.method.${string}`
+					> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.member.method.protected.internal',
+							M,
+							`declaration.member.method.${string}`
+						>;
+					};
+					readonly public: PathAt<G, 'declaration.member.method.public', M, `declaration.member.method.${string}`> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.member.method.public.internal',
+							M,
+							`declaration.member.method.${string}`
+						>;
+						readonly restricted: PathAt<
+							G,
+							'declaration.member.method.public.restricted',
+							M,
+							`declaration.member.method.${string}`
+						>;
+					};
+					readonly signature: PathAt<
+						G,
+						'declaration.member.method.signature',
+						M,
+						`declaration.member.method.${string}`
+					> & {
+						readonly abstract: PathAt<
+							G,
+							'declaration.member.method.signature.abstract',
+							M,
+							`declaration.member.method.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.method.signature.abstract.private',
+								M,
+								`declaration.member.method.${string}`
+							> & {
+								readonly protected: PathAt<
+									G,
+									'declaration.member.method.signature.abstract.private.protected',
+									M,
+									`declaration.member.method.${string}`
+								>;
+							};
+							readonly protected: PathAt<
+								G,
+								'declaration.member.method.signature.abstract.protected',
+								M,
+								`declaration.member.method.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.method.signature.abstract.protected.internal',
+									M,
+									`declaration.member.method.${string}`
+								>;
+							};
+							readonly public: PathAt<
+								G,
+								'declaration.member.method.signature.abstract.public',
+								M,
+								`declaration.member.method.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.method.signature.abstract.public.internal',
+									M,
+									`declaration.member.method.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.method.signature.abstract.public.restricted',
+									M,
+									`declaration.member.method.${string}`
+								>;
+							};
+						};
+						readonly extern: PathAt<
+							G,
+							'declaration.member.method.signature.extern',
+							M,
+							`declaration.member.method.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.method.signature.extern.private',
+								M,
+								`declaration.member.method.${string}`
+							> & {
+								readonly protected: PathAt<
+									G,
+									'declaration.member.method.signature.extern.private.protected',
+									M,
+									`declaration.member.method.${string}`
+								>;
+							};
+							readonly private_name: PathAt<
+								G,
+								'declaration.member.method.signature.extern.private_name',
+								M,
+								`declaration.member.method.${string}`
+							>;
+							readonly protected: PathAt<
+								G,
+								'declaration.member.method.signature.extern.protected',
+								M,
+								`declaration.member.method.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.method.signature.extern.protected.internal',
+									M,
+									`declaration.member.method.${string}`
+								>;
+							};
+							readonly public: PathAt<
+								G,
+								'declaration.member.method.signature.extern.public',
+								M,
+								`declaration.member.method.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.method.signature.extern.public.internal',
+									M,
+									`declaration.member.method.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.method.signature.extern.public.restricted',
+									M,
+									`declaration.member.method.${string}`
+								>;
+							};
+						};
+						readonly private: PathAt<
+							G,
+							'declaration.member.method.signature.private',
+							M,
+							`declaration.member.method.${string}`
+						> & {
+							readonly protected: PathAt<
+								G,
+								'declaration.member.method.signature.private.protected',
+								M,
+								`declaration.member.method.${string}`
+							>;
+						};
+						readonly private_name: PathAt<
+							G,
+							'declaration.member.method.signature.private_name',
+							M,
+							`declaration.member.method.${string}`
+						>;
+						readonly protected: PathAt<
+							G,
+							'declaration.member.method.signature.protected',
+							M,
+							`declaration.member.method.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.method.signature.protected.internal',
+								M,
+								`declaration.member.method.${string}`
+							>;
+						};
+						readonly public: PathAt<
+							G,
+							'declaration.member.method.signature.public',
+							M,
+							`declaration.member.method.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.method.signature.public.internal',
+								M,
+								`declaration.member.method.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.member.method.signature.public.restricted',
+								M,
+								`declaration.member.method.${string}`
+							>;
+						};
+						readonly static: PathAt<
+							G,
+							'declaration.member.method.signature.static',
+							M,
+							`declaration.member.method.${string}`
+						> & {
+							readonly extern: PathAt<
+								G,
+								'declaration.member.method.signature.static.extern',
+								M,
+								`declaration.member.method.${string}`
+							> & {
+								readonly private: PathAt<
+									G,
+									'declaration.member.method.signature.static.extern.private',
+									M,
+									`declaration.member.method.${string}`
+								> & {
+									readonly protected: PathAt<
+										G,
+										'declaration.member.method.signature.static.extern.private.protected',
+										M,
+										`declaration.member.method.${string}`
+									>;
+								};
+								readonly private_name: PathAt<
+									G,
+									'declaration.member.method.signature.static.extern.private_name',
+									M,
+									`declaration.member.method.${string}`
+								>;
+								readonly protected: PathAt<
+									G,
+									'declaration.member.method.signature.static.extern.protected',
+									M,
+									`declaration.member.method.${string}`
+								> & {
+									readonly internal: PathAt<
+										G,
+										'declaration.member.method.signature.static.extern.protected.internal',
+										M,
+										`declaration.member.method.${string}`
+									>;
+								};
+								readonly public: PathAt<
+									G,
+									'declaration.member.method.signature.static.extern.public',
+									M,
+									`declaration.member.method.${string}`
+								> & {
+									readonly internal: PathAt<
+										G,
+										'declaration.member.method.signature.static.extern.public.internal',
+										M,
+										`declaration.member.method.${string}`
+									>;
+									readonly restricted: PathAt<
+										G,
+										'declaration.member.method.signature.static.extern.public.restricted',
+										M,
+										`declaration.member.method.${string}`
+									>;
+								};
+							};
+							readonly private: PathAt<
+								G,
+								'declaration.member.method.signature.static.private',
+								M,
+								`declaration.member.method.${string}`
+							> & {
+								readonly protected: PathAt<
+									G,
+									'declaration.member.method.signature.static.private.protected',
+									M,
+									`declaration.member.method.${string}`
+								>;
+							};
+							readonly private_name: PathAt<
+								G,
+								'declaration.member.method.signature.static.private_name',
+								M,
+								`declaration.member.method.${string}`
+							>;
+							readonly protected: PathAt<
+								G,
+								'declaration.member.method.signature.static.protected',
+								M,
+								`declaration.member.method.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.method.signature.static.protected.internal',
+									M,
+									`declaration.member.method.${string}`
+								>;
+							};
+							readonly public: PathAt<
+								G,
+								'declaration.member.method.signature.static.public',
+								M,
+								`declaration.member.method.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.method.signature.static.public.internal',
+									M,
+									`declaration.member.method.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.method.signature.static.public.restricted',
+									M,
+									`declaration.member.method.${string}`
+								>;
+							};
+						};
+					};
+					readonly special: PathAt<G, 'declaration.member.method.special', M, `declaration.member.method.${string}`>;
+					readonly static: PathAt<G, 'declaration.member.method.static', M, `declaration.member.method.${string}`> & {
+						readonly extern: PathAt<
+							G,
+							'declaration.member.method.static.extern',
+							M,
+							`declaration.member.method.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.method.static.extern.private',
+								M,
+								`declaration.member.method.${string}`
+							> & {
+								readonly protected: PathAt<
+									G,
+									'declaration.member.method.static.extern.private.protected',
+									M,
+									`declaration.member.method.${string}`
+								>;
+							};
+							readonly private_name: PathAt<
+								G,
+								'declaration.member.method.static.extern.private_name',
+								M,
+								`declaration.member.method.${string}`
+							>;
+							readonly protected: PathAt<
+								G,
+								'declaration.member.method.static.extern.protected',
+								M,
+								`declaration.member.method.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.method.static.extern.protected.internal',
+									M,
+									`declaration.member.method.${string}`
+								>;
+							};
+							readonly public: PathAt<
+								G,
+								'declaration.member.method.static.extern.public',
+								M,
+								`declaration.member.method.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.method.static.extern.public.internal',
+									M,
+									`declaration.member.method.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.method.static.extern.public.restricted',
+									M,
+									`declaration.member.method.${string}`
+								>;
+							};
+						};
+						readonly private: PathAt<
+							G,
+							'declaration.member.method.static.private',
+							M,
+							`declaration.member.method.${string}`
+						> & {
+							readonly protected: PathAt<
+								G,
+								'declaration.member.method.static.private.protected',
+								M,
+								`declaration.member.method.${string}`
+							>;
+						};
+						readonly private_name: PathAt<
+							G,
+							'declaration.member.method.static.private_name',
+							M,
+							`declaration.member.method.${string}`
+						>;
+						readonly protected: PathAt<
+							G,
+							'declaration.member.method.static.protected',
+							M,
+							`declaration.member.method.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.method.static.protected.internal',
+								M,
+								`declaration.member.method.${string}`
+							>;
+						};
+						readonly public: PathAt<
+							G,
+							'declaration.member.method.static.public',
+							M,
+							`declaration.member.method.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.method.static.public.internal',
+								M,
+								`declaration.member.method.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.member.method.static.public.restricted',
+								M,
+								`declaration.member.method.${string}`
+							>;
+						};
+					};
+				};
+				readonly operator: PathAt<
+					G,
+					'declaration.member.operator',
+					M,
+					'declaration.member.operator' | `declaration.member.operator.${string}`
+				> & {
+					readonly arithmetic: SpaceAt<
+						'declaration.member.operator.arithmetic',
+						M,
+						`declaration.member.operator.${string}`
+					> & {
+						readonly add: PathAt<
+							G,
+							'declaration.member.operator.arithmetic.add',
+							M,
+							`declaration.member.operator.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.operator.arithmetic.add.private',
+								M,
+								`declaration.member.operator.${string}`
+							>;
+							readonly public: PathAt<
+								G,
+								'declaration.member.operator.arithmetic.add.public',
+								M,
+								`declaration.member.operator.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.operator.arithmetic.add.public.internal',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.operator.arithmetic.add.public.restricted',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+							};
+						};
+						readonly divide: PathAt<
+							G,
+							'declaration.member.operator.arithmetic.divide',
+							M,
+							`declaration.member.operator.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.operator.arithmetic.divide.private',
+								M,
+								`declaration.member.operator.${string}`
+							>;
+							readonly public: PathAt<
+								G,
+								'declaration.member.operator.arithmetic.divide.public',
+								M,
+								`declaration.member.operator.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.operator.arithmetic.divide.public.internal',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.operator.arithmetic.divide.public.restricted',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+							};
+						};
+						readonly modulo: PathAt<
+							G,
+							'declaration.member.operator.arithmetic.modulo',
+							M,
+							`declaration.member.operator.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.operator.arithmetic.modulo.private',
+								M,
+								`declaration.member.operator.${string}`
+							>;
+							readonly public: PathAt<
+								G,
+								'declaration.member.operator.arithmetic.modulo.public',
+								M,
+								`declaration.member.operator.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.operator.arithmetic.modulo.public.internal',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.operator.arithmetic.modulo.public.restricted',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+							};
+						};
+						readonly multiply: PathAt<
+							G,
+							'declaration.member.operator.arithmetic.multiply',
+							M,
+							`declaration.member.operator.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.operator.arithmetic.multiply.private',
+								M,
+								`declaration.member.operator.${string}`
+							>;
+							readonly public: PathAt<
+								G,
+								'declaration.member.operator.arithmetic.multiply.public',
+								M,
+								`declaration.member.operator.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.operator.arithmetic.multiply.public.internal',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.operator.arithmetic.multiply.public.restricted',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+							};
+						};
+						readonly subtract: PathAt<
+							G,
+							'declaration.member.operator.arithmetic.subtract',
+							M,
+							`declaration.member.operator.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.operator.arithmetic.subtract.private',
+								M,
+								`declaration.member.operator.${string}`
+							>;
+							readonly public: PathAt<
+								G,
+								'declaration.member.operator.arithmetic.subtract.public',
+								M,
+								`declaration.member.operator.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.operator.arithmetic.subtract.public.internal',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.operator.arithmetic.subtract.public.restricted',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+							};
+						};
+					};
+					readonly bitwise: SpaceAt<
+						'declaration.member.operator.bitwise',
+						M,
+						`declaration.member.operator.${string}`
+					> & {
+						readonly and: PathAt<
+							G,
+							'declaration.member.operator.bitwise.and',
+							M,
+							`declaration.member.operator.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.operator.bitwise.and.private',
+								M,
+								`declaration.member.operator.${string}`
+							>;
+							readonly public: PathAt<
+								G,
+								'declaration.member.operator.bitwise.and.public',
+								M,
+								`declaration.member.operator.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.operator.bitwise.and.public.internal',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.operator.bitwise.and.public.restricted',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+							};
+						};
+						readonly or: PathAt<
+							G,
+							'declaration.member.operator.bitwise.or',
+							M,
+							`declaration.member.operator.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.operator.bitwise.or.private',
+								M,
+								`declaration.member.operator.${string}`
+							>;
+							readonly public: PathAt<
+								G,
+								'declaration.member.operator.bitwise.or.public',
+								M,
+								`declaration.member.operator.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.operator.bitwise.or.public.internal',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.operator.bitwise.or.public.restricted',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+							};
+						};
+						readonly xor: PathAt<
+							G,
+							'declaration.member.operator.bitwise.xor',
+							M,
+							`declaration.member.operator.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.operator.bitwise.xor.private',
+								M,
+								`declaration.member.operator.${string}`
+							>;
+							readonly public: PathAt<
+								G,
+								'declaration.member.operator.bitwise.xor.public',
+								M,
+								`declaration.member.operator.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.operator.bitwise.xor.public.internal',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.operator.bitwise.xor.public.restricted',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+							};
+						};
+					};
+					readonly boolean: SpaceAt<
+						'declaration.member.operator.boolean',
+						M,
+						`declaration.member.operator.${string}`
+					> & {
+						readonly false: PathAt<
+							G,
+							'declaration.member.operator.boolean.false',
+							M,
+							`declaration.member.operator.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.operator.boolean.false.private',
+								M,
+								`declaration.member.operator.${string}`
+							>;
+							readonly public: PathAt<
+								G,
+								'declaration.member.operator.boolean.false.public',
+								M,
+								`declaration.member.operator.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.operator.boolean.false.public.internal',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.operator.boolean.false.public.restricted',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+							};
+						};
+						readonly true: PathAt<
+							G,
+							'declaration.member.operator.boolean.true',
+							M,
+							`declaration.member.operator.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.operator.boolean.true.private',
+								M,
+								`declaration.member.operator.${string}`
+							>;
+							readonly public: PathAt<
+								G,
+								'declaration.member.operator.boolean.true.public',
+								M,
+								`declaration.member.operator.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.operator.boolean.true.public.internal',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.operator.boolean.true.public.restricted',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+							};
+						};
+					};
+					readonly comparison: SpaceAt<
+						'declaration.member.operator.comparison',
+						M,
+						`declaration.member.operator.${string}`
+					> & {
+						readonly equal: PathAt<
+							G,
+							'declaration.member.operator.comparison.equal',
+							M,
+							`declaration.member.operator.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.operator.comparison.equal.private',
+								M,
+								`declaration.member.operator.${string}`
+							>;
+							readonly public: PathAt<
+								G,
+								'declaration.member.operator.comparison.equal.public',
+								M,
+								`declaration.member.operator.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.operator.comparison.equal.public.internal',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.operator.comparison.equal.public.restricted',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+							};
+						};
+						readonly greater: PathAt<
+							G,
+							'declaration.member.operator.comparison.greater',
+							M,
+							`declaration.member.operator.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.operator.comparison.greater.private',
+								M,
+								`declaration.member.operator.${string}`
+							>;
+							readonly public: PathAt<
+								G,
+								'declaration.member.operator.comparison.greater.public',
+								M,
+								`declaration.member.operator.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.operator.comparison.greater.public.internal',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.operator.comparison.greater.public.restricted',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+							};
+						};
+						readonly greater_equal: PathAt<
+							G,
+							'declaration.member.operator.comparison.greater_equal',
+							M,
+							`declaration.member.operator.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.operator.comparison.greater_equal.private',
+								M,
+								`declaration.member.operator.${string}`
+							>;
+							readonly public: PathAt<
+								G,
+								'declaration.member.operator.comparison.greater_equal.public',
+								M,
+								`declaration.member.operator.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.operator.comparison.greater_equal.public.internal',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.operator.comparison.greater_equal.public.restricted',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+							};
+						};
+						readonly less: PathAt<
+							G,
+							'declaration.member.operator.comparison.less',
+							M,
+							`declaration.member.operator.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.operator.comparison.less.private',
+								M,
+								`declaration.member.operator.${string}`
+							>;
+							readonly public: PathAt<
+								G,
+								'declaration.member.operator.comparison.less.public',
+								M,
+								`declaration.member.operator.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.operator.comparison.less.public.internal',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.operator.comparison.less.public.restricted',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+							};
+						};
+						readonly less_equal: PathAt<
+							G,
+							'declaration.member.operator.comparison.less_equal',
+							M,
+							`declaration.member.operator.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.operator.comparison.less_equal.private',
+								M,
+								`declaration.member.operator.${string}`
+							>;
+							readonly public: PathAt<
+								G,
+								'declaration.member.operator.comparison.less_equal.public',
+								M,
+								`declaration.member.operator.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.operator.comparison.less_equal.public.internal',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.operator.comparison.less_equal.public.restricted',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+							};
+						};
+						readonly not_equal: PathAt<
+							G,
+							'declaration.member.operator.comparison.not_equal',
+							M,
+							`declaration.member.operator.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.operator.comparison.not_equal.private',
+								M,
+								`declaration.member.operator.${string}`
+							>;
+							readonly public: PathAt<
+								G,
+								'declaration.member.operator.comparison.not_equal.public',
+								M,
+								`declaration.member.operator.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.operator.comparison.not_equal.public.internal',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.operator.comparison.not_equal.public.restricted',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+							};
+						};
+					};
+					readonly conversion: PathAt<
+						G,
+						'declaration.member.operator.conversion',
+						M,
+						`declaration.member.operator.${string}`
+					> & {
+						readonly explicit: PathAt<
+							G,
+							'declaration.member.operator.conversion.explicit',
+							M,
+							`declaration.member.operator.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.operator.conversion.explicit.private',
+								M,
+								`declaration.member.operator.${string}`
+							>;
+							readonly public: PathAt<
+								G,
+								'declaration.member.operator.conversion.explicit.public',
+								M,
+								`declaration.member.operator.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.operator.conversion.explicit.public.internal',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.operator.conversion.explicit.public.restricted',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+							};
+						};
+						readonly implicit: PathAt<
+							G,
+							'declaration.member.operator.conversion.implicit',
+							M,
+							`declaration.member.operator.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.operator.conversion.implicit.private',
+								M,
+								`declaration.member.operator.${string}`
+							>;
+							readonly public: PathAt<
+								G,
+								'declaration.member.operator.conversion.implicit.public',
+								M,
+								`declaration.member.operator.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.operator.conversion.implicit.public.internal',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.operator.conversion.implicit.public.restricted',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+							};
+						};
+						readonly private: PathAt<
+							G,
+							'declaration.member.operator.conversion.private',
+							M,
+							`declaration.member.operator.${string}`
+						>;
+						readonly public: PathAt<
+							G,
+							'declaration.member.operator.conversion.public',
+							M,
+							`declaration.member.operator.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.operator.conversion.public.internal',
+								M,
+								`declaration.member.operator.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.member.operator.conversion.public.restricted',
+								M,
+								`declaration.member.operator.${string}`
+							>;
+						};
+					};
+					readonly private: PathAt<
+						G,
+						'declaration.member.operator.private',
+						M,
+						`declaration.member.operator.${string}`
+					>;
+					readonly public: PathAt<
+						G,
+						'declaration.member.operator.public',
+						M,
+						`declaration.member.operator.${string}`
+					> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.member.operator.public.internal',
+							M,
+							`declaration.member.operator.${string}`
+						>;
+						readonly restricted: PathAt<
+							G,
+							'declaration.member.operator.public.restricted',
+							M,
+							`declaration.member.operator.${string}`
+						>;
+					};
+					readonly shift: SpaceAt<'declaration.member.operator.shift', M, `declaration.member.operator.${string}`> & {
+						readonly left: PathAt<
+							G,
+							'declaration.member.operator.shift.left',
+							M,
+							`declaration.member.operator.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.operator.shift.left.private',
+								M,
+								`declaration.member.operator.${string}`
+							>;
+							readonly public: PathAt<
+								G,
+								'declaration.member.operator.shift.left.public',
+								M,
+								`declaration.member.operator.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.operator.shift.left.public.internal',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.operator.shift.left.public.restricted',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+							};
+						};
+						readonly right: PathAt<
+							G,
+							'declaration.member.operator.shift.right',
+							M,
+							`declaration.member.operator.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.operator.shift.right.private',
+								M,
+								`declaration.member.operator.${string}`
+							>;
+							readonly public: PathAt<
+								G,
+								'declaration.member.operator.shift.right.public',
+								M,
+								`declaration.member.operator.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.operator.shift.right.public.internal',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.operator.shift.right.public.restricted',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+							};
+						};
+						readonly right_unsigned: PathAt<
+							G,
+							'declaration.member.operator.shift.right_unsigned',
+							M,
+							`declaration.member.operator.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.operator.shift.right_unsigned.private',
+								M,
+								`declaration.member.operator.${string}`
+							>;
+							readonly public: PathAt<
+								G,
+								'declaration.member.operator.shift.right_unsigned.public',
+								M,
+								`declaration.member.operator.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.operator.shift.right_unsigned.public.internal',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.operator.shift.right_unsigned.public.restricted',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+							};
+						};
+					};
+					readonly unary: SpaceAt<'declaration.member.operator.unary', M, `declaration.member.operator.${string}`> & {
+						readonly bitwise_not: PathAt<
+							G,
+							'declaration.member.operator.unary.bitwise_not',
+							M,
+							`declaration.member.operator.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.operator.unary.bitwise_not.private',
+								M,
+								`declaration.member.operator.${string}`
+							>;
+							readonly public: PathAt<
+								G,
+								'declaration.member.operator.unary.bitwise_not.public',
+								M,
+								`declaration.member.operator.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.operator.unary.bitwise_not.public.internal',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.operator.unary.bitwise_not.public.restricted',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+							};
+						};
+						readonly not: PathAt<
+							G,
+							'declaration.member.operator.unary.not',
+							M,
+							`declaration.member.operator.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.operator.unary.not.private',
+								M,
+								`declaration.member.operator.${string}`
+							>;
+							readonly public: PathAt<
+								G,
+								'declaration.member.operator.unary.not.public',
+								M,
+								`declaration.member.operator.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.operator.unary.not.public.internal',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.operator.unary.not.public.restricted',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+							};
+						};
+					};
+					readonly update: SpaceAt<'declaration.member.operator.update', M, `declaration.member.operator.${string}`> & {
+						readonly decrement: PathAt<
+							G,
+							'declaration.member.operator.update.decrement',
+							M,
+							`declaration.member.operator.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.operator.update.decrement.private',
+								M,
+								`declaration.member.operator.${string}`
+							>;
+							readonly public: PathAt<
+								G,
+								'declaration.member.operator.update.decrement.public',
+								M,
+								`declaration.member.operator.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.operator.update.decrement.public.internal',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.operator.update.decrement.public.restricted',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+							};
+						};
+						readonly increment: PathAt<
+							G,
+							'declaration.member.operator.update.increment',
+							M,
+							`declaration.member.operator.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.operator.update.increment.private',
+								M,
+								`declaration.member.operator.${string}`
+							>;
+							readonly public: PathAt<
+								G,
+								'declaration.member.operator.update.increment.public',
+								M,
+								`declaration.member.operator.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.operator.update.increment.public.internal',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.operator.update.increment.public.restricted',
+									M,
+									`declaration.member.operator.${string}`
+								>;
+							};
+						};
+					};
+				};
+				readonly property: PathAt<
+					G,
+					'declaration.member.property',
+					M,
+					'declaration.member.property' | `declaration.member.property.${string}`
+				> & {
+					readonly definite: PathAt<
+						G,
+						'declaration.member.property.definite',
+						M,
+						`declaration.member.property.${string}`
+					> & {
+						readonly extern: PathAt<
+							G,
+							'declaration.member.property.definite.extern',
+							M,
+							`declaration.member.property.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.property.definite.extern.private',
+								M,
+								`declaration.member.property.${string}`
+							> & {
+								readonly protected: PathAt<
+									G,
+									'declaration.member.property.definite.extern.private.protected',
+									M,
+									`declaration.member.property.${string}`
+								>;
+							};
+							readonly private_name: PathAt<
+								G,
+								'declaration.member.property.definite.extern.private_name',
+								M,
+								`declaration.member.property.${string}`
+							>;
+							readonly protected: PathAt<
+								G,
+								'declaration.member.property.definite.extern.protected',
+								M,
+								`declaration.member.property.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.property.definite.extern.protected.internal',
+									M,
+									`declaration.member.property.${string}`
+								>;
+							};
+							readonly public: PathAt<
+								G,
+								'declaration.member.property.definite.extern.public',
+								M,
+								`declaration.member.property.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.property.definite.extern.public.internal',
+									M,
+									`declaration.member.property.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.property.definite.extern.public.restricted',
+									M,
+									`declaration.member.property.${string}`
+								>;
+							};
+						};
+						readonly private: PathAt<
+							G,
+							'declaration.member.property.definite.private',
+							M,
+							`declaration.member.property.${string}`
+						> & {
+							readonly protected: PathAt<
+								G,
+								'declaration.member.property.definite.private.protected',
+								M,
+								`declaration.member.property.${string}`
+							>;
+						};
+						readonly private_name: PathAt<
+							G,
+							'declaration.member.property.definite.private_name',
+							M,
+							`declaration.member.property.${string}`
+						>;
+						readonly protected: PathAt<
+							G,
+							'declaration.member.property.definite.protected',
+							M,
+							`declaration.member.property.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.property.definite.protected.internal',
+								M,
+								`declaration.member.property.${string}`
+							>;
+						};
+						readonly public: PathAt<
+							G,
+							'declaration.member.property.definite.public',
+							M,
+							`declaration.member.property.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.property.definite.public.internal',
+								M,
+								`declaration.member.property.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.member.property.definite.public.restricted',
+								M,
+								`declaration.member.property.${string}`
+							>;
+						};
+					};
+					readonly extern: PathAt<
+						G,
+						'declaration.member.property.extern',
+						M,
+						`declaration.member.property.${string}`
+					> & {
+						readonly private: PathAt<
+							G,
+							'declaration.member.property.extern.private',
+							M,
+							`declaration.member.property.${string}`
+						> & {
+							readonly protected: PathAt<
+								G,
+								'declaration.member.property.extern.private.protected',
+								M,
+								`declaration.member.property.${string}`
+							>;
+						};
+						readonly private_name: PathAt<
+							G,
+							'declaration.member.property.extern.private_name',
+							M,
+							`declaration.member.property.${string}`
+						>;
+						readonly protected: PathAt<
+							G,
+							'declaration.member.property.extern.protected',
+							M,
+							`declaration.member.property.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.property.extern.protected.internal',
+								M,
+								`declaration.member.property.${string}`
+							>;
+						};
+						readonly public: PathAt<
+							G,
+							'declaration.member.property.extern.public',
+							M,
+							`declaration.member.property.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.property.extern.public.internal',
+								M,
+								`declaration.member.property.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.member.property.extern.public.restricted',
+								M,
+								`declaration.member.property.${string}`
+							>;
+						};
+					};
+					readonly private: PathAt<
+						G,
+						'declaration.member.property.private',
+						M,
+						`declaration.member.property.${string}`
+					> & {
+						readonly protected: PathAt<
+							G,
+							'declaration.member.property.private.protected',
+							M,
+							`declaration.member.property.${string}`
+						>;
+					};
+					readonly private_name: PathAt<
+						G,
+						'declaration.member.property.private_name',
+						M,
+						`declaration.member.property.${string}`
+					>;
+					readonly protected: PathAt<
+						G,
+						'declaration.member.property.protected',
+						M,
+						`declaration.member.property.${string}`
+					> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.member.property.protected.internal',
+							M,
+							`declaration.member.property.${string}`
+						>;
+					};
+					readonly public: PathAt<
+						G,
+						'declaration.member.property.public',
+						M,
+						`declaration.member.property.${string}`
+					> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.member.property.public.internal',
+							M,
+							`declaration.member.property.${string}`
+						>;
+						readonly restricted: PathAt<
+							G,
+							'declaration.member.property.public.restricted',
+							M,
+							`declaration.member.property.${string}`
+						>;
+					};
+					readonly signature: PathAt<
+						G,
+						'declaration.member.property.signature',
+						M,
+						`declaration.member.property.${string}`
+					> & {
+						readonly abstract: PathAt<
+							G,
+							'declaration.member.property.signature.abstract',
+							M,
+							`declaration.member.property.${string}`
+						> & {
+							readonly extern: PathAt<
+								G,
+								'declaration.member.property.signature.abstract.extern',
+								M,
+								`declaration.member.property.${string}`
+							> & {
+								readonly private: PathAt<
+									G,
+									'declaration.member.property.signature.abstract.extern.private',
+									M,
+									`declaration.member.property.${string}`
+								> & {
+									readonly protected: PathAt<
+										G,
+										'declaration.member.property.signature.abstract.extern.private.protected',
+										M,
+										`declaration.member.property.${string}`
+									>;
+								};
+								readonly protected: PathAt<
+									G,
+									'declaration.member.property.signature.abstract.extern.protected',
+									M,
+									`declaration.member.property.${string}`
+								> & {
+									readonly internal: PathAt<
+										G,
+										'declaration.member.property.signature.abstract.extern.protected.internal',
+										M,
+										`declaration.member.property.${string}`
+									>;
+								};
+								readonly public: PathAt<
+									G,
+									'declaration.member.property.signature.abstract.extern.public',
+									M,
+									`declaration.member.property.${string}`
+								> & {
+									readonly internal: PathAt<
+										G,
+										'declaration.member.property.signature.abstract.extern.public.internal',
+										M,
+										`declaration.member.property.${string}`
+									>;
+									readonly restricted: PathAt<
+										G,
+										'declaration.member.property.signature.abstract.extern.public.restricted',
+										M,
+										`declaration.member.property.${string}`
+									>;
+								};
+							};
+							readonly private: PathAt<
+								G,
+								'declaration.member.property.signature.abstract.private',
+								M,
+								`declaration.member.property.${string}`
+							> & {
+								readonly protected: PathAt<
+									G,
+									'declaration.member.property.signature.abstract.private.protected',
+									M,
+									`declaration.member.property.${string}`
+								>;
+							};
+							readonly protected: PathAt<
+								G,
+								'declaration.member.property.signature.abstract.protected',
+								M,
+								`declaration.member.property.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.property.signature.abstract.protected.internal',
+									M,
+									`declaration.member.property.${string}`
+								>;
+							};
+							readonly public: PathAt<
+								G,
+								'declaration.member.property.signature.abstract.public',
+								M,
+								`declaration.member.property.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.property.signature.abstract.public.internal',
+									M,
+									`declaration.member.property.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.property.signature.abstract.public.restricted',
+									M,
+									`declaration.member.property.${string}`
+								>;
+							};
+						};
+						readonly extern: PathAt<
+							G,
+							'declaration.member.property.signature.extern',
+							M,
+							`declaration.member.property.${string}`
+						> & {
+							readonly private: PathAt<
+								G,
+								'declaration.member.property.signature.extern.private',
+								M,
+								`declaration.member.property.${string}`
+							> & {
+								readonly protected: PathAt<
+									G,
+									'declaration.member.property.signature.extern.private.protected',
+									M,
+									`declaration.member.property.${string}`
+								>;
+							};
+							readonly private_name: PathAt<
+								G,
+								'declaration.member.property.signature.extern.private_name',
+								M,
+								`declaration.member.property.${string}`
+							>;
+							readonly protected: PathAt<
+								G,
+								'declaration.member.property.signature.extern.protected',
+								M,
+								`declaration.member.property.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.property.signature.extern.protected.internal',
+									M,
+									`declaration.member.property.${string}`
+								>;
+							};
+							readonly public: PathAt<
+								G,
+								'declaration.member.property.signature.extern.public',
+								M,
+								`declaration.member.property.${string}`
+							> & {
+								readonly internal: PathAt<
+									G,
+									'declaration.member.property.signature.extern.public.internal',
+									M,
+									`declaration.member.property.${string}`
+								>;
+								readonly restricted: PathAt<
+									G,
+									'declaration.member.property.signature.extern.public.restricted',
+									M,
+									`declaration.member.property.${string}`
+								>;
+							};
+						};
+						readonly private: PathAt<
+							G,
+							'declaration.member.property.signature.private',
+							M,
+							`declaration.member.property.${string}`
+						> & {
+							readonly protected: PathAt<
+								G,
+								'declaration.member.property.signature.private.protected',
+								M,
+								`declaration.member.property.${string}`
+							>;
+						};
+						readonly private_name: PathAt<
+							G,
+							'declaration.member.property.signature.private_name',
+							M,
+							`declaration.member.property.${string}`
+						>;
+						readonly protected: PathAt<
+							G,
+							'declaration.member.property.signature.protected',
+							M,
+							`declaration.member.property.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.property.signature.protected.internal',
+								M,
+								`declaration.member.property.${string}`
+							>;
+						};
+						readonly public: PathAt<
+							G,
+							'declaration.member.property.signature.public',
+							M,
+							`declaration.member.property.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.member.property.signature.public.internal',
+								M,
+								`declaration.member.property.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.member.property.signature.public.restricted',
+								M,
+								`declaration.member.property.${string}`
+							>;
+						};
+					};
+				};
+				readonly signature: PathAt<
+					G,
+					'declaration.member.signature',
+					M,
+					'declaration.member.signature' | `declaration.member.signature.${string}`
+				> & {
+					readonly call: PathAt<G, 'declaration.member.signature.call', M, `declaration.member.signature.${string}`>;
+					readonly construct: PathAt<
+						G,
+						'declaration.member.signature.construct',
+						M,
+						`declaration.member.signature.${string}`
+					>;
+					readonly index: PathAt<G, 'declaration.member.signature.index', M, `declaration.member.signature.${string}`>;
+				};
+				readonly static_block: PathAt<
+					G,
+					'declaration.member.static_block',
+					M,
+					'declaration.member.static_block' | `declaration.member.static_block.${string}`
+				>;
+				readonly type: gate.In<
+					G,
+					features.NestedTypes,
+					AliasAt<
+						'declaration.member.type',
+						M,
+						SpaceAt<
+							'declaration.member.type',
+							M,
+							`declaration.member.type.${string}` | 'declaration.type' | `declaration.type.${string}`
+						>
+					>
+				>;
+				readonly type_alias: gate.In<
+					G,
+					features.AssociatedTypes,
+					AliasAt<
+						'declaration.member.type_alias',
+						M,
+						PathAt<
+							G,
+							'declaration.type.type_alias',
+							M,
+							| `declaration.member.type_alias.${string}`
+							| 'declaration.type.type_alias'
+							| `declaration.type.type_alias.${string}`
+						>
+					>
+				>;
+			};
+			readonly module: PathAt<G, 'declaration.module', M, 'declaration.module' | `declaration.module.${string}`> & {
+				readonly external: PathAt<G, 'declaration.module.external', M, `declaration.module.${string}`>;
+				readonly file_scoped: PathAt<G, 'declaration.module.file_scoped', M, `declaration.module.${string}`> & {
+					readonly private: PathAt<G, 'declaration.module.file_scoped.private', M, `declaration.module.${string}`>;
+					readonly public: PathAt<G, 'declaration.module.file_scoped.public', M, `declaration.module.${string}`> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.module.file_scoped.public.internal',
+							M,
+							`declaration.module.${string}`
+						>;
+						readonly restricted: PathAt<
+							G,
+							'declaration.module.file_scoped.public.restricted',
+							M,
+							`declaration.module.${string}`
+						>;
+					};
+				};
+				readonly foreign: PathAt<G, 'declaration.module.foreign', M, `declaration.module.${string}`>;
+				readonly global: PathAt<G, 'declaration.module.global', M, `declaration.module.${string}`>;
+				readonly private: PathAt<G, 'declaration.module.private', M, `declaration.module.${string}`>;
+				readonly public: PathAt<G, 'declaration.module.public', M, `declaration.module.${string}`> & {
+					readonly internal: PathAt<G, 'declaration.module.public.internal', M, `declaration.module.${string}`>;
+					readonly restricted: PathAt<G, 'declaration.module.public.restricted', M, `declaration.module.${string}`>;
+				};
+			};
+			readonly parameter: PathAt<
+				G,
+				'declaration.parameter',
+				M,
+				| 'declaration.parameter'
+				| `declaration.parameter.${string}`
+				| 'identifier'
+				| `identifier.${string}`
+				| 'pattern.element.spread'
+				| `pattern.element.spread.${string}`
+				| `type.expression.${string}`,
+				'$value'
+			> & {
+				readonly constant: PathAt<G, 'declaration.parameter.constant', M, `declaration.parameter.${string}`>;
+				readonly identifier: gate.In<
+					G,
+					features.PythonDeclarations,
+					AliasAt<
+						'declaration.parameter.identifier',
+						M,
+						PathAt<
+							G,
+							'identifier',
+							M,
+							`declaration.parameter.${string}` | 'identifier' | `identifier.${string}` | `type.expression.${string}`,
+							'$value'
+						>
+					>
+				>;
+				readonly input: PathAt<G, 'declaration.parameter.input', M, `declaration.parameter.${string}`> & {
+					readonly private: PathAt<G, 'declaration.parameter.input.private', M, `declaration.parameter.${string}`> & {
+						readonly protected: PathAt<
+							G,
+							'declaration.parameter.input.private.protected',
+							M,
+							`declaration.parameter.${string}`
+						>;
+					};
+					readonly protected: PathAt<
+						G,
+						'declaration.parameter.input.protected',
+						M,
+						`declaration.parameter.${string}`
+					> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.parameter.input.protected.internal',
+							M,
+							`declaration.parameter.${string}`
+						>;
+					};
+					readonly public: PathAt<G, 'declaration.parameter.input.public', M, `declaration.parameter.${string}`> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.parameter.input.public.internal',
+							M,
+							`declaration.parameter.${string}`
+						>;
+						readonly restricted: PathAt<
+							G,
+							'declaration.parameter.input.public.restricted',
+							M,
+							`declaration.parameter.${string}`
+						>;
+					};
+					readonly variable: PathAt<G, 'declaration.parameter.input.variable', M, `declaration.parameter.${string}`> & {
+						readonly private: PathAt<
+							G,
+							'declaration.parameter.input.variable.private',
+							M,
+							`declaration.parameter.${string}`
+						> & {
+							readonly protected: PathAt<
+								G,
+								'declaration.parameter.input.variable.private.protected',
+								M,
+								`declaration.parameter.${string}`
+							>;
+						};
+						readonly protected: PathAt<
+							G,
+							'declaration.parameter.input.variable.protected',
+							M,
+							`declaration.parameter.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.parameter.input.variable.protected.internal',
+								M,
+								`declaration.parameter.${string}`
+							>;
+						};
+						readonly public: PathAt<
+							G,
+							'declaration.parameter.input.variable.public',
+							M,
+							`declaration.parameter.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.parameter.input.variable.public.internal',
+								M,
+								`declaration.parameter.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.parameter.input.variable.public.restricted',
+								M,
+								`declaration.parameter.${string}`
+							>;
+						};
+					};
+				};
+				readonly input_output: PathAt<G, 'declaration.parameter.input_output', M, `declaration.parameter.${string}`> & {
+					readonly private: PathAt<
+						G,
+						'declaration.parameter.input_output.private',
+						M,
+						`declaration.parameter.${string}`
+					> & {
+						readonly protected: PathAt<
+							G,
+							'declaration.parameter.input_output.private.protected',
+							M,
+							`declaration.parameter.${string}`
+						>;
+					};
+					readonly protected: PathAt<
+						G,
+						'declaration.parameter.input_output.protected',
+						M,
+						`declaration.parameter.${string}`
+					> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.parameter.input_output.protected.internal',
+							M,
+							`declaration.parameter.${string}`
+						>;
+					};
+					readonly public: PathAt<
+						G,
+						'declaration.parameter.input_output.public',
+						M,
+						`declaration.parameter.${string}`
+					> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.parameter.input_output.public.internal',
+							M,
+							`declaration.parameter.${string}`
+						>;
+						readonly restricted: PathAt<
+							G,
+							'declaration.parameter.input_output.public.restricted',
+							M,
+							`declaration.parameter.${string}`
+						>;
+					};
+				};
+				readonly output: PathAt<G, 'declaration.parameter.output', M, `declaration.parameter.${string}`> & {
+					readonly private: PathAt<G, 'declaration.parameter.output.private', M, `declaration.parameter.${string}`> & {
+						readonly protected: PathAt<
+							G,
+							'declaration.parameter.output.private.protected',
+							M,
+							`declaration.parameter.${string}`
+						>;
+					};
+					readonly protected: PathAt<
+						G,
+						'declaration.parameter.output.protected',
+						M,
+						`declaration.parameter.${string}`
+					> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.parameter.output.protected.internal',
+							M,
+							`declaration.parameter.${string}`
+						>;
+					};
+					readonly public: PathAt<G, 'declaration.parameter.output.public', M, `declaration.parameter.${string}`> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.parameter.output.public.internal',
+							M,
+							`declaration.parameter.${string}`
+						>;
+						readonly restricted: PathAt<
+							G,
+							'declaration.parameter.output.public.restricted',
+							M,
+							`declaration.parameter.${string}`
+						>;
+					};
+				};
+				readonly private: PathAt<G, 'declaration.parameter.private', M, `declaration.parameter.${string}`> & {
+					readonly protected: PathAt<
+						G,
+						'declaration.parameter.private.protected',
+						M,
+						`declaration.parameter.${string}`
+					>;
+				};
+				readonly protected: PathAt<G, 'declaration.parameter.protected', M, `declaration.parameter.${string}`> & {
+					readonly internal: PathAt<
+						G,
+						'declaration.parameter.protected.internal',
+						M,
+						`declaration.parameter.${string}`
+					>;
+				};
+				readonly public: PathAt<G, 'declaration.parameter.public', M, `declaration.parameter.${string}`> & {
+					readonly internal: PathAt<G, 'declaration.parameter.public.internal', M, `declaration.parameter.${string}`>;
+					readonly restricted: PathAt<
+						G,
+						'declaration.parameter.public.restricted',
+						M,
+						`declaration.parameter.${string}`
+					>;
+				};
+				readonly receiver: PathAt<G, 'declaration.parameter.receiver', M, `declaration.parameter.${string}`>;
+				readonly spread: gate.In<
+					G,
+					features.PythonDeclarations,
+					AliasAt<
+						'declaration.parameter.spread',
+						M,
+						PathAt<
+							G,
+							'pattern.element.spread',
+							M,
+							`declaration.parameter.${string}` | 'pattern.element.spread' | `pattern.element.spread.${string}`
+						>
+					>
+				>;
+				readonly variadic: PathAt<G, 'declaration.parameter.variadic', M, `declaration.parameter.${string}`> & {
+					readonly constant: PathAt<G, 'declaration.parameter.variadic.constant', M, `declaration.parameter.${string}`>;
+				};
+			};
+			readonly type: SpaceAt<'declaration.type', M, `declaration.type.${string}`> & {
+				readonly class: PathAt<
+					G,
+					'declaration.type.class',
+					M,
+					'declaration.type.class' | `declaration.type.class.${string}`
+				> & {
+					readonly private: PathAt<G, 'declaration.type.class.private', M, `declaration.type.class.${string}`> & {
+						readonly file: PathAt<G, 'declaration.type.class.private.file', M, `declaration.type.class.${string}`>;
+						readonly protected: PathAt<
+							G,
+							'declaration.type.class.private.protected',
+							M,
+							`declaration.type.class.${string}`
+						>;
+					};
+					readonly protected: PathAt<G, 'declaration.type.class.protected', M, `declaration.type.class.${string}`> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.type.class.protected.internal',
+							M,
+							`declaration.type.class.${string}`
+						>;
+					};
+					readonly public: PathAt<G, 'declaration.type.class.public', M, `declaration.type.class.${string}`> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.type.class.public.internal',
+							M,
+							`declaration.type.class.${string}`
+						>;
+						readonly restricted: PathAt<
+							G,
+							'declaration.type.class.public.restricted',
+							M,
+							`declaration.type.class.${string}`
+						>;
+					};
+					readonly record: PathAt<G, 'declaration.type.class.record', M, `declaration.type.class.${string}`> & {
+						readonly private: PathAt<
+							G,
+							'declaration.type.class.record.private',
+							M,
+							`declaration.type.class.${string}`
+						> & {
+							readonly file: PathAt<
+								G,
+								'declaration.type.class.record.private.file',
+								M,
+								`declaration.type.class.${string}`
+							>;
+							readonly protected: PathAt<
+								G,
+								'declaration.type.class.record.private.protected',
+								M,
+								`declaration.type.class.${string}`
+							>;
+						};
+						readonly protected: PathAt<
+							G,
+							'declaration.type.class.record.protected',
+							M,
+							`declaration.type.class.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.type.class.record.protected.internal',
+								M,
+								`declaration.type.class.${string}`
+							>;
+						};
+						readonly public: PathAt<
+							G,
+							'declaration.type.class.record.public',
+							M,
+							`declaration.type.class.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.type.class.record.public.internal',
+								M,
+								`declaration.type.class.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.type.class.record.public.restricted',
+								M,
+								`declaration.type.class.${string}`
+							>;
+						};
+					};
+				};
+				readonly definition: PathAt<
+					G,
+					'declaration.type.definition',
+					M,
+					'declaration.type.definition' | `declaration.type.definition.${string}`
+				> & {
+					readonly private: PathAt<
+						G,
+						'declaration.type.definition.private',
+						M,
+						`declaration.type.definition.${string}`
+					>;
+					readonly public: PathAt<
+						G,
+						'declaration.type.definition.public',
+						M,
+						`declaration.type.definition.${string}`
+					> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.type.definition.public.internal',
+							M,
+							`declaration.type.definition.${string}`
+						>;
+						readonly restricted: PathAt<
+							G,
+							'declaration.type.definition.public.restricted',
+							M,
+							`declaration.type.definition.${string}`
+						>;
+					};
+				};
+				readonly delegate: PathAt<
+					G,
+					'declaration.type.delegate',
+					M,
+					'declaration.type.delegate' | `declaration.type.delegate.${string}`
+				> & {
+					readonly private: PathAt<G, 'declaration.type.delegate.private', M, `declaration.type.delegate.${string}`> & {
+						readonly file: PathAt<
+							G,
+							'declaration.type.delegate.private.file',
+							M,
+							`declaration.type.delegate.${string}`
+						>;
+						readonly protected: PathAt<
+							G,
+							'declaration.type.delegate.private.protected',
+							M,
+							`declaration.type.delegate.${string}`
+						>;
+					};
+					readonly protected: PathAt<
+						G,
+						'declaration.type.delegate.protected',
+						M,
+						`declaration.type.delegate.${string}`
+					> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.type.delegate.protected.internal',
+							M,
+							`declaration.type.delegate.${string}`
+						>;
+					};
+					readonly public: PathAt<G, 'declaration.type.delegate.public', M, `declaration.type.delegate.${string}`> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.type.delegate.public.internal',
+							M,
+							`declaration.type.delegate.${string}`
+						>;
+						readonly restricted: PathAt<
+							G,
+							'declaration.type.delegate.public.restricted',
+							M,
+							`declaration.type.delegate.${string}`
+						>;
+					};
+				};
+				readonly enum: PathAt<
+					G,
+					'declaration.type.enum',
+					M,
+					'declaration.type.enum' | `declaration.type.enum.${string}`
+				> & {
+					readonly private: PathAt<G, 'declaration.type.enum.private', M, `declaration.type.enum.${string}`> & {
+						readonly file: PathAt<G, 'declaration.type.enum.private.file', M, `declaration.type.enum.${string}`>;
+						readonly protected: PathAt<
+							G,
+							'declaration.type.enum.private.protected',
+							M,
+							`declaration.type.enum.${string}`
+						>;
+					};
+					readonly protected: PathAt<G, 'declaration.type.enum.protected', M, `declaration.type.enum.${string}`> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.type.enum.protected.internal',
+							M,
+							`declaration.type.enum.${string}`
+						>;
+					};
+					readonly public: PathAt<G, 'declaration.type.enum.public', M, `declaration.type.enum.${string}`> & {
+						readonly internal: PathAt<G, 'declaration.type.enum.public.internal', M, `declaration.type.enum.${string}`>;
+						readonly restricted: PathAt<
+							G,
+							'declaration.type.enum.public.restricted',
+							M,
+							`declaration.type.enum.${string}`
+						>;
+					};
+				};
+				readonly interface: PathAt<
+					G,
+					'declaration.type.interface',
+					M,
+					'declaration.type.interface' | `declaration.type.interface.${string}`
+				> & {
+					readonly annotation: PathAt<
+						G,
+						'declaration.type.interface.annotation',
+						M,
+						`declaration.type.interface.${string}`
+					> & {
+						readonly private: PathAt<
+							G,
+							'declaration.type.interface.annotation.private',
+							M,
+							`declaration.type.interface.${string}`
+						> & {
+							readonly file: PathAt<
+								G,
+								'declaration.type.interface.annotation.private.file',
+								M,
+								`declaration.type.interface.${string}`
+							>;
+							readonly protected: PathAt<
+								G,
+								'declaration.type.interface.annotation.private.protected',
+								M,
+								`declaration.type.interface.${string}`
+							>;
+						};
+						readonly protected: PathAt<
+							G,
+							'declaration.type.interface.annotation.protected',
+							M,
+							`declaration.type.interface.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.type.interface.annotation.protected.internal',
+								M,
+								`declaration.type.interface.${string}`
+							>;
+						};
+						readonly public: PathAt<
+							G,
+							'declaration.type.interface.annotation.public',
+							M,
+							`declaration.type.interface.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.type.interface.annotation.public.internal',
+								M,
+								`declaration.type.interface.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.type.interface.annotation.public.restricted',
+								M,
+								`declaration.type.interface.${string}`
+							>;
+						};
+					};
+					readonly private: PathAt<
+						G,
+						'declaration.type.interface.private',
+						M,
+						`declaration.type.interface.${string}`
+					> & {
+						readonly file: PathAt<
+							G,
+							'declaration.type.interface.private.file',
+							M,
+							`declaration.type.interface.${string}`
+						>;
+						readonly protected: PathAt<
+							G,
+							'declaration.type.interface.private.protected',
+							M,
+							`declaration.type.interface.${string}`
+						>;
+					};
+					readonly protected: PathAt<
+						G,
+						'declaration.type.interface.protected',
+						M,
+						`declaration.type.interface.${string}`
+					> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.type.interface.protected.internal',
+							M,
+							`declaration.type.interface.${string}`
+						>;
+					};
+					readonly public: PathAt<G, 'declaration.type.interface.public', M, `declaration.type.interface.${string}`> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.type.interface.public.internal',
+							M,
+							`declaration.type.interface.${string}`
+						>;
+						readonly restricted: PathAt<
+							G,
+							'declaration.type.interface.public.restricted',
+							M,
+							`declaration.type.interface.${string}`
+						>;
+					};
+					readonly trait: PathAt<G, 'declaration.type.interface.trait', M, `declaration.type.interface.${string}`> & {
+						readonly private: PathAt<
+							G,
+							'declaration.type.interface.trait.private',
+							M,
+							`declaration.type.interface.${string}`
+						> & {
+							readonly file: PathAt<
+								G,
+								'declaration.type.interface.trait.private.file',
+								M,
+								`declaration.type.interface.${string}`
+							>;
+							readonly protected: PathAt<
+								G,
+								'declaration.type.interface.trait.private.protected',
+								M,
+								`declaration.type.interface.${string}`
+							>;
+						};
+						readonly protected: PathAt<
+							G,
+							'declaration.type.interface.trait.protected',
+							M,
+							`declaration.type.interface.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.type.interface.trait.protected.internal',
+								M,
+								`declaration.type.interface.${string}`
+							>;
+						};
+						readonly public: PathAt<
+							G,
+							'declaration.type.interface.trait.public',
+							M,
+							`declaration.type.interface.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.type.interface.trait.public.internal',
+								M,
+								`declaration.type.interface.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.type.interface.trait.public.restricted',
+								M,
+								`declaration.type.interface.${string}`
+							>;
+						};
+					};
+				};
+				readonly list: PathAt<
+					G,
+					'declaration.type.list',
+					M,
+					'declaration.type.list' | `declaration.type.list.${string}`
+				>;
+				readonly struct: PathAt<
+					G,
+					'declaration.type.struct',
+					M,
+					'declaration.type.struct' | `declaration.type.struct.${string}`
+				> & {
+					readonly private: PathAt<G, 'declaration.type.struct.private', M, `declaration.type.struct.${string}`> & {
+						readonly file: PathAt<G, 'declaration.type.struct.private.file', M, `declaration.type.struct.${string}`>;
+						readonly protected: PathAt<
+							G,
+							'declaration.type.struct.private.protected',
+							M,
+							`declaration.type.struct.${string}`
+						>;
+					};
+					readonly protected: PathAt<G, 'declaration.type.struct.protected', M, `declaration.type.struct.${string}`> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.type.struct.protected.internal',
+							M,
+							`declaration.type.struct.${string}`
+						>;
+					};
+					readonly public: PathAt<G, 'declaration.type.struct.public', M, `declaration.type.struct.${string}`> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.type.struct.public.internal',
+							M,
+							`declaration.type.struct.${string}`
+						>;
+						readonly restricted: PathAt<
+							G,
+							'declaration.type.struct.public.restricted',
+							M,
+							`declaration.type.struct.${string}`
+						>;
+					};
+					readonly record: PathAt<G, 'declaration.type.struct.record', M, `declaration.type.struct.${string}`> & {
+						readonly private: PathAt<
+							G,
+							'declaration.type.struct.record.private',
+							M,
+							`declaration.type.struct.${string}`
+						> & {
+							readonly file: PathAt<
+								G,
+								'declaration.type.struct.record.private.file',
+								M,
+								`declaration.type.struct.${string}`
+							>;
+							readonly protected: PathAt<
+								G,
+								'declaration.type.struct.record.private.protected',
+								M,
+								`declaration.type.struct.${string}`
+							>;
+						};
+						readonly protected: PathAt<
+							G,
+							'declaration.type.struct.record.protected',
+							M,
+							`declaration.type.struct.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.type.struct.record.protected.internal',
+								M,
+								`declaration.type.struct.${string}`
+							>;
+						};
+						readonly public: PathAt<
+							G,
+							'declaration.type.struct.record.public',
+							M,
+							`declaration.type.struct.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.type.struct.record.public.internal',
+								M,
+								`declaration.type.struct.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.type.struct.record.public.restricted',
+								M,
+								`declaration.type.struct.${string}`
+							>;
+						};
+					};
+					readonly tuple: PathAt<G, 'declaration.type.struct.tuple', M, `declaration.type.struct.${string}`> & {
+						readonly private: PathAt<
+							G,
+							'declaration.type.struct.tuple.private',
+							M,
+							`declaration.type.struct.${string}`
+						> & {
+							readonly file: PathAt<
+								G,
+								'declaration.type.struct.tuple.private.file',
+								M,
+								`declaration.type.struct.${string}`
+							>;
+							readonly protected: PathAt<
+								G,
+								'declaration.type.struct.tuple.private.protected',
+								M,
+								`declaration.type.struct.${string}`
+							>;
+						};
+						readonly protected: PathAt<
+							G,
+							'declaration.type.struct.tuple.protected',
+							M,
+							`declaration.type.struct.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.type.struct.tuple.protected.internal',
+								M,
+								`declaration.type.struct.${string}`
+							>;
+						};
+						readonly public: PathAt<
+							G,
+							'declaration.type.struct.tuple.public',
+							M,
+							`declaration.type.struct.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.type.struct.tuple.public.internal',
+								M,
+								`declaration.type.struct.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.type.struct.tuple.public.restricted',
+								M,
+								`declaration.type.struct.${string}`
+							>;
+						};
+					};
+					readonly unit: PathAt<G, 'declaration.type.struct.unit', M, `declaration.type.struct.${string}`> & {
+						readonly private: PathAt<
+							G,
+							'declaration.type.struct.unit.private',
+							M,
+							`declaration.type.struct.${string}`
+						> & {
+							readonly file: PathAt<
+								G,
+								'declaration.type.struct.unit.private.file',
+								M,
+								`declaration.type.struct.${string}`
+							>;
+							readonly protected: PathAt<
+								G,
+								'declaration.type.struct.unit.private.protected',
+								M,
+								`declaration.type.struct.${string}`
+							>;
+						};
+						readonly protected: PathAt<
+							G,
+							'declaration.type.struct.unit.protected',
+							M,
+							`declaration.type.struct.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.type.struct.unit.protected.internal',
+								M,
+								`declaration.type.struct.${string}`
+							>;
+						};
+						readonly public: PathAt<
+							G,
+							'declaration.type.struct.unit.public',
+							M,
+							`declaration.type.struct.${string}`
+						> & {
+							readonly internal: PathAt<
+								G,
+								'declaration.type.struct.unit.public.internal',
+								M,
+								`declaration.type.struct.${string}`
+							>;
+							readonly restricted: PathAt<
+								G,
+								'declaration.type.struct.unit.public.restricted',
+								M,
+								`declaration.type.struct.${string}`
+							>;
+						};
+					};
+				};
+				readonly type_alias: PathAt<
+					G,
+					'declaration.type.type_alias',
+					M,
+					'declaration.type.type_alias' | `declaration.type.type_alias.${string}`
+				> & {
+					readonly associated: PathAt<
+						G,
+						'declaration.type.type_alias.associated',
+						M,
+						`declaration.type.type_alias.${string}`
+					>;
+					readonly private: PathAt<
+						G,
+						'declaration.type.type_alias.private',
+						M,
+						`declaration.type.type_alias.${string}`
+					>;
+					readonly public: PathAt<
+						G,
+						'declaration.type.type_alias.public',
+						M,
+						`declaration.type.type_alias.${string}`
+					> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.type.type_alias.public.internal',
+							M,
+							`declaration.type.type_alias.${string}`
+						>;
+						readonly restricted: PathAt<
+							G,
+							'declaration.type.type_alias.public.restricted',
+							M,
+							`declaration.type.type_alias.${string}`
+						>;
+					};
+				};
+				readonly union: PathAt<
+					G,
+					'declaration.type.union',
+					M,
+					'declaration.type.union' | `declaration.type.union.${string}`
+				> & {
+					readonly private: PathAt<G, 'declaration.type.union.private', M, `declaration.type.union.${string}`>;
+					readonly public: PathAt<G, 'declaration.type.union.public', M, `declaration.type.union.${string}`> & {
+						readonly internal: PathAt<
+							G,
+							'declaration.type.union.public.internal',
+							M,
+							`declaration.type.union.${string}`
+						>;
+						readonly restricted: PathAt<
+							G,
+							'declaration.type.union.public.restricted',
+							M,
+							`declaration.type.union.${string}`
+						>;
+					};
+				};
+			};
+			readonly type_parameter: PathAt<
+				G,
+				'declaration.type_parameter',
+				M,
+				'declaration.type_parameter' | `declaration.type_parameter.${string}`
+			> & {
+				readonly lifetime: PathAt<G, 'declaration.type_parameter.lifetime', M, `declaration.type_parameter.${string}`>;
+				readonly parameters: PathAt<
+					G,
+					'declaration.type_parameter.parameters',
+					M,
+					`declaration.type_parameter.${string}`
+				>;
+				readonly value: PathAt<G, 'declaration.type_parameter.value', M, `declaration.type_parameter.${string}`>;
+				readonly variadic: PathAt<G, 'declaration.type_parameter.variadic', M, `declaration.type_parameter.${string}`>;
+			};
+			readonly type_switch: gate.In<
+				G,
+				features.GoStatements,
+				AliasAt<
+					'declaration.type_switch',
+					M,
+					PathAt<G, 'statement.switch.type', M, `declaration.type_switch.${string}` | `statement.switch.${string}`>
+				>
+			>;
+			readonly variable: PathAt<
+				G,
+				'declaration.variable',
+				M,
+				'declaration.variable' | `declaration.variable.${string}`
+			> & {
+				readonly constant: PathAt<G, 'declaration.variable.constant', M, `declaration.variable.${string}`>;
+				readonly pattern: PathAt<G, 'declaration.variable.pattern', M, `declaration.variable.${string}`>;
+				readonly private: PathAt<G, 'declaration.variable.private', M, `declaration.variable.${string}`>;
+				readonly public: PathAt<G, 'declaration.variable.public', M, `declaration.variable.${string}`> & {
+					readonly internal: PathAt<G, 'declaration.variable.public.internal', M, `declaration.variable.${string}`>;
+					readonly restricted: PathAt<G, 'declaration.variable.public.restricted', M, `declaration.variable.${string}`>;
+				};
+				readonly reassignable: PathAt<G, 'declaration.variable.reassignable', M, `declaration.variable.${string}`> & {
+					readonly function_scoped: PathAt<
+						G,
+						'declaration.variable.reassignable.function_scoped',
+						M,
+						`declaration.variable.${string}`
+					>;
+				};
+			};
+		};
+		readonly element: PathAt<G, 'element', M, 'element' | `element.${string}`> & {
+			readonly attributed: PathAt<G, 'element.attributed', M, 'element.attributed' | `element.attributed.${string}`>;
+			readonly comparator: PathAt<G, 'element.comparator', M, 'element.comparator' | `element.comparator.${string}`> & {
+				readonly comparison: SpaceAt<'element.comparator.comparison', M, `element.comparator.${string}`> & {
+					readonly equal: PathAt<G, 'element.comparator.comparison.equal', M, `element.comparator.${string}`>;
+					readonly greater: PathAt<G, 'element.comparator.comparison.greater', M, `element.comparator.${string}`>;
+					readonly greater_equal: PathAt<
+						G,
+						'element.comparator.comparison.greater_equal',
+						M,
+						`element.comparator.${string}`
+					>;
+					readonly less: PathAt<G, 'element.comparator.comparison.less', M, `element.comparator.${string}`>;
+					readonly less_equal: PathAt<G, 'element.comparator.comparison.less_equal', M, `element.comparator.${string}`>;
+					readonly not_equal: PathAt<
+						G,
+						'element.comparator.comparison.not_equal',
+						M,
+						`element.comparator.${string}`
+					> & {
+						readonly legacy: PathAt<
+							G,
+							'element.comparator.comparison.not_equal.legacy',
+							M,
+							`element.comparator.${string}`
+						>;
+					};
+				};
+				readonly identity: SpaceAt<'element.comparator.identity', M, `element.comparator.${string}`> & {
+					readonly is: PathAt<G, 'element.comparator.identity.is', M, `element.comparator.${string}`>;
+					readonly is_not: PathAt<G, 'element.comparator.identity.is_not', M, `element.comparator.${string}`>;
+				};
+				readonly membership: SpaceAt<'element.comparator.membership', M, `element.comparator.${string}`> & {
+					readonly in: PathAt<G, 'element.comparator.membership.in', M, `element.comparator.${string}`>;
+					readonly not_in: PathAt<G, 'element.comparator.membership.not_in', M, `element.comparator.${string}`>;
+				};
+			};
+			readonly ordering: PathAt<G, 'element.ordering', M, 'element.ordering' | `element.ordering.${string}`> & {
+				readonly ascending: PathAt<G, 'element.ordering.ascending', M, `element.ordering.${string}`>;
+				readonly descending: PathAt<G, 'element.ordering.descending', M, `element.ordering.${string}`>;
+			};
+			readonly pair: PathAt<G, 'element.pair', M, 'element.pair' | `element.pair.${string}`>;
+			readonly predicate: PathAt<G, 'element.predicate', M, 'element.predicate' | `element.predicate.${string}`> & {
+				readonly lifetime: PathAt<G, 'element.predicate.lifetime', M, `element.predicate.${string}`>;
+			};
+			readonly resource: PathAt<G, 'element.resource', M, 'element.resource' | `element.resource.${string}`>;
+			readonly spread: PathAt<G, 'element.spread', M, 'element.spread' | `element.spread.${string}`> & {
+				readonly map: PathAt<G, 'element.spread.map', M, `element.spread.${string}`>;
+				readonly parenthesized: PathAt<G, 'element.spread.parenthesized', M, `element.spread.${string}`>;
+			};
+			readonly struct: PathAt<G, 'element.struct', M, 'element.struct' | `element.struct.${string}`> & {
+				readonly base: PathAt<G, 'element.struct.base', M, `element.struct.${string}`>;
+				readonly field: PathAt<G, 'element.struct.field', M, `element.struct.${string}`>;
+			};
+			readonly template: PathAt<G, 'element.template', M, 'element.template' | `element.template.${string}`> & {
+				readonly substitution: PathAt<G, 'element.template.substitution', M, `element.template.${string}`>;
+			};
+			readonly type_argument: PathAt<
+				G,
+				'element.type_argument',
+				M,
+				'element.type_argument' | `element.type_argument.${string}`
+			>;
+			readonly type_binding: PathAt<
+				G,
+				'element.type_binding',
+				M,
+				'element.type_binding' | `element.type_binding.${string}`
+			>;
+		};
+		readonly expression: PathAt<
+			G,
+			'expression',
+			M,
+			| 'expression'
+			| `expression.${string}`
+			| 'identifier'
+			| `identifier.${string}`
+			| 'literal'
+			| `literal.${string}`
+			| 'statement.block'
+			| `statement.block.${string}`
+			| 'statement.break'
+			| `statement.break.${string}`
+			| 'statement.continue'
+			| `statement.continue.${string}`
+			| 'statement.if'
+			| `statement.if.${string}`
+			| 'statement.loop'
+			| `statement.loop.${string}`
+			| 'statement.match'
+			| `statement.match.${string}`
+			| 'statement.return'
+			| `statement.return.${string}`
+			| `type.expression.${string}`,
+			'$value' | 'operator'
+		> & {
+			readonly assignment: PathAt<
+				G,
+				'expression.assignment',
+				M,
+				'expression.assignment' | `expression.assignment.${string}`
+			> & {
+				readonly compound: PathAt<G, 'expression.assignment.compound', M, `expression.assignment.${string}`> & {
+					readonly add: PathAt<G, 'expression.assignment.compound.add', M, `expression.assignment.${string}`>;
+					readonly and: PathAt<G, 'expression.assignment.compound.and', M, `expression.assignment.${string}`>;
+					readonly bitwise_and: PathAt<
+						G,
+						'expression.assignment.compound.bitwise_and',
+						M,
+						`expression.assignment.${string}`
+					>;
+					readonly bitwise_and_not: PathAt<
+						G,
+						'expression.assignment.compound.bitwise_and_not',
+						M,
+						`expression.assignment.${string}`
+					>;
+					readonly bitwise_or: PathAt<
+						G,
+						'expression.assignment.compound.bitwise_or',
+						M,
+						`expression.assignment.${string}`
+					>;
+					readonly bitwise_xor: PathAt<
+						G,
+						'expression.assignment.compound.bitwise_xor',
+						M,
+						`expression.assignment.${string}`
+					>;
+					readonly coalesce: PathAt<G, 'expression.assignment.compound.coalesce', M, `expression.assignment.${string}`>;
+					readonly divide: PathAt<G, 'expression.assignment.compound.divide', M, `expression.assignment.${string}`>;
+					readonly exponent: PathAt<G, 'expression.assignment.compound.exponent', M, `expression.assignment.${string}`>;
+					readonly floor_divide: PathAt<
+						G,
+						'expression.assignment.compound.floor_divide',
+						M,
+						`expression.assignment.${string}`
+					>;
+					readonly matrix_multiply: PathAt<
+						G,
+						'expression.assignment.compound.matrix_multiply',
+						M,
+						`expression.assignment.${string}`
+					>;
+					readonly modulo: PathAt<G, 'expression.assignment.compound.modulo', M, `expression.assignment.${string}`>;
+					readonly multiply: PathAt<G, 'expression.assignment.compound.multiply', M, `expression.assignment.${string}`>;
+					readonly or: PathAt<G, 'expression.assignment.compound.or', M, `expression.assignment.${string}`>;
+					readonly shift_left: PathAt<
+						G,
+						'expression.assignment.compound.shift_left',
+						M,
+						`expression.assignment.${string}`
+					>;
+					readonly shift_right: PathAt<
+						G,
+						'expression.assignment.compound.shift_right',
+						M,
+						`expression.assignment.${string}`
+					>;
+					readonly shift_right_unsigned: PathAt<
+						G,
+						'expression.assignment.compound.shift_right_unsigned',
+						M,
+						`expression.assignment.${string}`
+					>;
+					readonly subtract: PathAt<G, 'expression.assignment.compound.subtract', M, `expression.assignment.${string}`>;
+				};
+			};
+			readonly await: PathAt<G, 'expression.await', M, 'expression.await' | `expression.await.${string}`>;
+			readonly binary: PathAt<
+				G,
+				'expression.binary',
+				M,
+				'expression.binary' | `expression.binary.${string}`,
+				'operator'
+			> & {
+				readonly arithmetic: SpaceAt<'expression.binary.arithmetic', M, `expression.binary.${string}`> & {
+					readonly add: PathAt<G, 'expression.binary.arithmetic.add', M, `expression.binary.${string}`>;
+					readonly divide: PathAt<G, 'expression.binary.arithmetic.divide', M, `expression.binary.${string}`>;
+					readonly exponent: PathAt<G, 'expression.binary.arithmetic.exponent', M, `expression.binary.${string}`>;
+					readonly floor_divide: PathAt<
+						G,
+						'expression.binary.arithmetic.floor_divide',
+						M,
+						`expression.binary.${string}`
+					>;
+					readonly modulo: PathAt<G, 'expression.binary.arithmetic.modulo', M, `expression.binary.${string}`>;
+					readonly multiply: PathAt<G, 'expression.binary.arithmetic.multiply', M, `expression.binary.${string}`>;
+					readonly subtract: PathAt<G, 'expression.binary.arithmetic.subtract', M, `expression.binary.${string}`>;
+				};
+				readonly bitwise: SpaceAt<'expression.binary.bitwise', M, `expression.binary.${string}`> & {
+					readonly and: PathAt<G, 'expression.binary.bitwise.and', M, `expression.binary.${string}`>;
+					readonly and_not: PathAt<G, 'expression.binary.bitwise.and_not', M, `expression.binary.${string}`>;
+					readonly or: PathAt<G, 'expression.binary.bitwise.or', M, `expression.binary.${string}`>;
+					readonly xor: PathAt<G, 'expression.binary.bitwise.xor', M, `expression.binary.${string}`>;
+				};
+				readonly coalesce: PathAt<G, 'expression.binary.coalesce', M, `expression.binary.${string}`>;
+				readonly comparison: SpaceAt<'expression.binary.comparison', M, `expression.binary.${string}`> & {
+					readonly chain: PathAt<G, 'expression.binary.comparison.chain', M, `expression.binary.${string}`>;
+					readonly equal: PathAt<G, 'expression.binary.comparison.equal', M, `expression.binary.${string}`>;
+					readonly greater: PathAt<G, 'expression.binary.comparison.greater', M, `expression.binary.${string}`>;
+					readonly greater_equal: PathAt<
+						G,
+						'expression.binary.comparison.greater_equal',
+						M,
+						`expression.binary.${string}`
+					>;
+					readonly less: PathAt<G, 'expression.binary.comparison.less', M, `expression.binary.${string}`>;
+					readonly less_equal: PathAt<G, 'expression.binary.comparison.less_equal', M, `expression.binary.${string}`>;
+					readonly loose_equal: PathAt<G, 'expression.binary.comparison.loose_equal', M, `expression.binary.${string}`>;
+					readonly loose_not_equal: PathAt<
+						G,
+						'expression.binary.comparison.loose_not_equal',
+						M,
+						`expression.binary.${string}`
+					>;
+					readonly not_equal: PathAt<G, 'expression.binary.comparison.not_equal', M, `expression.binary.${string}`> & {
+						readonly legacy: PathAt<
+							G,
+							'expression.binary.comparison.not_equal.legacy',
+							M,
+							`expression.binary.${string}`
+						>;
+					};
+				};
+				readonly identity: PathAt<G, 'expression.binary.identity', M, `expression.binary.${string}`, 'operator'> & {
+					readonly is: PathAt<G, 'expression.binary.identity.is', M, `expression.binary.${string}`>;
+					readonly is_not: PathAt<G, 'expression.binary.identity.is_not', M, `expression.binary.${string}`>;
+				};
+				readonly logical: PathAt<G, 'expression.binary.logical', M, `expression.binary.${string}`> & {
+					readonly and: PathAt<G, 'expression.binary.logical.and', M, `expression.binary.${string}`>;
+					readonly or: PathAt<G, 'expression.binary.logical.or', M, `expression.binary.${string}`>;
+				};
+				readonly matrix_multiply: PathAt<G, 'expression.binary.matrix_multiply', M, `expression.binary.${string}`>;
+				readonly membership: PathAt<G, 'expression.binary.membership', M, `expression.binary.${string}`, 'operator'> & {
+					readonly in: PathAt<G, 'expression.binary.membership.in', M, `expression.binary.${string}`>;
+					readonly instanceof: PathAt<G, 'expression.binary.membership.instanceof', M, `expression.binary.${string}`>;
+					readonly not_in: PathAt<G, 'expression.binary.membership.not_in', M, `expression.binary.${string}`>;
+				};
+				readonly shift: SpaceAt<'expression.binary.shift', M, `expression.binary.${string}`> & {
+					readonly left: PathAt<G, 'expression.binary.shift.left', M, `expression.binary.${string}`>;
+					readonly right: PathAt<G, 'expression.binary.shift.right', M, `expression.binary.${string}`>;
+					readonly right_unsigned: PathAt<
+						G,
+						'expression.binary.shift.right_unsigned',
+						M,
+						`expression.binary.${string}`
+					>;
+				};
+			};
+			readonly block: gate.In<
+				G,
+				features.RustExpressions,
+				AliasAt<
+					'expression.block',
+					M,
+					PathAt<
+						G,
+						'statement.block',
+						M,
+						`expression.block.${string}` | 'statement.block' | `statement.block.${string}`
+					>
+				>
+			>;
+			readonly break: gate.In<
+				G,
+				features.RustExpressions,
+				AliasAt<
+					'expression.break',
+					M,
+					PathAt<
+						G,
+						'statement.break',
+						M,
+						`expression.break.${string}` | 'statement.break' | `statement.break.${string}`
+					>
+				>
+			>;
+			readonly call: PathAt<G, 'expression.call', M, 'expression.call' | `expression.call.${string}`> & {
+				readonly construct: PathAt<G, 'expression.call.construct', M, `expression.call.${string}`> & {
+					readonly bare: PathAt<G, 'expression.call.construct.bare', M, `expression.call.${string}`>;
+					readonly inferred: PathAt<G, 'expression.call.construct.inferred', M, `expression.call.${string}`>;
+				};
+				readonly import: PathAt<G, 'expression.call.import', M, `expression.call.${string}`>;
+				readonly macro: PathAt<G, 'expression.call.macro', M, `expression.call.${string}`>;
+				readonly member: PathAt<G, 'expression.call.member', M, `expression.call.${string}`>;
+				readonly qualified: PathAt<G, 'expression.call.qualified', M, `expression.call.${string}`>;
+				readonly template: PathAt<G, 'expression.call.template', M, `expression.call.${string}`>;
+			};
+			readonly cast: PathAt<G, 'expression.cast', M, 'expression.cast' | `expression.cast.${string}`> & {
+				readonly assertion: PathAt<G, 'expression.cast.assertion', M, `expression.cast.${string}`> & {
+					readonly angle_bracket: PathAt<G, 'expression.cast.assertion.angle_bracket', M, `expression.cast.${string}`>;
+				};
+				readonly conditional: PathAt<G, 'expression.cast.conditional', M, `expression.cast.${string}`>;
+				readonly conversion: PathAt<G, 'expression.cast.conversion', M, `expression.cast.${string}`>;
+				readonly non_null: PathAt<G, 'expression.cast.non_null', M, `expression.cast.${string}`>;
+				readonly satisfies: PathAt<G, 'expression.cast.satisfies', M, `expression.cast.${string}`>;
+			};
+			readonly checked: PathAt<G, 'expression.checked', M, 'expression.checked' | `expression.checked.${string}`>;
+			readonly class: PathAt<G, 'expression.class', M, 'expression.class' | `expression.class.${string}`>;
+			readonly collection: SpaceAt<'expression.collection', M, `expression.collection.${string}`> & {
+				readonly elided: PathAt<
+					G,
+					'expression.collection.elided',
+					M,
+					'expression.collection.elided' | `expression.collection.elided.${string}`
+				>;
+				readonly list: PathAt<
+					G,
+					'expression.collection.list',
+					M,
+					'expression.collection.list' | `expression.collection.list.${string}`
+				> & {
+					readonly bare: PathAt<G, 'expression.collection.list.bare', M, `expression.collection.list.${string}`>;
+					readonly inferred: PathAt<
+						G,
+						'expression.collection.list.inferred',
+						M,
+						`expression.collection.list.${string}`
+					>;
+					readonly repeat: PathAt<G, 'expression.collection.list.repeat', M, `expression.collection.list.${string}`>;
+					readonly stack_allocated: PathAt<
+						G,
+						'expression.collection.list.stack_allocated',
+						M,
+						`expression.collection.list.${string}`
+					>;
+				};
+				readonly map: PathAt<
+					G,
+					'expression.collection.map',
+					M,
+					'expression.collection.map' | `expression.collection.map.${string}`
+				>;
+				readonly object: PathAt<
+					G,
+					'expression.collection.object',
+					M,
+					'expression.collection.object' | `expression.collection.object.${string}`
+				>;
+				readonly set: PathAt<
+					G,
+					'expression.collection.set',
+					M,
+					'expression.collection.set' | `expression.collection.set.${string}`
+				>;
+				readonly struct: PathAt<
+					G,
+					'expression.collection.struct',
+					M,
+					'expression.collection.struct' | `expression.collection.struct.${string}`
+				>;
+				readonly tuple: PathAt<
+					G,
+					'expression.collection.tuple',
+					M,
+					'expression.collection.tuple' | `expression.collection.tuple.${string}`
+				> & {
+					readonly bare: PathAt<G, 'expression.collection.tuple.bare', M, `expression.collection.tuple.${string}`>;
+				};
+			};
+			readonly comprehension: PathAt<
+				G,
+				'expression.comprehension',
+				M,
+				'expression.comprehension' | `expression.comprehension.${string}`
+			> & {
+				readonly generator: PathAt<G, 'expression.comprehension.generator', M, `expression.comprehension.${string}`>;
+				readonly list: PathAt<G, 'expression.comprehension.list', M, `expression.comprehension.${string}`>;
+				readonly map: PathAt<G, 'expression.comprehension.map', M, `expression.comprehension.${string}`>;
+				readonly query: PathAt<G, 'expression.comprehension.query', M, `expression.comprehension.${string}`>;
+				readonly set: PathAt<G, 'expression.comprehension.set', M, `expression.comprehension.${string}`>;
+			};
+			readonly conditional: PathAt<
+				G,
+				'expression.conditional',
+				M,
+				'expression.conditional' | `expression.conditional.${string}`
+			>;
+			readonly continue: gate.In<
+				G,
+				features.RustExpressions,
+				AliasAt<
+					'expression.continue',
+					M,
+					PathAt<
+						G,
+						'statement.continue',
+						M,
+						`expression.continue.${string}` | 'statement.continue' | `statement.continue.${string}`
+					>
+				>
+			>;
+			readonly declaration: PathAt<
+				G,
+				'expression.declaration',
+				M,
+				'expression.declaration' | `expression.declaration.${string}`
+			>;
+			readonly function: PathAt<G, 'expression.function', M, 'expression.function' | `expression.function.${string}`>;
+			readonly identifier: AliasAt<
+				'expression.identifier',
+				M,
+				PathAt<
+					G,
+					'identifier',
+					M,
+					`expression.identifier.${string}` | 'identifier' | `identifier.${string}` | `type.expression.${string}`,
+					'$value'
+				>
+			>;
+			readonly if: gate.In<
+				G,
+				features.RustExpressions,
+				AliasAt<
+					'expression.if',
+					M,
+					PathAt<G, 'statement.if', M, `expression.if.${string}` | 'statement.if' | `statement.if.${string}`>
+				>
+			>;
+			readonly instantiation: PathAt<
+				G,
+				'expression.instantiation',
+				M,
+				'expression.instantiation' | `expression.instantiation.${string}`
+			>;
+			readonly interpolation: PathAt<
+				G,
+				'expression.interpolation',
+				M,
+				'expression.interpolation' | `expression.interpolation.${string}`
+			> & {
+				readonly conversion: PathAt<G, 'expression.interpolation.conversion', M, `expression.interpolation.${string}`>;
+				readonly format: PathAt<G, 'expression.interpolation.format', M, `expression.interpolation.${string}`>;
+			};
+			readonly lambda: PathAt<G, 'expression.lambda', M, 'expression.lambda' | `expression.lambda.${string}`>;
+			readonly literal: AliasAt<
+				'expression.literal',
+				M,
+				PathAt<G, 'literal', M, `expression.literal.${string}` | 'literal' | `literal.${string}`, '$value'>
+			>;
+			readonly loop: gate.In<
+				G,
+				features.RustExpressions,
+				AliasAt<
+					'expression.loop',
+					M,
+					PathAt<G, 'statement.loop', M, `expression.loop.${string}` | 'statement.loop' | `statement.loop.${string}`>
+				>
+			>;
+			readonly makeref: PathAt<G, 'expression.makeref', M, 'expression.makeref' | `expression.makeref.${string}`>;
+			readonly match: gate.In<
+				G,
+				features.RustExpressions,
+				AliasAt<
+					'expression.match',
+					M,
+					PathAt<
+						G,
+						'statement.match',
+						M,
+						`expression.match.${string}` | 'statement.match' | `statement.match.${string}`
+					>
+				>
+			>;
+			readonly member: PathAt<G, 'expression.member', M, 'expression.member' | `expression.member.${string}`> & {
+				readonly pointer: PathAt<G, 'expression.member.pointer', M, `expression.member.${string}`>;
+			};
+			readonly member_reference: PathAt<
+				G,
+				'expression.member_reference',
+				M,
+				'expression.member_reference' | `expression.member_reference.${string}`
+			>;
+			readonly meta: PathAt<G, 'expression.meta', M, 'expression.meta' | `expression.meta.${string}`>;
+			readonly parenthesized: PathAt<
+				G,
+				'expression.parenthesized',
+				M,
+				'expression.parenthesized' | `expression.parenthesized.${string}`
+			>;
+			readonly propagate: PathAt<
+				G,
+				'expression.propagate',
+				M,
+				'expression.propagate' | `expression.propagate.${string}`
+			>;
+			readonly range: PathAt<G, 'expression.range', M, 'expression.range' | `expression.range.${string}`> & {
+				readonly exclusive: PathAt<G, 'expression.range.exclusive', M, `expression.range.${string}`>;
+				readonly inclusive: PathAt<G, 'expression.range.inclusive', M, `expression.range.${string}`> & {
+					readonly legacy: PathAt<G, 'expression.range.inclusive.legacy', M, `expression.range.${string}`>;
+				};
+			};
+			readonly reference: PathAt<
+				G,
+				'expression.reference',
+				M,
+				'expression.reference' | `expression.reference.${string}`
+			>;
+			readonly reftype: PathAt<G, 'expression.reftype', M, 'expression.reftype' | `expression.reftype.${string}`>;
+			readonly refvalue: PathAt<G, 'expression.refvalue', M, 'expression.refvalue' | `expression.refvalue.${string}`>;
+			readonly return: gate.In<
+				G,
+				features.RustExpressions,
+				AliasAt<
+					'expression.return',
+					M,
+					PathAt<
+						G,
+						'statement.return',
+						M,
+						`expression.return.${string}` | 'statement.return' | `statement.return.${string}`
+					>
+				>
+			>;
+			readonly sequence: PathAt<G, 'expression.sequence', M, 'expression.sequence' | `expression.sequence.${string}`>;
+			readonly slice: PathAt<G, 'expression.slice', M, 'expression.slice' | `expression.slice.${string}`>;
+			readonly subscript: PathAt<
+				G,
+				'expression.subscript',
+				M,
+				'expression.subscript' | `expression.subscript.${string}`
+			> & { readonly implicit: PathAt<G, 'expression.subscript.implicit', M, `expression.subscript.${string}`> };
+			readonly switch: PathAt<G, 'expression.switch', M, 'expression.switch' | `expression.switch.${string}`>;
+			readonly throw: PathAt<G, 'expression.throw', M, 'expression.throw' | `expression.throw.${string}`>;
+			readonly unary: PathAt<G, 'expression.unary', M, 'expression.unary' | `expression.unary.${string}`> & {
+				readonly bitwise_not: PathAt<G, 'expression.unary.bitwise_not', M, `expression.unary.${string}`>;
+				readonly delete: PathAt<G, 'expression.unary.delete', M, `expression.unary.${string}`>;
+				readonly deref: PathAt<G, 'expression.unary.deref', M, `expression.unary.${string}`>;
+				readonly from_end: PathAt<G, 'expression.unary.from_end', M, `expression.unary.${string}`>;
+				readonly negation: PathAt<G, 'expression.unary.negation', M, `expression.unary.${string}`>;
+				readonly not: PathAt<G, 'expression.unary.not', M, `expression.unary.${string}`>;
+				readonly plus: PathAt<G, 'expression.unary.plus', M, `expression.unary.${string}`>;
+				readonly receive: PathAt<G, 'expression.unary.receive', M, `expression.unary.${string}`>;
+				readonly sizeof: PathAt<G, 'expression.unary.sizeof', M, `expression.unary.${string}`>;
+				readonly typeof: PathAt<G, 'expression.unary.typeof', M, `expression.unary.${string}`>;
+				readonly void: PathAt<G, 'expression.unary.void', M, `expression.unary.${string}`>;
+			};
+			readonly unchecked: PathAt<
+				G,
+				'expression.unchecked',
+				M,
+				'expression.unchecked' | `expression.unchecked.${string}`
+			>;
+			readonly unit: PathAt<G, 'expression.unit', M, 'expression.unit' | `expression.unit.${string}`>;
+			readonly update: PathAt<G, 'expression.update', M, 'expression.update' | `expression.update.${string}`> & {
+				readonly decrement: PathAt<G, 'expression.update.decrement', M, `expression.update.${string}`>;
+				readonly increment: PathAt<G, 'expression.update.increment', M, `expression.update.${string}`>;
+			};
+			readonly with: PathAt<G, 'expression.with', M, 'expression.with' | `expression.with.${string}`>;
+			readonly yield: PathAt<G, 'expression.yield', M, 'expression.yield' | `expression.yield.${string}`> & {
+				readonly delegate: PathAt<G, 'expression.yield.delegate', M, `expression.yield.${string}`>;
+			};
+		};
+		readonly file: PathAt<G, 'file', M, 'file' | `file.${string}`>;
+		readonly identifier: PathAt<
+			G,
+			'identifier',
+			M,
+			'identifier' | `identifier.${string}` | `type.expression.${string}`,
+			'$value'
+		> & {
+			readonly instantiation: gate.In<
+				G,
+				features.CsharpExpressions,
+				AliasAt<
+					'identifier.instantiation',
+					M,
+					PathAt<
+						G,
+						'type.expression.instantiation',
+						M,
+						`identifier.instantiation.${string}` | `type.expression.${string}`
+					>
+				>
+			>;
+			readonly label: PathAt<G, 'identifier.label', M, 'identifier.label' | `identifier.label.${string}`, '$value'>;
+			readonly lifetime: PathAt<
+				G,
+				'identifier.lifetime',
+				M,
+				'identifier.lifetime' | `identifier.lifetime.${string}`,
+				'$value'
+			>;
+			readonly qualified: PathAt<
+				G,
+				'identifier.qualified',
+				M,
+				'identifier.qualified' | `identifier.qualified.${string}`,
+				'$value'
+			> & { readonly alias: PathAt<G, 'identifier.qualified.alias', M, `identifier.qualified.${string}`> };
+			readonly receiver: PathAt<G, 'identifier.receiver', M, 'identifier.receiver' | `identifier.receiver.${string}`>;
+			readonly super: PathAt<G, 'identifier.super', M, 'identifier.super' | `identifier.super.${string}`>;
+		};
+		readonly literal: PathAt<G, 'literal', M, 'literal' | `literal.${string}`, '$value'> & {
+			readonly boolean: PathAt<G, 'literal.boolean', M, 'literal.boolean' | `literal.boolean.${string}`> & {
+				readonly false: PathAt<G, 'literal.boolean.false', M, `literal.boolean.${string}`>;
+				readonly true: PathAt<G, 'literal.boolean.true', M, `literal.boolean.${string}`>;
+			};
+			readonly character: PathAt<G, 'literal.character', M, 'literal.character' | `literal.character.${string}`>;
+			readonly class: PathAt<G, 'literal.class', M, 'literal.class' | `literal.class.${string}`>;
+			readonly default: PathAt<G, 'literal.default', M, 'literal.default' | `literal.default.${string}`>;
+			readonly ellipsis: PathAt<G, 'literal.ellipsis', M, 'literal.ellipsis' | `literal.ellipsis.${string}`>;
+			readonly null: PathAt<G, 'literal.null', M, 'literal.null' | `literal.null.${string}`> & {
+				readonly undefined: PathAt<G, 'literal.null.undefined', M, `literal.null.${string}`>;
+			};
+			readonly number: PathAt<G, 'literal.number', M, 'literal.number' | `literal.number.${string}`, '$value'> & {
+				readonly float: PathAt<G, 'literal.number.float', M, `literal.number.${string}`> & {
+					readonly hex: PathAt<G, 'literal.number.float.hex', M, `literal.number.${string}`>;
+					readonly leading_point: PathAt<G, 'literal.number.float.leading_point', M, `literal.number.${string}`>;
+					readonly scientific: PathAt<G, 'literal.number.float.scientific', M, `literal.number.${string}`>;
+				};
+				readonly integer: PathAt<G, 'literal.number.integer', M, `literal.number.${string}`> & {
+					readonly big: PathAt<G, 'literal.number.integer.big', M, `literal.number.${string}`> & {
+						readonly binary: PathAt<G, 'literal.number.integer.big.binary', M, `literal.number.${string}`>;
+						readonly hex: PathAt<G, 'literal.number.integer.big.hex', M, `literal.number.${string}`>;
+						readonly octal: PathAt<G, 'literal.number.integer.big.octal', M, `literal.number.${string}`>;
+					};
+					readonly binary: PathAt<G, 'literal.number.integer.binary', M, `literal.number.${string}`>;
+					readonly hex: PathAt<G, 'literal.number.integer.hex', M, `literal.number.${string}`>;
+					readonly imaginary: PathAt<G, 'literal.number.integer.imaginary', M, `literal.number.${string}`> & {
+						readonly binary: PathAt<G, 'literal.number.integer.imaginary.binary', M, `literal.number.${string}`>;
+						readonly hex: PathAt<G, 'literal.number.integer.imaginary.hex', M, `literal.number.${string}`>;
+						readonly octal: PathAt<G, 'literal.number.integer.imaginary.octal', M, `literal.number.${string}`>;
+					};
+					readonly octal: PathAt<G, 'literal.number.integer.octal', M, `literal.number.${string}`>;
+				};
+				readonly negative: PathAt<G, 'literal.number.negative', M, `literal.number.${string}`, '$value'>;
+			};
+			readonly regex: PathAt<G, 'literal.regex', M, 'literal.regex' | `literal.regex.${string}`> & {
+				readonly flags: PathAt<G, 'literal.regex.flags', M, `literal.regex.${string}`>;
+				readonly pattern: PathAt<G, 'literal.regex.pattern', M, `literal.regex.${string}`>;
+			};
+			readonly string: PathAt<G, 'literal.string', M, 'literal.string' | `literal.string.${string}`> & {
+				readonly bytes: PathAt<G, 'literal.string.bytes', M, `literal.string.${string}`> & {
+					readonly multiline: PathAt<G, 'literal.string.bytes.multiline', M, `literal.string.${string}`>;
+					readonly raw: PathAt<G, 'literal.string.bytes.raw', M, `literal.string.${string}`> & {
+						readonly multiline: PathAt<G, 'literal.string.bytes.raw.multiline', M, `literal.string.${string}`>;
+					};
+					readonly verbatim: PathAt<G, 'literal.string.bytes.verbatim', M, `literal.string.${string}`>;
+				};
+				readonly c: PathAt<G, 'literal.string.c', M, `literal.string.${string}`> & {
+					readonly raw: PathAt<G, 'literal.string.c.raw', M, `literal.string.${string}`>;
+				};
+				readonly concatenated: PathAt<G, 'literal.string.concatenated', M, `literal.string.${string}`>;
+				readonly escape: PathAt<G, 'literal.string.escape', M, `literal.string.${string}`>;
+				readonly interpolated: PathAt<G, 'literal.string.interpolated', M, `literal.string.${string}`> & {
+					readonly deferred: PathAt<G, 'literal.string.interpolated.deferred', M, `literal.string.${string}`> & {
+						readonly multiline: PathAt<
+							G,
+							'literal.string.interpolated.deferred.multiline',
+							M,
+							`literal.string.${string}`
+						>;
+						readonly raw: PathAt<G, 'literal.string.interpolated.deferred.raw', M, `literal.string.${string}`> & {
+							readonly multiline: PathAt<
+								G,
+								'literal.string.interpolated.deferred.raw.multiline',
+								M,
+								`literal.string.${string}`
+							>;
+						};
+					};
+					readonly multiline: PathAt<G, 'literal.string.interpolated.multiline', M, `literal.string.${string}`>;
+					readonly raw: PathAt<G, 'literal.string.interpolated.raw', M, `literal.string.${string}`> & {
+						readonly multiline: PathAt<G, 'literal.string.interpolated.raw.multiline', M, `literal.string.${string}`>;
+					};
+					readonly verbatim: PathAt<G, 'literal.string.interpolated.verbatim', M, `literal.string.${string}`>;
+				};
+				readonly multiline: PathAt<G, 'literal.string.multiline', M, `literal.string.${string}`>;
+				readonly raw: PathAt<G, 'literal.string.raw', M, `literal.string.${string}`> & {
+					readonly multiline: PathAt<G, 'literal.string.raw.multiline', M, `literal.string.${string}`>;
+				};
+				readonly text: PathAt<G, 'literal.string.text', M, `literal.string.${string}`>;
+				readonly unicode: PathAt<G, 'literal.string.unicode', M, `literal.string.${string}`>;
+				readonly verbatim: PathAt<G, 'literal.string.verbatim', M, `literal.string.${string}`>;
+			};
+		};
+		readonly macro: PathAt<G, 'macro', M, 'macro' | `macro.${string}`, '$value'> & {
+			readonly clause: SpaceAt<'macro.clause', M, `macro.clause.${string}`> & {
+				readonly case: SpaceAt<'macro.clause.case', M, `macro.clause.case.${string}`> & {
+					readonly match: PathAt<
+						G,
+						'macro.clause.case.match',
+						M,
+						'macro.clause.case.match' | `macro.clause.case.match.${string}`
+					>;
+				};
+			};
+			readonly group: PathAt<G, 'macro.group', M, 'macro.group' | `macro.group.${string}`> & {
+				readonly brace: PathAt<G, 'macro.group.brace', M, `macro.group.${string}`>;
+				readonly bracket: PathAt<G, 'macro.group.bracket', M, `macro.group.${string}`>;
+				readonly paren: PathAt<G, 'macro.group.paren', M, `macro.group.${string}`>;
+			};
+			readonly identifier: SpaceAt<'macro.identifier', M, `macro.identifier.${string}`> & {
+				readonly metavariable: PathAt<
+					G,
+					'macro.identifier.metavariable',
+					M,
+					'macro.identifier.metavariable' | `macro.identifier.metavariable.${string}`,
+					'$value'
+				> & {
+					readonly block: PathAt<
+						G,
+						'macro.identifier.metavariable.block',
+						M,
+						`macro.identifier.metavariable.${string}`,
+						'$value'
+					>;
+					readonly expression: PathAt<
+						G,
+						'macro.identifier.metavariable.expression',
+						M,
+						`macro.identifier.metavariable.${string}`,
+						'$value'
+					> & {
+						readonly edition_2021: PathAt<
+							G,
+							'macro.identifier.metavariable.expression.edition_2021',
+							M,
+							`macro.identifier.metavariable.${string}`
+						>;
+					};
+					readonly identifier: PathAt<
+						G,
+						'macro.identifier.metavariable.identifier',
+						M,
+						`macro.identifier.metavariable.${string}`,
+						'$value'
+					>;
+					readonly item: PathAt<
+						G,
+						'macro.identifier.metavariable.item',
+						M,
+						`macro.identifier.metavariable.${string}`,
+						'$value'
+					>;
+					readonly lifetime: PathAt<
+						G,
+						'macro.identifier.metavariable.lifetime',
+						M,
+						`macro.identifier.metavariable.${string}`,
+						'$value'
+					>;
+					readonly literal: PathAt<
+						G,
+						'macro.identifier.metavariable.literal',
+						M,
+						`macro.identifier.metavariable.${string}`,
+						'$value'
+					>;
+					readonly meta: PathAt<
+						G,
+						'macro.identifier.metavariable.meta',
+						M,
+						`macro.identifier.metavariable.${string}`,
+						'$value'
+					>;
+					readonly path: PathAt<
+						G,
+						'macro.identifier.metavariable.path',
+						M,
+						`macro.identifier.metavariable.${string}`,
+						'$value'
+					>;
+					readonly pattern: PathAt<
+						G,
+						'macro.identifier.metavariable.pattern',
+						M,
+						`macro.identifier.metavariable.${string}`,
+						'$value'
+					> & {
+						readonly parameter: PathAt<
+							G,
+							'macro.identifier.metavariable.pattern.parameter',
+							M,
+							`macro.identifier.metavariable.${string}`
+						>;
+					};
+					readonly statement: PathAt<
+						G,
+						'macro.identifier.metavariable.statement',
+						M,
+						`macro.identifier.metavariable.${string}`,
+						'$value'
+					>;
+					readonly token_tree: PathAt<
+						G,
+						'macro.identifier.metavariable.token_tree',
+						M,
+						`macro.identifier.metavariable.${string}`,
+						'$value'
+					>;
+					readonly type: PathAt<
+						G,
+						'macro.identifier.metavariable.type',
+						M,
+						`macro.identifier.metavariable.${string}`,
+						'$value'
+					>;
+					readonly visibility: PathAt<
+						G,
+						'macro.identifier.metavariable.visibility',
+						M,
+						`macro.identifier.metavariable.${string}`,
+						'$value'
+					>;
+				};
+			};
+			readonly repetition: PathAt<G, 'macro.repetition', M, 'macro.repetition' | `macro.repetition.${string}`> & {
+				readonly one_or_more: PathAt<G, 'macro.repetition.one_or_more', M, `macro.repetition.${string}`>;
+				readonly zero_or_more: PathAt<G, 'macro.repetition.zero_or_more', M, `macro.repetition.${string}`>;
+				readonly zero_or_one: PathAt<G, 'macro.repetition.zero_or_one', M, `macro.repetition.${string}`>;
+			};
+			readonly token_tree: PathAt<G, 'macro.token_tree', M, 'macro.token_tree' | `macro.token_tree.${string}`> & {
+				readonly brace: PathAt<G, 'macro.token_tree.brace', M, `macro.token_tree.${string}`>;
+				readonly bracket: PathAt<G, 'macro.token_tree.bracket', M, `macro.token_tree.${string}`>;
+				readonly paren: PathAt<G, 'macro.token_tree.paren', M, `macro.token_tree.${string}`>;
+			};
+		};
+		readonly pattern: PathAt<
+			G,
+			'pattern',
+			M,
+			| 'pattern'
+			| `pattern.${string}`
+			| 'expression'
+			| `expression.${string}`
+			| 'identifier'
+			| `identifier.${string}`
+			| 'literal'
+			| `literal.${string}`
+			| 'pattern.expression.binary.logical.or'
+			| `pattern.expression.binary.logical.or.${string}`
+			| 'statement.block'
+			| `statement.block.${string}`
+			| 'statement.break'
+			| `statement.break.${string}`
+			| 'statement.continue'
+			| `statement.continue.${string}`
+			| 'statement.if'
+			| `statement.if.${string}`
+			| 'statement.loop'
+			| `statement.loop.${string}`
+			| 'statement.match'
+			| `statement.match.${string}`
+			| 'statement.return'
+			| `statement.return.${string}`
+			| `type.expression.${string}`,
+			'$value' | 'operator'
+		> & {
+			readonly constant: gate.In<
+				G,
+				features.CsharpPatterns,
+				AliasAt<
+					'pattern.constant',
+					M,
+					PathAt<
+						G,
+						'expression',
+						M,
+						| `pattern.constant.${string}`
+						| 'expression'
+						| `expression.${string}`
+						| 'identifier'
+						| `identifier.${string}`
+						| 'literal'
+						| `literal.${string}`
+						| 'statement.block'
+						| `statement.block.${string}`
+						| 'statement.break'
+						| `statement.break.${string}`
+						| 'statement.continue'
+						| `statement.continue.${string}`
+						| 'statement.if'
+						| `statement.if.${string}`
+						| 'statement.loop'
+						| `statement.loop.${string}`
+						| 'statement.match'
+						| `statement.match.${string}`
+						| 'statement.return'
+						| `statement.return.${string}`
+						| `type.expression.${string}`,
+						'$value' | 'operator'
+					>
+				>
+			>;
+			readonly declaration: SpaceAt<'pattern.declaration', M, `pattern.declaration.${string}`> & {
+				readonly variable: PathAt<
+					G,
+					'pattern.declaration.variable',
+					M,
+					'pattern.declaration.variable' | `pattern.declaration.variable.${string}`
+				> & {
+					readonly constant: PathAt<
+						G,
+						'pattern.declaration.variable.constant',
+						M,
+						`pattern.declaration.variable.${string}`
+					>;
+				};
+			};
+			readonly element: SpaceAt<'pattern.element', M, `pattern.element.${string}`> & {
+				readonly pair: PathAt<G, 'pattern.element.pair', M, 'pattern.element.pair' | `pattern.element.pair.${string}`>;
+				readonly spread: PathAt<
+					G,
+					'pattern.element.spread',
+					M,
+					'pattern.element.spread' | `pattern.element.spread.${string}`
+				> & { readonly map: PathAt<G, 'pattern.element.spread.map', M, `pattern.element.spread.${string}`> };
+				readonly struct: PathAt<
+					G,
+					'pattern.element.struct',
+					M,
+					'pattern.element.struct' | `pattern.element.struct.${string}`
+				> & {
+					readonly base: PathAt<G, 'pattern.element.struct.base', M, `pattern.element.struct.${string}`>;
+					readonly field: PathAt<G, 'pattern.element.struct.field', M, `pattern.element.struct.${string}`>;
+				};
+			};
+			readonly expression: SpaceAt<'pattern.expression', M, `pattern.expression.${string}`> & {
+				readonly assignment: PathAt<
+					G,
+					'pattern.expression.assignment',
+					M,
+					'pattern.expression.assignment' | `pattern.expression.assignment.${string}`
+				>;
+				readonly binary: SpaceAt<'pattern.expression.binary', M, `pattern.expression.binary.${string}`> & {
+					readonly arithmetic: PathAt<
+						G,
+						'pattern.expression.binary.arithmetic',
+						M,
+						'pattern.expression.binary.arithmetic' | `pattern.expression.binary.arithmetic.${string}`
+					> & {
+						readonly add: PathAt<
+							G,
+							'pattern.expression.binary.arithmetic.add',
+							M,
+							`pattern.expression.binary.arithmetic.${string}`
+						>;
+						readonly subtract: PathAt<
+							G,
+							'pattern.expression.binary.arithmetic.subtract',
+							M,
+							`pattern.expression.binary.arithmetic.${string}`
+						>;
+					};
+					readonly comparison: SpaceAt<
+						'pattern.expression.binary.comparison',
+						M,
+						`pattern.expression.binary.comparison.${string}`
+					> & {
+						readonly greater: PathAt<
+							G,
+							'pattern.expression.binary.comparison.greater',
+							M,
+							'pattern.expression.binary.comparison.greater' | `pattern.expression.binary.comparison.greater.${string}`
+						>;
+						readonly greater_equal: PathAt<
+							G,
+							'pattern.expression.binary.comparison.greater_equal',
+							M,
+							| 'pattern.expression.binary.comparison.greater_equal'
+							| `pattern.expression.binary.comparison.greater_equal.${string}`
+						>;
+						readonly less: PathAt<
+							G,
+							'pattern.expression.binary.comparison.less',
+							M,
+							'pattern.expression.binary.comparison.less' | `pattern.expression.binary.comparison.less.${string}`
+						>;
+						readonly less_equal: PathAt<
+							G,
+							'pattern.expression.binary.comparison.less_equal',
+							M,
+							| 'pattern.expression.binary.comparison.less_equal'
+							| `pattern.expression.binary.comparison.less_equal.${string}`
+						>;
+					};
+					readonly logical: SpaceAt<
+						'pattern.expression.binary.logical',
+						M,
+						`pattern.expression.binary.logical.${string}`
+					> & {
+						readonly and: PathAt<
+							G,
+							'pattern.expression.binary.logical.and',
+							M,
+							'pattern.expression.binary.logical.and' | `pattern.expression.binary.logical.and.${string}`
+						>;
+						readonly or: PathAt<
+							G,
+							'pattern.expression.binary.logical.or',
+							M,
+							'pattern.expression.binary.logical.or' | `pattern.expression.binary.logical.or.${string}`
+						>;
+					};
+				};
+				readonly call: SpaceAt<'pattern.expression.call', M, `pattern.expression.call.${string}`> & {
+					readonly construct: PathAt<
+						G,
+						'pattern.expression.call.construct',
+						M,
+						'pattern.expression.call.construct' | `pattern.expression.call.construct.${string}`
+					>;
+					readonly macro: PathAt<
+						G,
+						'pattern.expression.call.macro',
+						M,
+						'pattern.expression.call.macro' | `pattern.expression.call.macro.${string}`
+					>;
+				};
+				readonly collection: SpaceAt<'pattern.expression.collection', M, `pattern.expression.collection.${string}`> & {
+					readonly list: PathAt<
+						G,
+						'pattern.expression.collection.list',
+						M,
+						'pattern.expression.collection.list' | `pattern.expression.collection.list.${string}`
+					>;
+					readonly map: PathAt<
+						G,
+						'pattern.expression.collection.map',
+						M,
+						'pattern.expression.collection.map' | `pattern.expression.collection.map.${string}`
+					>;
+					readonly object: PathAt<
+						G,
+						'pattern.expression.collection.object',
+						M,
+						'pattern.expression.collection.object' | `pattern.expression.collection.object.${string}`
+					>;
+					readonly tuple: PathAt<
+						G,
+						'pattern.expression.collection.tuple',
+						M,
+						'pattern.expression.collection.tuple' | `pattern.expression.collection.tuple.${string}`
+					> & {
+						readonly bare: PathAt<
+							G,
+							'pattern.expression.collection.tuple.bare',
+							M,
+							`pattern.expression.collection.tuple.${string}`
+						>;
+					};
+				};
+				readonly instantiation: PathAt<
+					G,
+					'pattern.expression.instantiation',
+					M,
+					'pattern.expression.instantiation' | `pattern.expression.instantiation.${string}`
+				>;
+				readonly parenthesized: PathAt<
+					G,
+					'pattern.expression.parenthesized',
+					M,
+					'pattern.expression.parenthesized' | `pattern.expression.parenthesized.${string}`
+				>;
+				readonly range: PathAt<
+					G,
+					'pattern.expression.range',
+					M,
+					'pattern.expression.range' | `pattern.expression.range.${string}`
+				> & {
+					readonly exclusive: PathAt<G, 'pattern.expression.range.exclusive', M, `pattern.expression.range.${string}`>;
+					readonly inclusive: PathAt<
+						G,
+						'pattern.expression.range.inclusive',
+						M,
+						`pattern.expression.range.${string}`
+					> & {
+						readonly legacy: PathAt<
+							G,
+							'pattern.expression.range.inclusive.legacy',
+							M,
+							`pattern.expression.range.${string}`
+						>;
+					};
+				};
+				readonly reference: PathAt<
+					G,
+					'pattern.expression.reference',
+					M,
+					'pattern.expression.reference' | `pattern.expression.reference.${string}`
+				>;
+				readonly unary: SpaceAt<'pattern.expression.unary', M, `pattern.expression.unary.${string}`> & {
+					readonly not: PathAt<
+						G,
+						'pattern.expression.unary.not',
+						M,
+						'pattern.expression.unary.not' | `pattern.expression.unary.not.${string}`
+					>;
+				};
+			};
+			readonly identifier: AliasAt<
+				'pattern.identifier',
+				M,
+				PathAt<
+					G,
+					'identifier',
+					M,
+					`pattern.identifier.${string}` | 'identifier' | `identifier.${string}` | `type.expression.${string}`,
+					'$value'
+				>
+			>;
+			readonly instanceof: PathAt<G, 'pattern.instanceof', M, 'pattern.instanceof' | `pattern.instanceof.${string}`>;
+			readonly literal: AliasAt<
+				'pattern.literal',
+				M,
+				PathAt<G, 'literal', M, `pattern.literal.${string}` | 'literal' | `literal.${string}`, '$value'>
+			>;
+			readonly or: gate.In<
+				G,
+				features.MatchExpressions,
+				AliasAt<
+					'pattern.or',
+					M,
+					PathAt<
+						G,
+						'pattern.expression.binary.logical.or',
+						M,
+						| `pattern.or.${string}`
+						| 'pattern.expression.binary.logical.or'
+						| `pattern.expression.binary.logical.or.${string}`
+					>
+				>
+			>;
+			readonly statement: SpaceAt<'pattern.statement', M, `pattern.statement.${string}`> & {
+				readonly block: SpaceAt<'pattern.statement.block', M, `pattern.statement.block.${string}`> & {
+					readonly const: PathAt<
+						G,
+						'pattern.statement.block.const',
+						M,
+						'pattern.statement.block.const' | `pattern.statement.block.const.${string}`
+					>;
+				};
+			};
+			readonly wildcard: PathAt<G, 'pattern.wildcard', M, 'pattern.wildcard' | `pattern.wildcard.${string}`>;
+		};
+		readonly statement: PathAt<
+			G,
+			'statement',
+			M,
+			| 'statement'
+			| `statement.${string}`
+			| 'attribute'
+			| `attribute.${string}`
+			| 'declaration'
+			| `declaration.${string}`
+			| 'declaration.constant'
+			| `declaration.constant.${string}`
+			| 'declaration.type'
+			| `declaration.type.${string}`
+			| 'declaration.type.type_alias'
+			| `declaration.type.type_alias.${string}`
+			| 'expression'
+			| `expression.${string}`
+			| `expression.call.${string}`
+			| 'expression.class'
+			| `expression.class.${string}`
+			| 'expression.function'
+			| `expression.function.${string}`
+			| 'identifier'
+			| `identifier.${string}`
+			| 'literal'
+			| `literal.${string}`
+			| 'pattern.element.spread'
+			| `pattern.element.spread.${string}`
+			| 'statement.block'
+			| `statement.block.${string}`
+			| 'statement.break'
+			| `statement.break.${string}`
+			| 'statement.continue'
+			| `statement.continue.${string}`
+			| 'statement.if'
+			| `statement.if.${string}`
+			| 'statement.loop'
+			| `statement.loop.${string}`
+			| 'statement.match'
+			| `statement.match.${string}`
+			| 'statement.return'
+			| `statement.return.${string}`
+			| `statement.switch.${string}`
+			| `type.expression.${string}`,
+			'$value' | 'operator'
+		> & {
+			readonly assert: PathAt<G, 'statement.assert', M, 'statement.assert' | `statement.assert.${string}`>;
+			readonly attribute: gate.In<
+				G,
+				features.StandaloneAttributes,
+				AliasAt<
+					'statement.attribute',
+					M,
+					PathAt<G, 'attribute', M, `statement.attribute.${string}` | 'attribute' | `attribute.${string}`>
+				>
+			>;
+			readonly block: PathAt<G, 'statement.block', M, 'statement.block' | `statement.block.${string}`> & {
+				readonly async: PathAt<G, 'statement.block.async', M, `statement.block.${string}`>;
+				readonly checked: PathAt<G, 'statement.block.checked', M, `statement.block.${string}`>;
+				readonly const: PathAt<G, 'statement.block.const', M, `statement.block.${string}`>;
+				readonly generator: PathAt<G, 'statement.block.generator', M, `statement.block.${string}`>;
+				readonly try: PathAt<G, 'statement.block.try', M, `statement.block.${string}`>;
+				readonly unchecked: PathAt<G, 'statement.block.unchecked', M, `statement.block.${string}`>;
+				readonly unsafe: PathAt<G, 'statement.block.unsafe', M, `statement.block.${string}`>;
+			};
+			readonly break: PathAt<G, 'statement.break', M, 'statement.break' | `statement.break.${string}`>;
+			readonly continue: PathAt<G, 'statement.continue', M, 'statement.continue' | `statement.continue.${string}`>;
+			readonly debugger: PathAt<G, 'statement.debugger', M, 'statement.debugger' | `statement.debugger.${string}`>;
+			readonly declaration: AliasAt<
+				'statement.declaration',
+				M,
+				PathAt<
+					G,
+					'declaration',
+					M,
+					| `statement.declaration.${string}`
+					| 'attribute'
+					| `attribute.${string}`
+					| 'declaration'
+					| `declaration.${string}`
+					| 'declaration.constant'
+					| `declaration.constant.${string}`
+					| 'declaration.type'
+					| `declaration.type.${string}`
+					| 'declaration.type.type_alias'
+					| `declaration.type.type_alias.${string}`
+					| `expression.call.${string}`
+					| 'expression.class'
+					| `expression.class.${string}`
+					| 'expression.function'
+					| `expression.function.${string}`
+					| 'identifier'
+					| `identifier.${string}`
+					| 'pattern.element.spread'
+					| `pattern.element.spread.${string}`
+					| `statement.switch.${string}`
+					| `type.expression.${string}`,
+					'$value'
+				>
+			>;
+			readonly defer: PathAt<G, 'statement.defer', M, 'statement.defer' | `statement.defer.${string}`>;
+			readonly delete: PathAt<G, 'statement.delete', M, 'statement.delete' | `statement.delete.${string}`>;
+			readonly empty: PathAt<G, 'statement.empty', M, 'statement.empty' | `statement.empty.${string}`>;
+			readonly exec: PathAt<G, 'statement.exec', M, 'statement.exec' | `statement.exec.${string}`>;
+			readonly export: PathAt<G, 'statement.export', M, 'statement.export' | `statement.export.${string}`> & {
+				readonly assignment: PathAt<G, 'statement.export.assignment', M, `statement.export.${string}`>;
+				readonly default: PathAt<G, 'statement.export.default', M, `statement.export.${string}`>;
+			};
+			readonly expression: AliasAt<
+				'statement.expression',
+				M,
+				PathAt<
+					G,
+					'expression',
+					M,
+					| `statement.expression.${string}`
+					| 'expression'
+					| `expression.${string}`
+					| 'identifier'
+					| `identifier.${string}`
+					| 'literal'
+					| `literal.${string}`
+					| 'statement.block'
+					| `statement.block.${string}`
+					| 'statement.break'
+					| `statement.break.${string}`
+					| 'statement.continue'
+					| `statement.continue.${string}`
+					| 'statement.if'
+					| `statement.if.${string}`
+					| 'statement.loop'
+					| `statement.loop.${string}`
+					| 'statement.match'
+					| `statement.match.${string}`
+					| 'statement.return'
+					| `statement.return.${string}`
+					| `type.expression.${string}`,
+					'$value' | 'operator'
+				>
+			>;
+			readonly fallthrough: PathAt<
+				G,
+				'statement.fallthrough',
+				M,
+				'statement.fallthrough' | `statement.fallthrough.${string}`
+			>;
+			readonly fixed: PathAt<G, 'statement.fixed', M, 'statement.fixed' | `statement.fixed.${string}`>;
+			readonly global: PathAt<G, 'statement.global', M, 'statement.global' | `statement.global.${string}`>;
+			readonly go: PathAt<G, 'statement.go', M, 'statement.go' | `statement.go.${string}`>;
+			readonly goto: PathAt<G, 'statement.goto', M, 'statement.goto' | `statement.goto.${string}`> & {
+				readonly case: PathAt<G, 'statement.goto.case', M, `statement.goto.${string}`>;
+				readonly default: PathAt<G, 'statement.goto.default', M, `statement.goto.${string}`>;
+			};
+			readonly if: PathAt<G, 'statement.if', M, 'statement.if' | `statement.if.${string}`>;
+			readonly import: PathAt<G, 'statement.import', M, 'statement.import' | `statement.import.${string}`> & {
+				readonly from: PathAt<G, 'statement.import.from', M, `statement.import.${string}`>;
+				readonly future: PathAt<G, 'statement.import.future', M, `statement.import.${string}`>;
+				readonly module: PathAt<G, 'statement.import.module', M, `statement.import.${string}`>;
+				readonly private: PathAt<G, 'statement.import.private', M, `statement.import.${string}`>;
+				readonly public: PathAt<G, 'statement.import.public', M, `statement.import.${string}`> & {
+					readonly internal: PathAt<G, 'statement.import.public.internal', M, `statement.import.${string}`>;
+					readonly restricted: PathAt<G, 'statement.import.public.restricted', M, `statement.import.${string}`>;
+				};
+			};
+			readonly labeled: PathAt<G, 'statement.labeled', M, 'statement.labeled' | `statement.labeled.${string}`>;
+			readonly lock: PathAt<G, 'statement.lock', M, 'statement.lock' | `statement.lock.${string}`>;
+			readonly loop: PathAt<G, 'statement.loop', M, 'statement.loop' | `statement.loop.${string}`> & {
+				readonly counted: PathAt<G, 'statement.loop.counted', M, `statement.loop.${string}`>;
+				readonly do_while: PathAt<G, 'statement.loop.do_while', M, `statement.loop.${string}`>;
+				readonly for_each: PathAt<G, 'statement.loop.for_each', M, `statement.loop.${string}`> & {
+					readonly enumerate: PathAt<G, 'statement.loop.for_each.enumerate', M, `statement.loop.${string}`>;
+				};
+				readonly while: PathAt<G, 'statement.loop.while', M, `statement.loop.${string}`>;
+			};
+			readonly match: PathAt<G, 'statement.match', M, 'statement.match' | `statement.match.${string}`>;
+			readonly nonlocal: PathAt<G, 'statement.nonlocal', M, 'statement.nonlocal' | `statement.nonlocal.${string}`>;
+			readonly print: PathAt<G, 'statement.print', M, 'statement.print' | `statement.print.${string}`>;
+			readonly resource: PathAt<G, 'statement.resource', M, 'statement.resource' | `statement.resource.${string}`>;
+			readonly return: PathAt<G, 'statement.return', M, 'statement.return' | `statement.return.${string}`> & {
+				readonly generator: PathAt<G, 'statement.return.generator', M, `statement.return.${string}`>;
+			};
+			readonly scope: PathAt<G, 'statement.scope', M, 'statement.scope' | `statement.scope.${string}`>;
+			readonly select: PathAt<G, 'statement.select', M, 'statement.select' | `statement.select.${string}`>;
+			readonly send: PathAt<G, 'statement.send', M, 'statement.send' | `statement.send.${string}`>;
+			readonly switch: PathAt<G, 'statement.switch', M, 'statement.switch' | `statement.switch.${string}`> & {
+				readonly type: PathAt<G, 'statement.switch.type', M, `statement.switch.${string}`>;
+			};
+			readonly throw: PathAt<G, 'statement.throw', M, 'statement.throw' | `statement.throw.${string}`>;
+			readonly try: PathAt<G, 'statement.try', M, 'statement.try' | `statement.try.${string}`>;
+		};
+		readonly type: PathAt<
+			G,
+			'type',
+			M,
+			| 'type'
+			| `type.${string}`
+			| 'identifier'
+			| `identifier.${string}`
+			| 'literal'
+			| `literal.${string}`
+			| `type.expression.${string}`,
+			'$value'
+		> & {
+			readonly abstract: PathAt<G, 'type.abstract', M, 'type.abstract' | `type.abstract.${string}`>;
+			readonly channel: PathAt<G, 'type.channel', M, 'type.channel' | `type.channel.${string}`> & {
+				readonly receive_only: PathAt<G, 'type.channel.receive_only', M, `type.channel.${string}`>;
+				readonly send_only: PathAt<G, 'type.channel.send_only', M, `type.channel.${string}`>;
+			};
+			readonly constrained: PathAt<G, 'type.constrained', M, 'type.constrained' | `type.constrained.${string}`>;
+			readonly declaration: SpaceAt<'type.declaration', M, `type.declaration.${string}`> & {
+				readonly interface: PathAt<
+					G,
+					'type.declaration.interface',
+					M,
+					'type.declaration.interface' | `type.declaration.interface.${string}`
+				>;
+				readonly type_parameter: PathAt<
+					G,
+					'type.declaration.type_parameter',
+					M,
+					'type.declaration.type_parameter' | `type.declaration.type_parameter.${string}`
+				>;
+			};
+			readonly dynamic: PathAt<G, 'type.dynamic', M, 'type.dynamic' | `type.dynamic.${string}`> & {
+				readonly bare: PathAt<G, 'type.dynamic.bare', M, `type.dynamic.${string}`>;
+			};
+			readonly element: SpaceAt<'type.element', M, `type.element.${string}`> & {
+				readonly attributed: PathAt<
+					G,
+					'type.element.attributed',
+					M,
+					'type.element.attributed' | `type.element.attributed.${string}`
+				>;
+				readonly dimension: PathAt<
+					G,
+					'type.element.dimension',
+					M,
+					'type.element.dimension' | `type.element.dimension.${string}`
+				>;
+				readonly spread: PathAt<G, 'type.element.spread', M, 'type.element.spread' | `type.element.spread.${string}`>;
+				readonly tuple: PathAt<G, 'type.element.tuple', M, 'type.element.tuple' | `type.element.tuple.${string}`> & {
+					readonly member: PathAt<G, 'type.element.tuple.member', M, `type.element.tuple.${string}`> & {
+						readonly optional: PathAt<G, 'type.element.tuple.member.optional', M, `type.element.tuple.${string}`>;
+					};
+				};
+			};
+			readonly expression: PathAt<G, 'type.expression', M, 'type.expression' | `type.expression.${string}`> & {
+				readonly binary: SpaceAt<'type.expression.binary', M, `type.expression.${string}`> & {
+					readonly logical: SpaceAt<'type.expression.binary.logical', M, `type.expression.${string}`> & {
+						readonly and: PathAt<G, 'type.expression.binary.logical.and', M, `type.expression.${string}`>;
+						readonly or: PathAt<G, 'type.expression.binary.logical.or', M, `type.expression.${string}`>;
+					};
+				};
+				readonly call: SpaceAt<'type.expression.call', M, `type.expression.${string}`> & {
+					readonly import: PathAt<G, 'type.expression.call.import', M, `type.expression.${string}`>;
+					readonly macro: PathAt<G, 'type.expression.call.macro', M, `type.expression.${string}`>;
+				};
+				readonly collection: SpaceAt<'type.expression.collection', M, `type.expression.${string}`> & {
+					readonly list: PathAt<G, 'type.expression.collection.list', M, `type.expression.${string}`> & {
+						readonly sized: PathAt<G, 'type.expression.collection.list.sized', M, `type.expression.${string}`>;
+					};
+					readonly map: PathAt<G, 'type.expression.collection.map', M, `type.expression.${string}`>;
+					readonly object: PathAt<G, 'type.expression.collection.object', M, `type.expression.${string}`>;
+					readonly tuple: PathAt<G, 'type.expression.collection.tuple', M, `type.expression.${string}`>;
+				};
+				readonly comprehension: PathAt<G, 'type.expression.comprehension', M, `type.expression.${string}`> & {
+					readonly map: PathAt<G, 'type.expression.comprehension.map', M, `type.expression.${string}`> & {
+						readonly mutable: PathAt<G, 'type.expression.comprehension.map.mutable', M, `type.expression.${string}`> & {
+							readonly optional: PathAt<
+								G,
+								'type.expression.comprehension.map.mutable.optional',
+								M,
+								`type.expression.${string}`
+							>;
+							readonly required: PathAt<
+								G,
+								'type.expression.comprehension.map.mutable.required',
+								M,
+								`type.expression.${string}`
+							>;
+						};
+						readonly optional: PathAt<G, 'type.expression.comprehension.map.optional', M, `type.expression.${string}`>;
+						readonly readonly: PathAt<
+							G,
+							'type.expression.comprehension.map.readonly',
+							M,
+							`type.expression.${string}`
+						> & {
+							readonly optional: PathAt<
+								G,
+								'type.expression.comprehension.map.readonly.optional',
+								M,
+								`type.expression.${string}`
+							>;
+							readonly required: PathAt<
+								G,
+								'type.expression.comprehension.map.readonly.required',
+								M,
+								`type.expression.${string}`
+							>;
+						};
+						readonly required: PathAt<G, 'type.expression.comprehension.map.required', M, `type.expression.${string}`>;
+					};
+				};
+				readonly conditional: PathAt<G, 'type.expression.conditional', M, `type.expression.${string}`>;
+				readonly function: PathAt<G, 'type.expression.function', M, `type.expression.${string}`> & {
+					readonly constructor: PathAt<G, 'type.expression.function.constructor', M, `type.expression.${string}`>;
+					readonly extern: PathAt<G, 'type.expression.function.extern', M, `type.expression.${string}`>;
+					readonly pointer: PathAt<G, 'type.expression.function.pointer', M, `type.expression.${string}`>;
+				};
+				readonly instantiation: PathAt<G, 'type.expression.instantiation', M, `type.expression.${string}`> & {
+					readonly nullable: PathAt<G, 'type.expression.instantiation.nullable', M, `type.expression.${string}`>;
+					readonly turbofish: PathAt<G, 'type.expression.instantiation.turbofish', M, `type.expression.${string}`>;
+				};
+				readonly member: PathAt<G, 'type.expression.member', M, `type.expression.${string}`>;
+				readonly parenthesized: PathAt<G, 'type.expression.parenthesized', M, `type.expression.${string}`>;
+				readonly reference: PathAt<G, 'type.expression.reference', M, `type.expression.${string}`> & {
+					readonly raw: PathAt<G, 'type.expression.reference.raw', M, `type.expression.${string}`>;
+				};
+				readonly subscript: PathAt<G, 'type.expression.subscript', M, `type.expression.${string}`>;
+				readonly unary: PathAt<G, 'type.expression.unary', M, `type.expression.${string}`> & {
+					readonly keyof: PathAt<G, 'type.expression.unary.keyof', M, `type.expression.${string}`>;
+					readonly readonly: PathAt<G, 'type.expression.unary.readonly', M, `type.expression.${string}`>;
+					readonly typeof: PathAt<G, 'type.expression.unary.typeof', M, `type.expression.${string}`>;
+					readonly underlying: PathAt<G, 'type.expression.unary.underlying', M, `type.expression.${string}`>;
+					readonly unique: PathAt<G, 'type.expression.unary.unique', M, `type.expression.${string}`>;
+				};
+				readonly unit: PathAt<G, 'type.expression.unit', M, `type.expression.${string}`>;
+			};
+			readonly identifier: AliasAt<
+				'type.identifier',
+				M,
+				PathAt<
+					G,
+					'identifier',
+					M,
+					`type.identifier.${string}` | 'identifier' | `identifier.${string}` | `type.expression.${string}`,
+					'$value'
+				>
+			>;
+			readonly inferred: PathAt<G, 'type.inferred', M, 'type.inferred' | `type.inferred.${string}`>;
+			readonly intersection: gate.In<
+				G,
+				features.IntersectionTypes,
+				AliasAt<
+					'type.intersection',
+					M,
+					PathAt<
+						G,
+						'type.expression.binary.logical.and',
+						M,
+						`type.intersection.${string}` | `type.expression.${string}`
+					>
+				>
+			>;
+			readonly literal: AliasAt<
+				'type.literal',
+				M,
+				PathAt<G, 'literal', M, `type.literal.${string}` | 'literal' | `literal.${string}`, '$value'>
+			>;
+			readonly mapped: gate.In<
+				G,
+				features.MappedTypes,
+				AliasAt<
+					'type.mapped',
+					M,
+					PathAt<G, 'type.expression.comprehension.map', M, `type.mapped.${string}` | `type.expression.${string}`>
+				>
+			>;
+			readonly predicate: PathAt<G, 'type.predicate', M, 'type.predicate' | `type.predicate.${string}`>;
+			readonly primitive: PathAt<G, 'type.primitive', M, 'type.primitive' | `type.primitive.${string}`> & {
+				readonly boolean: PathAt<G, 'type.primitive.boolean', M, `type.primitive.${string}`>;
+				readonly character: PathAt<G, 'type.primitive.character', M, `type.primitive.${string}`>;
+				readonly decimal: PathAt<G, 'type.primitive.decimal', M, `type.primitive.${string}`>;
+				readonly floating: PathAt<G, 'type.primitive.floating', M, `type.primitive.${string}`> & {
+					readonly float32: PathAt<G, 'type.primitive.floating.float32', M, `type.primitive.${string}`>;
+					readonly float64: PathAt<G, 'type.primitive.floating.float64', M, `type.primitive.${string}`>;
+				};
+				readonly integral: PathAt<G, 'type.primitive.integral', M, `type.primitive.${string}`> & {
+					readonly big: PathAt<G, 'type.primitive.integral.big', M, `type.primitive.${string}`>;
+					readonly int128: PathAt<G, 'type.primitive.integral.int128', M, `type.primitive.${string}`>;
+					readonly int16: PathAt<G, 'type.primitive.integral.int16', M, `type.primitive.${string}`>;
+					readonly int32: PathAt<G, 'type.primitive.integral.int32', M, `type.primitive.${string}`>;
+					readonly int64: PathAt<G, 'type.primitive.integral.int64', M, `type.primitive.${string}`>;
+					readonly int8: PathAt<G, 'type.primitive.integral.int8', M, `type.primitive.${string}`>;
+					readonly size: PathAt<G, 'type.primitive.integral.size', M, `type.primitive.${string}`>;
+				};
+				readonly never: PathAt<G, 'type.primitive.never', M, `type.primitive.${string}`>;
+				readonly object: PathAt<G, 'type.primitive.object', M, `type.primitive.${string}`>;
+				readonly string: PathAt<G, 'type.primitive.string', M, `type.primitive.${string}`>;
+				readonly symbol: PathAt<G, 'type.primitive.symbol', M, `type.primitive.${string}`>;
+				readonly unchecked: PathAt<G, 'type.primitive.unchecked', M, `type.primitive.${string}`>;
+				readonly unknown: PathAt<G, 'type.primitive.unknown', M, `type.primitive.${string}`>;
+				readonly void: PathAt<G, 'type.primitive.void', M, `type.primitive.${string}`>;
+			};
+			readonly receiver: PathAt<G, 'type.receiver', M, 'type.receiver' | `type.receiver.${string}`>;
+			readonly scoped: PathAt<G, 'type.scoped', M, 'type.scoped' | `type.scoped.${string}`>;
+			readonly template: PathAt<G, 'type.template', M, 'type.template' | `type.template.${string}`>;
+			readonly union: gate.In<
+				G,
+				features.UnionTypes,
+				AliasAt<
+					'type.union',
+					M,
+					PathAt<G, 'type.expression.binary.logical.or', M, `type.union.${string}` | `type.expression.${string}`>
+				>
+			>;
+			readonly wildcard: PathAt<G, 'type.wildcard', M, 'type.wildcard' | `type.wildcard.${string}`>;
+		};
 	}
 }

@@ -3,11 +3,17 @@
 		"argument": {
 			"ids": [
 				235
+			],
+			"reads": [
+				"argument.named"
 			]
 		},
 		"argument.named": {
 			"ids": [
 				235
+			],
+			"reads": [
+				"argument.named"
 			]
 		},
 		"attribute": {
@@ -15,6 +21,9 @@
 				327,
 				328,
 				326
+			],
+			"reads": [
+				"attribute"
 			]
 		},
 		"clause": {
@@ -25,63 +34,106 @@
 				248,
 				139,
 				144
+			],
+			"reads": [
+				"clause.case.match",
+				"clause.catch",
+				"clause.comprehension.for",
+				"clause.comprehension.if",
+				"clause.import.relative",
+				"clause.import.wildcard"
 			]
 		},
 		"clause.case": {
 			"ids": [
 				162
+			],
+			"reads": [
+				"clause.case.match"
 			]
 		},
 		"clause.case.match": {
 			"ids": [
 				162
+			],
+			"reads": [
+				"clause.case.match"
 			]
 		},
 		"clause.catch": {
 			"ids": [
 				166
+			],
+			"reads": [
+				"clause.catch"
 			]
 		},
 		"clause.comprehension": {
 			"ids": [
 				247,
 				248
+			],
+			"reads": [
+				"clause.comprehension.for",
+				"clause.comprehension.if"
 			]
 		},
 		"clause.comprehension.for": {
 			"ids": [
 				247
+			],
+			"reads": [
+				"clause.comprehension.for"
 			]
 		},
 		"clause.comprehension.if": {
 			"ids": [
 				248
+			],
+			"reads": [
+				"clause.comprehension.if"
 			]
 		},
 		"clause.import": {
 			"ids": [
 				139,
 				144
+			],
+			"reads": [
+				"clause.import.relative",
+				"clause.import.wildcard"
 			]
 		},
 		"clause.import.relative": {
 			"ids": [
 				139
+			],
+			"reads": [
+				"clause.import.relative"
 			]
 		},
 		"clause.import.wildcard": {
 			"ids": [
 				144
+			],
+			"reads": [
+				"clause.import.wildcard"
 			]
 		},
 		"comment": {
 			"ids": [
 				73
+			],
+			"reads": [
+				"comment.line"
 			]
 		},
 		"comment.line": {
 			"ids": [
 				73
+			],
+			"reads": [
+				"comment.line"
 			]
 		},
 		"declaration": {
@@ -114,6 +166,33 @@
 				205,
 				228
 			],
+			"reads": [
+				"declaration.constant",
+				"declaration.function",
+				"declaration.import.namespace",
+				"declaration.import.specifier",
+				"declaration.member.accessor.getter",
+				"declaration.member.accessor.setter",
+				"declaration.member.constructor",
+				"declaration.member.method",
+				"declaration.member.method.class",
+				"declaration.member.method.class.private_name",
+				"declaration.member.method.private_name",
+				"declaration.member.method.special",
+				"declaration.member.method.static",
+				"declaration.member.method.static.private_name",
+				"declaration.parameter",
+				"declaration.type.class",
+				"declaration.type.type_alias",
+				"declaration.type_parameter",
+				"declaration.type_parameter.parameters",
+				"declaration.type_parameter.variadic",
+				"declaration.variable",
+				"identifier",
+				"identifier.qualified",
+				"pattern.element.spread",
+				"pattern.element.spread.map"
+			],
 			"targets": [
 				"declaration.constant",
 				"declaration.type",
@@ -126,6 +205,9 @@
 				304,
 				303,
 				302
+			],
+			"reads": [
+				"declaration.constant"
 			]
 		},
 		"declaration.function": {
@@ -133,22 +215,35 @@
 				335,
 				171,
 				380
+			],
+			"reads": [
+				"declaration.function"
 			]
 		},
 		"declaration.import": {
 			"ids": [
 				143,
 				311
+			],
+			"reads": [
+				"declaration.import.namespace",
+				"declaration.import.specifier"
 			]
 		},
 		"declaration.import.namespace": {
 			"ids": [
 				311
+			],
+			"reads": [
+				"declaration.import.namespace"
 			]
 		},
 		"declaration.import.specifier": {
 			"ids": [
 				143
+			],
+			"reads": [
+				"declaration.import.specifier"
 			]
 		},
 		"declaration.member": {
@@ -161,6 +256,21 @@
 				380,
 				179
 			],
+			"reads": [
+				"declaration.constant",
+				"declaration.member.accessor.getter",
+				"declaration.member.accessor.setter",
+				"declaration.member.constructor",
+				"declaration.member.method",
+				"declaration.member.method.class",
+				"declaration.member.method.class.private_name",
+				"declaration.member.method.private_name",
+				"declaration.member.method.special",
+				"declaration.member.method.static",
+				"declaration.member.method.static.private_name",
+				"declaration.type.class",
+				"declaration.type.type_alias"
+			],
 			"namespace": true,
 			"targets": [
 				"declaration.constant",
@@ -171,16 +281,26 @@
 			"ids": [
 				380
 			],
+			"reads": [
+				"declaration.member.accessor.getter",
+				"declaration.member.accessor.setter"
+			],
 			"namespace": true
 		},
 		"declaration.member.accessor.getter": {
 			"ids": [
 				380
+			],
+			"reads": [
+				"declaration.member.accessor.getter"
 			]
 		},
 		"declaration.member.accessor.setter": {
 			"ids": [
 				380
+			],
+			"reads": [
+				"declaration.member.accessor.setter"
 			]
 		},
 		"declaration.member.constant": {
@@ -188,6 +308,9 @@
 				304,
 				303,
 				302
+			],
+			"reads": [
+				"declaration.constant"
 			],
 			"namespace": true,
 			"targets": [
@@ -198,47 +321,85 @@
 			"ids": [
 				335,
 				380
+			],
+			"reads": [
+				"declaration.member.constructor"
 			]
 		},
 		"declaration.member.method": {
 			"ids": [
 				380
+			],
+			"reads": [
+				"declaration.member.method",
+				"declaration.member.method.class",
+				"declaration.member.method.class.private_name",
+				"declaration.member.method.private_name",
+				"declaration.member.method.special",
+				"declaration.member.method.static",
+				"declaration.member.method.static.private_name"
 			]
 		},
 		"declaration.member.method.class": {
 			"ids": [
 				380
+			],
+			"reads": [
+				"declaration.member.method.class",
+				"declaration.member.method.class.private_name"
 			]
 		},
 		"declaration.member.method.class.private_name": {
 			"ids": [
 				380
+			],
+			"reads": [
+				"declaration.member.method.class.private_name"
 			]
 		},
 		"declaration.member.method.private_name": {
 			"ids": [
 				380
+			],
+			"reads": [
+				"declaration.member.method.class.private_name",
+				"declaration.member.method.private_name",
+				"declaration.member.method.static.private_name"
 			]
 		},
 		"declaration.member.method.special": {
 			"ids": [
 				380
+			],
+			"reads": [
+				"declaration.member.method.special"
 			]
 		},
 		"declaration.member.method.static": {
 			"ids": [
 				380
+			],
+			"reads": [
+				"declaration.member.method.static",
+				"declaration.member.method.static.private_name"
 			]
 		},
 		"declaration.member.method.static.private_name": {
 			"ids": [
 				380
+			],
+			"reads": [
+				"declaration.member.method.static.private_name"
 			]
 		},
 		"declaration.member.type": {
 			"ids": [
 				180,
 				179
+			],
+			"reads": [
+				"declaration.type.class",
+				"declaration.type.type_alias"
 			],
 			"namespace": true,
 			"targets": [
@@ -262,6 +423,13 @@
 				205,
 				228
 			],
+			"reads": [
+				"declaration.parameter",
+				"identifier",
+				"identifier.qualified",
+				"pattern.element.spread",
+				"pattern.element.spread.map"
+			],
 			"targets": [
 				"identifier",
 				"pattern.element.spread"
@@ -277,6 +445,10 @@
 				1,
 				234
 			],
+			"reads": [
+				"identifier",
+				"identifier.qualified"
+			],
 			"namespace": true,
 			"targets": [
 				"identifier"
@@ -289,6 +461,10 @@
 				301,
 				300
 			],
+			"reads": [
+				"pattern.element.spread",
+				"pattern.element.spread.map"
+			],
 			"namespace": true,
 			"targets": [
 				"pattern.element.spread"
@@ -299,16 +475,26 @@
 				180,
 				179
 			],
+			"reads": [
+				"declaration.type.class",
+				"declaration.type.type_alias"
+			],
 			"namespace": true
 		},
 		"declaration.type.class": {
 			"ids": [
 				180
+			],
+			"reads": [
+				"declaration.type.class"
 			]
 		},
 		"declaration.type.type_alias": {
 			"ids": [
 				179
+			],
+			"reads": [
+				"declaration.type.type_alias"
 			]
 		},
 		"declaration.type_parameter": {
@@ -316,16 +502,27 @@
 				333,
 				331,
 				332
+			],
+			"reads": [
+				"declaration.type_parameter",
+				"declaration.type_parameter.parameters",
+				"declaration.type_parameter.variadic"
 			]
 		},
 		"declaration.type_parameter.parameters": {
 			"ids": [
 				333
+			],
+			"reads": [
+				"declaration.type_parameter.parameters"
 			]
 		},
 		"declaration.type_parameter.variadic": {
 			"ids": [
 				332
+			],
+			"reads": [
+				"declaration.type_parameter.variadic"
 			]
 		},
 		"declaration.variable": {
@@ -333,6 +530,9 @@
 				304,
 				303,
 				302
+			],
+			"reads": [
+				"declaration.variable"
 			]
 		},
 		"element": {
@@ -343,94 +543,184 @@
 				240,
 				182,
 				170
+			],
+			"reads": [
+				"element.comparator",
+				"element.comparator.comparison.equal",
+				"element.comparator.comparison.greater",
+				"element.comparator.comparison.greater_equal",
+				"element.comparator.comparison.less",
+				"element.comparator.comparison.less_equal",
+				"element.comparator.comparison.not_equal",
+				"element.comparator.comparison.not_equal.legacy",
+				"element.comparator.identity.is",
+				"element.comparator.identity.is_not",
+				"element.comparator.membership.in",
+				"element.comparator.membership.not_in",
+				"element.pair",
+				"element.resource",
+				"element.spread",
+				"element.spread.map",
+				"element.spread.parenthesized"
 			]
 		},
 		"element.comparator": {
 			"ids": [
 				312
+			],
+			"reads": [
+				"element.comparator",
+				"element.comparator.comparison.equal",
+				"element.comparator.comparison.greater",
+				"element.comparator.comparison.greater_equal",
+				"element.comparator.comparison.less",
+				"element.comparator.comparison.less_equal",
+				"element.comparator.comparison.not_equal",
+				"element.comparator.comparison.not_equal.legacy",
+				"element.comparator.identity.is",
+				"element.comparator.identity.is_not",
+				"element.comparator.membership.in",
+				"element.comparator.membership.not_in"
 			]
 		},
 		"element.comparator.comparison": {
 			"ids": [
 				312
 			],
+			"reads": [
+				"element.comparator.comparison.equal",
+				"element.comparator.comparison.greater",
+				"element.comparator.comparison.greater_equal",
+				"element.comparator.comparison.less",
+				"element.comparator.comparison.less_equal",
+				"element.comparator.comparison.not_equal",
+				"element.comparator.comparison.not_equal.legacy"
+			],
 			"namespace": true
 		},
 		"element.comparator.comparison.equal": {
 			"ids": [
 				312
+			],
+			"reads": [
+				"element.comparator.comparison.equal"
 			]
 		},
 		"element.comparator.comparison.greater": {
 			"ids": [
 				312
+			],
+			"reads": [
+				"element.comparator.comparison.greater"
 			]
 		},
 		"element.comparator.comparison.greater_equal": {
 			"ids": [
 				312
+			],
+			"reads": [
+				"element.comparator.comparison.greater_equal"
 			]
 		},
 		"element.comparator.comparison.less": {
 			"ids": [
 				312
+			],
+			"reads": [
+				"element.comparator.comparison.less"
 			]
 		},
 		"element.comparator.comparison.less_equal": {
 			"ids": [
 				312
+			],
+			"reads": [
+				"element.comparator.comparison.less_equal"
 			]
 		},
 		"element.comparator.comparison.not_equal": {
 			"ids": [
 				312
+			],
+			"reads": [
+				"element.comparator.comparison.not_equal",
+				"element.comparator.comparison.not_equal.legacy"
 			]
 		},
 		"element.comparator.comparison.not_equal.legacy": {
 			"ids": [
 				312
+			],
+			"reads": [
+				"element.comparator.comparison.not_equal.legacy"
 			]
 		},
 		"element.comparator.identity": {
 			"ids": [
 				312
 			],
+			"reads": [
+				"element.comparator.identity.is",
+				"element.comparator.identity.is_not"
+			],
 			"namespace": true
 		},
 		"element.comparator.identity.is": {
 			"ids": [
 				312
+			],
+			"reads": [
+				"element.comparator.identity.is"
 			]
 		},
 		"element.comparator.identity.is_not": {
 			"ids": [
 				312
+			],
+			"reads": [
+				"element.comparator.identity.is_not"
 			]
 		},
 		"element.comparator.membership": {
 			"ids": [
 				312
 			],
+			"reads": [
+				"element.comparator.membership.in",
+				"element.comparator.membership.not_in"
+			],
 			"namespace": true
 		},
 		"element.comparator.membership.in": {
 			"ids": [
 				312
+			],
+			"reads": [
+				"element.comparator.membership.in"
 			]
 		},
 		"element.comparator.membership.not_in": {
 			"ids": [
 				312
+			],
+			"reads": [
+				"element.comparator.membership.not_in"
 			]
 		},
 		"element.pair": {
 			"ids": [
 				240
+			],
+			"reads": [
+				"element.pair"
 			]
 		},
 		"element.resource": {
 			"ids": [
 				170
+			],
+			"reads": [
+				"element.resource"
 			]
 		},
 		"element.spread": {
@@ -438,16 +728,27 @@
 				175,
 				174,
 				182
+			],
+			"reads": [
+				"element.spread",
+				"element.spread.map",
+				"element.spread.parenthesized"
 			]
 		},
 		"element.spread.map": {
 			"ids": [
 				175
+			],
+			"reads": [
+				"element.spread.map"
 			]
 		},
 		"element.spread.parenthesized": {
 			"ids": [
 				182
+			],
+			"reads": [
+				"element.spread.parenthesized"
 			]
 		},
 		"expression": {
@@ -521,6 +822,119 @@
 				214,
 				223
 			],
+			"reads": [
+				"expression.assignment",
+				"expression.assignment.compound",
+				"expression.assignment.compound.add",
+				"expression.assignment.compound.bitwise_and",
+				"expression.assignment.compound.bitwise_or",
+				"expression.assignment.compound.bitwise_xor",
+				"expression.assignment.compound.divide",
+				"expression.assignment.compound.exponent",
+				"expression.assignment.compound.floor_divide",
+				"expression.assignment.compound.matrix_multiply",
+				"expression.assignment.compound.modulo",
+				"expression.assignment.compound.multiply",
+				"expression.assignment.compound.shift_left",
+				"expression.assignment.compound.shift_right",
+				"expression.assignment.compound.subtract",
+				"expression.await",
+				"expression.binary",
+				"expression.binary.arithmetic.add",
+				"expression.binary.arithmetic.divide",
+				"expression.binary.arithmetic.exponent",
+				"expression.binary.arithmetic.floor_divide",
+				"expression.binary.arithmetic.modulo",
+				"expression.binary.arithmetic.multiply",
+				"expression.binary.arithmetic.subtract",
+				"expression.binary.bitwise.and",
+				"expression.binary.bitwise.or",
+				"expression.binary.bitwise.xor",
+				"expression.binary.comparison.chain",
+				"expression.binary.comparison.equal",
+				"expression.binary.comparison.greater",
+				"expression.binary.comparison.greater_equal",
+				"expression.binary.comparison.less",
+				"expression.binary.comparison.less_equal",
+				"expression.binary.comparison.not_equal",
+				"expression.binary.comparison.not_equal.legacy",
+				"expression.binary.identity.is",
+				"expression.binary.identity.is_not",
+				"expression.binary.logical",
+				"expression.binary.logical.and",
+				"expression.binary.logical.or",
+				"expression.binary.matrix_multiply",
+				"expression.binary.membership.in",
+				"expression.binary.membership.not_in",
+				"expression.binary.shift.left",
+				"expression.binary.shift.right",
+				"expression.call",
+				"expression.call.member",
+				"expression.collection.list",
+				"expression.collection.map",
+				"expression.collection.set",
+				"expression.collection.tuple",
+				"expression.collection.tuple.bare",
+				"expression.comprehension.generator",
+				"expression.comprehension.list",
+				"expression.comprehension.map",
+				"expression.comprehension.set",
+				"expression.conditional",
+				"expression.interpolation",
+				"expression.interpolation.conversion",
+				"expression.interpolation.format",
+				"expression.lambda",
+				"expression.member",
+				"expression.parenthesized",
+				"expression.slice",
+				"expression.subscript",
+				"expression.unary",
+				"expression.unary.bitwise_not",
+				"expression.unary.negation",
+				"expression.unary.not",
+				"expression.unary.plus",
+				"expression.yield",
+				"expression.yield.delegate",
+				"identifier",
+				"identifier.qualified",
+				"literal.boolean.false",
+				"literal.boolean.true",
+				"literal.ellipsis",
+				"literal.null",
+				"literal.number.float",
+				"literal.number.float.leading_point",
+				"literal.number.float.scientific",
+				"literal.number.integer",
+				"literal.number.integer.big",
+				"literal.number.integer.big.binary",
+				"literal.number.integer.big.hex",
+				"literal.number.integer.big.octal",
+				"literal.number.integer.binary",
+				"literal.number.integer.hex",
+				"literal.number.integer.imaginary",
+				"literal.number.integer.octal",
+				"literal.number.negative",
+				"literal.string",
+				"literal.string.bytes",
+				"literal.string.bytes.multiline",
+				"literal.string.bytes.raw",
+				"literal.string.bytes.raw.multiline",
+				"literal.string.concatenated",
+				"literal.string.escape",
+				"literal.string.interpolated",
+				"literal.string.interpolated.deferred",
+				"literal.string.interpolated.deferred.multiline",
+				"literal.string.interpolated.deferred.raw",
+				"literal.string.interpolated.deferred.raw.multiline",
+				"literal.string.interpolated.multiline",
+				"literal.string.interpolated.raw",
+				"literal.string.interpolated.raw.multiline",
+				"literal.string.multiline",
+				"literal.string.raw",
+				"literal.string.raw.multiline",
+				"literal.string.text",
+				"literal.string.unicode"
+			],
 			"targets": [
 				"identifier",
 				"literal"
@@ -530,81 +944,156 @@
 			"ids": [
 				220,
 				149
+			],
+			"reads": [
+				"expression.assignment",
+				"expression.assignment.compound",
+				"expression.assignment.compound.add",
+				"expression.assignment.compound.bitwise_and",
+				"expression.assignment.compound.bitwise_or",
+				"expression.assignment.compound.bitwise_xor",
+				"expression.assignment.compound.divide",
+				"expression.assignment.compound.exponent",
+				"expression.assignment.compound.floor_divide",
+				"expression.assignment.compound.matrix_multiply",
+				"expression.assignment.compound.modulo",
+				"expression.assignment.compound.multiply",
+				"expression.assignment.compound.shift_left",
+				"expression.assignment.compound.shift_right",
+				"expression.assignment.compound.subtract"
 			]
 		},
 		"expression.assignment.compound": {
 			"ids": [
 				220
+			],
+			"reads": [
+				"expression.assignment.compound",
+				"expression.assignment.compound.add",
+				"expression.assignment.compound.bitwise_and",
+				"expression.assignment.compound.bitwise_or",
+				"expression.assignment.compound.bitwise_xor",
+				"expression.assignment.compound.divide",
+				"expression.assignment.compound.exponent",
+				"expression.assignment.compound.floor_divide",
+				"expression.assignment.compound.matrix_multiply",
+				"expression.assignment.compound.modulo",
+				"expression.assignment.compound.multiply",
+				"expression.assignment.compound.shift_left",
+				"expression.assignment.compound.shift_right",
+				"expression.assignment.compound.subtract"
 			]
 		},
 		"expression.assignment.compound.add": {
 			"ids": [
 				220
+			],
+			"reads": [
+				"expression.assignment.compound.add"
 			]
 		},
 		"expression.assignment.compound.bitwise_and": {
 			"ids": [
 				220
+			],
+			"reads": [
+				"expression.assignment.compound.bitwise_and"
 			]
 		},
 		"expression.assignment.compound.bitwise_or": {
 			"ids": [
 				220
+			],
+			"reads": [
+				"expression.assignment.compound.bitwise_or"
 			]
 		},
 		"expression.assignment.compound.bitwise_xor": {
 			"ids": [
 				220
+			],
+			"reads": [
+				"expression.assignment.compound.bitwise_xor"
 			]
 		},
 		"expression.assignment.compound.divide": {
 			"ids": [
 				220
+			],
+			"reads": [
+				"expression.assignment.compound.divide"
 			]
 		},
 		"expression.assignment.compound.exponent": {
 			"ids": [
 				220
+			],
+			"reads": [
+				"expression.assignment.compound.exponent"
 			]
 		},
 		"expression.assignment.compound.floor_divide": {
 			"ids": [
 				220
+			],
+			"reads": [
+				"expression.assignment.compound.floor_divide"
 			]
 		},
 		"expression.assignment.compound.matrix_multiply": {
 			"ids": [
 				220
+			],
+			"reads": [
+				"expression.assignment.compound.matrix_multiply"
 			]
 		},
 		"expression.assignment.compound.modulo": {
 			"ids": [
 				220
+			],
+			"reads": [
+				"expression.assignment.compound.modulo"
 			]
 		},
 		"expression.assignment.compound.multiply": {
 			"ids": [
 				220
+			],
+			"reads": [
+				"expression.assignment.compound.multiply"
 			]
 		},
 		"expression.assignment.compound.shift_left": {
 			"ids": [
 				220
+			],
+			"reads": [
+				"expression.assignment.compound.shift_left"
 			]
 		},
 		"expression.assignment.compound.shift_right": {
 			"ids": [
 				220
+			],
+			"reads": [
+				"expression.assignment.compound.shift_right"
 			]
 		},
 		"expression.assignment.compound.subtract": {
 			"ids": [
 				220
+			],
+			"reads": [
+				"expression.assignment.compound.subtract"
 			]
 		},
 		"expression.await": {
 			"ids": [
 				260
+			],
+			"reads": [
+				"expression.await"
 			]
 		},
 		"expression.binary": {
@@ -612,190 +1101,351 @@
 				213,
 				212,
 				217
+			],
+			"reads": [
+				"expression.binary",
+				"expression.binary.arithmetic.add",
+				"expression.binary.arithmetic.divide",
+				"expression.binary.arithmetic.exponent",
+				"expression.binary.arithmetic.floor_divide",
+				"expression.binary.arithmetic.modulo",
+				"expression.binary.arithmetic.multiply",
+				"expression.binary.arithmetic.subtract",
+				"expression.binary.bitwise.and",
+				"expression.binary.bitwise.or",
+				"expression.binary.bitwise.xor",
+				"expression.binary.comparison.chain",
+				"expression.binary.comparison.equal",
+				"expression.binary.comparison.greater",
+				"expression.binary.comparison.greater_equal",
+				"expression.binary.comparison.less",
+				"expression.binary.comparison.less_equal",
+				"expression.binary.comparison.not_equal",
+				"expression.binary.comparison.not_equal.legacy",
+				"expression.binary.identity.is",
+				"expression.binary.identity.is_not",
+				"expression.binary.logical",
+				"expression.binary.logical.and",
+				"expression.binary.logical.or",
+				"expression.binary.matrix_multiply",
+				"expression.binary.membership.in",
+				"expression.binary.membership.not_in",
+				"expression.binary.shift.left",
+				"expression.binary.shift.right"
 			]
 		},
 		"expression.binary.arithmetic": {
 			"ids": [
 				213
 			],
+			"reads": [
+				"expression.binary.arithmetic.add",
+				"expression.binary.arithmetic.divide",
+				"expression.binary.arithmetic.exponent",
+				"expression.binary.arithmetic.floor_divide",
+				"expression.binary.arithmetic.modulo",
+				"expression.binary.arithmetic.multiply",
+				"expression.binary.arithmetic.subtract"
+			],
 			"namespace": true
 		},
 		"expression.binary.arithmetic.add": {
 			"ids": [
 				213
+			],
+			"reads": [
+				"expression.binary.arithmetic.add"
 			]
 		},
 		"expression.binary.arithmetic.divide": {
 			"ids": [
 				213
+			],
+			"reads": [
+				"expression.binary.arithmetic.divide"
 			]
 		},
 		"expression.binary.arithmetic.exponent": {
 			"ids": [
 				213
+			],
+			"reads": [
+				"expression.binary.arithmetic.exponent"
 			]
 		},
 		"expression.binary.arithmetic.floor_divide": {
 			"ids": [
 				213
+			],
+			"reads": [
+				"expression.binary.arithmetic.floor_divide"
 			]
 		},
 		"expression.binary.arithmetic.modulo": {
 			"ids": [
 				213
+			],
+			"reads": [
+				"expression.binary.arithmetic.modulo"
 			]
 		},
 		"expression.binary.arithmetic.multiply": {
 			"ids": [
 				213
+			],
+			"reads": [
+				"expression.binary.arithmetic.multiply"
 			]
 		},
 		"expression.binary.arithmetic.subtract": {
 			"ids": [
 				213
+			],
+			"reads": [
+				"expression.binary.arithmetic.subtract"
 			]
 		},
 		"expression.binary.bitwise": {
 			"ids": [
 				213
 			],
+			"reads": [
+				"expression.binary.bitwise.and",
+				"expression.binary.bitwise.or",
+				"expression.binary.bitwise.xor"
+			],
 			"namespace": true
 		},
 		"expression.binary.bitwise.and": {
 			"ids": [
 				213
+			],
+			"reads": [
+				"expression.binary.bitwise.and"
 			]
 		},
 		"expression.binary.bitwise.or": {
 			"ids": [
 				213
+			],
+			"reads": [
+				"expression.binary.bitwise.or"
 			]
 		},
 		"expression.binary.bitwise.xor": {
 			"ids": [
 				213
+			],
+			"reads": [
+				"expression.binary.bitwise.xor"
 			]
 		},
 		"expression.binary.comparison": {
 			"ids": [
 				217
 			],
+			"reads": [
+				"expression.binary.comparison.chain",
+				"expression.binary.comparison.equal",
+				"expression.binary.comparison.greater",
+				"expression.binary.comparison.greater_equal",
+				"expression.binary.comparison.less",
+				"expression.binary.comparison.less_equal",
+				"expression.binary.comparison.not_equal",
+				"expression.binary.comparison.not_equal.legacy"
+			],
 			"namespace": true
 		},
 		"expression.binary.comparison.chain": {
 			"ids": [
 				217
+			],
+			"reads": [
+				"expression.binary.comparison.chain"
 			]
 		},
 		"expression.binary.comparison.equal": {
 			"ids": [
 				217
+			],
+			"reads": [
+				"expression.binary.comparison.equal"
 			]
 		},
 		"expression.binary.comparison.greater": {
 			"ids": [
 				217
+			],
+			"reads": [
+				"expression.binary.comparison.greater"
 			]
 		},
 		"expression.binary.comparison.greater_equal": {
 			"ids": [
 				217
+			],
+			"reads": [
+				"expression.binary.comparison.greater_equal"
 			]
 		},
 		"expression.binary.comparison.less": {
 			"ids": [
 				217
+			],
+			"reads": [
+				"expression.binary.comparison.less"
 			]
 		},
 		"expression.binary.comparison.less_equal": {
 			"ids": [
 				217
+			],
+			"reads": [
+				"expression.binary.comparison.less_equal"
 			]
 		},
 		"expression.binary.comparison.not_equal": {
 			"ids": [
 				217
+			],
+			"reads": [
+				"expression.binary.comparison.not_equal",
+				"expression.binary.comparison.not_equal.legacy"
 			]
 		},
 		"expression.binary.comparison.not_equal.legacy": {
 			"ids": [
 				217
+			],
+			"reads": [
+				"expression.binary.comparison.not_equal.legacy"
 			]
 		},
 		"expression.binary.identity": {
 			"ids": [
 				217
+			],
+			"reads": [
+				"expression.binary.identity.is",
+				"expression.binary.identity.is_not"
 			]
 		},
 		"expression.binary.identity.is": {
 			"ids": [
 				217
+			],
+			"reads": [
+				"expression.binary.identity.is"
 			]
 		},
 		"expression.binary.identity.is_not": {
 			"ids": [
 				217
+			],
+			"reads": [
+				"expression.binary.identity.is_not"
 			]
 		},
 		"expression.binary.logical": {
 			"ids": [
 				212
+			],
+			"reads": [
+				"expression.binary.logical",
+				"expression.binary.logical.and",
+				"expression.binary.logical.or"
 			]
 		},
 		"expression.binary.logical.and": {
 			"ids": [
 				212
+			],
+			"reads": [
+				"expression.binary.logical.and"
 			]
 		},
 		"expression.binary.logical.or": {
 			"ids": [
 				212
+			],
+			"reads": [
+				"expression.binary.logical.or"
 			]
 		},
 		"expression.binary.matrix_multiply": {
 			"ids": [
 				213
+			],
+			"reads": [
+				"expression.binary.matrix_multiply"
 			]
 		},
 		"expression.binary.membership": {
 			"ids": [
 				217
+			],
+			"reads": [
+				"expression.binary.membership.in",
+				"expression.binary.membership.not_in"
 			]
 		},
 		"expression.binary.membership.in": {
 			"ids": [
 				217
+			],
+			"reads": [
+				"expression.binary.membership.in"
 			]
 		},
 		"expression.binary.membership.not_in": {
 			"ids": [
 				217
+			],
+			"reads": [
+				"expression.binary.membership.not_in"
 			]
 		},
 		"expression.binary.shift": {
 			"ids": [
 				213
 			],
+			"reads": [
+				"expression.binary.shift.left",
+				"expression.binary.shift.right"
+			],
 			"namespace": true
 		},
 		"expression.binary.shift.left": {
 			"ids": [
 				213
+			],
+			"reads": [
+				"expression.binary.shift.left"
 			]
 		},
 		"expression.binary.shift.right": {
 			"ids": [
 				213
+			],
+			"reads": [
+				"expression.binary.shift.right"
 			]
 		},
 		"expression.call": {
 			"ids": [
 				227
+			],
+			"reads": [
+				"expression.call",
+				"expression.call.member"
 			]
 		},
 		"expression.call.member": {
 			"ids": [
 				227
+			],
+			"reads": [
+				"expression.call.member"
 			]
 		},
 		"expression.collection": {
@@ -808,21 +1458,37 @@
 				269,
 				238
 			],
+			"reads": [
+				"expression.collection.list",
+				"expression.collection.map",
+				"expression.collection.set",
+				"expression.collection.tuple",
+				"expression.collection.tuple.bare"
+			],
 			"namespace": true
 		},
 		"expression.collection.list": {
 			"ids": [
 				236
+			],
+			"reads": [
+				"expression.collection.list"
 			]
 		},
 		"expression.collection.map": {
 			"ids": [
 				239
+			],
+			"reads": [
+				"expression.collection.map"
 			]
 		},
 		"expression.collection.set": {
 			"ids": [
 				237
+			],
+			"reads": [
+				"expression.collection.set"
 			]
 		},
 		"expression.collection.tuple": {
@@ -831,6 +1497,10 @@
 				305,
 				269,
 				238
+			],
+			"reads": [
+				"expression.collection.tuple",
+				"expression.collection.tuple.bare"
 			]
 		},
 		"expression.collection.tuple.bare": {
@@ -838,6 +1508,9 @@
 				187,
 				305,
 				269
+			],
+			"reads": [
+				"expression.collection.tuple.bare"
 			]
 		},
 		"expression.comprehension": {
@@ -846,31 +1519,52 @@
 				244,
 				241,
 				243
+			],
+			"reads": [
+				"expression.comprehension.generator",
+				"expression.comprehension.list",
+				"expression.comprehension.map",
+				"expression.comprehension.set"
 			]
 		},
 		"expression.comprehension.generator": {
 			"ids": [
 				244
+			],
+			"reads": [
+				"expression.comprehension.generator"
 			]
 		},
 		"expression.comprehension.list": {
 			"ids": [
 				241
+			],
+			"reads": [
+				"expression.comprehension.list"
 			]
 		},
 		"expression.comprehension.map": {
 			"ids": [
 				242
+			],
+			"reads": [
+				"expression.comprehension.map"
 			]
 		},
 		"expression.comprehension.set": {
 			"ids": [
 				243
+			],
+			"reads": [
+				"expression.comprehension.set"
 			]
 		},
 		"expression.conditional": {
 			"ids": [
 				249
+			],
+			"reads": [
+				"expression.conditional"
 			]
 		},
 		"expression.identifier": {
@@ -883,6 +1577,10 @@
 				1,
 				234
 			],
+			"reads": [
+				"identifier",
+				"identifier.qualified"
+			],
 			"namespace": true,
 			"targets": [
 				"identifier"
@@ -894,21 +1592,35 @@
 				257,
 				253,
 				66
+			],
+			"reads": [
+				"expression.interpolation",
+				"expression.interpolation.conversion",
+				"expression.interpolation.format"
 			]
 		},
 		"expression.interpolation.conversion": {
 			"ids": [
 				66
+			],
+			"reads": [
+				"expression.interpolation.conversion"
 			]
 		},
 		"expression.interpolation.format": {
 			"ids": [
 				257
+			],
+			"reads": [
+				"expression.interpolation.format"
 			]
 		},
 		"expression.lambda": {
 			"ids": [
 				218
+			],
+			"reads": [
+				"expression.lambda"
 			]
 		},
 		"expression.literal": {
@@ -944,6 +1656,45 @@
 				126,
 				69
 			],
+			"reads": [
+				"literal.boolean.false",
+				"literal.boolean.true",
+				"literal.ellipsis",
+				"literal.null",
+				"literal.number.float",
+				"literal.number.float.leading_point",
+				"literal.number.float.scientific",
+				"literal.number.integer",
+				"literal.number.integer.big",
+				"literal.number.integer.big.binary",
+				"literal.number.integer.big.hex",
+				"literal.number.integer.big.octal",
+				"literal.number.integer.binary",
+				"literal.number.integer.hex",
+				"literal.number.integer.imaginary",
+				"literal.number.integer.octal",
+				"literal.number.negative",
+				"literal.string",
+				"literal.string.bytes",
+				"literal.string.bytes.multiline",
+				"literal.string.bytes.raw",
+				"literal.string.bytes.raw.multiline",
+				"literal.string.concatenated",
+				"literal.string.escape",
+				"literal.string.interpolated",
+				"literal.string.interpolated.deferred",
+				"literal.string.interpolated.deferred.multiline",
+				"literal.string.interpolated.deferred.raw",
+				"literal.string.interpolated.deferred.raw.multiline",
+				"literal.string.interpolated.multiline",
+				"literal.string.interpolated.raw",
+				"literal.string.interpolated.raw.multiline",
+				"literal.string.multiline",
+				"literal.string.raw",
+				"literal.string.raw.multiline",
+				"literal.string.text",
+				"literal.string.unicode"
+			],
 			"namespace": true,
 			"targets": [
 				"literal"
@@ -952,62 +1703,103 @@
 		"expression.member": {
 			"ids": [
 				224
+			],
+			"reads": [
+				"expression.member"
 			]
 		},
 		"expression.parenthesized": {
 			"ids": [
 				245
+			],
+			"reads": [
+				"expression.parenthesized"
 			]
 		},
 		"expression.slice": {
 			"ids": [
 				226
+			],
+			"reads": [
+				"expression.slice"
 			]
 		},
 		"expression.subscript": {
 			"ids": [
 				225
+			],
+			"reads": [
+				"expression.subscript"
 			]
 		},
 		"expression.unary": {
 			"ids": [
 				211,
 				214
+			],
+			"reads": [
+				"expression.unary",
+				"expression.unary.bitwise_not",
+				"expression.unary.negation",
+				"expression.unary.not",
+				"expression.unary.plus"
 			]
 		},
 		"expression.unary.bitwise_not": {
 			"ids": [
 				214
+			],
+			"reads": [
+				"expression.unary.bitwise_not"
 			]
 		},
 		"expression.unary.negation": {
 			"ids": [
 				214
+			],
+			"reads": [
+				"expression.unary.negation"
 			]
 		},
 		"expression.unary.not": {
 			"ids": [
 				211
+			],
+			"reads": [
+				"expression.unary.not"
 			]
 		},
 		"expression.unary.plus": {
 			"ids": [
 				214
+			],
+			"reads": [
+				"expression.unary.plus"
 			]
 		},
 		"expression.yield": {
 			"ids": [
 				223
+			],
+			"reads": [
+				"expression.yield",
+				"expression.yield.delegate"
 			]
 		},
 		"expression.yield.delegate": {
 			"ids": [
 				223
+			],
+			"reads": [
+				"expression.yield.delegate"
 			]
 		},
 		"file": {
 			"ids": [
 				134
+			],
+			"reads": [
+				"file"
 			]
 		},
 		"identifier": {
@@ -1019,6 +1811,10 @@
 				188,
 				1,
 				234
+			],
+			"reads": [
+				"identifier",
+				"identifier.qualified"
 			]
 		},
 		"identifier.qualified": {
@@ -1029,6 +1825,9 @@
 				325,
 				188,
 				234
+			],
+			"reads": [
+				"identifier.qualified"
 			]
 		},
 		"literal": {
@@ -1063,32 +1862,87 @@
 				251,
 				126,
 				69
+			],
+			"reads": [
+				"literal.boolean.false",
+				"literal.boolean.true",
+				"literal.ellipsis",
+				"literal.null",
+				"literal.number.float",
+				"literal.number.float.leading_point",
+				"literal.number.float.scientific",
+				"literal.number.integer",
+				"literal.number.integer.big",
+				"literal.number.integer.big.binary",
+				"literal.number.integer.big.hex",
+				"literal.number.integer.big.octal",
+				"literal.number.integer.binary",
+				"literal.number.integer.hex",
+				"literal.number.integer.imaginary",
+				"literal.number.integer.octal",
+				"literal.number.negative",
+				"literal.string",
+				"literal.string.bytes",
+				"literal.string.bytes.multiline",
+				"literal.string.bytes.raw",
+				"literal.string.bytes.raw.multiline",
+				"literal.string.concatenated",
+				"literal.string.escape",
+				"literal.string.interpolated",
+				"literal.string.interpolated.deferred",
+				"literal.string.interpolated.deferred.multiline",
+				"literal.string.interpolated.deferred.raw",
+				"literal.string.interpolated.deferred.raw.multiline",
+				"literal.string.interpolated.multiline",
+				"literal.string.interpolated.raw",
+				"literal.string.interpolated.raw.multiline",
+				"literal.string.multiline",
+				"literal.string.raw",
+				"literal.string.raw.multiline",
+				"literal.string.text",
+				"literal.string.unicode"
 			]
 		},
 		"literal.boolean": {
 			"ids": [
 				70,
 				69
+			],
+			"reads": [
+				"literal.boolean.false",
+				"literal.boolean.true"
 			]
 		},
 		"literal.boolean.false": {
 			"ids": [
 				70
+			],
+			"reads": [
+				"literal.boolean.false"
 			]
 		},
 		"literal.boolean.true": {
 			"ids": [
 				69
+			],
+			"reads": [
+				"literal.boolean.true"
 			]
 		},
 		"literal.ellipsis": {
 			"ids": [
 				63
+			],
+			"reads": [
+				"literal.ellipsis"
 			]
 		},
 		"literal.null": {
 			"ids": [
 				71
+			],
+			"reads": [
+				"literal.null"
 			]
 		},
 		"literal.number": {
@@ -1108,6 +1962,21 @@
 				93,
 				94,
 				295
+			],
+			"reads": [
+				"literal.number.float",
+				"literal.number.float.leading_point",
+				"literal.number.float.scientific",
+				"literal.number.integer",
+				"literal.number.integer.big",
+				"literal.number.integer.big.binary",
+				"literal.number.integer.big.hex",
+				"literal.number.integer.big.octal",
+				"literal.number.integer.binary",
+				"literal.number.integer.hex",
+				"literal.number.integer.imaginary",
+				"literal.number.integer.octal",
+				"literal.number.negative"
 			]
 		},
 		"literal.number.float": {
@@ -1115,16 +1984,27 @@
 				103,
 				102,
 				104
+			],
+			"reads": [
+				"literal.number.float",
+				"literal.number.float.leading_point",
+				"literal.number.float.scientific"
 			]
 		},
 		"literal.number.float.leading_point": {
 			"ids": [
 				103
+			],
+			"reads": [
+				"literal.number.float.leading_point"
 			]
 		},
 		"literal.number.float.scientific": {
 			"ids": [
 				104
+			],
+			"reads": [
+				"literal.number.float.scientific"
 			]
 		},
 		"literal.number.integer": {
@@ -1140,6 +2020,17 @@
 				98,
 				93,
 				94
+			],
+			"reads": [
+				"literal.number.integer",
+				"literal.number.integer.big",
+				"literal.number.integer.big.binary",
+				"literal.number.integer.big.hex",
+				"literal.number.integer.big.octal",
+				"literal.number.integer.binary",
+				"literal.number.integer.hex",
+				"literal.number.integer.imaginary",
+				"literal.number.integer.octal"
 			]
 		},
 		"literal.number.integer.big": {
@@ -1149,39 +2040,65 @@
 				91,
 				97,
 				93
+			],
+			"reads": [
+				"literal.number.integer.big",
+				"literal.number.integer.big.binary",
+				"literal.number.integer.big.hex",
+				"literal.number.integer.big.octal"
 			]
 		},
 		"literal.number.integer.big.binary": {
 			"ids": [
 				95
+			],
+			"reads": [
+				"literal.number.integer.big.binary"
 			]
 		},
 		"literal.number.integer.big.hex": {
 			"ids": [
 				91
+			],
+			"reads": [
+				"literal.number.integer.big.hex"
 			]
 		},
 		"literal.number.integer.big.octal": {
 			"ids": [
 				97,
 				93
+			],
+			"reads": [
+				"literal.number.integer.big.octal"
 			]
 		},
 		"literal.number.integer.binary": {
 			"ids": [
 				95,
 				96
+			],
+			"reads": [
+				"literal.number.integer.big.binary",
+				"literal.number.integer.binary"
 			]
 		},
 		"literal.number.integer.hex": {
 			"ids": [
 				91,
 				92
+			],
+			"reads": [
+				"literal.number.integer.big.hex",
+				"literal.number.integer.hex"
 			]
 		},
 		"literal.number.integer.imaginary": {
 			"ids": [
 				100
+			],
+			"reads": [
+				"literal.number.integer.imaginary"
 			]
 		},
 		"literal.number.integer.octal": {
@@ -1190,11 +2107,18 @@
 				98,
 				93,
 				94
+			],
+			"reads": [
+				"literal.number.integer.big.octal",
+				"literal.number.integer.octal"
 			]
 		},
 		"literal.number.negative": {
 			"ids": [
 				295
+			],
+			"reads": [
+				"literal.number.negative"
 			]
 		},
 		"literal.string": {
@@ -1210,31 +2134,73 @@
 				106,
 				251,
 				126
+			],
+			"reads": [
+				"literal.string",
+				"literal.string.bytes",
+				"literal.string.bytes.multiline",
+				"literal.string.bytes.raw",
+				"literal.string.bytes.raw.multiline",
+				"literal.string.concatenated",
+				"literal.string.escape",
+				"literal.string.interpolated",
+				"literal.string.interpolated.deferred",
+				"literal.string.interpolated.deferred.multiline",
+				"literal.string.interpolated.deferred.raw",
+				"literal.string.interpolated.deferred.raw.multiline",
+				"literal.string.interpolated.multiline",
+				"literal.string.interpolated.raw",
+				"literal.string.interpolated.raw.multiline",
+				"literal.string.multiline",
+				"literal.string.raw",
+				"literal.string.raw.multiline",
+				"literal.string.text",
+				"literal.string.unicode"
 			]
 		},
 		"literal.string.bytes": {
 			"ids": [
 				251
+			],
+			"reads": [
+				"literal.string.bytes",
+				"literal.string.bytes.multiline",
+				"literal.string.bytes.raw",
+				"literal.string.bytes.raw.multiline"
 			]
 		},
 		"literal.string.bytes.multiline": {
 			"ids": [
 				251
+			],
+			"reads": [
+				"literal.string.bytes.multiline",
+				"literal.string.bytes.raw.multiline"
 			]
 		},
 		"literal.string.bytes.raw": {
 			"ids": [
 				251
+			],
+			"reads": [
+				"literal.string.bytes.raw",
+				"literal.string.bytes.raw.multiline"
 			]
 		},
 		"literal.string.bytes.raw.multiline": {
 			"ids": [
 				251
+			],
+			"reads": [
+				"literal.string.bytes.raw.multiline"
 			]
 		},
 		"literal.string.concatenated": {
 			"ids": [
 				250
+			],
+			"reads": [
+				"literal.string.concatenated"
 			]
 		},
 		"literal.string.escape": {
@@ -1247,71 +2213,149 @@
 				110,
 				105,
 				106
+			],
+			"reads": [
+				"literal.string.escape"
 			]
 		},
 		"literal.string.interpolated": {
 			"ids": [
 				251
+			],
+			"reads": [
+				"literal.string.interpolated",
+				"literal.string.interpolated.deferred",
+				"literal.string.interpolated.deferred.multiline",
+				"literal.string.interpolated.deferred.raw",
+				"literal.string.interpolated.deferred.raw.multiline",
+				"literal.string.interpolated.multiline",
+				"literal.string.interpolated.raw",
+				"literal.string.interpolated.raw.multiline"
 			]
 		},
 		"literal.string.interpolated.deferred": {
 			"ids": [
 				251
+			],
+			"reads": [
+				"literal.string.interpolated.deferred",
+				"literal.string.interpolated.deferred.multiline",
+				"literal.string.interpolated.deferred.raw",
+				"literal.string.interpolated.deferred.raw.multiline"
 			]
 		},
 		"literal.string.interpolated.deferred.multiline": {
 			"ids": [
 				251
+			],
+			"reads": [
+				"literal.string.interpolated.deferred.multiline",
+				"literal.string.interpolated.deferred.raw.multiline"
 			]
 		},
 		"literal.string.interpolated.deferred.raw": {
 			"ids": [
 				251
+			],
+			"reads": [
+				"literal.string.interpolated.deferred.raw",
+				"literal.string.interpolated.deferred.raw.multiline"
 			]
 		},
 		"literal.string.interpolated.deferred.raw.multiline": {
 			"ids": [
 				251
+			],
+			"reads": [
+				"literal.string.interpolated.deferred.raw.multiline"
 			]
 		},
 		"literal.string.interpolated.multiline": {
 			"ids": [
 				251
+			],
+			"reads": [
+				"literal.string.interpolated.deferred.multiline",
+				"literal.string.interpolated.deferred.raw.multiline",
+				"literal.string.interpolated.multiline",
+				"literal.string.interpolated.raw.multiline"
 			]
 		},
 		"literal.string.interpolated.raw": {
 			"ids": [
 				251
+			],
+			"reads": [
+				"literal.string.interpolated.deferred.raw",
+				"literal.string.interpolated.deferred.raw.multiline",
+				"literal.string.interpolated.raw",
+				"literal.string.interpolated.raw.multiline"
 			]
 		},
 		"literal.string.interpolated.raw.multiline": {
 			"ids": [
 				251
+			],
+			"reads": [
+				"literal.string.interpolated.deferred.raw.multiline",
+				"literal.string.interpolated.raw.multiline"
 			]
 		},
 		"literal.string.multiline": {
 			"ids": [
 				251
+			],
+			"reads": [
+				"literal.string.bytes.multiline",
+				"literal.string.bytes.raw.multiline",
+				"literal.string.interpolated.deferred.multiline",
+				"literal.string.interpolated.deferred.raw.multiline",
+				"literal.string.interpolated.multiline",
+				"literal.string.interpolated.raw.multiline",
+				"literal.string.multiline",
+				"literal.string.raw.multiline"
 			]
 		},
 		"literal.string.raw": {
 			"ids": [
 				251
+			],
+			"reads": [
+				"literal.string.bytes.raw",
+				"literal.string.bytes.raw.multiline",
+				"literal.string.interpolated.deferred.raw",
+				"literal.string.interpolated.deferred.raw.multiline",
+				"literal.string.interpolated.raw",
+				"literal.string.interpolated.raw.multiline",
+				"literal.string.raw",
+				"literal.string.raw.multiline"
 			]
 		},
 		"literal.string.raw.multiline": {
 			"ids": [
 				251
+			],
+			"reads": [
+				"literal.string.bytes.raw.multiline",
+				"literal.string.interpolated.deferred.raw.multiline",
+				"literal.string.interpolated.raw.multiline",
+				"literal.string.raw.multiline"
 			]
 		},
 		"literal.string.text": {
 			"ids": [
 				126
+			],
+			"reads": [
+				"literal.string.text"
 			]
 		},
 		"literal.string.unicode": {
 			"ids": [
 				251
+			],
+			"reads": [
+				"literal.string.unicode"
 			]
 		},
 		"pattern": {
@@ -1374,6 +2418,63 @@
 				192,
 				287
 			],
+			"reads": [
+				"identifier",
+				"identifier.qualified",
+				"literal.boolean.false",
+				"literal.boolean.true",
+				"literal.ellipsis",
+				"literal.null",
+				"literal.number.float",
+				"literal.number.float.leading_point",
+				"literal.number.float.scientific",
+				"literal.number.integer",
+				"literal.number.integer.big",
+				"literal.number.integer.big.binary",
+				"literal.number.integer.big.hex",
+				"literal.number.integer.big.octal",
+				"literal.number.integer.binary",
+				"literal.number.integer.hex",
+				"literal.number.integer.imaginary",
+				"literal.number.integer.octal",
+				"literal.number.negative",
+				"literal.string",
+				"literal.string.bytes",
+				"literal.string.bytes.multiline",
+				"literal.string.bytes.raw",
+				"literal.string.bytes.raw.multiline",
+				"literal.string.concatenated",
+				"literal.string.escape",
+				"literal.string.interpolated",
+				"literal.string.interpolated.deferred",
+				"literal.string.interpolated.deferred.multiline",
+				"literal.string.interpolated.deferred.raw",
+				"literal.string.interpolated.deferred.raw.multiline",
+				"literal.string.interpolated.multiline",
+				"literal.string.interpolated.raw",
+				"literal.string.interpolated.raw.multiline",
+				"literal.string.multiline",
+				"literal.string.raw",
+				"literal.string.raw.multiline",
+				"literal.string.text",
+				"literal.string.unicode",
+				"pattern.declaration.variable",
+				"pattern.element.pair",
+				"pattern.element.spread",
+				"pattern.element.spread.map",
+				"pattern.element.struct.field",
+				"pattern.expression.binary.arithmetic",
+				"pattern.expression.binary.arithmetic.add",
+				"pattern.expression.binary.arithmetic.subtract",
+				"pattern.expression.binary.logical.or",
+				"pattern.expression.call.construct",
+				"pattern.expression.collection.list",
+				"pattern.expression.collection.map",
+				"pattern.expression.collection.tuple",
+				"pattern.expression.collection.tuple.bare",
+				"pattern.expression.parenthesized",
+				"pattern.wildcard"
+			],
 			"targets": [
 				"identifier",
 				"literal",
@@ -1384,11 +2485,17 @@
 			"ids": [
 				191
 			],
+			"reads": [
+				"pattern.declaration.variable"
+			],
 			"namespace": true
 		},
 		"pattern.declaration.variable": {
 			"ids": [
 				191
+			],
+			"reads": [
+				"pattern.declaration.variable"
 			]
 		},
 		"pattern.element": {
@@ -1400,11 +2507,20 @@
 				301,
 				300
 			],
+			"reads": [
+				"pattern.element.pair",
+				"pattern.element.spread",
+				"pattern.element.spread.map",
+				"pattern.element.struct.field"
+			],
 			"namespace": true
 		},
 		"pattern.element.pair": {
 			"ids": [
 				194
+			],
+			"reads": [
+				"pattern.element.pair"
 			]
 		},
 		"pattern.element.spread": {
@@ -1413,22 +2529,35 @@
 				206,
 				301,
 				300
+			],
+			"reads": [
+				"pattern.element.spread",
+				"pattern.element.spread.map"
 			]
 		},
 		"pattern.element.spread.map": {
 			"ids": [
 				207,
 				301
+			],
+			"reads": [
+				"pattern.element.spread.map"
 			]
 		},
 		"pattern.element.struct": {
 			"ids": [
 				195
+			],
+			"reads": [
+				"pattern.element.struct.field"
 			]
 		},
 		"pattern.element.struct.field": {
 			"ids": [
 				195
+			],
+			"reads": [
+				"pattern.element.struct.field"
 			]
 		},
 		"pattern.expression": {
@@ -1446,6 +2575,18 @@
 				202,
 				192
 			],
+			"reads": [
+				"pattern.expression.binary.arithmetic",
+				"pattern.expression.binary.arithmetic.add",
+				"pattern.expression.binary.arithmetic.subtract",
+				"pattern.expression.binary.logical.or",
+				"pattern.expression.call.construct",
+				"pattern.expression.collection.list",
+				"pattern.expression.collection.map",
+				"pattern.expression.collection.tuple",
+				"pattern.expression.collection.tuple.bare",
+				"pattern.expression.parenthesized"
+			],
 			"namespace": true
 		},
 		"pattern.expression.binary": {
@@ -1453,43 +2594,72 @@
 				197,
 				192
 			],
+			"reads": [
+				"pattern.expression.binary.arithmetic",
+				"pattern.expression.binary.arithmetic.add",
+				"pattern.expression.binary.arithmetic.subtract",
+				"pattern.expression.binary.logical.or"
+			],
 			"namespace": true
 		},
 		"pattern.expression.binary.arithmetic": {
 			"ids": [
 				197
+			],
+			"reads": [
+				"pattern.expression.binary.arithmetic",
+				"pattern.expression.binary.arithmetic.add",
+				"pattern.expression.binary.arithmetic.subtract"
 			]
 		},
 		"pattern.expression.binary.arithmetic.add": {
 			"ids": [
 				197
+			],
+			"reads": [
+				"pattern.expression.binary.arithmetic.add"
 			]
 		},
 		"pattern.expression.binary.arithmetic.subtract": {
 			"ids": [
 				197
+			],
+			"reads": [
+				"pattern.expression.binary.arithmetic.subtract"
 			]
 		},
 		"pattern.expression.binary.logical": {
 			"ids": [
 				192
 			],
+			"reads": [
+				"pattern.expression.binary.logical.or"
+			],
 			"namespace": true
 		},
 		"pattern.expression.binary.logical.or": {
 			"ids": [
 				192
+			],
+			"reads": [
+				"pattern.expression.binary.logical.or"
 			]
 		},
 		"pattern.expression.call": {
 			"ids": [
 				196
 			],
+			"reads": [
+				"pattern.expression.call.construct"
+			],
 			"namespace": true
 		},
 		"pattern.expression.call.construct": {
 			"ids": [
 				196
+			],
+			"reads": [
+				"pattern.expression.call.construct"
 			]
 		},
 		"pattern.expression.collection": {
@@ -1502,17 +2672,29 @@
 				221,
 				202
 			],
+			"reads": [
+				"pattern.expression.collection.list",
+				"pattern.expression.collection.map",
+				"pattern.expression.collection.tuple",
+				"pattern.expression.collection.tuple.bare"
+			],
 			"namespace": true
 		},
 		"pattern.expression.collection.list": {
 			"ids": [
 				321,
 				203
+			],
+			"reads": [
+				"pattern.expression.collection.list"
 			]
 		},
 		"pattern.expression.collection.map": {
 			"ids": [
 				193
+			],
+			"reads": [
+				"pattern.expression.collection.map"
 			]
 		},
 		"pattern.expression.collection.tuple": {
@@ -1521,18 +2703,28 @@
 				322,
 				221,
 				202
+			],
+			"reads": [
+				"pattern.expression.collection.tuple",
+				"pattern.expression.collection.tuple.bare"
 			]
 		},
 		"pattern.expression.collection.tuple.bare": {
 			"ids": [
 				280,
 				221
+			],
+			"reads": [
+				"pattern.expression.collection.tuple.bare"
 			]
 		},
 		"pattern.expression.parenthesized": {
 			"ids": [
 				323,
 				334
+			],
+			"reads": [
+				"pattern.expression.parenthesized"
 			]
 		},
 		"pattern.identifier": {
@@ -1544,6 +2736,10 @@
 				188,
 				1,
 				234
+			],
+			"reads": [
+				"identifier",
+				"identifier.qualified"
 			],
 			"namespace": true,
 			"targets": [
@@ -1583,6 +2779,45 @@
 				126,
 				69
 			],
+			"reads": [
+				"literal.boolean.false",
+				"literal.boolean.true",
+				"literal.ellipsis",
+				"literal.null",
+				"literal.number.float",
+				"literal.number.float.leading_point",
+				"literal.number.float.scientific",
+				"literal.number.integer",
+				"literal.number.integer.big",
+				"literal.number.integer.big.binary",
+				"literal.number.integer.big.hex",
+				"literal.number.integer.big.octal",
+				"literal.number.integer.binary",
+				"literal.number.integer.hex",
+				"literal.number.integer.imaginary",
+				"literal.number.integer.octal",
+				"literal.number.negative",
+				"literal.string",
+				"literal.string.bytes",
+				"literal.string.bytes.multiline",
+				"literal.string.bytes.raw",
+				"literal.string.bytes.raw.multiline",
+				"literal.string.concatenated",
+				"literal.string.escape",
+				"literal.string.interpolated",
+				"literal.string.interpolated.deferred",
+				"literal.string.interpolated.deferred.multiline",
+				"literal.string.interpolated.deferred.raw",
+				"literal.string.interpolated.deferred.raw.multiline",
+				"literal.string.interpolated.multiline",
+				"literal.string.interpolated.raw",
+				"literal.string.interpolated.raw.multiline",
+				"literal.string.multiline",
+				"literal.string.raw",
+				"literal.string.raw.multiline",
+				"literal.string.text",
+				"literal.string.unicode"
+			],
 			"namespace": true,
 			"targets": [
 				"literal"
@@ -1592,6 +2827,9 @@
 			"ids": [
 				192
 			],
+			"reads": [
+				"pattern.expression.binary.logical.or"
+			],
 			"namespace": true,
 			"targets": [
 				"pattern.expression.binary.logical.or"
@@ -1600,6 +2838,9 @@
 		"pattern.wildcard": {
 			"ids": [
 				287
+			],
+			"reads": [
+				"pattern.wildcard"
 			]
 		},
 		"statement": {
@@ -1719,6 +2960,163 @@
 				168,
 				223
 			],
+			"reads": [
+				"declaration.constant",
+				"declaration.function",
+				"declaration.import.namespace",
+				"declaration.import.specifier",
+				"declaration.member.accessor.getter",
+				"declaration.member.accessor.setter",
+				"declaration.member.constructor",
+				"declaration.member.method",
+				"declaration.member.method.class",
+				"declaration.member.method.class.private_name",
+				"declaration.member.method.private_name",
+				"declaration.member.method.special",
+				"declaration.member.method.static",
+				"declaration.member.method.static.private_name",
+				"declaration.parameter",
+				"declaration.type.class",
+				"declaration.type.type_alias",
+				"declaration.type_parameter",
+				"declaration.type_parameter.parameters",
+				"declaration.type_parameter.variadic",
+				"declaration.variable",
+				"expression.assignment",
+				"expression.assignment.compound",
+				"expression.assignment.compound.add",
+				"expression.assignment.compound.bitwise_and",
+				"expression.assignment.compound.bitwise_or",
+				"expression.assignment.compound.bitwise_xor",
+				"expression.assignment.compound.divide",
+				"expression.assignment.compound.exponent",
+				"expression.assignment.compound.floor_divide",
+				"expression.assignment.compound.matrix_multiply",
+				"expression.assignment.compound.modulo",
+				"expression.assignment.compound.multiply",
+				"expression.assignment.compound.shift_left",
+				"expression.assignment.compound.shift_right",
+				"expression.assignment.compound.subtract",
+				"expression.await",
+				"expression.binary",
+				"expression.binary.arithmetic.add",
+				"expression.binary.arithmetic.divide",
+				"expression.binary.arithmetic.exponent",
+				"expression.binary.arithmetic.floor_divide",
+				"expression.binary.arithmetic.modulo",
+				"expression.binary.arithmetic.multiply",
+				"expression.binary.arithmetic.subtract",
+				"expression.binary.bitwise.and",
+				"expression.binary.bitwise.or",
+				"expression.binary.bitwise.xor",
+				"expression.binary.comparison.chain",
+				"expression.binary.comparison.equal",
+				"expression.binary.comparison.greater",
+				"expression.binary.comparison.greater_equal",
+				"expression.binary.comparison.less",
+				"expression.binary.comparison.less_equal",
+				"expression.binary.comparison.not_equal",
+				"expression.binary.comparison.not_equal.legacy",
+				"expression.binary.identity.is",
+				"expression.binary.identity.is_not",
+				"expression.binary.logical",
+				"expression.binary.logical.and",
+				"expression.binary.logical.or",
+				"expression.binary.matrix_multiply",
+				"expression.binary.membership.in",
+				"expression.binary.membership.not_in",
+				"expression.binary.shift.left",
+				"expression.binary.shift.right",
+				"expression.call",
+				"expression.call.member",
+				"expression.collection.list",
+				"expression.collection.map",
+				"expression.collection.set",
+				"expression.collection.tuple",
+				"expression.collection.tuple.bare",
+				"expression.comprehension.generator",
+				"expression.comprehension.list",
+				"expression.comprehension.map",
+				"expression.comprehension.set",
+				"expression.conditional",
+				"expression.interpolation",
+				"expression.interpolation.conversion",
+				"expression.interpolation.format",
+				"expression.lambda",
+				"expression.member",
+				"expression.parenthesized",
+				"expression.slice",
+				"expression.subscript",
+				"expression.unary",
+				"expression.unary.bitwise_not",
+				"expression.unary.negation",
+				"expression.unary.not",
+				"expression.unary.plus",
+				"expression.yield",
+				"expression.yield.delegate",
+				"identifier",
+				"identifier.qualified",
+				"literal.boolean.false",
+				"literal.boolean.true",
+				"literal.ellipsis",
+				"literal.null",
+				"literal.number.float",
+				"literal.number.float.leading_point",
+				"literal.number.float.scientific",
+				"literal.number.integer",
+				"literal.number.integer.big",
+				"literal.number.integer.big.binary",
+				"literal.number.integer.big.hex",
+				"literal.number.integer.big.octal",
+				"literal.number.integer.binary",
+				"literal.number.integer.hex",
+				"literal.number.integer.imaginary",
+				"literal.number.integer.octal",
+				"literal.number.negative",
+				"literal.string",
+				"literal.string.bytes",
+				"literal.string.bytes.multiline",
+				"literal.string.bytes.raw",
+				"literal.string.bytes.raw.multiline",
+				"literal.string.concatenated",
+				"literal.string.escape",
+				"literal.string.interpolated",
+				"literal.string.interpolated.deferred",
+				"literal.string.interpolated.deferred.multiline",
+				"literal.string.interpolated.deferred.raw",
+				"literal.string.interpolated.deferred.raw.multiline",
+				"literal.string.interpolated.multiline",
+				"literal.string.interpolated.raw",
+				"literal.string.interpolated.raw.multiline",
+				"literal.string.multiline",
+				"literal.string.raw",
+				"literal.string.raw.multiline",
+				"literal.string.text",
+				"literal.string.unicode",
+				"pattern.element.spread",
+				"pattern.element.spread.map",
+				"statement.assert",
+				"statement.block",
+				"statement.break",
+				"statement.continue",
+				"statement.delete",
+				"statement.empty",
+				"statement.exec",
+				"statement.global",
+				"statement.if",
+				"statement.import",
+				"statement.import.from",
+				"statement.import.future",
+				"statement.loop.for_each",
+				"statement.loop.while",
+				"statement.match",
+				"statement.nonlocal",
+				"statement.print",
+				"statement.resource",
+				"statement.return",
+				"statement.throw",
+				"statement.try"
+			],
 			"targets": [
 				"declaration",
 				"declaration.constant",
@@ -1732,6 +3130,9 @@
 		"statement.assert": {
 			"ids": [
 				147
+			],
+			"reads": [
+				"statement.assert"
 			]
 		},
 		"statement.block": {
@@ -1740,16 +3141,25 @@
 				337,
 				310,
 				308
+			],
+			"reads": [
+				"statement.block"
 			]
 		},
 		"statement.break": {
 			"ids": [
 				155
+			],
+			"reads": [
+				"statement.break"
 			]
 		},
 		"statement.continue": {
 			"ids": [
 				156
+			],
+			"reads": [
+				"statement.continue"
 			]
 		},
 		"statement.declaration": {
@@ -1782,6 +3192,33 @@
 				205,
 				228
 			],
+			"reads": [
+				"declaration.constant",
+				"declaration.function",
+				"declaration.import.namespace",
+				"declaration.import.specifier",
+				"declaration.member.accessor.getter",
+				"declaration.member.accessor.setter",
+				"declaration.member.constructor",
+				"declaration.member.method",
+				"declaration.member.method.class",
+				"declaration.member.method.class.private_name",
+				"declaration.member.method.private_name",
+				"declaration.member.method.special",
+				"declaration.member.method.static",
+				"declaration.member.method.static.private_name",
+				"declaration.parameter",
+				"declaration.type.class",
+				"declaration.type.type_alias",
+				"declaration.type_parameter",
+				"declaration.type_parameter.parameters",
+				"declaration.type_parameter.variadic",
+				"declaration.variable",
+				"identifier",
+				"identifier.qualified",
+				"pattern.element.spread",
+				"pattern.element.spread.map"
+			],
 			"namespace": true,
 			"targets": [
 				"declaration",
@@ -1794,16 +3231,25 @@
 		"statement.delete": {
 			"ids": [
 				152
+			],
+			"reads": [
+				"statement.delete"
 			]
 		},
 		"statement.empty": {
 			"ids": [
 				154
+			],
+			"reads": [
+				"statement.empty"
 			]
 		},
 		"statement.exec": {
 			"ids": [
 				178
+			],
+			"reads": [
+				"statement.exec"
 			]
 		},
 		"statement.expression": {
@@ -1877,6 +3323,119 @@
 				214,
 				223
 			],
+			"reads": [
+				"expression.assignment",
+				"expression.assignment.compound",
+				"expression.assignment.compound.add",
+				"expression.assignment.compound.bitwise_and",
+				"expression.assignment.compound.bitwise_or",
+				"expression.assignment.compound.bitwise_xor",
+				"expression.assignment.compound.divide",
+				"expression.assignment.compound.exponent",
+				"expression.assignment.compound.floor_divide",
+				"expression.assignment.compound.matrix_multiply",
+				"expression.assignment.compound.modulo",
+				"expression.assignment.compound.multiply",
+				"expression.assignment.compound.shift_left",
+				"expression.assignment.compound.shift_right",
+				"expression.assignment.compound.subtract",
+				"expression.await",
+				"expression.binary",
+				"expression.binary.arithmetic.add",
+				"expression.binary.arithmetic.divide",
+				"expression.binary.arithmetic.exponent",
+				"expression.binary.arithmetic.floor_divide",
+				"expression.binary.arithmetic.modulo",
+				"expression.binary.arithmetic.multiply",
+				"expression.binary.arithmetic.subtract",
+				"expression.binary.bitwise.and",
+				"expression.binary.bitwise.or",
+				"expression.binary.bitwise.xor",
+				"expression.binary.comparison.chain",
+				"expression.binary.comparison.equal",
+				"expression.binary.comparison.greater",
+				"expression.binary.comparison.greater_equal",
+				"expression.binary.comparison.less",
+				"expression.binary.comparison.less_equal",
+				"expression.binary.comparison.not_equal",
+				"expression.binary.comparison.not_equal.legacy",
+				"expression.binary.identity.is",
+				"expression.binary.identity.is_not",
+				"expression.binary.logical",
+				"expression.binary.logical.and",
+				"expression.binary.logical.or",
+				"expression.binary.matrix_multiply",
+				"expression.binary.membership.in",
+				"expression.binary.membership.not_in",
+				"expression.binary.shift.left",
+				"expression.binary.shift.right",
+				"expression.call",
+				"expression.call.member",
+				"expression.collection.list",
+				"expression.collection.map",
+				"expression.collection.set",
+				"expression.collection.tuple",
+				"expression.collection.tuple.bare",
+				"expression.comprehension.generator",
+				"expression.comprehension.list",
+				"expression.comprehension.map",
+				"expression.comprehension.set",
+				"expression.conditional",
+				"expression.interpolation",
+				"expression.interpolation.conversion",
+				"expression.interpolation.format",
+				"expression.lambda",
+				"expression.member",
+				"expression.parenthesized",
+				"expression.slice",
+				"expression.subscript",
+				"expression.unary",
+				"expression.unary.bitwise_not",
+				"expression.unary.negation",
+				"expression.unary.not",
+				"expression.unary.plus",
+				"expression.yield",
+				"expression.yield.delegate",
+				"identifier",
+				"identifier.qualified",
+				"literal.boolean.false",
+				"literal.boolean.true",
+				"literal.ellipsis",
+				"literal.null",
+				"literal.number.float",
+				"literal.number.float.leading_point",
+				"literal.number.float.scientific",
+				"literal.number.integer",
+				"literal.number.integer.big",
+				"literal.number.integer.big.binary",
+				"literal.number.integer.big.hex",
+				"literal.number.integer.big.octal",
+				"literal.number.integer.binary",
+				"literal.number.integer.hex",
+				"literal.number.integer.imaginary",
+				"literal.number.integer.octal",
+				"literal.number.negative",
+				"literal.string",
+				"literal.string.bytes",
+				"literal.string.bytes.multiline",
+				"literal.string.bytes.raw",
+				"literal.string.bytes.raw.multiline",
+				"literal.string.concatenated",
+				"literal.string.escape",
+				"literal.string.interpolated",
+				"literal.string.interpolated.deferred",
+				"literal.string.interpolated.deferred.multiline",
+				"literal.string.interpolated.deferred.raw",
+				"literal.string.interpolated.deferred.raw.multiline",
+				"literal.string.interpolated.multiline",
+				"literal.string.interpolated.raw",
+				"literal.string.interpolated.raw.multiline",
+				"literal.string.multiline",
+				"literal.string.raw",
+				"literal.string.raw.multiline",
+				"literal.string.text",
+				"literal.string.unicode"
+			],
 			"namespace": true,
 			"targets": [
 				"expression",
@@ -1887,12 +3446,18 @@
 		"statement.global": {
 			"ids": [
 				176
+			],
+			"reads": [
+				"statement.global"
 			]
 		},
 		"statement.if": {
 			"ids": [
 				158,
 				157
+			],
+			"reads": [
+				"statement.if"
 			]
 		},
 		"statement.import": {
@@ -1900,68 +3465,110 @@
 				140,
 				141,
 				137
+			],
+			"reads": [
+				"statement.import",
+				"statement.import.from",
+				"statement.import.future"
 			]
 		},
 		"statement.import.from": {
 			"ids": [
 				141
+			],
+			"reads": [
+				"statement.import.from"
 			]
 		},
 		"statement.import.future": {
 			"ids": [
 				140
+			],
+			"reads": [
+				"statement.import.future"
 			]
 		},
 		"statement.loop": {
 			"ids": [
 				163,
 				164
+			],
+			"reads": [
+				"statement.loop.for_each",
+				"statement.loop.while"
 			]
 		},
 		"statement.loop.for_each": {
 			"ids": [
 				163
+			],
+			"reads": [
+				"statement.loop.for_each"
 			]
 		},
 		"statement.loop.while": {
 			"ids": [
 				164
+			],
+			"reads": [
+				"statement.loop.while"
 			]
 		},
 		"statement.match": {
 			"ids": [
 				160
+			],
+			"reads": [
+				"statement.match"
 			]
 		},
 		"statement.nonlocal": {
 			"ids": [
 				177
+			],
+			"reads": [
+				"statement.nonlocal"
 			]
 		},
 		"statement.print": {
 			"ids": [
 				285,
 				286
+			],
+			"reads": [
+				"statement.print"
 			]
 		},
 		"statement.resource": {
 			"ids": [
 				168
+			],
+			"reads": [
+				"statement.resource"
 			]
 		},
 		"statement.return": {
 			"ids": [
 				151
+			],
+			"reads": [
+				"statement.return"
 			]
 		},
 		"statement.throw": {
 			"ids": [
 				153
+			],
+			"reads": [
+				"statement.throw"
 			]
 		},
 		"statement.try": {
 			"ids": [
 				165
+			],
+			"reads": [
+				"statement.try"
 			]
 		},
 		"type": {
@@ -2010,6 +3617,56 @@
 				229,
 				232
 			],
+			"reads": [
+				"identifier",
+				"identifier.qualified",
+				"literal.boolean.false",
+				"literal.boolean.true",
+				"literal.ellipsis",
+				"literal.null",
+				"literal.number.float",
+				"literal.number.float.leading_point",
+				"literal.number.float.scientific",
+				"literal.number.integer",
+				"literal.number.integer.big",
+				"literal.number.integer.big.binary",
+				"literal.number.integer.big.hex",
+				"literal.number.integer.big.octal",
+				"literal.number.integer.binary",
+				"literal.number.integer.hex",
+				"literal.number.integer.imaginary",
+				"literal.number.integer.octal",
+				"literal.number.negative",
+				"literal.string",
+				"literal.string.bytes",
+				"literal.string.bytes.multiline",
+				"literal.string.bytes.raw",
+				"literal.string.bytes.raw.multiline",
+				"literal.string.concatenated",
+				"literal.string.escape",
+				"literal.string.interpolated",
+				"literal.string.interpolated.deferred",
+				"literal.string.interpolated.deferred.multiline",
+				"literal.string.interpolated.deferred.raw",
+				"literal.string.interpolated.deferred.raw.multiline",
+				"literal.string.interpolated.multiline",
+				"literal.string.interpolated.raw",
+				"literal.string.interpolated.raw.multiline",
+				"literal.string.multiline",
+				"literal.string.raw",
+				"literal.string.raw.multiline",
+				"literal.string.text",
+				"literal.string.unicode",
+				"type.constrained",
+				"type.element.spread",
+				"type.expression.binary.logical.or",
+				"type.expression.instantiation",
+				"type.expression.instantiation.nullable",
+				"type.primitive.boolean",
+				"type.primitive.floating.float64",
+				"type.primitive.integral",
+				"type.primitive.string"
+			],
 			"targets": [
 				"identifier",
 				"literal",
@@ -2019,28 +3676,45 @@
 		"type.constrained": {
 			"ids": [
 				233
+			],
+			"reads": [
+				"type.constrained"
 			]
 		},
 		"type.element": {
 			"ids": [
 				230
 			],
+			"reads": [
+				"type.element.spread"
+			],
 			"namespace": true
 		},
 		"type.element.spread": {
 			"ids": [
 				230
+			],
+			"reads": [
+				"type.element.spread"
 			]
 		},
 		"type.expression": {
 			"ids": [
 				231,
 				232
+			],
+			"reads": [
+				"type.expression.binary.logical.or",
+				"type.expression.instantiation",
+				"type.expression.instantiation.nullable"
 			]
 		},
 		"type.expression.binary": {
 			"ids": [
 				232
+			],
+			"reads": [
+				"type.expression.binary.logical.or"
 			],
 			"namespace": true
 		},
@@ -2048,21 +3722,34 @@
 			"ids": [
 				232
 			],
+			"reads": [
+				"type.expression.binary.logical.or"
+			],
 			"namespace": true
 		},
 		"type.expression.binary.logical.or": {
 			"ids": [
 				232
+			],
+			"reads": [
+				"type.expression.binary.logical.or"
 			]
 		},
 		"type.expression.instantiation": {
 			"ids": [
 				231
+			],
+			"reads": [
+				"type.expression.instantiation",
+				"type.expression.instantiation.nullable"
 			]
 		},
 		"type.expression.instantiation.nullable": {
 			"ids": [
 				231
+			],
+			"reads": [
+				"type.expression.instantiation.nullable"
 			]
 		},
 		"type.identifier": {
@@ -2074,6 +3761,10 @@
 				188,
 				1,
 				234
+			],
+			"reads": [
+				"identifier",
+				"identifier.qualified"
 			],
 			"namespace": true,
 			"targets": [
@@ -2113,6 +3804,45 @@
 				126,
 				69
 			],
+			"reads": [
+				"literal.boolean.false",
+				"literal.boolean.true",
+				"literal.ellipsis",
+				"literal.null",
+				"literal.number.float",
+				"literal.number.float.leading_point",
+				"literal.number.float.scientific",
+				"literal.number.integer",
+				"literal.number.integer.big",
+				"literal.number.integer.big.binary",
+				"literal.number.integer.big.hex",
+				"literal.number.integer.big.octal",
+				"literal.number.integer.binary",
+				"literal.number.integer.hex",
+				"literal.number.integer.imaginary",
+				"literal.number.integer.octal",
+				"literal.number.negative",
+				"literal.string",
+				"literal.string.bytes",
+				"literal.string.bytes.multiline",
+				"literal.string.bytes.raw",
+				"literal.string.bytes.raw.multiline",
+				"literal.string.concatenated",
+				"literal.string.escape",
+				"literal.string.interpolated",
+				"literal.string.interpolated.deferred",
+				"literal.string.interpolated.deferred.multiline",
+				"literal.string.interpolated.deferred.raw",
+				"literal.string.interpolated.deferred.raw.multiline",
+				"literal.string.interpolated.multiline",
+				"literal.string.interpolated.raw",
+				"literal.string.interpolated.raw.multiline",
+				"literal.string.multiline",
+				"literal.string.raw",
+				"literal.string.raw.multiline",
+				"literal.string.text",
+				"literal.string.unicode"
+			],
 			"namespace": true,
 			"targets": [
 				"literal"
@@ -2122,41 +3852,65 @@
 			"ids": [
 				319,
 				229
+			],
+			"reads": [
+				"type.primitive.boolean",
+				"type.primitive.floating.float64",
+				"type.primitive.integral",
+				"type.primitive.string"
 			]
 		},
 		"type.primitive.boolean": {
 			"ids": [
 				319,
 				229
+			],
+			"reads": [
+				"type.primitive.boolean"
 			]
 		},
 		"type.primitive.floating": {
 			"ids": [
 				319,
 				229
+			],
+			"reads": [
+				"type.primitive.floating.float64"
 			]
 		},
 		"type.primitive.floating.float64": {
 			"ids": [
 				319,
 				229
+			],
+			"reads": [
+				"type.primitive.floating.float64"
 			]
 		},
 		"type.primitive.integral": {
 			"ids": [
 				319,
 				229
+			],
+			"reads": [
+				"type.primitive.integral"
 			]
 		},
 		"type.primitive.string": {
 			"ids": [
 				319,
 				229
+			],
+			"reads": [
+				"type.primitive.string"
 			]
 		},
 		"type.union": {
 			"ids": [
 				232
+			],
+			"reads": [
+				"type.expression.binary.logical.or"
 			],
 			"namespace": true,
 			"targets": [

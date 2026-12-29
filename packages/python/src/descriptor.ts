@@ -4,8 +4,8 @@ import type {
 	BuilderMode,
 	CreateEngineOptions,
 	Engine as EngineOf,
-	PortableEngine,
-	PortableEngineOptions,
+	PortableSurface,
+	PortableSurfaceOptions,
 	PortableLanguage
 } from '@sittir/types';
 import type { PythonAPI } from './api.js';
@@ -43,13 +43,13 @@ export function createEngine<
 >(options?: CreateEngineOptions<PythonAPI, R, M>): Promise<EngineOf<PythonAPI, M>>;
 
 export function createEngine<const R extends PythonAPI['options'] = PythonAPI['options']>(
-	options: PortableEngineOptions<PythonAPI, R>
-): Promise<PortableEngine<PythonAPI>>;
+	options: PortableSurfaceOptions<PythonAPI, R>
+): Promise<PortableSurface<PythonAPI>>;
 
 export function createEngine(
-	options?: CreateEngineOptions<PythonAPI, PythonAPI['options'], BuilderMode> | PortableEngineOptions<PythonAPI>
-): Promise<EngineOf<PythonAPI, BuilderMode> | PortableEngine<PythonAPI>> {
-	return import('@sittir/common').then<EngineOf<PythonAPI, BuilderMode> | PortableEngine<PythonAPI>>((m) =>
+	options?: CreateEngineOptions<PythonAPI, PythonAPI['options'], BuilderMode> | PortableSurfaceOptions<PythonAPI>
+): Promise<EngineOf<PythonAPI, BuilderMode> | PortableSurface<PythonAPI>> {
+	return import('@sittir/common').then<EngineOf<PythonAPI, BuilderMode> | PortableSurface<PythonAPI>>((m) =>
 		options?.api === 'portable' ? m.createEngine(python, options) : m.createEngine(python, options)
 	);
 }

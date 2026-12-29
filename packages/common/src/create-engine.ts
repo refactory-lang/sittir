@@ -17,8 +17,9 @@ import type {
 	NativeEngineOptions,
 	NodeStorage,
 	ParseOptions,
-	PortableEngine,
-	PortableEngineOptions,
+	PortableSurface,
+	PortableSurfaceOptions,
+	WithFeatures,
 	PortableLanguageAPI,
 	PortableModules,
 	Pending,
@@ -564,9 +565,9 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	return frozen;
 }
 
-async function loadPortableModules(language: LanguageIdentity<LanguageAPI>, { build, project }: PortableModules) {
+async function loadPortableModules(language: LanguageIdentity<LanguageAPI>, { build, project, structures }: PortableModules) {
 	try {
-		return await Promise.all([build(), project()]);
+		return await Promise.all([build(), project(), structures()]);
 	} catch (cause) {
 		throw new Error(`failed to load the portable modules of language "${language.name}"`, { cause });
 	}
@@ -581,24 +582,24 @@ function noFile(language: string, source: string | Uint8Array, errors: readonly 
 	return `the source does not read as a ${language} file: ${count}, the first at line ${lines.length}, column ${lines.at(-1)!.length + 1}`;
 }
 
-async function assemblePortableEngine<API extends PortableLanguageAPI>(language: Language<API>, options: PortableEngineOptions<API>): Promise<PortableEngine<API>> {
+async function assemblePortableSurface<API extends PortableLanguageAPI>(language: Language<API>, options: PortableSurfaceOptions<API>): Promise<PortableSurface<API>> {
 	const hooks = await loadLanguage(language);
 	if (hooks.portableModules === undefined) throw new Error(`language "${language.name}" has no portable surface: its grammar has no bindings`);
 	const storage = nodeStorageOf(options);
-	const [[build, project], modules] = await Promise.all([loadPortableModules(language, hooks.portableModules), loadModules(language, hooks, storage, 'strict')]);
+	const [[build, project, structures], modules] = await Promise.all([loadPortableModules(language, hooks.portableModules), loadModules(language, hooks, storage, 'strict')]);
 	const engine = assembleEngine(language, hooks, 'strict', build as API['build']['strict'], options, storage, modules);
-	const projected: PortableEngine<API>['project'] = (node, carried) => {
+	const projected: PortableSurface<API>['project'] = (node, carried) => {
 		const foreign = foreignEngine(node, engine);
 		if (foreign !== undefined) throw new Error(`cannot project a ${foreign.language.name} node through a ${language.name} engine`);
-		return project(node, carried) as ReturnType<PortableEngine<API>['project']>;
+		return project(node, carried) as ReturnType<PortableSurface<API>['project']>;
 	};
-	const parse: PortableEngine<API>['parse'] = (source, parseOptions) => {
+	const parse: PortableSurface<API>['parse'] = (source, parseOptions) => {
 		const root = engine.parse(source, parseOptions);
 		let keeps = false;
 		try {
 			const file = projected(root, () => void (keeps = true));
 			if (file === root) throw new ParseErrors(root.$errors, noFile(language.name, source, root.$errors));
-			return file as ReturnType<PortableEngine<API>['parse']>;
+			return file as ReturnType<PortableSurface<API>['parse']>;
 		} catch (cause) {
 			keeps = false;
 			throw cause;
@@ -606,7 +607,7 @@ async function assemblePortableEngine<API extends PortableLanguageAPI>(language:
 			if (!keeps) engine.release(root);
 		}
 	};
-	const portableEngine: PortableEngine<API> = {
+	const portableSurface: PortableSurface<API> = {
 		language,
 		renderModuleHash: engine.renderModuleHash,
 		options: engine.options,
@@ -614,7 +615,7 @@ async function assemblePortableEngine<API extends PortableLanguageAPI>(language:
 		rootKinds: engine.rootKinds,
 		build: engine.build as API['portable']['build'],
 		kinds: language.kinds.portable as API['portable']['kinds'],
-		is: guardsOf(language).portable as API['portable']['is'],
+		is: structures(guardsOf(language).portable) as API['portable']['is'],
 		parse,
 		project: projected,
 		render: (node, renderOptions) => engine.render(node as RenderArgument<API, 'strict'>, renderOptions),
@@ -622,9 +623,10 @@ async function assemblePortableEngine<API extends PortableLanguageAPI>(language:
 		release: engine.release,
 		scope: engine.scope,
 		dispose: engine.dispose,
-		[Symbol.dispose]: engine.dispose
+		[Symbol.dispose]: engine.dispose,
+		withFeatures: <C extends object>() => frozen as unknown as WithFeatures<C>
 	};
-	const frozen = Object.freeze(portableEngine);
+	const frozen = Object.freeze(portableSurface);
 	stampEngineStorage(frozen, storage);
 	builderScopes.set(frozen, (table) => scopeBuilders(engine, table));
 	return frozen;
@@ -658,19 +660,19 @@ export async function createEngine<
  * Creates an engine for `language` over its portable vocabulary: it parses source into structures named by vocabulary path, and builds nodes from them.
  *
  * @param options - `api: 'portable'`, and the engine options every engine takes.
- * @returns The portable engine, once the language and its portable modules have loaded.
+ * @returns The portable surface, once the language and its portable modules have loaded.
  * @throws When the language's grammar has no bindings, or the language fails to load.
  */
 export async function createEngine<API extends PortableLanguageAPI, const R extends API['options'] = API['options']>(
 	language: Language<API>,
-	options: PortableEngineOptions<API, R>
-): Promise<PortableEngine<API>>;
+	options: PortableSurfaceOptions<API, R>
+): Promise<PortableSurface<API>>;
 export async function createEngine<API extends LanguageAPI>(
 	language: Language<API>,
-	options?: CreateEngineOptions<API, API['options'], BuilderMode> | PortableEngineOptions<API>
-): Promise<Engine<API, BuilderMode> | PortableEngine<API & PortableLanguageAPI>> {
+	options?: CreateEngineOptions<API, API['options'], BuilderMode> | PortableSurfaceOptions<API>
+): Promise<Engine<API, BuilderMode> | PortableSurface<API & PortableLanguageAPI>> {
 	if (options?.api === 'portable') {
-		return assemblePortableEngine(language as unknown as Language<API & PortableLanguageAPI>, options as unknown as PortableEngineOptions<API & PortableLanguageAPI>);
+		return assemblePortableSurface(language as unknown as Language<API & PortableLanguageAPI>, options as unknown as PortableSurfaceOptions<API & PortableLanguageAPI>);
 	}
 	const hooks = await loadLanguage(language);
 	const mode = options?.api ?? 'default';

@@ -5,6 +5,7 @@ import type { NamespaceLevel } from '@sittir/model/node-model-portable';
 export interface NamespaceNode {
 	readonly path: string;
 	readonly kinds: readonly string[];
+	readonly reads: readonly string[];
 	readonly targets: readonly string[];
 	readonly children: ReadonlyMap<string, NamespaceNode>;
 }
@@ -33,14 +34,36 @@ export function namespaceTree(readEntries: ReadonlyMap<string, readonly { readon
 	for (const { path } of aliases) if (readTargets(path).length > 0) place(path);
 	const freeze = (node: MutableNode): NamespaceNode => {
 		const targets = node === root ? [] : readTargets(node.path);
+		const holds = (vocab: string): boolean => node === root || portableRowHasFacts(node.path, targets, vocab);
 		return {
 			path: node.path,
-			kinds: entries.filter(([, held]) => held.some(({ vocab }) => node === root || portableRowHasFacts(node.path, targets, vocab))).map(([kind]) => kind),
+			kinds: entries.filter(([, held]) => held.some(({ vocab }) => holds(vocab))).map(([kind]) => kind),
+			reads: [...new Set(reads.filter(holds))].sort(),
 			targets,
 			children: new Map([...node.children].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([segment, child]) => [segment, freeze(child)]))
 		};
 	};
 	return freeze(root);
+}
+
+export interface ComposedReads {
+	readonly own: readonly string[];
+	readonly of: readonly string[];
+}
+
+export interface Reads {
+	readonly path: string;
+	readonly reads: readonly string[];
+}
+
+const readsOnlyItself = ({ path, reads }: Reads): boolean => reads.length === 1 && reads[0] === path;
+
+export function composedReads(node: Reads, children: readonly Reads[]): ComposedReads | undefined {
+	if (readsOnlyItself(node)) return undefined;
+	const held = new Set(node.reads);
+	const of = children.filter((child) => !readsOnlyItself(child) && child.reads.every((read) => held.has(read)));
+	const covered = new Set(of.flatMap((child) => child.reads));
+	return { own: node.reads.filter((read) => !covered.has(read)), of: of.map((child) => child.path) };
 }
 
 export function descendants(node: NamespaceNode): NamespaceNode[] {

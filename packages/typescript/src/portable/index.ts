@@ -1747,6 +1747,1149 @@ export interface PortableTexts {
 	'type.union': never;
 }
 
+export interface PortableStructurePaths {
+	attribute: 'attribute';
+	clause:
+		| 'clause.catch'
+		| 'clause.implements'
+		| PortableStructurePaths['clause.case']
+		| PortableStructurePaths['clause.extends']
+		| PortableStructurePaths['clause.import'];
+	'clause.case': 'clause.case.switch' | PortableStructurePaths['clause.case.label'];
+	'clause.case.label': 'clause.case.label.default';
+	'clause.case.label.default': 'clause.case.label.default';
+	'clause.case.switch': 'clause.case.switch';
+	'clause.catch': 'clause.catch';
+	'clause.extends': 'clause.extends' | 'clause.extends.type';
+	'clause.extends.type': 'clause.extends.type';
+	'clause.implements': 'clause.implements';
+	'clause.import': PortableStructurePaths['clause.import.attributes'];
+	'clause.import.attributes': 'clause.import.attributes' | 'clause.import.attributes.legacy';
+	'clause.import.attributes.legacy': 'clause.import.attributes.legacy';
+	comment: 'comment.html' | 'comment.line' | PortableStructurePaths['comment.block'];
+	'comment.block': 'comment.block' | 'comment.block.doc';
+	'comment.block.doc': 'comment.block.doc';
+	'comment.html': 'comment.html';
+	'comment.line': 'comment.line';
+	declaration:
+		| 'declaration.type_parameter'
+		| PortableStructurePaths['declaration.class_expression']
+		| PortableStructurePaths['declaration.export']
+		| PortableStructurePaths['declaration.function']
+		| PortableStructurePaths['declaration.function_expression']
+		| PortableStructurePaths['declaration.import']
+		| PortableStructurePaths['declaration.member']
+		| PortableStructurePaths['declaration.module']
+		| PortableStructurePaths['declaration.parameter']
+		| PortableStructurePaths['declaration.type']
+		| PortableStructurePaths['declaration.variable'];
+	'declaration.class_expression': 'expression.class';
+	'declaration.export': 'declaration.export.namespace' | 'declaration.export.specifier';
+	'declaration.export.namespace': 'declaration.export.namespace';
+	'declaration.export.specifier': 'declaration.export.specifier';
+	'declaration.function': 'declaration.function' | 'declaration.function.signature';
+	'declaration.function.signature': 'declaration.function.signature';
+	'declaration.function_expression': 'expression.function';
+	'declaration.import':
+		| 'declaration.import.alias'
+		| 'declaration.import.clause'
+		| 'declaration.import.namespace'
+		| 'declaration.import.specifier';
+	'declaration.import.alias': 'declaration.import.alias';
+	'declaration.import.clause': 'declaration.import.clause';
+	'declaration.import.namespace': 'declaration.import.namespace';
+	'declaration.import.specifier': 'declaration.import.specifier';
+	'declaration.member':
+		| 'declaration.member.enum_member'
+		| 'declaration.member.static_block'
+		| PortableStructurePaths['declaration.member.accessor']
+		| PortableStructurePaths['declaration.member.constructor']
+		| PortableStructurePaths['declaration.member.field']
+		| PortableStructurePaths['declaration.member.method']
+		| PortableStructurePaths['declaration.member.property']
+		| PortableStructurePaths['declaration.member.signature'];
+	'declaration.member.accessor':
+		| PortableStructurePaths['declaration.member.accessor.getter']
+		| PortableStructurePaths['declaration.member.accessor.setter'];
+	'declaration.member.accessor.getter':
+		| 'declaration.member.accessor.getter'
+		| PortableStructurePaths['declaration.member.accessor.getter.private']
+		| PortableStructurePaths['declaration.member.accessor.getter.private_name']
+		| PortableStructurePaths['declaration.member.accessor.getter.protected']
+		| PortableStructurePaths['declaration.member.accessor.getter.public']
+		| PortableStructurePaths['declaration.member.accessor.getter.signature'];
+	'declaration.member.accessor.getter.private':
+		| 'declaration.member.accessor.getter.private'
+		| 'declaration.member.accessor.getter.signature.abstract.private'
+		| 'declaration.member.accessor.getter.signature.private';
+	'declaration.member.accessor.getter.private_name':
+		| 'declaration.member.accessor.getter.private_name'
+		| 'declaration.member.accessor.getter.signature.private_name';
+	'declaration.member.accessor.getter.protected':
+		| 'declaration.member.accessor.getter.protected'
+		| 'declaration.member.accessor.getter.signature.abstract.protected'
+		| 'declaration.member.accessor.getter.signature.protected';
+	'declaration.member.accessor.getter.public':
+		| 'declaration.member.accessor.getter.public'
+		| 'declaration.member.accessor.getter.signature.abstract.public'
+		| 'declaration.member.accessor.getter.signature.public';
+	'declaration.member.accessor.getter.signature':
+		| 'declaration.member.accessor.getter.signature'
+		| 'declaration.member.accessor.getter.signature.private_name'
+		| PortableStructurePaths['declaration.member.accessor.getter.signature.abstract']
+		| PortableStructurePaths['declaration.member.accessor.getter.signature.private']
+		| PortableStructurePaths['declaration.member.accessor.getter.signature.protected']
+		| PortableStructurePaths['declaration.member.accessor.getter.signature.public'];
+	'declaration.member.accessor.getter.signature.abstract':
+		| 'declaration.member.accessor.getter.signature.abstract'
+		| 'declaration.member.accessor.getter.signature.abstract.private'
+		| 'declaration.member.accessor.getter.signature.abstract.protected'
+		| 'declaration.member.accessor.getter.signature.abstract.public';
+	'declaration.member.accessor.getter.signature.abstract.private': 'declaration.member.accessor.getter.signature.abstract.private';
+	'declaration.member.accessor.getter.signature.abstract.protected': 'declaration.member.accessor.getter.signature.abstract.protected';
+	'declaration.member.accessor.getter.signature.abstract.public': 'declaration.member.accessor.getter.signature.abstract.public';
+	'declaration.member.accessor.getter.signature.private':
+		| 'declaration.member.accessor.getter.signature.abstract.private'
+		| 'declaration.member.accessor.getter.signature.private';
+	'declaration.member.accessor.getter.signature.private_name': 'declaration.member.accessor.getter.signature.private_name';
+	'declaration.member.accessor.getter.signature.protected':
+		| 'declaration.member.accessor.getter.signature.abstract.protected'
+		| 'declaration.member.accessor.getter.signature.protected';
+	'declaration.member.accessor.getter.signature.public':
+		| 'declaration.member.accessor.getter.signature.abstract.public'
+		| 'declaration.member.accessor.getter.signature.public';
+	'declaration.member.accessor.setter':
+		| 'declaration.member.accessor.setter'
+		| PortableStructurePaths['declaration.member.accessor.setter.private']
+		| PortableStructurePaths['declaration.member.accessor.setter.private_name']
+		| PortableStructurePaths['declaration.member.accessor.setter.protected']
+		| PortableStructurePaths['declaration.member.accessor.setter.public']
+		| PortableStructurePaths['declaration.member.accessor.setter.signature'];
+	'declaration.member.accessor.setter.private':
+		| 'declaration.member.accessor.setter.private'
+		| 'declaration.member.accessor.setter.signature.abstract.private'
+		| 'declaration.member.accessor.setter.signature.private';
+	'declaration.member.accessor.setter.private_name':
+		| 'declaration.member.accessor.setter.private_name'
+		| 'declaration.member.accessor.setter.signature.private_name';
+	'declaration.member.accessor.setter.protected':
+		| 'declaration.member.accessor.setter.protected'
+		| 'declaration.member.accessor.setter.signature.abstract.protected'
+		| 'declaration.member.accessor.setter.signature.protected';
+	'declaration.member.accessor.setter.public':
+		| 'declaration.member.accessor.setter.public'
+		| 'declaration.member.accessor.setter.signature.abstract.public'
+		| 'declaration.member.accessor.setter.signature.public';
+	'declaration.member.accessor.setter.signature':
+		| 'declaration.member.accessor.setter.signature'
+		| 'declaration.member.accessor.setter.signature.private_name'
+		| PortableStructurePaths['declaration.member.accessor.setter.signature.abstract']
+		| PortableStructurePaths['declaration.member.accessor.setter.signature.private']
+		| PortableStructurePaths['declaration.member.accessor.setter.signature.protected']
+		| PortableStructurePaths['declaration.member.accessor.setter.signature.public'];
+	'declaration.member.accessor.setter.signature.abstract':
+		| 'declaration.member.accessor.setter.signature.abstract'
+		| 'declaration.member.accessor.setter.signature.abstract.private'
+		| 'declaration.member.accessor.setter.signature.abstract.protected'
+		| 'declaration.member.accessor.setter.signature.abstract.public';
+	'declaration.member.accessor.setter.signature.abstract.private': 'declaration.member.accessor.setter.signature.abstract.private';
+	'declaration.member.accessor.setter.signature.abstract.protected': 'declaration.member.accessor.setter.signature.abstract.protected';
+	'declaration.member.accessor.setter.signature.abstract.public': 'declaration.member.accessor.setter.signature.abstract.public';
+	'declaration.member.accessor.setter.signature.private':
+		| 'declaration.member.accessor.setter.signature.abstract.private'
+		| 'declaration.member.accessor.setter.signature.private';
+	'declaration.member.accessor.setter.signature.private_name': 'declaration.member.accessor.setter.signature.private_name';
+	'declaration.member.accessor.setter.signature.protected':
+		| 'declaration.member.accessor.setter.signature.abstract.protected'
+		| 'declaration.member.accessor.setter.signature.protected';
+	'declaration.member.accessor.setter.signature.public':
+		| 'declaration.member.accessor.setter.signature.abstract.public'
+		| 'declaration.member.accessor.setter.signature.public';
+	'declaration.member.constructor':
+		| 'declaration.member.constructor'
+		| PortableStructurePaths['declaration.member.constructor.private']
+		| PortableStructurePaths['declaration.member.constructor.protected']
+		| PortableStructurePaths['declaration.member.constructor.public']
+		| PortableStructurePaths['declaration.member.constructor.signature'];
+	'declaration.member.constructor.private':
+		| 'declaration.member.constructor.private'
+		| 'declaration.member.constructor.signature.private';
+	'declaration.member.constructor.protected':
+		| 'declaration.member.constructor.protected'
+		| 'declaration.member.constructor.signature.protected';
+	'declaration.member.constructor.public':
+		| 'declaration.member.constructor.public'
+		| 'declaration.member.constructor.signature.public';
+	'declaration.member.constructor.signature':
+		| 'declaration.member.constructor.signature'
+		| 'declaration.member.constructor.signature.private'
+		| 'declaration.member.constructor.signature.protected'
+		| 'declaration.member.constructor.signature.public';
+	'declaration.member.constructor.signature.private': 'declaration.member.constructor.signature.private';
+	'declaration.member.constructor.signature.protected': 'declaration.member.constructor.signature.protected';
+	'declaration.member.constructor.signature.public': 'declaration.member.constructor.signature.public';
+	'declaration.member.enum_member': 'declaration.member.enum_member';
+	'declaration.member.field':
+		| 'declaration.member.field'
+		| PortableStructurePaths['declaration.member.field.definite']
+		| PortableStructurePaths['declaration.member.field.optional']
+		| PortableStructurePaths['declaration.member.field.private']
+		| PortableStructurePaths['declaration.member.field.private_name']
+		| PortableStructurePaths['declaration.member.field.protected']
+		| PortableStructurePaths['declaration.member.field.public']
+		| PortableStructurePaths['declaration.member.field.signature'];
+	'declaration.member.field.definite':
+		| 'declaration.member.field.definite'
+		| 'declaration.member.field.definite.private'
+		| 'declaration.member.field.definite.private_name'
+		| 'declaration.member.field.definite.protected'
+		| 'declaration.member.field.definite.public';
+	'declaration.member.field.definite.private': 'declaration.member.field.definite.private';
+	'declaration.member.field.definite.private_name': 'declaration.member.field.definite.private_name';
+	'declaration.member.field.definite.protected': 'declaration.member.field.definite.protected';
+	'declaration.member.field.definite.public': 'declaration.member.field.definite.public';
+	'declaration.member.field.optional':
+		| 'declaration.member.field.optional'
+		| 'declaration.member.field.optional.private'
+		| 'declaration.member.field.optional.private_name'
+		| 'declaration.member.field.optional.protected'
+		| 'declaration.member.field.optional.public';
+	'declaration.member.field.optional.private': 'declaration.member.field.optional.private';
+	'declaration.member.field.optional.private_name': 'declaration.member.field.optional.private_name';
+	'declaration.member.field.optional.protected': 'declaration.member.field.optional.protected';
+	'declaration.member.field.optional.public': 'declaration.member.field.optional.public';
+	'declaration.member.field.private':
+		| 'declaration.member.field.definite.private'
+		| 'declaration.member.field.optional.private'
+		| 'declaration.member.field.private'
+		| 'declaration.member.field.signature.private';
+	'declaration.member.field.private_name':
+		| 'declaration.member.field.definite.private_name'
+		| 'declaration.member.field.optional.private_name'
+		| 'declaration.member.field.private_name'
+		| 'declaration.member.field.signature.private_name';
+	'declaration.member.field.protected':
+		| 'declaration.member.field.definite.protected'
+		| 'declaration.member.field.optional.protected'
+		| 'declaration.member.field.protected'
+		| 'declaration.member.field.signature.protected';
+	'declaration.member.field.public':
+		| 'declaration.member.field.definite.public'
+		| 'declaration.member.field.optional.public'
+		| 'declaration.member.field.public'
+		| 'declaration.member.field.signature.public';
+	'declaration.member.field.signature':
+		| 'declaration.member.field.signature'
+		| 'declaration.member.field.signature.private'
+		| 'declaration.member.field.signature.private_name'
+		| 'declaration.member.field.signature.protected'
+		| 'declaration.member.field.signature.public';
+	'declaration.member.field.signature.private': 'declaration.member.field.signature.private';
+	'declaration.member.field.signature.private_name': 'declaration.member.field.signature.private_name';
+	'declaration.member.field.signature.protected': 'declaration.member.field.signature.protected';
+	'declaration.member.field.signature.public': 'declaration.member.field.signature.public';
+	'declaration.member.method':
+		| 'declaration.member.method'
+		| PortableStructurePaths['declaration.member.method.private']
+		| PortableStructurePaths['declaration.member.method.private_name']
+		| PortableStructurePaths['declaration.member.method.protected']
+		| PortableStructurePaths['declaration.member.method.public']
+		| PortableStructurePaths['declaration.member.method.signature']
+		| PortableStructurePaths['declaration.member.method.static'];
+	'declaration.member.method.private':
+		| 'declaration.member.method.private'
+		| 'declaration.member.method.signature.abstract.private'
+		| 'declaration.member.method.signature.private'
+		| 'declaration.member.method.signature.static.private'
+		| 'declaration.member.method.static.private';
+	'declaration.member.method.private_name':
+		| 'declaration.member.method.private_name'
+		| 'declaration.member.method.signature.private_name'
+		| 'declaration.member.method.signature.static.private_name'
+		| 'declaration.member.method.static.private_name';
+	'declaration.member.method.protected':
+		| 'declaration.member.method.protected'
+		| 'declaration.member.method.signature.abstract.protected'
+		| 'declaration.member.method.signature.protected'
+		| 'declaration.member.method.signature.static.protected'
+		| 'declaration.member.method.static.protected';
+	'declaration.member.method.public':
+		| 'declaration.member.method.public'
+		| 'declaration.member.method.signature.abstract.public'
+		| 'declaration.member.method.signature.public'
+		| 'declaration.member.method.signature.static.public'
+		| 'declaration.member.method.static.public';
+	'declaration.member.method.signature':
+		| 'declaration.member.method.signature'
+		| PortableStructurePaths['declaration.member.method.signature.abstract']
+		| PortableStructurePaths['declaration.member.method.signature.private']
+		| PortableStructurePaths['declaration.member.method.signature.private_name']
+		| PortableStructurePaths['declaration.member.method.signature.protected']
+		| PortableStructurePaths['declaration.member.method.signature.public']
+		| PortableStructurePaths['declaration.member.method.signature.static'];
+	'declaration.member.method.signature.abstract':
+		| 'declaration.member.method.signature.abstract'
+		| 'declaration.member.method.signature.abstract.private'
+		| 'declaration.member.method.signature.abstract.protected'
+		| 'declaration.member.method.signature.abstract.public';
+	'declaration.member.method.signature.abstract.private': 'declaration.member.method.signature.abstract.private';
+	'declaration.member.method.signature.abstract.protected': 'declaration.member.method.signature.abstract.protected';
+	'declaration.member.method.signature.abstract.public': 'declaration.member.method.signature.abstract.public';
+	'declaration.member.method.signature.private':
+		| 'declaration.member.method.signature.abstract.private'
+		| 'declaration.member.method.signature.private'
+		| 'declaration.member.method.signature.static.private';
+	'declaration.member.method.signature.private_name':
+		| 'declaration.member.method.signature.private_name'
+		| 'declaration.member.method.signature.static.private_name';
+	'declaration.member.method.signature.protected':
+		| 'declaration.member.method.signature.abstract.protected'
+		| 'declaration.member.method.signature.protected'
+		| 'declaration.member.method.signature.static.protected';
+	'declaration.member.method.signature.public':
+		| 'declaration.member.method.signature.abstract.public'
+		| 'declaration.member.method.signature.public'
+		| 'declaration.member.method.signature.static.public';
+	'declaration.member.method.signature.static':
+		| 'declaration.member.method.signature.static'
+		| 'declaration.member.method.signature.static.private'
+		| 'declaration.member.method.signature.static.private_name'
+		| 'declaration.member.method.signature.static.protected'
+		| 'declaration.member.method.signature.static.public';
+	'declaration.member.method.signature.static.private': 'declaration.member.method.signature.static.private';
+	'declaration.member.method.signature.static.private_name': 'declaration.member.method.signature.static.private_name';
+	'declaration.member.method.signature.static.protected': 'declaration.member.method.signature.static.protected';
+	'declaration.member.method.signature.static.public': 'declaration.member.method.signature.static.public';
+	'declaration.member.method.static':
+		| 'declaration.member.method.signature.static'
+		| 'declaration.member.method.static'
+		| PortableStructurePaths['declaration.member.method.static.private']
+		| PortableStructurePaths['declaration.member.method.static.private_name']
+		| PortableStructurePaths['declaration.member.method.static.protected']
+		| PortableStructurePaths['declaration.member.method.static.public'];
+	'declaration.member.method.static.private':
+		| 'declaration.member.method.signature.static.private'
+		| 'declaration.member.method.static.private';
+	'declaration.member.method.static.private_name':
+		| 'declaration.member.method.signature.static.private_name'
+		| 'declaration.member.method.static.private_name';
+	'declaration.member.method.static.protected':
+		| 'declaration.member.method.signature.static.protected'
+		| 'declaration.member.method.static.protected';
+	'declaration.member.method.static.public':
+		| 'declaration.member.method.signature.static.public'
+		| 'declaration.member.method.static.public';
+	'declaration.member.property':
+		| 'declaration.member.property'
+		| PortableStructurePaths['declaration.member.property.definite']
+		| PortableStructurePaths['declaration.member.property.private']
+		| PortableStructurePaths['declaration.member.property.private_name']
+		| PortableStructurePaths['declaration.member.property.protected']
+		| PortableStructurePaths['declaration.member.property.public']
+		| PortableStructurePaths['declaration.member.property.signature'];
+	'declaration.member.property.definite':
+		| 'declaration.member.property.definite'
+		| 'declaration.member.property.definite.private'
+		| 'declaration.member.property.definite.private_name'
+		| 'declaration.member.property.definite.protected'
+		| 'declaration.member.property.definite.public';
+	'declaration.member.property.definite.private': 'declaration.member.property.definite.private';
+	'declaration.member.property.definite.private_name': 'declaration.member.property.definite.private_name';
+	'declaration.member.property.definite.protected': 'declaration.member.property.definite.protected';
+	'declaration.member.property.definite.public': 'declaration.member.property.definite.public';
+	'declaration.member.property.private':
+		| 'declaration.member.property.definite.private'
+		| 'declaration.member.property.private'
+		| 'declaration.member.property.signature.abstract.private';
+	'declaration.member.property.private_name':
+		| 'declaration.member.property.definite.private_name'
+		| 'declaration.member.property.private_name';
+	'declaration.member.property.protected':
+		| 'declaration.member.property.definite.protected'
+		| 'declaration.member.property.protected'
+		| 'declaration.member.property.signature.abstract.protected';
+	'declaration.member.property.public':
+		| 'declaration.member.property.definite.public'
+		| 'declaration.member.property.public'
+		| 'declaration.member.property.signature.abstract.public';
+	'declaration.member.property.signature': PortableStructurePaths['declaration.member.property.signature.abstract'];
+	'declaration.member.property.signature.abstract':
+		| 'declaration.member.property.signature.abstract'
+		| 'declaration.member.property.signature.abstract.private'
+		| 'declaration.member.property.signature.abstract.protected'
+		| 'declaration.member.property.signature.abstract.public';
+	'declaration.member.property.signature.abstract.private': 'declaration.member.property.signature.abstract.private';
+	'declaration.member.property.signature.abstract.protected': 'declaration.member.property.signature.abstract.protected';
+	'declaration.member.property.signature.abstract.public': 'declaration.member.property.signature.abstract.public';
+	'declaration.member.signature':
+		| 'declaration.member.signature.call'
+		| 'declaration.member.signature.construct'
+		| 'declaration.member.signature.index';
+	'declaration.member.signature.call': 'declaration.member.signature.call';
+	'declaration.member.signature.construct': 'declaration.member.signature.construct';
+	'declaration.member.signature.index': 'declaration.member.signature.index';
+	'declaration.member.static_block': 'declaration.member.static_block';
+	'declaration.module': 'declaration.module' | 'declaration.module.external' | 'declaration.module.global';
+	'declaration.module.external': 'declaration.module.external';
+	'declaration.module.global': 'declaration.module.global';
+	'declaration.parameter':
+		| 'declaration.parameter'
+		| 'declaration.parameter.private'
+		| 'declaration.parameter.protected'
+		| 'declaration.parameter.public'
+		| 'declaration.parameter.receiver';
+	'declaration.parameter.private': 'declaration.parameter.private';
+	'declaration.parameter.protected': 'declaration.parameter.protected';
+	'declaration.parameter.public': 'declaration.parameter.public';
+	'declaration.parameter.receiver': 'declaration.parameter.receiver';
+	'declaration.type':
+		| 'declaration.type.class'
+		| 'declaration.type.enum'
+		| 'declaration.type.interface'
+		| 'declaration.type.type_alias';
+	'declaration.type.class': 'declaration.type.class';
+	'declaration.type.enum': 'declaration.type.enum';
+	'declaration.type.interface': 'declaration.type.interface';
+	'declaration.type.type_alias': 'declaration.type.type_alias';
+	'declaration.type_parameter': 'declaration.type_parameter';
+	'declaration.variable':
+		| 'declaration.variable'
+		| 'declaration.variable.constant'
+		| 'declaration.variable.pattern'
+		| PortableStructurePaths['declaration.variable.reassignable'];
+	'declaration.variable.constant': 'declaration.variable.constant';
+	'declaration.variable.pattern': 'declaration.variable.pattern';
+	'declaration.variable.reassignable':
+		| 'declaration.variable.reassignable'
+		| 'declaration.variable.reassignable.function_scoped';
+	'declaration.variable.reassignable.function_scoped': 'declaration.variable.reassignable.function_scoped';
+	element: 'element.pair' | 'element.spread' | PortableStructurePaths['element.template'];
+	'element.pair': 'element.pair';
+	'element.spread': 'element.spread';
+	'element.template': 'element.template.substitution';
+	'element.template.substitution': 'element.template.substitution';
+	expression:
+		| 'expression.await'
+		| 'expression.class'
+		| 'expression.conditional'
+		| 'expression.function'
+		| 'expression.instantiation'
+		| 'expression.interpolation'
+		| 'expression.lambda'
+		| 'expression.member'
+		| 'expression.meta'
+		| 'expression.parenthesized'
+		| 'expression.sequence'
+		| 'expression.subscript'
+		| PortableStructurePaths['expression.assignment']
+		| PortableStructurePaths['expression.binary']
+		| PortableStructurePaths['expression.call']
+		| PortableStructurePaths['expression.cast']
+		| PortableStructurePaths['expression.collection']
+		| PortableStructurePaths['expression.identifier']
+		| PortableStructurePaths['expression.literal']
+		| PortableStructurePaths['expression.unary']
+		| PortableStructurePaths['expression.update']
+		| PortableStructurePaths['expression.yield'];
+	'expression.assignment': 'expression.assignment' | PortableStructurePaths['expression.assignment.compound'];
+	'expression.assignment.compound':
+		| 'expression.assignment.compound'
+		| 'expression.assignment.compound.add'
+		| 'expression.assignment.compound.and'
+		| 'expression.assignment.compound.bitwise_and'
+		| 'expression.assignment.compound.bitwise_or'
+		| 'expression.assignment.compound.bitwise_xor'
+		| 'expression.assignment.compound.coalesce'
+		| 'expression.assignment.compound.divide'
+		| 'expression.assignment.compound.exponent'
+		| 'expression.assignment.compound.modulo'
+		| 'expression.assignment.compound.multiply'
+		| 'expression.assignment.compound.or'
+		| 'expression.assignment.compound.shift_left'
+		| 'expression.assignment.compound.shift_right'
+		| 'expression.assignment.compound.shift_right_unsigned'
+		| 'expression.assignment.compound.subtract';
+	'expression.assignment.compound.add': 'expression.assignment.compound.add';
+	'expression.assignment.compound.and': 'expression.assignment.compound.and';
+	'expression.assignment.compound.bitwise_and': 'expression.assignment.compound.bitwise_and';
+	'expression.assignment.compound.bitwise_or': 'expression.assignment.compound.bitwise_or';
+	'expression.assignment.compound.bitwise_xor': 'expression.assignment.compound.bitwise_xor';
+	'expression.assignment.compound.coalesce': 'expression.assignment.compound.coalesce';
+	'expression.assignment.compound.divide': 'expression.assignment.compound.divide';
+	'expression.assignment.compound.exponent': 'expression.assignment.compound.exponent';
+	'expression.assignment.compound.modulo': 'expression.assignment.compound.modulo';
+	'expression.assignment.compound.multiply': 'expression.assignment.compound.multiply';
+	'expression.assignment.compound.or': 'expression.assignment.compound.or';
+	'expression.assignment.compound.shift_left': 'expression.assignment.compound.shift_left';
+	'expression.assignment.compound.shift_right': 'expression.assignment.compound.shift_right';
+	'expression.assignment.compound.shift_right_unsigned': 'expression.assignment.compound.shift_right_unsigned';
+	'expression.assignment.compound.subtract': 'expression.assignment.compound.subtract';
+	'expression.await': 'expression.await';
+	'expression.binary':
+		| 'expression.binary'
+		| 'expression.binary.coalesce'
+		| PortableStructurePaths['expression.binary.arithmetic']
+		| PortableStructurePaths['expression.binary.bitwise']
+		| PortableStructurePaths['expression.binary.comparison']
+		| PortableStructurePaths['expression.binary.logical']
+		| PortableStructurePaths['expression.binary.membership']
+		| PortableStructurePaths['expression.binary.shift'];
+	'expression.binary.arithmetic':
+		| 'expression.binary.arithmetic.add'
+		| 'expression.binary.arithmetic.divide'
+		| 'expression.binary.arithmetic.exponent'
+		| 'expression.binary.arithmetic.modulo'
+		| 'expression.binary.arithmetic.multiply'
+		| 'expression.binary.arithmetic.subtract';
+	'expression.binary.arithmetic.add': 'expression.binary.arithmetic.add';
+	'expression.binary.arithmetic.divide': 'expression.binary.arithmetic.divide';
+	'expression.binary.arithmetic.exponent': 'expression.binary.arithmetic.exponent';
+	'expression.binary.arithmetic.modulo': 'expression.binary.arithmetic.modulo';
+	'expression.binary.arithmetic.multiply': 'expression.binary.arithmetic.multiply';
+	'expression.binary.arithmetic.subtract': 'expression.binary.arithmetic.subtract';
+	'expression.binary.bitwise':
+		| 'expression.binary.bitwise.and'
+		| 'expression.binary.bitwise.or'
+		| 'expression.binary.bitwise.xor';
+	'expression.binary.bitwise.and': 'expression.binary.bitwise.and';
+	'expression.binary.bitwise.or': 'expression.binary.bitwise.or';
+	'expression.binary.bitwise.xor': 'expression.binary.bitwise.xor';
+	'expression.binary.coalesce': 'expression.binary.coalesce';
+	'expression.binary.comparison':
+		| 'expression.binary.comparison.equal'
+		| 'expression.binary.comparison.greater'
+		| 'expression.binary.comparison.greater_equal'
+		| 'expression.binary.comparison.less'
+		| 'expression.binary.comparison.less_equal'
+		| 'expression.binary.comparison.loose_equal'
+		| 'expression.binary.comparison.loose_not_equal'
+		| 'expression.binary.comparison.not_equal';
+	'expression.binary.comparison.equal': 'expression.binary.comparison.equal';
+	'expression.binary.comparison.greater': 'expression.binary.comparison.greater';
+	'expression.binary.comparison.greater_equal': 'expression.binary.comparison.greater_equal';
+	'expression.binary.comparison.less': 'expression.binary.comparison.less';
+	'expression.binary.comparison.less_equal': 'expression.binary.comparison.less_equal';
+	'expression.binary.comparison.loose_equal': 'expression.binary.comparison.loose_equal';
+	'expression.binary.comparison.loose_not_equal': 'expression.binary.comparison.loose_not_equal';
+	'expression.binary.comparison.not_equal': 'expression.binary.comparison.not_equal';
+	'expression.binary.logical': 'expression.binary.logical.and' | 'expression.binary.logical.or';
+	'expression.binary.logical.and': 'expression.binary.logical.and';
+	'expression.binary.logical.or': 'expression.binary.logical.or';
+	'expression.binary.membership': 'expression.binary.membership.in' | 'expression.binary.membership.instanceof';
+	'expression.binary.membership.in': 'expression.binary.membership.in';
+	'expression.binary.membership.instanceof': 'expression.binary.membership.instanceof';
+	'expression.binary.shift':
+		| 'expression.binary.shift.left'
+		| 'expression.binary.shift.right'
+		| 'expression.binary.shift.right_unsigned';
+	'expression.binary.shift.left': 'expression.binary.shift.left';
+	'expression.binary.shift.right': 'expression.binary.shift.right';
+	'expression.binary.shift.right_unsigned': 'expression.binary.shift.right_unsigned';
+	'expression.call':
+		| 'expression.call'
+		| 'expression.call.import'
+		| 'expression.call.member'
+		| 'expression.call.template'
+		| PortableStructurePaths['expression.call.construct'];
+	'expression.call.construct': 'expression.call.construct' | 'expression.call.construct.bare';
+	'expression.call.construct.bare': 'expression.call.construct.bare';
+	'expression.call.import': 'expression.call.import';
+	'expression.call.member': 'expression.call.member';
+	'expression.call.template': 'expression.call.template';
+	'expression.cast':
+		| 'expression.cast.non_null'
+		| 'expression.cast.satisfies'
+		| PortableStructurePaths['expression.cast.assertion'];
+	'expression.cast.assertion': 'expression.cast.assertion' | 'expression.cast.assertion.angle_bracket';
+	'expression.cast.assertion.angle_bracket': 'expression.cast.assertion.angle_bracket';
+	'expression.cast.non_null': 'expression.cast.non_null';
+	'expression.cast.satisfies': 'expression.cast.satisfies';
+	'expression.class': 'expression.class';
+	'expression.collection': 'expression.collection.list' | 'expression.collection.object';
+	'expression.collection.list': 'expression.collection.list';
+	'expression.collection.object': 'expression.collection.object';
+	'expression.conditional': 'expression.conditional';
+	'expression.function': 'expression.function';
+	'expression.identifier': 'identifier' | 'identifier.qualified' | 'identifier.receiver' | 'identifier.super';
+	'expression.instantiation': 'expression.instantiation';
+	'expression.interpolation': 'expression.interpolation';
+	'expression.lambda': 'expression.lambda';
+	'expression.literal':
+		| 'literal.boolean.false'
+		| 'literal.boolean.true'
+		| 'literal.null'
+		| 'literal.null.undefined'
+		| 'literal.number'
+		| 'literal.number.float'
+		| 'literal.number.float.leading_point'
+		| 'literal.number.float.scientific'
+		| 'literal.number.integer'
+		| 'literal.number.integer.big'
+		| 'literal.number.integer.big.binary'
+		| 'literal.number.integer.big.hex'
+		| 'literal.number.integer.big.octal'
+		| 'literal.number.integer.binary'
+		| 'literal.number.integer.hex'
+		| 'literal.number.integer.octal'
+		| 'literal.number.negative'
+		| 'literal.regex'
+		| 'literal.regex.flags'
+		| 'literal.regex.pattern'
+		| 'literal.string'
+		| 'literal.string.escape'
+		| 'literal.string.interpolated'
+		| 'literal.string.text';
+	'expression.member': 'expression.member';
+	'expression.meta': 'expression.meta';
+	'expression.parenthesized': 'expression.parenthesized';
+	'expression.sequence': 'expression.sequence';
+	'expression.subscript': 'expression.subscript';
+	'expression.unary':
+		| 'expression.unary'
+		| 'expression.unary.bitwise_not'
+		| 'expression.unary.delete'
+		| 'expression.unary.negation'
+		| 'expression.unary.not'
+		| 'expression.unary.plus'
+		| 'expression.unary.typeof'
+		| 'expression.unary.void';
+	'expression.unary.bitwise_not': 'expression.unary.bitwise_not';
+	'expression.unary.delete': 'expression.unary.delete';
+	'expression.unary.negation': 'expression.unary.negation';
+	'expression.unary.not': 'expression.unary.not';
+	'expression.unary.plus': 'expression.unary.plus';
+	'expression.unary.typeof': 'expression.unary.typeof';
+	'expression.unary.void': 'expression.unary.void';
+	'expression.update': 'expression.update' | 'expression.update.decrement' | 'expression.update.increment';
+	'expression.update.decrement': 'expression.update.decrement';
+	'expression.update.increment': 'expression.update.increment';
+	'expression.yield': 'expression.yield' | 'expression.yield.delegate';
+	'expression.yield.delegate': 'expression.yield.delegate';
+	file: 'file';
+	identifier: 'identifier' | 'identifier.qualified' | 'identifier.receiver' | 'identifier.super';
+	'identifier.qualified': 'identifier.qualified';
+	'identifier.receiver': 'identifier.receiver';
+	'identifier.super': 'identifier.super';
+	literal:
+		| PortableStructurePaths['literal.boolean']
+		| PortableStructurePaths['literal.null']
+		| PortableStructurePaths['literal.number']
+		| PortableStructurePaths['literal.regex']
+		| PortableStructurePaths['literal.string'];
+	'literal.boolean': 'literal.boolean.false' | 'literal.boolean.true';
+	'literal.boolean.false': 'literal.boolean.false';
+	'literal.boolean.true': 'literal.boolean.true';
+	'literal.null': 'literal.null' | 'literal.null.undefined';
+	'literal.null.undefined': 'literal.null.undefined';
+	'literal.number':
+		| 'literal.number'
+		| 'literal.number.negative'
+		| PortableStructurePaths['literal.number.float']
+		| PortableStructurePaths['literal.number.integer'];
+	'literal.number.float':
+		| 'literal.number.float'
+		| 'literal.number.float.leading_point'
+		| 'literal.number.float.scientific';
+	'literal.number.float.leading_point': 'literal.number.float.leading_point';
+	'literal.number.float.scientific': 'literal.number.float.scientific';
+	'literal.number.integer':
+		| 'literal.number.integer'
+		| PortableStructurePaths['literal.number.integer.big']
+		| PortableStructurePaths['literal.number.integer.binary']
+		| PortableStructurePaths['literal.number.integer.hex']
+		| PortableStructurePaths['literal.number.integer.octal'];
+	'literal.number.integer.big':
+		| 'literal.number.integer.big'
+		| 'literal.number.integer.big.binary'
+		| 'literal.number.integer.big.hex'
+		| 'literal.number.integer.big.octal';
+	'literal.number.integer.big.binary': 'literal.number.integer.big.binary';
+	'literal.number.integer.big.hex': 'literal.number.integer.big.hex';
+	'literal.number.integer.big.octal': 'literal.number.integer.big.octal';
+	'literal.number.integer.binary': 'literal.number.integer.big.binary' | 'literal.number.integer.binary';
+	'literal.number.integer.hex': 'literal.number.integer.big.hex' | 'literal.number.integer.hex';
+	'literal.number.integer.octal': 'literal.number.integer.big.octal' | 'literal.number.integer.octal';
+	'literal.number.negative': 'literal.number.negative';
+	'literal.regex': 'literal.regex' | 'literal.regex.flags' | 'literal.regex.pattern';
+	'literal.regex.flags': 'literal.regex.flags';
+	'literal.regex.pattern': 'literal.regex.pattern';
+	'literal.string': 'literal.string' | 'literal.string.escape' | 'literal.string.interpolated' | 'literal.string.text';
+	'literal.string.escape': 'literal.string.escape';
+	'literal.string.interpolated': 'literal.string.interpolated';
+	'literal.string.text': 'literal.string.text';
+	pattern:
+		| PortableStructurePaths['pattern.element']
+		| PortableStructurePaths['pattern.expression']
+		| PortableStructurePaths['pattern.identifier']
+		| PortableStructurePaths['pattern.literal'];
+	'pattern.element': 'pattern.element.pair' | 'pattern.element.spread';
+	'pattern.element.pair': 'pattern.element.pair';
+	'pattern.element.spread': 'pattern.element.spread';
+	'pattern.expression': 'pattern.expression.assignment' | PortableStructurePaths['pattern.expression.collection'];
+	'pattern.expression.assignment': 'pattern.expression.assignment';
+	'pattern.expression.collection': 'pattern.expression.collection.list' | 'pattern.expression.collection.object';
+	'pattern.expression.collection.list': 'pattern.expression.collection.list';
+	'pattern.expression.collection.object': 'pattern.expression.collection.object';
+	'pattern.identifier': 'identifier' | 'identifier.qualified' | 'identifier.receiver' | 'identifier.super';
+	'pattern.literal':
+		| 'literal.boolean.false'
+		| 'literal.boolean.true'
+		| 'literal.null'
+		| 'literal.null.undefined'
+		| 'literal.number'
+		| 'literal.number.float'
+		| 'literal.number.float.leading_point'
+		| 'literal.number.float.scientific'
+		| 'literal.number.integer'
+		| 'literal.number.integer.big'
+		| 'literal.number.integer.big.binary'
+		| 'literal.number.integer.big.hex'
+		| 'literal.number.integer.big.octal'
+		| 'literal.number.integer.binary'
+		| 'literal.number.integer.hex'
+		| 'literal.number.integer.octal'
+		| 'literal.number.negative'
+		| 'literal.regex'
+		| 'literal.regex.flags'
+		| 'literal.regex.pattern'
+		| 'literal.string'
+		| 'literal.string.escape'
+		| 'literal.string.interpolated'
+		| 'literal.string.text';
+	statement:
+		| 'statement.block'
+		| 'statement.break'
+		| 'statement.continue'
+		| 'statement.debugger'
+		| 'statement.empty'
+		| 'statement.if'
+		| 'statement.import'
+		| 'statement.labeled'
+		| 'statement.return'
+		| 'statement.scope'
+		| 'statement.switch'
+		| 'statement.throw'
+		| 'statement.try'
+		| PortableStructurePaths['statement.declaration']
+		| PortableStructurePaths['statement.export']
+		| PortableStructurePaths['statement.expression']
+		| PortableStructurePaths['statement.loop'];
+	'statement.block': 'statement.block';
+	'statement.break': 'statement.break';
+	'statement.continue': 'statement.continue';
+	'statement.debugger': 'statement.debugger';
+	'statement.declaration':
+		| 'declaration.export.namespace'
+		| 'declaration.export.specifier'
+		| 'declaration.function'
+		| 'declaration.function.signature'
+		| 'declaration.import.alias'
+		| 'declaration.import.clause'
+		| 'declaration.import.namespace'
+		| 'declaration.import.specifier'
+		| 'declaration.member.accessor.getter'
+		| 'declaration.member.accessor.getter.private'
+		| 'declaration.member.accessor.getter.private_name'
+		| 'declaration.member.accessor.getter.protected'
+		| 'declaration.member.accessor.getter.public'
+		| 'declaration.member.accessor.getter.signature'
+		| 'declaration.member.accessor.getter.signature.abstract'
+		| 'declaration.member.accessor.getter.signature.abstract.private'
+		| 'declaration.member.accessor.getter.signature.abstract.protected'
+		| 'declaration.member.accessor.getter.signature.abstract.public'
+		| 'declaration.member.accessor.getter.signature.private'
+		| 'declaration.member.accessor.getter.signature.private_name'
+		| 'declaration.member.accessor.getter.signature.protected'
+		| 'declaration.member.accessor.getter.signature.public'
+		| 'declaration.member.accessor.setter'
+		| 'declaration.member.accessor.setter.private'
+		| 'declaration.member.accessor.setter.private_name'
+		| 'declaration.member.accessor.setter.protected'
+		| 'declaration.member.accessor.setter.public'
+		| 'declaration.member.accessor.setter.signature'
+		| 'declaration.member.accessor.setter.signature.abstract'
+		| 'declaration.member.accessor.setter.signature.abstract.private'
+		| 'declaration.member.accessor.setter.signature.abstract.protected'
+		| 'declaration.member.accessor.setter.signature.abstract.public'
+		| 'declaration.member.accessor.setter.signature.private'
+		| 'declaration.member.accessor.setter.signature.private_name'
+		| 'declaration.member.accessor.setter.signature.protected'
+		| 'declaration.member.accessor.setter.signature.public'
+		| 'declaration.member.constructor'
+		| 'declaration.member.constructor.private'
+		| 'declaration.member.constructor.protected'
+		| 'declaration.member.constructor.public'
+		| 'declaration.member.constructor.signature'
+		| 'declaration.member.constructor.signature.private'
+		| 'declaration.member.constructor.signature.protected'
+		| 'declaration.member.constructor.signature.public'
+		| 'declaration.member.enum_member'
+		| 'declaration.member.field'
+		| 'declaration.member.field.definite'
+		| 'declaration.member.field.definite.private'
+		| 'declaration.member.field.definite.private_name'
+		| 'declaration.member.field.definite.protected'
+		| 'declaration.member.field.definite.public'
+		| 'declaration.member.field.optional'
+		| 'declaration.member.field.optional.private'
+		| 'declaration.member.field.optional.private_name'
+		| 'declaration.member.field.optional.protected'
+		| 'declaration.member.field.optional.public'
+		| 'declaration.member.field.private'
+		| 'declaration.member.field.private_name'
+		| 'declaration.member.field.protected'
+		| 'declaration.member.field.public'
+		| 'declaration.member.field.signature'
+		| 'declaration.member.field.signature.private'
+		| 'declaration.member.field.signature.private_name'
+		| 'declaration.member.field.signature.protected'
+		| 'declaration.member.field.signature.public'
+		| 'declaration.member.method'
+		| 'declaration.member.method.private'
+		| 'declaration.member.method.private_name'
+		| 'declaration.member.method.protected'
+		| 'declaration.member.method.public'
+		| 'declaration.member.method.signature'
+		| 'declaration.member.method.signature.abstract'
+		| 'declaration.member.method.signature.abstract.private'
+		| 'declaration.member.method.signature.abstract.protected'
+		| 'declaration.member.method.signature.abstract.public'
+		| 'declaration.member.method.signature.private'
+		| 'declaration.member.method.signature.private_name'
+		| 'declaration.member.method.signature.protected'
+		| 'declaration.member.method.signature.public'
+		| 'declaration.member.method.signature.static'
+		| 'declaration.member.method.signature.static.private'
+		| 'declaration.member.method.signature.static.private_name'
+		| 'declaration.member.method.signature.static.protected'
+		| 'declaration.member.method.signature.static.public'
+		| 'declaration.member.method.static'
+		| 'declaration.member.method.static.private'
+		| 'declaration.member.method.static.private_name'
+		| 'declaration.member.method.static.protected'
+		| 'declaration.member.method.static.public'
+		| 'declaration.member.property'
+		| 'declaration.member.property.definite'
+		| 'declaration.member.property.definite.private'
+		| 'declaration.member.property.definite.private_name'
+		| 'declaration.member.property.definite.protected'
+		| 'declaration.member.property.definite.public'
+		| 'declaration.member.property.private'
+		| 'declaration.member.property.private_name'
+		| 'declaration.member.property.protected'
+		| 'declaration.member.property.public'
+		| 'declaration.member.property.signature.abstract'
+		| 'declaration.member.property.signature.abstract.private'
+		| 'declaration.member.property.signature.abstract.protected'
+		| 'declaration.member.property.signature.abstract.public'
+		| 'declaration.member.signature.call'
+		| 'declaration.member.signature.construct'
+		| 'declaration.member.signature.index'
+		| 'declaration.member.static_block'
+		| 'declaration.module'
+		| 'declaration.module.external'
+		| 'declaration.module.global'
+		| 'declaration.parameter'
+		| 'declaration.parameter.private'
+		| 'declaration.parameter.protected'
+		| 'declaration.parameter.public'
+		| 'declaration.parameter.receiver'
+		| 'declaration.type.class'
+		| 'declaration.type.enum'
+		| 'declaration.type.interface'
+		| 'declaration.type.type_alias'
+		| 'declaration.type_parameter'
+		| 'declaration.variable'
+		| 'declaration.variable.constant'
+		| 'declaration.variable.pattern'
+		| 'declaration.variable.reassignable'
+		| 'declaration.variable.reassignable.function_scoped'
+		| 'expression.class'
+		| 'expression.function';
+	'statement.empty': 'statement.empty';
+	'statement.export': 'statement.export' | 'statement.export.assignment' | 'statement.export.default';
+	'statement.export.assignment': 'statement.export.assignment';
+	'statement.export.default': 'statement.export.default';
+	'statement.expression':
+		| 'expression.assignment'
+		| 'expression.assignment.compound'
+		| 'expression.assignment.compound.add'
+		| 'expression.assignment.compound.and'
+		| 'expression.assignment.compound.bitwise_and'
+		| 'expression.assignment.compound.bitwise_or'
+		| 'expression.assignment.compound.bitwise_xor'
+		| 'expression.assignment.compound.coalesce'
+		| 'expression.assignment.compound.divide'
+		| 'expression.assignment.compound.exponent'
+		| 'expression.assignment.compound.modulo'
+		| 'expression.assignment.compound.multiply'
+		| 'expression.assignment.compound.or'
+		| 'expression.assignment.compound.shift_left'
+		| 'expression.assignment.compound.shift_right'
+		| 'expression.assignment.compound.shift_right_unsigned'
+		| 'expression.assignment.compound.subtract'
+		| 'expression.await'
+		| 'expression.binary'
+		| 'expression.binary.arithmetic.add'
+		| 'expression.binary.arithmetic.divide'
+		| 'expression.binary.arithmetic.exponent'
+		| 'expression.binary.arithmetic.modulo'
+		| 'expression.binary.arithmetic.multiply'
+		| 'expression.binary.arithmetic.subtract'
+		| 'expression.binary.bitwise.and'
+		| 'expression.binary.bitwise.or'
+		| 'expression.binary.bitwise.xor'
+		| 'expression.binary.coalesce'
+		| 'expression.binary.comparison.equal'
+		| 'expression.binary.comparison.greater'
+		| 'expression.binary.comparison.greater_equal'
+		| 'expression.binary.comparison.less'
+		| 'expression.binary.comparison.less_equal'
+		| 'expression.binary.comparison.loose_equal'
+		| 'expression.binary.comparison.loose_not_equal'
+		| 'expression.binary.comparison.not_equal'
+		| 'expression.binary.logical.and'
+		| 'expression.binary.logical.or'
+		| 'expression.binary.membership.in'
+		| 'expression.binary.membership.instanceof'
+		| 'expression.binary.shift.left'
+		| 'expression.binary.shift.right'
+		| 'expression.binary.shift.right_unsigned'
+		| 'expression.call'
+		| 'expression.call.construct'
+		| 'expression.call.construct.bare'
+		| 'expression.call.import'
+		| 'expression.call.member'
+		| 'expression.call.template'
+		| 'expression.cast.assertion'
+		| 'expression.cast.assertion.angle_bracket'
+		| 'expression.cast.non_null'
+		| 'expression.cast.satisfies'
+		| 'expression.class'
+		| 'expression.collection.list'
+		| 'expression.collection.object'
+		| 'expression.conditional'
+		| 'expression.function'
+		| 'expression.instantiation'
+		| 'expression.interpolation'
+		| 'expression.lambda'
+		| 'expression.member'
+		| 'expression.meta'
+		| 'expression.parenthesized'
+		| 'expression.sequence'
+		| 'expression.subscript'
+		| 'expression.unary'
+		| 'expression.unary.bitwise_not'
+		| 'expression.unary.delete'
+		| 'expression.unary.negation'
+		| 'expression.unary.not'
+		| 'expression.unary.plus'
+		| 'expression.unary.typeof'
+		| 'expression.unary.void'
+		| 'expression.update'
+		| 'expression.update.decrement'
+		| 'expression.update.increment'
+		| 'expression.yield'
+		| 'expression.yield.delegate'
+		| 'identifier'
+		| 'identifier.qualified'
+		| 'identifier.receiver'
+		| 'identifier.super'
+		| 'literal.boolean.false'
+		| 'literal.boolean.true'
+		| 'literal.null'
+		| 'literal.null.undefined'
+		| 'literal.number'
+		| 'literal.number.float'
+		| 'literal.number.float.leading_point'
+		| 'literal.number.float.scientific'
+		| 'literal.number.integer'
+		| 'literal.number.integer.big'
+		| 'literal.number.integer.big.binary'
+		| 'literal.number.integer.big.hex'
+		| 'literal.number.integer.big.octal'
+		| 'literal.number.integer.binary'
+		| 'literal.number.integer.hex'
+		| 'literal.number.integer.octal'
+		| 'literal.number.negative'
+		| 'literal.regex'
+		| 'literal.regex.flags'
+		| 'literal.regex.pattern'
+		| 'literal.string'
+		| 'literal.string.escape'
+		| 'literal.string.interpolated'
+		| 'literal.string.text';
+	'statement.if': 'statement.if';
+	'statement.import': 'statement.import';
+	'statement.labeled': 'statement.labeled';
+	'statement.loop':
+		| 'statement.loop.counted'
+		| 'statement.loop.do_while'
+		| 'statement.loop.while'
+		| PortableStructurePaths['statement.loop.for_each'];
+	'statement.loop.counted': 'statement.loop.counted';
+	'statement.loop.do_while': 'statement.loop.do_while';
+	'statement.loop.for_each': 'statement.loop.for_each' | 'statement.loop.for_each.enumerate';
+	'statement.loop.for_each.enumerate': 'statement.loop.for_each.enumerate';
+	'statement.loop.while': 'statement.loop.while';
+	'statement.return': 'statement.return';
+	'statement.scope': 'statement.scope';
+	'statement.switch': 'statement.switch';
+	'statement.throw': 'statement.throw';
+	'statement.try': 'statement.try';
+	type:
+		| 'type.predicate'
+		| 'type.receiver'
+		| 'type.template'
+		| PortableStructurePaths['type.declaration']
+		| PortableStructurePaths['type.element']
+		| PortableStructurePaths['type.expression']
+		| PortableStructurePaths['type.identifier']
+		| PortableStructurePaths['type.intersection']
+		| PortableStructurePaths['type.literal']
+		| PortableStructurePaths['type.mapped']
+		| PortableStructurePaths['type.primitive']
+		| PortableStructurePaths['type.union'];
+	'type.declaration': 'type.declaration.type_parameter';
+	'type.declaration.type_parameter': 'type.declaration.type_parameter';
+	'type.element': 'type.element.spread' | PortableStructurePaths['type.element.tuple'];
+	'type.element.spread': 'type.element.spread';
+	'type.element.tuple': PortableStructurePaths['type.element.tuple.member'];
+	'type.element.tuple.member': 'type.element.tuple.member' | 'type.element.tuple.member.optional';
+	'type.element.tuple.member.optional': 'type.element.tuple.member.optional';
+	'type.expression':
+		| 'type.expression.conditional'
+		| 'type.expression.instantiation'
+		| 'type.expression.parenthesized'
+		| 'type.expression.subscript'
+		| PortableStructurePaths['type.expression.binary']
+		| PortableStructurePaths['type.expression.call']
+		| PortableStructurePaths['type.expression.collection']
+		| PortableStructurePaths['type.expression.comprehension']
+		| PortableStructurePaths['type.expression.function']
+		| PortableStructurePaths['type.expression.unary'];
+	'type.expression.binary': PortableStructurePaths['type.expression.binary.logical'];
+	'type.expression.binary.logical': 'type.expression.binary.logical.and' | 'type.expression.binary.logical.or';
+	'type.expression.binary.logical.and': 'type.expression.binary.logical.and';
+	'type.expression.binary.logical.or': 'type.expression.binary.logical.or';
+	'type.expression.call': 'type.expression.call.import';
+	'type.expression.call.import': 'type.expression.call.import';
+	'type.expression.collection':
+		| 'type.expression.collection.list'
+		| 'type.expression.collection.object'
+		| 'type.expression.collection.tuple';
+	'type.expression.collection.list': 'type.expression.collection.list';
+	'type.expression.collection.object': 'type.expression.collection.object';
+	'type.expression.collection.tuple': 'type.expression.collection.tuple';
+	'type.expression.comprehension': PortableStructurePaths['type.expression.comprehension.map'];
+	'type.expression.comprehension.map':
+		| 'type.expression.comprehension.map'
+		| PortableStructurePaths['type.expression.comprehension.map.mutable']
+		| PortableStructurePaths['type.expression.comprehension.map.optional']
+		| PortableStructurePaths['type.expression.comprehension.map.readonly']
+		| PortableStructurePaths['type.expression.comprehension.map.required'];
+	'type.expression.comprehension.map.mutable':
+		| 'type.expression.comprehension.map.mutable'
+		| 'type.expression.comprehension.map.mutable.optional'
+		| 'type.expression.comprehension.map.mutable.required';
+	'type.expression.comprehension.map.mutable.optional': 'type.expression.comprehension.map.mutable.optional';
+	'type.expression.comprehension.map.mutable.required': 'type.expression.comprehension.map.mutable.required';
+	'type.expression.comprehension.map.optional':
+		| 'type.expression.comprehension.map.mutable.optional'
+		| 'type.expression.comprehension.map.optional'
+		| 'type.expression.comprehension.map.readonly.optional';
+	'type.expression.comprehension.map.readonly':
+		| 'type.expression.comprehension.map.readonly'
+		| 'type.expression.comprehension.map.readonly.optional'
+		| 'type.expression.comprehension.map.readonly.required';
+	'type.expression.comprehension.map.readonly.optional': 'type.expression.comprehension.map.readonly.optional';
+	'type.expression.comprehension.map.readonly.required': 'type.expression.comprehension.map.readonly.required';
+	'type.expression.comprehension.map.required':
+		| 'type.expression.comprehension.map.mutable.required'
+		| 'type.expression.comprehension.map.readonly.required'
+		| 'type.expression.comprehension.map.required';
+	'type.expression.conditional': 'type.expression.conditional';
+	'type.expression.function': 'type.expression.function' | 'type.expression.function.constructor';
+	'type.expression.function.constructor': 'type.expression.function.constructor';
+	'type.expression.instantiation': 'type.expression.instantiation';
+	'type.expression.parenthesized': 'type.expression.parenthesized';
+	'type.expression.subscript': 'type.expression.subscript';
+	'type.expression.unary':
+		| 'type.expression.unary.keyof'
+		| 'type.expression.unary.readonly'
+		| 'type.expression.unary.typeof'
+		| 'type.expression.unary.unique';
+	'type.expression.unary.keyof': 'type.expression.unary.keyof';
+	'type.expression.unary.readonly': 'type.expression.unary.readonly';
+	'type.expression.unary.typeof': 'type.expression.unary.typeof';
+	'type.expression.unary.unique': 'type.expression.unary.unique';
+	'type.identifier': 'identifier' | 'identifier.qualified' | 'identifier.receiver' | 'identifier.super';
+	'type.intersection': 'type.expression.binary.logical.and';
+	'type.literal':
+		| 'literal.boolean.false'
+		| 'literal.boolean.true'
+		| 'literal.null'
+		| 'literal.null.undefined'
+		| 'literal.number'
+		| 'literal.number.float'
+		| 'literal.number.float.leading_point'
+		| 'literal.number.float.scientific'
+		| 'literal.number.integer'
+		| 'literal.number.integer.big'
+		| 'literal.number.integer.big.binary'
+		| 'literal.number.integer.big.hex'
+		| 'literal.number.integer.big.octal'
+		| 'literal.number.integer.binary'
+		| 'literal.number.integer.hex'
+		| 'literal.number.integer.octal'
+		| 'literal.number.negative'
+		| 'literal.regex'
+		| 'literal.regex.flags'
+		| 'literal.regex.pattern'
+		| 'literal.string'
+		| 'literal.string.escape'
+		| 'literal.string.interpolated'
+		| 'literal.string.text';
+	'type.mapped':
+		| 'type.expression.comprehension.map'
+		| 'type.expression.comprehension.map.mutable'
+		| 'type.expression.comprehension.map.mutable.optional'
+		| 'type.expression.comprehension.map.mutable.required'
+		| 'type.expression.comprehension.map.optional'
+		| 'type.expression.comprehension.map.readonly'
+		| 'type.expression.comprehension.map.readonly.optional'
+		| 'type.expression.comprehension.map.readonly.required'
+		| 'type.expression.comprehension.map.required';
+	'type.predicate': 'type.predicate';
+	'type.primitive':
+		| 'type.primitive'
+		| 'type.primitive.boolean'
+		| 'type.primitive.never'
+		| 'type.primitive.object'
+		| 'type.primitive.string'
+		| 'type.primitive.symbol'
+		| 'type.primitive.unchecked'
+		| 'type.primitive.unknown'
+		| 'type.primitive.void'
+		| PortableStructurePaths['type.primitive.floating']
+		| PortableStructurePaths['type.primitive.integral'];
+	'type.primitive.boolean': 'type.primitive.boolean';
+	'type.primitive.floating': 'type.primitive.floating.float64';
+	'type.primitive.floating.float64': 'type.primitive.floating.float64';
+	'type.primitive.integral': 'type.primitive.integral.big';
+	'type.primitive.integral.big': 'type.primitive.integral.big';
+	'type.primitive.never': 'type.primitive.never';
+	'type.primitive.object': 'type.primitive.object';
+	'type.primitive.string': 'type.primitive.string';
+	'type.primitive.symbol': 'type.primitive.symbol';
+	'type.primitive.unchecked': 'type.primitive.unchecked';
+	'type.primitive.unknown': 'type.primitive.unknown';
+	'type.primitive.void': 'type.primitive.void';
+	'type.receiver': 'type.receiver';
+	'type.template': 'type.template';
+	'type.union': 'type.expression.binary.logical.or';
+}
+
 export interface PortableKindsAt {
 	attribute: { readonly $path: 'attribute' };
 	clause: {

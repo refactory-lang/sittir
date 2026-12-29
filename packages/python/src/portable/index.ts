@@ -1218,6 +1218,773 @@ export interface PortableTexts {
 	'type.union': never;
 }
 
+export interface PortableStructurePaths {
+	argument: 'argument.named';
+	'argument.named': 'argument.named';
+	attribute: 'attribute';
+	clause:
+		| 'clause.catch'
+		| PortableStructurePaths['clause.case']
+		| PortableStructurePaths['clause.comprehension']
+		| PortableStructurePaths['clause.import'];
+	'clause.case': 'clause.case.match';
+	'clause.case.match': 'clause.case.match';
+	'clause.catch': 'clause.catch';
+	'clause.comprehension': 'clause.comprehension.for' | 'clause.comprehension.if';
+	'clause.comprehension.for': 'clause.comprehension.for';
+	'clause.comprehension.if': 'clause.comprehension.if';
+	'clause.import': 'clause.import.relative' | 'clause.import.wildcard';
+	'clause.import.relative': 'clause.import.relative';
+	'clause.import.wildcard': 'clause.import.wildcard';
+	comment: 'comment.line';
+	'comment.line': 'comment.line';
+	declaration:
+		| 'declaration.function'
+		| 'declaration.variable'
+		| PortableStructurePaths['declaration.import']
+		| PortableStructurePaths['declaration.member']
+		| PortableStructurePaths['declaration.parameter']
+		| PortableStructurePaths['declaration.type']
+		| PortableStructurePaths['declaration.type_parameter'];
+	'declaration.constant': 'declaration.constant';
+	'declaration.function': 'declaration.function';
+	'declaration.import': 'declaration.import.namespace' | 'declaration.import.specifier';
+	'declaration.import.namespace': 'declaration.import.namespace';
+	'declaration.import.specifier': 'declaration.import.specifier';
+	'declaration.member':
+		| 'declaration.member.constructor'
+		| PortableStructurePaths['declaration.member.accessor']
+		| PortableStructurePaths['declaration.member.constant']
+		| PortableStructurePaths['declaration.member.method']
+		| PortableStructurePaths['declaration.member.type'];
+	'declaration.member.accessor': 'declaration.member.accessor.getter' | 'declaration.member.accessor.setter';
+	'declaration.member.accessor.getter': 'declaration.member.accessor.getter';
+	'declaration.member.accessor.setter': 'declaration.member.accessor.setter';
+	'declaration.member.constant': 'declaration.constant';
+	'declaration.member.constructor': 'declaration.member.constructor';
+	'declaration.member.method':
+		| 'declaration.member.method'
+		| 'declaration.member.method.special'
+		| PortableStructurePaths['declaration.member.method.class']
+		| PortableStructurePaths['declaration.member.method.private_name']
+		| PortableStructurePaths['declaration.member.method.static'];
+	'declaration.member.method.class': 'declaration.member.method.class' | 'declaration.member.method.class.private_name';
+	'declaration.member.method.class.private_name': 'declaration.member.method.class.private_name';
+	'declaration.member.method.private_name':
+		| 'declaration.member.method.class.private_name'
+		| 'declaration.member.method.private_name'
+		| 'declaration.member.method.static.private_name';
+	'declaration.member.method.special': 'declaration.member.method.special';
+	'declaration.member.method.static':
+		| 'declaration.member.method.static'
+		| 'declaration.member.method.static.private_name';
+	'declaration.member.method.static.private_name': 'declaration.member.method.static.private_name';
+	'declaration.member.type': 'declaration.type.class' | 'declaration.type.type_alias';
+	'declaration.parameter':
+		| 'declaration.parameter'
+		| PortableStructurePaths['declaration.parameter.identifier']
+		| PortableStructurePaths['declaration.parameter.spread'];
+	'declaration.parameter.identifier': 'identifier' | 'identifier.qualified';
+	'declaration.parameter.spread': 'pattern.element.spread' | 'pattern.element.spread.map';
+	'declaration.type': 'declaration.type.class' | 'declaration.type.type_alias';
+	'declaration.type.class': 'declaration.type.class';
+	'declaration.type.type_alias': 'declaration.type.type_alias';
+	'declaration.type_parameter':
+		| 'declaration.type_parameter'
+		| 'declaration.type_parameter.parameters'
+		| 'declaration.type_parameter.variadic';
+	'declaration.type_parameter.parameters': 'declaration.type_parameter.parameters';
+	'declaration.type_parameter.variadic': 'declaration.type_parameter.variadic';
+	'declaration.variable': 'declaration.variable';
+	element:
+		| 'element.pair'
+		| 'element.resource'
+		| PortableStructurePaths['element.comparator']
+		| PortableStructurePaths['element.spread'];
+	'element.comparator':
+		| 'element.comparator'
+		| PortableStructurePaths['element.comparator.comparison']
+		| PortableStructurePaths['element.comparator.identity']
+		| PortableStructurePaths['element.comparator.membership'];
+	'element.comparator.comparison':
+		| 'element.comparator.comparison.equal'
+		| 'element.comparator.comparison.greater'
+		| 'element.comparator.comparison.greater_equal'
+		| 'element.comparator.comparison.less'
+		| 'element.comparator.comparison.less_equal'
+		| PortableStructurePaths['element.comparator.comparison.not_equal'];
+	'element.comparator.comparison.equal': 'element.comparator.comparison.equal';
+	'element.comparator.comparison.greater': 'element.comparator.comparison.greater';
+	'element.comparator.comparison.greater_equal': 'element.comparator.comparison.greater_equal';
+	'element.comparator.comparison.less': 'element.comparator.comparison.less';
+	'element.comparator.comparison.less_equal': 'element.comparator.comparison.less_equal';
+	'element.comparator.comparison.not_equal':
+		| 'element.comparator.comparison.not_equal'
+		| 'element.comparator.comparison.not_equal.legacy';
+	'element.comparator.comparison.not_equal.legacy': 'element.comparator.comparison.not_equal.legacy';
+	'element.comparator.identity': 'element.comparator.identity.is' | 'element.comparator.identity.is_not';
+	'element.comparator.identity.is': 'element.comparator.identity.is';
+	'element.comparator.identity.is_not': 'element.comparator.identity.is_not';
+	'element.comparator.membership': 'element.comparator.membership.in' | 'element.comparator.membership.not_in';
+	'element.comparator.membership.in': 'element.comparator.membership.in';
+	'element.comparator.membership.not_in': 'element.comparator.membership.not_in';
+	'element.pair': 'element.pair';
+	'element.resource': 'element.resource';
+	'element.spread': 'element.spread' | 'element.spread.map' | 'element.spread.parenthesized';
+	'element.spread.map': 'element.spread.map';
+	'element.spread.parenthesized': 'element.spread.parenthesized';
+	expression:
+		| 'expression.await'
+		| 'expression.conditional'
+		| 'expression.lambda'
+		| 'expression.member'
+		| 'expression.parenthesized'
+		| 'expression.slice'
+		| 'expression.subscript'
+		| PortableStructurePaths['expression.assignment']
+		| PortableStructurePaths['expression.binary']
+		| PortableStructurePaths['expression.call']
+		| PortableStructurePaths['expression.collection']
+		| PortableStructurePaths['expression.comprehension']
+		| PortableStructurePaths['expression.identifier']
+		| PortableStructurePaths['expression.interpolation']
+		| PortableStructurePaths['expression.literal']
+		| PortableStructurePaths['expression.unary']
+		| PortableStructurePaths['expression.yield'];
+	'expression.assignment': 'expression.assignment' | PortableStructurePaths['expression.assignment.compound'];
+	'expression.assignment.compound':
+		| 'expression.assignment.compound'
+		| 'expression.assignment.compound.add'
+		| 'expression.assignment.compound.bitwise_and'
+		| 'expression.assignment.compound.bitwise_or'
+		| 'expression.assignment.compound.bitwise_xor'
+		| 'expression.assignment.compound.divide'
+		| 'expression.assignment.compound.exponent'
+		| 'expression.assignment.compound.floor_divide'
+		| 'expression.assignment.compound.matrix_multiply'
+		| 'expression.assignment.compound.modulo'
+		| 'expression.assignment.compound.multiply'
+		| 'expression.assignment.compound.shift_left'
+		| 'expression.assignment.compound.shift_right'
+		| 'expression.assignment.compound.subtract';
+	'expression.assignment.compound.add': 'expression.assignment.compound.add';
+	'expression.assignment.compound.bitwise_and': 'expression.assignment.compound.bitwise_and';
+	'expression.assignment.compound.bitwise_or': 'expression.assignment.compound.bitwise_or';
+	'expression.assignment.compound.bitwise_xor': 'expression.assignment.compound.bitwise_xor';
+	'expression.assignment.compound.divide': 'expression.assignment.compound.divide';
+	'expression.assignment.compound.exponent': 'expression.assignment.compound.exponent';
+	'expression.assignment.compound.floor_divide': 'expression.assignment.compound.floor_divide';
+	'expression.assignment.compound.matrix_multiply': 'expression.assignment.compound.matrix_multiply';
+	'expression.assignment.compound.modulo': 'expression.assignment.compound.modulo';
+	'expression.assignment.compound.multiply': 'expression.assignment.compound.multiply';
+	'expression.assignment.compound.shift_left': 'expression.assignment.compound.shift_left';
+	'expression.assignment.compound.shift_right': 'expression.assignment.compound.shift_right';
+	'expression.assignment.compound.subtract': 'expression.assignment.compound.subtract';
+	'expression.await': 'expression.await';
+	'expression.binary':
+		| 'expression.binary'
+		| 'expression.binary.matrix_multiply'
+		| PortableStructurePaths['expression.binary.arithmetic']
+		| PortableStructurePaths['expression.binary.bitwise']
+		| PortableStructurePaths['expression.binary.comparison']
+		| PortableStructurePaths['expression.binary.identity']
+		| PortableStructurePaths['expression.binary.logical']
+		| PortableStructurePaths['expression.binary.membership']
+		| PortableStructurePaths['expression.binary.shift'];
+	'expression.binary.arithmetic':
+		| 'expression.binary.arithmetic.add'
+		| 'expression.binary.arithmetic.divide'
+		| 'expression.binary.arithmetic.exponent'
+		| 'expression.binary.arithmetic.floor_divide'
+		| 'expression.binary.arithmetic.modulo'
+		| 'expression.binary.arithmetic.multiply'
+		| 'expression.binary.arithmetic.subtract';
+	'expression.binary.arithmetic.add': 'expression.binary.arithmetic.add';
+	'expression.binary.arithmetic.divide': 'expression.binary.arithmetic.divide';
+	'expression.binary.arithmetic.exponent': 'expression.binary.arithmetic.exponent';
+	'expression.binary.arithmetic.floor_divide': 'expression.binary.arithmetic.floor_divide';
+	'expression.binary.arithmetic.modulo': 'expression.binary.arithmetic.modulo';
+	'expression.binary.arithmetic.multiply': 'expression.binary.arithmetic.multiply';
+	'expression.binary.arithmetic.subtract': 'expression.binary.arithmetic.subtract';
+	'expression.binary.bitwise':
+		| 'expression.binary.bitwise.and'
+		| 'expression.binary.bitwise.or'
+		| 'expression.binary.bitwise.xor';
+	'expression.binary.bitwise.and': 'expression.binary.bitwise.and';
+	'expression.binary.bitwise.or': 'expression.binary.bitwise.or';
+	'expression.binary.bitwise.xor': 'expression.binary.bitwise.xor';
+	'expression.binary.comparison':
+		| 'expression.binary.comparison.chain'
+		| 'expression.binary.comparison.equal'
+		| 'expression.binary.comparison.greater'
+		| 'expression.binary.comparison.greater_equal'
+		| 'expression.binary.comparison.less'
+		| 'expression.binary.comparison.less_equal'
+		| PortableStructurePaths['expression.binary.comparison.not_equal'];
+	'expression.binary.comparison.chain': 'expression.binary.comparison.chain';
+	'expression.binary.comparison.equal': 'expression.binary.comparison.equal';
+	'expression.binary.comparison.greater': 'expression.binary.comparison.greater';
+	'expression.binary.comparison.greater_equal': 'expression.binary.comparison.greater_equal';
+	'expression.binary.comparison.less': 'expression.binary.comparison.less';
+	'expression.binary.comparison.less_equal': 'expression.binary.comparison.less_equal';
+	'expression.binary.comparison.not_equal':
+		| 'expression.binary.comparison.not_equal'
+		| 'expression.binary.comparison.not_equal.legacy';
+	'expression.binary.comparison.not_equal.legacy': 'expression.binary.comparison.not_equal.legacy';
+	'expression.binary.identity': 'expression.binary.identity.is' | 'expression.binary.identity.is_not';
+	'expression.binary.identity.is': 'expression.binary.identity.is';
+	'expression.binary.identity.is_not': 'expression.binary.identity.is_not';
+	'expression.binary.logical':
+		| 'expression.binary.logical'
+		| 'expression.binary.logical.and'
+		| 'expression.binary.logical.or';
+	'expression.binary.logical.and': 'expression.binary.logical.and';
+	'expression.binary.logical.or': 'expression.binary.logical.or';
+	'expression.binary.matrix_multiply': 'expression.binary.matrix_multiply';
+	'expression.binary.membership': 'expression.binary.membership.in' | 'expression.binary.membership.not_in';
+	'expression.binary.membership.in': 'expression.binary.membership.in';
+	'expression.binary.membership.not_in': 'expression.binary.membership.not_in';
+	'expression.binary.shift': 'expression.binary.shift.left' | 'expression.binary.shift.right';
+	'expression.binary.shift.left': 'expression.binary.shift.left';
+	'expression.binary.shift.right': 'expression.binary.shift.right';
+	'expression.call': 'expression.call' | 'expression.call.member';
+	'expression.call.member': 'expression.call.member';
+	'expression.collection':
+		| 'expression.collection.list'
+		| 'expression.collection.map'
+		| 'expression.collection.set'
+		| PortableStructurePaths['expression.collection.tuple'];
+	'expression.collection.list': 'expression.collection.list';
+	'expression.collection.map': 'expression.collection.map';
+	'expression.collection.set': 'expression.collection.set';
+	'expression.collection.tuple': 'expression.collection.tuple' | 'expression.collection.tuple.bare';
+	'expression.collection.tuple.bare': 'expression.collection.tuple.bare';
+	'expression.comprehension':
+		| 'expression.comprehension.generator'
+		| 'expression.comprehension.list'
+		| 'expression.comprehension.map'
+		| 'expression.comprehension.set';
+	'expression.comprehension.generator': 'expression.comprehension.generator';
+	'expression.comprehension.list': 'expression.comprehension.list';
+	'expression.comprehension.map': 'expression.comprehension.map';
+	'expression.comprehension.set': 'expression.comprehension.set';
+	'expression.conditional': 'expression.conditional';
+	'expression.identifier': 'identifier' | 'identifier.qualified';
+	'expression.interpolation':
+		| 'expression.interpolation'
+		| 'expression.interpolation.conversion'
+		| 'expression.interpolation.format';
+	'expression.interpolation.conversion': 'expression.interpolation.conversion';
+	'expression.interpolation.format': 'expression.interpolation.format';
+	'expression.lambda': 'expression.lambda';
+	'expression.literal':
+		| 'literal.boolean.false'
+		| 'literal.boolean.true'
+		| 'literal.ellipsis'
+		| 'literal.null'
+		| 'literal.number.float'
+		| 'literal.number.float.leading_point'
+		| 'literal.number.float.scientific'
+		| 'literal.number.integer'
+		| 'literal.number.integer.big'
+		| 'literal.number.integer.big.binary'
+		| 'literal.number.integer.big.hex'
+		| 'literal.number.integer.big.octal'
+		| 'literal.number.integer.binary'
+		| 'literal.number.integer.hex'
+		| 'literal.number.integer.imaginary'
+		| 'literal.number.integer.octal'
+		| 'literal.number.negative'
+		| 'literal.string'
+		| 'literal.string.bytes'
+		| 'literal.string.bytes.multiline'
+		| 'literal.string.bytes.raw'
+		| 'literal.string.bytes.raw.multiline'
+		| 'literal.string.concatenated'
+		| 'literal.string.escape'
+		| 'literal.string.interpolated'
+		| 'literal.string.interpolated.deferred'
+		| 'literal.string.interpolated.deferred.multiline'
+		| 'literal.string.interpolated.deferred.raw'
+		| 'literal.string.interpolated.deferred.raw.multiline'
+		| 'literal.string.interpolated.multiline'
+		| 'literal.string.interpolated.raw'
+		| 'literal.string.interpolated.raw.multiline'
+		| 'literal.string.multiline'
+		| 'literal.string.raw'
+		| 'literal.string.raw.multiline'
+		| 'literal.string.text'
+		| 'literal.string.unicode';
+	'expression.member': 'expression.member';
+	'expression.parenthesized': 'expression.parenthesized';
+	'expression.slice': 'expression.slice';
+	'expression.subscript': 'expression.subscript';
+	'expression.unary':
+		| 'expression.unary'
+		| 'expression.unary.bitwise_not'
+		| 'expression.unary.negation'
+		| 'expression.unary.not'
+		| 'expression.unary.plus';
+	'expression.unary.bitwise_not': 'expression.unary.bitwise_not';
+	'expression.unary.negation': 'expression.unary.negation';
+	'expression.unary.not': 'expression.unary.not';
+	'expression.unary.plus': 'expression.unary.plus';
+	'expression.yield': 'expression.yield' | 'expression.yield.delegate';
+	'expression.yield.delegate': 'expression.yield.delegate';
+	file: 'file';
+	identifier: 'identifier' | 'identifier.qualified';
+	'identifier.qualified': 'identifier.qualified';
+	literal:
+		| 'literal.ellipsis'
+		| 'literal.null'
+		| PortableStructurePaths['literal.boolean']
+		| PortableStructurePaths['literal.number']
+		| PortableStructurePaths['literal.string'];
+	'literal.boolean': 'literal.boolean.false' | 'literal.boolean.true';
+	'literal.boolean.false': 'literal.boolean.false';
+	'literal.boolean.true': 'literal.boolean.true';
+	'literal.ellipsis': 'literal.ellipsis';
+	'literal.null': 'literal.null';
+	'literal.number':
+		| 'literal.number.negative'
+		| PortableStructurePaths['literal.number.float']
+		| PortableStructurePaths['literal.number.integer'];
+	'literal.number.float':
+		| 'literal.number.float'
+		| 'literal.number.float.leading_point'
+		| 'literal.number.float.scientific';
+	'literal.number.float.leading_point': 'literal.number.float.leading_point';
+	'literal.number.float.scientific': 'literal.number.float.scientific';
+	'literal.number.integer':
+		| 'literal.number.integer'
+		| 'literal.number.integer.imaginary'
+		| PortableStructurePaths['literal.number.integer.big']
+		| PortableStructurePaths['literal.number.integer.binary']
+		| PortableStructurePaths['literal.number.integer.hex']
+		| PortableStructurePaths['literal.number.integer.octal'];
+	'literal.number.integer.big':
+		| 'literal.number.integer.big'
+		| 'literal.number.integer.big.binary'
+		| 'literal.number.integer.big.hex'
+		| 'literal.number.integer.big.octal';
+	'literal.number.integer.big.binary': 'literal.number.integer.big.binary';
+	'literal.number.integer.big.hex': 'literal.number.integer.big.hex';
+	'literal.number.integer.big.octal': 'literal.number.integer.big.octal';
+	'literal.number.integer.binary': 'literal.number.integer.big.binary' | 'literal.number.integer.binary';
+	'literal.number.integer.hex': 'literal.number.integer.big.hex' | 'literal.number.integer.hex';
+	'literal.number.integer.imaginary': 'literal.number.integer.imaginary';
+	'literal.number.integer.octal': 'literal.number.integer.big.octal' | 'literal.number.integer.octal';
+	'literal.number.negative': 'literal.number.negative';
+	'literal.string':
+		| 'literal.string'
+		| 'literal.string.concatenated'
+		| 'literal.string.escape'
+		| 'literal.string.text'
+		| 'literal.string.unicode'
+		| PortableStructurePaths['literal.string.bytes']
+		| PortableStructurePaths['literal.string.interpolated']
+		| PortableStructurePaths['literal.string.multiline']
+		| PortableStructurePaths['literal.string.raw'];
+	'literal.string.bytes':
+		| 'literal.string.bytes'
+		| PortableStructurePaths['literal.string.bytes.multiline']
+		| PortableStructurePaths['literal.string.bytes.raw'];
+	'literal.string.bytes.multiline': 'literal.string.bytes.multiline' | 'literal.string.bytes.raw.multiline';
+	'literal.string.bytes.raw': 'literal.string.bytes.raw' | 'literal.string.bytes.raw.multiline';
+	'literal.string.bytes.raw.multiline': 'literal.string.bytes.raw.multiline';
+	'literal.string.concatenated': 'literal.string.concatenated';
+	'literal.string.escape': 'literal.string.escape';
+	'literal.string.interpolated':
+		| 'literal.string.interpolated'
+		| PortableStructurePaths['literal.string.interpolated.deferred']
+		| PortableStructurePaths['literal.string.interpolated.multiline']
+		| PortableStructurePaths['literal.string.interpolated.raw'];
+	'literal.string.interpolated.deferred':
+		| 'literal.string.interpolated.deferred'
+		| PortableStructurePaths['literal.string.interpolated.deferred.multiline']
+		| PortableStructurePaths['literal.string.interpolated.deferred.raw'];
+	'literal.string.interpolated.deferred.multiline':
+		| 'literal.string.interpolated.deferred.multiline'
+		| 'literal.string.interpolated.deferred.raw.multiline';
+	'literal.string.interpolated.deferred.raw':
+		| 'literal.string.interpolated.deferred.raw'
+		| 'literal.string.interpolated.deferred.raw.multiline';
+	'literal.string.interpolated.deferred.raw.multiline': 'literal.string.interpolated.deferred.raw.multiline';
+	'literal.string.interpolated.multiline':
+		| 'literal.string.interpolated.deferred.multiline'
+		| 'literal.string.interpolated.deferred.raw.multiline'
+		| 'literal.string.interpolated.multiline'
+		| 'literal.string.interpolated.raw.multiline';
+	'literal.string.interpolated.raw':
+		| 'literal.string.interpolated.deferred.raw'
+		| 'literal.string.interpolated.raw'
+		| PortableStructurePaths['literal.string.interpolated.raw.multiline'];
+	'literal.string.interpolated.raw.multiline':
+		| 'literal.string.interpolated.deferred.raw.multiline'
+		| 'literal.string.interpolated.raw.multiline';
+	'literal.string.multiline':
+		| 'literal.string.bytes.multiline'
+		| 'literal.string.bytes.raw.multiline'
+		| 'literal.string.interpolated.deferred.multiline'
+		| 'literal.string.interpolated.deferred.raw.multiline'
+		| 'literal.string.interpolated.multiline'
+		| 'literal.string.interpolated.raw.multiline'
+		| 'literal.string.multiline'
+		| 'literal.string.raw.multiline';
+	'literal.string.raw':
+		| 'literal.string.bytes.raw'
+		| 'literal.string.interpolated.deferred.raw'
+		| 'literal.string.interpolated.raw'
+		| 'literal.string.raw'
+		| PortableStructurePaths['literal.string.raw.multiline'];
+	'literal.string.raw.multiline':
+		| 'literal.string.bytes.raw.multiline'
+		| 'literal.string.interpolated.deferred.raw.multiline'
+		| 'literal.string.interpolated.raw.multiline'
+		| 'literal.string.raw.multiline';
+	'literal.string.text': 'literal.string.text';
+	'literal.string.unicode': 'literal.string.unicode';
+	pattern:
+		| 'pattern.wildcard'
+		| PortableStructurePaths['pattern.declaration']
+		| PortableStructurePaths['pattern.element']
+		| PortableStructurePaths['pattern.expression']
+		| PortableStructurePaths['pattern.identifier']
+		| PortableStructurePaths['pattern.literal']
+		| PortableStructurePaths['pattern.or'];
+	'pattern.declaration': 'pattern.declaration.variable';
+	'pattern.declaration.variable': 'pattern.declaration.variable';
+	'pattern.element':
+		| 'pattern.element.pair'
+		| PortableStructurePaths['pattern.element.spread']
+		| PortableStructurePaths['pattern.element.struct'];
+	'pattern.element.pair': 'pattern.element.pair';
+	'pattern.element.spread': 'pattern.element.spread' | 'pattern.element.spread.map';
+	'pattern.element.spread.map': 'pattern.element.spread.map';
+	'pattern.element.struct': 'pattern.element.struct.field';
+	'pattern.element.struct.field': 'pattern.element.struct.field';
+	'pattern.expression':
+		| 'pattern.expression.parenthesized'
+		| PortableStructurePaths['pattern.expression.binary']
+		| PortableStructurePaths['pattern.expression.call']
+		| PortableStructurePaths['pattern.expression.collection'];
+	'pattern.expression.binary':
+		| PortableStructurePaths['pattern.expression.binary.arithmetic']
+		| PortableStructurePaths['pattern.expression.binary.logical'];
+	'pattern.expression.binary.arithmetic':
+		| 'pattern.expression.binary.arithmetic'
+		| 'pattern.expression.binary.arithmetic.add'
+		| 'pattern.expression.binary.arithmetic.subtract';
+	'pattern.expression.binary.arithmetic.add': 'pattern.expression.binary.arithmetic.add';
+	'pattern.expression.binary.arithmetic.subtract': 'pattern.expression.binary.arithmetic.subtract';
+	'pattern.expression.binary.logical': 'pattern.expression.binary.logical.or';
+	'pattern.expression.binary.logical.or': 'pattern.expression.binary.logical.or';
+	'pattern.expression.call': 'pattern.expression.call.construct';
+	'pattern.expression.call.construct': 'pattern.expression.call.construct';
+	'pattern.expression.collection':
+		| 'pattern.expression.collection.list'
+		| 'pattern.expression.collection.map'
+		| PortableStructurePaths['pattern.expression.collection.tuple'];
+	'pattern.expression.collection.list': 'pattern.expression.collection.list';
+	'pattern.expression.collection.map': 'pattern.expression.collection.map';
+	'pattern.expression.collection.tuple':
+		| 'pattern.expression.collection.tuple'
+		| 'pattern.expression.collection.tuple.bare';
+	'pattern.expression.collection.tuple.bare': 'pattern.expression.collection.tuple.bare';
+	'pattern.expression.parenthesized': 'pattern.expression.parenthesized';
+	'pattern.identifier': 'identifier' | 'identifier.qualified';
+	'pattern.literal':
+		| 'literal.boolean.false'
+		| 'literal.boolean.true'
+		| 'literal.ellipsis'
+		| 'literal.null'
+		| 'literal.number.float'
+		| 'literal.number.float.leading_point'
+		| 'literal.number.float.scientific'
+		| 'literal.number.integer'
+		| 'literal.number.integer.big'
+		| 'literal.number.integer.big.binary'
+		| 'literal.number.integer.big.hex'
+		| 'literal.number.integer.big.octal'
+		| 'literal.number.integer.binary'
+		| 'literal.number.integer.hex'
+		| 'literal.number.integer.imaginary'
+		| 'literal.number.integer.octal'
+		| 'literal.number.negative'
+		| 'literal.string'
+		| 'literal.string.bytes'
+		| 'literal.string.bytes.multiline'
+		| 'literal.string.bytes.raw'
+		| 'literal.string.bytes.raw.multiline'
+		| 'literal.string.concatenated'
+		| 'literal.string.escape'
+		| 'literal.string.interpolated'
+		| 'literal.string.interpolated.deferred'
+		| 'literal.string.interpolated.deferred.multiline'
+		| 'literal.string.interpolated.deferred.raw'
+		| 'literal.string.interpolated.deferred.raw.multiline'
+		| 'literal.string.interpolated.multiline'
+		| 'literal.string.interpolated.raw'
+		| 'literal.string.interpolated.raw.multiline'
+		| 'literal.string.multiline'
+		| 'literal.string.raw'
+		| 'literal.string.raw.multiline'
+		| 'literal.string.text'
+		| 'literal.string.unicode';
+	'pattern.or': 'pattern.expression.binary.logical.or';
+	'pattern.wildcard': 'pattern.wildcard';
+	statement:
+		| 'statement.assert'
+		| 'statement.block'
+		| 'statement.break'
+		| 'statement.continue'
+		| 'statement.delete'
+		| 'statement.empty'
+		| 'statement.exec'
+		| 'statement.global'
+		| 'statement.if'
+		| 'statement.match'
+		| 'statement.nonlocal'
+		| 'statement.print'
+		| 'statement.resource'
+		| 'statement.return'
+		| 'statement.throw'
+		| 'statement.try'
+		| PortableStructurePaths['statement.declaration']
+		| PortableStructurePaths['statement.expression']
+		| PortableStructurePaths['statement.import']
+		| PortableStructurePaths['statement.loop'];
+	'statement.assert': 'statement.assert';
+	'statement.block': 'statement.block';
+	'statement.break': 'statement.break';
+	'statement.continue': 'statement.continue';
+	'statement.declaration':
+		| 'declaration.constant'
+		| 'declaration.function'
+		| 'declaration.import.namespace'
+		| 'declaration.import.specifier'
+		| 'declaration.member.accessor.getter'
+		| 'declaration.member.accessor.setter'
+		| 'declaration.member.constructor'
+		| 'declaration.member.method'
+		| 'declaration.member.method.class'
+		| 'declaration.member.method.class.private_name'
+		| 'declaration.member.method.private_name'
+		| 'declaration.member.method.special'
+		| 'declaration.member.method.static'
+		| 'declaration.member.method.static.private_name'
+		| 'declaration.parameter'
+		| 'declaration.type.class'
+		| 'declaration.type.type_alias'
+		| 'declaration.type_parameter'
+		| 'declaration.type_parameter.parameters'
+		| 'declaration.type_parameter.variadic'
+		| 'declaration.variable'
+		| 'identifier'
+		| 'identifier.qualified'
+		| 'pattern.element.spread'
+		| 'pattern.element.spread.map';
+	'statement.delete': 'statement.delete';
+	'statement.empty': 'statement.empty';
+	'statement.exec': 'statement.exec';
+	'statement.expression':
+		| 'expression.assignment'
+		| 'expression.assignment.compound'
+		| 'expression.assignment.compound.add'
+		| 'expression.assignment.compound.bitwise_and'
+		| 'expression.assignment.compound.bitwise_or'
+		| 'expression.assignment.compound.bitwise_xor'
+		| 'expression.assignment.compound.divide'
+		| 'expression.assignment.compound.exponent'
+		| 'expression.assignment.compound.floor_divide'
+		| 'expression.assignment.compound.matrix_multiply'
+		| 'expression.assignment.compound.modulo'
+		| 'expression.assignment.compound.multiply'
+		| 'expression.assignment.compound.shift_left'
+		| 'expression.assignment.compound.shift_right'
+		| 'expression.assignment.compound.subtract'
+		| 'expression.await'
+		| 'expression.binary'
+		| 'expression.binary.arithmetic.add'
+		| 'expression.binary.arithmetic.divide'
+		| 'expression.binary.arithmetic.exponent'
+		| 'expression.binary.arithmetic.floor_divide'
+		| 'expression.binary.arithmetic.modulo'
+		| 'expression.binary.arithmetic.multiply'
+		| 'expression.binary.arithmetic.subtract'
+		| 'expression.binary.bitwise.and'
+		| 'expression.binary.bitwise.or'
+		| 'expression.binary.bitwise.xor'
+		| 'expression.binary.comparison.chain'
+		| 'expression.binary.comparison.equal'
+		| 'expression.binary.comparison.greater'
+		| 'expression.binary.comparison.greater_equal'
+		| 'expression.binary.comparison.less'
+		| 'expression.binary.comparison.less_equal'
+		| 'expression.binary.comparison.not_equal'
+		| 'expression.binary.comparison.not_equal.legacy'
+		| 'expression.binary.identity.is'
+		| 'expression.binary.identity.is_not'
+		| 'expression.binary.logical'
+		| 'expression.binary.logical.and'
+		| 'expression.binary.logical.or'
+		| 'expression.binary.matrix_multiply'
+		| 'expression.binary.membership.in'
+		| 'expression.binary.membership.not_in'
+		| 'expression.binary.shift.left'
+		| 'expression.binary.shift.right'
+		| 'expression.call'
+		| 'expression.call.member'
+		| 'expression.collection.list'
+		| 'expression.collection.map'
+		| 'expression.collection.set'
+		| 'expression.collection.tuple'
+		| 'expression.collection.tuple.bare'
+		| 'expression.comprehension.generator'
+		| 'expression.comprehension.list'
+		| 'expression.comprehension.map'
+		| 'expression.comprehension.set'
+		| 'expression.conditional'
+		| 'expression.interpolation'
+		| 'expression.interpolation.conversion'
+		| 'expression.interpolation.format'
+		| 'expression.lambda'
+		| 'expression.member'
+		| 'expression.parenthesized'
+		| 'expression.slice'
+		| 'expression.subscript'
+		| 'expression.unary'
+		| 'expression.unary.bitwise_not'
+		| 'expression.unary.negation'
+		| 'expression.unary.not'
+		| 'expression.unary.plus'
+		| 'expression.yield'
+		| 'expression.yield.delegate'
+		| 'identifier'
+		| 'identifier.qualified'
+		| 'literal.boolean.false'
+		| 'literal.boolean.true'
+		| 'literal.ellipsis'
+		| 'literal.null'
+		| 'literal.number.float'
+		| 'literal.number.float.leading_point'
+		| 'literal.number.float.scientific'
+		| 'literal.number.integer'
+		| 'literal.number.integer.big'
+		| 'literal.number.integer.big.binary'
+		| 'literal.number.integer.big.hex'
+		| 'literal.number.integer.big.octal'
+		| 'literal.number.integer.binary'
+		| 'literal.number.integer.hex'
+		| 'literal.number.integer.imaginary'
+		| 'literal.number.integer.octal'
+		| 'literal.number.negative'
+		| 'literal.string'
+		| 'literal.string.bytes'
+		| 'literal.string.bytes.multiline'
+		| 'literal.string.bytes.raw'
+		| 'literal.string.bytes.raw.multiline'
+		| 'literal.string.concatenated'
+		| 'literal.string.escape'
+		| 'literal.string.interpolated'
+		| 'literal.string.interpolated.deferred'
+		| 'literal.string.interpolated.deferred.multiline'
+		| 'literal.string.interpolated.deferred.raw'
+		| 'literal.string.interpolated.deferred.raw.multiline'
+		| 'literal.string.interpolated.multiline'
+		| 'literal.string.interpolated.raw'
+		| 'literal.string.interpolated.raw.multiline'
+		| 'literal.string.multiline'
+		| 'literal.string.raw'
+		| 'literal.string.raw.multiline'
+		| 'literal.string.text'
+		| 'literal.string.unicode';
+	'statement.global': 'statement.global';
+	'statement.if': 'statement.if';
+	'statement.import': 'statement.import' | 'statement.import.from' | 'statement.import.future';
+	'statement.import.from': 'statement.import.from';
+	'statement.import.future': 'statement.import.future';
+	'statement.loop': 'statement.loop.for_each' | 'statement.loop.while';
+	'statement.loop.for_each': 'statement.loop.for_each';
+	'statement.loop.while': 'statement.loop.while';
+	'statement.match': 'statement.match';
+	'statement.nonlocal': 'statement.nonlocal';
+	'statement.print': 'statement.print';
+	'statement.resource': 'statement.resource';
+	'statement.return': 'statement.return';
+	'statement.throw': 'statement.throw';
+	'statement.try': 'statement.try';
+	type:
+		| 'type.constrained'
+		| PortableStructurePaths['type.element']
+		| PortableStructurePaths['type.expression']
+		| PortableStructurePaths['type.identifier']
+		| PortableStructurePaths['type.literal']
+		| PortableStructurePaths['type.primitive']
+		| PortableStructurePaths['type.union'];
+	'type.constrained': 'type.constrained';
+	'type.element': 'type.element.spread';
+	'type.element.spread': 'type.element.spread';
+	'type.expression':
+		| PortableStructurePaths['type.expression.binary']
+		| PortableStructurePaths['type.expression.instantiation'];
+	'type.expression.binary': PortableStructurePaths['type.expression.binary.logical'];
+	'type.expression.binary.logical': 'type.expression.binary.logical.or';
+	'type.expression.binary.logical.or': 'type.expression.binary.logical.or';
+	'type.expression.instantiation': 'type.expression.instantiation' | 'type.expression.instantiation.nullable';
+	'type.expression.instantiation.nullable': 'type.expression.instantiation.nullable';
+	'type.identifier': 'identifier' | 'identifier.qualified';
+	'type.literal':
+		| 'literal.boolean.false'
+		| 'literal.boolean.true'
+		| 'literal.ellipsis'
+		| 'literal.null'
+		| 'literal.number.float'
+		| 'literal.number.float.leading_point'
+		| 'literal.number.float.scientific'
+		| 'literal.number.integer'
+		| 'literal.number.integer.big'
+		| 'literal.number.integer.big.binary'
+		| 'literal.number.integer.big.hex'
+		| 'literal.number.integer.big.octal'
+		| 'literal.number.integer.binary'
+		| 'literal.number.integer.hex'
+		| 'literal.number.integer.imaginary'
+		| 'literal.number.integer.octal'
+		| 'literal.number.negative'
+		| 'literal.string'
+		| 'literal.string.bytes'
+		| 'literal.string.bytes.multiline'
+		| 'literal.string.bytes.raw'
+		| 'literal.string.bytes.raw.multiline'
+		| 'literal.string.concatenated'
+		| 'literal.string.escape'
+		| 'literal.string.interpolated'
+		| 'literal.string.interpolated.deferred'
+		| 'literal.string.interpolated.deferred.multiline'
+		| 'literal.string.interpolated.deferred.raw'
+		| 'literal.string.interpolated.deferred.raw.multiline'
+		| 'literal.string.interpolated.multiline'
+		| 'literal.string.interpolated.raw'
+		| 'literal.string.interpolated.raw.multiline'
+		| 'literal.string.multiline'
+		| 'literal.string.raw'
+		| 'literal.string.raw.multiline'
+		| 'literal.string.text'
+		| 'literal.string.unicode';
+	'type.primitive':
+		| 'type.primitive.boolean'
+		| 'type.primitive.integral'
+		| 'type.primitive.string'
+		| PortableStructurePaths['type.primitive.floating'];
+	'type.primitive.boolean': 'type.primitive.boolean';
+	'type.primitive.floating': 'type.primitive.floating.float64';
+	'type.primitive.floating.float64': 'type.primitive.floating.float64';
+	'type.primitive.integral': 'type.primitive.integral';
+	'type.primitive.string': 'type.primitive.string';
+	'type.union': 'type.expression.binary.logical.or';
+}
+
 export interface PortableKindsAt {
 	argument: { readonly $path: 'argument'; readonly named: PortableKindsAt['argument.named'] };
 	'argument.named': { readonly $path: 'argument.named' };

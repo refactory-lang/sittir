@@ -15,20 +15,41 @@ export type PortableNamespace<Path extends string = string> = { readonly $namesp
  * a plain `number` is still admitted by the type, since a numeric enum accepts one.
  * @typeParam Text - The fixed texts of the tokens read at or under the path. Where there are any, a string is admitted and holds when
  * it is the text of one of those tokens.
- * @param value - A node of the language, parsed or built, a kind id of the language, or a token's text. A node no engine of the
- * language stamped is not admitted.
+ * @typeParam Path - The `$path`s of the structures the guard holds for. Where there are any, a structure is admitted, and any string,
+ * since a structure's slot may hold a bare text.
+ * @param value - A node of the language, parsed or built, a kind id of the language, a token's text, or a structure. A node no
+ * engine of the language stamped is not admitted.
  */
 export type PortableGuard<
 	Ids extends number,
 	Node extends { readonly $type: number } = { readonly $type: number },
 	Kind extends number = never,
-	Text extends string = never
-> = <T extends Node | Kind | ([Text] extends [never] ? never : string)>(
+	Text extends string = never,
+	Path extends string = never
+> = <T extends Node | Kind | ([Path] extends [never] ? never : PortableKind | string) | ([Text] extends [never] ? never : string)>(
 	value: T
-) => value is T extends string ? T & Text : T extends number ? T & Ids : T & { readonly $type: Ids };
+) => value is T extends string ? T & Text : T extends number ? T & Ids : T extends PortableKind ? Extract<T, PortableKind<Path>> : T & { readonly $type: Ids };
 
-/** What a bound grammar adds for the portable engine: its grammar map, which types a parse's projection, its vocabulary namespaces of kind ids and of guards, and its build functions. */
-export interface PortableSurface {
+/**
+ * The guards of a language's portable surface: at each path of `Is`, the language's guard, which also takes a structure and narrows it to
+ * the `$path`s of `Paths` the guard holds for. It is computed where it is read, so a program that never looks at a surface's `is` pays
+ * nothing for it.
+ *
+ * @typeParam Is - The language's guards, whose segments are the paths.
+ * @typeParam Ids - Per path, the grammar kinds read at or under it.
+ * @typeParam Texts - Per path, the fixed texts of the tokens read at or under it.
+ * @typeParam Paths - Per path, the `$path`s of the structures its guard holds for.
+ * @typeParam Node - The grammar's node union.
+ * @typeParam Kind - The grammar's kind-id enum.
+ */
+export type PortableSurfaceGuards<Is, Ids, Texts, Paths, Node extends { readonly $type: number }, Kind extends number, At extends string = ''> = (At extends keyof Ids & keyof Texts & keyof Paths
+	? PortableGuard<Ids[At] & number, Node, Kind, Texts[At] & string, Paths[At] & string>
+	: unknown) & {
+	readonly [K in keyof Is & string]: PortableSurfaceGuards<Is[K], Ids, Texts, Paths, Node, Kind, At extends '' ? K : `${At}.${K}`>;
+};
+
+/** A language's portable types: its grammar map, which types a parse's projection, its vocabulary namespaces of kind ids and of guards, and its build functions. */
+export interface PortableTypes {
 	readonly map: GrammarMap;
 	readonly kinds: object;
 	readonly is: object;
@@ -50,8 +71,10 @@ export type PortableCarry =
 /** Hears of each node a projection keeps, with the reason. */
 export type PortableCarried = (node: { readonly $type: number }, carry: PortableCarry) => void;
 
-/** Loads a bound grammar's generated portable modules: its build functions by vocabulary path, and its projection. */
+/** Loads a bound grammar's generated portable modules: its build functions by vocabulary path, its projection, and its guards' tests of structures. */
 export interface PortableModules {
 	readonly build: () => Promise<object>;
 	readonly project: () => Promise<(node: { readonly $type: number } | number, carried?: PortableCarried) => unknown>;
+	/** Wraps the language's guards so that each also holds for the structures read as its path. */
+	readonly structures: () => Promise<(guards: any) => object>;
 }

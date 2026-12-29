@@ -206,9 +206,21 @@ The `namespaces` section of `node-model-portable.json5`. Per depth (`NamespaceLe
 
 ### `packages/codegen/src/emitters/overlays/portable/namespaces.ts::NamespaceNode`
 
-One level of the portable namespace tree: its dotted path, the kinds whose readings carry every fact it names, and its child levels by segment.
+One level of the portable namespace tree: its dotted path, the kinds whose readings carry every fact it names, those readings themselves (`reads`, the `$path`s a structure can carry that its guard holds for), and its child levels by segment.
 
 Its `targets` are what the aliases at or beneath it reach in this language.
+
+### `packages/codegen/src/emitters/overlays/portable/namespaces.ts::Reads`
+
+A path and the `$path`s its guard holds for.
+
+### `packages/codegen/src/emitters/overlays/portable/namespaces.ts::ComposedReads`
+
+A path's `$path`s as a test writes them: `own`, listed, and `of`, the paths under it whose tests it calls.
+
+### `packages/codegen/src/emitters/overlays/portable/namespaces.ts::composedReads`
+
+How a path's guard tests a `$path`, or nothing where it holds only the path itself. A child whose every `$path` the path also holds is tested by calling it, so only what no child covers is listed. A child that holds a `$path` the parent doesn't is left out of the calls, since calling it would widen the parent. The structures module and the `PortableStructurePaths` types are both written from it.
 
 ### `packages/codegen/src/emitters/overlays/portable/namespaces.ts::MutableNode`
 

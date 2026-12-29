@@ -16,6 +16,7 @@ export interface GrammarMap {
 }
 
 export interface Contract<F extends object> extends GrammarMap {
+	readonly composed: true;
 	readonly features: F;
 	readonly overrides: {};
 	readonly inputs: { readonly [P in keyof TextPaths['texts'] | TextValued<Contract<F>>]: string };
@@ -85,10 +86,37 @@ export type Valued<G extends GrammarMap, D> = D extends { readonly $path: infer 
 
 export type OnlyText<G extends GrammarMap, P> = P extends keyof G['onlyTexts'] ? G['onlyTexts'][P] : never;
 
-type Held<G extends GrammarMap, D> = {} extends G['nodes'] ? D : D extends { readonly $path: infer P } ? (P extends keyof G['nodes'] ? D : never) : D;
+export interface Outside<N extends string> {
+	readonly $path: `${N}.${string}`;
+	readonly $outside: never;
+}
+
+type Held<G extends GrammarMap, D> = D extends { readonly $missing: unknown }
+	? HeldMissing<G, D>
+	: D extends { readonly $path: infer P }
+		? HeldAt<G, P, D>
+		: D;
+
+type HeldMissing<G extends GrammarMap, D> = G extends { readonly composed: true } ? never : {} extends G['nodes'] ? D : never;
+
+type HeldAt<G extends GrammarMap, P, D> =
+	| (G extends { readonly composed: true }
+			? P extends keyof Paths<G>
+				? Paths<G>[P] extends { readonly $missing: unknown }
+					? Outsides[NamespaceOf<P> & keyof Outsides]
+					: D
+				: D
+			: {} extends G['nodes']
+				? D
+				: P extends keyof G['nodes']
+					? D
+					: never)
+	| (D extends { readonly $value: string } ? TextInput<G, P> : never);
+
+type Outsides = { readonly [N in NamespaceOf<keyof Paths<GrammarMap>>]: Outside<N> };
 
 export type Slot<G extends GrammarMap, P extends string, M extends string, D> =
-	OverrideAt<G, P, M> extends [infer O] ? O : NamedModifiers<G, Held<G, D>> | NodeArm<G, P, M, D> | Valued<G, D>;
+	OverrideAt<G, P, M> extends [infer O] ? O : NamedModifiers<G, Held<G, D>> | NodeArm<G, P, M, D>;
 
 export type Text<G extends GrammarMap, P extends string> = OverrideAt<G, P, '$text'> extends [infer O] ? O : string;
 

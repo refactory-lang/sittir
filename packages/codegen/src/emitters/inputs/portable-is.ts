@@ -8,6 +8,7 @@ export interface GuardedKind {
 export interface GuardedPath {
 	readonly path: string;
 	readonly namespace: boolean;
+	readonly structure?: { readonly own: readonly string[]; readonly of: readonly string[] };
 	readonly kinds: readonly number[];
 	readonly tested: readonly GuardedKind[];
 	readonly test?: string;

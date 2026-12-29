@@ -265,7 +265,7 @@ The admission census (`tool portable-admission`) owns both counts. It already re
 
 ### Task 7: Standard packages and `PortableEngine<C>`
 
-**Status:** partly done: the c-like and object-oriented packages landed in #1158; PortableEngine<C> is not started. `PortableEngine<C>` is the type of the generated portable engine (`build`, `parse`, `project`, `render`, `kinds`, `is`) over a composition, per the [portable API spec, section 6](../specs/2026-12-25-portable-api-design.md#6-the-types): one type, shared with the single-grammar engine.
+**Status:** done: the c-like and object-oriented packages landed in #1158, and `WithFeatures<C>` (`build`, `parse`, `project`, `render`, `kinds`, `is` over a composition, per the [portable API spec, section 6](../specs/2026-12-25-portable-api-design.md#6-the-types)) is reached by `withFeatures` on a language's `PortableSurface`.
 
 **Files:**
 - Create: the approved packages, each a feature folder under `packages/types/src/vocabulary/features/` with no content of its own
@@ -275,17 +275,17 @@ The admission census (`tool portable-admission`) owns both counts. It already re
 **Interfaces:**
 - Produces: `WithFeatures<C>`, the portable surface over `Contract<C>`, reached by `engine.withFeatures<C>()` (the user, 2026-12-28; the [spec, section 6](../specs/2026-12-25-portable-api-design.md#6-the-types) has the rule). Plain assignment doesn't hold in either direction, by measurement on all five languages, so the earlier sentence that an engine is assignable exactly when its features include `C` is withdrawn. Where this task says `PortableEngine<C>`, read `WithFeatures<C>`.
 - Outside the composition, a value reads as its nearest ancestor inside it (the `SubKindOf` rule), else as its namespace's opaque member.
-- The level unions (`V.X.Any`) gate here, where `C` is concrete: the generic vocabulary can't gate them, since a plain kind doesn't relate to a deferred feature conditional and parent and child interfaces stop fitting. A contract never reads content outside its composition as a lacked kind.
+- A contract's slots drop the kinds it lacks, and the level unions (`V.X.Any`) don't: the generic vocabulary can't gate them, since a plain kind doesn't relate to a deferred feature conditional and parent and child interfaces stop fitting. A contract never reads content outside its composition as a lacked kind.
 
-- [ ] **Step 1: The failing tests:**
-  - under `Contract<PythonFeatures>`, `Declaration.Any` doesn't admit `Struct`, and a struct read from a grammar that has Structs reads as its nearest ancestor in the composition or as the namespace's opaque member;
-  - the python engine is assignable to `PortableEngine` (the core);
-  - the rust engine isn't assignable to a package containing a feature rust lacks;
+- [x] **Step 1: The failing tests:**
+  - under a contract without Structs, no slot holds a struct and a struct read from a grammar that has Structs keeps its path, typed by its namespace's open path;
+  - `python.withFeatures` gives the surface of a composition python has;
+  - `withFeatures` refuses a composition with a feature the language lacks;
   - under `WithFeatures<C>`, a python-only subkind keeps its true path, typed by its namespace's open path, and narrows through `engine.is`;
   - an opaque read value passes through a build input.
-- [ ] **Step 2: Run them.** They fail.
-- [ ] **Step 3: Implement it, then run** the type tests and the workspace type-check.
-- [ ] **Step 4: Commit.**
+- [x] **Step 2: Run them.** They fail.
+- [x] **Step 3: Implement it, then run** the type tests and the workspace type-check.
+- [x] **Step 4: Commit.**
 
 ### Task 8: Language features, generated and shipped with the grammar
 

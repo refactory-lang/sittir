@@ -44,7 +44,7 @@ export function portableReadTable({ root, namespaces, aliases, routes, readTest,
 		}
 	return {
 		paths: Object.fromEntries(
-			descendants(root).map(({ path, kinds, targets }) => [path, { ids: idsOf(kinds), ...(namespaces.has(path) || aliasPaths.has(path) ? { namespace: true as const } : {}), ...(targets.length === 0 ? {} : { targets }) }])
+			descendants(root).map(({ path, kinds, reads, targets }) => [path, { ids: idsOf(kinds), reads, ...(namespaces.has(path) || aliasPaths.has(path) ? { namespace: true as const } : {}), ...(targets.length === 0 ? {} : { targets }) }])
 		),
 		entries: Object.fromEntries([...tableReadEntries(routes.readEntries, factOf, idOf)].map(([id, read]) => [id, distinctReadEntries(read).map(entryOf)])),
 		facts: Object.fromEntries([...facts].map(([id, stated]) => [id, [...stated.values()]])),

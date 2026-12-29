@@ -123,6 +123,8 @@ The augmentation.
 - **Levels:** every level gets `type Any<G>`, the union of its arms.
 - **Facts a path keeps:** each value is declared in its namespace (`AccessLevel.Public<G, K>`), and each path a fact gives as an interface that extends `gate.RefinedBy` with the kind that takes the value and the value.
 - **Paths:** `Paths<G>` holds each kind at its path, gated on all of its `gates` (`gate.In<G, features.A & features.B, V.Q<G>>`).
+- **Flags:** `FeatureOf` maps each feature's flag to its marker, so a contract written as flags is completed to the features those markers extend.
+- **The contract tree:** `PathTree<G, M>` nests every vocabulary path, alias paths included, by segment: its build function, its guard or its kind, as `M` says. A guard's `$path` is open under the kind of the path, and of what its aliases reach (`portableKindOfPath`), because a value outside the contract can hold more facts than the contract names; its members leave out the ones `unfit-restated.json` lists for any kind the guard holds for.
 
 Entries are grouped by the module of their top-level namespace and nested into namespace blocks by `nest`. The imports name only what the file uses.
 

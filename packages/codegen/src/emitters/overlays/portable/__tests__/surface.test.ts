@@ -71,6 +71,8 @@ describe('emitPortableSurface', () => {
 			'\t"expression.call": PortableGuard<PortableIds["expression.call"], TestNode, TSKindId, PortableTexts["expression.call"]> & { readonly "nested": PortableIsAt["expression.call.nested"] };'
 		);
 		expect(text).toContain('export interface PortableIs { readonly "expression": PortableIsAt["expression"] }');
+		expect(text).toContain('\t"expression.call": "expression.call" | "expression.call.nested";');
+		expect(text).toContain('\t"expression": PortableStructurePaths["expression.assignment"] | PortableStructurePaths["expression.binary"] | PortableStructurePaths["expression.call"];');
 		expect(text).toContain("import type { TestNode } from '../types.js';");
 	});
 

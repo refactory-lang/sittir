@@ -12,6 +12,7 @@ import { resolvedModelNodes } from '../bindings/input.ts';
 import type { PathsEmitInput, PortableReadInput, ProjectionEmitInput } from './inputs/portable-project.ts';
 import type { PortableIsEmitInput } from './inputs/portable-is.ts';
 import type { PortableQueryEmitInput } from './inputs/portable-query.ts';
+import type { PortableStructuresEmitInput } from './inputs/portable-structures.ts';
 import { claimedTextsOf, guardedPathsOf, textKindsOf } from './overlays/portable/guarded-paths.ts';
 import { idPathOf } from './overlays/portable/id-paths.ts';
 
@@ -122,6 +123,7 @@ const GUARD_VALUES_MODULE = '@sittir/common/portable/guards';
 export interface PortableModuleInputs {
 	readonly paths: PathsEmitInput;
 	readonly is: PortableIsEmitInput;
+	readonly structures: PortableStructuresEmitInput;
 	readonly query: PortableQueryEmitInput;
 	readonly project: ProjectionEmitInput;
 }
@@ -146,6 +148,7 @@ export const portableModuleInputsOf = async (grammar: string, outDir: string, si
 	return {
 		paths: { ...slots, imports: { values: GUARD_VALUES_MODULE }, fixedText, entries },
 		is: { imports: { values: GUARD_VALUES_MODULE, paths: imports.paths }, paths, texts: textKindsOf(read) },
+		structures: { imports: { values: GUARD_VALUES_MODULE }, paths },
 		query: { imports: { is: imports.is, types: '@sittir/types' }, paths, modifiers: read.modifiers, slotModifiers: read.slotModifiers },
 		project: { ...facts, ...slots, imports: { values: VALUES_MODULE, natives: imports.natives, paths: imports.paths }, fixedText, entries, idPaths, ...tableInput(read, querySlots, build), grammar }
 	};
