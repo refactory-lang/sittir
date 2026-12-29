@@ -61,7 +61,7 @@ Rules:
 - **A union of kinds** has the slots that all of them have.
 - **Built and changed code can be searched too,** in both storages, with the same views, conditions and order of hits (the user, 2026-12-28). A built node, the copy that `$with` returns, a tree after `$update` and every part of them offer `$query()`. How it is done is in [section 9](#code-that-was-built-or-changed). *Not built. Today only code that was read can be searched, and one edit takes `$query` from every node of its tree.*
 - **By type,** every built node with slots has `$query`, as a read one does, and its views hold built nodes. The empty form of a kind has the views of the full kind, so an empty block can still stand wherever a block can. *Not built.*
-- **A draft can be searched too** (*proposed, not ruled, not built*). `draft.$query()` searches the draft as it stands when the loop begins, with the writes made so far. A hit is the part of the draft that stands there, so the loop can change it. What the loop writes adds no hit and takes none away, as in [section 8](#8-edits-in-a-loop):
+- **A draft that is part of a tree can be searched too** (the user, 2026-12-29: "after a draft is part of a tree, yes"; *that it reads as follows is being confirmed. Not built*). It is the draft that `$update` or `$withEdits` hands its function, and every part of it. A part made by the function's builders can be searched once it is put into that draft, and not while it stands alone. `draft.$query()` searches the draft as it stands when the loop begins, with the writes made so far. A hit is the part of the draft that stands there, so the loop can change it. What the loop writes adds no hit and takes none away, as in [section 8](#8-edits-in-a-loop):
 
   ```ts
   fn.$update(draft => {
