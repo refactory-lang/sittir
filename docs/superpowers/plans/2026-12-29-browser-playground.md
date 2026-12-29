@@ -4,6 +4,8 @@
 
 **Designs** — [Browser engine](../specs/2026-12-29-browser-engine-design.md), [playground](../specs/2026-12-29-playground-design.md), [feature lowerings](../specs/2026-12-29-feature-lowerings-design.md), [translation](../specs/2026-12-29-portable-translation-design.md). Keep the existing project codemod plan separate. Record the executor, tested revisions, failures and measured outputs on each implementation change.
 
+The HTML prototype is frozen. Do not extend its mock parsers. Remove one-off scripts once the fixtures move into the engine tests. Move any lasting developer command into `packages/tools`.
+
 ## 1. Establish the reference and choose the host boundary
 
 **Status** — Native witnesses and current browser import failures reproduced. Proposed packaging remains open.
@@ -15,9 +17,10 @@
 
 ## 2. Link and execute one real grammar
 
-**Status** — Open. A parser-only module cannot pass.
+**Status** — The WASI experiment runs. Production selection and release tests remain open.
 
-- [ ] Make one throwaway TypeScript wrapper with the pinned Rust toolchain and C compiler. Gate native-only build steps in the native crate emitter. Link the existing engine rlib, core and generated TypeScript crate with N-API off. Exercise the scanner and allocator. Capture exact commands, undefined symbols, memory imports, startup behavior and raw and compressed size.
+- [x] Link a static `wasm32-wasip1` engine with generated readers, printers, C scanners and existing N-API bindings through emnapi. Exercise all eight grammar crates, both storages and the six available portable surfaces. Check the native export inventory and compare two worker lifecycles.
+- [ ] Compare a wrapper without N-API, the C sysroots and host imports before production packaging. Record asset sizes, copies and lifetime behavior.
 - [ ] Compare the two C/Rust target choices in the engine design. Require a worker to instantiate and dispose the artifact twice. Prove a generated read, a portable selector, one `$update`, a render and reparse of the same input as the native fixture. Check Unicode spans and malformed input. Publish measurements before deciding on module layout.
 - [ ] Implement the object and arena paths with allocation and release tests. Grow memory between reads, recycle an allocation, reject a stale or foreign reference, cancel deep nesting and prove the next request succeeds. Keep storage capability explicit while either is incomplete.
 
@@ -31,7 +34,7 @@
 
 ## 4. Generate target checks and lower features
 
-**Status** — Open. Can start against the native engine independently of Wasm.
+**Status** — Shared TypeScript runs on both hosts for one selected object. Use the TypeScript-to-Rust guard experiment as a differential test only. The general dispatcher remains open.
 
 - [ ] Derive callable destination checks and optional occurrence/slot reporting from the same grammar bindings and builder alternatives. Validate feature dependencies and reject cycles or ambiguities during generation. Hold acceptance against strict builders, including absent defaults and explicit nonempty values.
 - [ ] Implement the narrow object-literals to map-literals rule in shared transforms. Preserve origin, effects and comments. Prove shorthand expansion, literal keys and identity of the value. Refuse spreads, prototype-dependent behavior, missing policy, required slots and unsupported optional chains. Show the same mechanism on an older target feature set.

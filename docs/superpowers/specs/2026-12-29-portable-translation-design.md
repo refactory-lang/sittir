@@ -1,6 +1,10 @@
 # Translating between portable surfaces
 
+Tracked in [Sittir issue 1658](https://github.com/refactory-lang/sittir/issues/1658).
+
 **Status** — Proposed. Builds on [portable structures](2026-12-25-portable-api-design.md), the separate [feature lowering rules](2026-12-29-feature-lowerings-design.md) and the [project contract](2026-12-25-projects-design.md). This is the translation work reserved by the projects design. Rename, inline and extract retain their own plan.
+
+The first result is a partial preview. Missing portable comment support blocks any claim of lossless translation for affected input. Project facts block declaration correspondence and fresh names. Follow [TextRef ownership](2026-12-16-textref-rendered-text-design.md) across engines. Transfer plain projected values and source routes between workers. A rule can succeed for a selected object while its parent call still has an unsupported slot.
 
 ## Decided for the playground
 

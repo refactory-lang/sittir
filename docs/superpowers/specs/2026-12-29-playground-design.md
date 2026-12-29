@@ -1,5 +1,7 @@
 # A whole-file playground for Sittir
 
+Tracked in [Sittir issue 1854](https://github.com/refactory-lang/sittir/issues/1854).
+
 **Status** — Proposed. [Reference prototype and probes](../probes/2026-12-29-browser-playground/README.md) · [Browser engine](2026-12-29-browser-engine-design.md) · [Implementation plan](../plans/2026-12-29-browser-playground.md)
 
 ## Interaction contract
@@ -31,13 +33,13 @@ Here Extract exports a query inventory. Extracting a function, migration and ref
 
 ## Inferring a query
 
-Use one internal description of the selected pattern to run the preview and emit code. Replay generated examples against the real engine in tests. A playground preference is not a new public query operator. Use the [query contract](2026-12-25-queries-design.md) and spellings available on the selected version. A recorded condition and a JavaScript filter must be distinguished in the output.
+Use one internal description of the selected pattern to run the preview and emit code. Replay generated examples against the real engine in tests. A playground preference is not a new public query operator. Use the [query contract](2026-12-25-queries-design.md) and spellings available on the selected version. On the tested revision `where` records conditions and `filter` runs JavaScript. The query design moves recorded conditions to `filter`. Its replacement name for JavaScript predicates remains open. Emit only verbs supported by the selected version.
 
 Start with the chosen positive occurrence. Preserve kind, slot placement, cardinality, modifiers and selected values. Show any suggested generalization explicitly. Align additional positives by kind and slot. The most specific shared shape keeps equal constraints and widens a differing leaf to its common admitted kind. Widen a differing child to a slot alternative only if every positive still matches. A spread or named argument is not automatically a positional expression. Reject an ambiguous alignment or ask the user to select corresponding sites. For repeated values, compare occurrence roles rather than extrapolating equality from one spelling.
 
 Apply negative examples after each widening. If an unwanted backup receiver now matches, retain the receiver condition or show the contradictory examples. Never silently invent a condition on a filename, line number or sample-specific literal. Keep synonym reads, subtree text, symbol identity and feature lowerings distinct. If no recorded condition captures a required check, emit a visible getter filter or decline the recipe.
 
-This selection finds the initial TypeScript examples on the checked API. The native probe checks the guard and both selectors. The Python argument-count discrepancy is recorded separately there.
+This selection finds the initial TypeScript examples on the checked API. The [original native probe](../probes/2026-12-29-browser-playground/native.mjs) executes both selectors, the recorded conjunction through argument count and the first-hit draft edit below. The last identifier filter is checked separately in the native and worker comparisons. Pattern inference and replay of arbitrary examples remain proposed. The Python argument-count discrepancy is recorded separately there.
 
 ```ts
 const hits = root.$query().$descendants

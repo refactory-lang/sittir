@@ -1,5 +1,7 @@
 # The Sittir engine in a browser worker
 
+Tracked in [Sittir issue 1076](https://github.com/refactory-lang/sittir/issues/1076).
+
 **Status** — Proposal and feasibility tests only. Preserve the ordering in the [native packaging design](2026-10-23-engine-dylib-migration-design.md). The shared library already exists. Settle the outstanding engine ownership and packaging boundary before committing a production Wasm interface. The [playground](2026-12-29-playground-design.md) is its first consumer. The [plan](../plans/2026-12-29-browser-playground.md) separates experiments from shipping decisions.
 
 ## What exists
@@ -42,7 +44,9 @@ Use `LanguageHooks` and `NativeLanguageEngine` in `packages/types/src/engine-api
 
 `rust/crates/sittir-engine` provides an rlib alongside its native dylib. `sittir-core` has optional `napi-bindings` and `arena` features. Each grammar crate builds an rlib with defaults disabled. Those are starting points for a compile test, not proof that a Wasm target links. Generated build scripts currently invoke `napi_build::setup`. Gate host-only setup, shared library export logic and native link flags in their sources. Keep the existing Tree-sitter runtime. This proposal does not reopen the [held Rust runtime replacement](2026-12-10-tree-sitter-rust-port-design.md).
 
-The first link test should use the pinned Rust toolchain, a small wrapper crate and one grammar with default features off. Prefer a static Wasm link including the generated parser C, external scanner, matching Tree-sitter runtime, core and generated reader and printer. Do not link the existing relocatable parser again into that artifact. Verify the C sysroot, allocation hooks, scanner imports, integer widths, alignment and symbol names with an actual link and worker instantiation. Exercise both storage features. Record the exact failure before changing a generator.
+Start with the same bindings used on Bun. Statically link the generated parser and scanner, Tree-sitter, engine, core, generated reader and printer in a single-threaded `wasm32-wasip1` module per grammar. Keep N-API enabled using emnapi. Verify the allocator, export set, generated hash, record ABI and storage behavior. A static link needs no library search path or loaded image path. The generator's 64-bit boxing estimate can overestimate wasm32 sizes. Keep the ceiling on unboxed payloads on every target and check the exact size and need to box on the modeled 64-bit layout.
+
+Compare a narrower adapter with N-API disabled separately. Record the alternatives and measurements before changing production crate generation. Treat wasm64 as a separate build requiring a compatible Rust target, C sysroot, Node-API bridge and a measured memory need. Memory64 browser support alone is insufficient.
 
 Test a matching Rust and C `wasm32-wasip1` build with an explicit, minimal host import list and compare the browser-oriented `wasm32-unknown-unknown` route with a compatible C library. The [Rust target notes for WASI](https://doc.rust-lang.org/rustc/platform-support/wasm32-wasip1.html) and [the bare target](https://doc.rust-lang.org/rustc/platform-support/wasm32-unknown-unknown.html) explain the different host assumptions. Require no ambient filesystem or network access. Pick the smaller support burden that passes the full suite. A bare `cargo build`, a successful `cargo check` or compiling just the parser is insufficient.
 
@@ -59,6 +63,8 @@ Review native stack growth in `rust/crates/sittir-core/src/stack.rs`, recursive 
 Keep native packaging intact. The native design shares runtime state between addons. A browser artifact with separate instances must reject foreign values even if both issue the same numeric identifier. Do not settle the published artifact layout until the comparison is recorded and reviewed.
 
 ## Memory and ownership
+
+Follow the [TextRef lifetime rules](2026-12-16-textref-rendered-text-design.md), including the pending arena release protocol. The adapter must retain the owner of a live typed array and preserve its data across memory growth. A detached view or unsynchronized copy cannot back a mutable arena. Check actual reads and edits as well as successful instantiation.
 
 An engine is pinned to a worker and instance. Assign an opaque owner and generation to its handles. Live roots and built values follow the engine's real lifetime rules. Reject stale handles, double ownership, cross-engine admission and use after disposal before dereferencing. A restart invalidates the prior generation. Never expose addresses as persistent IDs.
 

@@ -1,5 +1,7 @@
 # Lowering a portable feature
 
+Tracked in [Sittir issue 1855](https://github.com/refactory-lang/sittir/issues/1855).
+
 **Status** — Proposed. The [portable API](2026-12-25-portable-api-design.md) already projects and builds a language's structures. This document proposes how to rewrite one unsupported construct. [Translation](2026-12-29-portable-translation-design.md) decides whether a whole input can be delivered. The [projects design](2026-12-25-projects-design.md) owns resolution, names, edits and publication.
 
 ## One rule for a feature
@@ -8,11 +10,17 @@ A lowering produces portable structures which use fewer or different features. T
 
 The source feature owns the rewrite. For example, the object-literals feature knows what it means to turn data properties into map entries. The target map-literals feature says which entries it can build. The binding that flattens a wrapper, the generator that chooses a spelling, and the predicate that reads a projected name continue to do those jobs. None is a semantic rewrite.
 
-Keep the vocabulary declarations free of runtime dependencies. Author executable rules in the shared transforms implementation, indexed by the existing feature identities, with fixtures beside them. Generate their registration and input checks from those identities. Reject a misspelled path, absent slot, undeclared feature dependency, ambiguous dispatch or invalid result shape when generating. Ordinary parsing, building and querying pay no cost to load the rules.
+Keep the vocabulary declarations free of runtime dependencies. Use shared TypeScript for the executable rules. The proposed home is a separate entry point under `packages/common/src/transforms/`, keyed by existing feature identities, subject to vocabulary and package review. A feature owns the semantics. Its declaration folder gains no runtime imports. Generate a switch and direct calls with input checks. No runtime rule registry is needed. Reject a misspelled path, absent slot, undeclared feature dependency, ambiguous dispatch or invalid result shape when generating. Ordinary parsing, building and querying pay no cost to load the rules.
+
+### Using Sittir on the rules themselves
+
+Node, Bun and the browser worker can run the same TypeScript. Native execution is optional. First test a pure function that decides whether an object property may become a map entry given explicit plain-data, ordering and key facts. Project its TypeScript with the generated bindings, translate Boolean types and supported expressions, build and reparse Rust, compile it and compare every input with the source function. Reject unrecognized paths and slots. This tests the guard only. The dispatcher, property construction, comments and diagnostic routes remain TypeScript. Consider generated Rust for larger rules only after measuring a benefit and checking result, refusal and origin parity. Never compile user input as part of the playground.
+
+In this proposal an obligation is a source path or slot to account for. Its disposition is the resulting path, explicit omission or warning. Evidence means the binding, feature or project fact justifying that choice. A witness is a test input. An occurrence route identifies one placement by parent, slot and list index. A feature rank is an order used to stop repeated rewrites. A partial preview is incomplete output with warnings. A contract here means the selected features and their slot constraints.
 
 ## Generated facts
 
-Use the same resolved grammar bindings and build alternatives that produce `packages/<lang>/src/portable/{project,build,map,is,paths,query}.ts`. Generate a callable check for each build alternative, sharing the builder's decision logic. A runtime inspector can request a description of the selected alternative and the reason others fail. Keep this side output optional. Do not ship `.sittir` or inspect TypeScript declarations at runtime.
+Use the same resolved grammar bindings and build alternatives that produce `packages/<lang>/src/portable/{project,build,map,is,paths,query}.ts`. Start by exposing structured refusals from the generated strict builder, with path, slot and reason. For all-failure reporting, generate one decision function per alternative used by both checking and building. Fail generation on disagreement. The extra byte cost is unmeasured. One projector should optionally report source routes and spans. A runtime inspector can request a description of the selected alternative and the reason others fail. Keep this side output optional. Do not ship `.sittir` or inspect TypeScript declarations at runtime.
 
 For each alternative, check the path in its parent slot, form, required and forbidden child paths, singular and list cardinality, order, holes, concrete vocabulary values, modifiers, options, feature prerequisites and defaults. Include what a grammar can read but cannot build. Respect distinctions between an absent slot, an empty list, an explicitly supplied sentinel and a present value. Recognize inherited fields using their winning binding. A projected field may read the same slot as another field. Visit the canonical storage occurrence once and expose the aliases as reads.
 
@@ -30,9 +38,9 @@ A rule declares the input feature, path or slot, the reason direct construction 
 
 ## Worked cases
 
-### A field with no target slot
+### A missing destination slot is a binding question
 
-The generated TypeScript read of `client.fetch(url)` includes `typeArguments: []`. The Python call builder rejects the field, even empty. The source binding must establish that this is the materialized default for an absent syntactic list. Only a rule with that evidence can omit it. Record its route and disposition. A nonempty `client.fetch<T>(url)` or a comment owned by that list prevents the omission. Apply the same test to empty parameter attributes. Never delete arbitrary empty arrays.
+The TypeScript read of `client.fetch(url)` includes `typeArguments: []`. Python refuses the field, even empty. Preserve the direct API's list behavior. Until the build policy is settled, report the refused slot. Do not introduce a lowering to delete it. A proposed generated build check may accept the empty list only where grammar facts establish that no participating grammar distinguishes that empty part from absence. A nonempty list, comments, or a meaningful explicit empty spelling require separate treatment. This proposal changes acceptance and needs a ruling before implementation. Keep the negative case `client.fetch<T>(url)`.
 
 ### Object-literals to map-literals
 
