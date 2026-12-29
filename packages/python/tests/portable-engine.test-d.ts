@@ -57,6 +57,16 @@ describe('the portable surface', async () => {
 		void test;
 	});
 
+	it('narrows a structure whose $path is open, rather than ruling the true branch out', () => {
+		const test = (value: { readonly $path: `declaration.${string}` }) => {
+			if (engine.is.declaration.type(value)) {
+				expectTypeOf(value).not.toBeNever();
+				expectTypeOf(value.$path).toExtend<`declaration.${string}`>();
+			}
+		};
+		void test;
+	});
+
 	it("is the engine the language's own createEngine makes", async () => {
 		expectTypeOf(await python.createEngine({ api: 'portable' })).toEqualTypeOf<typeof engine>();
 		expectTypeOf(await python.createEngine({ api: 'strict' })).toEqualTypeOf<typeof strict>();
