@@ -48,7 +48,6 @@ const WHOLE: readonly Whole[] = [
 	{ grammar: 'rust', source: 'fn f() { a..b; }', kind: 'RangeExpressionBounded', builder: 'rangeExpressionBounded', form: 'inclusive', config: "{ start: 'a', end: 'b' }" },
 	{ grammar: 'typescript', source: 'a.b;', kind: 'MemberExpression', builder: 'memberExpression', form: 'optional', config: "{ object: 'a', property: 'b' }" },
 	{ grammar: 'java', source: 'class A { Object a = this::x; }', kind: 'MethodReference', builder: 'methodReference', form: 'super', config: "{ method: 'x' }" },
-	{ grammar: 'csharp', source: 'interface I<V> {}', kind: 'TypeParameter', builder: 'typeParameter', form: 'in', config: "{ name: 'T' }" },
 	{ grammar: 'regex', source: '(?<a>b)', kind: 'NamedCapturingGroup', builder: 'namedCapturingGroup', form: 'lparenQmarkPLt', config: "{ groupName: 'a', pattern: build.term('b') }" },
 	{ grammar: 'scm', source: '(a)', kind: 'NamedNodePlain', builder: 'namedNodePlain', form: 'underscore', config: "{}" }
 ];

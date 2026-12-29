@@ -1,5 +1,5 @@
 import type { AnyUntypedNode, EmptyForm, GrammarTypeMap } from '@sittir/types';
-import { describeValue, isNode as isAnyNode, isNodeValue, isNodeWhere, nodeText } from './utils.ts';
+import { describeValue, isNode as isAnyNode, isNodeValue, isNodeWhere } from './utils.ts';
 import { draftInScope } from './draft.ts';
 import { sidesOf, slotOf } from './node-data.ts';
 import { checkedKindId } from './kind-id.ts';
@@ -107,29 +107,6 @@ export function coerceBooleanKeywordStorage(value: unknown): boolean {
 	if (value === undefined || value === null || value === false) return false;
 	if (Array.isArray(value)) return value.length > 0;
 	return true;
-}
-
-export function coerceBitflagStorage(value: unknown, texts: readonly string[]): number | undefined {
-	if (value === undefined || value === null || value === false) return undefined;
-	if (typeof value === 'number') return value === 0 ? undefined : value;
-	if (Array.isArray(value)) {
-		let acc = 0;
-		for (const item of value) {
-			const bits = coerceBitflagStorage(item, texts) ?? 0;
-			acc |= bits;
-		}
-		return acc === 0 ? undefined : acc;
-	}
-	const text = extractNodeText(value);
-	if (text === undefined) return undefined;
-	const index = texts.indexOf(text);
-	if (index < 0) return undefined;
-	return 1 << index;
-}
-
-function extractNodeText(value: unknown): string | undefined {
-	if (typeof value === 'string') return value;
-	return nodeText(value);
 }
 
 export function delegate<F extends (...args: never[]) => unknown>(builder: F): NoInfer<F> {

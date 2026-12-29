@@ -9,8 +9,6 @@ import { AssembledKeyword, AssembledPattern, AssembledEnum } from '../../compile
 import {
 	keywordPresenceKind,
 	keywordPresenceValue,
-	keywordPresenceValues,
-	keywordPresenceIsNonEmptyRepeat
 } from '../../compiler/model/field-storage.ts';
 
 // ---------------------------------------------------------------------------
@@ -113,27 +111,6 @@ describe('keywordPresenceKind', () => {
 		});
 	});
 
-	describe('bitflag classification', () => {
-		it("repeat1(choice('a','b')) → 'bitflag'", () => {
-			const f = makeField([terminal('a', 'nonEmptyArray'), terminal('b', 'nonEmptyArray')]);
-			expect(keywordPresenceKind(f, makeNodeMap([]))).toBe('bitflag');
-		});
-
-		it("repeat(enum('a','b','c')) → 'bitflag'", () => {
-			const f = makeField([terminal('a', 'array'), terminal('b', 'array'), terminal('c', 'array')]);
-			expect(keywordPresenceKind(f, makeNodeMap([]))).toBe('bitflag');
-		});
-
-		it("repeat1(SYMBOL(_kw_a) | SYMBOL(_kw_b)) → 'bitflag'", () => {
-			const f = makeField([ref('_kw_a', 'nonEmptyArray'), ref('_kw_b', 'nonEmptyArray')]);
-			const nm = makeNodeMap([
-				['_kw_a', withGeneratedIdTablesNode((kindEntries) => makeKeyword('_kw_a', 'a', kindEntries))],
-				['_kw_b', withGeneratedIdTablesNode((kindEntries) => makeKeyword('_kw_b', 'b', kindEntries))]
-			]);
-			expect(keywordPresenceKind(f, nm)).toBe('bitflag');
-		});
-	});
-
 	describe('null classification', () => {
 		it("optional(enum-of-2('pub','priv')) → null (literal-union, not keyword-presence)", () => {
 			// Single optional entry pointing at an enum with 2+ values —
@@ -158,6 +135,11 @@ describe('keywordPresenceKind', () => {
 
 		it('single required literal → null (not optional, not repeat)', () => {
 			const f = makeField([terminal('break', 'single')]);
+			expect(keywordPresenceKind(f, makeNodeMap([]))).toBeNull();
+		});
+
+		it('several repeated literals → null (a list of kind ids, which keeps their order)', () => {
+			const f = makeField([terminal('a', 'nonEmptyArray'), terminal('b', 'nonEmptyArray')]);
 			expect(keywordPresenceKind(f, makeNodeMap([]))).toBeNull();
 		});
 
@@ -189,55 +171,8 @@ describe('keywordPresenceValue', () => {
 		expect(keywordPresenceValue(f, makeNodeMap([]))).toBe('.');
 	});
 
-	it('returns undefined for bitflag fields', () => {
+	it('returns undefined for a list of several keywords', () => {
 		const f = makeField([terminal('a', 'array'), terminal('b', 'array')]);
 		expect(keywordPresenceValue(f, makeNodeMap([]))).toBeUndefined();
-	});
-});
-
-// ---------------------------------------------------------------------------
-// keywordPresenceValues
-// ---------------------------------------------------------------------------
-
-describe('keywordPresenceValues', () => {
-	it('returns the ordered-unique literal set for a bitflag', () => {
-		const f = makeField([
-			terminal('async', 'nonEmptyArray'),
-			terminal('unsafe', 'nonEmptyArray'),
-			terminal('const', 'nonEmptyArray')
-		]);
-		expect(keywordPresenceValues(f, makeNodeMap([]))).toEqual(['async', 'unsafe', 'const']);
-	});
-
-	it('returns [] for boolean fields', () => {
-		const f = makeField([terminal('mut', 'optional')]);
-		expect(keywordPresenceValues(f, makeNodeMap([]))).toEqual([]);
-	});
-
-	it('dedupes repeated literals', () => {
-		const f = makeField([terminal('a', 'array'), terminal('b', 'array'), terminal('a', 'array')]);
-		// 'a' + 'b' distinct → bitflag; value list has 'a','b' in insertion order
-		expect(keywordPresenceValues(f, makeNodeMap([]))).toEqual(['a', 'b']);
-	});
-});
-
-// ---------------------------------------------------------------------------
-// keywordPresenceIsNonEmptyRepeat
-// ---------------------------------------------------------------------------
-
-describe('keywordPresenceIsNonEmptyRepeat', () => {
-	it('returns true when every entry is nonEmptyArray', () => {
-		const f = makeField([terminal('a', 'nonEmptyArray'), terminal('b', 'nonEmptyArray')]);
-		expect(keywordPresenceIsNonEmptyRepeat(f)).toBe(true);
-	});
-
-	it('returns false when any entry is array (zero-allowed)', () => {
-		const f = makeField([terminal('a', 'nonEmptyArray'), terminal('b', 'array')]);
-		expect(keywordPresenceIsNonEmptyRepeat(f)).toBe(false);
-	});
-
-	it('returns false for optional boolean field', () => {
-		const f = makeField([terminal('mut', 'optional')]);
-		expect(keywordPresenceIsNonEmptyRepeat(f)).toBe(false);
 	});
 });

@@ -6444,8 +6444,9 @@ The literal text a grammar-JSON rule node stands for: a bare `STRING`, an unname
 ```text
 /**
  * One pass over the grammar-JSON rule tree, collecting every `STRING`
- * value, every named-ALIAS target name, and every unnamed-ALIAS-of-a-SYMBOL
- * pair (the literal-rule chain `findEntryForLiteralText` falls back to).
+ * value, every named-ALIAS target name, every unnamed-ALIAS-of-a-SYMBOL
+ * pair (the literal-rule chain `findEntryForLiteralText` falls back to), and
+ * every symbol shown any other way, which is then no literal rule.
  * Recurses into arrays and every object value uniformly, since a rule tree
  * has no fixed shape by node type.
  */
@@ -6588,7 +6589,7 @@ Each row's parser metadata carries the symbol's `lexicalRank` from `collectLexic
 
 ### `packages/codegen/src/dsl/symbol-table.ts::collectGrammarFacts`
 
-Ground truth for a symbol's literal text and alias status, read once from the compiled grammar.json rather than re-derived per symbol: `aliasTargets` maps every named `ALIAS` target to the set of literals aliased to it (a `STRING` content, seen through `token`/`prec` wrappers — see `aliasedLiteral`; a symbol-content alias contributes the name with no literal), and `literalRules` records the named rules that are themselves nothing but a literal — a bare STRING body or an unnamed ALIAS body, keyed by rule name. Whether a given rule IS the alias source is decided later, at the symbol, by comparing the parser's own display name against the rule name derived from the C symbol (see `resolveSymbolTextFacts`) — never by re-walking the grammar tree.
+Ground truth for a symbol's literal text and alias status, read once from the compiled grammar.json rather than re-derived per symbol: `aliasTargets` maps every named `ALIAS` target to the set of literals aliased to it (a `STRING` content, seen through `token`/`prec` wrappers — see `aliasedLiteral`; a symbol-content alias contributes the name with no literal), and `literalRules` records the named rules that are themselves nothing but a literal — a bare STRING body, an unnamed ALIAS body, or a rule every place shows through an unnamed alias, keyed by rule name. A rule that another place shows under a name, its own or a named alias's, is no literal, whatever text the unnamed alias gives it: C#'s raw string quotes are one token shown as `"` in a regular string and as `interpolation_quote` in a raw one. Whether a given rule IS the alias source is decided later, at the symbol, by comparing the parser's own display name against the rule name derived from the C symbol (see `resolveSymbolTextFacts`) — never by re-walking the grammar tree.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::resolveSymbolTextFacts`
 

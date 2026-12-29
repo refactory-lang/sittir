@@ -396,7 +396,9 @@ fn a_comment_inside_a_node_that_has_no_slot_for_it_renders_as_its_source_in_both
     for source in ["( ; c\n _)\n", "[ ; c\n]\n"] {
         renders_alike_and_as_its_source("scm", &scm, source);
     }
-    for source in ["m!( /* c */ $);\n", "m!($ /* c */);\n"] {
+    let csharp = Renders { grammar: sittir_csharp::CsharpGrammar, options: sittir_csharp::render::options::defaults, native: sittir_csharp::render::render_node_parts };
+    renders_alike_and_as_its_source("csharp", &csharp, "class A<T> where T : class /* c */ ? { }\n");
+    for source in ["m!( /* c */ $);\n", "m!($ /* c */);\n", "extern \"C\" { fn f(mut /* c */ ...); }\n"] {
         renders_alike_and_as_its_source("rust", &rust(), source);
     }
 }

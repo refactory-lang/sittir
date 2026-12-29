@@ -50,6 +50,7 @@ const DIFFERENTIALS: readonly Differential[] = [
 			'var f = (a, b) => a;', 'var (a, b) = c;', '(a, b) = c;', 'var f = (int a, int b) => a;',
 			'var t = (a, b);', '(int a, var b) = c;'
 		].map(inMethod),
+		reshapes: [{ kind: 'argument', in: 'tuple_expression', by: 'argument' }],
 		corrected: [
 			{
 				text: inMethod('if (x is (a, b)) {}'),
@@ -57,11 +58,9 @@ const DIFFERENTIALS: readonly Differential[] = [
 					'only ours reads constant_pattern in subpattern at 31-32',
 					'only ours reads constant_pattern in subpattern at 34-35',
 					'only ours reads positional_pattern_clause in recursive_pattern at 30-36',
-					'only ours reads recursive_pattern in is_pattern_expression at 30-36',
+					'only ours reads recursive_pattern in is_expression at 30-36',
 					'only ours reads subpattern in positional_pattern_clause at 31-32',
 					'only ours reads subpattern in positional_pattern_clause at 34-35',
-					'only upstream reads argument in tuple_expression at 31-32',
-					'only upstream reads argument in tuple_expression at 34-35',
 					'only upstream reads constant_pattern in is_pattern_expression at 30-36',
 					'only upstream reads tuple_expression in constant_pattern at 30-36'
 				],
@@ -76,8 +75,6 @@ const DIFFERENTIALS: readonly Differential[] = [
 					'only ours reads recursive_pattern in switch_section_case at 39-45',
 					'only ours reads subpattern in positional_pattern_clause at 40-41',
 					'only ours reads subpattern in positional_pattern_clause at 43-44',
-					'only upstream reads argument in tuple_expression at 40-41',
-					'only upstream reads argument in tuple_expression at 43-44',
 					'only upstream reads constant_pattern in switch_section at 39-45',
 					'only upstream reads tuple_expression in constant_pattern at 39-45'
 				],
@@ -92,8 +89,6 @@ const DIFFERENTIALS: readonly Differential[] = [
 					'only ours reads recursive_pattern in switch_expression_arm at 40-46',
 					'only ours reads subpattern in positional_pattern_clause at 41-42',
 					'only ours reads subpattern in positional_pattern_clause at 44-45',
-					'only upstream reads argument in tuple_expression at 41-42',
-					'only upstream reads argument in tuple_expression at 44-45',
 					'only upstream reads constant_pattern in switch_expression_arm at 40-46',
 					'only upstream reads tuple_expression in constant_pattern at 40-46'
 				],
@@ -105,6 +100,7 @@ const DIFFERENTIALS: readonly Differential[] = [
 		grammar: 'csharp',
 		conflict: ['tuple_pattern', '_simple_name'],
 		reads: ['if (x is (int a, int b)) {}', 'var f = (A a, B b) => a;', 'var f = (a) => a;', 'var t = (A, B);'].map(inMethod),
+		reshapes: [{ kind: 'argument', in: 'tuple_expression', by: 'argument' }],
 		corrected: [
 			{
 				text: inMethod('if (x is (A, B)) {}'),
@@ -112,11 +108,9 @@ const DIFFERENTIALS: readonly Differential[] = [
 					'only ours reads constant_pattern in subpattern at 31-32',
 					'only ours reads constant_pattern in subpattern at 34-35',
 					'only ours reads positional_pattern_clause in recursive_pattern at 30-36',
-					'only ours reads recursive_pattern in is_pattern_expression at 30-36',
+					'only ours reads recursive_pattern in is_expression at 30-36',
 					'only ours reads subpattern in positional_pattern_clause at 31-32',
 					'only ours reads subpattern in positional_pattern_clause at 34-35',
-					'only upstream reads argument in tuple_expression at 31-32',
-					'only upstream reads argument in tuple_expression at 34-35',
 					'only upstream reads constant_pattern in is_pattern_expression at 30-36',
 					'only upstream reads tuple_expression in constant_pattern at 30-36'
 				],
@@ -157,8 +151,8 @@ const DIFFERENTIALS: readonly Differential[] = [
 			{
 				text: inMethod('if (x is var (a, b)) {}'),
 				differs: [
-					'only ours reads declaration_pattern in is_pattern_expression at 30-40',
-					'only ours reads is_pattern_expression in if_statement at 25-40',
+					'only ours reads declaration_pattern in is_expression at 30-40',
+					'only ours reads is_expression in if_statement at 25-40',
 					'only ours reads parenthesized_variable_designation in declaration_pattern at 34-40',
 					'only upstream reads argument in argument_list at 35-36',
 					'only upstream reads argument in argument_list at 38-39',
@@ -222,7 +216,8 @@ const DIFFERENTIALS: readonly Differential[] = [
 	{
 		grammar: 'csharp',
 		conflict: ['_expression_statement_expression', 'constant_pattern'],
-		reads: ['a++;', 'await a;', 'a = b;', 'F(a);', 'var y = x is F;', 'var y = x is nameof(a);', 'var y = x is a.b;'].map(inMethod)
+		reads: ['a++;', 'await a;', 'a = b;', 'F(a);', 'var y = x is F;', 'var y = x is nameof(a);', 'var y = x is a.b;'].map(inMethod),
+		reshapes: [{ kind: 'argument', in: 'argument_list', by: 'argument' }]
 	},
 	{
 		grammar: 'csharp',
@@ -232,12 +227,10 @@ const DIFFERENTIALS: readonly Differential[] = [
 			{
 				text: inMethod('if (x is A && y) {}'),
 				differs: [
-					'only ours reads binary_expression in if_statement at 25-36',
-					'only ours reads constant_pattern in is_pattern_expression at 30-31',
-					'only ours reads is_pattern_expression in binary_expression at 25-31',
+					'only ours reads constant_pattern in is_expression at 30-31',
+					'only ours reads is_expression in binary_expression at 25-31',
 					'only upstream reads binary_expression in constant_pattern at 30-36',
-					'only upstream reads constant_pattern in is_pattern_expression at 30-36',
-					'only upstream reads is_pattern_expression in if_statement at 25-36'
+					'only upstream reads constant_pattern in is_pattern_expression at 30-36'
 				],
 				by: 'constant_pattern'
 			}
@@ -251,12 +244,10 @@ const DIFFERENTIALS: readonly Differential[] = [
 			{
 				text: inMethod('if (x is A.B && y) {}'),
 				differs: [
-					'only ours reads binary_expression in if_statement at 25-38',
-					'only ours reads constant_pattern in is_pattern_expression at 30-33',
-					'only ours reads is_pattern_expression in binary_expression at 25-33',
+					'only ours reads constant_pattern in is_expression at 30-33',
+					'only ours reads is_expression in binary_expression at 25-33',
 					'only upstream reads binary_expression in constant_pattern at 30-38',
-					'only upstream reads constant_pattern in is_pattern_expression at 30-38',
-					'only upstream reads is_pattern_expression in if_statement at 25-38'
+					'only upstream reads constant_pattern in is_pattern_expression at 30-38'
 				],
 				by: 'constant_pattern'
 			}
@@ -284,6 +275,7 @@ const DIFFERENTIALS: readonly Differential[] = [
 		reads: [
 			'int[] a = [..b];', 'int[] a = [1, ..b.c, ..f()];', 'int[] a = [..a..b];', 'int[] a = [x..y];', 'int[] a = [..];', 'var r = ..b;', 'var q = x[..b];'
 		].map(inMethod),
+		reshapes: [{ kind: 'argument', in: 'bracketed_argument_list', by: 'argument' }],
 		corrected: [
 			{
 				text: inMethod('int[] a = [..a ?? b];'),
@@ -313,13 +305,14 @@ const DIFFERENTIALS: readonly Differential[] = [
 		grammar: 'csharp',
 		conflict: ['_name_invocation_pattern', 'attribute', 'recursive_pattern', 'type'],
 		reads: [...['var y = x is A(1) { B: 2 };'].map(inMethod), ...['[A(1)] void M() {}', '[A] int B;'].map(inClass)],
+		reshapes: [{ kind: 'attribute_argument', in: 'attribute_argument_list', by: 'attribute_argument' }],
 		corrected: [
 			{
 				text: inMethod('var y = x is A(1);'),
 				differs: [
 					'only ours reads constant_pattern in subpattern at 36-37',
 					'only ours reads positional_pattern_clause in recursive_pattern at 35-38',
-					'only ours reads recursive_pattern in is_pattern_expression at 34-38',
+					'only ours reads recursive_pattern in is_expression at 34-38',
 					'only ours reads subpattern in positional_pattern_clause at 36-37',
 					'only upstream reads argument in argument_list at 36-37',
 					'only upstream reads argument_list in invocation_expression at 35-38',
@@ -331,7 +324,6 @@ const DIFFERENTIALS: readonly Differential[] = [
 			{
 				text: inMethod('var y = x switch { nameof(A) => 1, _ => 0 };'),
 				differs: [
-					'only ours reads argument in argument_list at 47-48',
 					'only ours reads argument_list in invocation_expression at 46-49',
 					'only ours reads constant_pattern in switch_expression_arm at 40-49',
 					'only ours reads invocation_expression in constant_pattern at 40-49',
@@ -346,6 +338,7 @@ const DIFFERENTIALS: readonly Differential[] = [
 		grammar: 'csharp',
 		conflict: ['_name_invocation_pattern', 'recursive_pattern', 'type'],
 		reads: ['var y = x is nameof(a);', 'var y = x is A.B(1) { C: 2 };'].map(inMethod),
+		reshapes: [{ kind: 'argument', in: 'argument_list', by: 'argument' }],
 		corrected: [
 			{
 				text: inMethod('var y = x is A.B(1);'),
@@ -353,9 +346,8 @@ const DIFFERENTIALS: readonly Differential[] = [
 					'only ours reads constant_pattern in subpattern at 38-39',
 					'only ours reads positional_pattern_clause in recursive_pattern at 37-40',
 					'only ours reads qualified_name in recursive_pattern at 34-37',
-					'only ours reads recursive_pattern in is_pattern_expression at 34-40',
+					'only ours reads recursive_pattern in is_expression at 34-40',
 					'only ours reads subpattern in positional_pattern_clause at 38-39',
-					'only upstream reads argument in argument_list at 38-39',
 					'only upstream reads argument_list in invocation_expression at 37-40',
 					'only upstream reads constant_pattern in is_pattern_expression at 34-40',
 					'only upstream reads invocation_expression in constant_pattern at 34-40',
@@ -370,7 +362,6 @@ const DIFFERENTIALS: readonly Differential[] = [
 					'only ours reads positional_pattern_clause in recursive_pattern at 40-43',
 					'only ours reads recursive_pattern in switch_section_case at 39-43',
 					'only ours reads subpattern in positional_pattern_clause at 41-42',
-					'only upstream reads argument in argument_list at 41-42',
 					'only upstream reads argument_list in invocation_expression at 40-43',
 					'only upstream reads constant_pattern in switch_section at 39-43',
 					'only upstream reads invocation_expression in constant_pattern at 39-43'
@@ -381,11 +372,10 @@ const DIFFERENTIALS: readonly Differential[] = [
 				text: inMethod('var y = x is A(var b);'),
 				differs: [
 					'only ours reads declaration_pattern in subpattern at 36-41',
-					'only ours reads is_pattern_expression in variable_declarator at 29-42',
+					'only ours reads is_expression in variable_declarator at 29-42',
 					'only ours reads positional_pattern_clause in recursive_pattern at 35-42',
-					'only ours reads recursive_pattern in is_pattern_expression at 34-42',
+					'only ours reads recursive_pattern in is_expression at 34-42',
 					'only ours reads subpattern in positional_pattern_clause at 36-41',
-					'only upstream reads argument in argument_list at 36-41',
 					'only upstream reads argument_list in invocation_expression at 35-42',
 					'only upstream reads constant_pattern in is_pattern_expression at 34-35',
 					'only upstream reads declaration_expression in argument at 36-41',
@@ -397,7 +387,6 @@ const DIFFERENTIALS: readonly Differential[] = [
 			{
 				text: inMethod('switch (x) { case nameof(a): break; }'),
 				differs: [
-					'only ours reads argument in argument_list at 46-47',
 					'only ours reads argument_list in invocation_expression at 45-48',
 					'only ours reads constant_pattern in switch_section_case at 39-48',
 					'only ours reads invocation_expression in constant_pattern at 39-48',
@@ -419,7 +408,7 @@ const DIFFERENTIALS: readonly Differential[] = [
 					'only ours reads constant_pattern in subpattern at 38-39',
 					'only ours reads constant_pattern in subpattern at 44-45',
 					'only ours reads positional_pattern_clause in recursive_pattern at 34-46',
-					'only ours reads recursive_pattern in is_pattern_expression at 34-46',
+					'only ours reads recursive_pattern in is_expression at 34-46',
 					'only ours reads subpattern in positional_pattern_clause at 35-39',
 					'only ours reads subpattern in positional_pattern_clause at 41-45',
 					'only upstream reads argument in tuple_expression at 35-39',
@@ -439,7 +428,7 @@ const DIFFERENTIALS: readonly Differential[] = [
 			{
 				text: inMethod('if (x is (a)) {}'),
 				differs: [
-					'only ours reads constant_pattern in is_pattern_expression at 30-33',
+					'only ours reads constant_pattern in is_expression at 30-33',
 					'only upstream reads constant_pattern in parenthesized_pattern at 31-32',
 					'only upstream reads parenthesized_pattern in is_pattern_expression at 30-33'
 				],
@@ -448,12 +437,10 @@ const DIFFERENTIALS: readonly Differential[] = [
 			{
 				text: inMethod('if (x is a || b) {}'),
 				differs: [
-					'only ours reads binary_expression in if_statement at 25-36',
-					'only ours reads constant_pattern in is_pattern_expression at 30-31',
-					'only ours reads is_pattern_expression in binary_expression at 25-31',
+					'only ours reads constant_pattern in is_expression at 30-31',
+					'only ours reads is_expression in binary_expression at 25-31',
 					'only upstream reads binary_expression in constant_pattern at 30-36',
-					'only upstream reads constant_pattern in is_pattern_expression at 30-36',
-					'only upstream reads is_pattern_expression in if_statement at 25-36'
+					'only upstream reads constant_pattern in is_pattern_expression at 30-36'
 				],
 				by: 'constant_pattern'
 			}
@@ -467,24 +454,20 @@ const DIFFERENTIALS: readonly Differential[] = [
 			{
 				text: inMethod('if (x is null && y) {}'),
 				differs: [
-					'only ours reads binary_expression in if_statement at 25-39',
-					'only ours reads constant_pattern in is_pattern_expression at 30-34',
-					'only ours reads is_pattern_expression in binary_expression at 25-34',
+					'only ours reads constant_pattern in is_expression at 30-34',
+					'only ours reads is_expression in binary_expression at 25-34',
 					'only upstream reads binary_expression in constant_pattern at 30-39',
-					'only upstream reads constant_pattern in is_pattern_expression at 30-39',
-					'only upstream reads is_pattern_expression in if_statement at 25-39'
+					'only upstream reads constant_pattern in is_pattern_expression at 30-39'
 				],
 				by: 'constant_pattern'
 			},
 			{
 				text: inMethod('if (x is 1 == y) {}'),
 				differs: [
-					'only ours reads binary_expression in if_statement at 25-36',
-					'only ours reads constant_pattern in is_pattern_expression at 30-31',
-					'only ours reads is_pattern_expression in binary_expression at 25-31',
+					'only ours reads constant_pattern in is_expression at 30-31',
+					'only ours reads is_expression in binary_expression at 25-31',
 					'only upstream reads binary_expression in constant_pattern at 30-36',
-					'only upstream reads constant_pattern in is_pattern_expression at 30-36',
-					'only upstream reads is_pattern_expression in if_statement at 25-36'
+					'only upstream reads constant_pattern in is_pattern_expression at 30-36'
 				],
 				by: 'constant_pattern'
 			}
@@ -531,7 +514,23 @@ const DIFFERENTIALS: readonly Differential[] = [
 			'class C : A {}', 'class C : A, I {}', 'class C(int x) : A(x) {}', 'class C(int x) : N.A(x), I {}', 'class C : A(1);', 'class C<T> : A<T>, I where T : J {}',
 			'struct S(int x) : I {}', 'interface I : J, K {}', 'enum E : byte {}', 'record R(int x) : A(x), I;'
 		].map(line),
-		reshapes: [{ kind: 'primary_constructor_base_type', in: 'base_list' }]
+		reshapes: [{ kind: 'primary_constructor_base_type', in: 'base_list' }, { kind: 'argument', in: 'argument_list', by: 'argument' }]
+	},
+	{
+		grammar: 'csharp',
+		conflict: ['array_creation_expression', '_array_base_type', 'type'],
+		reads: ['var x = new int[3];', 'var x = new int[2][];', 'var x = new A.B[3] { 1, 2, 3 };', 'var x = new int[] { 1 };', 'var x = new A<int>[3];', 'var x = new int?[3];', 'int[][] x;'].map(inMethod),
+		reshapes: [{ kind: 'array_type', in: 'array_type' }]
+	},
+	{
+		grammar: 'csharp',
+		conflict: ['stackalloc_expression', '_array_base_type'],
+		reads: ['Span<int> x = stackalloc int[3];', 'Span<int> x = stackalloc int[] { 1 };'].map(inMethod)
+	},
+	{
+		grammar: 'csharp',
+		conflict: ['event_declaration', 'variable_declarator'],
+		reads: ['event H E;', 'event H E, F;', 'event H E = null;', 'event H E { add { } remove { } }', 'event H I.E { add { } remove { } }', 'event N.H E;'].map(inClass)
 	},
 	{
 		grammar: 'java',

@@ -12,7 +12,7 @@ const SLOTS: Readonly<Record<string, readonly (readonly [kind: string, slot: str
 		['AnonymousObjectCreationExpression', 'anonymousObjectMemberDeclarators'],
 		['DelegateDeclaration', 'typeParameters'],
 		['EnumMemberDeclarationList', 'elements'],
-		['ForStatement', 'initializer'],
+		['ForStatement', 'increments'],
 		['InitializerExpression', 'expressions'],
 		['InterfaceDeclaration', 'typeParameters'],
 		['LocalFunctionStatement', 'typeParameters'],

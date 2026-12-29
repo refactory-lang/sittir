@@ -2106,7 +2106,10 @@
                 },
                 {
                   "type": "SYMBOL",
-                  "name": "list_splat"
+                  "name": "list_splat",
+                  "annotations": {
+                    "default": true
+                  }
                 }
               ]
             },
@@ -9816,11 +9819,7 @@
                 "fieldSource": "override"
               }
             }
-          ],
-          "annotations": {
-            "variantOf": "assignment",
-            "definedBy": "enrich"
-          }
+          ]
         }
       ],
       "annotations": {
@@ -9856,11 +9855,7 @@
                 "name": "type"
               }
             }
-          ],
-          "annotations": {
-            "variantOf": "assignment",
-            "definedBy": "enrich"
-          }
+          ]
         }
       ],
       "annotations": {

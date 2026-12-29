@@ -1041,7 +1041,7 @@ export function buildInterpretedStringLiteralContent$text(text: string): string 
 }
 
 export function buildImportSpecs$data(
-	elements: NonEmptyArray<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>,
+	elements: NonEmptyArray<Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>>,
 	options: {
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;

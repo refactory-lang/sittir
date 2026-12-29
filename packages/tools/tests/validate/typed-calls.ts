@@ -49,6 +49,15 @@ export function outcomeOf(print: () => unknown): string {
 	}
 }
 
+type Slots = readonly (readonly [key: string, value: unknown])[];
+
+/** The slots of `filled` that `build` takes beside `key`: without those it fills itself, as a raw string's end, whose length its content decides. */
+export function takenSlots(build: Builder, filled: Slots, key: string): Slots {
+	const [, refused] = /^throws: \w+: undeclared config key '(\w+)'/.exec(outcomeOf(() => build(Object.fromEntries(filled)))) ?? [];
+	const kept = filled.filter(([name]) => name === key || name !== refused);
+	return kept.length === filled.length ? filled : takenSlots(build, kept, key);
+}
+
 export const written = (text: string): string => text.replace(/\s+/g, '');
 
 export interface Call {

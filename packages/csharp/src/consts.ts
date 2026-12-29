@@ -11,7 +11,6 @@ export const INNER_SITES: ReadonlySet<string> = new Set<string>([
 	'compilation_unit',
 	'declaration_list',
 	'enum_member_declaration_list',
-	'goto_statement',
 	'initializer_expression',
 	'list_pattern',
 	'parameter_list',
@@ -21,6 +20,6 @@ export const INNER_SITES: ReadonlySet<string> = new Set<string>([
 	'return_statement',
 	'switch_body',
 	'throw_statement',
-	'type_argument_list_unbound',
-	'yield_statement'
+	'type_argument_list',
+	'verbatim_string_literal_text'
 ]);

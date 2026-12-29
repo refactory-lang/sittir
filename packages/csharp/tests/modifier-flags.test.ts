@@ -67,11 +67,11 @@ describe.each(Object.entries(engines))('C# modifiers are flags in %s storage', (
 		['in int x', false, false],
 		['ref this int x', true, false],
 		['in this int x', true, false]
-	])('a parameter %s reads this and scoped as flags and one mode', (parameter, isThis, isScoped) => {
+	])('a parameter %s reads extension and scoped as flags and one mode', (parameter, isExtension, isScoped) => {
 		const parsed = engine.parse(`static class C { static void M(${parameter}) {} }`);
 		expect(parsed.$errors).toHaveLength(0);
 		const node = firstOf(engine, `static class C { static void M(${parameter}) {} }`, kinds.Parameter!);
-		expect([node.this!(), node.scoped!()]).toEqual([isThis, isScoped]);
+		expect([node.extension!(), node.scoped!()]).toEqual([isExtension, isScoped]);
 		expect(rendered(engine, node)).toBe(parameter);
 	});
 
@@ -79,13 +79,13 @@ describe.each(Object.entries(engines))('C# modifiers are flags in %s storage', (
 		const ir = engine.build as unknown as Record<string, ((config: unknown) => unknown) & Record<string, (config: unknown) => unknown>>;
 		const id = (text: string) => ir.identifier!(text);
 		const tokens = (node: unknown) => rendered(engine, node).replace(/\s+/g, '');
-		expect(tokens(ir.usingDirective!({ unsafe: true, static: true, content: id('Math') }))).toBe('usingstaticunsafeMath;');
-		expect(tokens(ir.usingDirective!({ content: id('Math') }))).toBe('usingMath;');
-		expect(tokens(ir.usingDirective!.alias!({ unsafe: true, name: id('P'), type: id('T') }))).toBe('usingunsafeP=T;');
+		expect(tokens(ir.usingDirective!({ unsafe: true, static: true, argument: id('Math') }))).toBe('usingstaticunsafeMath;');
+		expect(tokens(ir.usingDirective!({ argument: id('Math') }))).toBe('usingMath;');
+		expect(tokens(ir.usingDirective!({ unsafe: true, argument: ir.usingDirectiveAlias!({ name: id('P'), path: id('T') }) }))).toBe('usingunsafeP=T;');
 		expect(rendered(engine, ir.lambdaExpression!({ async: true, static: true, parameters: id('x'), body: id('x') }))).toBe('static async x => x');
 		expect(rendered(engine, ir.anonymousMethodExpression!({ async: true, static: true, block: ir.block!([]) }))).toBe('static async delegate {}');
-		expect(rendered(engine, ir.parameter!({ mode: 'ref readonly', scoped: true, this: true, type: id('T'), name: id('x') }))).toBe('this scoped ref readonly T x');
-		expect(rendered(engine, ir.parameter!({ mode: 'ref', this: true, type: kinds.IntKeyword, name: id('x') }))).toBe('this ref int x');
-		expect(rendered(engine, ir.parameter!({ mode: 'in', this: true, type: kinds.IntKeyword, name: id('x') }))).toBe('this in int x');
+		expect(rendered(engine, ir.parameter!({ mode: 'ref readonly', scoped: true, extension: true, type: id('T'), name: id('x') }))).toBe('this scoped ref readonly T x');
+		expect(rendered(engine, ir.parameter!({ mode: 'ref', extension: true, type: kinds.IntKeyword, name: id('x') }))).toBe('this ref int x');
+		expect(rendered(engine, ir.parameter!({ mode: 'in', extension: true, type: kinds.IntKeyword, name: id('x') }))).toBe('this in int x');
 	});
 });

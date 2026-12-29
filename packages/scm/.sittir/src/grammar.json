@@ -1020,10 +1020,6 @@
           "content": {
             "type": "SYMBOL",
             "name": "_node_identifier"
-          },
-          "annotations": {
-            "variantOf": "named_node",
-            "definedBy": "enrich"
           }
         },
         {
@@ -1202,9 +1198,7 @@
             }
           },
           "annotations": {
-            "fieldSource": "enriched",
-            "variantOf": "named_node_group",
-            "definedBy": "enrich"
+            "fieldSource": "enriched"
           }
         }
       ],
@@ -1269,11 +1263,7 @@
                 }
               ]
             }
-          ],
-          "annotations": {
-            "variantOf": "named_node_group",
-            "definedBy": "enrich"
-          }
+          ]
         }
       ],
       "annotations": {

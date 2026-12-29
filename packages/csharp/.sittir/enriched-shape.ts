@@ -11745,48 +11745,28 @@ export const csharpEnrichedShape = {
 			}
 		},
 		verbatim_string_literal: {
-			type: 'TOKEN',
-			content: {
-				type: 'SEQ',
-				members: [
-					{
-						type: 'STRING',
-						value: '@"'
-					},
-					{
-						type: 'REPEAT',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'PATTERN',
-									value: '[^"]'
-								},
-								{
-									type: 'STRING',
-									value: '""'
-								}
-							]
-						}
-					},
-					{
-						type: 'STRING',
-						value: '"'
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'PATTERN',
-								value: '(u|U)8'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
+			type: 'CHOICE',
+			members: [
+				{
+					type: 'SYMBOL',
+					name: 'verbatim_string_literal_arm1',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm1',
+						variantOf: 'verbatim_string_literal'
 					}
-				]
-			}
+				},
+				{
+					type: 'SYMBOL',
+					name: 'verbatim_string_literal_arm2',
+					annotations: {
+						symbolSource: 'group-lift',
+						variant: 'arm2',
+						variantOf: 'verbatim_string_literal',
+						default: true
+					}
+				}
+			]
 		},
 		raw_string_literal: {
 			type: 'SEQ',
@@ -14098,6 +14078,82 @@ export const csharpEnrichedShape = {
 			content: {
 				type: 'PATTERN',
 				value: '\\\\[abefnrtv\'\\"\\\\\\?0]'
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
+		},
+		verbatim_string_literal_arm1: {
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'STRING',
+						value: '@"'
+					},
+					{
+						type: 'REPEAT',
+						content: {
+							type: 'CHOICE',
+							members: [
+								{
+									type: 'PATTERN',
+									value: '[^"]'
+								},
+								{
+									type: 'STRING',
+									value: '""'
+								}
+							]
+						}
+					},
+					{
+						type: 'STRING',
+						value: '"'
+					},
+					{
+						type: 'PATTERN',
+						value: '(u|U)8'
+					}
+				]
+			},
+			annotations: {
+				tokenForm: true,
+				hoisted: true
+			}
+		},
+		verbatim_string_literal_arm2: {
+			type: 'TOKEN',
+			content: {
+				type: 'SEQ',
+				members: [
+					{
+						type: 'STRING',
+						value: '@"'
+					},
+					{
+						type: 'REPEAT',
+						content: {
+							type: 'CHOICE',
+							members: [
+								{
+									type: 'PATTERN',
+									value: '[^"]'
+								},
+								{
+									type: 'STRING',
+									value: '""'
+								}
+							]
+						}
+					},
+					{
+						type: 'STRING',
+						value: '"'
+					}
+				]
 			},
 			annotations: {
 				tokenForm: true,

@@ -809,7 +809,7 @@ export default grammar(enrich(base), wire({
 				'1': flatten(),
 				'4/0': field('trailing_comma')
 			},
-			{ '1': field('match') }
+			{ '1': field('match'), 'attributes:/0/(attribute_item)': arm.default }
 		],
 
 		match_block: {
@@ -994,7 +994,7 @@ export default grammar(enrich(base), wire({
 
 		match_arm: [
 			{ 0: field('attributes'), 1: flatten() },
-			{ 1: field('match') },
+			{ 1: field('match'), 'attributes:/0/(attribute_item)': arm.default },
 			{ '3/0': variant('expression'), '3/1': variant('block') }
 		],
 

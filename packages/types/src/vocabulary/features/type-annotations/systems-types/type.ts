@@ -31,12 +31,13 @@ export namespace Type {
 			readonly exclusive?: Modifier;
 		}
 		export namespace Reference {
-			export interface Raw<G extends GrammarMap, K extends Under<'type.expression.reference.raw'> = 'type.expression.reference.raw'> extends SubKindOf<V.Type.Expression.Reference<G, K>, 'exclusive' | 'lifetime'> {
-				// claimed by r
-				readonly $path: K;
+			export interface Raw<G extends GrammarMap, K extends Under<'type.expression.reference.raw'> = 'type.expression.reference.raw'> {
 				readonly exclusive?: never;
-				readonly writable?: Modifier;
 			}
+		}
+		export interface Function<G extends GrammarMap, K extends Under<'type.expression.function'> = 'type.expression.function'> {
+			readonly extern?: Modifier<V.Extern<G>>;
+			readonly unsafe?: Modifier;
 		}
 		// claimed by r
 		export type Unit<G extends GrammarMap> = Text<G, 'type.expression.unit'>;

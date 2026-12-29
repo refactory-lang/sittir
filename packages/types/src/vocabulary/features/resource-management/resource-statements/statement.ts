@@ -11,7 +11,7 @@ export namespace Statement {
 			G,
 			K,
 			'resources',
-			V.Element.Resource<G> | gate.In<G, features.JavaStatements, V.Declaration.Variable<G> | V.Declaration.Variable.Constant<G> | V.Expression.Any<G>>
+			V.Element.Resource<G> | gate.In<G, features.CsharpStatements | features.JavaStatements, V.Declaration.Variable<G> | V.Declaration.Variable.Constant<G> | V.Expression.Any<G>>
 		>[];
 		readonly statements?: Slot<G, K, 'statements', V.Statement.Any<G>>[];
 	}

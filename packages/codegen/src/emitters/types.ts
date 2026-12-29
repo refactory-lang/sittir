@@ -67,7 +67,6 @@ import { armClearsOfNode, builtTypeSurfaceOf, heldArgumentsType, listViewHint, e
 import { coOptionalBranchOfNode } from '../compiler/model/factories.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
-import { resolveBitflagConstName } from './consts.ts';
 import { declaredFormsOf, defaultFormOf, pinnedPropertiesOf, type BuilderForm } from '../compiler/model/refine-forms.ts';
 import { omittableWithDefaultType } from './refine-emit.ts';
 import { layoutKindAliasesOf, hintEmitterOf, hintType, optionArmsType, type AddressTables, type HintEmitter, type HintRoot } from './options.ts';
@@ -90,7 +89,6 @@ export interface EmitTypesConfig extends InnerSideCtx {
 }
 
 const missingKindTypes = new Map<string, string>();
-const referencedBitflagConsts = new Set<string>();
 
 export interface TypesModules {
 	readonly types: TypesEmitInput;
@@ -108,7 +106,6 @@ export function emitTypes(config: EmitTypesConfig): string {
 
 export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 	missingKindTypes.clear();
-	referencedBitflagConsts.clear();
 	const { grammar, nodeMap } = config;
 	const { generatedIdTables } = config;
 	const { structNodes, leafKinds, supertypes, tokenTexts, leafValueMap } = collectNodesByCategory(nodeMap);
@@ -361,8 +358,7 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 			{ kind: 'import', source: '@sittir/common/error-kind', typeOnly: true, specifiers: [{ name: 'ERROR_KIND_ID' }] },
 			{ kind: 'import', source: './is.js', typeOnly: true, specifiers: [{ name: 'KindMembers' }] },
 			{ kind: 'import', source: './ir.js', typeOnly: true, specifiers: [{ name: 'ir' }] },
-			{ kind: 'namespaceImport', source: './factories/raw.js', name: 'F$', typeOnly: true },
-			...(referencedBitflagConsts.size > 0 ? [{ kind: 'import' as const, source: './consts.js', typeOnly: false, specifiers: [...referencedBitflagConsts].sort().map((name) => ({ name })) as [ImportSpecifierInput, ...ImportSpecifierInput[]] }] : [])
+			{ kind: 'namespaceImport', source: './factories/raw.js', name: 'F$', typeOnly: true }
 		],
 		used
 	);
@@ -408,7 +404,6 @@ const VOCABULARY_IMPORTS: readonly (string | ImportSpecifierInput)[] = [
 	'TwoOrMoreArray',
 	{ name: 'BooleanKeyword', local: 'BaseBooleanKeyword' },
 	{ name: 'CountedKeyword', local: 'BaseCountedKeyword' },
-	'Bitflag',
 	'KindEnum',
 	'NodeOfNamespaces',
 	'OmitEach',
@@ -1439,7 +1434,7 @@ function storageFieldType(
 	if (storageInfo.kind === 'boolean') {
 		return predefinedType('boolean');
 	}
-	if (storageInfo.kind === 'bitflag' || storageInfo.kind === 'count') {
+	if (storageInfo.kind === 'count') {
 		return predefinedType('number');
 	}
 	if (storageInfo.kind === 'kindEnum') {
@@ -1495,11 +1490,6 @@ function storedInputHintType(
 	}
 	if (storageInfo.kind === 'count') {
 		return genericType('BaseCountedKeyword', stringUnionType(storageInfo.texts));
-	}
-	if (storageInfo.kind === 'bitflag') {
-		const constName = resolveBitflagConstName(kind, f, nodeMap) ?? 'number';
-		if (constName !== 'number') referencedBitflagConsts.add(constName);
-		return genericType('Bitflag', typeIdentifier(constName), predefinedType('number'));
 	}
 	if (storageInfo.kind === 'mixedEnum') {
 		const nodeParts = slotTypeParts(f, nodeMap, undefined, narrowing, kindEntries, '', false).parts;
