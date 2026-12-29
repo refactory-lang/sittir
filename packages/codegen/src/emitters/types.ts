@@ -1004,6 +1004,11 @@ class InternedUnions {
 	}
 }
 
+export function storedElementType(slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], narrowing: FoldNarrowing = foldNarrowingsOf(nodeMap, kindEntries)): TypeExpression {
+	const stored = storageFieldType(slot, nodeMap, fieldType(slot, nodeMap, narrowing, kindEntries), kindEntries, narrowing);
+	return isListStorage(slot, nodeMap) ? holedType(slot, stored) : stored;
+}
+
 function emitInterface(
 	lines: TypesLines,
 	node: StructuralNode,
@@ -1016,19 +1021,18 @@ function emitInterface(
 	const { nodeMap } = ctx;
 	const slots = storageNodeOf(node).slots;
 	const narrowing = foldNarrowingsOf(nodeMap, kindEntries);
-	const storageTypeOf = (s: AssembledNonterminal): TypeExpression => storageFieldType(s, nodeMap, fieldType(s, nodeMap, narrowing, kindEntries), kindEntries, narrowing);
-	const storageElementType = (s: AssembledNonterminal): TypeExpression => holedType(s, storageTypeOf(s));
+	const storedType = (s: AssembledNonterminal): TypeExpression => storedElementType(s, nodeMap, kindEntries, narrowing);
 	const members: PropertySignature[] = [{ name: '$type', readonly: true, type: kindDiscriminant }];
 
 	if (slots.length > 0) {
 		for (const f of slots) {
 			const storageInfo = resolveFieldStorageInfo(f, nodeMap);
 			const optional = !(isRequired(f) || storageInfo.kind === 'boolean' || isListStorage(f, nodeMap));
-			members.push({ name: propertyName(f.storageKey), readonly: true, optional, type: isListStorage(f, nodeMap) ? slotListType(f, storageElementType, 'readonly') : storageTypeOf(f) });
+			members.push({ name: propertyName(f.storageKey), readonly: true, optional, type: isListStorage(f, nodeMap) ? slotListType(f, storedType, 'readonly') : storedType(f) });
 		}
 		if (storageNodeOf(node) instanceof AssembledList) members.push(...listOptionStorageSignatures(separatedListSurface(node as AssembledList | AssembledAlias<AssembledList>, nodeMap, kindEntries)));
 		members.push({ name: '__slotNames__', readonly: true, optional: true, type: objectType(slots.map((f) => ({ name: propertyName(f.storageKey), readonly: true, type: literalType(f.propertyName) }))) });
-		members.push(...fieldInputHintMembers(slots, node.kind, nodeMap, kindEntries, narrowing, storageElementType, wordUnions, nodeUnions));
+		members.push(...fieldInputHintMembers(slots, node.kind, nodeMap, kindEntries, narrowing, storedType, wordUnions, nodeUnions));
 		const hints = slotHintMembers(node, ctx, kindEntries, nodeUnions);
 		members.push(...hints);
 		if (hints.length > 0) members.push({ name: '__draftSlots__', readonly: true, optional: true, type: genericType('DraftSlots', typeIdentifier(node.typeName)) });

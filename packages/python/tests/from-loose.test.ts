@@ -15,25 +15,21 @@ const py = await createEngine(python);
 
 describe('loose from() — string input for leaf-typed fields (T052d-i)', () => {
 	it('identifier field accepts a bare string', () => {
-		// dotted_name's leading and repeated `.`-separated occurrences are
-		// both fielded as `names`, so dotted_name is a genuine tree-sitter
-		// field-backed container: its `from()` takes the standard
-		// `{names: [...]}` object shape, not a rest-args spread of
-		// elements. The `names` field itself accepts bare strings via
-		// leaf-shorthand resolution.
-		const result = py.build.dottedName({ names: ['foo'] } as any) as any;
+		const result = py.build.dottedName({ name: 'foo' });
 		expect(result.$type).toBe(py.kinds.DottedName);
+		expect(py.render(result).toString()).toBe('foo');
 	});
 
 	it('aliased_import accepts string for both export and name', () => {
 		// aliased_import: { export: dotted_name, name: identifier }
-		// Loose: `export` needs at least one identifier for its dotted_name
-		// field; `name` is a bare-string leaf field.
+		// Loose: `export` takes the config of its dotted_name; `name` is a
+		// bare-string leaf field.
 		const result = py.build.aliasedImport({
-			export: { names: ['os'] } as any,
-			name: 'system' as any
-		}) as any;
+			export: { name: 'os' },
+			name: 'system'
+		});
 		expect(result.$type).toBe(py.kinds.AliasedImport);
+		expect(py.render(result).toString()).toBe('os as system');
 	});
 });
 

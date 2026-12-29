@@ -40,6 +40,14 @@ The user decided this for every rule of the kind on 2026-12-25 ("Write it; 'runt
 
 **A key a kind doesn't have.** The loose builders' types refuse it at any depth, also in a value held in a variable. What is nested too deep for the types to open is refused as too deep, not let through. The strict builders' types refuse the key in an object written at the call. In a config held in a variable they let it through, and by default the key is dropped. `'runtime'` names it: `function_declaration: undeclared config key 'nme'`.
 
+**More arguments than a builder takes.** JavaScript ignores them, so rust's `build.parameters(...list)` with two parameters writes `(input: &str)` and loses the second, where `build.parameters(list)` keeps both. The types refuse such a call. By default nothing is checked. `'runtime'` refuses it and names the builder and how many arguments it takes (the user, 2026-12-28: "Refuse under 'runtime'"): `parameters: takes 1 argument, not 2`, with both counts as digits and `argument` in the singular only for 1 (`break: takes 0 arguments, not 1`). *Not built.*
+
+- **A trailing `undefined` doesn't count** (the user, 2026-12-28): the arguments are counted up to the last one that isn't `undefined`. So `globalStatement.break(undefined)`, which the types accept, builds, and code that forwards an optional it didn't get keeps working.
+- **There is no exception for a builder of one value** (the user, 2026-12-28: "Refused under 'runtime', as the rule says"). `names.map(build.identifier)` is refused, because `map` passes the index and the array as well; the caller writes `names.map((n) => build.identifier(n))`. With the check off it works as before.
+- **A setter is a builder here:** `fn.$with.name(a, b)` keeps `a` and drops `b` by default, and is refused under `'runtime'`.
+- **The check stands in the builder,** as an optional call on the engine's handle that exists only under `'runtime'`: with the check off no argument is evaluated and nothing is called. It covers the default and the strict builders, the routes and forms, the portable builders, the setters of one value, and the builders a draft's callback gets. It doesn't cover the builders `hooks.namespaces` hands out, which run without an engine; `hooks` is for `createEngine` only.
+- **What it may cost with the check off:** a read of the handle in a builder that read none before; a route or portable builder written as a function where it was an arrow, so that it has `arguments`; and the `arguments` object itself, which a function that mentions it creates on entry until the code is optimized. With the check on, the check is handed the arguments, to leave trailing `undefined`s out of the count. A paired run decides: no arena row may be decided slower with the check off. If one is, the count is kept per builder where the engine hands the builder out, and the builder itself stays as it is.
+
 **A node of another language, or of none.** The types refuse it: a node's `$type` is a member of its language's own enum, and a plain number is refused as well.
 
 ## 2. What a builder is given
@@ -180,6 +188,8 @@ type BuildArgs =
 ```
 
 `{ integer: 1, exponentSign: '+' }` and `{ integer: 1 }, { marker: 'E' }` are type errors. It is a union of tuples because `ArgsOf` and `Parameters` read only the last signature of an overload. The second tuple takes both shapes, so a config held in a variable still builds. A flag is not a slot and is outside this rule.
+
+The option that spells the branch belongs to the branch (the user, 2026-12-28: "the marker should be co-optional with the exponent.... part of the exponent's 'template'"). A `marker` where there is no exponent is refused under `'runtime'` whatever the input is: `numberFloatPoint(1.5, { marker: 'E' })` and `numberFloatPoint('1.5', { marker: 'E' })` as much as the config above, and `n.$with.marker('E')` on a float without one. With an exponent it spells it: `numberFloatPoint('1.5e3', { marker: 'E' })` writes `1.5E3`. A node without the branch keeps no marker, clearing the branch clears it, and a setter that adds the exponent writes the grammar's default: `n.$with.exponent('3')` gives `1.5e3` (the user, 2026-12-28: "Default `e` is enough"). A caller who wants `E` builds the float with both.
 
 ### One config per arm
 

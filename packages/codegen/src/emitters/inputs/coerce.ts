@@ -40,9 +40,16 @@ export type TaggedResult =
 	| { readonly result: 'constant'; readonly member: KindRefInput; readonly text: string }
 	| { readonly result: 'textOrConfig'; readonly text: { readonly lexed: string } | CoercerCall; readonly coercer: string };
 
+export interface StoredSlot {
+	readonly owner: string;
+	readonly key: string;
+	readonly many: boolean;
+}
+
 export interface SlotFunctionInput {
 	readonly kind: 'slotFunction';
 	readonly name: string;
+	readonly fills?: StoredSlot;
 	readonly exported?: true;
 	readonly absent: 'given' | 'undefined';
 	readonly emptyIsAbsent: boolean;
@@ -123,6 +130,7 @@ export interface LeadFunctionInput {
 export interface ItemFunctionInput {
 	readonly kind: 'itemFunction';
 	readonly name: string;
+	readonly fills?: StoredSlot;
 	readonly wrapper: KindRefInput;
 	readonly coercer: string;
 	readonly key?: string;
