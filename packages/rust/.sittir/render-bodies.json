@@ -810,7 +810,7 @@
 			"join": {
 				"previous": false,
 				"next": true,
-				"ends": "&.<|"
+				"ends": "."
 			}
 		},
 		{
@@ -1180,7 +1180,7 @@
 							"join": {
 								"previous": false,
 								"next": true,
-								"ends": "&.<|"
+								"ends": "."
 							}
 						}
 					]
@@ -1648,11 +1648,7 @@
 		},
 		{
 			"kind": "text",
-			"text": "|",
-			"join": {
-				"previous": true,
-				"next": false
-			}
+			"text": "|"
 		},
 		{
 			"kind": "seam",
@@ -6437,7 +6433,7 @@
 			"join": {
 				"previous": true,
 				"next": true,
-				"ends": "&.<|"
+				"ends": "."
 			}
 		},
 		{
@@ -6496,7 +6492,7 @@
 			"join": {
 				"previous": true,
 				"next": true,
-				"ends": "&.<|"
+				"ends": "."
 			}
 		},
 		{
@@ -7107,7 +7103,7 @@
 							"join": {
 								"previous": false,
 								"next": true,
-								"ends": "&.<|"
+								"ends": "."
 							}
 						}
 					]
@@ -9870,7 +9866,7 @@
 							"join": {
 								"previous": false,
 								"next": true,
-								"ends": "&.<|"
+								"ends": "."
 							}
 						}
 					]

@@ -229,6 +229,11 @@ export function lexStatesOf(events: readonly LexEvent[], end: number, offset?: n
 	return out;
 }
 
+export function lookaheadsBefore(events: readonly LexEvent[], end: number, lookaheads: ReadonlySet<string>): string[] {
+	const starts = new Set(events.flatMap((event) => (event.end === end && event.offset < end ? [event.offset] : [])));
+	return events.flatMap((event) => (event.offset === event.end && starts.has(event.offset) && lookaheads.has(event.symbol) ? [event.symbol] : []));
+}
+
 export function readsToken(events: readonly LexEvent[], offset: number, end: number): boolean {
 	return events.some((event) => event.state !== ERROR_STATE && event.offset <= offset && event.end === end);
 }

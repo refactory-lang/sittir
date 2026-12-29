@@ -5979,6 +5979,10 @@ Whether a built instance's tight text parsed as it was built: no error, and the 
 
 The parse states the log shows a token lexed in: those of the events ending at `end`, narrowed to the ones that began at `offset` and to `symbol` when either is given.
 
+### `packages/codegen/src/compiler/model/join-seams/oracle.ts::lookaheadsBefore`
+
+The `lookahead` externals the log shows read, with no width, where the token that ends at `end` begins. A scanner emits a `lookahead` from the text ahead alone, wherever the token is valid, so the same text gets it in every state that takes it. `deriveJoinSeams` therefore counts a check's state as one that read the token whenever one of these is valid in it: the token is read right after the `lookahead`, and the tight and spaced texts answer for that state too. Rust's `break || b` reads `_before_operand` in the state after `break` and the first `|` in the next one. The same holds for a state the parser only passes by reductions, which the log never shows lexing: after `if a {}` as a statement, `|| b` gets the `lookahead` in the block's last state, and the state after the `if` takes it as well. Without this, every check in a state where a `lookahead` is valid stays unbuildable, and a seam that no other state proves keeps an unproven arm.
+
 ### `packages/codegen/src/compiler/model/join-seams/oracle.ts::readsToken`
 
 Whether the log shows a token read that starts at or before `offset` and ends at `end`, in a state that is not the one of error recovery. A check that reached its state and finds no such token for `next` is `unread`: the parser takes another token there whatever stands around it, so the two texts never meet and need no space. Rust's `..` followed by `...` is one, since the dots take whatever follows them as the range's end.

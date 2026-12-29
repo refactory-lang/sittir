@@ -211422,7 +211422,7 @@
     "wrappedText": "fn _f() { let _ = yield (); }"
   },
   {
-    "expectedOutput": "\nfn f() {\n    {}\n    | | 1;\n    if a {}\n    | | 1;\n    u!{a}\n    *c;\n    unsafe {}\n    *c;\n    m!{a}.abs();\n    return | | b;\n}\n",
+    "expectedOutput": "\nfn f() {\n    {}\n    || 1;\n    if a {}\n    || 1;\n    u!{a}\n    *c;\n    unsafe {}\n    *c;\n    m!{a}.abs();\n    return || b;\n}\n",
     "grammar": "rust",
     "input": {
       "$_layout": {},
@@ -211633,16 +211633,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(source_file statements: (function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (block)) statements: (expression_statement (expression_statement_terminated expression: (closure_expression_expr parameters: (closure_parameters) body: (integer_literal_decimal)))) statements: (expression_statement (if_expression condition: (identifier) consequence: (block))) statements: (expression_statement (expression_statement_terminated expression: (closure_expression_expr parameters: (closure_parameters) body: (integer_literal_decimal)))) statements: (macro_invocation callee: (identifier) arguments: (delim_token_tree_brace tokens: (non_special_token (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (unary_expression argument: (identifier)))) statements: (expression_statement (unsafe_block body: (block))) statements: (expression_statement (expression_statement_terminated expression: (unary_expression argument: (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (call_expression function: (field_expression object: (macro_invocation callee: (identifier) arguments: (delim_token_tree_brace tokens: (non_special_token (identifier)))) property: (identifier)) arguments: (arguments)))) statements: (expression_statement (expression_statement_terminated expression: (return_expression expression: (closure_expression_expr parameters: (closure_parameters) body: (identifier))))))))",
-    "expectedSourceOut": "\nfn f() {\n    {}\n    | | 1;\n    if a {}\n    | | 1;\n    u!{a}\n    *c;\n    unsafe {}\n    *c;\n    m!{a}.abs();\n    return | | b;\n}\n",
+    "expectedSourceOut": "\nfn f() {\n    {}\n    || 1;\n    if a {}\n    || 1;\n    u!{a}\n    *c;\n    unsafe {}\n    *c;\n    m!{a}.abs();\n    return || b;\n}\n",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "source_file",
     "sourceIn": "\nfn f() {\n    {} || 1;\n    if a {} || 1;\n    u! { a } *c;\n    unsafe {} *c;\n    m! { a }.abs();\n    return || b;\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nfn f() {\n    {}\n    | | 1;\n    if a {}\n    | | 1;\n    u!{a}\n    *c;\n    unsafe {}\n    *c;\n    m!{a}.abs();\n    return | | b;\n}\n"
+    "wrappedText": "\nfn f() {\n    {}\n    || 1;\n    if a {}\n    || 1;\n    u!{a}\n    *c;\n    unsafe {}\n    *c;\n    m!{a}.abs();\n    return || b;\n}\n"
   },
   {
-    "expectedOutput": "fn f() {\n    {}\n    | | 1;\n    if a {}\n    | | 1;\n    u!{a}\n    *c;\n    unsafe {}\n    *c;\n    m!{a}.abs();\n    return | | b;\n}",
+    "expectedOutput": "fn f() {\n    {}\n    || 1;\n    if a {}\n    || 1;\n    u!{a}\n    *c;\n    unsafe {}\n    *c;\n    m!{a}.abs();\n    return || b;\n}",
     "grammar": "rust",
     "input": {
       "$type": 211,
@@ -211846,13 +211846,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (block)) statements: (expression_statement (expression_statement_terminated expression: (closure_expression_expr parameters: (closure_parameters) body: (integer_literal_decimal)))) statements: (expression_statement (if_expression condition: (identifier) consequence: (block))) statements: (expression_statement (expression_statement_terminated expression: (closure_expression_expr parameters: (closure_parameters) body: (integer_literal_decimal)))) statements: (macro_invocation callee: (identifier) arguments: (delim_token_tree_brace tokens: (non_special_token (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (unary_expression argument: (identifier)))) statements: (expression_statement (unsafe_block body: (block))) statements: (expression_statement (expression_statement_terminated expression: (unary_expression argument: (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (call_expression function: (field_expression object: (macro_invocation callee: (identifier) arguments: (delim_token_tree_brace tokens: (non_special_token (identifier)))) property: (identifier)) arguments: (arguments)))) statements: (expression_statement (expression_statement_terminated expression: (return_expression expression: (closure_expression_expr parameters: (closure_parameters) body: (identifier)))))))",
-    "expectedSourceOut": "fn f() {\n    {}\n    | | 1;\n    if a {}\n    | | 1;\n    u!{a}\n    *c;\n    unsafe {}\n    *c;\n    m!{a}.abs();\n    return | | b;\n}",
+    "expectedSourceOut": "fn f() {\n    {}\n    || 1;\n    if a {}\n    || 1;\n    u!{a}\n    *c;\n    unsafe {}\n    *c;\n    m!{a}.abs();\n    return || b;\n}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "function_item",
     "sourceIn": "fn f() {\n    {} || 1;\n    if a {} || 1;\n    u! { a } *c;\n    unsafe {} *c;\n    m! { a }.abs();\n    return || b;\n}",
     "wrappedOffset": 0,
-    "wrappedText": "fn f() {\n    {}\n    | | 1;\n    if a {}\n    | | 1;\n    u!{a}\n    *c;\n    unsafe {}\n    *c;\n    m!{a}.abs();\n    return | | b;\n}"
+    "wrappedText": "fn f() {\n    {}\n    || 1;\n    if a {}\n    || 1;\n    u!{a}\n    *c;\n    unsafe {}\n    *c;\n    m!{a}.abs();\n    return || b;\n}"
   },
   {
     "expectedOutput": "()",
@@ -211876,7 +211876,7 @@
     "wrappedText": "fn _f() {}"
   },
   {
-    "expectedOutput": "{\n    {}\n    | | 1;\n    if a {}\n    | | 1;\n    u!{a}\n    *c;\n    unsafe {}\n    *c;\n    m!{a}.abs();\n    return | | b;\n}",
+    "expectedOutput": "{\n    {}\n    || 1;\n    if a {}\n    || 1;\n    u!{a}\n    *c;\n    unsafe {}\n    *c;\n    m!{a}.abs();\n    return || b;\n}",
     "grammar": "rust",
     "input": {
       "$type": 313,
@@ -212066,13 +212066,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(block statements: (expression_statement (block)) statements: (expression_statement (expression_statement_terminated expression: (closure_expression_expr parameters: (closure_parameters) body: (integer_literal_decimal)))) statements: (expression_statement (if_expression condition: (identifier) consequence: (block))) statements: (expression_statement (expression_statement_terminated expression: (closure_expression_expr parameters: (closure_parameters) body: (integer_literal_decimal)))) statements: (macro_invocation callee: (identifier) arguments: (delim_token_tree_brace tokens: (non_special_token (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (unary_expression argument: (identifier)))) statements: (expression_statement (unsafe_block body: (block))) statements: (expression_statement (expression_statement_terminated expression: (unary_expression argument: (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (call_expression function: (field_expression object: (macro_invocation callee: (identifier) arguments: (delim_token_tree_brace tokens: (non_special_token (identifier)))) property: (identifier)) arguments: (arguments)))) statements: (expression_statement (expression_statement_terminated expression: (return_expression expression: (closure_expression_expr parameters: (closure_parameters) body: (identifier))))))",
-    "expectedSourceOut": "{\n    {}\n    | | 1;\n    if a {}\n    | | 1;\n    u!{a}\n    *c;\n    unsafe {}\n    *c;\n    m!{a}.abs();\n    return | | b;\n}",
+    "expectedSourceOut": "{\n    {}\n    || 1;\n    if a {}\n    || 1;\n    u!{a}\n    *c;\n    unsafe {}\n    *c;\n    m!{a}.abs();\n    return || b;\n}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    {} || 1;\n    if a {} || 1;\n    u! { a } *c;\n    unsafe {} *c;\n    m! { a }.abs();\n    return || b;\n}",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = {\n    {}\n    | | 1;\n    if a {}\n    | | 1;\n    u!{a}\n    *c;\n    unsafe {}\n    *c;\n    m!{a}.abs();\n    return | | b;\n}; }"
+    "wrappedText": "fn _f() { let _ = {\n    {}\n    || 1;\n    if a {}\n    || 1;\n    u!{a}\n    *c;\n    unsafe {}\n    *c;\n    m!{a}.abs();\n    return || b;\n}; }"
   },
   {
     "expectedOutput": "{}",
@@ -212420,7 +212420,7 @@
     "wrappedText": "m!{a}.abs();\n"
   },
   {
-    "expectedOutput": "return | | b;",
+    "expectedOutput": "return || b;",
     "grammar": "rust",
     "input": {
       "$type": 182,
@@ -212451,13 +212451,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(expression_statement (expression_statement_terminated expression: (return_expression expression: (closure_expression_expr parameters: (closure_parameters) body: (identifier)))))",
-    "expectedSourceOut": "return | | b;",
+    "expectedSourceOut": "return || b;",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "expression_statement",
     "sourceIn": "return || b;",
     "wrappedOffset": 0,
-    "wrappedText": "return | | b;\n"
+    "wrappedText": "return || b;\n"
   },
   {
     "expectedOutput": "|| 1;",
@@ -212639,7 +212639,7 @@
     "wrappedText": "m!{a}.abs();\n"
   },
   {
-    "expectedOutput": "return | | b;",
+    "expectedOutput": "return || b;",
     "grammar": "rust",
     "input": {
       "$type": 405,
@@ -212667,13 +212667,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(expression_statement_terminated expression: (return_expression expression: (closure_expression_expr parameters: (closure_parameters) body: (identifier))))",
-    "expectedSourceOut": "return | | b;",
+    "expectedSourceOut": "return || b;",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "expression_statement_terminated",
     "sourceIn": "return || b;",
     "wrappedOffset": 0,
-    "wrappedText": "return | | b;\n"
+    "wrappedText": "return || b;\n"
   },
   {
     "expectedOutput": "|| 1",
@@ -213281,7 +213281,7 @@
     "wrappedText": "f();"
   },
   {
-    "expectedOutput": "return | | b",
+    "expectedOutput": "return || b",
     "grammar": "rust",
     "input": {
       "$type": 274,
@@ -213306,12 +213306,12 @@
   {
     "edits": [],
     "expectedReparseTree": "(return_expression expression: (closure_expression_expr parameters: (closure_parameters) body: (identifier)))",
-    "expectedSourceOut": "return | | b",
+    "expectedSourceOut": "return || b",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "return_expression",
     "sourceIn": "return || b",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = return | | b; }"
+    "wrappedText": "fn _f() { let _ = return || b; }"
   }
 ]

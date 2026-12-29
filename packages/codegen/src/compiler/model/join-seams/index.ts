@@ -37,7 +37,9 @@ import {
 	absorbedAt,
 	errorNear,
 	leavesOf,
+	type LexEvent,
 	lexStatesOf,
+	lookaheadsBefore,
 	memberBefore,
 	ParseOracle,
 	parsesAsBuilt,
@@ -372,6 +374,11 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 		const next = leaves[k + 1];
 		return k < 0 || next === undefined || next.startIndex !== at ? undefined : memberBefore(rules, seam, leaves[k]!, next);
 	};
+	const readIn = (check: JoinCheck, events: readonly LexEvent[], end: number): Set<number> => {
+		const states = lexStatesOf(events, end, undefined, tables.names[check.symbol]!);
+		if (lookaheadsBefore(events, end, view.lookaheads).some((name) => tables.idsByName.get(name)!.some((id) => tables.isValid(check.state, id)))) states.add(check.state);
+		return states;
+	};
 	const resolved = new Map<string, 'differs' | 'same'>();
 	const checkKey = ({ seam, symbol, previous, next }: JoinCheck, state: number): string => `${seam}|${state}|${symbol}|${previous}|${next}`;
 	const attempt = (
@@ -415,7 +422,7 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 			if (!asBuilt) {
 				const events = oracle.lexEvents(spaced.text);
 				const nextAt = spaced.seam + SEAM_SPACE.length;
-				const reached = lexStatesOf(events, spaced.seam, undefined, tables.names[check.symbol]!).has(check.state);
+				const reached = readIn(check, events, spaced.seam).has(check.state);
 				if (!reached || readsToken(events, nextAt, nextAt + check.next.length)) return fail(check, reached ? REFUSED_IN_STATE : REFUSED_AT_SEAM);
 				check.verdict = 'unread';
 				return;
@@ -444,7 +451,7 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 			check.after = memberBefore(rules, check.seam, before, after);
 			return;
 		}
-		const hits = lexStatesOf(events, before.endIndex, undefined, tables.names[check.symbol]!);
+		const hits = readIn(check, events, before.endIndex);
 		hits.add(before.parseState);
 		for (const hit of hits) {
 			const key = checkKey(check, hit);
