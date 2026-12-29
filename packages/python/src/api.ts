@@ -46,10 +46,6 @@ export interface PythonAPI extends LanguageAPI {
 	};
 }
 
-/**
- * The hooks `createEngine` loads this language by. A builder taken from `namespaces` directly runs outside an engine,
- * so nothing it is given is checked at run time.
- */
 export const hooks: LanguageHooks<PythonAPI> = Object.freeze<LanguageHooks<PythonAPI>>({
 	name: 'python',
 	renderModuleHash: RENDER_MODULE_HASH,

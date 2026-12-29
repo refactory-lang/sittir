@@ -47,10 +47,6 @@ export interface TypescriptAPI extends LanguageAPI {
 	};
 }
 
-/**
- * The hooks `createEngine` loads this language by. A builder taken from `namespaces` directly runs outside an engine,
- * so nothing it is given is checked at run time.
- */
 export const hooks: LanguageHooks<TypescriptAPI> = Object.freeze<LanguageHooks<TypescriptAPI>>({
 	name: 'typescript',
 	renderModuleHash: RENDER_MODULE_HASH,

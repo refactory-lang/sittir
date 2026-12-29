@@ -31,10 +31,6 @@ export interface RegexAPI extends LanguageAPI {
 	readonly empty: RegexTypeMap['empty'];
 }
 
-/**
- * The hooks `createEngine` loads this language by. A builder taken from `namespaces` directly runs outside an engine,
- * so nothing it is given is checked at run time.
- */
 export const hooks: LanguageHooks<RegexAPI> = Object.freeze<LanguageHooks<RegexAPI>>({
 	name: 'regex',
 	renderModuleHash: RENDER_MODULE_HASH,

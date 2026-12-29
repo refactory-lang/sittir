@@ -74,7 +74,7 @@ class NamesUnwritten extends Error {
 const sameSlots = (a: NarrowedSlots, b: NarrowedSlots): boolean =>
 	a.size === b.size && [...a].every(([key, slots]) => b.get(key)?.size === slots.size && [...slots].every((slot) => b.get(key)!.has(slot)));
 
-const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'atLeast', 'currentHandle', 'decimalSpelling', 'holdsNone', 'literalValueIs', 'noFormBuildsError', 'partIs', 'refuseOtherPath', 'refuseOtherValue', 'refuseUnheld', 'respelled', 'spelledFrom', 'spelledValueIs', 'statedTextOf', 'statesOnly', 'textIsOneOf', 'textMatches', 'unbuilt', 'unrouted', 'unset'];
+const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'atLeast', 'decimalSpelling', 'holdsNone', 'literalValueIs', 'noFormBuildsError', 'partIs', 'refuseOtherPath', 'refuseOtherValue', 'refuseUnheld', 'respelled', 'spelledFrom', 'spelledValueIs', 'statedTextOf', 'statesOnly', 'textIsOneOf', 'textMatches', 'unbuilt', 'unrouted', 'unset'];
 
 export function emitPortableModule(builders: B, input: PortableEmitInput<PortableBuildTable>, pin: string, kinds: PinnedKinds): { readonly program: Built<B['program']>; readonly diagnostics: readonly PortableEmitDiagnostic[] } {
 	const t = pinnedGapsOf(builders, pin);
@@ -2279,19 +2279,10 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const type = [...wrappers.values()].reduceRight<TypeNode>((inner, { slots, flags, wrapper }) => typeRef(uses('WrappedBuild'), 'I', literals(slots), literals(flags), inner, wrapper), typeOf(placings[last]!));
 		return { type, stated: wrappers.size > 0 };
 	};
-	const counted = (path: string): Statement =>
-		t.expressionStatement(
-			t.callExpression.member({
-				callee: t.memberExpression({ object: call(id('currentHandle')), operator: '?.', property: 'admitArguments' }),
-				arguments: t.arguments(str(path), dot(id('arguments'), 'length'), num(1))
-			})
-		);
 	const rooted = (path: string, type: TypeNode, statements: readonly Statement[], returns?: RootReturn): void => {
-		const taking = (given: TypeNode) => t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: 'input', type: t.typeAnnotation(given) })));
-		const body = block(counted(path), ...statements);
-		if (returns?.input === undefined)
-			pathFunctions.push(t.functionDeclaration({ name: identifierOf(path), parameters: taking(type), ...(returns?.type === undefined ? {} : { returnType: t.typeAnnotation(returns.type) }), body }));
+		if (returns?.input === undefined) pathFunctions.push(constant(identifierOf(path), arrow('input', type, block(...statements), returns?.type)));
 		else {
+			const taking = (given: TypeNode) => t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: 'input', type: t.typeAnnotation(given) })));
 			pathFunctions.push(
 				t.functionSignature({
 					name: identifierOf(path),
@@ -2300,7 +2291,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 					returnType: t.typeAnnotation(returns.type),
 					terminator: ';'
 				}),
-				t.functionDeclaration({ name: identifierOf(path), parameters: taking(type), body })
+				t.functionDeclaration({ name: identifierOf(path), parameters: taking(type), body: block(...statements) })
 			);
 		}
 		roots.push(identifierOf(path));
@@ -2408,7 +2399,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		}
 	} while (settle() || grew);
 	for (const [key, slots] of settled) deps.set(`${key}$Slots`, new Set([...slots].flatMap((slot) => [...(slotItems.get(key)?.get(slot) ?? []), ...[unheld.get(key)?.get(slot) ?? []].flat().map((group) => `${group}$Slots`)])));
-	const live = new Set(pathFunctions.length === 0 ? roots : [...roots, 'currentHandle']);
+	const live = new Set(roots);
 	for (const name of live) for (const next of deps.get(name) ?? []) live.add(next);
 	const slotsDeclarations = sorted([...settled].filter(([key]) => live.has(`${key}$Slots`)), ([key]) => key).map(([key, slots]) => slotsDeclaration(key, slots));
 	const unions = new InternedUnions<TypeNode>('_I', String);

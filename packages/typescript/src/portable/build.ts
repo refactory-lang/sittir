@@ -26,7 +26,6 @@ import {
 	admittedStructure,
 	admittedWord,
 	atLeast,
-	currentHandle,
 	decimalSpelling,
 	holdsNone,
 	noFormBuildsError,
@@ -196372,99 +196371,73 @@ const type_template$342 = (
 	refuseUnheld('type.template', input, ['elements']);
 	return b.templateLiteralType(...(input.elements ?? []).map(type_template$342_elements));
 };
-function attribute(
+const attribute = (
 	input: ArmInput<PathInput<TypeScriptMap, 'attribute'>, attribute$Slots>
-): ReturnType<typeof b.decorator> {
-	currentHandle()?.admitArguments?.('attribute', arguments.length, 1);
+): ReturnType<typeof b.decorator> => {
 	refuseOtherPath('attribute', input);
 	return attribute$287(input);
-}
-
-function clause_case_label_default(input: PathInput<TypeScriptMap, 'clause.case.label.default'>) {
-	currentHandle()?.admitArguments?.('clause.case.label.default', arguments.length, 1);
+};
+const clause_case_label_default = (input: PathInput<TypeScriptMap, 'clause.case.label.default'>) => {
 	refuseOtherPath('clause.case.label.default', input, ['default']);
 	return clause_case_label_default$424(input);
-}
-
-function clause_case_switch(
+};
+const clause_case_switch = (
 	input: ArmInput<PathInput<TypeScriptMap, 'clause.case.switch'>, clause_case_switch$Slots>
-): ReturnType<typeof b.switchDefault> | ReturnType<typeof b.switchCase> {
-	currentHandle()?.admitArguments?.('clause.case.switch', arguments.length, 1);
+): ReturnType<typeof b.switchDefault> | ReturnType<typeof b.switchCase> => {
 	refuseOtherPath('clause.case.switch', input);
 	if (spelledValueIs(input.labels, 'default', true)) return clause_case_switch$233(input);
 	return clause_case_switch$232(input);
-}
-
-function clause_catch(
+};
+const clause_catch = (
 	input: ArmInput<PathInput<TypeScriptMap, 'clause.catch'>, clause_catch$Slots>
-): ReturnType<typeof b.catchClause> {
-	currentHandle()?.admitArguments?.('clause.catch', arguments.length, 1);
+): ReturnType<typeof b.catchClause> => {
 	refuseOtherPath('clause.catch', input);
 	return clause_catch$234(input);
-}
-
-function clause_extends(input: PathInput<TypeScriptMap, 'clause.extends'>): ReturnType<typeof b.extendsClause> {
-	currentHandle()?.admitArguments?.('clause.extends', arguments.length, 1);
+};
+const clause_extends = (input: PathInput<TypeScriptMap, 'clause.extends'>): ReturnType<typeof b.extendsClause> => {
 	refuseOtherPath('clause.extends', input);
 	return clause_extends$309(input);
-}
-
-function clause_extends_type(
+};
+const clause_extends_type = (
 	input: ArmInput<PathInput<TypeScriptMap, 'clause.extends.type'>, clause_extends_type$Slots>
-): ReturnType<typeof b.extendsTypeClause> {
-	currentHandle()?.admitArguments?.('clause.extends.type', arguments.length, 1);
+): ReturnType<typeof b.extendsTypeClause> => {
 	refuseOtherPath('clause.extends.type', input);
 	return clause_extends_type$320(input);
-}
-
-function clause_implements(
+};
+const clause_implements = (
 	input: ArmInput<PathInput<TypeScriptMap, 'clause.implements'>, clause_implements$Slots>
-): ReturnType<typeof b.implementsClause> {
-	currentHandle()?.admitArguments?.('clause.implements', arguments.length, 1);
+): ReturnType<typeof b.implementsClause> => {
 	refuseOtherPath('clause.implements', input);
 	return clause_implements$311(input);
-}
-
-function clause_import_attributes_legacy(
+};
+const clause_import_attributes_legacy = (
 	input: ArmInput<PathInput<TypeScriptMap, 'clause.import.attributes.legacy'>, clause_import_attributes_legacy$Slots>
-): ReturnType<typeof b.importAttribute> {
-	currentHandle()?.admitArguments?.('clause.import.attributes.legacy', arguments.length, 1);
+): ReturnType<typeof b.importAttribute> => {
 	refuseOtherPath('clause.import.attributes.legacy', input);
 	return clause_import_attributes_legacy$206(input);
-}
-
-function comment_block(input: PathInput<TypeScriptMap, 'comment.block'>): ReturnType<typeof b.commentBlock> {
-	currentHandle()?.admitArguments?.('comment.block', arguments.length, 1);
+};
+const comment_block = (input: PathInput<TypeScriptMap, 'comment.block'>): ReturnType<typeof b.commentBlock> => {
 	refuseOtherPath('comment.block', input);
 	return comment_block$133(input);
-}
-
-function comment_block_doc(input: PathInput<TypeScriptMap, 'comment.block.doc'>): ReturnType<typeof b.commentBlock> {
-	currentHandle()?.admitArguments?.('comment.block.doc', arguments.length, 1);
+};
+const comment_block_doc = (input: PathInput<TypeScriptMap, 'comment.block.doc'>): ReturnType<typeof b.commentBlock> => {
 	refuseOtherPath('comment.block.doc', input);
 	return comment_block_doc$133(input);
-}
-
-function comment_html(input: PathInput<TypeScriptMap, 'comment.html'>): ReturnType<typeof b.htmlComment> {
-	currentHandle()?.admitArguments?.('comment.html', arguments.length, 1);
+};
+const comment_html = (input: PathInput<TypeScriptMap, 'comment.html'>): ReturnType<typeof b.htmlComment> => {
 	refuseOtherPath('comment.html', input, true);
 	return comment_html$173(input);
-}
-
-function comment_line(input: PathInput<TypeScriptMap, 'comment.line'>): ReturnType<typeof b.commentLine> {
-	currentHandle()?.admitArguments?.('comment.line', arguments.length, 1);
+};
+const comment_line = (input: PathInput<TypeScriptMap, 'comment.line'>): ReturnType<typeof b.commentLine> => {
 	refuseOtherPath('comment.line', input);
 	return comment_line$132(input);
-}
-
-function declaration_export_namespace(
+};
+const declaration_export_namespace = (
 	input: PathInput<TypeScriptMap, 'declaration.export.namespace'>
-): ReturnType<typeof b.namespaceExport> {
-	currentHandle()?.admitArguments?.('declaration.export.namespace', arguments.length, 1);
+): ReturnType<typeof b.namespaceExport> => {
 	refuseOtherPath('declaration.export.namespace', input);
 	return declaration_export_namespace$194(input);
-}
-
+};
 function declaration_function<const I>(
 	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'declaration.function'>, declaration_function$Slots>>
 ):
@@ -196485,7 +196458,6 @@ function declaration_function<const I>(
 function declaration_function(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.function'>, declaration_function$Slots>
 ) {
-	currentHandle()?.admitArguments?.('declaration.function', arguments.length, 1);
 	refuseOtherPath('declaration.function', input);
 	if ((input.$modifiers ?? []).includes('generator') && input.name !== undefined) {
 		if (!(input.$modifiers ?? []).includes('ambient')) return declaration_function$253(input);
@@ -196508,7 +196480,6 @@ function declaration_function_signature<const I>(
 function declaration_function_signature(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.function.signature'>, declaration_function_signature$Slots>
 ) {
-	currentHandle()?.admitArguments?.('declaration.function.signature', arguments.length, 1);
 	refuseOtherPath('declaration.function.signature', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_function_signature$304(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
@@ -196534,7 +196505,6 @@ function declaration_import_alias<const I>(
 			ReturnType<typeof b.ambientDeclaration>
 	  >;
 function declaration_import_alias(input: PathInput<TypeScriptMap, 'declaration.import.alias'>) {
-	currentHandle()?.admitArguments?.('declaration.import.alias', arguments.length, 1);
 	refuseOtherPath('declaration.import.alias', input);
 	if (input.name !== undefined && input.path !== undefined && input.module === undefined) {
 		if (!(input.$modifiers ?? []).includes('ambient')) return declaration_import_alias$491(input);
@@ -196548,30 +196518,24 @@ function declaration_import_alias(input: PathInput<TypeScriptMap, 'declaration.i
 	throw new Error('declaration.import.alias: no seat of the root sets the modifiers it states');
 }
 
-function declaration_import_clause(
+const declaration_import_clause = (
 	input: PathInput<TypeScriptMap, 'declaration.import.clause'>
-): ReturnType<typeof b.importClause> {
-	currentHandle()?.admitArguments?.('declaration.import.clause', arguments.length, 1);
+): ReturnType<typeof b.importClause> => {
 	refuseOtherPath('declaration.import.clause', input);
 	return declaration_import_clause$201(input);
-}
-
-function declaration_import_namespace(
+};
+const declaration_import_namespace = (
 	input: PathInput<TypeScriptMap, 'declaration.import.namespace'>
-): ReturnType<typeof b.namespaceImport> {
-	currentHandle()?.admitArguments?.('declaration.import.namespace', arguments.length, 1);
+): ReturnType<typeof b.namespaceImport> => {
 	refuseOtherPath('declaration.import.namespace', input);
 	return declaration_import_namespace$203(input);
-}
-
-function declaration_import_specifier(
+};
+const declaration_import_specifier = (
 	input: PathInput<TypeScriptMap, 'declaration.import.specifier'>
-): ReturnType<typeof b.importSpecifier> {
-	currentHandle()?.admitArguments?.('declaration.import.specifier', arguments.length, 1);
+): ReturnType<typeof b.importSpecifier> => {
 	refuseOtherPath('declaration.import.specifier', input);
 	return declaration_import_specifier$205(input);
-}
-
+};
 function declaration_member_accessor_getter<const I>(
 	input: StatedInput<
 		I,
@@ -196590,7 +196554,6 @@ function declaration_member_accessor_getter(
 		declaration_member_accessor_getter$Slots
 	>
 ) {
-	currentHandle()?.admitArguments?.('declaration.member.accessor.getter', arguments.length, 1);
 	refuseOtherPath('declaration.member.accessor.getter', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined)
 		return declaration_member_accessor_getter$485(input);
@@ -196621,7 +196584,6 @@ function declaration_member_accessor_getter_private(
 		declaration_member_accessor_getter_private$Slots
 	>
 ) {
-	currentHandle()?.admitArguments?.('declaration.member.accessor.getter.private', arguments.length, 1);
 	refuseOtherPath('declaration.member.accessor.getter.private', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined)
 		return declaration_member_accessor_getter_private$485(input);
@@ -196652,7 +196614,6 @@ function declaration_member_accessor_getter_private_name(
 		declaration_member_accessor_getter_private_name$Slots
 	>
 ) {
-	currentHandle()?.admitArguments?.('declaration.member.accessor.getter.private_name', arguments.length, 1);
 	refuseOtherPath('declaration.member.accessor.getter.private_name', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined)
 		return declaration_member_accessor_getter_private_name$485(input);
@@ -196683,7 +196644,6 @@ function declaration_member_accessor_getter_protected(
 		declaration_member_accessor_getter_protected$Slots
 	>
 ) {
-	currentHandle()?.admitArguments?.('declaration.member.accessor.getter.protected', arguments.length, 1);
 	refuseOtherPath('declaration.member.accessor.getter.protected', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined)
 		return declaration_member_accessor_getter_protected$485(input);
@@ -196714,7 +196674,6 @@ function declaration_member_accessor_getter_public(
 		declaration_member_accessor_getter_public$Slots
 	>
 ) {
-	currentHandle()?.admitArguments?.('declaration.member.accessor.getter.public', arguments.length, 1);
 	refuseOtherPath('declaration.member.accessor.getter.public', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined)
 		return declaration_member_accessor_getter_public$485(input);
@@ -196724,117 +196683,87 @@ function declaration_member_accessor_getter_public(
 	});
 }
 
-function declaration_member_accessor_getter_signature(
+const declaration_member_accessor_getter_signature = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.getter.signature'>,
 		declaration_member_accessor_getter_signature$Slots
 	>
-): ReturnType<typeof b.methodSignatureGetter> {
-	currentHandle()?.admitArguments?.('declaration.member.accessor.getter.signature', arguments.length, 1);
+): ReturnType<typeof b.methodSignatureGetter> => {
 	refuseOtherPath('declaration.member.accessor.getter.signature', input);
 	return declaration_member_accessor_getter_signature$488(input);
-}
-
-function declaration_member_accessor_getter_signature_abstract(
+};
+const declaration_member_accessor_getter_signature_abstract = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.abstract'>,
 		declaration_member_accessor_getter_signature_abstract$Slots
 	>
-): ReturnType<typeof b.abstractMethodSignatureGetter> {
-	currentHandle()?.admitArguments?.('declaration.member.accessor.getter.signature.abstract', arguments.length, 1);
+): ReturnType<typeof b.abstractMethodSignatureGetter> => {
 	refuseOtherPath('declaration.member.accessor.getter.signature.abstract', input);
 	return declaration_member_accessor_getter_signature_abstract$494(input);
-}
-
-function declaration_member_accessor_getter_signature_abstract_private(
+};
+const declaration_member_accessor_getter_signature_abstract_private = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.abstract.private'>,
 		declaration_member_accessor_getter_signature_abstract_private$Slots
 	>
-): ReturnType<typeof b.abstractMethodSignatureGetter> {
-	currentHandle()?.admitArguments?.(
-		'declaration.member.accessor.getter.signature.abstract.private',
-		arguments.length,
-		1
-	);
+): ReturnType<typeof b.abstractMethodSignatureGetter> => {
 	refuseOtherPath('declaration.member.accessor.getter.signature.abstract.private', input);
 	return declaration_member_accessor_getter_signature_abstract_private$494(input);
-}
-
-function declaration_member_accessor_getter_signature_abstract_protected(
+};
+const declaration_member_accessor_getter_signature_abstract_protected = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.abstract.protected'>,
 		declaration_member_accessor_getter_signature_abstract_protected$Slots
 	>
-): ReturnType<typeof b.abstractMethodSignatureGetter> {
-	currentHandle()?.admitArguments?.(
-		'declaration.member.accessor.getter.signature.abstract.protected',
-		arguments.length,
-		1
-	);
+): ReturnType<typeof b.abstractMethodSignatureGetter> => {
 	refuseOtherPath('declaration.member.accessor.getter.signature.abstract.protected', input);
 	return declaration_member_accessor_getter_signature_abstract_protected$494(input);
-}
-
-function declaration_member_accessor_getter_signature_abstract_public(
+};
+const declaration_member_accessor_getter_signature_abstract_public = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.abstract.public'>,
 		declaration_member_accessor_getter_signature_abstract_public$Slots
 	>
-): ReturnType<typeof b.abstractMethodSignatureGetter> {
-	currentHandle()?.admitArguments?.(
-		'declaration.member.accessor.getter.signature.abstract.public',
-		arguments.length,
-		1
-	);
+): ReturnType<typeof b.abstractMethodSignatureGetter> => {
 	refuseOtherPath('declaration.member.accessor.getter.signature.abstract.public', input);
 	return declaration_member_accessor_getter_signature_abstract_public$494(input);
-}
-
-function declaration_member_accessor_getter_signature_private(
+};
+const declaration_member_accessor_getter_signature_private = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.private'>,
 		declaration_member_accessor_getter_signature_private$Slots
 	>
-): ReturnType<typeof b.methodSignatureGetter> {
-	currentHandle()?.admitArguments?.('declaration.member.accessor.getter.signature.private', arguments.length, 1);
+): ReturnType<typeof b.methodSignatureGetter> => {
 	refuseOtherPath('declaration.member.accessor.getter.signature.private', input);
 	return declaration_member_accessor_getter_signature_private$488(input);
-}
-
-function declaration_member_accessor_getter_signature_private_name(
+};
+const declaration_member_accessor_getter_signature_private_name = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.private_name'>,
 		declaration_member_accessor_getter_signature_private_name$Slots
 	>
-): ReturnType<typeof b.methodSignatureGetter> {
-	currentHandle()?.admitArguments?.('declaration.member.accessor.getter.signature.private_name', arguments.length, 1);
+): ReturnType<typeof b.methodSignatureGetter> => {
 	refuseOtherPath('declaration.member.accessor.getter.signature.private_name', input);
 	return declaration_member_accessor_getter_signature_private_name$488(input);
-}
-
-function declaration_member_accessor_getter_signature_protected(
+};
+const declaration_member_accessor_getter_signature_protected = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.protected'>,
 		declaration_member_accessor_getter_signature_protected$Slots
 	>
-): ReturnType<typeof b.methodSignatureGetter> {
-	currentHandle()?.admitArguments?.('declaration.member.accessor.getter.signature.protected', arguments.length, 1);
+): ReturnType<typeof b.methodSignatureGetter> => {
 	refuseOtherPath('declaration.member.accessor.getter.signature.protected', input);
 	return declaration_member_accessor_getter_signature_protected$488(input);
-}
-
-function declaration_member_accessor_getter_signature_public(
+};
+const declaration_member_accessor_getter_signature_public = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.public'>,
 		declaration_member_accessor_getter_signature_public$Slots
 	>
-): ReturnType<typeof b.methodSignatureGetter> {
-	currentHandle()?.admitArguments?.('declaration.member.accessor.getter.signature.public', arguments.length, 1);
+): ReturnType<typeof b.methodSignatureGetter> => {
 	refuseOtherPath('declaration.member.accessor.getter.signature.public', input);
 	return declaration_member_accessor_getter_signature_public$488(input);
-}
-
+};
 function declaration_member_accessor_setter<const I>(
 	input: StatedInput<
 		I,
@@ -196853,7 +196782,6 @@ function declaration_member_accessor_setter(
 		declaration_member_accessor_setter$Slots
 	>
 ) {
-	currentHandle()?.admitArguments?.('declaration.member.accessor.setter', arguments.length, 1);
 	refuseOtherPath('declaration.member.accessor.setter', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined)
 		return declaration_member_accessor_setter$486(input);
@@ -196884,7 +196812,6 @@ function declaration_member_accessor_setter_private(
 		declaration_member_accessor_setter_private$Slots
 	>
 ) {
-	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.private', arguments.length, 1);
 	refuseOtherPath('declaration.member.accessor.setter.private', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined)
 		return declaration_member_accessor_setter_private$486(input);
@@ -196915,7 +196842,6 @@ function declaration_member_accessor_setter_private_name(
 		declaration_member_accessor_setter_private_name$Slots
 	>
 ) {
-	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.private_name', arguments.length, 1);
 	refuseOtherPath('declaration.member.accessor.setter.private_name', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined)
 		return declaration_member_accessor_setter_private_name$486(input);
@@ -196946,7 +196872,6 @@ function declaration_member_accessor_setter_protected(
 		declaration_member_accessor_setter_protected$Slots
 	>
 ) {
-	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.protected', arguments.length, 1);
 	refuseOtherPath('declaration.member.accessor.setter.protected', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined)
 		return declaration_member_accessor_setter_protected$486(input);
@@ -196977,7 +196902,6 @@ function declaration_member_accessor_setter_public(
 		declaration_member_accessor_setter_public$Slots
 	>
 ) {
-	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.public', arguments.length, 1);
 	refuseOtherPath('declaration.member.accessor.setter.public', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined)
 		return declaration_member_accessor_setter_public$486(input);
@@ -196987,422 +196911,334 @@ function declaration_member_accessor_setter_public(
 	});
 }
 
-function declaration_member_accessor_setter_signature(
+const declaration_member_accessor_setter_signature = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.setter.signature'>,
 		declaration_member_accessor_setter_signature$Slots
 	>
-): ReturnType<typeof b.methodSignatureSetter> {
-	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.signature', arguments.length, 1);
+): ReturnType<typeof b.methodSignatureSetter> => {
 	refuseOtherPath('declaration.member.accessor.setter.signature', input);
 	return declaration_member_accessor_setter_signature$489(input);
-}
-
-function declaration_member_accessor_setter_signature_abstract(
+};
+const declaration_member_accessor_setter_signature_abstract = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.abstract'>,
 		declaration_member_accessor_setter_signature_abstract$Slots
 	>
-): ReturnType<typeof b.abstractMethodSignatureSetter> {
-	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.signature.abstract', arguments.length, 1);
+): ReturnType<typeof b.abstractMethodSignatureSetter> => {
 	refuseOtherPath('declaration.member.accessor.setter.signature.abstract', input);
 	return declaration_member_accessor_setter_signature_abstract$495(input);
-}
-
-function declaration_member_accessor_setter_signature_abstract_private(
+};
+const declaration_member_accessor_setter_signature_abstract_private = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.abstract.private'>,
 		declaration_member_accessor_setter_signature_abstract_private$Slots
 	>
-): ReturnType<typeof b.abstractMethodSignatureSetter> {
-	currentHandle()?.admitArguments?.(
-		'declaration.member.accessor.setter.signature.abstract.private',
-		arguments.length,
-		1
-	);
+): ReturnType<typeof b.abstractMethodSignatureSetter> => {
 	refuseOtherPath('declaration.member.accessor.setter.signature.abstract.private', input);
 	return declaration_member_accessor_setter_signature_abstract_private$495(input);
-}
-
-function declaration_member_accessor_setter_signature_abstract_protected(
+};
+const declaration_member_accessor_setter_signature_abstract_protected = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.abstract.protected'>,
 		declaration_member_accessor_setter_signature_abstract_protected$Slots
 	>
-): ReturnType<typeof b.abstractMethodSignatureSetter> {
-	currentHandle()?.admitArguments?.(
-		'declaration.member.accessor.setter.signature.abstract.protected',
-		arguments.length,
-		1
-	);
+): ReturnType<typeof b.abstractMethodSignatureSetter> => {
 	refuseOtherPath('declaration.member.accessor.setter.signature.abstract.protected', input);
 	return declaration_member_accessor_setter_signature_abstract_protected$495(input);
-}
-
-function declaration_member_accessor_setter_signature_abstract_public(
+};
+const declaration_member_accessor_setter_signature_abstract_public = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.abstract.public'>,
 		declaration_member_accessor_setter_signature_abstract_public$Slots
 	>
-): ReturnType<typeof b.abstractMethodSignatureSetter> {
-	currentHandle()?.admitArguments?.(
-		'declaration.member.accessor.setter.signature.abstract.public',
-		arguments.length,
-		1
-	);
+): ReturnType<typeof b.abstractMethodSignatureSetter> => {
 	refuseOtherPath('declaration.member.accessor.setter.signature.abstract.public', input);
 	return declaration_member_accessor_setter_signature_abstract_public$495(input);
-}
-
-function declaration_member_accessor_setter_signature_private(
+};
+const declaration_member_accessor_setter_signature_private = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.private'>,
 		declaration_member_accessor_setter_signature_private$Slots
 	>
-): ReturnType<typeof b.methodSignatureSetter> {
-	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.signature.private', arguments.length, 1);
+): ReturnType<typeof b.methodSignatureSetter> => {
 	refuseOtherPath('declaration.member.accessor.setter.signature.private', input);
 	return declaration_member_accessor_setter_signature_private$489(input);
-}
-
-function declaration_member_accessor_setter_signature_private_name(
+};
+const declaration_member_accessor_setter_signature_private_name = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.private_name'>,
 		declaration_member_accessor_setter_signature_private_name$Slots
 	>
-): ReturnType<typeof b.methodSignatureSetter> {
-	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.signature.private_name', arguments.length, 1);
+): ReturnType<typeof b.methodSignatureSetter> => {
 	refuseOtherPath('declaration.member.accessor.setter.signature.private_name', input);
 	return declaration_member_accessor_setter_signature_private_name$489(input);
-}
-
-function declaration_member_accessor_setter_signature_protected(
+};
+const declaration_member_accessor_setter_signature_protected = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.protected'>,
 		declaration_member_accessor_setter_signature_protected$Slots
 	>
-): ReturnType<typeof b.methodSignatureSetter> {
-	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.signature.protected', arguments.length, 1);
+): ReturnType<typeof b.methodSignatureSetter> => {
 	refuseOtherPath('declaration.member.accessor.setter.signature.protected', input);
 	return declaration_member_accessor_setter_signature_protected$489(input);
-}
-
-function declaration_member_accessor_setter_signature_public(
+};
+const declaration_member_accessor_setter_signature_public = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.public'>,
 		declaration_member_accessor_setter_signature_public$Slots
 	>
-): ReturnType<typeof b.methodSignatureSetter> {
-	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.signature.public', arguments.length, 1);
+): ReturnType<typeof b.methodSignatureSetter> => {
 	refuseOtherPath('declaration.member.accessor.setter.signature.public', input);
 	return declaration_member_accessor_setter_signature_public$489(input);
-}
-
-function declaration_member_constructor(
+};
+const declaration_member_constructor = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.constructor'>, declaration_member_constructor$Slots>
-): ReturnType<typeof b.constructorDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.constructor', arguments.length, 1);
+): ReturnType<typeof b.constructorDeclaration> => {
 	refuseOtherPath('declaration.member.constructor', input);
 	return declaration_member_constructor$408(input);
-}
-
-function declaration_member_constructor_private(
+};
+const declaration_member_constructor_private = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.constructor.private'>,
 		declaration_member_constructor_private$Slots
 	>
-): ReturnType<typeof b.constructorDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.constructor.private', arguments.length, 1);
+): ReturnType<typeof b.constructorDeclaration> => {
 	refuseOtherPath('declaration.member.constructor.private', input);
 	return declaration_member_constructor_private$408(input);
-}
-
-function declaration_member_constructor_protected(
+};
+const declaration_member_constructor_protected = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.constructor.protected'>,
 		declaration_member_constructor_protected$Slots
 	>
-): ReturnType<typeof b.constructorDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.constructor.protected', arguments.length, 1);
+): ReturnType<typeof b.constructorDeclaration> => {
 	refuseOtherPath('declaration.member.constructor.protected', input);
 	return declaration_member_constructor_protected$408(input);
-}
-
-function declaration_member_constructor_public(
+};
+const declaration_member_constructor_public = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.constructor.public'>,
 		declaration_member_constructor_public$Slots
 	>
-): ReturnType<typeof b.constructorDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.constructor.public', arguments.length, 1);
+): ReturnType<typeof b.constructorDeclaration> => {
 	refuseOtherPath('declaration.member.constructor.public', input);
 	return declaration_member_constructor_public$408(input);
-}
-
-function declaration_member_constructor_signature(
+};
+const declaration_member_constructor_signature = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.constructor.signature'>,
 		declaration_member_constructor_signature$Slots
 	>
-): ReturnType<typeof b.constructorSignature> {
-	currentHandle()?.admitArguments?.('declaration.member.constructor.signature', arguments.length, 1);
+): ReturnType<typeof b.constructorSignature> => {
 	refuseOtherPath('declaration.member.constructor.signature', input);
 	return declaration_member_constructor_signature$409(input);
-}
-
-function declaration_member_constructor_signature_private(
+};
+const declaration_member_constructor_signature_private = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.constructor.signature.private'>,
 		declaration_member_constructor_signature_private$Slots
 	>
-): ReturnType<typeof b.constructorSignature> {
-	currentHandle()?.admitArguments?.('declaration.member.constructor.signature.private', arguments.length, 1);
+): ReturnType<typeof b.constructorSignature> => {
 	refuseOtherPath('declaration.member.constructor.signature.private', input);
 	return declaration_member_constructor_signature_private$409(input);
-}
-
-function declaration_member_constructor_signature_protected(
+};
+const declaration_member_constructor_signature_protected = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.constructor.signature.protected'>,
 		declaration_member_constructor_signature_protected$Slots
 	>
-): ReturnType<typeof b.constructorSignature> {
-	currentHandle()?.admitArguments?.('declaration.member.constructor.signature.protected', arguments.length, 1);
+): ReturnType<typeof b.constructorSignature> => {
 	refuseOtherPath('declaration.member.constructor.signature.protected', input);
 	return declaration_member_constructor_signature_protected$409(input);
-}
-
-function declaration_member_constructor_signature_public(
+};
+const declaration_member_constructor_signature_public = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.constructor.signature.public'>,
 		declaration_member_constructor_signature_public$Slots
 	>
-): ReturnType<typeof b.constructorSignature> {
-	currentHandle()?.admitArguments?.('declaration.member.constructor.signature.public', arguments.length, 1);
+): ReturnType<typeof b.constructorSignature> => {
 	refuseOtherPath('declaration.member.constructor.signature.public', input);
 	return declaration_member_constructor_signature_public$409(input);
-}
-
-function declaration_member_enum_member(
+};
+const declaration_member_enum_member = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.enum_member'>, declaration_member_enum_member$Slots>
-): ReturnType<typeof b.enumBodyElementName> | ReturnType<typeof b.enumAssignment> {
-	currentHandle()?.admitArguments?.('declaration.member.enum_member', arguments.length, 1);
+): ReturnType<typeof b.enumBodyElementName> | ReturnType<typeof b.enumAssignment> => {
 	refuseOtherPath('declaration.member.enum_member', input);
 	if (input.name !== undefined && input.value === undefined) return declaration_member_enum_member$378(input);
 	return declaration_member_enum_member$323(input);
-}
-
-function declaration_member_field(
+};
+const declaration_member_field = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.field'>, declaration_member_field$Slots>
-): ReturnType<typeof b.publicFieldDefinitionPlain> {
-	currentHandle()?.admitArguments?.('declaration.member.field', arguments.length, 1);
+): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field', input);
 	return declaration_member_field$496(input);
-}
-
-function declaration_member_field_definite(
+};
+const declaration_member_field_definite = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.definite'>,
 		declaration_member_field_definite$Slots
 	>
-): ReturnType<typeof b.publicFieldDefinitionPlain> {
-	currentHandle()?.admitArguments?.('declaration.member.field.definite', arguments.length, 1);
+): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field.definite', input);
 	return declaration_member_field_definite$496(input);
-}
-
-function declaration_member_field_definite_private(
+};
+const declaration_member_field_definite_private = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.definite.private'>,
 		declaration_member_field_definite_private$Slots
 	>
-): ReturnType<typeof b.publicFieldDefinitionPlain> {
-	currentHandle()?.admitArguments?.('declaration.member.field.definite.private', arguments.length, 1);
+): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field.definite.private', input);
 	return declaration_member_field_definite_private$496(input);
-}
-
-function declaration_member_field_definite_private_name(
+};
+const declaration_member_field_definite_private_name = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.definite.private_name'>,
 		declaration_member_field_definite_private_name$Slots
 	>
-): ReturnType<typeof b.publicFieldDefinitionPlain> {
-	currentHandle()?.admitArguments?.('declaration.member.field.definite.private_name', arguments.length, 1);
+): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field.definite.private_name', input);
 	return declaration_member_field_definite_private_name$496(input);
-}
-
-function declaration_member_field_definite_protected(
+};
+const declaration_member_field_definite_protected = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.definite.protected'>,
 		declaration_member_field_definite_protected$Slots
 	>
-): ReturnType<typeof b.publicFieldDefinitionPlain> {
-	currentHandle()?.admitArguments?.('declaration.member.field.definite.protected', arguments.length, 1);
+): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field.definite.protected', input);
 	return declaration_member_field_definite_protected$496(input);
-}
-
-function declaration_member_field_definite_public(
+};
+const declaration_member_field_definite_public = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.definite.public'>,
 		declaration_member_field_definite_public$Slots
 	>
-): ReturnType<typeof b.publicFieldDefinitionPlain> {
-	currentHandle()?.admitArguments?.('declaration.member.field.definite.public', arguments.length, 1);
+): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field.definite.public', input);
 	return declaration_member_field_definite_public$496(input);
-}
-
-function declaration_member_field_optional(
+};
+const declaration_member_field_optional = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.optional'>,
 		declaration_member_field_optional$Slots
 	>
-): ReturnType<typeof b.publicFieldDefinitionPlain> {
-	currentHandle()?.admitArguments?.('declaration.member.field.optional', arguments.length, 1);
+): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field.optional', input);
 	return declaration_member_field_optional$496(input);
-}
-
-function declaration_member_field_optional_private(
+};
+const declaration_member_field_optional_private = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.optional.private'>,
 		declaration_member_field_optional_private$Slots
 	>
-): ReturnType<typeof b.publicFieldDefinitionPlain> {
-	currentHandle()?.admitArguments?.('declaration.member.field.optional.private', arguments.length, 1);
+): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field.optional.private', input);
 	return declaration_member_field_optional_private$496(input);
-}
-
-function declaration_member_field_optional_private_name(
+};
+const declaration_member_field_optional_private_name = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.optional.private_name'>,
 		declaration_member_field_optional_private_name$Slots
 	>
-): ReturnType<typeof b.publicFieldDefinitionPlain> {
-	currentHandle()?.admitArguments?.('declaration.member.field.optional.private_name', arguments.length, 1);
+): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field.optional.private_name', input);
 	return declaration_member_field_optional_private_name$496(input);
-}
-
-function declaration_member_field_optional_protected(
+};
+const declaration_member_field_optional_protected = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.optional.protected'>,
 		declaration_member_field_optional_protected$Slots
 	>
-): ReturnType<typeof b.publicFieldDefinitionPlain> {
-	currentHandle()?.admitArguments?.('declaration.member.field.optional.protected', arguments.length, 1);
+): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field.optional.protected', input);
 	return declaration_member_field_optional_protected$496(input);
-}
-
-function declaration_member_field_optional_public(
+};
+const declaration_member_field_optional_public = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.optional.public'>,
 		declaration_member_field_optional_public$Slots
 	>
-): ReturnType<typeof b.publicFieldDefinitionPlain> {
-	currentHandle()?.admitArguments?.('declaration.member.field.optional.public', arguments.length, 1);
+): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field.optional.public', input);
 	return declaration_member_field_optional_public$496(input);
-}
-
-function declaration_member_field_private(
+};
+const declaration_member_field_private = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.field.private'>, declaration_member_field_private$Slots>
-): ReturnType<typeof b.publicFieldDefinitionPlain> {
-	currentHandle()?.admitArguments?.('declaration.member.field.private', arguments.length, 1);
+): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field.private', input);
 	return declaration_member_field_private$496(input);
-}
-
-function declaration_member_field_private_name(
+};
+const declaration_member_field_private_name = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.private_name'>,
 		declaration_member_field_private_name$Slots
 	>
-): ReturnType<typeof b.publicFieldDefinitionPlain> {
-	currentHandle()?.admitArguments?.('declaration.member.field.private_name', arguments.length, 1);
+): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field.private_name', input);
 	return declaration_member_field_private_name$496(input);
-}
-
-function declaration_member_field_protected(
+};
+const declaration_member_field_protected = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.protected'>,
 		declaration_member_field_protected$Slots
 	>
-): ReturnType<typeof b.publicFieldDefinitionPlain> {
-	currentHandle()?.admitArguments?.('declaration.member.field.protected', arguments.length, 1);
+): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field.protected', input);
 	return declaration_member_field_protected$496(input);
-}
-
-function declaration_member_field_public(
+};
+const declaration_member_field_public = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.field.public'>, declaration_member_field_public$Slots>
-): ReturnType<typeof b.publicFieldDefinitionPlain> {
-	currentHandle()?.admitArguments?.('declaration.member.field.public', arguments.length, 1);
+): ReturnType<typeof b.publicFieldDefinitionPlain> => {
 	refuseOtherPath('declaration.member.field.public', input);
 	return declaration_member_field_public$496(input);
-}
-
-function declaration_member_field_signature(
+};
+const declaration_member_field_signature = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.signature'>,
 		declaration_member_field_signature$Slots
 	>
-): ReturnType<typeof b.propertySignature> {
-	currentHandle()?.admitArguments?.('declaration.member.field.signature', arguments.length, 1);
+): ReturnType<typeof b.propertySignature> => {
 	refuseOtherPath('declaration.member.field.signature', input);
 	return declaration_member_field_signature$361(input);
-}
-
-function declaration_member_field_signature_private(
+};
+const declaration_member_field_signature_private = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.signature.private'>,
 		declaration_member_field_signature_private$Slots
 	>
-): ReturnType<typeof b.propertySignature> {
-	currentHandle()?.admitArguments?.('declaration.member.field.signature.private', arguments.length, 1);
+): ReturnType<typeof b.propertySignature> => {
 	refuseOtherPath('declaration.member.field.signature.private', input);
 	return declaration_member_field_signature_private$361(input);
-}
-
-function declaration_member_field_signature_private_name(
+};
+const declaration_member_field_signature_private_name = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.signature.private_name'>,
 		declaration_member_field_signature_private_name$Slots
 	>
-): ReturnType<typeof b.propertySignature> {
-	currentHandle()?.admitArguments?.('declaration.member.field.signature.private_name', arguments.length, 1);
+): ReturnType<typeof b.propertySignature> => {
 	refuseOtherPath('declaration.member.field.signature.private_name', input);
 	return declaration_member_field_signature_private_name$361(input);
-}
-
-function declaration_member_field_signature_protected(
+};
+const declaration_member_field_signature_protected = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.signature.protected'>,
 		declaration_member_field_signature_protected$Slots
 	>
-): ReturnType<typeof b.propertySignature> {
-	currentHandle()?.admitArguments?.('declaration.member.field.signature.protected', arguments.length, 1);
+): ReturnType<typeof b.propertySignature> => {
 	refuseOtherPath('declaration.member.field.signature.protected', input);
 	return declaration_member_field_signature_protected$361(input);
-}
-
-function declaration_member_field_signature_public(
+};
+const declaration_member_field_signature_public = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.field.signature.public'>,
 		declaration_member_field_signature_public$Slots
 	>
-): ReturnType<typeof b.propertySignature> {
-	currentHandle()?.admitArguments?.('declaration.member.field.signature.public', arguments.length, 1);
+): ReturnType<typeof b.propertySignature> => {
 	refuseOtherPath('declaration.member.field.signature.public', input);
 	return declaration_member_field_signature_public$361(input);
-}
-
+};
 function declaration_member_method<const I>(
 	input: StatedInput<
 		I,
@@ -197418,7 +197254,6 @@ function declaration_member_method<const I>(
 function declaration_member_method(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.method'>, declaration_member_method$Slots>
 ) {
-	currentHandle()?.admitArguments?.('declaration.member.method', arguments.length, 1);
 	refuseOtherPath('declaration.member.method', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined)
 		return declaration_member_method$484(input);
@@ -197446,7 +197281,6 @@ function declaration_member_method_private(
 		declaration_member_method_private$Slots
 	>
 ) {
-	currentHandle()?.admitArguments?.('declaration.member.method.private', arguments.length, 1);
 	refuseOtherPath('declaration.member.method.private', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined)
 		return declaration_member_method_private$484(input);
@@ -197477,7 +197311,6 @@ function declaration_member_method_private_name(
 		declaration_member_method_private_name$Slots
 	>
 ) {
-	currentHandle()?.admitArguments?.('declaration.member.method.private_name', arguments.length, 1);
 	refuseOtherPath('declaration.member.method.private_name', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined)
 		return declaration_member_method_private_name$484(input);
@@ -197505,7 +197338,6 @@ function declaration_member_method_protected(
 		declaration_member_method_protected$Slots
 	>
 ) {
-	currentHandle()?.admitArguments?.('declaration.member.method.protected', arguments.length, 1);
 	refuseOtherPath('declaration.member.method.protected', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined)
 		return declaration_member_method_protected$484(input);
@@ -197530,7 +197362,6 @@ function declaration_member_method_public<const I>(
 function declaration_member_method_public(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>
 ) {
-	currentHandle()?.admitArguments?.('declaration.member.method.public', arguments.length, 1);
 	refuseOtherPath('declaration.member.method.public', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined)
 		return declaration_member_method_public$484(input);
@@ -197540,160 +197371,132 @@ function declaration_member_method_public(
 	});
 }
 
-function declaration_member_method_signature(
+const declaration_member_method_signature = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.signature'>,
 		declaration_member_method_signature$Slots
 	>
-): ReturnType<typeof b.methodSignaturePlain> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature', arguments.length, 1);
+): ReturnType<typeof b.methodSignaturePlain> => {
 	refuseOtherPath('declaration.member.method.signature', input);
 	return declaration_member_method_signature$487(input);
-}
-
-function declaration_member_method_signature_abstract(
+};
+const declaration_member_method_signature_abstract = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.signature.abstract'>,
 		declaration_member_method_signature_abstract$Slots
 	>
-): ReturnType<typeof b.abstractMethodSignaturePlain> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature.abstract', arguments.length, 1);
+): ReturnType<typeof b.abstractMethodSignaturePlain> => {
 	refuseOtherPath('declaration.member.method.signature.abstract', input);
 	return declaration_member_method_signature_abstract$493(input);
-}
-
-function declaration_member_method_signature_abstract_private(
+};
+const declaration_member_method_signature_abstract_private = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.signature.abstract.private'>,
 		declaration_member_method_signature_abstract_private$Slots
 	>
-): ReturnType<typeof b.abstractMethodSignaturePlain> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature.abstract.private', arguments.length, 1);
+): ReturnType<typeof b.abstractMethodSignaturePlain> => {
 	refuseOtherPath('declaration.member.method.signature.abstract.private', input);
 	return declaration_member_method_signature_abstract_private$493(input);
-}
-
-function declaration_member_method_signature_abstract_protected(
+};
+const declaration_member_method_signature_abstract_protected = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.signature.abstract.protected'>,
 		declaration_member_method_signature_abstract_protected$Slots
 	>
-): ReturnType<typeof b.abstractMethodSignaturePlain> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature.abstract.protected', arguments.length, 1);
+): ReturnType<typeof b.abstractMethodSignaturePlain> => {
 	refuseOtherPath('declaration.member.method.signature.abstract.protected', input);
 	return declaration_member_method_signature_abstract_protected$493(input);
-}
-
-function declaration_member_method_signature_abstract_public(
+};
+const declaration_member_method_signature_abstract_public = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.signature.abstract.public'>,
 		declaration_member_method_signature_abstract_public$Slots
 	>
-): ReturnType<typeof b.abstractMethodSignaturePlain> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature.abstract.public', arguments.length, 1);
+): ReturnType<typeof b.abstractMethodSignaturePlain> => {
 	refuseOtherPath('declaration.member.method.signature.abstract.public', input);
 	return declaration_member_method_signature_abstract_public$493(input);
-}
-
-function declaration_member_method_signature_private(
+};
+const declaration_member_method_signature_private = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.signature.private'>,
 		declaration_member_method_signature_private$Slots
 	>
-): ReturnType<typeof b.methodSignaturePlain> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature.private', arguments.length, 1);
+): ReturnType<typeof b.methodSignaturePlain> => {
 	refuseOtherPath('declaration.member.method.signature.private', input);
 	return declaration_member_method_signature_private$487(input);
-}
-
-function declaration_member_method_signature_private_name(
+};
+const declaration_member_method_signature_private_name = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.signature.private_name'>,
 		declaration_member_method_signature_private_name$Slots
 	>
-): ReturnType<typeof b.methodSignaturePlain> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature.private_name', arguments.length, 1);
+): ReturnType<typeof b.methodSignaturePlain> => {
 	refuseOtherPath('declaration.member.method.signature.private_name', input);
 	return declaration_member_method_signature_private_name$487(input);
-}
-
-function declaration_member_method_signature_protected(
+};
+const declaration_member_method_signature_protected = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.signature.protected'>,
 		declaration_member_method_signature_protected$Slots
 	>
-): ReturnType<typeof b.methodSignaturePlain> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature.protected', arguments.length, 1);
+): ReturnType<typeof b.methodSignaturePlain> => {
 	refuseOtherPath('declaration.member.method.signature.protected', input);
 	return declaration_member_method_signature_protected$487(input);
-}
-
-function declaration_member_method_signature_public(
+};
+const declaration_member_method_signature_public = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.signature.public'>,
 		declaration_member_method_signature_public$Slots
 	>
-): ReturnType<typeof b.methodSignaturePlain> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature.public', arguments.length, 1);
+): ReturnType<typeof b.methodSignaturePlain> => {
 	refuseOtherPath('declaration.member.method.signature.public', input);
 	return declaration_member_method_signature_public$487(input);
-}
-
-function declaration_member_method_signature_static(
+};
+const declaration_member_method_signature_static = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.signature.static'>,
 		declaration_member_method_signature_static$Slots
 	>
-): ReturnType<typeof b.methodSignaturePlain> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature.static', arguments.length, 1);
+): ReturnType<typeof b.methodSignaturePlain> => {
 	refuseOtherPath('declaration.member.method.signature.static', input);
 	return declaration_member_method_signature_static$487(input);
-}
-
-function declaration_member_method_signature_static_private(
+};
+const declaration_member_method_signature_static_private = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.signature.static.private'>,
 		declaration_member_method_signature_static_private$Slots
 	>
-): ReturnType<typeof b.methodSignaturePlain> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature.static.private', arguments.length, 1);
+): ReturnType<typeof b.methodSignaturePlain> => {
 	refuseOtherPath('declaration.member.method.signature.static.private', input);
 	return declaration_member_method_signature_static_private$487(input);
-}
-
-function declaration_member_method_signature_static_private_name(
+};
+const declaration_member_method_signature_static_private_name = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.signature.static.private_name'>,
 		declaration_member_method_signature_static_private_name$Slots
 	>
-): ReturnType<typeof b.methodSignaturePlain> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature.static.private_name', arguments.length, 1);
+): ReturnType<typeof b.methodSignaturePlain> => {
 	refuseOtherPath('declaration.member.method.signature.static.private_name', input);
 	return declaration_member_method_signature_static_private_name$487(input);
-}
-
-function declaration_member_method_signature_static_protected(
+};
+const declaration_member_method_signature_static_protected = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.signature.static.protected'>,
 		declaration_member_method_signature_static_protected$Slots
 	>
-): ReturnType<typeof b.methodSignaturePlain> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature.static.protected', arguments.length, 1);
+): ReturnType<typeof b.methodSignaturePlain> => {
 	refuseOtherPath('declaration.member.method.signature.static.protected', input);
 	return declaration_member_method_signature_static_protected$487(input);
-}
-
-function declaration_member_method_signature_static_public(
+};
+const declaration_member_method_signature_static_public = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.signature.static.public'>,
 		declaration_member_method_signature_static_public$Slots
 	>
-): ReturnType<typeof b.methodSignaturePlain> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature.static.public', arguments.length, 1);
+): ReturnType<typeof b.methodSignaturePlain> => {
 	refuseOtherPath('declaration.member.method.signature.static.public', input);
 	return declaration_member_method_signature_static_public$487(input);
-}
-
+};
 function declaration_member_method_static<const I>(
 	input: StatedInput<
 		I,
@@ -197709,7 +197512,6 @@ function declaration_member_method_static<const I>(
 function declaration_member_method_static(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>
 ) {
-	currentHandle()?.admitArguments?.('declaration.member.method.static', arguments.length, 1);
 	refuseOtherPath('declaration.member.method.static', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined)
 		return declaration_member_method_static$484(input);
@@ -197740,7 +197542,6 @@ function declaration_member_method_static_private(
 		declaration_member_method_static_private$Slots
 	>
 ) {
-	currentHandle()?.admitArguments?.('declaration.member.method.static.private', arguments.length, 1);
 	refuseOtherPath('declaration.member.method.static.private', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined)
 		return declaration_member_method_static_private$484(input);
@@ -197771,7 +197572,6 @@ function declaration_member_method_static_private_name(
 		declaration_member_method_static_private_name$Slots
 	>
 ) {
-	currentHandle()?.admitArguments?.('declaration.member.method.static.private_name', arguments.length, 1);
 	refuseOtherPath('declaration.member.method.static.private_name', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined)
 		return declaration_member_method_static_private_name$484(input);
@@ -197802,7 +197602,6 @@ function declaration_member_method_static_protected(
 		declaration_member_method_static_protected$Slots
 	>
 ) {
-	currentHandle()?.admitArguments?.('declaration.member.method.static.protected', arguments.length, 1);
 	refuseOtherPath('declaration.member.method.static.protected', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined)
 		return declaration_member_method_static_protected$484(input);
@@ -197833,7 +197632,6 @@ function declaration_member_method_static_public(
 		declaration_member_method_static_public$Slots
 	>
 ) {
-	currentHandle()?.admitArguments?.('declaration.member.method.static.public', arguments.length, 1);
 	refuseOtherPath('declaration.member.method.static.public', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined)
 		return declaration_member_method_static_public$484(input);
@@ -197843,203 +197641,166 @@ function declaration_member_method_static_public(
 	});
 }
 
-function declaration_member_property(
+const declaration_member_property = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.property'>, declaration_member_property$Slots>
-): ReturnType<typeof b.publicFieldDefinitionAccessor> {
-	currentHandle()?.admitArguments?.('declaration.member.property', arguments.length, 1);
+): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
 	refuseOtherPath('declaration.member.property', input);
 	return declaration_member_property$497(input);
-}
-
-function declaration_member_property_definite(
+};
+const declaration_member_property_definite = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.property.definite'>,
 		declaration_member_property_definite$Slots
 	>
-): ReturnType<typeof b.publicFieldDefinitionAccessorDefinite> {
-	currentHandle()?.admitArguments?.('declaration.member.property.definite', arguments.length, 1);
+): ReturnType<typeof b.publicFieldDefinitionAccessorDefinite> => {
 	refuseOtherPath('declaration.member.property.definite', input);
 	return declaration_member_property_definite$498(input);
-}
-
-function declaration_member_property_definite_private(
+};
+const declaration_member_property_definite_private = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.property.definite.private'>,
 		declaration_member_property_definite_private$Slots
 	>
-): ReturnType<typeof b.publicFieldDefinitionAccessorDefinite> {
-	currentHandle()?.admitArguments?.('declaration.member.property.definite.private', arguments.length, 1);
+): ReturnType<typeof b.publicFieldDefinitionAccessorDefinite> => {
 	refuseOtherPath('declaration.member.property.definite.private', input);
 	return declaration_member_property_definite_private$498(input);
-}
-
-function declaration_member_property_definite_private_name(
+};
+const declaration_member_property_definite_private_name = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.property.definite.private_name'>,
 		declaration_member_property_definite_private_name$Slots
 	>
-): ReturnType<typeof b.publicFieldDefinitionAccessorDefinite> {
-	currentHandle()?.admitArguments?.('declaration.member.property.definite.private_name', arguments.length, 1);
+): ReturnType<typeof b.publicFieldDefinitionAccessorDefinite> => {
 	refuseOtherPath('declaration.member.property.definite.private_name', input);
 	return declaration_member_property_definite_private_name$498(input);
-}
-
-function declaration_member_property_definite_protected(
+};
+const declaration_member_property_definite_protected = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.property.definite.protected'>,
 		declaration_member_property_definite_protected$Slots
 	>
-): ReturnType<typeof b.publicFieldDefinitionAccessorDefinite> {
-	currentHandle()?.admitArguments?.('declaration.member.property.definite.protected', arguments.length, 1);
+): ReturnType<typeof b.publicFieldDefinitionAccessorDefinite> => {
 	refuseOtherPath('declaration.member.property.definite.protected', input);
 	return declaration_member_property_definite_protected$498(input);
-}
-
-function declaration_member_property_definite_public(
+};
+const declaration_member_property_definite_public = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.property.definite.public'>,
 		declaration_member_property_definite_public$Slots
 	>
-): ReturnType<typeof b.publicFieldDefinitionAccessorDefinite> {
-	currentHandle()?.admitArguments?.('declaration.member.property.definite.public', arguments.length, 1);
+): ReturnType<typeof b.publicFieldDefinitionAccessorDefinite> => {
 	refuseOtherPath('declaration.member.property.definite.public', input);
 	return declaration_member_property_definite_public$498(input);
-}
-
-function declaration_member_property_private(
+};
+const declaration_member_property_private = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.property.private'>,
 		declaration_member_property_private$Slots
 	>
-): ReturnType<typeof b.publicFieldDefinitionAccessor> {
-	currentHandle()?.admitArguments?.('declaration.member.property.private', arguments.length, 1);
+): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
 	refuseOtherPath('declaration.member.property.private', input);
 	return declaration_member_property_private$497(input);
-}
-
-function declaration_member_property_private_name(
+};
+const declaration_member_property_private_name = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.property.private_name'>,
 		declaration_member_property_private_name$Slots
 	>
-): ReturnType<typeof b.publicFieldDefinitionAccessor> {
-	currentHandle()?.admitArguments?.('declaration.member.property.private_name', arguments.length, 1);
+): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
 	refuseOtherPath('declaration.member.property.private_name', input);
 	return declaration_member_property_private_name$497(input);
-}
-
-function declaration_member_property_protected(
+};
+const declaration_member_property_protected = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.property.protected'>,
 		declaration_member_property_protected$Slots
 	>
-): ReturnType<typeof b.publicFieldDefinitionAccessor> {
-	currentHandle()?.admitArguments?.('declaration.member.property.protected', arguments.length, 1);
+): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
 	refuseOtherPath('declaration.member.property.protected', input);
 	return declaration_member_property_protected$497(input);
-}
-
-function declaration_member_property_public(
+};
+const declaration_member_property_public = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.property.public'>,
 		declaration_member_property_public$Slots
 	>
-): ReturnType<typeof b.publicFieldDefinitionAccessor> {
-	currentHandle()?.admitArguments?.('declaration.member.property.public', arguments.length, 1);
+): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
 	refuseOtherPath('declaration.member.property.public', input);
 	return declaration_member_property_public$497(input);
-}
-
-function declaration_member_property_signature_abstract(
+};
+const declaration_member_property_signature_abstract = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.property.signature.abstract'>,
 		declaration_member_property_signature_abstract$Slots
 	>
-): ReturnType<typeof b.publicFieldDefinitionAccessor> {
-	currentHandle()?.admitArguments?.('declaration.member.property.signature.abstract', arguments.length, 1);
+): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
 	refuseOtherPath('declaration.member.property.signature.abstract', input);
 	return declaration_member_property_signature_abstract$497(input);
-}
-
-function declaration_member_property_signature_abstract_private(
+};
+const declaration_member_property_signature_abstract_private = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.property.signature.abstract.private'>,
 		declaration_member_property_signature_abstract_private$Slots
 	>
-): ReturnType<typeof b.publicFieldDefinitionAccessor> {
-	currentHandle()?.admitArguments?.('declaration.member.property.signature.abstract.private', arguments.length, 1);
+): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
 	refuseOtherPath('declaration.member.property.signature.abstract.private', input);
 	return declaration_member_property_signature_abstract_private$497(input);
-}
-
-function declaration_member_property_signature_abstract_protected(
+};
+const declaration_member_property_signature_abstract_protected = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.property.signature.abstract.protected'>,
 		declaration_member_property_signature_abstract_protected$Slots
 	>
-): ReturnType<typeof b.publicFieldDefinitionAccessor> {
-	currentHandle()?.admitArguments?.('declaration.member.property.signature.abstract.protected', arguments.length, 1);
+): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
 	refuseOtherPath('declaration.member.property.signature.abstract.protected', input);
 	return declaration_member_property_signature_abstract_protected$497(input);
-}
-
-function declaration_member_property_signature_abstract_public(
+};
+const declaration_member_property_signature_abstract_public = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.property.signature.abstract.public'>,
 		declaration_member_property_signature_abstract_public$Slots
 	>
-): ReturnType<typeof b.publicFieldDefinitionAccessor> {
-	currentHandle()?.admitArguments?.('declaration.member.property.signature.abstract.public', arguments.length, 1);
+): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
 	refuseOtherPath('declaration.member.property.signature.abstract.public', input);
 	return declaration_member_property_signature_abstract_public$497(input);
-}
-
-function declaration_member_signature_call(
+};
+const declaration_member_signature_call = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.signature.call'>,
 		declaration_member_signature_call$Slots
 	>
-): Built$CallSignature.Bound {
-	currentHandle()?.admitArguments?.('declaration.member.signature.call', arguments.length, 1);
+): Built$CallSignature.Bound => {
 	refuseOtherPath('declaration.member.signature.call', input);
 	return declaration_member_signature_call$360(input);
-}
-
-function declaration_member_signature_construct(
+};
+const declaration_member_signature_construct = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.signature.construct'>,
 		declaration_member_signature_construct$Slots
 	>
-): ReturnType<typeof b.constructSignature> {
-	currentHandle()?.admitArguments?.('declaration.member.signature.construct', arguments.length, 1);
+): ReturnType<typeof b.constructSignature> => {
 	refuseOtherPath('declaration.member.signature.construct', input);
 	return declaration_member_signature_construct$366(input);
-}
-
-function declaration_member_signature_index(
+};
+const declaration_member_signature_index = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.signature.index'>,
 		declaration_member_signature_index$Slots
 	>
-): ReturnType<typeof b.indexSignature> {
-	currentHandle()?.admitArguments?.('declaration.member.signature.index', arguments.length, 1);
+): ReturnType<typeof b.indexSignature> => {
 	refuseOtherPath('declaration.member.signature.index', input);
 	return declaration_member_signature_index$367(input);
-}
-
-function declaration_member_static_block(
+};
+const declaration_member_static_block = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.static_block'>, declaration_member_static_block$Slots>
-): ReturnType<typeof b.classStaticBlock> {
-	currentHandle()?.admitArguments?.('declaration.member.static_block', arguments.length, 1);
+): ReturnType<typeof b.classStaticBlock> => {
 	refuseOtherPath('declaration.member.static_block', input);
 	return declaration_member_static_block$291(input);
-}
-
+};
 function declaration_module<const I>(
 	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>>
 ): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.internalModule>, ReturnType<typeof b.ambientDeclaration>>;
 function declaration_module(input: ArmInput<PathInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>) {
-	currentHandle()?.admitArguments?.('declaration.module', arguments.length, 1);
 	refuseOtherPath('declaration.module', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_module$315(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
@@ -198056,7 +197817,6 @@ function declaration_module_external<const I>(
 function declaration_module_external(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.module.external'>, declaration_module_external$Slots>
 ) {
-	currentHandle()?.admitArguments?.('declaration.module.external', arguments.length, 1);
 	refuseOtherPath('declaration.module.external', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_module_external$314(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
@@ -198079,7 +197839,6 @@ function declaration_module_global<const I>(
 function declaration_module_global(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.module.global'>, declaration_module_global$Slots>
 ) {
-	currentHandle()?.admitArguments?.('declaration.module.global', arguments.length, 1);
 	refuseOtherPath('declaration.module.global', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_module_global$388(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
@@ -198087,14 +197846,12 @@ function declaration_module_global(
 	throw new Error('declaration.module.global: no seat of the root sets the modifiers it states');
 }
 
-function declaration_parameter_receiver(
+const declaration_parameter_receiver = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
-): ReturnType<typeof b.receiverParameterDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.parameter.receiver', arguments.length, 1);
+): ReturnType<typeof b.receiverParameterDeclaration> => {
 	refuseOtherPath('declaration.parameter.receiver', input);
 	return declaration_parameter_receiver$514(input);
-}
-
+};
 function declaration_type_class<const I>(
 	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'declaration.type.class'>, declaration_type_class$Slots>>
 ):
@@ -198109,7 +197866,6 @@ function declaration_type_class<const I>(
 function declaration_type_class(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.class'>, declaration_type_class$Slots>
 ) {
-	currentHandle()?.admitArguments?.('declaration.type.class', arguments.length, 1);
 	refuseOtherPath('declaration.type.class', input);
 	if ((input.$modifiers ?? []).includes('abstract') && input.name !== undefined) {
 		if (!(input.$modifiers ?? []).includes('ambient')) return declaration_type_class$313(input);
@@ -198129,7 +197885,6 @@ function declaration_type_enum<const I>(
 function declaration_type_enum(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 ) {
-	currentHandle()?.admitArguments?.('declaration.type.enum', arguments.length, 1);
 	refuseOtherPath('declaration.type.enum', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_type_enum$321(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
@@ -198152,7 +197907,6 @@ function declaration_type_interface<const I>(
 function declaration_type_interface(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
 ) {
-	currentHandle()?.admitArguments?.('declaration.type.interface', arguments.length, 1);
 	refuseOtherPath('declaration.type.interface', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_type_interface$319(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
@@ -198175,7 +197929,6 @@ function declaration_type_type_alias<const I>(
 function declaration_type_type_alias(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 ) {
-	currentHandle()?.admitArguments?.('declaration.type.type_alias', arguments.length, 1);
 	refuseOtherPath('declaration.type.type_alias', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$324(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
@@ -198183,14 +197936,12 @@ function declaration_type_type_alias(
 	throw new Error('declaration.type.type_alias: no seat of the root sets the modifiers it states');
 }
 
-function declaration_type_parameter(
+const declaration_type_parameter = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
-): ReturnType<typeof b.typeParameter> {
-	currentHandle()?.admitArguments?.('declaration.type_parameter', arguments.length, 1);
+): ReturnType<typeof b.typeParameter> => {
 	refuseOtherPath('declaration.type_parameter', input);
 	return declaration_type_parameter$363(input);
-}
-
+};
 function declaration_variable_constant<const I>(
 	input: StatedInput<
 		I,
@@ -198200,7 +197951,6 @@ function declaration_variable_constant<const I>(
 function declaration_variable_constant(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable.constant'>, declaration_variable_constant$Slots>
 ) {
-	currentHandle()?.admitArguments?.('declaration.variable.constant', arguments.length, 1);
 	refuseOtherPath('declaration.variable.constant', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_variable_constant$210(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
@@ -198208,14 +197958,12 @@ function declaration_variable_constant(
 	throw new Error('declaration.variable.constant: no seat of the root sets the modifiers it states');
 }
 
-function declaration_variable_pattern(
+const declaration_variable_pattern = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable.pattern'>, declaration_variable_pattern$Slots>
-): ReturnType<typeof b.variableDeclaratorPlain> {
-	currentHandle()?.admitArguments?.('declaration.variable.pattern', arguments.length, 1);
+): ReturnType<typeof b.variableDeclaratorPlain> => {
 	refuseOtherPath('declaration.variable.pattern', input);
 	return declaration_variable_pattern$443(input);
-}
-
+};
 function declaration_variable_reassignable<const I>(
 	input: StatedInput<
 		I,
@@ -198228,7 +197976,6 @@ function declaration_variable_reassignable(
 		declaration_variable_reassignable$Slots
 	>
 ) {
-	currentHandle()?.admitArguments?.('declaration.variable.reassignable', arguments.length, 1);
 	refuseOtherPath('declaration.variable.reassignable', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_variable_reassignable$210(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
@@ -198251,7 +197998,6 @@ function declaration_variable_reassignable_function_scoped(
 		declaration_variable_reassignable_function_scoped$Slots
 	>
 ) {
-	currentHandle()?.admitArguments?.('declaration.variable.reassignable.function_scoped', arguments.length, 1);
 	refuseOtherPath('declaration.variable.reassignable.function_scoped', input);
 	if (!(input.$modifiers ?? []).includes('ambient'))
 		return declaration_variable_reassignable_function_scoped$209(input);
@@ -198264,786 +198010,614 @@ function declaration_variable_reassignable_function_scoped(
 	);
 }
 
-function element_pair(input: ArmInput<PathInput<TypeScriptMap, 'element.pair'>, element_pair$Slots>): Built$Pair.Bound {
-	currentHandle()?.admitArguments?.('element.pair', arguments.length, 1);
+const element_pair = (
+	input: ArmInput<PathInput<TypeScriptMap, 'element.pair'>, element_pair$Slots>
+): Built$Pair.Bound => {
 	refuseOtherPath('element.pair', input);
 	return element_pair$295(input);
-}
-
-function element_spread(
+};
+const element_spread = (
 	input: ArmInput<PathInput<TypeScriptMap, 'element.spread'>, element_spread$Slots>
-): ReturnType<typeof b.spreadElement> {
-	currentHandle()?.admitArguments?.('element.spread', arguments.length, 1);
+): ReturnType<typeof b.spreadElement> => {
 	refuseOtherPath('element.spread', input);
 	return element_spread$269(input);
-}
-
-function element_template_substitution(
+};
+const element_template_substitution = (
 	input: ArmInput<PathInput<TypeScriptMap, 'element.template.substitution'>, element_template_substitution$Slots>
-): ReturnType<typeof b.templateType> {
-	currentHandle()?.admitArguments?.('element.template.substitution', arguments.length, 1);
+): ReturnType<typeof b.templateType> => {
 	refuseOtherPath('element.template.substitution', input);
 	return element_template_substitution$341(input);
-}
-
-function expression_assignment(
+};
+const expression_assignment = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.assignment'>, expression_assignment$Slots>
-): ReturnType<typeof b.assignmentExpression> {
-	currentHandle()?.admitArguments?.('expression.assignment', arguments.length, 1);
+): ReturnType<typeof b.assignmentExpression> => {
 	refuseOtherPath('expression.assignment', input);
 	return expression_assignment$264(input);
-}
-
-function expression_assignment_compound_add(
+};
+const expression_assignment_compound_add = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.assignment.compound.add'>,
 		expression_assignment_compound_add$Slots
 	>
-): ReturnType<typeof b.augmentedAssignmentExpression> {
-	currentHandle()?.admitArguments?.('expression.assignment.compound.add', arguments.length, 1);
+): ReturnType<typeof b.augmentedAssignmentExpression> => {
 	refuseOtherPath('expression.assignment.compound.add', input);
 	return expression_assignment_compound_add$266(input);
-}
-
-function expression_assignment_compound_and(
+};
+const expression_assignment_compound_and = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.assignment.compound.and'>,
 		expression_assignment_compound_and$Slots
 	>
-): ReturnType<typeof b.augmentedAssignmentExpression> {
-	currentHandle()?.admitArguments?.('expression.assignment.compound.and', arguments.length, 1);
+): ReturnType<typeof b.augmentedAssignmentExpression> => {
 	refuseOtherPath('expression.assignment.compound.and', input);
 	return expression_assignment_compound_and$266(input);
-}
-
-function expression_assignment_compound_bitwise_and(
+};
+const expression_assignment_compound_bitwise_and = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.assignment.compound.bitwise_and'>,
 		expression_assignment_compound_bitwise_and$Slots
 	>
-): ReturnType<typeof b.augmentedAssignmentExpression> {
-	currentHandle()?.admitArguments?.('expression.assignment.compound.bitwise_and', arguments.length, 1);
+): ReturnType<typeof b.augmentedAssignmentExpression> => {
 	refuseOtherPath('expression.assignment.compound.bitwise_and', input);
 	return expression_assignment_compound_bitwise_and$266(input);
-}
-
-function expression_assignment_compound_bitwise_or(
+};
+const expression_assignment_compound_bitwise_or = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.assignment.compound.bitwise_or'>,
 		expression_assignment_compound_bitwise_or$Slots
 	>
-): ReturnType<typeof b.augmentedAssignmentExpression> {
-	currentHandle()?.admitArguments?.('expression.assignment.compound.bitwise_or', arguments.length, 1);
+): ReturnType<typeof b.augmentedAssignmentExpression> => {
 	refuseOtherPath('expression.assignment.compound.bitwise_or', input);
 	return expression_assignment_compound_bitwise_or$266(input);
-}
-
-function expression_assignment_compound_bitwise_xor(
+};
+const expression_assignment_compound_bitwise_xor = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.assignment.compound.bitwise_xor'>,
 		expression_assignment_compound_bitwise_xor$Slots
 	>
-): ReturnType<typeof b.augmentedAssignmentExpression> {
-	currentHandle()?.admitArguments?.('expression.assignment.compound.bitwise_xor', arguments.length, 1);
+): ReturnType<typeof b.augmentedAssignmentExpression> => {
 	refuseOtherPath('expression.assignment.compound.bitwise_xor', input);
 	return expression_assignment_compound_bitwise_xor$266(input);
-}
-
-function expression_assignment_compound_coalesce(
+};
+const expression_assignment_compound_coalesce = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.assignment.compound.coalesce'>,
 		expression_assignment_compound_coalesce$Slots
 	>
-): ReturnType<typeof b.augmentedAssignmentExpression> {
-	currentHandle()?.admitArguments?.('expression.assignment.compound.coalesce', arguments.length, 1);
+): ReturnType<typeof b.augmentedAssignmentExpression> => {
 	refuseOtherPath('expression.assignment.compound.coalesce', input);
 	return expression_assignment_compound_coalesce$266(input);
-}
-
-function expression_assignment_compound_divide(
+};
+const expression_assignment_compound_divide = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.assignment.compound.divide'>,
 		expression_assignment_compound_divide$Slots
 	>
-): ReturnType<typeof b.augmentedAssignmentExpression> {
-	currentHandle()?.admitArguments?.('expression.assignment.compound.divide', arguments.length, 1);
+): ReturnType<typeof b.augmentedAssignmentExpression> => {
 	refuseOtherPath('expression.assignment.compound.divide', input);
 	return expression_assignment_compound_divide$266(input);
-}
-
-function expression_assignment_compound_exponent(
+};
+const expression_assignment_compound_exponent = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.assignment.compound.exponent'>,
 		expression_assignment_compound_exponent$Slots
 	>
-): ReturnType<typeof b.augmentedAssignmentExpression> {
-	currentHandle()?.admitArguments?.('expression.assignment.compound.exponent', arguments.length, 1);
+): ReturnType<typeof b.augmentedAssignmentExpression> => {
 	refuseOtherPath('expression.assignment.compound.exponent', input);
 	return expression_assignment_compound_exponent$266(input);
-}
-
-function expression_assignment_compound_modulo(
+};
+const expression_assignment_compound_modulo = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.assignment.compound.modulo'>,
 		expression_assignment_compound_modulo$Slots
 	>
-): ReturnType<typeof b.augmentedAssignmentExpression> {
-	currentHandle()?.admitArguments?.('expression.assignment.compound.modulo', arguments.length, 1);
+): ReturnType<typeof b.augmentedAssignmentExpression> => {
 	refuseOtherPath('expression.assignment.compound.modulo', input);
 	return expression_assignment_compound_modulo$266(input);
-}
-
-function expression_assignment_compound_multiply(
+};
+const expression_assignment_compound_multiply = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.assignment.compound.multiply'>,
 		expression_assignment_compound_multiply$Slots
 	>
-): ReturnType<typeof b.augmentedAssignmentExpression> {
-	currentHandle()?.admitArguments?.('expression.assignment.compound.multiply', arguments.length, 1);
+): ReturnType<typeof b.augmentedAssignmentExpression> => {
 	refuseOtherPath('expression.assignment.compound.multiply', input);
 	return expression_assignment_compound_multiply$266(input);
-}
-
-function expression_assignment_compound_or(
+};
+const expression_assignment_compound_or = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.assignment.compound.or'>,
 		expression_assignment_compound_or$Slots
 	>
-): ReturnType<typeof b.augmentedAssignmentExpression> {
-	currentHandle()?.admitArguments?.('expression.assignment.compound.or', arguments.length, 1);
+): ReturnType<typeof b.augmentedAssignmentExpression> => {
 	refuseOtherPath('expression.assignment.compound.or', input);
 	return expression_assignment_compound_or$266(input);
-}
-
-function expression_assignment_compound_shift_left(
+};
+const expression_assignment_compound_shift_left = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.assignment.compound.shift_left'>,
 		expression_assignment_compound_shift_left$Slots
 	>
-): ReturnType<typeof b.augmentedAssignmentExpression> {
-	currentHandle()?.admitArguments?.('expression.assignment.compound.shift_left', arguments.length, 1);
+): ReturnType<typeof b.augmentedAssignmentExpression> => {
 	refuseOtherPath('expression.assignment.compound.shift_left', input);
 	return expression_assignment_compound_shift_left$266(input);
-}
-
-function expression_assignment_compound_shift_right(
+};
+const expression_assignment_compound_shift_right = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.assignment.compound.shift_right'>,
 		expression_assignment_compound_shift_right$Slots
 	>
-): ReturnType<typeof b.augmentedAssignmentExpression> {
-	currentHandle()?.admitArguments?.('expression.assignment.compound.shift_right', arguments.length, 1);
+): ReturnType<typeof b.augmentedAssignmentExpression> => {
 	refuseOtherPath('expression.assignment.compound.shift_right', input);
 	return expression_assignment_compound_shift_right$266(input);
-}
-
-function expression_assignment_compound_shift_right_unsigned(
+};
+const expression_assignment_compound_shift_right_unsigned = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.assignment.compound.shift_right_unsigned'>,
 		expression_assignment_compound_shift_right_unsigned$Slots
 	>
-): ReturnType<typeof b.augmentedAssignmentExpression> {
-	currentHandle()?.admitArguments?.('expression.assignment.compound.shift_right_unsigned', arguments.length, 1);
+): ReturnType<typeof b.augmentedAssignmentExpression> => {
 	refuseOtherPath('expression.assignment.compound.shift_right_unsigned', input);
 	return expression_assignment_compound_shift_right_unsigned$266(input);
-}
-
-function expression_assignment_compound_subtract(
+};
+const expression_assignment_compound_subtract = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.assignment.compound.subtract'>,
 		expression_assignment_compound_subtract$Slots
 	>
-): ReturnType<typeof b.augmentedAssignmentExpression> {
-	currentHandle()?.admitArguments?.('expression.assignment.compound.subtract', arguments.length, 1);
+): ReturnType<typeof b.augmentedAssignmentExpression> => {
 	refuseOtherPath('expression.assignment.compound.subtract', input);
 	return expression_assignment_compound_subtract$266(input);
-}
-
-function expression_await(
+};
+const expression_await = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.await'>, expression_await$Slots>
-): ReturnType<typeof b.awaitExpression> {
-	currentHandle()?.admitArguments?.('expression.await', arguments.length, 1);
+): ReturnType<typeof b.awaitExpression> => {
 	refuseOtherPath('expression.await', input);
 	return expression_await$260(input);
-}
-
-function expression_binary_arithmetic_add(
+};
+const expression_binary_arithmetic_add = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
-): ReturnType<typeof b.binaryExpressionDefault> {
-	currentHandle()?.admitArguments?.('expression.binary.arithmetic.add', arguments.length, 1);
+): ReturnType<typeof b.binaryExpressionDefault> => {
 	refuseOtherPath('expression.binary.arithmetic.add', input);
 	return expression_binary_arithmetic_add$423(input);
-}
-
-function expression_binary_arithmetic_divide(
+};
+const expression_binary_arithmetic_divide = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.binary.arithmetic.divide'>,
 		expression_binary_arithmetic_divide$Slots
 	>
-): ReturnType<typeof b.binaryExpressionDefault> {
-	currentHandle()?.admitArguments?.('expression.binary.arithmetic.divide', arguments.length, 1);
+): ReturnType<typeof b.binaryExpressionDefault> => {
 	refuseOtherPath('expression.binary.arithmetic.divide', input);
 	return expression_binary_arithmetic_divide$423(input);
-}
-
-function expression_binary_arithmetic_exponent(
+};
+const expression_binary_arithmetic_exponent = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.binary.arithmetic.exponent'>,
 		expression_binary_arithmetic_exponent$Slots
 	>
-): ReturnType<typeof b.binaryExpressionDefault> {
-	currentHandle()?.admitArguments?.('expression.binary.arithmetic.exponent', arguments.length, 1);
+): ReturnType<typeof b.binaryExpressionDefault> => {
 	refuseOtherPath('expression.binary.arithmetic.exponent', input);
 	return expression_binary_arithmetic_exponent$423(input);
-}
-
-function expression_binary_arithmetic_modulo(
+};
+const expression_binary_arithmetic_modulo = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.binary.arithmetic.modulo'>,
 		expression_binary_arithmetic_modulo$Slots
 	>
-): ReturnType<typeof b.binaryExpressionDefault> {
-	currentHandle()?.admitArguments?.('expression.binary.arithmetic.modulo', arguments.length, 1);
+): ReturnType<typeof b.binaryExpressionDefault> => {
 	refuseOtherPath('expression.binary.arithmetic.modulo', input);
 	return expression_binary_arithmetic_modulo$423(input);
-}
-
-function expression_binary_arithmetic_multiply(
+};
+const expression_binary_arithmetic_multiply = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.binary.arithmetic.multiply'>,
 		expression_binary_arithmetic_multiply$Slots
 	>
-): ReturnType<typeof b.binaryExpressionDefault> {
-	currentHandle()?.admitArguments?.('expression.binary.arithmetic.multiply', arguments.length, 1);
+): ReturnType<typeof b.binaryExpressionDefault> => {
 	refuseOtherPath('expression.binary.arithmetic.multiply', input);
 	return expression_binary_arithmetic_multiply$423(input);
-}
-
-function expression_binary_arithmetic_subtract(
+};
+const expression_binary_arithmetic_subtract = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.binary.arithmetic.subtract'>,
 		expression_binary_arithmetic_subtract$Slots
 	>
-): ReturnType<typeof b.binaryExpressionDefault> {
-	currentHandle()?.admitArguments?.('expression.binary.arithmetic.subtract', arguments.length, 1);
+): ReturnType<typeof b.binaryExpressionDefault> => {
 	refuseOtherPath('expression.binary.arithmetic.subtract', input);
 	return expression_binary_arithmetic_subtract$423(input);
-}
-
-function expression_binary_bitwise_and(
+};
+const expression_binary_bitwise_and = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
-): ReturnType<typeof b.binaryExpressionDefault> {
-	currentHandle()?.admitArguments?.('expression.binary.bitwise.and', arguments.length, 1);
+): ReturnType<typeof b.binaryExpressionDefault> => {
 	refuseOtherPath('expression.binary.bitwise.and', input);
 	return expression_binary_bitwise_and$423(input);
-}
-
-function expression_binary_bitwise_or(
+};
+const expression_binary_bitwise_or = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
-): ReturnType<typeof b.binaryExpressionDefault> {
-	currentHandle()?.admitArguments?.('expression.binary.bitwise.or', arguments.length, 1);
+): ReturnType<typeof b.binaryExpressionDefault> => {
 	refuseOtherPath('expression.binary.bitwise.or', input);
 	return expression_binary_bitwise_or$423(input);
-}
-
-function expression_binary_bitwise_xor(
+};
+const expression_binary_bitwise_xor = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
-): ReturnType<typeof b.binaryExpressionDefault> {
-	currentHandle()?.admitArguments?.('expression.binary.bitwise.xor', arguments.length, 1);
+): ReturnType<typeof b.binaryExpressionDefault> => {
 	refuseOtherPath('expression.binary.bitwise.xor', input);
 	return expression_binary_bitwise_xor$423(input);
-}
-
-function expression_binary_coalesce(
+};
+const expression_binary_coalesce = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.binary.coalesce'>, expression_binary_coalesce$Slots>
-): ReturnType<typeof b.binaryExpressionDefault> {
-	currentHandle()?.admitArguments?.('expression.binary.coalesce', arguments.length, 1);
+): ReturnType<typeof b.binaryExpressionDefault> => {
 	refuseOtherPath('expression.binary.coalesce', input);
 	return expression_binary_coalesce$423(input);
-}
-
-function expression_binary_comparison_equal(
+};
+const expression_binary_comparison_equal = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.binary.comparison.equal'>,
 		expression_binary_comparison_equal$Slots
 	>
-): ReturnType<typeof b.binaryExpressionDefault> {
-	currentHandle()?.admitArguments?.('expression.binary.comparison.equal', arguments.length, 1);
+): ReturnType<typeof b.binaryExpressionDefault> => {
 	refuseOtherPath('expression.binary.comparison.equal', input);
 	return expression_binary_comparison_equal$423(input);
-}
-
-function expression_binary_comparison_greater(
+};
+const expression_binary_comparison_greater = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.binary.comparison.greater'>,
 		expression_binary_comparison_greater$Slots
 	>
-): ReturnType<typeof b.binaryExpressionDefault> {
-	currentHandle()?.admitArguments?.('expression.binary.comparison.greater', arguments.length, 1);
+): ReturnType<typeof b.binaryExpressionDefault> => {
 	refuseOtherPath('expression.binary.comparison.greater', input);
 	return expression_binary_comparison_greater$423(input);
-}
-
-function expression_binary_comparison_greater_equal(
+};
+const expression_binary_comparison_greater_equal = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.binary.comparison.greater_equal'>,
 		expression_binary_comparison_greater_equal$Slots
 	>
-): ReturnType<typeof b.binaryExpressionDefault> {
-	currentHandle()?.admitArguments?.('expression.binary.comparison.greater_equal', arguments.length, 1);
+): ReturnType<typeof b.binaryExpressionDefault> => {
 	refuseOtherPath('expression.binary.comparison.greater_equal', input);
 	return expression_binary_comparison_greater_equal$423(input);
-}
-
-function expression_binary_comparison_less(
+};
+const expression_binary_comparison_less = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.binary.comparison.less'>,
 		expression_binary_comparison_less$Slots
 	>
-): ReturnType<typeof b.binaryExpressionDefault> {
-	currentHandle()?.admitArguments?.('expression.binary.comparison.less', arguments.length, 1);
+): ReturnType<typeof b.binaryExpressionDefault> => {
 	refuseOtherPath('expression.binary.comparison.less', input);
 	return expression_binary_comparison_less$423(input);
-}
-
-function expression_binary_comparison_less_equal(
+};
+const expression_binary_comparison_less_equal = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.binary.comparison.less_equal'>,
 		expression_binary_comparison_less_equal$Slots
 	>
-): ReturnType<typeof b.binaryExpressionDefault> {
-	currentHandle()?.admitArguments?.('expression.binary.comparison.less_equal', arguments.length, 1);
+): ReturnType<typeof b.binaryExpressionDefault> => {
 	refuseOtherPath('expression.binary.comparison.less_equal', input);
 	return expression_binary_comparison_less_equal$423(input);
-}
-
-function expression_binary_comparison_loose_equal(
+};
+const expression_binary_comparison_loose_equal = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.binary.comparison.loose_equal'>,
 		expression_binary_comparison_loose_equal$Slots
 	>
-): ReturnType<typeof b.binaryExpressionDefault> {
-	currentHandle()?.admitArguments?.('expression.binary.comparison.loose_equal', arguments.length, 1);
+): ReturnType<typeof b.binaryExpressionDefault> => {
 	refuseOtherPath('expression.binary.comparison.loose_equal', input);
 	return expression_binary_comparison_loose_equal$423(input);
-}
-
-function expression_binary_comparison_loose_not_equal(
+};
+const expression_binary_comparison_loose_not_equal = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.binary.comparison.loose_not_equal'>,
 		expression_binary_comparison_loose_not_equal$Slots
 	>
-): ReturnType<typeof b.binaryExpressionDefault> {
-	currentHandle()?.admitArguments?.('expression.binary.comparison.loose_not_equal', arguments.length, 1);
+): ReturnType<typeof b.binaryExpressionDefault> => {
 	refuseOtherPath('expression.binary.comparison.loose_not_equal', input);
 	return expression_binary_comparison_loose_not_equal$423(input);
-}
-
-function expression_binary_comparison_not_equal(
+};
+const expression_binary_comparison_not_equal = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.binary.comparison.not_equal'>,
 		expression_binary_comparison_not_equal$Slots
 	>
-): ReturnType<typeof b.binaryExpressionDefault> {
-	currentHandle()?.admitArguments?.('expression.binary.comparison.not_equal', arguments.length, 1);
+): ReturnType<typeof b.binaryExpressionDefault> => {
 	refuseOtherPath('expression.binary.comparison.not_equal', input);
 	return expression_binary_comparison_not_equal$423(input);
-}
-
-function expression_binary_logical_and(
+};
+const expression_binary_logical_and = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
-): ReturnType<typeof b.binaryExpressionDefault> {
-	currentHandle()?.admitArguments?.('expression.binary.logical.and', arguments.length, 1);
+): ReturnType<typeof b.binaryExpressionDefault> => {
 	refuseOtherPath('expression.binary.logical.and', input);
 	return expression_binary_logical_and$423(input);
-}
-
-function expression_binary_logical_or(
+};
+const expression_binary_logical_or = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
-): ReturnType<typeof b.binaryExpressionDefault> {
-	currentHandle()?.admitArguments?.('expression.binary.logical.or', arguments.length, 1);
+): ReturnType<typeof b.binaryExpressionDefault> => {
 	refuseOtherPath('expression.binary.logical.or', input);
 	return expression_binary_logical_or$423(input);
-}
-
-function expression_binary_membership_in(
+};
+const expression_binary_membership_in = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
-): ReturnType<typeof b.binaryExpressionIn> {
-	currentHandle()?.admitArguments?.('expression.binary.membership.in', arguments.length, 1);
+): ReturnType<typeof b.binaryExpressionIn> => {
 	refuseOtherPath('expression.binary.membership.in', input);
 	return expression_binary_membership_in$422(input);
-}
-
-function expression_binary_membership_instanceof(
+};
+const expression_binary_membership_instanceof = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.binary.membership.instanceof'>,
 		expression_binary_membership_instanceof$Slots
 	>
-): ReturnType<typeof b.binaryExpressionDefault> {
-	currentHandle()?.admitArguments?.('expression.binary.membership.instanceof', arguments.length, 1);
+): ReturnType<typeof b.binaryExpressionDefault> => {
 	refuseOtherPath('expression.binary.membership.instanceof', input);
 	return expression_binary_membership_instanceof$423(input);
-}
-
-function expression_binary_shift_left(
+};
+const expression_binary_shift_left = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
-): ReturnType<typeof b.binaryExpressionDefault> {
-	currentHandle()?.admitArguments?.('expression.binary.shift.left', arguments.length, 1);
+): ReturnType<typeof b.binaryExpressionDefault> => {
 	refuseOtherPath('expression.binary.shift.left', input);
 	return expression_binary_shift_left$423(input);
-}
-
-function expression_binary_shift_right(
+};
+const expression_binary_shift_right = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
-): ReturnType<typeof b.binaryExpressionDefault> {
-	currentHandle()?.admitArguments?.('expression.binary.shift.right', arguments.length, 1);
+): ReturnType<typeof b.binaryExpressionDefault> => {
 	refuseOtherPath('expression.binary.shift.right', input);
 	return expression_binary_shift_right$423(input);
-}
-
-function expression_binary_shift_right_unsigned(
+};
+const expression_binary_shift_right_unsigned = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.binary.shift.right_unsigned'>,
 		expression_binary_shift_right_unsigned$Slots
 	>
-): ReturnType<typeof b.binaryExpressionDefault> {
-	currentHandle()?.admitArguments?.('expression.binary.shift.right_unsigned', arguments.length, 1);
+): ReturnType<typeof b.binaryExpressionDefault> => {
 	refuseOtherPath('expression.binary.shift.right_unsigned', input);
 	return expression_binary_shift_right_unsigned$423(input);
-}
-
-function expression_call(
+};
+const expression_call = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
-): ReturnType<typeof b.callExpressionMember> | ReturnType<typeof b.callExpressionCall> {
-	currentHandle()?.admitArguments?.('expression.call', arguments.length, 1);
+): ReturnType<typeof b.callExpressionMember> | ReturnType<typeof b.callExpressionCall> => {
 	refuseOtherPath('expression.call', input);
 	if ((input.$modifiers ?? []).includes('optionalChain') && input.arguments !== undefined && input.callee !== undefined)
 		return expression_call$435(input);
 	return expression_call$433(input);
-}
-
-function expression_call_construct(
+};
+const expression_call_construct = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.call.construct'>, expression_call_construct$Slots>
-): ReturnType<typeof b.newExpression> {
-	currentHandle()?.admitArguments?.('expression.call.construct', arguments.length, 1);
+): ReturnType<typeof b.newExpression> => {
 	refuseOtherPath('expression.call.construct', input);
 	if (input.arguments !== undefined && input.callee !== undefined) return expression_call_construct$259(input);
 	throw noFormBuildsError('typescript', 'expression.call.construct', input, [
 		{ absent: [], required: ['arguments', 'callee'] }
 	]);
-}
-
-function expression_call_construct_bare(
+};
+const expression_call_construct_bare = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
-): ReturnType<typeof b.newExpression> {
-	currentHandle()?.admitArguments?.('expression.call.construct.bare', arguments.length, 1);
+): ReturnType<typeof b.newExpression> => {
 	refuseOtherPath('expression.call.construct.bare', input);
 	return expression_call_construct_bare$259(input);
-}
-
-function expression_call_import(input: PathInput<TypeScriptMap, 'expression.call.import'>) {
-	currentHandle()?.admitArguments?.('expression.call.import', arguments.length, 1);
+};
+const expression_call_import = (input: PathInput<TypeScriptMap, 'expression.call.import'>) => {
 	refuseOtherPath('expression.call.import', input, ['import']);
 	return expression_call_import$199(input);
-}
-
-function expression_call_member(
+};
+const expression_call_member = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
-): ReturnType<typeof b.callExpressionCall> {
-	currentHandle()?.admitArguments?.('expression.call.member', arguments.length, 1);
+): ReturnType<typeof b.callExpressionCall> => {
 	refuseOtherPath('expression.call.member', input);
 	return expression_call_member$433(input);
-}
-
-function expression_call_template(
+};
+const expression_call_template = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
-): ReturnType<typeof b.callExpressionTemplateCall> {
-	currentHandle()?.admitArguments?.('expression.call.template', arguments.length, 1);
+): ReturnType<typeof b.callExpressionTemplateCall> => {
 	refuseOtherPath('expression.call.template', input);
 	return expression_call_template$434(input);
-}
-
-function expression_cast_assertion(
+};
+const expression_cast_assertion = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
-): ReturnType<typeof b.asExpression> {
-	currentHandle()?.admitArguments?.('expression.cast.assertion', arguments.length, 1);
+): ReturnType<typeof b.asExpression> => {
 	refuseOtherPath('expression.cast.assertion', input);
 	return expression_cast_assertion$306(input);
-}
-
-function expression_cast_assertion_angle_bracket(
+};
+const expression_cast_assertion_angle_bracket = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'expression.cast.assertion.angle_bracket'>,
 		expression_cast_assertion_angle_bracket$Slots
 	>
-): ReturnType<typeof b.typeAssertion> {
-	currentHandle()?.admitArguments?.('expression.cast.assertion.angle_bracket', arguments.length, 1);
+): ReturnType<typeof b.typeAssertion> => {
 	refuseOtherPath('expression.cast.assertion.angle_bracket', input);
 	return expression_cast_assertion_angle_bracket$305(input);
-}
-
-function expression_cast_non_null(
+};
+const expression_cast_non_null = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
-): ReturnType<typeof b.nonNullExpression> {
-	currentHandle()?.admitArguments?.('expression.cast.non_null', arguments.length, 1);
+): ReturnType<typeof b.nonNullExpression> => {
 	refuseOtherPath('expression.cast.non_null', input);
 	return expression_cast_non_null$301(input);
-}
-
-function expression_cast_satisfies(
+};
+const expression_cast_satisfies = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.cast.satisfies'>, expression_cast_satisfies$Slots>
-): ReturnType<typeof b.satisfiesExpression> {
-	currentHandle()?.admitArguments?.('expression.cast.satisfies', arguments.length, 1);
+): ReturnType<typeof b.satisfiesExpression> => {
 	refuseOtherPath('expression.cast.satisfies', input);
 	return expression_cast_satisfies$307(input);
-}
-
-function expression_class(
+};
+const expression_class = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
-): ReturnType<typeof b.class> {
-	currentHandle()?.admitArguments?.('expression.class', arguments.length, 1);
+): ReturnType<typeof b.class> => {
 	refuseOtherPath('expression.class', input);
 	return expression_class$247(input);
-}
-
-function expression_collection_list(
+};
+const expression_collection_list = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
-): ReturnType<typeof b.array> {
-	currentHandle()?.admitArguments?.('expression.collection.list', arguments.length, 1);
+): ReturnType<typeof b.array> => {
 	refuseOtherPath('expression.collection.list', input);
 	return expression_collection_list$244(input);
-}
-
-function expression_collection_object(
+};
+const expression_collection_object = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
-): ReturnType<typeof b.object> {
-	currentHandle()?.admitArguments?.('expression.collection.object', arguments.length, 1);
+): ReturnType<typeof b.object> => {
 	refuseOtherPath('expression.collection.object', input);
 	return expression_collection_object$240(input);
-}
-
-function expression_conditional(
+};
+const expression_conditional = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.conditional'>, expression_conditional$Slots>
-): ReturnType<typeof b.ternaryExpression> {
-	currentHandle()?.admitArguments?.('expression.conditional', arguments.length, 1);
+): ReturnType<typeof b.ternaryExpression> => {
 	refuseOtherPath('expression.conditional', input);
 	return expression_conditional$270(input);
-}
-
-function expression_function(
+};
+const expression_function = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
-): ReturnType<typeof b.generatorFunction> | ReturnType<typeof b.functionExpression> {
-	currentHandle()?.admitArguments?.('expression.function', arguments.length, 1);
+): ReturnType<typeof b.generatorFunction> | ReturnType<typeof b.functionExpression> => {
 	refuseOtherPath('expression.function', input);
 	if ((input.$modifiers ?? []).includes('generator')) return expression_function$252(input);
 	return expression_function$250(input);
-}
-
-function expression_instantiation(
+};
+const expression_instantiation = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.instantiation'>, expression_instantiation$Slots>
-): ReturnType<typeof b.instantiationExpression> {
-	currentHandle()?.admitArguments?.('expression.instantiation', arguments.length, 1);
+): ReturnType<typeof b.instantiationExpression> => {
 	refuseOtherPath('expression.instantiation', input);
 	return expression_instantiation$308(input);
-}
-
-function expression_interpolation(
+};
+const expression_interpolation = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.interpolation'>, expression_interpolation$Slots>
-): ReturnType<typeof b.templateSubstitution> {
-	currentHandle()?.admitArguments?.('expression.interpolation', arguments.length, 1);
+): ReturnType<typeof b.templateSubstitution> => {
 	refuseOtherPath('expression.interpolation', input);
 	return expression_interpolation$277(input);
-}
-
-function expression_lambda(
+};
+const expression_lambda = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.lambda'>, expression_lambda$Slots>
-): ReturnType<typeof b.arrowFunction> {
-	currentHandle()?.admitArguments?.('expression.lambda', arguments.length, 1);
+): ReturnType<typeof b.arrowFunction> => {
 	refuseOtherPath('expression.lambda', input);
 	return expression_lambda$254(input);
-}
-
-function expression_member(
+};
+const expression_member = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
-): ReturnType<typeof b.memberExpression> {
-	currentHandle()?.admitArguments?.('expression.member', arguments.length, 1);
+): ReturnType<typeof b.memberExpression> => {
 	refuseOtherPath('expression.member', input);
 	return expression_member$261(input);
-}
-
-function expression_meta(input: PathInput<TypeScriptMap, 'expression.meta'>) {
-	currentHandle()?.admitArguments?.('expression.meta', arguments.length, 1);
+};
+const expression_meta = (input: PathInput<TypeScriptMap, 'expression.meta'>) => {
 	refuseOtherPath('expression.meta', input, ['import.meta', 'new.target']);
 	if (input === 'import.meta') return expression_meta$446(input);
 	if (input === 'new.target') return expression_meta$445(input);
 	throw noFormBuildsError('typescript', 'expression.meta', input, []);
-}
-
-function expression_parenthesized(
+};
+const expression_parenthesized = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
-): ReturnType<typeof b.parenthesizedExpression> {
-	currentHandle()?.admitArguments?.('expression.parenthesized', arguments.length, 1);
+): ReturnType<typeof b.parenthesizedExpression> => {
 	refuseOtherPath('expression.parenthesized', input);
 	return expression_parenthesized$236(input);
-}
-
-function expression_sequence(
+};
+const expression_sequence = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.sequence'>, expression_sequence$Slots>
-): ReturnType<typeof b.sequenceExpression> {
-	currentHandle()?.admitArguments?.('expression.sequence', arguments.length, 1);
+): ReturnType<typeof b.sequenceExpression> => {
 	refuseOtherPath('expression.sequence', input);
 	return expression_sequence$274(input);
-}
-
-function expression_subscript(
+};
+const expression_subscript = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
-): ReturnType<typeof b.subscriptExpression> {
-	currentHandle()?.admitArguments?.('expression.subscript', arguments.length, 1);
+): ReturnType<typeof b.subscriptExpression> => {
 	refuseOtherPath('expression.subscript', input);
 	return expression_subscript$262(input);
-}
-
-function expression_unary_bitwise_not(
+};
+const expression_unary_bitwise_not = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
-): ReturnType<typeof b.unaryExpression> {
-	currentHandle()?.admitArguments?.('expression.unary.bitwise_not', arguments.length, 1);
+): ReturnType<typeof b.unaryExpression> => {
 	refuseOtherPath('expression.unary.bitwise_not', input);
 	return expression_unary_bitwise_not$272(input);
-}
-
-function expression_unary_delete(
+};
+const expression_unary_delete = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.unary.delete'>, expression_unary_delete$Slots>
-): ReturnType<typeof b.unaryExpression> {
-	currentHandle()?.admitArguments?.('expression.unary.delete', arguments.length, 1);
+): ReturnType<typeof b.unaryExpression> => {
 	refuseOtherPath('expression.unary.delete', input);
 	return expression_unary_delete$272(input);
-}
-
-function expression_unary_negation(
+};
+const expression_unary_negation = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
-): ReturnType<typeof b.unaryExpression> {
-	currentHandle()?.admitArguments?.('expression.unary.negation', arguments.length, 1);
+): ReturnType<typeof b.unaryExpression> => {
 	refuseOtherPath('expression.unary.negation', input);
 	return expression_unary_negation$272(input);
-}
-
-function expression_unary_not(
+};
+const expression_unary_not = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.unary.not'>, expression_unary_not$Slots>
-): ReturnType<typeof b.unaryExpression> {
-	currentHandle()?.admitArguments?.('expression.unary.not', arguments.length, 1);
+): ReturnType<typeof b.unaryExpression> => {
 	refuseOtherPath('expression.unary.not', input);
 	return expression_unary_not$272(input);
-}
-
-function expression_unary_plus(
+};
+const expression_unary_plus = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
-): ReturnType<typeof b.unaryExpression> {
-	currentHandle()?.admitArguments?.('expression.unary.plus', arguments.length, 1);
+): ReturnType<typeof b.unaryExpression> => {
 	refuseOtherPath('expression.unary.plus', input);
 	return expression_unary_plus$272(input);
-}
-
-function expression_unary_typeof(
+};
+const expression_unary_typeof = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.unary.typeof'>, expression_unary_typeof$Slots>
-): ReturnType<typeof b.unaryExpression> {
-	currentHandle()?.admitArguments?.('expression.unary.typeof', arguments.length, 1);
+): ReturnType<typeof b.unaryExpression> => {
 	refuseOtherPath('expression.unary.typeof', input);
 	return expression_unary_typeof$272(input);
-}
-
-function expression_unary_void(
+};
+const expression_unary_void = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.unary.void'>, expression_unary_void$Slots>
-): ReturnType<typeof b.unaryExpression> {
-	currentHandle()?.admitArguments?.('expression.unary.void', arguments.length, 1);
+): ReturnType<typeof b.unaryExpression> => {
 	refuseOtherPath('expression.unary.void', input);
 	return expression_unary_void$272(input);
-}
-
-function expression_update_decrement(
+};
+const expression_update_decrement = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
-): ReturnType<typeof b.updateExpressionPrefix> | ReturnType<typeof b.updateExpressionPostfix> {
-	currentHandle()?.admitArguments?.('expression.update.decrement', arguments.length, 1);
+): ReturnType<typeof b.updateExpressionPrefix> | ReturnType<typeof b.updateExpressionPostfix> => {
 	refuseOtherPath('expression.update.decrement', input);
 	if ((input.$modifiers ?? []).includes('prefix') && input.argument !== undefined)
 		return expression_update_decrement$439(input);
 	return expression_update_decrement$438(input);
-}
-
-function expression_update_increment(
+};
+const expression_update_increment = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.update.increment'>, expression_update_increment$Slots>
-): ReturnType<typeof b.updateExpressionPrefix> | ReturnType<typeof b.updateExpressionPostfix> {
-	currentHandle()?.admitArguments?.('expression.update.increment', arguments.length, 1);
+): ReturnType<typeof b.updateExpressionPrefix> | ReturnType<typeof b.updateExpressionPostfix> => {
 	refuseOtherPath('expression.update.increment', input);
 	if ((input.$modifiers ?? []).includes('prefix') && input.argument !== undefined)
 		return expression_update_increment$439(input);
 	return expression_update_increment$438(input);
-}
-
-function expression_yield(
+};
+const expression_yield = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.yield'>, expression_yield$Slots>
-): ReturnType<typeof b.yieldExpression> {
-	currentHandle()?.admitArguments?.('expression.yield', arguments.length, 1);
+): ReturnType<typeof b.yieldExpression> => {
 	refuseOtherPath('expression.yield', input);
 	return expression_yield$239(input);
-}
-
-function expression_yield_delegate(
+};
+const expression_yield_delegate = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.yield.delegate'>, expression_yield_delegate$Slots>
-): ReturnType<typeof b.yieldExpression> {
-	currentHandle()?.admitArguments?.('expression.yield.delegate', arguments.length, 1);
+): ReturnType<typeof b.yieldExpression> => {
 	refuseOtherPath('expression.yield.delegate', input);
 	return expression_yield_delegate$239(input);
-}
-
-function file(input: ArmInput<PathInput<TypeScriptMap, 'file'>, file$Slots>): ReturnType<typeof b.program> {
-	currentHandle()?.admitArguments?.('file', arguments.length, 1);
+};
+const file = (input: ArmInput<PathInput<TypeScriptMap, 'file'>, file$Slots>): ReturnType<typeof b.program> => {
 	refuseOtherPath('file', input);
 	return file$192(input);
-}
-
-function identifier(input: PathInput<TypeScriptMap, 'identifier'>): ReturnType<typeof b.identifier> {
-	currentHandle()?.admitArguments?.('identifier', arguments.length, 1);
+};
+const identifier = (input: PathInput<TypeScriptMap, 'identifier'>): ReturnType<typeof b.identifier> => {
 	refuseOtherPath('identifier', input, true);
 	return identifier$1(input);
-}
-
-function identifier_receiver(input: PathInput<TypeScriptMap, 'identifier.receiver'>) {
-	currentHandle()?.admitArguments?.('identifier.receiver', arguments.length, 1);
+};
+const identifier_receiver = (input: PathInput<TypeScriptMap, 'identifier.receiver'>) => {
 	refuseOtherPath('identifier.receiver', input, ['this']);
 	return identifier_receiver$281(input);
-}
-
-function identifier_super(input: PathInput<TypeScriptMap, 'identifier.super'>) {
-	currentHandle()?.admitArguments?.('identifier.super', arguments.length, 1);
+};
+const identifier_super = (input: PathInput<TypeScriptMap, 'identifier.super'>) => {
 	refuseOtherPath('identifier.super', input, ['super']);
 	return identifier_super$282(input);
-}
-
-function literal_boolean_false(input: PathInput<TypeScriptMap, 'literal.boolean.false'>) {
-	currentHandle()?.admitArguments?.('literal.boolean.false', arguments.length, 1);
+};
+const literal_boolean_false = (input: PathInput<TypeScriptMap, 'literal.boolean.false'>) => {
 	refuseOtherPath('literal.boolean.false', input);
 	return literal_boolean_false$284(input);
-}
-
-function literal_boolean_true(input: PathInput<TypeScriptMap, 'literal.boolean.true'>) {
-	currentHandle()?.admitArguments?.('literal.boolean.true', arguments.length, 1);
+};
+const literal_boolean_true = (input: PathInput<TypeScriptMap, 'literal.boolean.true'>) => {
 	refuseOtherPath('literal.boolean.true', input);
 	return literal_boolean_true$283(input);
-}
-
-function literal_null(input: PathInput<TypeScriptMap, 'literal.null'>) {
-	currentHandle()?.admitArguments?.('literal.null', arguments.length, 1);
+};
+const literal_null = (input: PathInput<TypeScriptMap, 'literal.null'>) => {
 	refuseOtherPath('literal.null', input);
 	return literal_null$285(input);
-}
-
-function literal_null_undefined(input: PathInput<TypeScriptMap, 'literal.null.undefined'>) {
-	currentHandle()?.admitArguments?.('literal.null.undefined', arguments.length, 1);
+};
+const literal_null_undefined = (input: PathInput<TypeScriptMap, 'literal.null.undefined'>) => {
 	refuseOtherPath('literal.null.undefined', input);
 	return literal_null_undefined$117(input);
-}
-
-function literal_number(
+};
+const literal_number = (
 	input: PathInput<TypeScriptMap, 'literal.number'>
 ):
 	| ReturnType<typeof b.numberBigintDecimal>
@@ -199057,8 +198631,7 @@ function literal_number(
 	| ReturnType<typeof b.numberFloatPoint>
 	| ReturnType<typeof b.numberFloatLeadingPoint>
 	| ReturnType<typeof b.numberFloatScientific>
-	| ReturnType<typeof b.number.decimal> {
-	currentHandle()?.admitArguments?.('literal.number', arguments.length, 1);
+	| ReturnType<typeof b.number.decimal> => {
 	refuseOtherPath('literal.number', input, true);
 	if (typeof input.$value === 'bigint') return literal_number$145(input);
 	if (typeof input.$value === 'number') {
@@ -199079,201 +198652,155 @@ function literal_number(
 		{ absent: [], required: ['$value'] },
 		{ absent: [], required: ['$value'] }
 	]);
-}
-
-function literal_number_float(
+};
+const literal_number_float = (
 	input: PathInput<TypeScriptMap, 'literal.number.float'>
-): ReturnType<typeof b.numberFloatPoint> {
-	currentHandle()?.admitArguments?.('literal.number.float', arguments.length, 1);
+): ReturnType<typeof b.numberFloatPoint> => {
 	refuseOtherPath('literal.number.float', input);
 	return literal_number_float$135(input);
-}
-
-function literal_number_float_leading_point(
+};
+const literal_number_float_leading_point = (
 	input: PathInput<TypeScriptMap, 'literal.number.float.leading_point'>
-): ReturnType<typeof b.numberFloatLeadingPoint> {
-	currentHandle()?.admitArguments?.('literal.number.float.leading_point', arguments.length, 1);
+): ReturnType<typeof b.numberFloatLeadingPoint> => {
 	refuseOtherPath('literal.number.float.leading_point', input);
 	return literal_number_float_leading_point$136(input);
-}
-
-function literal_number_float_scientific(
+};
+const literal_number_float_scientific = (
 	input: PathInput<TypeScriptMap, 'literal.number.float.scientific'>
-): ReturnType<typeof b.numberFloatScientific> {
-	currentHandle()?.admitArguments?.('literal.number.float.scientific', arguments.length, 1);
+): ReturnType<typeof b.numberFloatScientific> => {
 	refuseOtherPath('literal.number.float.scientific', input);
 	return literal_number_float_scientific$137(input);
-}
-
-function literal_number_integer(
+};
+const literal_number_integer = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer'>
-): ReturnType<typeof b.number.decimal> {
-	currentHandle()?.admitArguments?.('literal.number.integer', arguments.length, 1);
+): ReturnType<typeof b.number.decimal> => {
 	refuseOtherPath('literal.number.integer', input, true);
 	return literal_number_integer$139(input);
-}
-
-function literal_number_integer_big(
+};
+const literal_number_integer_big = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.big'>
-): ReturnType<typeof b.numberBigintDecimal> {
-	currentHandle()?.admitArguments?.('literal.number.integer.big', arguments.length, 1);
+): ReturnType<typeof b.numberBigintDecimal> => {
 	refuseOtherPath('literal.number.integer.big', input);
 	return literal_number_integer_big$145(input);
-}
-
-function literal_number_integer_big_binary(
+};
+const literal_number_integer_big_binary = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.big.binary'>
-): ReturnType<typeof b.numberBigintBinary> {
-	currentHandle()?.admitArguments?.('literal.number.integer.big.binary', arguments.length, 1);
+): ReturnType<typeof b.numberBigintBinary> => {
 	refuseOtherPath('literal.number.integer.big.binary', input);
 	return literal_number_integer_big_binary$143(input);
-}
-
-function literal_number_integer_big_hex(
+};
+const literal_number_integer_big_hex = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.big.hex'>
-): ReturnType<typeof b.numberBigintHex> {
-	currentHandle()?.admitArguments?.('literal.number.integer.big.hex', arguments.length, 1);
+): ReturnType<typeof b.numberBigintHex> => {
 	refuseOtherPath('literal.number.integer.big.hex', input);
 	return literal_number_integer_big_hex$142(input);
-}
-
-function literal_number_integer_big_octal(
+};
+const literal_number_integer_big_octal = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.big.octal'>
-): ReturnType<typeof b.numberBigintOctal> {
-	currentHandle()?.admitArguments?.('literal.number.integer.big.octal', arguments.length, 1);
+): ReturnType<typeof b.numberBigintOctal> => {
 	refuseOtherPath('literal.number.integer.big.octal', input);
 	return literal_number_integer_big_octal$144(input);
-}
-
-function literal_number_integer_binary(
+};
+const literal_number_integer_binary = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.binary'>
-): ReturnType<typeof b.numberBinary> {
-	currentHandle()?.admitArguments?.('literal.number.integer.binary', arguments.length, 1);
+): ReturnType<typeof b.numberBinary> => {
 	refuseOtherPath('literal.number.integer.binary', input);
 	return literal_number_integer_binary$140(input);
-}
-
-function literal_number_integer_hex(
+};
+const literal_number_integer_hex = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.hex'>
-): ReturnType<typeof b.numberHex> {
-	currentHandle()?.admitArguments?.('literal.number.integer.hex', arguments.length, 1);
+): ReturnType<typeof b.numberHex> => {
 	refuseOtherPath('literal.number.integer.hex', input);
 	return literal_number_integer_hex$134(input);
-}
-
-function literal_number_integer_octal(
+};
+const literal_number_integer_octal = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.octal'>
-): ReturnType<typeof b.numberOctal> | ReturnType<typeof b.numberLegacyOctal> {
-	currentHandle()?.admitArguments?.('literal.number.integer.octal', arguments.length, 1);
+): ReturnType<typeof b.numberOctal> | ReturnType<typeof b.numberLegacyOctal> => {
 	refuseOtherPath('literal.number.integer.octal', input);
 	return literal_number_integer_octal$141(input);
-}
-
-function literal_number_negative(
+};
+const literal_number_negative = (
 	input: PathInput<TypeScriptMap, 'literal.number.negative'>
-): ReturnType<typeof b.literalType.negativeNumber> {
-	currentHandle()?.admitArguments?.('literal.number.negative', arguments.length, 1);
+): ReturnType<typeof b.literalType.negativeNumber> => {
 	refuseOtherPath('literal.number.negative', input);
 	return literal_number_negative$420$354(input);
-}
-
-function literal_regex(input: PathInput<TypeScriptMap, 'literal.regex'>): ReturnType<typeof b.regex> {
-	currentHandle()?.admitArguments?.('literal.regex', arguments.length, 1);
+};
+const literal_regex = (input: PathInput<TypeScriptMap, 'literal.regex'>): ReturnType<typeof b.regex> => {
 	refuseOtherPath('literal.regex', input);
 	return literal_regex$278(input);
-}
-
-function literal_regex_flags(input: PathInput<TypeScriptMap, 'literal.regex.flags'>): ReturnType<typeof b.regexFlags> {
-	currentHandle()?.admitArguments?.('literal.regex.flags', arguments.length, 1);
+};
+const literal_regex_flags = (
+	input: PathInput<TypeScriptMap, 'literal.regex.flags'>
+): ReturnType<typeof b.regexFlags> => {
 	refuseOtherPath('literal.regex.flags', input, true);
 	return literal_regex_flags$115(input);
-}
-
-function literal_regex_pattern(
+};
+const literal_regex_pattern = (
 	input: PathInput<TypeScriptMap, 'literal.regex.pattern'>
-): ReturnType<typeof b.regexPattern> {
-	currentHandle()?.admitArguments?.('literal.regex.pattern', arguments.length, 1);
+): ReturnType<typeof b.regexPattern> => {
 	refuseOtherPath('literal.regex.pattern', input, true);
 	return literal_regex_pattern$114(input);
-}
-
-function literal_string(
+};
+const literal_string = (
 	input: PathInput<TypeScriptMap, 'literal.string'>
-): ReturnType<typeof b.stringDouble> | ReturnType<typeof b.stringSingle> {
-	currentHandle()?.admitArguments?.('literal.string', arguments.length, 1);
+): ReturnType<typeof b.stringDouble> | ReturnType<typeof b.stringSingle> => {
 	refuseOtherPath('literal.string', input);
 	if ((input.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 		return literal_string$436(input);
 	return literal_string$437(input);
-}
-
-function literal_string_escape(
+};
+const literal_string_escape = (
 	input: PathInput<TypeScriptMap, 'literal.string.escape'>
-): ReturnType<typeof b.escapeSequence> {
-	currentHandle()?.admitArguments?.('literal.string.escape', arguments.length, 1);
+): ReturnType<typeof b.escapeSequence> => {
 	refuseOtherPath('literal.string.escape', input);
 	return literal_string_escape$109(input);
-}
-
-function literal_string_interpolated(
+};
+const literal_string_interpolated = (
 	input: ArmInput<PathInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
-): ReturnType<typeof b.templateString> {
-	currentHandle()?.admitArguments?.('literal.string.interpolated', arguments.length, 1);
+): ReturnType<typeof b.templateString> => {
 	refuseOtherPath('literal.string.interpolated', input);
 	return literal_string_interpolated$276(input);
-}
-
-function literal_string_text(
+};
+const literal_string_text = (
 	input: PathInput<TypeScriptMap, 'literal.string.text'>
-): ReturnType<typeof b.templateChars> {
-	currentHandle()?.admitArguments?.('literal.string.text', arguments.length, 1);
+): ReturnType<typeof b.templateChars> => {
 	refuseOtherPath('literal.string.text', input, true);
 	return literal_string_text$171(input);
-}
-
-function pattern_element_pair(
+};
+const pattern_element_pair = (
 	input: ArmInput<PathInput<TypeScriptMap, 'pattern.element.pair'>, pattern_element_pair$Slots>
-): ReturnType<typeof b.pairPattern> {
-	currentHandle()?.admitArguments?.('pattern.element.pair', arguments.length, 1);
+): ReturnType<typeof b.pairPattern> => {
 	refuseOtherPath('pattern.element.pair', input);
 	return pattern_element_pair$296(input);
-}
-
-function pattern_element_spread(
+};
+const pattern_element_spread = (
 	input: ArmInput<PathInput<TypeScriptMap, 'pattern.element.spread'>, pattern_element_spread$Slots>
-): ReturnType<typeof b.restPattern> {
-	currentHandle()?.admitArguments?.('pattern.element.spread', arguments.length, 1);
+): ReturnType<typeof b.restPattern> => {
 	refuseOtherPath('pattern.element.spread', input);
 	return pattern_element_spread$293(input);
-}
-
-function pattern_expression_collection_list(
+};
+const pattern_expression_collection_list = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'pattern.expression.collection.list'>,
 		pattern_expression_collection_list$Slots
 	>
-): ReturnType<typeof b.arrayPattern> {
-	currentHandle()?.admitArguments?.('pattern.expression.collection.list', arguments.length, 1);
+): ReturnType<typeof b.arrayPattern> => {
 	refuseOtherPath('pattern.expression.collection.list', input);
 	return pattern_expression_collection_list$245(input);
-}
-
-function pattern_expression_collection_object(
+};
+const pattern_expression_collection_object = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'pattern.expression.collection.object'>,
 		pattern_expression_collection_object$Slots
 	>
-): ReturnType<typeof b.objectPattern> {
-	currentHandle()?.admitArguments?.('pattern.expression.collection.object', arguments.length, 1);
+): ReturnType<typeof b.objectPattern> => {
 	refuseOtherPath('pattern.expression.collection.object', input);
 	return pattern_expression_collection_object$241(input);
-}
-
+};
 function statement_block<const I>(
 	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'statement.block'>, statement_block$Slots>>
 ): WrappedBuild<I, 'label', never, ReturnType<typeof b.statementBlock>, ReturnType<typeof b.labeledStatement>>;
 function statement_block(input: ArmInput<PathInput<TypeScriptMap, 'statement.block'>, statement_block$Slots>) {
-	currentHandle()?.admitArguments?.('statement.block', arguments.length, 1);
 	refuseOtherPath('statement.block', input);
 	if (input.label === undefined) return statement_block$213(input);
 	return b.labeledStatement({
@@ -199282,35 +198809,27 @@ function statement_block(input: ArmInput<PathInput<TypeScriptMap, 'statement.blo
 	});
 }
 
-function statement_break(input: PathInput<TypeScriptMap, 'statement.break'>): ReturnType<typeof b.breakStatement> {
-	currentHandle()?.admitArguments?.('statement.break', arguments.length, 1);
+const statement_break = (input: PathInput<TypeScriptMap, 'statement.break'>): ReturnType<typeof b.breakStatement> => {
 	refuseOtherPath('statement.break', input);
 	return statement_break$224(input);
-}
-
-function statement_continue(
+};
+const statement_continue = (
 	input: PathInput<TypeScriptMap, 'statement.continue'>
-): ReturnType<typeof b.continueStatement> {
-	currentHandle()?.admitArguments?.('statement.continue', arguments.length, 1);
+): ReturnType<typeof b.continueStatement> => {
 	refuseOtherPath('statement.continue', input);
 	return statement_continue$225(input);
-}
-
-function statement_debugger(
+};
+const statement_debugger = (
 	input: PathInput<TypeScriptMap, 'statement.debugger'>
-): ReturnType<typeof b.debuggerStatement> {
-	currentHandle()?.admitArguments?.('statement.debugger', arguments.length, 1);
+): ReturnType<typeof b.debuggerStatement> => {
 	refuseOtherPath('statement.debugger', input);
 	return statement_debugger$226(input);
-}
-
-function statement_empty(input: PathInput<TypeScriptMap, 'statement.empty'>) {
-	currentHandle()?.admitArguments?.('statement.empty', arguments.length, 1);
+};
+const statement_empty = (input: PathInput<TypeScriptMap, 'statement.empty'>) => {
 	refuseOtherPath('statement.empty', input, [';']);
 	return statement_empty$229(input);
-}
-
-function statement_export(
+};
+const statement_export = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export'>, statement_export$Slots>
 ):
 	| ReturnType<typeof b.exportDeclarationAll>
@@ -199318,8 +198837,7 @@ function statement_export(
 	| ReturnType<typeof b.exportStatementNamespaceExport>
 	| ReturnType<typeof b.exportDeclarationFrom>
 	| ReturnType<typeof b.exportDeclarationNamespace>
-	| ReturnType<typeof b.exportedDeclarationPlain> {
-	currentHandle()?.admitArguments?.('statement.export', arguments.length, 1);
+	| ReturnType<typeof b.exportedDeclarationPlain> => {
 	refuseOtherPath('statement.export', input);
 	if (
 		input.module !== undefined &&
@@ -199365,57 +198883,45 @@ function statement_export(
 	)
 		return statement_export$503(input);
 	return statement_export$507(input);
-}
-
-function statement_export_assignment(
+};
+const statement_export_assignment = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export.assignment'>, statement_export_assignment$Slots>
-): ReturnType<typeof b.exportAssignmentEquals> | ReturnType<typeof b.exportAssignmentDefault> {
-	currentHandle()?.admitArguments?.('statement.export.assignment', arguments.length, 1);
+): ReturnType<typeof b.exportAssignmentEquals> | ReturnType<typeof b.exportAssignmentDefault> => {
 	refuseOtherPath('statement.export.assignment', input);
 	if ((input.$modifiers ?? []).includes('equals') && input.value !== undefined && input.attributes === undefined)
 		return statement_export_assignment$506(input);
 	return statement_export_assignment$505(input);
-}
-
-function statement_export_default(
+};
+const statement_export_default = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export.default'>, statement_export_default$Slots>
-): ReturnType<typeof b.exportedDeclarationDefault> {
-	currentHandle()?.admitArguments?.('statement.export.default', arguments.length, 1);
+): ReturnType<typeof b.exportedDeclarationDefault> => {
 	refuseOtherPath('statement.export.default', input);
 	return statement_export_default$508(input);
-}
-
-function statement_if(
+};
+const statement_if = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.if'>, statement_if$Slots>
-): ReturnType<typeof b.ifStatement> {
-	currentHandle()?.admitArguments?.('statement.if', arguments.length, 1);
+): ReturnType<typeof b.ifStatement> => {
 	refuseOtherPath('statement.if', input);
 	return statement_if$215(input);
-}
-
-function statement_import(
+};
+const statement_import = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.import'>, statement_import$Slots>
-): ReturnType<typeof b.importStatement> {
-	currentHandle()?.admitArguments?.('statement.import', arguments.length, 1);
+): ReturnType<typeof b.importStatement> => {
 	refuseOtherPath('statement.import', input);
 	return statement_import$200(input);
-}
-
-function statement_labeled(
+};
+const statement_labeled = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.labeled'>, statement_labeled$Slots>
-): ReturnType<typeof b.labeledStatement> {
-	currentHandle()?.admitArguments?.('statement.labeled', arguments.length, 1);
+): ReturnType<typeof b.labeledStatement> => {
 	refuseOtherPath('statement.labeled', input);
 	return statement_labeled$230(input);
-}
-
+};
 function statement_loop_counted<const I>(
 	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'statement.loop.counted'>, statement_loop_counted$Slots>>
 ): WrappedBuild<I, 'label', never, ReturnType<typeof b.forStatement>, ReturnType<typeof b.labeledStatement>>;
 function statement_loop_counted(
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.counted'>, statement_loop_counted$Slots>
 ) {
-	currentHandle()?.admitArguments?.('statement.loop.counted', arguments.length, 1);
 	refuseOtherPath('statement.loop.counted', input);
 	if (input.label === undefined) return statement_loop_counted$217(input);
 	return b.labeledStatement({
@@ -199433,7 +198939,6 @@ function statement_loop_do_while<const I>(
 function statement_loop_do_while(
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.do_while'>, statement_loop_do_while$Slots>
 ) {
-	currentHandle()?.admitArguments?.('statement.loop.do_while', arguments.length, 1);
 	refuseOtherPath('statement.loop.do_while', input);
 	if (input.label === undefined) return statement_loop_do_while$221(input);
 	return b.labeledStatement({
@@ -199451,7 +198956,6 @@ function statement_loop_for_each<const I>(
 function statement_loop_for_each(
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
 ) {
-	currentHandle()?.admitArguments?.('statement.loop.for_each', arguments.length, 1);
 	refuseOtherPath('statement.loop.for_each', input);
 	if (input.label === undefined) return statement_loop_for_each$218(input);
 	return b.labeledStatement({
@@ -199475,7 +198979,6 @@ function statement_loop_for_each_enumerate(
 		statement_loop_for_each_enumerate$Slots
 	>
 ) {
-	currentHandle()?.admitArguments?.('statement.loop.for_each.enumerate', arguments.length, 1);
 	refuseOtherPath('statement.loop.for_each.enumerate', input);
 	if (input.label === undefined) return statement_loop_for_each_enumerate$218(input);
 	return b.labeledStatement({
@@ -199493,7 +198996,6 @@ function statement_loop_while<const I>(
 function statement_loop_while(
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.while'>, statement_loop_while$Slots>
 ) {
-	currentHandle()?.admitArguments?.('statement.loop.while', arguments.length, 1);
 	refuseOtherPath('statement.loop.while', input);
 	if (input.label === undefined) return statement_loop_while$220(input);
 	return b.labeledStatement({
@@ -199503,330 +199005,259 @@ function statement_loop_while(
 	});
 }
 
-function statement_return(
+const statement_return = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.return'>, statement_return$Slots>
-): ReturnType<typeof b.returnStatement> {
-	currentHandle()?.admitArguments?.('statement.return', arguments.length, 1);
+): ReturnType<typeof b.returnStatement> => {
 	refuseOtherPath('statement.return', input);
 	return statement_return$227(input);
-}
-
-function statement_scope(
+};
+const statement_scope = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.scope'>, statement_scope$Slots>
-): ReturnType<typeof b.withStatement> {
-	currentHandle()?.admitArguments?.('statement.scope', arguments.length, 1);
+): ReturnType<typeof b.withStatement> => {
 	refuseOtherPath('statement.scope', input);
 	return statement_scope$223(input);
-}
-
-function statement_switch(
+};
+const statement_switch = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.switch'>, statement_switch$Slots>
-): ReturnType<typeof b.switchStatement> {
-	currentHandle()?.admitArguments?.('statement.switch', arguments.length, 1);
+): ReturnType<typeof b.switchStatement> => {
 	refuseOtherPath('statement.switch', input);
 	return statement_switch$216(input);
-}
-
-function statement_throw(
+};
+const statement_throw = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.throw'>, statement_throw$Slots>
-): ReturnType<typeof b.throwStatement> {
-	currentHandle()?.admitArguments?.('statement.throw', arguments.length, 1);
+): ReturnType<typeof b.throwStatement> => {
 	refuseOtherPath('statement.throw', input);
 	return statement_throw$228(input);
-}
-
-function statement_try(
+};
+const statement_try = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.try'>, statement_try$Slots>
-): ReturnType<typeof b.tryStatement> {
-	currentHandle()?.admitArguments?.('statement.try', arguments.length, 1);
+): ReturnType<typeof b.tryStatement> => {
 	refuseOtherPath('statement.try', input);
 	return statement_try$222(input);
-}
-
-function type_declaration_type_parameter(
+};
+const type_declaration_type_parameter = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.declaration.type_parameter'>, type_declaration_type_parameter$Slots>
-): ReturnType<typeof b.inferType> {
-	currentHandle()?.admitArguments?.('type.declaration.type_parameter', arguments.length, 1);
+): ReturnType<typeof b.inferType> => {
 	refuseOtherPath('type.declaration.type_parameter', input);
 	return type_declaration_type_parameter$343(input);
-}
-
-function type_element_spread(
+};
+const type_element_spread = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.element.spread'>, type_element_spread$Slots>
-): ReturnType<typeof b.restType> {
-	currentHandle()?.admitArguments?.('type.element.spread', arguments.length, 1);
+): ReturnType<typeof b.restType> => {
 	refuseOtherPath('type.element.spread', input);
 	return type_element_spread$337(input);
-}
-
-function type_element_tuple_member(
+};
+const type_element_tuple_member = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.element.tuple.member'>, type_element_tuple_member$Slots>
-): ReturnType<typeof b.tupleParameter> {
-	currentHandle()?.admitArguments?.('type.element.tuple.member', arguments.length, 1);
+): ReturnType<typeof b.tupleParameter> => {
 	refuseOtherPath('type.element.tuple.member', input);
 	return type_element_tuple_member$334(input);
-}
-
-function type_element_tuple_member_optional(
+};
+const type_element_tuple_member_optional = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'type.element.tuple.member.optional'>,
 		type_element_tuple_member_optional$Slots
 	>
-): ReturnType<typeof b.optionalType> | ReturnType<typeof b.optionalTupleParameter> {
-	currentHandle()?.admitArguments?.('type.element.tuple.member.optional', arguments.length, 1);
+): ReturnType<typeof b.optionalType> | ReturnType<typeof b.optionalTupleParameter> => {
 	refuseOtherPath('type.element.tuple.member.optional', input);
 	if (input.type !== undefined && input.name === undefined) return type_element_tuple_member_optional$336(input);
 	return type_element_tuple_member_optional$335(input);
-}
-
-function type_expression_binary_logical_and(
+};
+const type_expression_binary_logical_and = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
 		type_expression_binary_logical_and$Slots
 	>
-): Built$AndTypeExpression.Bound {
-	currentHandle()?.admitArguments?.('type.expression.binary.logical.and', arguments.length, 1);
+): Built$AndTypeExpression.Bound => {
 	refuseOtherPath('type.expression.binary.logical.and', input);
 	return type_expression_binary_logical_and$455(input);
-}
-
-function type_expression_binary_logical_or(
+};
+const type_expression_binary_logical_or = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
 		type_expression_binary_logical_or$Slots
 	>
-): Built$OrTypeExpression.Bound {
-	currentHandle()?.admitArguments?.('type.expression.binary.logical.or', arguments.length, 1);
+): Built$OrTypeExpression.Bound => {
 	refuseOtherPath('type.expression.binary.logical.or', input);
 	return type_expression_binary_logical_or$453(input);
-}
-
-function type_expression_call_import(
+};
+const type_expression_call_import = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
-): ReturnType<typeof b.importType> {
-	currentHandle()?.admitArguments?.('type.expression.call.import', arguments.length, 1);
+): ReturnType<typeof b.importType> => {
 	refuseOtherPath('type.expression.call.import', input);
 	return type_expression_call_import$402(input);
-}
-
-function type_expression_collection_list(
+};
+const type_expression_collection_list = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
-): ReturnType<typeof b.arrayType> {
-	currentHandle()?.admitArguments?.('type.expression.collection.list', arguments.length, 1);
+): ReturnType<typeof b.arrayType> => {
 	refuseOtherPath('type.expression.collection.list', input);
 	return type_expression_collection_list$368(input);
-}
-
-function type_expression_collection_object(
+};
+const type_expression_collection_object = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'type.expression.collection.object'>,
 		type_expression_collection_object$Slots
 	>
-): ReturnType<typeof b.objectType> {
-	currentHandle()?.admitArguments?.('type.expression.collection.object', arguments.length, 1);
+): ReturnType<typeof b.objectType> => {
 	refuseOtherPath('type.expression.collection.object', input);
 	return type_expression_collection_object$359(input);
-}
-
-function type_expression_collection_tuple(
+};
+const type_expression_collection_tuple = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
-): ReturnType<typeof b.tupleType> {
-	currentHandle()?.admitArguments?.('type.expression.collection.tuple', arguments.length, 1);
+): ReturnType<typeof b.tupleType> => {
 	refuseOtherPath('type.expression.collection.tuple', input);
 	return type_expression_collection_tuple$369(input);
-}
-
-function type_expression_comprehension_map(
+};
+const type_expression_comprehension_map = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'type.expression.comprehension.map'>,
 		type_expression_comprehension_map$Slots
 	>
-): ReturnType<typeof b.mappedType> {
-	currentHandle()?.admitArguments?.('type.expression.comprehension.map', arguments.length, 1);
+): ReturnType<typeof b.mappedType> => {
 	refuseOtherPath('type.expression.comprehension.map', input);
 	return type_expression_comprehension_map$407(input);
-}
-
-function type_expression_comprehension_map_mutable(
+};
+const type_expression_comprehension_map_mutable = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'type.expression.comprehension.map.mutable'>,
 		type_expression_comprehension_map_mutable$Slots
 	>
-): ReturnType<typeof b.mappedType> {
-	currentHandle()?.admitArguments?.('type.expression.comprehension.map.mutable', arguments.length, 1);
+): ReturnType<typeof b.mappedType> => {
 	refuseOtherPath('type.expression.comprehension.map.mutable', input);
 	return type_expression_comprehension_map_mutable$407(input);
-}
-
-function type_expression_comprehension_map_mutable_optional(
+};
+const type_expression_comprehension_map_mutable_optional = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.optional'>,
 		type_expression_comprehension_map_mutable_optional$Slots
 	>
-): ReturnType<typeof b.mappedType> {
-	currentHandle()?.admitArguments?.('type.expression.comprehension.map.mutable.optional', arguments.length, 1);
+): ReturnType<typeof b.mappedType> => {
 	refuseOtherPath('type.expression.comprehension.map.mutable.optional', input);
 	return type_expression_comprehension_map_mutable_optional$407(input);
-}
-
-function type_expression_comprehension_map_mutable_required(
+};
+const type_expression_comprehension_map_mutable_required = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'type.expression.comprehension.map.mutable.required'>,
 		type_expression_comprehension_map_mutable_required$Slots
 	>
-): ReturnType<typeof b.mappedType> {
-	currentHandle()?.admitArguments?.('type.expression.comprehension.map.mutable.required', arguments.length, 1);
+): ReturnType<typeof b.mappedType> => {
 	refuseOtherPath('type.expression.comprehension.map.mutable.required', input);
 	return type_expression_comprehension_map_mutable_required$407(input);
-}
-
-function type_expression_comprehension_map_optional(
+};
+const type_expression_comprehension_map_optional = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'type.expression.comprehension.map.optional'>,
 		type_expression_comprehension_map_optional$Slots
 	>
-): ReturnType<typeof b.mappedType> {
-	currentHandle()?.admitArguments?.('type.expression.comprehension.map.optional', arguments.length, 1);
+): ReturnType<typeof b.mappedType> => {
 	refuseOtherPath('type.expression.comprehension.map.optional', input);
 	return type_expression_comprehension_map_optional$407(input);
-}
-
-function type_expression_comprehension_map_readonly(
+};
+const type_expression_comprehension_map_readonly = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'type.expression.comprehension.map.readonly'>,
 		type_expression_comprehension_map_readonly$Slots
 	>
-): ReturnType<typeof b.mappedType> {
-	currentHandle()?.admitArguments?.('type.expression.comprehension.map.readonly', arguments.length, 1);
+): ReturnType<typeof b.mappedType> => {
 	refuseOtherPath('type.expression.comprehension.map.readonly', input);
 	return type_expression_comprehension_map_readonly$407(input);
-}
-
-function type_expression_comprehension_map_readonly_optional(
+};
+const type_expression_comprehension_map_readonly_optional = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.optional'>,
 		type_expression_comprehension_map_readonly_optional$Slots
 	>
-): ReturnType<typeof b.mappedType> {
-	currentHandle()?.admitArguments?.('type.expression.comprehension.map.readonly.optional', arguments.length, 1);
+): ReturnType<typeof b.mappedType> => {
 	refuseOtherPath('type.expression.comprehension.map.readonly.optional', input);
 	return type_expression_comprehension_map_readonly_optional$407(input);
-}
-
-function type_expression_comprehension_map_readonly_required(
+};
+const type_expression_comprehension_map_readonly_required = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'type.expression.comprehension.map.readonly.required'>,
 		type_expression_comprehension_map_readonly_required$Slots
 	>
-): ReturnType<typeof b.mappedType> {
-	currentHandle()?.admitArguments?.('type.expression.comprehension.map.readonly.required', arguments.length, 1);
+): ReturnType<typeof b.mappedType> => {
 	refuseOtherPath('type.expression.comprehension.map.readonly.required', input);
 	return type_expression_comprehension_map_readonly_required$407(input);
-}
-
-function type_expression_comprehension_map_required(
+};
+const type_expression_comprehension_map_required = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'type.expression.comprehension.map.required'>,
 		type_expression_comprehension_map_required$Slots
 	>
-): ReturnType<typeof b.mappedType> {
-	currentHandle()?.admitArguments?.('type.expression.comprehension.map.required', arguments.length, 1);
+): ReturnType<typeof b.mappedType> => {
 	refuseOtherPath('type.expression.comprehension.map.required', input);
 	return type_expression_comprehension_map_required$407(input);
-}
-
-function type_expression_conditional(
+};
+const type_expression_conditional = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.expression.conditional'>, type_expression_conditional$Slots>
-): ReturnType<typeof b.conditionalType> {
-	currentHandle()?.admitArguments?.('type.expression.conditional', arguments.length, 1);
+): ReturnType<typeof b.conditionalType> => {
 	refuseOtherPath('type.expression.conditional', input);
 	return type_expression_conditional$344(input);
-}
-
-function type_expression_function(
+};
+const type_expression_function = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.expression.function'>, type_expression_function$Slots>
-): ReturnType<typeof b.functionType> {
-	currentHandle()?.admitArguments?.('type.expression.function', arguments.length, 1);
+): ReturnType<typeof b.functionType> => {
 	refuseOtherPath('type.expression.function', input);
 	return type_expression_function$373(input);
-}
-
-function type_expression_function_constructor(
+};
+const type_expression_function_constructor = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'type.expression.function.constructor'>,
 		type_expression_function_constructor$Slots
 	>
-): ReturnType<typeof b.constructorType> {
-	currentHandle()?.admitArguments?.('type.expression.function.constructor', arguments.length, 1);
+): ReturnType<typeof b.constructorType> => {
 	refuseOtherPath('type.expression.function.constructor', input);
 	return type_expression_function_constructor$339(input);
-}
-
-function type_expression_instantiation(
+};
+const type_expression_instantiation = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
-): ReturnType<typeof b.genericType> {
-	currentHandle()?.admitArguments?.('type.expression.instantiation', arguments.length, 1);
+): ReturnType<typeof b.genericType> => {
 	refuseOtherPath('type.expression.instantiation', input);
 	return type_expression_instantiation$345(input);
-}
-
-function type_expression_parenthesized(
+};
+const type_expression_parenthesized = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
-): ReturnType<typeof b.parenthesizedType> {
-	currentHandle()?.admitArguments?.('type.expression.parenthesized', arguments.length, 1);
+): ReturnType<typeof b.parenthesizedType> => {
 	refuseOtherPath('type.expression.parenthesized', input);
 	return type_expression_parenthesized$356(input);
-}
-
-function type_expression_subscript(
+};
+const type_expression_subscript = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.expression.subscript'>, type_expression_subscript$Slots>
-): ReturnType<typeof b.lookupType> {
-	currentHandle()?.admitArguments?.('type.expression.subscript', arguments.length, 1);
+): ReturnType<typeof b.lookupType> => {
 	refuseOtherPath('type.expression.subscript', input);
 	return type_expression_subscript$353(input);
-}
-
-function type_expression_unary_keyof(
+};
+const type_expression_unary_keyof = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.expression.unary.keyof'>, type_expression_unary_keyof$Slots>
-): ReturnType<typeof b.indexTypeQuery> {
-	currentHandle()?.admitArguments?.('type.expression.unary.keyof', arguments.length, 1);
+): ReturnType<typeof b.indexTypeQuery> => {
 	refuseOtherPath('type.expression.unary.keyof', input);
 	return type_expression_unary_keyof$352(input);
-}
-
-function type_expression_unary_readonly(
+};
+const type_expression_unary_readonly = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.expression.unary.readonly'>, type_expression_unary_readonly$Slots>
-): ReturnType<typeof b.readonlyType> {
-	currentHandle()?.admitArguments?.('type.expression.unary.readonly', arguments.length, 1);
+): ReturnType<typeof b.readonlyType> => {
 	refuseOtherPath('type.expression.unary.readonly', input);
 	return type_expression_unary_readonly$370(input);
-}
-
-function type_expression_unary_typeof(
+};
+const type_expression_unary_typeof = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.expression.unary.typeof'>, type_expression_unary_typeof$Slots>
-): ReturnType<typeof b.typeQuery> {
-	currentHandle()?.admitArguments?.('type.expression.unary.typeof', arguments.length, 1);
+): ReturnType<typeof b.typeQuery> => {
 	refuseOtherPath('type.expression.unary.typeof', input);
 	return type_expression_unary_typeof$351(input);
-}
-
-function type_expression_unary_unique(input: PathInput<TypeScriptMap, 'type.expression.unary.unique'>) {
-	currentHandle()?.admitArguments?.('type.expression.unary.unique', arguments.length, 1);
+};
+const type_expression_unary_unique = (input: PathInput<TypeScriptMap, 'type.expression.unary.unique'>) => {
 	refuseOtherPath('type.expression.unary.unique', input, ['unique symbol']);
 	return type_expression_unary_unique$126(input);
-}
-
-function type_predicate(
+};
+const type_predicate = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.predicate'>, type_predicate$Slots>
-): ReturnType<typeof b.asserts> | ReturnType<typeof b.typePredicate> {
-	currentHandle()?.admitArguments?.('type.predicate', arguments.length, 1);
+): ReturnType<typeof b.asserts> | ReturnType<typeof b.typePredicate> => {
 	refuseOtherPath('type.predicate', input);
 	if ((input.$modifiers ?? []).includes('asserts') && input.parameter !== undefined) return type_predicate$331(input);
 	return type_predicate$346(input);
-}
-
-function type_primitive(input: PathInput<TypeScriptMap, 'type.primitive'>) {
-	currentHandle()?.admitArguments?.('type.primitive', arguments.length, 1);
+};
+const type_primitive = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
 	refuseOtherPath('type.primitive', input, [
 		'any',
 		'bigint',
@@ -199852,91 +199283,64 @@ function type_primitive(input: PathInput<TypeScriptMap, 'type.primitive'>) {
 	if (input === 'object') return type_primitive$63(input);
 	if (input === 'bigint') return type_primitive$72(input);
 	throw noFormBuildsError('typescript', 'type.primitive', input, []);
-}
-
-function type_primitive_boolean(input: PathInput<TypeScriptMap, 'type.primitive.boolean'>) {
-	currentHandle()?.admitArguments?.('type.primitive.boolean', arguments.length, 1);
+};
+const type_primitive_boolean = (input: PathInput<TypeScriptMap, 'type.primitive.boolean'>) => {
 	refuseOtherPath('type.primitive.boolean', input, ['boolean']);
 	return type_primitive_boolean$60(input);
-}
-
-function type_primitive_floating_float64(input: PathInput<TypeScriptMap, 'type.primitive.floating.float64'>) {
-	currentHandle()?.admitArguments?.('type.primitive.floating.float64', arguments.length, 1);
+};
+const type_primitive_floating_float64 = (input: PathInput<TypeScriptMap, 'type.primitive.floating.float64'>) => {
 	refuseOtherPath('type.primitive.floating.float64', input, ['number']);
 	return type_primitive_floating_float64$59(input);
-}
-
-function type_primitive_integral_big(input: PathInput<TypeScriptMap, 'type.primitive.integral.big'>) {
-	currentHandle()?.admitArguments?.('type.primitive.integral.big', arguments.length, 1);
+};
+const type_primitive_integral_big = (input: PathInput<TypeScriptMap, 'type.primitive.integral.big'>) => {
 	refuseOtherPath('type.primitive.integral.big', input, ['bigint']);
 	return type_primitive_integral_big$72(input);
-}
-
-function type_primitive_never(input: PathInput<TypeScriptMap, 'type.primitive.never'>) {
-	currentHandle()?.admitArguments?.('type.primitive.never', arguments.length, 1);
+};
+const type_primitive_never = (input: PathInput<TypeScriptMap, 'type.primitive.never'>) => {
 	refuseOtherPath('type.primitive.never', input, ['never']);
 	return type_primitive_never$128(input);
-}
-
-function type_primitive_object(input: PathInput<TypeScriptMap, 'type.primitive.object'>) {
-	currentHandle()?.admitArguments?.('type.primitive.object', arguments.length, 1);
+};
+const type_primitive_object = (input: PathInput<TypeScriptMap, 'type.primitive.object'>) => {
 	refuseOtherPath('type.primitive.object', input, ['object']);
 	return type_primitive_object$63(input);
-}
-
-function type_primitive_string(input: PathInput<TypeScriptMap, 'type.primitive.string'>) {
-	currentHandle()?.admitArguments?.('type.primitive.string', arguments.length, 1);
+};
+const type_primitive_string = (input: PathInput<TypeScriptMap, 'type.primitive.string'>) => {
 	refuseOtherPath('type.primitive.string', input, ['string']);
 	return type_primitive_string$61(input);
-}
-
-function type_primitive_symbol(input: PathInput<TypeScriptMap, 'type.primitive.symbol'>) {
-	currentHandle()?.admitArguments?.('type.primitive.symbol', arguments.length, 1);
+};
+const type_primitive_symbol = (input: PathInput<TypeScriptMap, 'type.primitive.symbol'>) => {
 	refuseOtherPath('type.primitive.symbol', input, ['symbol']);
 	return type_primitive_symbol$62(input);
-}
-
-function type_primitive_unchecked(input: PathInput<TypeScriptMap, 'type.primitive.unchecked'>) {
-	currentHandle()?.admitArguments?.('type.primitive.unchecked', arguments.length, 1);
+};
+const type_primitive_unchecked = (input: PathInput<TypeScriptMap, 'type.primitive.unchecked'>) => {
 	refuseOtherPath('type.primitive.unchecked', input, ['any']);
 	return type_primitive_unchecked$58(input);
-}
-
-function type_primitive_unknown(input: PathInput<TypeScriptMap, 'type.primitive.unknown'>) {
-	currentHandle()?.admitArguments?.('type.primitive.unknown', arguments.length, 1);
+};
+const type_primitive_unknown = (input: PathInput<TypeScriptMap, 'type.primitive.unknown'>) => {
 	refuseOtherPath('type.primitive.unknown', input, ['unknown']);
 	return type_primitive_unknown$127(input);
-}
-
-function type_primitive_void(input: PathInput<TypeScriptMap, 'type.primitive.void'>) {
-	currentHandle()?.admitArguments?.('type.primitive.void', arguments.length, 1);
+};
+const type_primitive_void = (input: PathInput<TypeScriptMap, 'type.primitive.void'>) => {
 	refuseOtherPath('type.primitive.void', input, ['void']);
 	return type_primitive_void$39(input);
-}
-
-function type_receiver(input: PathInput<TypeScriptMap, 'type.receiver'>) {
-	currentHandle()?.admitArguments?.('type.receiver', arguments.length, 1);
+};
+const type_receiver = (input: PathInput<TypeScriptMap, 'type.receiver'>) => {
 	refuseOtherPath('type.receiver', input, ['this']);
 	return type_receiver$552(input);
-}
-
-function type_template(
+};
+const type_template = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.template'>, type_template$Slots>
-): ReturnType<typeof b.templateLiteralType> {
-	currentHandle()?.admitArguments?.('type.template', arguments.length, 1);
+): ReturnType<typeof b.templateLiteralType> => {
 	refuseOtherPath('type.template', input);
 	return type_template$342(input);
-}
-
-function literal_boolean(input: PathInput<TypeScriptMap, 'literal.boolean'>) {
-	currentHandle()?.admitArguments?.('literal.boolean', arguments.length, 1);
+};
+const literal_boolean = (input: PathInput<TypeScriptMap, 'literal.boolean'>) => {
 	refuseOtherPath('literal.boolean', input);
 	refuseUnheld('literal.boolean', input, ['$value']);
 	if (input.$value === true) return literal_boolean_true({ $path: 'literal.boolean.true', $value: input.$value });
 	if (input.$value === false) return literal_boolean_false({ $path: 'literal.boolean.false', $value: input.$value });
 	throw noFormBuildsError('typescript', 'literal.boolean', input, []);
-}
-
+};
 export const portableBuild = {
 	attribute: attribute,
 	clause: {

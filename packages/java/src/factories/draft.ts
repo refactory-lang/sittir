@@ -13,7 +13,7 @@ import type {
 	WidenSlots
 } from '@sittir/types';
 import type { EngineHandle, ListViewWrapper } from '@sittir/common/utils';
-import { currentHandle, checkDelimited, restItems, isNodeValue } from '@sittir/common/utils';
+import { checkDelimited, restItems, isNodeValue } from '@sittir/common/utils';
 import { stageLeaf, stageNode } from '@sittir/common/utils';
 import * as D from './data.js';
 import * as R from './raw.js';
@@ -26,7 +26,6 @@ import {
 } from './data.js';
 
 export function buildProgram(config: Partial<T.Program.Config> = {}): T.Program.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.Program, arguments.length, 1);
 	const { _package, _statements } = D.buildProgram$data(config);
 	return stageNode(TSKindId.Program as const, { _package, _statements }) as unknown as T.Program.Bound;
 }
@@ -34,7 +33,6 @@ export function buildProgram(config: Partial<T.Program.Config> = {}): T.Program.
 export function buildDecimalIntegerLiteral(
 	config: WidenSlots<T.DecimalIntegerLiteral.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): T.DecimalIntegerLiteral.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.DecimalIntegerLiteral, arguments.length, 1);
 	const { _content, _suffix } = D.buildDecimalIntegerLiteral$data(config);
 	return stageNode(TSKindId.DecimalIntegerLiteral as const, {
 		_content,
@@ -46,7 +44,6 @@ export function buildHexIntegerLiteral(
 	config: WidenSlots<T.HexIntegerLiteral.Config, { content: NumberBeside<TSKindId> | bigint }>,
 	options?: T.HexIntegerLiteral.Options
 ): T.HexIntegerLiteral.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.HexIntegerLiteral, arguments.length, 2);
 	const { _radix_prefix, _content, _suffix } = D.buildHexIntegerLiteral$data(config, options);
 	return stageNode(TSKindId.HexIntegerLiteral as const, {
 		_radix_prefix,
@@ -58,7 +55,6 @@ export function buildHexIntegerLiteral(
 export function buildOctalIntegerLiteral(
 	config: WidenSlots<T.OctalIntegerLiteral.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): T.OctalIntegerLiteral.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.OctalIntegerLiteral, arguments.length, 1);
 	const { _content, _suffix } = D.buildOctalIntegerLiteral$data(config);
 	return stageNode(TSKindId.OctalIntegerLiteral as const, {
 		_content,
@@ -70,7 +66,6 @@ export function buildBinaryIntegerLiteral(
 	config: WidenSlots<T.BinaryIntegerLiteral.Config, { content: NumberBeside<TSKindId> | bigint }>,
 	options?: T.BinaryIntegerLiteral.Options
 ): T.BinaryIntegerLiteral.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.BinaryIntegerLiteral, arguments.length, 2);
 	const { _radix_prefix, _content, _suffix } = D.buildBinaryIntegerLiteral$data(config, options);
 	return stageNode(TSKindId.BinaryIntegerLiteral as const, {
 		_radix_prefix,
@@ -82,7 +77,6 @@ export function buildBinaryIntegerLiteral(
 export function buildHexFloatingPointLiteral(
 	config: WidenSlots<T.HexFloatingPointLiteral.Config, { content: NumberBeside<TSKindId> }>
 ): T.HexFloatingPointLiteral.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.HexFloatingPointLiteral, arguments.length, 1);
 	const { _content, _suffix } = D.buildHexFloatingPointLiteral$data(config);
 	return stageNode(TSKindId.HexFloatingPointLiteral as const, {
 		_content,
@@ -95,14 +89,12 @@ export const buildTrue: TSKindId.True = TSKindId.True;
 export const buildFalse: TSKindId.False = TSKindId.False;
 
 export function buildStringFragment(text: string): LeafLiteral<T.StringFragment.Bound['$type']> {
-	currentHandle()?.admitArguments?.(TSKindId.StringFragment, arguments.length, 1);
 	return stageLeaf(TSKindId.StringFragment as const, D.buildStringFragment$text(text)) as unknown as LeafLiteral<
 		T.StringFragment.Bound['$type']
 	>;
 }
 
 export function buildMultilineStringFragment(text: string): LeafLiteral<T.MultilineStringFragment.Bound['$type']> {
-	currentHandle()?.admitArguments?.(TSKindId.MultilineStringFragment, arguments.length, 1);
 	return stageLeaf(
 		TSKindId.MultilineStringFragment as const,
 		D.buildMultilineStringFragment$text(text)
@@ -110,7 +102,6 @@ export function buildMultilineStringFragment(text: string): LeafLiteral<T.Multil
 }
 
 export function buildStringInterpolation(value: Admit<T.Expression>): T.StringInterpolation.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.StringInterpolation, arguments.length, 1);
 	const { _expression } = D.buildStringInterpolation$data(value);
 	return stageNode(TSKindId.StringInterpolation as const, { _expression }) as unknown as T.StringInterpolation.Bound;
 }
@@ -118,13 +109,11 @@ export function buildStringInterpolation(value: Admit<T.Expression>): T.StringIn
 export const buildNullLiteral: TSKindId.NullLiteral = TSKindId.NullLiteral;
 
 export function buildCastExpression(config: T.CastExpression.Config): T.CastExpression.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.CastExpression, arguments.length, 1);
 	const { _type, _expression } = D.buildCastExpression$data(config);
 	return stageNode(TSKindId.CastExpression as const, { _type, _expression }) as unknown as T.CastExpression.Bound;
 }
 
 export function buildAssignmentExpression(config: T.AssignmentExpression.Config): T.AssignmentExpression.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.AssignmentExpression, arguments.length, 1);
 	const { _left, _operator, _right } = D.buildAssignmentExpression$data(config);
 	return stageNode(TSKindId.AssignmentExpression as const, {
 		_left,
@@ -134,7 +123,6 @@ export function buildAssignmentExpression(config: T.AssignmentExpression.Config)
 }
 
 export function buildBinaryExpression(config: T.BinaryExpression.Config): T.BinaryExpression.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.BinaryExpression, arguments.length, 1);
 	const { _left, _operator, _right } = D.buildBinaryExpression$data(config);
 	return stageNode(TSKindId.BinaryExpression as const, {
 		_left,
@@ -144,7 +132,6 @@ export function buildBinaryExpression(config: T.BinaryExpression.Config): T.Bina
 }
 
 export function buildInstanceofExpression(config: T.InstanceofExpression.Config): T.InstanceofExpression.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.InstanceofExpression, arguments.length, 1);
 	const { _left, _right } = D.buildInstanceofExpression$data(config);
 	return stageNode(TSKindId.InstanceofExpression as const, {
 		_left,
@@ -153,7 +140,6 @@ export function buildInstanceofExpression(config: T.InstanceofExpression.Config)
 }
 
 export function buildLambdaExpression(config: T.LambdaExpression.Config): T.LambdaExpression.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.LambdaExpression, arguments.length, 1);
 	const { _parameters, _body } = D.buildLambdaExpression$data(config);
 	return stageNode(TSKindId.LambdaExpression as const, { _parameters, _body }) as unknown as T.LambdaExpression.Bound;
 }
@@ -165,7 +151,6 @@ export function buildInferredParameters(...args: unknown[]): T.InferredParameter
 }
 
 export function buildTernaryExpression(config: T.TernaryExpression.Config): T.TernaryExpression.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.TernaryExpression, arguments.length, 1);
 	const { _condition, _consequence, _alternative } = D.buildTernaryExpression$data(config);
 	return stageNode(TSKindId.TernaryExpression as const, {
 		_condition,
@@ -175,19 +160,16 @@ export function buildTernaryExpression(config: T.TernaryExpression.Config): T.Te
 }
 
 export function buildUnaryExpression(config: T.UnaryExpression.Config): T.UnaryExpression.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.UnaryExpression, arguments.length, 1);
 	const { _operator, _argument } = D.buildUnaryExpression$data(config);
 	return stageNode(TSKindId.UnaryExpression as const, { _operator, _argument }) as unknown as T.UnaryExpression.Bound;
 }
 
 export function buildDimensionsExpr(config: T.DimensionsExpr.Config): T.DimensionsExpr.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.DimensionsExpr, arguments.length, 1);
 	const { _attributes, _length } = D.buildDimensionsExpr$data(config);
 	return stageNode(TSKindId.DimensionsExpr as const, { _attributes, _length }) as unknown as T.DimensionsExpr.Bound;
 }
 
 export function buildParenthesizedExpression(value: Admit<T.Expression>): T.ParenthesizedExpression.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ParenthesizedExpression, arguments.length, 1);
 	const { _expression } = D.buildParenthesizedExpression$data(value);
 	return stageNode(TSKindId.ParenthesizedExpression as const, {
 		_expression
@@ -195,7 +177,6 @@ export function buildParenthesizedExpression(value: Admit<T.Expression>): T.Pare
 }
 
 export function buildClassLiteral(value: Admit<T.UnannotatedType | TSKindId.VoidType>): T.ClassLiteral.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ClassLiteral, arguments.length, 1);
 	const { _type } = D.buildClassLiteral$data(value);
 	return stageNode(TSKindId.ClassLiteral as const, { _type }) as unknown as T.ClassLiteral.Bound;
 }
@@ -203,7 +184,6 @@ export function buildClassLiteral(value: Admit<T.UnannotatedType | TSKindId.Void
 export function buildObjectCreationExpression(
 	value: Admit<T.UnqualifiedObjectCreationExpression | T.ObjectCreationExpressionQualified>
 ): T.ObjectCreationExpression.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ObjectCreationExpression, arguments.length, 1);
 	const { _content } = D.buildObjectCreationExpression$data(value);
 	return stageNode(TSKindId.ObjectCreationExpression as const, {
 		_content
@@ -213,7 +193,6 @@ export function buildObjectCreationExpression(
 export function buildUnqualifiedObjectCreationExpression(
 	config: T.UnqualifiedObjectCreationExpression.Config
 ): T.UnqualifiedObjectCreationExpression.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.UnqualifiedObjectCreationExpression, arguments.length, 1);
 	const { _type_arguments, _attributes, _callee, _arguments, _body } = D.buildUnqualifiedObjectCreationExpression$data(
 		config,
 		buildArgumentList
@@ -228,13 +207,11 @@ export function buildUnqualifiedObjectCreationExpression(
 }
 
 export function buildFieldAccess(config: T.FieldAccess.Config): T.FieldAccess.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.FieldAccess, arguments.length, 1);
 	const { _object, _property } = D.buildFieldAccess$data(config);
 	return stageNode(TSKindId.FieldAccess as const, { _object, _property }) as unknown as T.FieldAccess.Bound;
 }
 
 export function buildTemplateExpression(config: T.TemplateExpression.Config): T.TemplateExpression.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.TemplateExpression, arguments.length, 1);
 	const { _callee, _arguments } = D.buildTemplateExpression$data(config);
 	return stageNode(TSKindId.TemplateExpression as const, {
 		_callee,
@@ -243,13 +220,11 @@ export function buildTemplateExpression(config: T.TemplateExpression.Config): T.
 }
 
 export function buildArrayAccess(config: T.ArrayAccess.Config): T.ArrayAccess.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ArrayAccess, arguments.length, 1);
 	const { _object, _index } = D.buildArrayAccess$data(config);
 	return stageNode(TSKindId.ArrayAccess as const, { _object, _index }) as unknown as T.ArrayAccess.Bound;
 }
 
 export function buildMethodInvocation(config: T.MethodInvocation.Config): T.MethodInvocation.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.MethodInvocation, arguments.length, 1);
 	const { _callee, _arguments } = D.buildMethodInvocation$data(config, buildArgumentList);
 	return stageNode(TSKindId.MethodInvocation as const, { _callee, _arguments }) as unknown as T.MethodInvocation.Bound;
 }
@@ -261,7 +236,6 @@ export function buildArgumentList(...args: unknown[]): T.ArgumentList.Bound {
 }
 
 export function buildMethodReference(config: T.MethodReference.Config): T.MethodReference.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.MethodReference, arguments.length, 1);
 	const { _object, _type_arguments, _method } = D.buildMethodReference$data(config);
 	return stageNode(TSKindId.MethodReference as const, {
 		_object,
@@ -277,7 +251,6 @@ export function buildTypeArguments(...args: unknown[]): T.TypeArguments.Bound {
 }
 
 export function buildWildcard(config: Partial<T.Wildcard.Config> = {}): T.Wildcard.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.Wildcard, arguments.length, 1);
 	const { _attributes, _wildcard_bound } = D.buildWildcard$data(config);
 	return stageNode(TSKindId.Wildcard as const, { _attributes, _wildcard_bound }) as unknown as T.Wildcard.Bound;
 }
@@ -289,7 +262,6 @@ export function buildDimensions(...args: unknown[]): T.Dimensions.Bound {
 }
 
 export function buildSwitchExpression(config: T.SwitchExpression.Config): T.SwitchExpression.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.SwitchExpression, arguments.length, 1);
 	const { _value, _body } = D.buildSwitchExpression$data(
 		config,
 		buildParenthesizedExpression,
@@ -301,7 +273,6 @@ export function buildSwitchExpression(config: T.SwitchExpression.Config): T.Swit
 export function buildSwitchBlockStatementGroup(
 	config: T.SwitchBlockStatementGroup.Config
 ): T.SwitchBlockStatementGroup.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.SwitchBlockStatementGroup, arguments.length, 1);
 	const { _switch_label, _statements } = D.buildSwitchBlockStatementGroup$data(config);
 	return stageNode(TSKindId.SwitchBlockStatementGroup as const, {
 		_switch_label,
@@ -310,19 +281,16 @@ export function buildSwitchBlockStatementGroup(
 }
 
 export function buildPattern(value: Admit<T.TypePattern | T.RecordPattern>): T.Pattern.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.Pattern, arguments.length, 1);
 	const { _content } = D.buildPattern$data(value);
 	return stageNode(TSKindId.Pattern as const, { _content }) as unknown as T.Pattern.Bound;
 }
 
 export function buildTypePattern(config: T.TypePattern.Config): T.TypePattern.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.TypePattern, arguments.length, 1);
 	const { _final, _type, _name } = D.buildTypePattern$data(config);
 	return stageNode(TSKindId.TypePattern as const, { _final, _type, _name }) as unknown as T.TypePattern.Bound;
 }
 
 export function buildRecordPattern(config: T.RecordPattern.Config): T.RecordPattern.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.RecordPattern, arguments.length, 1);
 	const { _type, _arguments } = D.buildRecordPattern$data(config, buildRecordPatternBody);
 	return stageNode(TSKindId.RecordPattern as const, { _type, _arguments }) as unknown as T.RecordPattern.Bound;
 }
@@ -338,7 +306,6 @@ export function buildRecordPatternBody(...args: unknown[]): T.RecordPatternBody.
 export function buildRecordPatternComponent(
 	value: Admit<TSKindId.UnderscorePattern | T.TypePattern>
 ): T.RecordPatternComponent.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.RecordPatternComponent, arguments.length, 1);
 	const { _content } = D.buildRecordPatternComponent$data(value);
 	return stageNode(TSKindId.RecordPatternComponent as const, { _content }) as unknown as T.RecordPatternComponent.Bound;
 }
@@ -346,7 +313,6 @@ export function buildRecordPatternComponent(
 export const buildUnderscorePattern: TSKindId.UnderscorePattern = TSKindId.UnderscorePattern;
 
 export function buildGuard(value: Admit<T.Expression>): T.Guard.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.Guard, arguments.length, 1);
 	const { _expression } = D.buildGuard$data(value);
 	return stageNode(TSKindId.Guard as const, { _expression }) as unknown as T.Guard.Bound;
 }
@@ -358,55 +324,46 @@ export function buildBlock(...args: unknown[]): T.Block.Bound {
 }
 
 export function buildExpressionStatement(value: Admit<T.StatementExpression>): T.ExpressionStatement.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ExpressionStatement, arguments.length, 1);
 	const { _expression } = D.buildExpressionStatement$data(value);
 	return stageNode(TSKindId.ExpressionStatement as const, { _expression }) as unknown as T.ExpressionStatement.Bound;
 }
 
 export function buildLabeledStatement(config: T.LabeledStatement.Config): T.LabeledStatement.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.LabeledStatement, arguments.length, 1);
 	const { _label, _body } = D.buildLabeledStatement$data(config);
 	return stageNode(TSKindId.LabeledStatement as const, { _label, _body }) as unknown as T.LabeledStatement.Bound;
 }
 
 export function buildAssertStatement(config: T.AssertStatement.Config): T.AssertStatement.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.AssertStatement, arguments.length, 1);
 	const { _condition, _message } = D.buildAssertStatement$data(config);
 	return stageNode(TSKindId.AssertStatement as const, { _condition, _message }) as unknown as T.AssertStatement.Bound;
 }
 
 export function buildDoStatement(config: T.DoStatement.Config): T.DoStatement.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.DoStatement, arguments.length, 1);
 	const { _body, _condition } = D.buildDoStatement$data(config, buildParenthesizedExpression);
 	return stageNode(TSKindId.DoStatement as const, { _body, _condition }) as unknown as T.DoStatement.Bound;
 }
 
 export function buildBreakStatement(value?: Admit<T.Identifier>): T.BreakStatement.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.BreakStatement, arguments.length, 1);
 	const { _label } = D.buildBreakStatement$data(value);
 	return stageNode(TSKindId.BreakStatement as const, { _label }) as unknown as T.BreakStatement.Bound;
 }
 
 export function buildContinueStatement(value?: Admit<T.Identifier>): T.ContinueStatement.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ContinueStatement, arguments.length, 1);
 	const { _label } = D.buildContinueStatement$data(value);
 	return stageNode(TSKindId.ContinueStatement as const, { _label }) as unknown as T.ContinueStatement.Bound;
 }
 
 export function buildReturnStatement(value?: Admit<T.Expression>): T.ReturnStatement.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ReturnStatement, arguments.length, 1);
 	const { _expression } = D.buildReturnStatement$data(value);
 	return stageNode(TSKindId.ReturnStatement as const, { _expression }) as unknown as T.ReturnStatement.Bound;
 }
 
 export function buildYieldStatement(value: Admit<T.Expression>): T.YieldStatement.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.YieldStatement, arguments.length, 1);
 	const { _expression } = D.buildYieldStatement$data(value);
 	return stageNode(TSKindId.YieldStatement as const, { _expression }) as unknown as T.YieldStatement.Bound;
 }
 
 export function buildSynchronizedStatement(config: T.SynchronizedStatement.Config): T.SynchronizedStatement.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.SynchronizedStatement, arguments.length, 1);
 	const { _value, _body } = D.buildSynchronizedStatement$data(config, buildParenthesizedExpression, buildBlock);
 	return stageNode(TSKindId.SynchronizedStatement as const, {
 		_value,
@@ -415,19 +372,16 @@ export function buildSynchronizedStatement(config: T.SynchronizedStatement.Confi
 }
 
 export function buildThrowStatement(value: Admit<T.Expression>): T.ThrowStatement.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ThrowStatement, arguments.length, 1);
 	const { _expression } = D.buildThrowStatement$data(value);
 	return stageNode(TSKindId.ThrowStatement as const, { _expression }) as unknown as T.ThrowStatement.Bound;
 }
 
 export function buildCatchClause(config: T.CatchClause.Config): T.CatchClause.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.CatchClause, arguments.length, 1);
 	const { _parameter, _body } = D.buildCatchClause$data(config, buildBlock);
 	return stageNode(TSKindId.CatchClause as const, { _parameter, _body }) as unknown as T.CatchClause.Bound;
 }
 
 export function buildCatchFormalParameter(config: T.CatchFormalParameter.Config): T.CatchFormalParameter.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.CatchFormalParameter, arguments.length, 1);
 	const { _modifiers, _type, _name, _dimensions } = D.buildCatchFormalParameter$data(config, buildDimensions);
 	return stageNode(TSKindId.CatchFormalParameter as const, {
 		_modifiers,
@@ -476,7 +430,6 @@ function _buildFinallyClause(value?: Admit<T.Block>): T.FinallyClause.Bound {
 export function buildTryWithResourcesStatement(
 	config: T.TryWithResourcesStatement.Config
 ): T.TryWithResourcesStatement.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.TryWithResourcesStatement, arguments.length, 1);
 	const { _resources, _body, _handlers, _finally_clause } = D.buildTryWithResourcesStatement$data(
 		config,
 		buildResourceSpecification,
@@ -526,13 +479,11 @@ function _buildResourceSpecification(value: Admit<T.Resources>): T.ResourceSpeci
 }
 
 export function buildResource(value: Admit<T.ResourceDeclaration | T.Identifier | T.FieldAccess>): T.Resource.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.Resource, arguments.length, 1);
 	const { _content } = D.buildResource$data(value);
 	return stageNode(TSKindId.Resource as const, { _content }) as unknown as T.Resource.Bound;
 }
 
 export function buildIfStatement(config: T.IfStatement.Config): T.IfStatement.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.IfStatement, arguments.length, 1);
 	const { _condition, _consequence, _alternative } = D.buildIfStatement$data(config, buildParenthesizedExpression);
 	return stageNode(TSKindId.IfStatement as const, {
 		_condition,
@@ -542,13 +493,11 @@ export function buildIfStatement(config: T.IfStatement.Config): T.IfStatement.Bo
 }
 
 export function buildWhileStatement(config: T.WhileStatement.Config): T.WhileStatement.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.WhileStatement, arguments.length, 1);
 	const { _condition, _body } = D.buildWhileStatement$data(config, buildParenthesizedExpression);
 	return stageNode(TSKindId.WhileStatement as const, { _condition, _body }) as unknown as T.WhileStatement.Bound;
 }
 
 export function buildForStatement(config: T.ForStatement.Config): T.ForStatement.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ForStatement, arguments.length, 1);
 	const { _initializers, _condition, _increments, _body } = D.buildForStatement$data(config);
 	return stageNode(TSKindId.ForStatement as const, {
 		_initializers,
@@ -559,7 +508,6 @@ export function buildForStatement(config: T.ForStatement.Config): T.ForStatement
 }
 
 export function buildEnhancedForStatement(config: T.EnhancedForStatement.Config): T.EnhancedForStatement.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.EnhancedForStatement, arguments.length, 1);
 	const { _target, _iterable, _body } = D.buildEnhancedForStatement$data(config);
 	return stageNode(TSKindId.EnhancedForStatement as const, {
 		_target,
@@ -569,13 +517,11 @@ export function buildEnhancedForStatement(config: T.EnhancedForStatement.Config)
 }
 
 export function buildMarkerAnnotation(value: Admit<T.Identifier | T.ScopedIdentifier>): T.MarkerAnnotation.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.MarkerAnnotation, arguments.length, 1);
 	const { _path } = D.buildMarkerAnnotation$data(value);
 	return stageNode(TSKindId.MarkerAnnotation as const, { _path }) as unknown as T.MarkerAnnotation.Bound;
 }
 
 export function buildAnnotation(config: T.Annotation.Config): T.Annotation.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.Annotation, arguments.length, 1);
 	const { _path, _arguments } = D.buildAnnotation$data(config, buildAnnotationArgumentList);
 	return stageNode(TSKindId.Annotation as const, { _path, _arguments }) as unknown as T.Annotation.Bound;
 }
@@ -589,7 +535,6 @@ export function buildAnnotationArgumentList(...args: unknown[]): T.AnnotationArg
 }
 
 export function buildElementValuePair(config: T.ElementValuePair.Config): T.ElementValuePair.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ElementValuePair, arguments.length, 1);
 	const { _parameter, _value } = D.buildElementValuePair$data(config);
 	return stageNode(TSKindId.ElementValuePair as const, { _parameter, _value }) as unknown as T.ElementValuePair.Bound;
 }
@@ -638,7 +583,6 @@ function _buildElementValueArrayInitializer(value?: Admit<T.ElementValues>): T.E
 }
 
 export function buildModuleDeclaration(config: T.ModuleDeclaration.Config): T.ModuleDeclaration.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ModuleDeclaration, arguments.length, 1);
 	const { _attributes, _reflective, _name, _body } = D.buildModuleDeclaration$data(config, buildModuleBody);
 	return stageNode(TSKindId.ModuleDeclaration as const, {
 		_attributes,
@@ -657,7 +601,6 @@ export function buildModuleBody(...args: unknown[]): T.ModuleBody.Bound {
 export function buildRequiresModuleDirective(
 	config: T.RequiresModuleDirective.Config
 ): T.RequiresModuleDirective.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.RequiresModuleDirective, arguments.length, 1);
 	const { _modifiers, _module } = D.buildRequiresModuleDirective$data(config);
 	return stageNode(TSKindId.RequiresModuleDirective as const, {
 		_modifiers,
@@ -666,7 +609,6 @@ export function buildRequiresModuleDirective(
 }
 
 export function buildExportsModuleDirective(config: T.ExportsModuleDirective.Config): T.ExportsModuleDirective.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ExportsModuleDirective, arguments.length, 1);
 	const { _package, _modules } = D.buildExportsModuleDirective$data(config);
 	return stageNode(TSKindId.ExportsModuleDirective as const, {
 		_package,
@@ -675,7 +617,6 @@ export function buildExportsModuleDirective(config: T.ExportsModuleDirective.Con
 }
 
 export function buildOpensModuleDirective(config: T.OpensModuleDirective.Config): T.OpensModuleDirective.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.OpensModuleDirective, arguments.length, 1);
 	const { _package, _modules } = D.buildOpensModuleDirective$data(config);
 	return stageNode(TSKindId.OpensModuleDirective as const, {
 		_package,
@@ -684,7 +625,6 @@ export function buildOpensModuleDirective(config: T.OpensModuleDirective.Config)
 }
 
 export function buildUsesModuleDirective(value: Admit<T.Identifier | T.ScopedIdentifier>): T.UsesModuleDirective.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.UsesModuleDirective, arguments.length, 1);
 	const { _service } = D.buildUsesModuleDirective$data(value);
 	return stageNode(TSKindId.UsesModuleDirective as const, { _service }) as unknown as T.UsesModuleDirective.Bound;
 }
@@ -692,7 +632,6 @@ export function buildUsesModuleDirective(value: Admit<T.Identifier | T.ScopedIde
 export function buildProvidesModuleDirective(
 	config: T.ProvidesModuleDirective.Config
 ): T.ProvidesModuleDirective.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ProvidesModuleDirective, arguments.length, 1);
 	const { _service, _providers } = D.buildProvidesModuleDirective$data(config);
 	return stageNode(TSKindId.ProvidesModuleDirective as const, {
 		_service,
@@ -701,7 +640,6 @@ export function buildProvidesModuleDirective(
 }
 
 export function buildPackageDeclaration(config: T.PackageDeclaration.Config): T.PackageDeclaration.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.PackageDeclaration, arguments.length, 1);
 	const { _attributes, _name } = D.buildPackageDeclaration$data(config);
 	return stageNode(TSKindId.PackageDeclaration as const, {
 		_attributes,
@@ -710,19 +648,16 @@ export function buildPackageDeclaration(config: T.PackageDeclaration.Config): T.
 }
 
 export function buildImportDeclaration(config: T.ImportDeclaration.Config): T.ImportDeclaration.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ImportDeclaration, arguments.length, 1);
 	const { _static, _argument } = D.buildImportDeclaration$data(config);
 	return stageNode(TSKindId.ImportDeclaration as const, { _static, _argument }) as unknown as T.ImportDeclaration.Bound;
 }
 
 export function buildAsterisk(value: Admit<T.Identifier | T.ScopedIdentifier>): T.Asterisk.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.Asterisk, arguments.length, 1);
 	const { _path } = D.buildAsterisk$data(value);
 	return stageNode(TSKindId.Asterisk as const, { _path }) as unknown as T.Asterisk.Bound;
 }
 
 export function buildEnumDeclaration(config: T.EnumDeclaration.Config): T.EnumDeclaration.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.EnumDeclaration, arguments.length, 1);
 	const { _modifiers, _name, _implements, _body } = D.buildEnumDeclaration$data(
 		config,
 		buildSuperInterfaces,
@@ -738,7 +673,6 @@ export function buildEnumDeclaration(config: T.EnumDeclaration.Config): T.EnumDe
 }
 
 export function buildEnumBody(config: Partial<T.EnumBody.Config> = {}): T.EnumBody.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.EnumBody, arguments.length, 1);
 	const { _enum_constants, _enum_body_declarations } = D.buildEnumBody$data(config, buildEnumConstants);
 	return stageNode(TSKindId.EnumBody as const, {
 		_enum_constants,
@@ -770,7 +704,6 @@ export function buildEnumBodyDeclarations(...args: unknown[]): T.EnumBodyDeclara
 }
 
 export function buildEnumConstant(config: T.EnumConstant.Config): T.EnumConstant.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.EnumConstant, arguments.length, 1);
 	const { _modifiers, _name, _arguments, _body } = D.buildEnumConstant$data(config);
 	return stageNode(TSKindId.EnumConstant as const, {
 		_modifiers,
@@ -781,7 +714,6 @@ export function buildEnumConstant(config: T.EnumConstant.Config): T.EnumConstant
 }
 
 export function buildClassDeclaration(config: T.ClassDeclaration.Config): T.ClassDeclaration.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ClassDeclaration, arguments.length, 1);
 	const { _modifiers, _name, _type_parameters, _extends, _implements, _permitting, _body } =
 		D.buildClassDeclaration$data(
 			config,
@@ -835,7 +767,6 @@ export function buildTypeParameters(...args: unknown[]): T.TypeParameters.Bound 
 }
 
 export function buildTypeParameter(config: T.TypeParameter.Config): T.TypeParameter.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.TypeParameter, arguments.length, 1);
 	const { _attributes, _name, _bounds } = D.buildTypeParameter$data(config, buildTypeBound);
 	return stageNode(TSKindId.TypeParameter as const, {
 		_attributes,
@@ -851,7 +782,6 @@ export function buildTypeBound(...args: unknown[]): T.TypeBound.Bound {
 }
 
 export function buildSuperclass(value: Admit<T.Type>): T.Superclass.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.Superclass, arguments.length, 1);
 	const { _type } = D.buildSuperclass$data(value);
 	return stageNode(TSKindId.Superclass as const, { _type }) as unknown as T.Superclass.Bound;
 }
@@ -980,7 +910,6 @@ function _buildStaticInitializer(value?: Admit<T.Block>): T.StaticInitializer.Bo
 }
 
 export function buildConstructorDeclaration(config: T.ConstructorDeclaration.Config): T.ConstructorDeclaration.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ConstructorDeclaration, arguments.length, 1);
 	const { _modifiers, _type_parameters, _name, _parameters, _thrown, _body } = D.buildConstructorDeclaration$data(
 		config,
 		buildTypeParameters,
@@ -1007,13 +936,11 @@ export function buildConstructorBody(...args: unknown[]): T.ConstructorBody.Boun
 }
 
 export function buildScopedIdentifier(config: T.ScopedIdentifier.Config): T.ScopedIdentifier.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ScopedIdentifier, arguments.length, 1);
 	const { _qualifier, _name } = D.buildScopedIdentifier$data(config);
 	return stageNode(TSKindId.ScopedIdentifier as const, { _qualifier, _name }) as unknown as T.ScopedIdentifier.Bound;
 }
 
 export function buildFieldDeclaration(config: T.FieldDeclaration.Config): T.FieldDeclaration.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.FieldDeclaration, arguments.length, 1);
 	const { _modifiers, _type, _declarator } = D.buildFieldDeclaration$data(config);
 	return stageNode(TSKindId.FieldDeclaration as const, {
 		_modifiers,
@@ -1023,7 +950,6 @@ export function buildFieldDeclaration(config: T.FieldDeclaration.Config): T.Fiel
 }
 
 export function buildRecordDeclaration(config: T.RecordDeclaration.Config): T.RecordDeclaration.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.RecordDeclaration, arguments.length, 1);
 	const { _modifiers, _name, _type_parameters, _parameters, _implements, _body } = D.buildRecordDeclaration$data(
 		config,
 		buildTypeParameters,
@@ -1045,7 +971,6 @@ export function buildRecordDeclaration(config: T.RecordDeclaration.Config): T.Re
 export function buildAnnotationTypeDeclaration(
 	config: T.AnnotationTypeDeclaration.Config
 ): T.AnnotationTypeDeclaration.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.AnnotationTypeDeclaration, arguments.length, 1);
 	const { _modifiers, _name, _body } = D.buildAnnotationTypeDeclaration$data(config, buildAnnotationTypeBody);
 	return stageNode(TSKindId.AnnotationTypeDeclaration as const, {
 		_modifiers,
@@ -1073,7 +998,6 @@ export function buildAnnotationTypeBody(...args: unknown[]): T.AnnotationTypeBod
 export function buildAnnotationTypeElementDeclaration(
 	config: T.AnnotationTypeElementDeclaration.Config
 ): T.AnnotationTypeElementDeclaration.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.AnnotationTypeElementDeclaration, arguments.length, 1);
 	const { _modifiers, _return_type, _name, _dimensions, _default_value } = D.buildAnnotationTypeElementDeclaration$data(
 		config,
 		buildDimensions
@@ -1088,7 +1012,6 @@ export function buildAnnotationTypeElementDeclaration(
 }
 
 export function buildInterfaceDeclaration(config: T.InterfaceDeclaration.Config): T.InterfaceDeclaration.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.InterfaceDeclaration, arguments.length, 1);
 	const { _modifiers, _name, _type_parameters, _extends, _permitting, _body } = D.buildInterfaceDeclaration$data(
 		config,
 		buildTypeParameters,
@@ -1156,7 +1079,6 @@ export function buildInterfaceBody(...args: unknown[]): T.InterfaceBody.Bound {
 }
 
 export function buildConstantDeclaration(config: T.ConstantDeclaration.Config): T.ConstantDeclaration.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ConstantDeclaration, arguments.length, 1);
 	const { _modifiers, _type, _declarator } = D.buildConstantDeclaration$data(config);
 	return stageNode(TSKindId.ConstantDeclaration as const, {
 		_modifiers,
@@ -1166,7 +1088,6 @@ export function buildConstantDeclaration(config: T.ConstantDeclaration.Config): 
 }
 
 export function buildVariableDeclarator(config: T.VariableDeclarator.Config): T.VariableDeclarator.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.VariableDeclarator, arguments.length, 1);
 	const { _name, _dimensions, _value } = D.buildVariableDeclarator$data(config, buildDimensions);
 	return stageNode(TSKindId.VariableDeclarator as const, {
 		_name,
@@ -1215,13 +1136,11 @@ function _buildArrayInitializer(value?: Admit<T.VariableInitializers>): T.ArrayI
 }
 
 export function buildAnnotatedType(config: T.AnnotatedType.Config): T.AnnotatedType.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.AnnotatedType, arguments.length, 1);
 	const { _attributes, _type } = D.buildAnnotatedType$data(config);
 	return stageNode(TSKindId.AnnotatedType as const, { _attributes, _type }) as unknown as T.AnnotatedType.Bound;
 }
 
 export function buildScopedTypeIdentifier(config: T.ScopedTypeIdentifier.Config): T.ScopedTypeIdentifier.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ScopedTypeIdentifier, arguments.length, 1);
 	const { _qualifier, _name } = D.buildScopedTypeIdentifier$data(config);
 	return stageNode(TSKindId.ScopedTypeIdentifier as const, {
 		_qualifier,
@@ -1230,13 +1149,11 @@ export function buildScopedTypeIdentifier(config: T.ScopedTypeIdentifier.Config)
 }
 
 export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.GenericType, arguments.length, 1);
 	const { _type, _type_arguments } = D.buildGenericType$data(config, buildTypeArguments);
 	return stageNode(TSKindId.GenericType as const, { _type, _type_arguments }) as unknown as T.GenericType.Bound;
 }
 
 export function buildArrayType(config: T.ArrayType.Config): T.ArrayType.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ArrayType, arguments.length, 1);
 	const { _element, _attributes } = D.buildArrayType$data(config);
 	return stageNode(TSKindId.ArrayType as const, { _element, _attributes }) as unknown as T.ArrayType.Bound;
 }
@@ -1248,13 +1165,11 @@ export const buildVoidType: TSKindId.VoidType = TSKindId.VoidType;
 export function buildFormalParameters(
 	value?: Admit<T.FormalParametersElements | T.FormalParametersElementsReceiver>
 ): T.FormalParameters.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.FormalParameters, arguments.length, 1);
 	const { _elements } = D.buildFormalParameters$data(value);
 	return stageNode(TSKindId.FormalParameters as const, { _elements }) as unknown as T.FormalParameters.Bound;
 }
 
 export function buildFormalParameter(config: T.FormalParameter.Config): T.FormalParameter.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.FormalParameter, arguments.length, 1);
 	const { _modifiers, _type, _name, _dimensions } = D.buildFormalParameter$data(config, buildDimensions);
 	return stageNode(TSKindId.FormalParameter as const, {
 		_modifiers,
@@ -1265,7 +1180,6 @@ export function buildFormalParameter(config: T.FormalParameter.Config): T.Formal
 }
 
 export function buildReceiverParameter(config: T.ReceiverParameter.Config): T.ReceiverParameter.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ReceiverParameter, arguments.length, 1);
 	const { _attributes, _type, _qualifier } = D.buildReceiverParameter$data(config);
 	return stageNode(TSKindId.ReceiverParameter as const, {
 		_attributes,
@@ -1275,7 +1189,6 @@ export function buildReceiverParameter(config: T.ReceiverParameter.Config): T.Re
 }
 
 export function buildSpreadParameter(config: T.SpreadParameter.Config): T.SpreadParameter.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.SpreadParameter, arguments.length, 1);
 	const { _modifiers, _type, _attributes, _name } = D.buildSpreadParameter$data(config);
 	return stageNode(TSKindId.SpreadParameter as const, {
 		_modifiers,
@@ -1294,7 +1207,6 @@ export function buildThrows(...args: unknown[]): T.Throws.Bound {
 export function buildLocalVariableDeclaration(
 	config: T.LocalVariableDeclaration.Config
 ): T.LocalVariableDeclaration.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.LocalVariableDeclaration, arguments.length, 1);
 	const { _modifiers, _type, _declarator } = D.buildLocalVariableDeclaration$data(config);
 	return stageNode(TSKindId.LocalVariableDeclaration as const, {
 		_modifiers,
@@ -1304,7 +1216,6 @@ export function buildLocalVariableDeclaration(
 }
 
 export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.MethodDeclaration.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.MethodDeclaration, arguments.length, 1);
 	const { _modifiers, _type_parameters, _attributes, _return_type, _name, _parameters, _dimensions, _thrown, _body } =
 		D.buildMethodDeclaration$data(config, buildTypeParameters, buildFormalParameters, buildDimensions, buildThrows);
 	return stageNode(TSKindId.MethodDeclaration as const, {
@@ -1323,7 +1234,6 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 export function buildCompactConstructorDeclaration(
 	config: T.CompactConstructorDeclaration.Config
 ): T.CompactConstructorDeclaration.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.CompactConstructorDeclaration, arguments.length, 1);
 	const { _modifiers, _name, _body } = D.buildCompactConstructorDeclaration$data(config, buildBlock);
 	return stageNode(TSKindId.CompactConstructorDeclaration as const, {
 		_modifiers,
@@ -1339,7 +1249,6 @@ export const buildSuper: TSKindId.Super = TSKindId.Super;
 export function buildIdentifier<const W extends string>(
 	text: W extends _ReservedWord_buildIdentifier ? never : W
 ): LeafLiteral<T.Identifier.Bound['$type'], W> {
-	currentHandle()?.admitArguments?.(TSKindId.Identifier, arguments.length, 1);
 	return stageLeaf(TSKindId.Identifier as const, D.buildIdentifier$text(text)) as unknown as LeafLiteral<
 		T.Identifier.Bound['$type'],
 		W
@@ -1347,20 +1256,17 @@ export function buildIdentifier<const W extends string>(
 }
 
 export function buildIdentifier_unguarded(text: string): LeafLiteral<T.Identifier.Bound['$type']> {
-	currentHandle()?.admitArguments?.(TSKindId.Identifier, arguments.length, 1);
 	return stageLeaf(TSKindId.Identifier as const, D.buildIdentifier_unguarded$text(text)) as unknown as LeafLiteral<
 		T.Identifier.Bound['$type']
 	>;
 }
 
 export function buildLineComment(input: string, affix: boolean = true): T.LineComment.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.LineComment, arguments.length, 2);
 	const { _content } = D.buildLineComment$data(input, affix);
 	return stageNode(TSKindId.LineComment as const, { _content }) as unknown as T.LineComment.Bound;
 }
 
 export function buildBlockComment(input: string, affix: boolean = true): T.BlockComment.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.BlockComment, arguments.length, 2);
 	const { _content } = D.buildBlockComment$data(input, affix);
 	return stageNode(TSKindId.BlockComment as const, { _content }) as unknown as T.BlockComment.Bound;
 }
@@ -1465,7 +1371,6 @@ function _buildVariableInitializers(
 export const buildEmptyStatement: TSKindId.EmptyStatement = TSKindId.EmptyStatement;
 
 export function buildSwitchExpressionRule(config: T.SwitchExpressionRule.Config): T.SwitchExpressionRule.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.SwitchExpressionRule, arguments.length, 1);
 	const { _switch_label, _body } = D.buildSwitchExpressionRule$data(config);
 	return stageNode(TSKindId.SwitchExpressionRule as const, {
 		_switch_label,
@@ -1474,7 +1379,6 @@ export function buildSwitchExpressionRule(config: T.SwitchExpressionRule.Config)
 }
 
 export function buildSwitchStatementRule(config: T.SwitchStatementRule.Config): T.SwitchStatementRule.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.SwitchStatementRule, arguments.length, 1);
 	const { _switch_label, _body } = D.buildSwitchStatementRule$data(config);
 	return stageNode(TSKindId.SwitchStatementRule as const, {
 		_switch_label,
@@ -1487,7 +1391,6 @@ export const buildDefaultCaseLabel: TSKindId.DefaultCaseLabel = TSKindId.Default
 export function buildModuleImportDeclaration(
 	value: Admit<T.Identifier | T.ScopedIdentifier>
 ): T.ModuleImportDeclaration.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ModuleImportDeclaration, arguments.length, 1);
 	const { _argument } = D.buildModuleImportDeclaration$data(value);
 	return stageNode(TSKindId.ModuleImportDeclaration as const, {
 		_argument
@@ -1495,7 +1398,6 @@ export function buildModuleImportDeclaration(
 }
 
 export function buildWildcardBound(config: Partial<T.WildcardBound.Config> = {}): T.WildcardBound.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.WildcardBound, arguments.length, 1);
 	const { _upper_bound, _lower_bound } = D.buildWildcardBound$data(config);
 	return stageNode(TSKindId.WildcardBound as const, { _upper_bound, _lower_bound }) as unknown as T.WildcardBound.Bound;
 }
@@ -1503,7 +1405,6 @@ export function buildWildcardBound(config: Partial<T.WildcardBound.Config> = {})
 export function buildQualifiedSuperConstructor(
 	config: T.QualifiedSuperConstructor.Config
 ): T.QualifiedSuperConstructor.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.QualifiedSuperConstructor, arguments.length, 1);
 	const { _object, _type_arguments } = D.buildQualifiedSuperConstructor$data(config);
 	return stageNode(TSKindId.QualifiedSuperConstructor as const, {
 		_object,
@@ -1530,7 +1431,6 @@ export function buildDimension(...args: unknown[]): T.Dimension.Bound {
 }
 
 export function buildEnhancedForVariable(config: T.EnhancedForVariable.Config): T.EnhancedForVariable.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.EnhancedForVariable, arguments.length, 1);
 	const { _modifiers, _type, _name, _dimensions } = D.buildEnhancedForVariable$data(config, buildDimensions);
 	return stageNode(TSKindId.EnhancedForVariable as const, {
 		_modifiers,
@@ -1555,19 +1455,16 @@ export function buildUnionType(...args: unknown[]): T.UnionType.Bound {
 }
 
 export function buildQualifiedSuper(value: Admit<T.Identifier | T.ScopedIdentifier>): T.QualifiedSuper.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.QualifiedSuper, arguments.length, 1);
 	const { _object } = D.buildQualifiedSuper$data(value);
 	return stageNode(TSKindId.QualifiedSuper as const, { _object }) as unknown as T.QualifiedSuper.Bound;
 }
 
 export function buildQualifiedThis(value: Admit<T.Identifier | T.ScopedIdentifier>): T.QualifiedThis.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.QualifiedThis, arguments.length, 1);
 	const { _object } = D.buildQualifiedThis$data(value);
 	return stageNode(TSKindId.QualifiedThis as const, { _object }) as unknown as T.QualifiedThis.Bound;
 }
 
 export function buildTextBlockWhiteSpace(text: string): LeafLiteral<T.TextBlockWhiteSpace.Bound['$type']> {
-	currentHandle()?.admitArguments?.(TSKindId.TextBlockWhiteSpace, arguments.length, 1);
 	return stageLeaf(
 		TSKindId.TextBlockWhiteSpace as const,
 		D.buildTextBlockWhiteSpace$text(text)
@@ -1577,7 +1474,6 @@ export function buildTextBlockWhiteSpace(text: string): LeafLiteral<T.TextBlockW
 export function buildArrayCreationExpressionSized(
 	config: T.ArrayCreationExpressionSized.Config
 ): T.ArrayCreationExpressionSized.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ArrayCreationExpressionSized, arguments.length, 1);
 	const { _attributes, _type, _lengths, _dimensions } = D.buildArrayCreationExpressionSized$data(
 		config,
 		buildDimensions
@@ -1593,7 +1489,6 @@ export function buildArrayCreationExpressionSized(
 export function buildArrayCreationExpressionInitialized(
 	config: T.ArrayCreationExpressionInitialized.Config
 ): T.ArrayCreationExpressionInitialized.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ArrayCreationExpressionInitialized, arguments.length, 1);
 	const { _attributes, _type, _dimensions, _value } = D.buildArrayCreationExpressionInitialized$data(
 		config,
 		buildDimensions,
@@ -1609,7 +1504,6 @@ export function buildArrayCreationExpressionInitialized(
 }
 
 export function buildCaseLabelConstant(config: T.CaseLabelConstant.Config): T.CaseLabelConstant.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.CaseLabelConstant, arguments.length, 1);
 	const { _labels, _default_label } = D.buildCaseLabelConstant$data(config);
 	return stageNode(TSKindId.CaseLabelConstant as const, {
 		_labels,
@@ -1618,13 +1512,11 @@ export function buildCaseLabelConstant(config: T.CaseLabelConstant.Config): T.Ca
 }
 
 export function buildCaseLabelPattern(config: T.CaseLabelPattern.Config): T.CaseLabelPattern.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.CaseLabelPattern, arguments.length, 1);
 	const { _labels, _guard } = D.buildCaseLabelPattern$data(config, buildPattern, buildGuard);
 	return stageNode(TSKindId.CaseLabelPattern as const, { _labels, _guard }) as unknown as T.CaseLabelPattern.Bound;
 }
 
 export function buildCharacterLiteralPlain(input: string, affix: boolean = true): T.CharacterLiteralPlain.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.CharacterLiteralPlain, arguments.length, 2);
 	const { _content } = D.buildCharacterLiteralPlain$data(input, affix);
 	return stageNode(TSKindId.CharacterLiteralPlain as const, { _content }) as unknown as T.CharacterLiteralPlain.Bound;
 }
@@ -1633,7 +1525,6 @@ export function buildCharacterLiteralEscapedSimple(
 	input: string,
 	affix: boolean = true
 ): T.CharacterLiteralEscapedSimple.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.CharacterLiteralEscapedSimple, arguments.length, 2);
 	const { _content } = D.buildCharacterLiteralEscapedSimple$data(input, affix);
 	return stageNode(TSKindId.CharacterLiteralEscapedSimple as const, {
 		_content
@@ -1644,7 +1535,6 @@ export function buildCharacterLiteralEscapedOctal(
 	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.CharacterLiteralEscapedOctal.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.CharacterLiteralEscapedOctal, arguments.length, 2);
 	const { _content } = D.buildCharacterLiteralEscapedOctal$data(input, affix);
 	return stageNode(TSKindId.CharacterLiteralEscapedOctal as const, {
 		_content
@@ -1655,7 +1545,6 @@ export function buildCharacterLiteralEscapedUnicodeFixed(
 	input: string,
 	affix: boolean = true
 ): T.CharacterLiteralEscapedUnicodeFixed.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.CharacterLiteralEscapedUnicodeFixed, arguments.length, 2);
 	const { _content } = D.buildCharacterLiteralEscapedUnicodeFixed$data(input, affix);
 	return stageNode(TSKindId.CharacterLiteralEscapedUnicodeFixed as const, {
 		_content
@@ -1663,7 +1552,6 @@ export function buildCharacterLiteralEscapedUnicodeFixed(
 }
 
 export function buildMethodInvocationMember(config: T.MethodInvocationMember.Config): T.MethodInvocationMember.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.MethodInvocationMember, arguments.length, 1);
 	const { _object, _type_arguments, _property } = D.buildMethodInvocationMember$data(config);
 	return stageNode(TSKindId.MethodInvocationMember as const, {
 		_object,
@@ -1675,7 +1563,6 @@ export function buildMethodInvocationMember(config: T.MethodInvocationMember.Con
 export function buildExplicitConstructorInvocationUnqualified(
 	config: T.ExplicitConstructorInvocationUnqualified.Config
 ): T.ExplicitConstructorInvocationUnqualified.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ExplicitConstructorInvocationUnqualified, arguments.length, 1);
 	const { _type_arguments, _callee, _arguments } = D.buildExplicitConstructorInvocationUnqualified$data(
 		config,
 		buildArgumentList
@@ -1690,7 +1577,6 @@ export function buildExplicitConstructorInvocationUnqualified(
 export function buildExplicitConstructorInvocationQualified(
 	config: T.ExplicitConstructorInvocationQualified.Config
 ): T.ExplicitConstructorInvocationQualified.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ExplicitConstructorInvocationQualified, arguments.length, 1);
 	const { _callee, _arguments } = D.buildExplicitConstructorInvocationQualified$data(config, buildArgumentList);
 	return stageNode(TSKindId.ExplicitConstructorInvocationQualified as const, {
 		_callee,
@@ -1709,7 +1595,6 @@ export function buildDecimalFloatingPointLiteralPoint(
 	>,
 	options?: T.DecimalFloatingPointLiteralPoint.Options
 ): T.DecimalFloatingPointLiteralPoint.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.DecimalFloatingPointLiteralPoint, arguments.length, 2);
 	const { _integer, _fraction, _marker, _exponent_sign, _exponent, _suffix } =
 		D.buildDecimalFloatingPointLiteralPoint$data(config, options);
 	return stageNode(TSKindId.DecimalFloatingPointLiteralPoint as const, {
@@ -1729,7 +1614,6 @@ export function buildDecimalFloatingPointLiteralLeadingPoint(
 	>,
 	options?: T.DecimalFloatingPointLiteralLeadingPoint.Options
 ): T.DecimalFloatingPointLiteralLeadingPoint.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.DecimalFloatingPointLiteralLeadingPoint, arguments.length, 2);
 	const { _fraction, _marker, _exponent_sign, _exponent, _suffix } =
 		D.buildDecimalFloatingPointLiteralLeadingPoint$data(config, options);
 	return stageNode(TSKindId.DecimalFloatingPointLiteralLeadingPoint as const, {
@@ -1748,7 +1632,6 @@ export function buildDecimalFloatingPointLiteralScientific(
 	>,
 	options?: T.DecimalFloatingPointLiteralScientific.Options
 ): T.DecimalFloatingPointLiteralScientific.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.DecimalFloatingPointLiteralScientific, arguments.length, 2);
 	const { _integer, _marker, _exponent_sign, _exponent, _suffix } = D.buildDecimalFloatingPointLiteralScientific$data(
 		config,
 		options
@@ -1765,7 +1648,6 @@ export function buildDecimalFloatingPointLiteralScientific(
 export function buildDecimalFloatingPointLiteralSuffixed(
 	config: WidenSlots<T.DecimalFloatingPointLiteralSuffixed.Config, { content: NumberBeside<TSKindId> | bigint }>
 ): T.DecimalFloatingPointLiteralSuffixed.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.DecimalFloatingPointLiteralSuffixed, arguments.length, 1);
 	const { _content, _suffix } = D.buildDecimalFloatingPointLiteralSuffixed$data(config);
 	return stageNode(TSKindId.DecimalFloatingPointLiteralSuffixed as const, {
 		_content,
@@ -1774,7 +1656,6 @@ export function buildDecimalFloatingPointLiteralSuffixed(
 }
 
 export function buildEscapeSequenceSimple(input: string, affix: boolean = true): T.EscapeSequenceSimple.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.EscapeSequenceSimple, arguments.length, 2);
 	const { _content } = D.buildEscapeSequenceSimple$data(input, affix);
 	return stageNode(TSKindId.EscapeSequenceSimple as const, { _content }) as unknown as T.EscapeSequenceSimple.Bound;
 }
@@ -1783,7 +1664,6 @@ export function buildEscapeSequenceOctal(
 	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.EscapeSequenceOctal.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.EscapeSequenceOctal, arguments.length, 2);
 	const { _content } = D.buildEscapeSequenceOctal$data(input, affix);
 	return stageNode(TSKindId.EscapeSequenceOctal as const, { _content }) as unknown as T.EscapeSequenceOctal.Bound;
 }
@@ -1792,7 +1672,6 @@ export function buildEscapeSequenceUnicodeFixed(
 	input: string,
 	affix: boolean = true
 ): T.EscapeSequenceUnicodeFixed.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.EscapeSequenceUnicodeFixed, arguments.length, 2);
 	const { _content } = D.buildEscapeSequenceUnicodeFixed$data(input, affix);
 	return stageNode(TSKindId.EscapeSequenceUnicodeFixed as const, {
 		_content
@@ -1800,7 +1679,6 @@ export function buildEscapeSequenceUnicodeFixed(
 }
 
 export function buildEscapeSequenceLineBreak(input: string, affix: boolean = true): T.EscapeSequenceLineBreak.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.EscapeSequenceLineBreak, arguments.length, 2);
 	const { _content } = D.buildEscapeSequenceLineBreak$data(input, affix);
 	return stageNode(TSKindId.EscapeSequenceLineBreak as const, {
 		_content
@@ -1816,7 +1694,6 @@ export function buildForStatementExpressions(...args: unknown[]): T.ForStatement
 export function buildObjectCreationExpressionQualified(
 	config: T.ObjectCreationExpressionQualified.Config
 ): T.ObjectCreationExpressionQualified.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ObjectCreationExpressionQualified, arguments.length, 1);
 	const { _object, _type_arguments, _attributes, _callee, _arguments, _body } =
 		D.buildObjectCreationExpressionQualified$data(config, buildArgumentList);
 	return stageNode(TSKindId.ObjectCreationExpressionQualified as const, {
@@ -1830,7 +1707,6 @@ export function buildObjectCreationExpressionQualified(
 }
 
 export function buildResourceDeclaration(config: T.ResourceDeclaration.Config): T.ResourceDeclaration.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ResourceDeclaration, arguments.length, 1);
 	const { _modifiers, _type, _name, _dimensions, _value } = D.buildResourceDeclaration$data(config, buildDimensions);
 	return stageNode(TSKindId.ResourceDeclaration as const, {
 		_modifiers,
@@ -1858,7 +1734,6 @@ export function buildStringLiteralLine(...args: unknown[]): T.StringLiteralLine.
 export function buildStringLiteralTextBlock(
 	config: Partial<T.StringLiteralTextBlock.Config> = {}
 ): T.StringLiteralTextBlock.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.StringLiteralTextBlock, arguments.length, 1);
 	const { _white_space, _elements } = D.buildStringLiteralTextBlock$data(config);
 	return stageNode(TSKindId.StringLiteralTextBlock as const, {
 		_white_space,
@@ -1867,7 +1742,6 @@ export function buildStringLiteralTextBlock(
 }
 
 export function buildTryStatementCatches(config: T.TryStatementCatches.Config): T.TryStatementCatches.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.TryStatementCatches, arguments.length, 1);
 	const { _body, _handlers } = D.buildTryStatementCatches$data(config, buildBlock);
 	return stageNode(TSKindId.TryStatementCatches as const, {
 		_body,
@@ -1878,7 +1752,6 @@ export function buildTryStatementCatches(config: T.TryStatementCatches.Config): 
 export function buildTryStatementFinally(
 	config: Partial<T.TryStatementFinally.Config> = {}
 ): T.TryStatementFinally.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.TryStatementFinally, arguments.length, 1);
 	const { _body, _handlers, _finally_clause } = D.buildTryStatementFinally$data(config, buildBlock, buildFinallyClause);
 	return stageNode(TSKindId.TryStatementFinally as const, {
 		_body,
@@ -1890,7 +1763,6 @@ export function buildTryStatementFinally(
 export function buildUpdateExpressionPostfix(
 	config: T.UpdateExpressionPostfix.Config
 ): T.UpdateExpressionPostfix.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.UpdateExpressionPostfix, arguments.length, 1);
 	const { _argument, _operator } = D.buildUpdateExpressionPostfix$data(config);
 	return stageNode(TSKindId.UpdateExpressionPostfix as const, {
 		_argument,
@@ -1899,7 +1771,6 @@ export function buildUpdateExpressionPostfix(
 }
 
 export function buildUpdateExpressionPrefix(config: T.UpdateExpressionPrefix.Config): T.UpdateExpressionPrefix.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.UpdateExpressionPrefix, arguments.length, 1);
 	const { _operator, _argument } = D.buildUpdateExpressionPrefix$data(config);
 	return stageNode(TSKindId.UpdateExpressionPrefix as const, {
 		_operator,
@@ -1908,7 +1779,6 @@ export function buildUpdateExpressionPrefix(config: T.UpdateExpressionPrefix.Con
 }
 
 export function buildSwitchStatement(config: T.SwitchStatement.Config): T.SwitchStatement.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.SwitchStatement, arguments.length, 1);
 	const { _value, _body } = D.buildSwitchStatement$data(
 		config,
 		buildParenthesizedExpression,
@@ -1952,7 +1822,6 @@ export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
 export function buildFormalParametersElementsReceiver(
 	config: T.FormalParametersElementsReceiver.Config
 ): T.FormalParametersElementsReceiver.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.FormalParametersElementsReceiver, arguments.length, 1);
 	const { _receiver, _formal_parameters_elements_receiver_group } = D.buildFormalParametersElementsReceiver$data(
 		config,
 		buildFormalParametersElementsReceiverGroup,

@@ -27,7 +27,6 @@ import {
 	admittedStructure,
 	admittedWord,
 	atLeast,
-	currentHandle,
 	holdsNone,
 	literalValueIs,
 	noFormBuildsError,
@@ -208961,7 +208960,6 @@ function attribute<const I>(
 	input: StatedInput<I, ArmInput<PathInput<RustMap, 'attribute'>, attribute$Slots>>
 ): WrappedBuild<I, never, 'inner', ReturnType<typeof b.attribute>, ReturnType<typeof b.innerAttributeItem>>;
 function attribute(input: ArmInput<PathInput<RustMap, 'attribute'>, attribute$Slots>) {
-	currentHandle()?.admitArguments?.('attribute', arguments.length, 1);
 	refuseOtherPath('attribute', input);
 	if (!(input.$modifiers ?? []).includes('inner')) return attribute$195(input);
 	if ((input.$modifiers ?? []).includes('inner'))
@@ -208969,32 +208967,25 @@ function attribute(input: ArmInput<PathInput<RustMap, 'attribute'>, attribute$Sl
 	throw new Error('attribute: no seat of the root sets the modifiers it states');
 }
 
-function clause_bounds_higher_ranked(
+const clause_bounds_higher_ranked = (
 	input: ArmInput<PathInput<RustMap, 'clause.bounds.higher_ranked'>, clause_bounds_higher_ranked$Slots>
-): ReturnType<typeof b.higherRankedTraitBound> {
-	currentHandle()?.admitArguments?.('clause.bounds.higher_ranked', arguments.length, 1);
+): ReturnType<typeof b.higherRankedTraitBound> => {
 	refuseOtherPath('clause.bounds.higher_ranked', input);
 	return clause_bounds_higher_ranked$219(input);
-}
-
-function clause_bounds_removed(
+};
+const clause_bounds_removed = (
 	input: ArmInput<PathInput<RustMap, 'clause.bounds.removed'>, clause_bounds_removed$Slots>
-): ReturnType<typeof b.removedTraitBound> {
-	currentHandle()?.admitArguments?.('clause.bounds.removed', arguments.length, 1);
+): ReturnType<typeof b.removedTraitBound> => {
 	refuseOtherPath('clause.bounds.removed', input);
 	return clause_bounds_removed$220(input);
-}
-
-function clause_bounds_use(input: PathInput<RustMap, 'clause.bounds.use'>): ReturnType<typeof b.useBounds> {
-	currentHandle()?.admitArguments?.('clause.bounds.use', arguments.length, 1);
+};
+const clause_bounds_use = (input: PathInput<RustMap, 'clause.bounds.use'>): ReturnType<typeof b.useBounds> => {
 	refuseOtherPath('clause.bounds.use', input);
 	return clause_bounds_use$249(input);
-}
-
-function clause_case_match(
+};
+const clause_case_match = (
 	input: ArmInput<PathInput<RustMap, 'clause.case.match'>, clause_case_match$Slots>
-): ReturnType<typeof b.matchArmBlock> | ReturnType<typeof b.matchArmExpression> {
-	currentHandle()?.admitArguments?.('clause.case.match', arguments.length, 1);
+): ReturnType<typeof b.matchArmBlock> | ReturnType<typeof b.matchArmExpression> => {
 	refuseOtherPath('clause.case.match', input);
 	if (
 		(input.body === undefined ||
@@ -209006,400 +208997,314 @@ function clause_case_match(
 	)
 		return clause_case_match$407(input);
 	return clause_case_match$406(input);
-}
-
-function clause_import_list(
+};
+const clause_import_list = (
 	input: ArmInput<PathInput<RustMap, 'clause.import.list'>, clause_import_list$Slots>
-): ReturnType<typeof b.useList> {
-	currentHandle()?.admitArguments?.('clause.import.list', arguments.length, 1);
+): ReturnType<typeof b.useList> => {
 	refuseOtherPath('clause.import.list', input);
 	return clause_import_list$229(input);
-}
-
-function clause_import_list_scoped(
+};
+const clause_import_list_scoped = (
 	input: ArmInput<PathInput<RustMap, 'clause.import.list.scoped'>, clause_import_list_scoped$Slots>
-): ReturnType<typeof b.scopedUseList> {
-	currentHandle()?.admitArguments?.('clause.import.list.scoped', arguments.length, 1);
+): ReturnType<typeof b.scopedUseList> => {
 	refuseOtherPath('clause.import.list.scoped', input);
 	return clause_import_list_scoped$228(input);
-}
-
-function clause_import_wildcard(
+};
+const clause_import_wildcard = (
 	input: ArmInput<PathInput<RustMap, 'clause.import.wildcard'>, clause_import_wildcard$Slots>
-): ReturnType<typeof b.useWildcard> {
-	currentHandle()?.admitArguments?.('clause.import.wildcard', arguments.length, 1);
+): ReturnType<typeof b.useWildcard> => {
 	refuseOtherPath('clause.import.wildcard', input);
 	return clause_import_wildcard$231(input);
-}
-
-function clause_let(
+};
+const clause_let = (
 	input: ArmInput<PathInput<RustMap, 'clause.let'>, clause_let$Slots>
-): ReturnType<typeof b.letCondition> {
-	currentHandle()?.admitArguments?.('clause.let', arguments.length, 1);
+): ReturnType<typeof b.letCondition> => {
 	refuseOtherPath('clause.let', input);
 	return clause_let$288(input);
-}
-
-function clause_let_chain(
+};
+const clause_let_chain = (
 	input: ArmInput<PathInput<RustMap, 'clause.let.chain'>, clause_let_chain$Slots>
-): ReturnType<typeof b.letChain> {
-	currentHandle()?.admitArguments?.('clause.let.chain', arguments.length, 1);
+): ReturnType<typeof b.letChain> => {
 	refuseOtherPath('clause.let.chain', input);
 	return clause_let_chain$289(input);
-}
-
-function comment_block(input: PathInput<RustMap, 'comment.block'>): ReturnType<typeof b.blockComment> {
-	currentHandle()?.admitArguments?.('comment.block', arguments.length, 1);
+};
+const comment_block = (input: PathInput<RustMap, 'comment.block'>): ReturnType<typeof b.blockComment> => {
 	refuseOtherPath('comment.block', input);
 	return comment_block$340(input);
-}
-
-function comment_block_doc(input: PathInput<RustMap, 'comment.block.doc'>): ReturnType<typeof b.blockComment> {
-	currentHandle()?.admitArguments?.('comment.block.doc', arguments.length, 1);
+};
+const comment_block_doc = (input: PathInput<RustMap, 'comment.block.doc'>): ReturnType<typeof b.blockComment> => {
 	refuseOtherPath('comment.block.doc', input);
 	return comment_block_doc$340(input);
-}
-
-function comment_block_doc_inner(
+};
+const comment_block_doc_inner = (
 	input: PathInput<RustMap, 'comment.block.doc.inner'>
-): ReturnType<typeof b.blockComment> {
-	currentHandle()?.admitArguments?.('comment.block.doc.inner', arguments.length, 1);
+): ReturnType<typeof b.blockComment> => {
 	refuseOtherPath('comment.block.doc.inner', input);
 	return comment_block_doc_inner$340(input);
-}
-
-function comment_line(
+};
+const comment_line = (
 	input: PathInput<RustMap, 'comment.line'>
-): ReturnType<typeof b.lineComment> | ReturnType<typeof b.lineComment> {
-	currentHandle()?.admitArguments?.('comment.line', arguments.length, 1);
+): ReturnType<typeof b.lineComment> | ReturnType<typeof b.lineComment> => {
 	refuseOtherPath('comment.line', input);
 	if (input.$value === undefined) return comment_line$337(input);
 	return comment_line$337$1(input);
-}
-
-function comment_line_doc(input: PathInput<RustMap, 'comment.line.doc'>): ReturnType<typeof b.lineComment> {
-	currentHandle()?.admitArguments?.('comment.line.doc', arguments.length, 1);
+};
+const comment_line_doc = (input: PathInput<RustMap, 'comment.line.doc'>): ReturnType<typeof b.lineComment> => {
 	refuseOtherPath('comment.line.doc', input);
 	return comment_line_doc$337(input);
-}
-
-function comment_line_doc_inner(input: PathInput<RustMap, 'comment.line.doc.inner'>): ReturnType<typeof b.lineComment> {
-	currentHandle()?.admitArguments?.('comment.line.doc.inner', arguments.length, 1);
+};
+const comment_line_doc_inner = (
+	input: PathInput<RustMap, 'comment.line.doc.inner'>
+): ReturnType<typeof b.lineComment> => {
 	refuseOtherPath('comment.line.doc.inner', input);
 	return comment_line_doc_inner$337(input);
-}
-
-function declaration_constant(
+};
+const declaration_constant = (
 	input: ArmInput<PathInput<RustMap, 'declaration.constant'>, declaration_constant$Slots>
-): ReturnType<typeof b.constItem> {
-	currentHandle()?.admitArguments?.('declaration.constant', arguments.length, 1);
+): ReturnType<typeof b.constItem> => {
 	refuseOtherPath('declaration.constant', input);
 	return declaration_constant$208(input);
-}
-
-function declaration_constant_private(
+};
+const declaration_constant_private = (
 	input: ArmInput<PathInput<RustMap, 'declaration.constant.private'>, declaration_constant_private$Slots>
-): ReturnType<typeof b.constItem> {
-	currentHandle()?.admitArguments?.('declaration.constant.private', arguments.length, 1);
+): ReturnType<typeof b.constItem> => {
 	refuseOtherPath('declaration.constant.private', input);
 	return declaration_constant_private$208(input);
-}
-
-function declaration_constant_public(
+};
+const declaration_constant_public = (
 	input: ArmInput<PathInput<RustMap, 'declaration.constant.public'>, declaration_constant_public$Slots>
-): ReturnType<typeof b.constItem> {
-	currentHandle()?.admitArguments?.('declaration.constant.public', arguments.length, 1);
+): ReturnType<typeof b.constItem> => {
 	refuseOtherPath('declaration.constant.public', input);
 	return declaration_constant_public$208(input);
-}
-
-function declaration_constant_public_internal(
+};
+const declaration_constant_public_internal = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.constant.public.internal'>,
 		declaration_constant_public_internal$Slots
 	>
-): ReturnType<typeof b.constItem> {
-	currentHandle()?.admitArguments?.('declaration.constant.public.internal', arguments.length, 1);
+): ReturnType<typeof b.constItem> => {
 	refuseOtherPath('declaration.constant.public.internal', input);
 	return declaration_constant_public_internal$208(input);
-}
-
-function declaration_constant_public_restricted(
+};
+const declaration_constant_public_restricted = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.constant.public.restricted'>,
 		declaration_constant_public_restricted$Slots
 	>
-): ReturnType<typeof b.constItem> {
-	currentHandle()?.admitArguments?.('declaration.constant.public.restricted', arguments.length, 1);
+): ReturnType<typeof b.constItem> => {
 	refuseOtherPath('declaration.constant.public.restricted', input);
 	return declaration_constant_public_restricted$208(input);
-}
-
-function declaration_extension(
+};
+const declaration_extension = (
 	input: ArmInput<PathInput<RustMap, 'declaration.extension'>, declaration_extension$Slots>
-): ReturnType<typeof b.implItem> {
-	currentHandle()?.admitArguments?.('declaration.extension', arguments.length, 1);
+): ReturnType<typeof b.implItem> => {
 	refuseOtherPath('declaration.extension', input);
 	return declaration_extension$215(input);
-}
-
-function declaration_function(
+};
+const declaration_function = (
 	input: ArmInput<PathInput<RustMap, 'declaration.function'>, declaration_function$Slots>
-): ReturnType<typeof b.functionItem> {
-	currentHandle()?.admitArguments?.('declaration.function', arguments.length, 1);
+): ReturnType<typeof b.functionItem> => {
 	refuseOtherPath('declaration.function', input);
 	return declaration_function$211(input);
-}
-
-function declaration_function_extern(
+};
+const declaration_function_extern = (
 	input: ArmInput<PathInput<RustMap, 'declaration.function.extern'>, declaration_function_extern$Slots>
-): ReturnType<typeof b.functionItem> {
-	currentHandle()?.admitArguments?.('declaration.function.extern', arguments.length, 1);
+): ReturnType<typeof b.functionItem> => {
 	refuseOtherPath('declaration.function.extern', input);
 	return declaration_function_extern$211(input);
-}
-
-function declaration_function_extern_private(
+};
+const declaration_function_extern_private = (
 	input: ArmInput<PathInput<RustMap, 'declaration.function.extern.private'>, declaration_function_extern_private$Slots>
-): ReturnType<typeof b.functionItem> {
-	currentHandle()?.admitArguments?.('declaration.function.extern.private', arguments.length, 1);
+): ReturnType<typeof b.functionItem> => {
 	refuseOtherPath('declaration.function.extern.private', input);
 	return declaration_function_extern_private$211(input);
-}
-
-function declaration_function_extern_public(
+};
+const declaration_function_extern_public = (
 	input: ArmInput<PathInput<RustMap, 'declaration.function.extern.public'>, declaration_function_extern_public$Slots>
-): ReturnType<typeof b.functionItem> {
-	currentHandle()?.admitArguments?.('declaration.function.extern.public', arguments.length, 1);
+): ReturnType<typeof b.functionItem> => {
 	refuseOtherPath('declaration.function.extern.public', input);
 	return declaration_function_extern_public$211(input);
-}
-
-function declaration_function_extern_public_internal(
+};
+const declaration_function_extern_public_internal = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.extern.public.internal'>,
 		declaration_function_extern_public_internal$Slots
 	>
-): ReturnType<typeof b.functionItem> {
-	currentHandle()?.admitArguments?.('declaration.function.extern.public.internal', arguments.length, 1);
+): ReturnType<typeof b.functionItem> => {
 	refuseOtherPath('declaration.function.extern.public.internal', input);
 	return declaration_function_extern_public_internal$211(input);
-}
-
-function declaration_function_extern_public_restricted(
+};
+const declaration_function_extern_public_restricted = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.extern.public.restricted'>,
 		declaration_function_extern_public_restricted$Slots
 	>
-): ReturnType<typeof b.functionItem> {
-	currentHandle()?.admitArguments?.('declaration.function.extern.public.restricted', arguments.length, 1);
+): ReturnType<typeof b.functionItem> => {
 	refuseOtherPath('declaration.function.extern.public.restricted', input);
 	return declaration_function_extern_public_restricted$211(input);
-}
-
-function declaration_function_private(
+};
+const declaration_function_private = (
 	input: ArmInput<PathInput<RustMap, 'declaration.function.private'>, declaration_function_private$Slots>
-): ReturnType<typeof b.functionItem> {
-	currentHandle()?.admitArguments?.('declaration.function.private', arguments.length, 1);
+): ReturnType<typeof b.functionItem> => {
 	refuseOtherPath('declaration.function.private', input);
 	return declaration_function_private$211(input);
-}
-
-function declaration_function_public(
+};
+const declaration_function_public = (
 	input: ArmInput<PathInput<RustMap, 'declaration.function.public'>, declaration_function_public$Slots>
-): ReturnType<typeof b.functionItem> {
-	currentHandle()?.admitArguments?.('declaration.function.public', arguments.length, 1);
+): ReturnType<typeof b.functionItem> => {
 	refuseOtherPath('declaration.function.public', input);
 	return declaration_function_public$211(input);
-}
-
-function declaration_function_public_internal(
+};
+const declaration_function_public_internal = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.public.internal'>,
 		declaration_function_public_internal$Slots
 	>
-): ReturnType<typeof b.functionItem> {
-	currentHandle()?.admitArguments?.('declaration.function.public.internal', arguments.length, 1);
+): ReturnType<typeof b.functionItem> => {
 	refuseOtherPath('declaration.function.public.internal', input);
 	return declaration_function_public_internal$211(input);
-}
-
-function declaration_function_public_restricted(
+};
+const declaration_function_public_restricted = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.public.restricted'>,
 		declaration_function_public_restricted$Slots
 	>
-): ReturnType<typeof b.functionItem> {
-	currentHandle()?.admitArguments?.('declaration.function.public.restricted', arguments.length, 1);
+): ReturnType<typeof b.functionItem> => {
 	refuseOtherPath('declaration.function.public.restricted', input);
 	return declaration_function_public_restricted$211(input);
-}
-
-function declaration_function_signature(
+};
+const declaration_function_signature = (
 	input: ArmInput<PathInput<RustMap, 'declaration.function.signature'>, declaration_function_signature$Slots>
-): ReturnType<typeof b.functionSignatureItem> {
-	currentHandle()?.admitArguments?.('declaration.function.signature', arguments.length, 1);
+): ReturnType<typeof b.functionSignatureItem> => {
 	refuseOtherPath('declaration.function.signature', input);
 	return declaration_function_signature$212(input);
-}
-
-function declaration_function_signature_extern(
+};
+const declaration_function_signature_extern = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.signature.extern'>,
 		declaration_function_signature_extern$Slots
 	>
-): ReturnType<typeof b.functionSignatureItem> {
-	currentHandle()?.admitArguments?.('declaration.function.signature.extern', arguments.length, 1);
+): ReturnType<typeof b.functionSignatureItem> => {
 	refuseOtherPath('declaration.function.signature.extern', input);
 	return declaration_function_signature_extern$212(input);
-}
-
-function declaration_function_signature_extern_private(
+};
+const declaration_function_signature_extern_private = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.signature.extern.private'>,
 		declaration_function_signature_extern_private$Slots
 	>
-): ReturnType<typeof b.functionSignatureItem> {
-	currentHandle()?.admitArguments?.('declaration.function.signature.extern.private', arguments.length, 1);
+): ReturnType<typeof b.functionSignatureItem> => {
 	refuseOtherPath('declaration.function.signature.extern.private', input);
 	return declaration_function_signature_extern_private$212(input);
-}
-
-function declaration_function_signature_extern_public(
+};
+const declaration_function_signature_extern_public = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.signature.extern.public'>,
 		declaration_function_signature_extern_public$Slots
 	>
-): ReturnType<typeof b.functionSignatureItem> {
-	currentHandle()?.admitArguments?.('declaration.function.signature.extern.public', arguments.length, 1);
+): ReturnType<typeof b.functionSignatureItem> => {
 	refuseOtherPath('declaration.function.signature.extern.public', input);
 	return declaration_function_signature_extern_public$212(input);
-}
-
-function declaration_function_signature_extern_public_internal(
+};
+const declaration_function_signature_extern_public_internal = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.signature.extern.public.internal'>,
 		declaration_function_signature_extern_public_internal$Slots
 	>
-): ReturnType<typeof b.functionSignatureItem> {
-	currentHandle()?.admitArguments?.('declaration.function.signature.extern.public.internal', arguments.length, 1);
+): ReturnType<typeof b.functionSignatureItem> => {
 	refuseOtherPath('declaration.function.signature.extern.public.internal', input);
 	return declaration_function_signature_extern_public_internal$212(input);
-}
-
-function declaration_function_signature_extern_public_restricted(
+};
+const declaration_function_signature_extern_public_restricted = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.signature.extern.public.restricted'>,
 		declaration_function_signature_extern_public_restricted$Slots
 	>
-): ReturnType<typeof b.functionSignatureItem> {
-	currentHandle()?.admitArguments?.('declaration.function.signature.extern.public.restricted', arguments.length, 1);
+): ReturnType<typeof b.functionSignatureItem> => {
 	refuseOtherPath('declaration.function.signature.extern.public.restricted', input);
 	return declaration_function_signature_extern_public_restricted$212(input);
-}
-
-function declaration_function_signature_private(
+};
+const declaration_function_signature_private = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.signature.private'>,
 		declaration_function_signature_private$Slots
 	>
-): ReturnType<typeof b.functionSignatureItem> {
-	currentHandle()?.admitArguments?.('declaration.function.signature.private', arguments.length, 1);
+): ReturnType<typeof b.functionSignatureItem> => {
 	refuseOtherPath('declaration.function.signature.private', input);
 	return declaration_function_signature_private$212(input);
-}
-
-function declaration_function_signature_public(
+};
+const declaration_function_signature_public = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.signature.public'>,
 		declaration_function_signature_public$Slots
 	>
-): ReturnType<typeof b.functionSignatureItem> {
-	currentHandle()?.admitArguments?.('declaration.function.signature.public', arguments.length, 1);
+): ReturnType<typeof b.functionSignatureItem> => {
 	refuseOtherPath('declaration.function.signature.public', input);
 	return declaration_function_signature_public$212(input);
-}
-
-function declaration_function_signature_public_internal(
+};
+const declaration_function_signature_public_internal = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.signature.public.internal'>,
 		declaration_function_signature_public_internal$Slots
 	>
-): ReturnType<typeof b.functionSignatureItem> {
-	currentHandle()?.admitArguments?.('declaration.function.signature.public.internal', arguments.length, 1);
+): ReturnType<typeof b.functionSignatureItem> => {
 	refuseOtherPath('declaration.function.signature.public.internal', input);
 	return declaration_function_signature_public_internal$212(input);
-}
-
-function declaration_function_signature_public_restricted(
+};
+const declaration_function_signature_public_restricted = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.function.signature.public.restricted'>,
 		declaration_function_signature_public_restricted$Slots
 	>
-): ReturnType<typeof b.functionSignatureItem> {
-	currentHandle()?.admitArguments?.('declaration.function.signature.public.restricted', arguments.length, 1);
+): ReturnType<typeof b.functionSignatureItem> => {
 	refuseOtherPath('declaration.function.signature.public.restricted', input);
 	return declaration_function_signature_public_restricted$212(input);
-}
-
-function declaration_import_package(
+};
+const declaration_import_package = (
 	input: PathInput<RustMap, 'declaration.import.package'>
-): ReturnType<typeof b.externCrateDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.import.package', arguments.length, 1);
+): ReturnType<typeof b.externCrateDeclaration> => {
 	refuseOtherPath('declaration.import.package', input);
 	return declaration_import_package$207(input);
-}
-
-function declaration_import_package_private(
+};
+const declaration_import_package_private = (
 	input: PathInput<RustMap, 'declaration.import.package.private'>
-): ReturnType<typeof b.externCrateDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.import.package.private', arguments.length, 1);
+): ReturnType<typeof b.externCrateDeclaration> => {
 	refuseOtherPath('declaration.import.package.private', input);
 	return declaration_import_package_private$207(input);
-}
-
-function declaration_import_package_public(
+};
+const declaration_import_package_public = (
 	input: PathInput<RustMap, 'declaration.import.package.public'>
-): ReturnType<typeof b.externCrateDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.import.package.public', arguments.length, 1);
+): ReturnType<typeof b.externCrateDeclaration> => {
 	refuseOtherPath('declaration.import.package.public', input);
 	return declaration_import_package_public$207(input);
-}
-
-function declaration_import_package_public_internal(
+};
+const declaration_import_package_public_internal = (
 	input: PathInput<RustMap, 'declaration.import.package.public.internal'>
-): ReturnType<typeof b.externCrateDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.import.package.public.internal', arguments.length, 1);
+): ReturnType<typeof b.externCrateDeclaration> => {
 	refuseOtherPath('declaration.import.package.public.internal', input);
 	return declaration_import_package_public_internal$207(input);
-}
-
-function declaration_import_package_public_restricted(
+};
+const declaration_import_package_public_restricted = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.import.package.public.restricted'>,
 		declaration_import_package_public_restricted$Slots
 	>
-): ReturnType<typeof b.externCrateDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.import.package.public.restricted', arguments.length, 1);
+): ReturnType<typeof b.externCrateDeclaration> => {
 	refuseOtherPath('declaration.import.package.public.restricted', input);
 	return declaration_import_package_public_restricted$207(input);
-}
-
-function declaration_import_specifier(
+};
+const declaration_import_specifier = (
 	input: ArmInput<PathInput<RustMap, 'declaration.import.specifier'>, declaration_import_specifier$Slots>
-): ReturnType<typeof b.useAsClause> {
-	currentHandle()?.admitArguments?.('declaration.import.specifier', arguments.length, 1);
+): ReturnType<typeof b.useAsClause> => {
 	refuseOtherPath('declaration.import.specifier', input);
 	return declaration_import_specifier$230(input);
-}
-
-function declaration_macro(
+};
+const declaration_macro = (
 	input: ArmInput<PathInput<RustMap, 'declaration.macro'>, declaration_macro$Slots>
 ):
 	| ReturnType<typeof b.macroDefinitionParen>
 	| ReturnType<typeof b.macroDefinitionBrace>
-	| ReturnType<typeof b.macroDefinitionBracket> {
-	currentHandle()?.admitArguments?.('declaration.macro', arguments.length, 1);
+	| ReturnType<typeof b.macroDefinitionBracket> => {
 	refuseOtherPath('declaration.macro', input);
 	if (
 		(typeof input.name !== 'string' || /^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(input.name)) &&
@@ -209414,666 +209319,532 @@ function declaration_macro(
 	)
 		return declaration_macro$427(input);
 	return declaration_macro$426(input);
-}
-
-function declaration_macro_brace(
+};
+const declaration_macro_brace = (
 	input: ArmInput<PathInput<RustMap, 'declaration.macro.brace'>, declaration_macro_brace$Slots>
-): ReturnType<typeof b.macroDefinitionBrace> {
-	currentHandle()?.admitArguments?.('declaration.macro.brace', arguments.length, 1);
+): ReturnType<typeof b.macroDefinitionBrace> => {
 	refuseOtherPath('declaration.macro.brace', input);
 	return declaration_macro_brace$427(input);
-}
-
-function declaration_macro_bracket(
+};
+const declaration_macro_bracket = (
 	input: ArmInput<PathInput<RustMap, 'declaration.macro.bracket'>, declaration_macro_bracket$Slots>
-): ReturnType<typeof b.macroDefinitionBracket> {
-	currentHandle()?.admitArguments?.('declaration.macro.bracket', arguments.length, 1);
+): ReturnType<typeof b.macroDefinitionBracket> => {
 	refuseOtherPath('declaration.macro.bracket', input);
 	return declaration_macro_bracket$426(input);
-}
-
-function declaration_macro_paren(
+};
+const declaration_macro_paren = (
 	input: ArmInput<PathInput<RustMap, 'declaration.macro.paren'>, declaration_macro_paren$Slots>
-): ReturnType<typeof b.macroDefinitionParen> {
-	currentHandle()?.admitArguments?.('declaration.macro.paren', arguments.length, 1);
+): ReturnType<typeof b.macroDefinitionParen> => {
 	refuseOtherPath('declaration.macro.paren', input);
 	return declaration_macro_paren$425(input);
-}
-
-function declaration_member_enum_member(
+};
+const declaration_member_enum_member = (
 	input: ArmInput<PathInput<RustMap, 'declaration.member.enum_member'>, declaration_member_enum_member$Slots>
-): ReturnType<typeof b.enumVariant> {
-	currentHandle()?.admitArguments?.('declaration.member.enum_member', arguments.length, 1);
+): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.member.enum_member', 'attributes');
 	return declaration_member_enum_member$203(input);
-}
-
-function declaration_member_enum_member_private(
+};
+const declaration_member_enum_member_private = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.enum_member.private'>,
 		declaration_member_enum_member_private$Slots
 	>
-): ReturnType<typeof b.enumVariant> {
-	currentHandle()?.admitArguments?.('declaration.member.enum_member.private', arguments.length, 1);
+): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member.private', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.member.enum_member.private', 'attributes');
 	return declaration_member_enum_member_private$203(input);
-}
-
-function declaration_member_enum_member_public(
+};
+const declaration_member_enum_member_public = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.enum_member.public'>,
 		declaration_member_enum_member_public$Slots
 	>
-): ReturnType<typeof b.enumVariant> {
-	currentHandle()?.admitArguments?.('declaration.member.enum_member.public', arguments.length, 1);
+): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member.public', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.member.enum_member.public', 'attributes');
 	return declaration_member_enum_member_public$203(input);
-}
-
-function declaration_member_enum_member_public_internal(
+};
+const declaration_member_enum_member_public_internal = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.enum_member.public.internal'>,
 		declaration_member_enum_member_public_internal$Slots
 	>
-): ReturnType<typeof b.enumVariant> {
-	currentHandle()?.admitArguments?.('declaration.member.enum_member.public.internal', arguments.length, 1);
+): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member.public.internal', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.member.enum_member.public.internal', 'attributes');
 	return declaration_member_enum_member_public_internal$203(input);
-}
-
-function declaration_member_enum_member_public_restricted(
+};
+const declaration_member_enum_member_public_restricted = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.enum_member.public.restricted'>,
 		declaration_member_enum_member_public_restricted$Slots
 	>
-): ReturnType<typeof b.enumVariant> {
-	currentHandle()?.admitArguments?.('declaration.member.enum_member.public.restricted', arguments.length, 1);
+): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member.public.restricted', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.member.enum_member.public.restricted', 'attributes');
 	return declaration_member_enum_member_public_restricted$203(input);
-}
-
-function declaration_member_enum_member_struct(
+};
+const declaration_member_enum_member_struct = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.enum_member.struct'>,
 		declaration_member_enum_member_struct$Slots
 	>
-): ReturnType<typeof b.enumVariant> {
-	currentHandle()?.admitArguments?.('declaration.member.enum_member.struct', arguments.length, 1);
+): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member.struct', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.member.enum_member.struct', 'attributes');
 	return declaration_member_enum_member_struct$203(input);
-}
-
-function declaration_member_enum_member_struct_private(
+};
+const declaration_member_enum_member_struct_private = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.enum_member.struct.private'>,
 		declaration_member_enum_member_struct_private$Slots
 	>
-): ReturnType<typeof b.enumVariant> {
-	currentHandle()?.admitArguments?.('declaration.member.enum_member.struct.private', arguments.length, 1);
+): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member.struct.private', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.member.enum_member.struct.private', 'attributes');
 	return declaration_member_enum_member_struct_private$203(input);
-}
-
-function declaration_member_enum_member_struct_public(
+};
+const declaration_member_enum_member_struct_public = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.enum_member.struct.public'>,
 		declaration_member_enum_member_struct_public$Slots
 	>
-): ReturnType<typeof b.enumVariant> {
-	currentHandle()?.admitArguments?.('declaration.member.enum_member.struct.public', arguments.length, 1);
+): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member.struct.public', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.member.enum_member.struct.public', 'attributes');
 	return declaration_member_enum_member_struct_public$203(input);
-}
-
-function declaration_member_enum_member_struct_public_internal(
+};
+const declaration_member_enum_member_struct_public_internal = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.enum_member.struct.public.internal'>,
 		declaration_member_enum_member_struct_public_internal$Slots
 	>
-): ReturnType<typeof b.enumVariant> {
-	currentHandle()?.admitArguments?.('declaration.member.enum_member.struct.public.internal', arguments.length, 1);
+): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member.struct.public.internal', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.member.enum_member.struct.public.internal', 'attributes');
 	return declaration_member_enum_member_struct_public_internal$203(input);
-}
-
-function declaration_member_enum_member_struct_public_restricted(
+};
+const declaration_member_enum_member_struct_public_restricted = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.enum_member.struct.public.restricted'>,
 		declaration_member_enum_member_struct_public_restricted$Slots
 	>
-): ReturnType<typeof b.enumVariant> {
-	currentHandle()?.admitArguments?.('declaration.member.enum_member.struct.public.restricted', arguments.length, 1);
+): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member.struct.public.restricted', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.member.enum_member.struct.public.restricted', 'attributes');
 	return declaration_member_enum_member_struct_public_restricted$203(input);
-}
-
-function declaration_member_enum_member_tuple(
+};
+const declaration_member_enum_member_tuple = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.enum_member.tuple'>,
 		declaration_member_enum_member_tuple$Slots
 	>
-): ReturnType<typeof b.enumVariant> {
-	currentHandle()?.admitArguments?.('declaration.member.enum_member.tuple', arguments.length, 1);
+): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member.tuple', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.member.enum_member.tuple', 'attributes');
 	return declaration_member_enum_member_tuple$203(input);
-}
-
-function declaration_member_enum_member_tuple_private(
+};
+const declaration_member_enum_member_tuple_private = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.enum_member.tuple.private'>,
 		declaration_member_enum_member_tuple_private$Slots
 	>
-): ReturnType<typeof b.enumVariant> {
-	currentHandle()?.admitArguments?.('declaration.member.enum_member.tuple.private', arguments.length, 1);
+): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member.tuple.private', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.member.enum_member.tuple.private', 'attributes');
 	return declaration_member_enum_member_tuple_private$203(input);
-}
-
-function declaration_member_enum_member_tuple_public(
+};
+const declaration_member_enum_member_tuple_public = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.enum_member.tuple.public'>,
 		declaration_member_enum_member_tuple_public$Slots
 	>
-): ReturnType<typeof b.enumVariant> {
-	currentHandle()?.admitArguments?.('declaration.member.enum_member.tuple.public', arguments.length, 1);
+): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member.tuple.public', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.member.enum_member.tuple.public', 'attributes');
 	return declaration_member_enum_member_tuple_public$203(input);
-}
-
-function declaration_member_enum_member_tuple_public_internal(
+};
+const declaration_member_enum_member_tuple_public_internal = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.enum_member.tuple.public.internal'>,
 		declaration_member_enum_member_tuple_public_internal$Slots
 	>
-): ReturnType<typeof b.enumVariant> {
-	currentHandle()?.admitArguments?.('declaration.member.enum_member.tuple.public.internal', arguments.length, 1);
+): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member.tuple.public.internal', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.member.enum_member.tuple.public.internal', 'attributes');
 	return declaration_member_enum_member_tuple_public_internal$203(input);
-}
-
-function declaration_member_enum_member_tuple_public_restricted(
+};
+const declaration_member_enum_member_tuple_public_restricted = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.enum_member.tuple.public.restricted'>,
 		declaration_member_enum_member_tuple_public_restricted$Slots
 	>
-): ReturnType<typeof b.enumVariant> {
-	currentHandle()?.admitArguments?.('declaration.member.enum_member.tuple.public.restricted', arguments.length, 1);
+): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member.tuple.public.restricted', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.member.enum_member.tuple.public.restricted', 'attributes');
 	return declaration_member_enum_member_tuple_public_restricted$203(input);
-}
-
-function declaration_member_method(
+};
+const declaration_member_method = (
 	input: ArmInput<PathInput<RustMap, 'declaration.member.method'>, declaration_member_method$Slots>
-): ReturnType<typeof b.methodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method', arguments.length, 1);
+): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method', input);
 	return declaration_member_method$502(input);
-}
-
-function declaration_member_method_extern(
+};
+const declaration_member_method_extern = (
 	input: ArmInput<PathInput<RustMap, 'declaration.member.method.extern'>, declaration_member_method_extern$Slots>
-): ReturnType<typeof b.methodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.extern', arguments.length, 1);
+): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.extern', input);
 	return declaration_member_method_extern$502(input);
-}
-
-function declaration_member_method_extern_private(
+};
+const declaration_member_method_extern_private = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.extern.private'>,
 		declaration_member_method_extern_private$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.extern.private', arguments.length, 1);
+): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.extern.private', input);
 	return declaration_member_method_extern_private$502(input);
-}
-
-function declaration_member_method_extern_public(
+};
+const declaration_member_method_extern_public = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.extern.public'>,
 		declaration_member_method_extern_public$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.extern.public', arguments.length, 1);
+): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.extern.public', input);
 	return declaration_member_method_extern_public$502(input);
-}
-
-function declaration_member_method_extern_public_internal(
+};
+const declaration_member_method_extern_public_internal = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.extern.public.internal'>,
 		declaration_member_method_extern_public_internal$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.extern.public.internal', arguments.length, 1);
+): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.extern.public.internal', input);
 	return declaration_member_method_extern_public_internal$502(input);
-}
-
-function declaration_member_method_extern_public_restricted(
+};
+const declaration_member_method_extern_public_restricted = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.extern.public.restricted'>,
 		declaration_member_method_extern_public_restricted$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.extern.public.restricted', arguments.length, 1);
+): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.extern.public.restricted', input);
 	return declaration_member_method_extern_public_restricted$502(input);
-}
-
-function declaration_member_method_private(
+};
+const declaration_member_method_private = (
 	input: ArmInput<PathInput<RustMap, 'declaration.member.method.private'>, declaration_member_method_private$Slots>
-): ReturnType<typeof b.methodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.private', arguments.length, 1);
+): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.private', input);
 	return declaration_member_method_private$502(input);
-}
-
-function declaration_member_method_public(
+};
+const declaration_member_method_public = (
 	input: ArmInput<PathInput<RustMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>
-): ReturnType<typeof b.methodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.public', arguments.length, 1);
+): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.public', input);
 	return declaration_member_method_public$502(input);
-}
-
-function declaration_member_method_public_internal(
+};
+const declaration_member_method_public_internal = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.public.internal'>,
 		declaration_member_method_public_internal$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.public.internal', arguments.length, 1);
+): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.public.internal', input);
 	return declaration_member_method_public_internal$502(input);
-}
-
-function declaration_member_method_public_restricted(
+};
+const declaration_member_method_public_restricted = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.public.restricted'>,
 		declaration_member_method_public_restricted$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.public.restricted', arguments.length, 1);
+): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.public.restricted', input);
 	return declaration_member_method_public_restricted$502(input);
-}
-
-function declaration_member_method_signature(
+};
+const declaration_member_method_signature = (
 	input: ArmInput<PathInput<RustMap, 'declaration.member.method.signature'>, declaration_member_method_signature$Slots>
-): ReturnType<typeof b.signatureMethodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature', arguments.length, 1);
+): ReturnType<typeof b.signatureMethodDeclaration> => {
 	refuseOtherPath('declaration.member.method.signature', input);
 	return declaration_member_method_signature$504(input);
-}
-
-function declaration_member_method_signature_extern(
+};
+const declaration_member_method_signature_extern = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.extern'>,
 		declaration_member_method_signature_extern$Slots
 	>
-): ReturnType<typeof b.signatureMethodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature.extern', arguments.length, 1);
+): ReturnType<typeof b.signatureMethodDeclaration> => {
 	refuseOtherPath('declaration.member.method.signature.extern', input);
 	return declaration_member_method_signature_extern$504(input);
-}
-
-function declaration_member_method_signature_extern_private(
+};
+const declaration_member_method_signature_extern_private = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.extern.private'>,
 		declaration_member_method_signature_extern_private$Slots
 	>
-): ReturnType<typeof b.signatureMethodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature.extern.private', arguments.length, 1);
+): ReturnType<typeof b.signatureMethodDeclaration> => {
 	refuseOtherPath('declaration.member.method.signature.extern.private', input);
 	return declaration_member_method_signature_extern_private$504(input);
-}
-
-function declaration_member_method_signature_extern_public(
+};
+const declaration_member_method_signature_extern_public = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.extern.public'>,
 		declaration_member_method_signature_extern_public$Slots
 	>
-): ReturnType<typeof b.signatureMethodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature.extern.public', arguments.length, 1);
+): ReturnType<typeof b.signatureMethodDeclaration> => {
 	refuseOtherPath('declaration.member.method.signature.extern.public', input);
 	return declaration_member_method_signature_extern_public$504(input);
-}
-
-function declaration_member_method_signature_extern_public_internal(
+};
+const declaration_member_method_signature_extern_public_internal = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.extern.public.internal'>,
 		declaration_member_method_signature_extern_public_internal$Slots
 	>
-): ReturnType<typeof b.signatureMethodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature.extern.public.internal', arguments.length, 1);
+): ReturnType<typeof b.signatureMethodDeclaration> => {
 	refuseOtherPath('declaration.member.method.signature.extern.public.internal', input);
 	return declaration_member_method_signature_extern_public_internal$504(input);
-}
-
-function declaration_member_method_signature_extern_public_restricted(
+};
+const declaration_member_method_signature_extern_public_restricted = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.extern.public.restricted'>,
 		declaration_member_method_signature_extern_public_restricted$Slots
 	>
-): ReturnType<typeof b.signatureMethodDeclaration> {
-	currentHandle()?.admitArguments?.(
-		'declaration.member.method.signature.extern.public.restricted',
-		arguments.length,
-		1
-	);
+): ReturnType<typeof b.signatureMethodDeclaration> => {
 	refuseOtherPath('declaration.member.method.signature.extern.public.restricted', input);
 	return declaration_member_method_signature_extern_public_restricted$504(input);
-}
-
-function declaration_member_method_signature_private(
+};
+const declaration_member_method_signature_private = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.private'>,
 		declaration_member_method_signature_private$Slots
 	>
-): ReturnType<typeof b.signatureMethodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature.private', arguments.length, 1);
+): ReturnType<typeof b.signatureMethodDeclaration> => {
 	refuseOtherPath('declaration.member.method.signature.private', input);
 	return declaration_member_method_signature_private$504(input);
-}
-
-function declaration_member_method_signature_public(
+};
+const declaration_member_method_signature_public = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.public'>,
 		declaration_member_method_signature_public$Slots
 	>
-): ReturnType<typeof b.signatureMethodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature.public', arguments.length, 1);
+): ReturnType<typeof b.signatureMethodDeclaration> => {
 	refuseOtherPath('declaration.member.method.signature.public', input);
 	return declaration_member_method_signature_public$504(input);
-}
-
-function declaration_member_method_signature_public_internal(
+};
+const declaration_member_method_signature_public_internal = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.public.internal'>,
 		declaration_member_method_signature_public_internal$Slots
 	>
-): ReturnType<typeof b.signatureMethodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature.public.internal', arguments.length, 1);
+): ReturnType<typeof b.signatureMethodDeclaration> => {
 	refuseOtherPath('declaration.member.method.signature.public.internal', input);
 	return declaration_member_method_signature_public_internal$504(input);
-}
-
-function declaration_member_method_signature_public_restricted(
+};
+const declaration_member_method_signature_public_restricted = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.public.restricted'>,
 		declaration_member_method_signature_public_restricted$Slots
 	>
-): ReturnType<typeof b.signatureMethodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature.public.restricted', arguments.length, 1);
+): ReturnType<typeof b.signatureMethodDeclaration> => {
 	refuseOtherPath('declaration.member.method.signature.public.restricted', input);
 	return declaration_member_method_signature_public_restricted$504(input);
-}
-
-function declaration_member_method_signature_static(
+};
+const declaration_member_method_signature_static = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.static'>,
 		declaration_member_method_signature_static$Slots
 	>
-): ReturnType<typeof b.signatureMethodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature.static', arguments.length, 1);
+): ReturnType<typeof b.signatureMethodDeclaration> => {
 	refuseOtherPath('declaration.member.method.signature.static', input);
 	return declaration_member_method_signature_static$504(input);
-}
-
-function declaration_member_method_signature_static_extern(
+};
+const declaration_member_method_signature_static_extern = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.static.extern'>,
 		declaration_member_method_signature_static_extern$Slots
 	>
-): ReturnType<typeof b.signatureMethodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature.static.extern', arguments.length, 1);
+): ReturnType<typeof b.signatureMethodDeclaration> => {
 	refuseOtherPath('declaration.member.method.signature.static.extern', input);
 	return declaration_member_method_signature_static_extern$504(input);
-}
-
-function declaration_member_method_signature_static_extern_private(
+};
+const declaration_member_method_signature_static_extern_private = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.static.extern.private'>,
 		declaration_member_method_signature_static_extern_private$Slots
 	>
-): ReturnType<typeof b.signatureMethodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature.static.extern.private', arguments.length, 1);
+): ReturnType<typeof b.signatureMethodDeclaration> => {
 	refuseOtherPath('declaration.member.method.signature.static.extern.private', input);
 	return declaration_member_method_signature_static_extern_private$504(input);
-}
-
-function declaration_member_method_signature_static_extern_public(
+};
+const declaration_member_method_signature_static_extern_public = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.static.extern.public'>,
 		declaration_member_method_signature_static_extern_public$Slots
 	>
-): ReturnType<typeof b.signatureMethodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature.static.extern.public', arguments.length, 1);
+): ReturnType<typeof b.signatureMethodDeclaration> => {
 	refuseOtherPath('declaration.member.method.signature.static.extern.public', input);
 	return declaration_member_method_signature_static_extern_public$504(input);
-}
-
-function declaration_member_method_signature_static_extern_public_internal(
+};
+const declaration_member_method_signature_static_extern_public_internal = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.static.extern.public.internal'>,
 		declaration_member_method_signature_static_extern_public_internal$Slots
 	>
-): ReturnType<typeof b.signatureMethodDeclaration> {
-	currentHandle()?.admitArguments?.(
-		'declaration.member.method.signature.static.extern.public.internal',
-		arguments.length,
-		1
-	);
+): ReturnType<typeof b.signatureMethodDeclaration> => {
 	refuseOtherPath('declaration.member.method.signature.static.extern.public.internal', input);
 	return declaration_member_method_signature_static_extern_public_internal$504(input);
-}
-
-function declaration_member_method_signature_static_extern_public_restricted(
+};
+const declaration_member_method_signature_static_extern_public_restricted = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.static.extern.public.restricted'>,
 		declaration_member_method_signature_static_extern_public_restricted$Slots
 	>
-): ReturnType<typeof b.signatureMethodDeclaration> {
-	currentHandle()?.admitArguments?.(
-		'declaration.member.method.signature.static.extern.public.restricted',
-		arguments.length,
-		1
-	);
+): ReturnType<typeof b.signatureMethodDeclaration> => {
 	refuseOtherPath('declaration.member.method.signature.static.extern.public.restricted', input);
 	return declaration_member_method_signature_static_extern_public_restricted$504(input);
-}
-
-function declaration_member_method_signature_static_private(
+};
+const declaration_member_method_signature_static_private = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.static.private'>,
 		declaration_member_method_signature_static_private$Slots
 	>
-): ReturnType<typeof b.signatureMethodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature.static.private', arguments.length, 1);
+): ReturnType<typeof b.signatureMethodDeclaration> => {
 	refuseOtherPath('declaration.member.method.signature.static.private', input);
 	return declaration_member_method_signature_static_private$504(input);
-}
-
-function declaration_member_method_signature_static_public(
+};
+const declaration_member_method_signature_static_public = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.static.public'>,
 		declaration_member_method_signature_static_public$Slots
 	>
-): ReturnType<typeof b.signatureMethodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature.static.public', arguments.length, 1);
+): ReturnType<typeof b.signatureMethodDeclaration> => {
 	refuseOtherPath('declaration.member.method.signature.static.public', input);
 	return declaration_member_method_signature_static_public$504(input);
-}
-
-function declaration_member_method_signature_static_public_internal(
+};
+const declaration_member_method_signature_static_public_internal = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.static.public.internal'>,
 		declaration_member_method_signature_static_public_internal$Slots
 	>
-): ReturnType<typeof b.signatureMethodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.signature.static.public.internal', arguments.length, 1);
+): ReturnType<typeof b.signatureMethodDeclaration> => {
 	refuseOtherPath('declaration.member.method.signature.static.public.internal', input);
 	return declaration_member_method_signature_static_public_internal$504(input);
-}
-
-function declaration_member_method_signature_static_public_restricted(
+};
+const declaration_member_method_signature_static_public_restricted = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.signature.static.public.restricted'>,
 		declaration_member_method_signature_static_public_restricted$Slots
 	>
-): ReturnType<typeof b.signatureMethodDeclaration> {
-	currentHandle()?.admitArguments?.(
-		'declaration.member.method.signature.static.public.restricted',
-		arguments.length,
-		1
-	);
+): ReturnType<typeof b.signatureMethodDeclaration> => {
 	refuseOtherPath('declaration.member.method.signature.static.public.restricted', input);
 	return declaration_member_method_signature_static_public_restricted$504(input);
-}
-
-function declaration_member_method_static(
+};
+const declaration_member_method_static = (
 	input: ArmInput<PathInput<RustMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>
-): ReturnType<typeof b.methodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.static', arguments.length, 1);
+): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.static', input);
 	return declaration_member_method_static$502(input);
-}
-
-function declaration_member_method_static_extern(
+};
+const declaration_member_method_static_extern = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.static.extern'>,
 		declaration_member_method_static_extern$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.static.extern', arguments.length, 1);
+): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.static.extern', input);
 	return declaration_member_method_static_extern$502(input);
-}
-
-function declaration_member_method_static_extern_private(
+};
+const declaration_member_method_static_extern_private = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.static.extern.private'>,
 		declaration_member_method_static_extern_private$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.static.extern.private', arguments.length, 1);
+): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.static.extern.private', input);
 	return declaration_member_method_static_extern_private$502(input);
-}
-
-function declaration_member_method_static_extern_public(
+};
+const declaration_member_method_static_extern_public = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.static.extern.public'>,
 		declaration_member_method_static_extern_public$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.static.extern.public', arguments.length, 1);
+): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.static.extern.public', input);
 	return declaration_member_method_static_extern_public$502(input);
-}
-
-function declaration_member_method_static_extern_public_internal(
+};
+const declaration_member_method_static_extern_public_internal = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.static.extern.public.internal'>,
 		declaration_member_method_static_extern_public_internal$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.static.extern.public.internal', arguments.length, 1);
+): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.static.extern.public.internal', input);
 	return declaration_member_method_static_extern_public_internal$502(input);
-}
-
-function declaration_member_method_static_extern_public_restricted(
+};
+const declaration_member_method_static_extern_public_restricted = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.static.extern.public.restricted'>,
 		declaration_member_method_static_extern_public_restricted$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.static.extern.public.restricted', arguments.length, 1);
+): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.static.extern.public.restricted', input);
 	return declaration_member_method_static_extern_public_restricted$502(input);
-}
-
-function declaration_member_method_static_private(
+};
+const declaration_member_method_static_private = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.static.private'>,
 		declaration_member_method_static_private$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.static.private', arguments.length, 1);
+): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.static.private', input);
 	return declaration_member_method_static_private$502(input);
-}
-
-function declaration_member_method_static_public(
+};
+const declaration_member_method_static_public = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.static.public'>,
 		declaration_member_method_static_public$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.static.public', arguments.length, 1);
+): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.static.public', input);
 	return declaration_member_method_static_public$502(input);
-}
-
-function declaration_member_method_static_public_internal(
+};
+const declaration_member_method_static_public_internal = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.static.public.internal'>,
 		declaration_member_method_static_public_internal$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.static.public.internal', arguments.length, 1);
+): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.static.public.internal', input);
 	return declaration_member_method_static_public_internal$502(input);
-}
-
-function declaration_member_method_static_public_restricted(
+};
+const declaration_member_method_static_public_restricted = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.member.method.static.public.restricted'>,
 		declaration_member_method_static_public_restricted$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.member.method.static.public.restricted', arguments.length, 1);
+): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.static.public.restricted', input);
 	return declaration_member_method_static_public_restricted$502(input);
-}
-
-function declaration_module(
+};
+const declaration_module = (
 	input: ArmInput<PathInput<RustMap, 'declaration.module'>, declaration_module$Slots>
-): ReturnType<typeof b.modItemExternal> | ReturnType<typeof b.modItemInline> {
-	currentHandle()?.admitArguments?.('declaration.module', arguments.length, 1);
+): ReturnType<typeof b.modItemExternal> | ReturnType<typeof b.modItemInline> => {
 	refuseOtherPath('declaration.module', input);
 	if (input.name !== undefined && input.statements === undefined) return declaration_module$396(input);
 	if (input.name !== undefined && input.statements !== undefined) return declaration_module$397(input);
@@ -210081,20 +209852,16 @@ function declaration_module(
 		{ absent: ['statements'], required: ['name'] },
 		{ absent: [], required: ['name', 'statements'] }
 	]);
-}
-
-function declaration_module_foreign(
+};
+const declaration_module_foreign = (
 	input: ArmInput<PathInput<RustMap, 'declaration.module.foreign'>, declaration_module_foreign$Slots>
-): ReturnType<typeof b.foreignModItem> {
-	currentHandle()?.admitArguments?.('declaration.module.foreign', arguments.length, 1);
+): ReturnType<typeof b.foreignModItem> => {
 	refuseOtherPath('declaration.module.foreign', input);
 	return declaration_module_foreign$197(input);
-}
-
-function declaration_module_private(
+};
+const declaration_module_private = (
 	input: ArmInput<PathInput<RustMap, 'declaration.module.private'>, declaration_module_private$Slots>
-): ReturnType<typeof b.modItemExternal> | ReturnType<typeof b.modItemInline> {
-	currentHandle()?.admitArguments?.('declaration.module.private', arguments.length, 1);
+): ReturnType<typeof b.modItemExternal> | ReturnType<typeof b.modItemInline> => {
 	refuseOtherPath('declaration.module.private', input);
 	if (input.name !== undefined && input.statements === undefined) return declaration_module_private$396(input);
 	if (input.name !== undefined && input.statements !== undefined) return declaration_module_private$397(input);
@@ -210102,12 +209869,10 @@ function declaration_module_private(
 		{ absent: ['statements'], required: ['name'] },
 		{ absent: [], required: ['name', 'statements'] }
 	]);
-}
-
-function declaration_module_public(
+};
+const declaration_module_public = (
 	input: ArmInput<PathInput<RustMap, 'declaration.module.public'>, declaration_module_public$Slots>
-): ReturnType<typeof b.modItemExternal> | ReturnType<typeof b.modItemInline> {
-	currentHandle()?.admitArguments?.('declaration.module.public', arguments.length, 1);
+): ReturnType<typeof b.modItemExternal> | ReturnType<typeof b.modItemInline> => {
 	refuseOtherPath('declaration.module.public', input);
 	if (input.name !== undefined && input.statements === undefined) return declaration_module_public$396(input);
 	if (input.name !== undefined && input.statements !== undefined) return declaration_module_public$397(input);
@@ -210115,12 +209880,10 @@ function declaration_module_public(
 		{ absent: ['statements'], required: ['name'] },
 		{ absent: [], required: ['name', 'statements'] }
 	]);
-}
-
-function declaration_module_public_internal(
+};
+const declaration_module_public_internal = (
 	input: ArmInput<PathInput<RustMap, 'declaration.module.public.internal'>, declaration_module_public_internal$Slots>
-): ReturnType<typeof b.modItemExternal> | ReturnType<typeof b.modItemInline> {
-	currentHandle()?.admitArguments?.('declaration.module.public.internal', arguments.length, 1);
+): ReturnType<typeof b.modItemExternal> | ReturnType<typeof b.modItemInline> => {
 	refuseOtherPath('declaration.module.public.internal', input);
 	if (input.name !== undefined && input.statements === undefined) return declaration_module_public_internal$396(input);
 	if (input.name !== undefined && input.statements !== undefined) return declaration_module_public_internal$397(input);
@@ -210128,15 +209891,13 @@ function declaration_module_public_internal(
 		{ absent: ['statements'], required: ['name'] },
 		{ absent: [], required: ['name', 'statements'] }
 	]);
-}
-
-function declaration_module_public_restricted(
+};
+const declaration_module_public_restricted = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.module.public.restricted'>,
 		declaration_module_public_restricted$Slots
 	>
-): ReturnType<typeof b.modItemExternal> | ReturnType<typeof b.modItemInline> {
-	currentHandle()?.admitArguments?.('declaration.module.public.restricted', arguments.length, 1);
+): ReturnType<typeof b.modItemExternal> | ReturnType<typeof b.modItemInline> => {
 	refuseOtherPath('declaration.module.public.restricted', input);
 	if (input.name !== undefined && input.path !== undefined && input.statements === undefined)
 		return declaration_module_public_restricted$396(input);
@@ -210146,12 +209907,10 @@ function declaration_module_public_restricted(
 		{ absent: ['statements'], required: ['name', 'path'] },
 		{ absent: [], required: ['name', 'path', 'statements'] }
 	]);
-}
-
-function declaration_parameter_receiver(
+};
+const declaration_parameter_receiver = (
 	input: ArmInput<PathInput<RustMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
-): ReturnType<typeof b.receiverParameterDeclaration> | ReturnType<typeof b.selfParameter> {
-	currentHandle()?.admitArguments?.('declaration.parameter.receiver', arguments.length, 1);
+): ReturnType<typeof b.receiverParameterDeclaration> | ReturnType<typeof b.selfParameter> => {
 	refuseOtherPath('declaration.parameter.receiver', input);
 	if (input.type !== undefined && input.lifetime === undefined) {
 		if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
@@ -210161,120 +209920,99 @@ function declaration_parameter_receiver(
 	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.parameter.receiver', 'attributes');
 	return declaration_parameter_receiver$233(input);
-}
-
-function declaration_parameter_variadic(
+};
+const declaration_parameter_variadic = (
 	input: ArmInput<PathInput<RustMap, 'declaration.parameter.variadic'>, declaration_parameter_variadic$Slots>
-): ReturnType<typeof b.variadicParameter> {
-	currentHandle()?.admitArguments?.('declaration.parameter.variadic', arguments.length, 1);
+): ReturnType<typeof b.variadicParameter> => {
 	refuseOtherPath('declaration.parameter.variadic', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.parameter.variadic', 'attributes');
 	return declaration_parameter_variadic$234(input);
-}
-
-function declaration_type_enum(
+};
+const declaration_type_enum = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
-): ReturnType<typeof b.enumItem> {
-	currentHandle()?.admitArguments?.('declaration.type.enum', arguments.length, 1);
+): ReturnType<typeof b.enumItem> => {
 	refuseOtherPath('declaration.type.enum', input);
 	return declaration_type_enum$201(input);
-}
-
-function declaration_type_enum_private(
+};
+const declaration_type_enum_private = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.enum.private'>, declaration_type_enum_private$Slots>
-): ReturnType<typeof b.enumItem> {
-	currentHandle()?.admitArguments?.('declaration.type.enum.private', arguments.length, 1);
+): ReturnType<typeof b.enumItem> => {
 	refuseOtherPath('declaration.type.enum.private', input);
 	return declaration_type_enum_private$201(input);
-}
-
-function declaration_type_enum_public(
+};
+const declaration_type_enum_public = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.enum.public'>, declaration_type_enum_public$Slots>
-): ReturnType<typeof b.enumItem> {
-	currentHandle()?.admitArguments?.('declaration.type.enum.public', arguments.length, 1);
+): ReturnType<typeof b.enumItem> => {
 	refuseOtherPath('declaration.type.enum.public', input);
 	return declaration_type_enum_public$201(input);
-}
-
-function declaration_type_enum_public_internal(
+};
+const declaration_type_enum_public_internal = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.enum.public.internal'>,
 		declaration_type_enum_public_internal$Slots
 	>
-): ReturnType<typeof b.enumItem> {
-	currentHandle()?.admitArguments?.('declaration.type.enum.public.internal', arguments.length, 1);
+): ReturnType<typeof b.enumItem> => {
 	refuseOtherPath('declaration.type.enum.public.internal', input);
 	return declaration_type_enum_public_internal$201(input);
-}
-
-function declaration_type_enum_public_restricted(
+};
+const declaration_type_enum_public_restricted = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.enum.public.restricted'>,
 		declaration_type_enum_public_restricted$Slots
 	>
-): ReturnType<typeof b.enumItem> {
-	currentHandle()?.admitArguments?.('declaration.type.enum.public.restricted', arguments.length, 1);
+): ReturnType<typeof b.enumItem> => {
 	refuseOtherPath('declaration.type.enum.public.restricted', input);
 	return declaration_type_enum_public_restricted$201(input);
-}
-
-function declaration_type_interface_trait(
+};
+const declaration_type_interface_trait = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.interface.trait'>, declaration_type_interface_trait$Slots>
-): ReturnType<typeof b.traitItem> {
-	currentHandle()?.admitArguments?.('declaration.type.interface.trait', arguments.length, 1);
+): ReturnType<typeof b.traitItem> => {
 	refuseOtherPath('declaration.type.interface.trait', input);
 	return declaration_type_interface_trait$216(input);
-}
-
-function declaration_type_interface_trait_private(
+};
+const declaration_type_interface_trait_private = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.interface.trait.private'>,
 		declaration_type_interface_trait_private$Slots
 	>
-): ReturnType<typeof b.traitItem> {
-	currentHandle()?.admitArguments?.('declaration.type.interface.trait.private', arguments.length, 1);
+): ReturnType<typeof b.traitItem> => {
 	refuseOtherPath('declaration.type.interface.trait.private', input);
 	return declaration_type_interface_trait_private$216(input);
-}
-
-function declaration_type_interface_trait_public(
+};
+const declaration_type_interface_trait_public = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.interface.trait.public'>,
 		declaration_type_interface_trait_public$Slots
 	>
-): ReturnType<typeof b.traitItem> {
-	currentHandle()?.admitArguments?.('declaration.type.interface.trait.public', arguments.length, 1);
+): ReturnType<typeof b.traitItem> => {
 	refuseOtherPath('declaration.type.interface.trait.public', input);
 	return declaration_type_interface_trait_public$216(input);
-}
-
-function declaration_type_interface_trait_public_internal(
+};
+const declaration_type_interface_trait_public_internal = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.interface.trait.public.internal'>,
 		declaration_type_interface_trait_public_internal$Slots
 	>
-): ReturnType<typeof b.traitItem> {
-	currentHandle()?.admitArguments?.('declaration.type.interface.trait.public.internal', arguments.length, 1);
+): ReturnType<typeof b.traitItem> => {
 	refuseOtherPath('declaration.type.interface.trait.public.internal', input);
 	return declaration_type_interface_trait_public_internal$216(input);
-}
-
-function declaration_type_interface_trait_public_restricted(
+};
+const declaration_type_interface_trait_public_restricted = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.interface.trait.public.restricted'>,
 		declaration_type_interface_trait_public_restricted$Slots
 	>
-): ReturnType<typeof b.traitItem> {
-	currentHandle()?.admitArguments?.('declaration.type.interface.trait.public.restricted', arguments.length, 1);
+): ReturnType<typeof b.traitItem> => {
 	refuseOtherPath('declaration.type.interface.trait.public.restricted', input);
 	return declaration_type_interface_trait_public_restricted$216(input);
-}
-
-function declaration_type_struct(
+};
+const declaration_type_struct = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.struct'>, declaration_type_struct$Slots>
-): ReturnType<typeof b.structItemUnit> | ReturnType<typeof b.structItemNamed> | ReturnType<typeof b.structItemTuple> {
-	currentHandle()?.admitArguments?.('declaration.type.struct', arguments.length, 1);
+):
+	| ReturnType<typeof b.structItemUnit>
+	| ReturnType<typeof b.structItemNamed>
+	| ReturnType<typeof b.structItemTuple> => {
 	refuseOtherPath('declaration.type.struct', input);
 	if (input.name !== undefined && input.fields === undefined) return declaration_type_struct$454(input);
 	if (
@@ -210298,284 +210036,226 @@ function declaration_type_struct(
 			? [{ absent: [], required: ['fields', 'name'] }]
 			: [])
 	]);
-}
-
-function declaration_type_struct_private(
+};
+const declaration_type_struct_private = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.struct.private'>, declaration_type_struct_private$Slots>
-): ReturnType<typeof b.structItemNamed> {
-	currentHandle()?.admitArguments?.('declaration.type.struct.private', arguments.length, 1);
+): ReturnType<typeof b.structItemNamed> => {
 	refuseOtherPath('declaration.type.struct.private', input);
 	return declaration_type_struct_private$452(input);
-}
-
-function declaration_type_struct_public(
+};
+const declaration_type_struct_public = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.struct.public'>, declaration_type_struct_public$Slots>
-): ReturnType<typeof b.structItemNamed> {
-	currentHandle()?.admitArguments?.('declaration.type.struct.public', arguments.length, 1);
+): ReturnType<typeof b.structItemNamed> => {
 	refuseOtherPath('declaration.type.struct.public', input);
 	return declaration_type_struct_public$452(input);
-}
-
-function declaration_type_struct_public_internal(
+};
+const declaration_type_struct_public_internal = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.public.internal'>,
 		declaration_type_struct_public_internal$Slots
 	>
-): ReturnType<typeof b.structItemNamed> {
-	currentHandle()?.admitArguments?.('declaration.type.struct.public.internal', arguments.length, 1);
+): ReturnType<typeof b.structItemNamed> => {
 	refuseOtherPath('declaration.type.struct.public.internal', input);
 	return declaration_type_struct_public_internal$452(input);
-}
-
-function declaration_type_struct_public_restricted(
+};
+const declaration_type_struct_public_restricted = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.public.restricted'>,
 		declaration_type_struct_public_restricted$Slots
 	>
-): ReturnType<typeof b.structItemNamed> {
-	currentHandle()?.admitArguments?.('declaration.type.struct.public.restricted', arguments.length, 1);
+): ReturnType<typeof b.structItemNamed> => {
 	refuseOtherPath('declaration.type.struct.public.restricted', input);
 	return declaration_type_struct_public_restricted$452(input);
-}
-
-function declaration_type_struct_tuple(
+};
+const declaration_type_struct_tuple = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.struct.tuple'>, declaration_type_struct_tuple$Slots>
-): ReturnType<typeof b.structItemTuple> {
-	currentHandle()?.admitArguments?.('declaration.type.struct.tuple', arguments.length, 1);
+): ReturnType<typeof b.structItemTuple> => {
 	refuseOtherPath('declaration.type.struct.tuple', input);
 	return declaration_type_struct_tuple$453(input);
-}
-
-function declaration_type_struct_tuple_private(
+};
+const declaration_type_struct_tuple_private = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.tuple.private'>,
 		declaration_type_struct_tuple_private$Slots
 	>
-): ReturnType<typeof b.structItemTuple> {
-	currentHandle()?.admitArguments?.('declaration.type.struct.tuple.private', arguments.length, 1);
+): ReturnType<typeof b.structItemTuple> => {
 	refuseOtherPath('declaration.type.struct.tuple.private', input);
 	return declaration_type_struct_tuple_private$453(input);
-}
-
-function declaration_type_struct_tuple_public(
+};
+const declaration_type_struct_tuple_public = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.tuple.public'>,
 		declaration_type_struct_tuple_public$Slots
 	>
-): ReturnType<typeof b.structItemTuple> {
-	currentHandle()?.admitArguments?.('declaration.type.struct.tuple.public', arguments.length, 1);
+): ReturnType<typeof b.structItemTuple> => {
 	refuseOtherPath('declaration.type.struct.tuple.public', input);
 	return declaration_type_struct_tuple_public$453(input);
-}
-
-function declaration_type_struct_tuple_public_internal(
+};
+const declaration_type_struct_tuple_public_internal = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.tuple.public.internal'>,
 		declaration_type_struct_tuple_public_internal$Slots
 	>
-): ReturnType<typeof b.structItemTuple> {
-	currentHandle()?.admitArguments?.('declaration.type.struct.tuple.public.internal', arguments.length, 1);
+): ReturnType<typeof b.structItemTuple> => {
 	refuseOtherPath('declaration.type.struct.tuple.public.internal', input);
 	return declaration_type_struct_tuple_public_internal$453(input);
-}
-
-function declaration_type_struct_tuple_public_restricted(
+};
+const declaration_type_struct_tuple_public_restricted = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.tuple.public.restricted'>,
 		declaration_type_struct_tuple_public_restricted$Slots
 	>
-): ReturnType<typeof b.structItemTuple> {
-	currentHandle()?.admitArguments?.('declaration.type.struct.tuple.public.restricted', arguments.length, 1);
+): ReturnType<typeof b.structItemTuple> => {
 	refuseOtherPath('declaration.type.struct.tuple.public.restricted', input);
 	return declaration_type_struct_tuple_public_restricted$453(input);
-}
-
-function declaration_type_struct_unit(
+};
+const declaration_type_struct_unit = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.struct.unit'>, declaration_type_struct_unit$Slots>
-): ReturnType<typeof b.structItemUnit> {
-	currentHandle()?.admitArguments?.('declaration.type.struct.unit', arguments.length, 1);
+): ReturnType<typeof b.structItemUnit> => {
 	refuseOtherPath('declaration.type.struct.unit', input);
 	return declaration_type_struct_unit$454(input);
-}
-
-function declaration_type_struct_unit_private(
+};
+const declaration_type_struct_unit_private = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.unit.private'>,
 		declaration_type_struct_unit_private$Slots
 	>
-): ReturnType<typeof b.structItemUnit> {
-	currentHandle()?.admitArguments?.('declaration.type.struct.unit.private', arguments.length, 1);
+): ReturnType<typeof b.structItemUnit> => {
 	refuseOtherPath('declaration.type.struct.unit.private', input);
 	return declaration_type_struct_unit_private$454(input);
-}
-
-function declaration_type_struct_unit_public(
+};
+const declaration_type_struct_unit_public = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.struct.unit.public'>, declaration_type_struct_unit_public$Slots>
-): ReturnType<typeof b.structItemUnit> {
-	currentHandle()?.admitArguments?.('declaration.type.struct.unit.public', arguments.length, 1);
+): ReturnType<typeof b.structItemUnit> => {
 	refuseOtherPath('declaration.type.struct.unit.public', input);
 	return declaration_type_struct_unit_public$454(input);
-}
-
-function declaration_type_struct_unit_public_internal(
+};
+const declaration_type_struct_unit_public_internal = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.unit.public.internal'>,
 		declaration_type_struct_unit_public_internal$Slots
 	>
-): ReturnType<typeof b.structItemUnit> {
-	currentHandle()?.admitArguments?.('declaration.type.struct.unit.public.internal', arguments.length, 1);
+): ReturnType<typeof b.structItemUnit> => {
 	refuseOtherPath('declaration.type.struct.unit.public.internal', input);
 	return declaration_type_struct_unit_public_internal$454(input);
-}
-
-function declaration_type_struct_unit_public_restricted(
+};
+const declaration_type_struct_unit_public_restricted = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.struct.unit.public.restricted'>,
 		declaration_type_struct_unit_public_restricted$Slots
 	>
-): ReturnType<typeof b.structItemUnit> {
-	currentHandle()?.admitArguments?.('declaration.type.struct.unit.public.restricted', arguments.length, 1);
+): ReturnType<typeof b.structItemUnit> => {
 	refuseOtherPath('declaration.type.struct.unit.public.restricted', input);
 	return declaration_type_struct_unit_public_restricted$454(input);
-}
-
-function declaration_type_type_alias(
+};
+const declaration_type_type_alias = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
-): ReturnType<typeof b.typeItem> {
-	currentHandle()?.admitArguments?.('declaration.type.type_alias', arguments.length, 1);
+): ReturnType<typeof b.typeItem> => {
 	refuseOtherPath('declaration.type.type_alias', input);
 	return declaration_type_type_alias$210(input);
-}
-
-function declaration_type_type_alias_associated(
+};
+const declaration_type_type_alias_associated = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.type_alias.associated'>,
 		declaration_type_type_alias_associated$Slots
 	>
-): ReturnType<typeof b.associatedType> {
-	currentHandle()?.admitArguments?.('declaration.type.type_alias.associated', arguments.length, 1);
+): ReturnType<typeof b.associatedType> => {
 	refuseOtherPath('declaration.type.type_alias.associated', input);
 	return declaration_type_type_alias_associated$217(input);
-}
-
-function declaration_type_type_alias_private(
+};
+const declaration_type_type_alias_private = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.type_alias.private'>, declaration_type_type_alias_private$Slots>
-): ReturnType<typeof b.typeItem> {
-	currentHandle()?.admitArguments?.('declaration.type.type_alias.private', arguments.length, 1);
+): ReturnType<typeof b.typeItem> => {
 	refuseOtherPath('declaration.type.type_alias.private', input);
 	return declaration_type_type_alias_private$210(input);
-}
-
-function declaration_type_type_alias_public(
+};
+const declaration_type_type_alias_public = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.type_alias.public'>, declaration_type_type_alias_public$Slots>
-): ReturnType<typeof b.typeItem> {
-	currentHandle()?.admitArguments?.('declaration.type.type_alias.public', arguments.length, 1);
+): ReturnType<typeof b.typeItem> => {
 	refuseOtherPath('declaration.type.type_alias.public', input);
 	return declaration_type_type_alias_public$210(input);
-}
-
-function declaration_type_type_alias_public_internal(
+};
+const declaration_type_type_alias_public_internal = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.type_alias.public.internal'>,
 		declaration_type_type_alias_public_internal$Slots
 	>
-): ReturnType<typeof b.typeItem> {
-	currentHandle()?.admitArguments?.('declaration.type.type_alias.public.internal', arguments.length, 1);
+): ReturnType<typeof b.typeItem> => {
 	refuseOtherPath('declaration.type.type_alias.public.internal', input);
 	return declaration_type_type_alias_public_internal$210(input);
-}
-
-function declaration_type_type_alias_public_restricted(
+};
+const declaration_type_type_alias_public_restricted = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.type_alias.public.restricted'>,
 		declaration_type_type_alias_public_restricted$Slots
 	>
-): ReturnType<typeof b.typeItem> {
-	currentHandle()?.admitArguments?.('declaration.type.type_alias.public.restricted', arguments.length, 1);
+): ReturnType<typeof b.typeItem> => {
 	refuseOtherPath('declaration.type.type_alias.public.restricted', input);
 	return declaration_type_type_alias_public_restricted$210(input);
-}
-
-function declaration_type_union(
+};
+const declaration_type_union = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.union'>, declaration_type_union$Slots>
-): ReturnType<typeof b.unionItem> {
-	currentHandle()?.admitArguments?.('declaration.type.union', arguments.length, 1);
+): ReturnType<typeof b.unionItem> => {
 	refuseOtherPath('declaration.type.union', input);
 	return declaration_type_union$200(input);
-}
-
-function declaration_type_union_private(
+};
+const declaration_type_union_private = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.union.private'>, declaration_type_union_private$Slots>
-): ReturnType<typeof b.unionItem> {
-	currentHandle()?.admitArguments?.('declaration.type.union.private', arguments.length, 1);
+): ReturnType<typeof b.unionItem> => {
 	refuseOtherPath('declaration.type.union.private', input);
 	return declaration_type_union_private$200(input);
-}
-
-function declaration_type_union_public(
+};
+const declaration_type_union_public = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.union.public'>, declaration_type_union_public$Slots>
-): ReturnType<typeof b.unionItem> {
-	currentHandle()?.admitArguments?.('declaration.type.union.public', arguments.length, 1);
+): ReturnType<typeof b.unionItem> => {
 	refuseOtherPath('declaration.type.union.public', input);
 	return declaration_type_union_public$200(input);
-}
-
-function declaration_type_union_public_internal(
+};
+const declaration_type_union_public_internal = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.union.public.internal'>,
 		declaration_type_union_public_internal$Slots
 	>
-): ReturnType<typeof b.unionItem> {
-	currentHandle()?.admitArguments?.('declaration.type.union.public.internal', arguments.length, 1);
+): ReturnType<typeof b.unionItem> => {
 	refuseOtherPath('declaration.type.union.public.internal', input);
 	return declaration_type_union_public_internal$200(input);
-}
-
-function declaration_type_union_public_restricted(
+};
+const declaration_type_union_public_restricted = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.type.union.public.restricted'>,
 		declaration_type_union_public_restricted$Slots
 	>
-): ReturnType<typeof b.unionItem> {
-	currentHandle()?.admitArguments?.('declaration.type.union.public.restricted', arguments.length, 1);
+): ReturnType<typeof b.unionItem> => {
 	refuseOtherPath('declaration.type.union.public.restricted', input);
 	return declaration_type_union_public_restricted$200(input);
-}
-
-function declaration_type_parameter(
+};
+const declaration_type_parameter = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
-): ReturnType<typeof b.typeParameter> {
-	currentHandle()?.admitArguments?.('declaration.type_parameter', arguments.length, 1);
+): ReturnType<typeof b.typeParameter> => {
 	refuseOtherPath('declaration.type_parameter', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.type_parameter', 'attributes');
 	return declaration_type_parameter$223(input);
-}
-
-function declaration_type_parameter_lifetime(
+};
+const declaration_type_parameter_lifetime = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type_parameter.lifetime'>, declaration_type_parameter_lifetime$Slots>
-): ReturnType<typeof b.lifetimeParameter> {
-	currentHandle()?.admitArguments?.('declaration.type_parameter.lifetime', arguments.length, 1);
+): ReturnType<typeof b.lifetimeParameter> => {
 	refuseOtherPath('declaration.type_parameter.lifetime', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.type_parameter.lifetime', 'attributes');
 	return declaration_type_parameter_lifetime$224(input);
-}
-
-function declaration_type_parameter_value(
+};
+const declaration_type_parameter_value = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type_parameter.value'>, declaration_type_parameter_value$Slots>
-): ReturnType<typeof b.constParameter> {
-	currentHandle()?.admitArguments?.('declaration.type_parameter.value', arguments.length, 1);
+): ReturnType<typeof b.constParameter> => {
 	refuseOtherPath('declaration.type_parameter.value', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.type_parameter.value', 'attributes');
 	return declaration_type_parameter_value$222(input);
-}
-
-function declaration_variable(
+};
+const declaration_variable = (
 	input: ArmInput<PathInput<RustMap, 'declaration.variable'>, declaration_variable$Slots>
-): ReturnType<typeof b.staticItem> | ReturnType<typeof b.letDeclaration> {
-	currentHandle()?.admitArguments?.('declaration.variable', arguments.length, 1);
+): ReturnType<typeof b.staticItem> | ReturnType<typeof b.letDeclaration> => {
 	refuseOtherPath('declaration.variable', input);
 	if (
 		(input.$modifiers ?? []).includes('static') &&
@@ -210585,388 +210265,305 @@ function declaration_variable(
 	)
 		return declaration_variable$209(input);
 	return declaration_variable$225(input);
-}
-
-function declaration_variable_private(
+};
+const declaration_variable_private = (
 	input: ArmInput<PathInput<RustMap, 'declaration.variable.private'>, declaration_variable_private$Slots>
-): ReturnType<typeof b.staticItem> {
-	currentHandle()?.admitArguments?.('declaration.variable.private', arguments.length, 1);
+): ReturnType<typeof b.staticItem> => {
 	refuseOtherPath('declaration.variable.private', input);
 	return declaration_variable_private$209(input);
-}
-
-function declaration_variable_public(
+};
+const declaration_variable_public = (
 	input: ArmInput<PathInput<RustMap, 'declaration.variable.public'>, declaration_variable_public$Slots>
-): ReturnType<typeof b.staticItem> {
-	currentHandle()?.admitArguments?.('declaration.variable.public', arguments.length, 1);
+): ReturnType<typeof b.staticItem> => {
 	refuseOtherPath('declaration.variable.public', input);
 	return declaration_variable_public$209(input);
-}
-
-function declaration_variable_public_internal(
+};
+const declaration_variable_public_internal = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.variable.public.internal'>,
 		declaration_variable_public_internal$Slots
 	>
-): ReturnType<typeof b.staticItem> {
-	currentHandle()?.admitArguments?.('declaration.variable.public.internal', arguments.length, 1);
+): ReturnType<typeof b.staticItem> => {
 	refuseOtherPath('declaration.variable.public.internal', input);
 	return declaration_variable_public_internal$209(input);
-}
-
-function declaration_variable_public_restricted(
+};
+const declaration_variable_public_restricted = (
 	input: ArmInput<
 		PathInput<RustMap, 'declaration.variable.public.restricted'>,
 		declaration_variable_public_restricted$Slots
 	>
-): ReturnType<typeof b.staticItem> {
-	currentHandle()?.admitArguments?.('declaration.variable.public.restricted', arguments.length, 1);
+): ReturnType<typeof b.staticItem> => {
 	refuseOtherPath('declaration.variable.public.restricted', input);
 	return declaration_variable_public_restricted$209(input);
-}
-
-function element_attributed(
+};
+const element_attributed = (
 	input: ArmInput<PathInput<RustMap, 'element.attributed'>, element_attributed$Slots>
-): ReturnType<typeof b.attributedElement> {
-	currentHandle()?.admitArguments?.('element.attributed', arguments.length, 1);
+): ReturnType<typeof b.attributedElement> => {
 	refuseOtherPath('element.attributed', input);
 	return element_attributed$374(input);
-}
-
-function element_predicate(
+};
+const element_predicate = (
 	input: ArmInput<PathInput<RustMap, 'element.predicate'>, element_predicate$Slots>
-): ReturnType<typeof b.wherePredicateTypeBound> {
-	currentHandle()?.admitArguments?.('element.predicate', arguments.length, 1);
+): ReturnType<typeof b.wherePredicateTypeBound> => {
 	refuseOtherPath('element.predicate', input);
 	return element_predicate$395(input);
-}
-
-function element_predicate_lifetime(
+};
+const element_predicate_lifetime = (
 	input: ArmInput<PathInput<RustMap, 'element.predicate.lifetime'>, element_predicate_lifetime$Slots>
-): ReturnType<typeof b.wherePredicateLifetime> {
-	currentHandle()?.admitArguments?.('element.predicate.lifetime', arguments.length, 1);
+): ReturnType<typeof b.wherePredicateLifetime> => {
 	refuseOtherPath('element.predicate.lifetime', input);
 	return element_predicate_lifetime$394(input);
-}
-
-function element_struct_base(
+};
+const element_struct_base = (
 	input: ArmInput<PathInput<RustMap, 'element.struct.base'>, element_struct_base$Slots>
-): ReturnType<typeof b.baseFieldInitializer> {
-	currentHandle()?.admitArguments?.('element.struct.base', arguments.length, 1);
+): ReturnType<typeof b.baseFieldInitializer> => {
 	refuseOtherPath('element.struct.base', input);
 	return element_struct_base$286(input);
-}
-
-function element_struct_field(
+};
+const element_struct_field = (
 	input: ArmInput<PathInput<RustMap, 'element.struct.field'>, element_struct_field$Slots>
-): ReturnType<typeof b.shorthandFieldInitializer> | ReturnType<typeof b.fieldInitializer> {
-	currentHandle()?.admitArguments?.('element.struct.field', arguments.length, 1);
+): ReturnType<typeof b.shorthandFieldInitializer> | ReturnType<typeof b.fieldInitializer> => {
 	refuseOtherPath('element.struct.field', input);
 	if (input.name !== undefined && input.value === undefined) return element_struct_field$284(input);
 	return element_struct_field$285(input);
-}
-
-function element_type_binding(
+};
+const element_type_binding = (
 	input: ArmInput<PathInput<RustMap, 'element.type_binding'>, element_type_binding$Slots>
-): ReturnType<typeof b.typeBinding> {
-	currentHandle()?.admitArguments?.('element.type_binding', arguments.length, 1);
+): ReturnType<typeof b.typeBinding> => {
 	refuseOtherPath('element.type_binding', input);
 	return element_type_binding$251(input);
-}
-
-function expression_assignment(
+};
+const expression_assignment = (
 	input: ArmInput<PathInput<RustMap, 'expression.assignment'>, expression_assignment$Slots>
-): ReturnType<typeof b.assignmentExpression> {
-	currentHandle()?.admitArguments?.('expression.assignment', arguments.length, 1);
+): ReturnType<typeof b.assignmentExpression> => {
 	refuseOtherPath('expression.assignment', input);
 	return expression_assignment$271(input);
-}
-
-function expression_assignment_compound_add(
+};
+const expression_assignment_compound_add = (
 	input: ArmInput<PathInput<RustMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
-): ReturnType<typeof b.compoundAssignmentExpr> {
-	currentHandle()?.admitArguments?.('expression.assignment.compound.add', arguments.length, 1);
+): ReturnType<typeof b.compoundAssignmentExpr> => {
 	refuseOtherPath('expression.assignment.compound.add', input);
 	return expression_assignment_compound_add$272(input);
-}
-
-function expression_assignment_compound_bitwise_and(
+};
+const expression_assignment_compound_bitwise_and = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.assignment.compound.bitwise_and'>,
 		expression_assignment_compound_bitwise_and$Slots
 	>
-): ReturnType<typeof b.compoundAssignmentExpr> {
-	currentHandle()?.admitArguments?.('expression.assignment.compound.bitwise_and', arguments.length, 1);
+): ReturnType<typeof b.compoundAssignmentExpr> => {
 	refuseOtherPath('expression.assignment.compound.bitwise_and', input);
 	return expression_assignment_compound_bitwise_and$272(input);
-}
-
-function expression_assignment_compound_bitwise_or(
+};
+const expression_assignment_compound_bitwise_or = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.assignment.compound.bitwise_or'>,
 		expression_assignment_compound_bitwise_or$Slots
 	>
-): ReturnType<typeof b.compoundAssignmentExpr> {
-	currentHandle()?.admitArguments?.('expression.assignment.compound.bitwise_or', arguments.length, 1);
+): ReturnType<typeof b.compoundAssignmentExpr> => {
 	refuseOtherPath('expression.assignment.compound.bitwise_or', input);
 	return expression_assignment_compound_bitwise_or$272(input);
-}
-
-function expression_assignment_compound_bitwise_xor(
+};
+const expression_assignment_compound_bitwise_xor = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.assignment.compound.bitwise_xor'>,
 		expression_assignment_compound_bitwise_xor$Slots
 	>
-): ReturnType<typeof b.compoundAssignmentExpr> {
-	currentHandle()?.admitArguments?.('expression.assignment.compound.bitwise_xor', arguments.length, 1);
+): ReturnType<typeof b.compoundAssignmentExpr> => {
 	refuseOtherPath('expression.assignment.compound.bitwise_xor', input);
 	return expression_assignment_compound_bitwise_xor$272(input);
-}
-
-function expression_assignment_compound_divide(
+};
+const expression_assignment_compound_divide = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.assignment.compound.divide'>,
 		expression_assignment_compound_divide$Slots
 	>
-): ReturnType<typeof b.compoundAssignmentExpr> {
-	currentHandle()?.admitArguments?.('expression.assignment.compound.divide', arguments.length, 1);
+): ReturnType<typeof b.compoundAssignmentExpr> => {
 	refuseOtherPath('expression.assignment.compound.divide', input);
 	return expression_assignment_compound_divide$272(input);
-}
-
-function expression_assignment_compound_modulo(
+};
+const expression_assignment_compound_modulo = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.assignment.compound.modulo'>,
 		expression_assignment_compound_modulo$Slots
 	>
-): ReturnType<typeof b.compoundAssignmentExpr> {
-	currentHandle()?.admitArguments?.('expression.assignment.compound.modulo', arguments.length, 1);
+): ReturnType<typeof b.compoundAssignmentExpr> => {
 	refuseOtherPath('expression.assignment.compound.modulo', input);
 	return expression_assignment_compound_modulo$272(input);
-}
-
-function expression_assignment_compound_multiply(
+};
+const expression_assignment_compound_multiply = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.assignment.compound.multiply'>,
 		expression_assignment_compound_multiply$Slots
 	>
-): ReturnType<typeof b.compoundAssignmentExpr> {
-	currentHandle()?.admitArguments?.('expression.assignment.compound.multiply', arguments.length, 1);
+): ReturnType<typeof b.compoundAssignmentExpr> => {
 	refuseOtherPath('expression.assignment.compound.multiply', input);
 	return expression_assignment_compound_multiply$272(input);
-}
-
-function expression_assignment_compound_shift_left(
+};
+const expression_assignment_compound_shift_left = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.assignment.compound.shift_left'>,
 		expression_assignment_compound_shift_left$Slots
 	>
-): ReturnType<typeof b.compoundAssignmentExpr> {
-	currentHandle()?.admitArguments?.('expression.assignment.compound.shift_left', arguments.length, 1);
+): ReturnType<typeof b.compoundAssignmentExpr> => {
 	refuseOtherPath('expression.assignment.compound.shift_left', input);
 	return expression_assignment_compound_shift_left$272(input);
-}
-
-function expression_assignment_compound_shift_right(
+};
+const expression_assignment_compound_shift_right = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.assignment.compound.shift_right'>,
 		expression_assignment_compound_shift_right$Slots
 	>
-): ReturnType<typeof b.compoundAssignmentExpr> {
-	currentHandle()?.admitArguments?.('expression.assignment.compound.shift_right', arguments.length, 1);
+): ReturnType<typeof b.compoundAssignmentExpr> => {
 	refuseOtherPath('expression.assignment.compound.shift_right', input);
 	return expression_assignment_compound_shift_right$272(input);
-}
-
-function expression_assignment_compound_subtract(
+};
+const expression_assignment_compound_subtract = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.assignment.compound.subtract'>,
 		expression_assignment_compound_subtract$Slots
 	>
-): ReturnType<typeof b.compoundAssignmentExpr> {
-	currentHandle()?.admitArguments?.('expression.assignment.compound.subtract', arguments.length, 1);
+): ReturnType<typeof b.compoundAssignmentExpr> => {
 	refuseOtherPath('expression.assignment.compound.subtract', input);
 	return expression_assignment_compound_subtract$272(input);
-}
-
-function expression_await(
+};
+const expression_await = (
 	input: ArmInput<PathInput<RustMap, 'expression.await'>, expression_await$Slots>
-): ReturnType<typeof b.awaitExpression> {
-	currentHandle()?.admitArguments?.('expression.await', arguments.length, 1);
+): ReturnType<typeof b.awaitExpression> => {
 	refuseOtherPath('expression.await', input);
 	return expression_await$307(input);
-}
-
-function expression_binary_arithmetic_add(
+};
+const expression_binary_arithmetic_add = (
 	input: ArmInput<PathInput<RustMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
-): ReturnType<typeof b.binaryExpression> {
-	currentHandle()?.admitArguments?.('expression.binary.arithmetic.add', arguments.length, 1);
+): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.arithmetic.add', input);
 	return expression_binary_arithmetic_add$270(input);
-}
-
-function expression_binary_arithmetic_divide(
+};
+const expression_binary_arithmetic_divide = (
 	input: ArmInput<PathInput<RustMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
-): ReturnType<typeof b.binaryExpression> {
-	currentHandle()?.admitArguments?.('expression.binary.arithmetic.divide', arguments.length, 1);
+): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.arithmetic.divide', input);
 	return expression_binary_arithmetic_divide$270(input);
-}
-
-function expression_binary_arithmetic_modulo(
+};
+const expression_binary_arithmetic_modulo = (
 	input: ArmInput<PathInput<RustMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
-): ReturnType<typeof b.binaryExpression> {
-	currentHandle()?.admitArguments?.('expression.binary.arithmetic.modulo', arguments.length, 1);
+): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.arithmetic.modulo', input);
 	return expression_binary_arithmetic_modulo$270(input);
-}
-
-function expression_binary_arithmetic_multiply(
+};
+const expression_binary_arithmetic_multiply = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.binary.arithmetic.multiply'>,
 		expression_binary_arithmetic_multiply$Slots
 	>
-): ReturnType<typeof b.binaryExpression> {
-	currentHandle()?.admitArguments?.('expression.binary.arithmetic.multiply', arguments.length, 1);
+): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.arithmetic.multiply', input);
 	return expression_binary_arithmetic_multiply$270(input);
-}
-
-function expression_binary_arithmetic_subtract(
+};
+const expression_binary_arithmetic_subtract = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.binary.arithmetic.subtract'>,
 		expression_binary_arithmetic_subtract$Slots
 	>
-): ReturnType<typeof b.binaryExpression> {
-	currentHandle()?.admitArguments?.('expression.binary.arithmetic.subtract', arguments.length, 1);
+): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.arithmetic.subtract', input);
 	return expression_binary_arithmetic_subtract$270(input);
-}
-
-function expression_binary_bitwise_and(
+};
+const expression_binary_bitwise_and = (
 	input: ArmInput<PathInput<RustMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
-): ReturnType<typeof b.binaryExpression> {
-	currentHandle()?.admitArguments?.('expression.binary.bitwise.and', arguments.length, 1);
+): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.bitwise.and', input);
 	return expression_binary_bitwise_and$270(input);
-}
-
-function expression_binary_bitwise_or(
+};
+const expression_binary_bitwise_or = (
 	input: ArmInput<PathInput<RustMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
-): ReturnType<typeof b.binaryExpression> {
-	currentHandle()?.admitArguments?.('expression.binary.bitwise.or', arguments.length, 1);
+): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.bitwise.or', input);
 	return expression_binary_bitwise_or$270(input);
-}
-
-function expression_binary_bitwise_xor(
+};
+const expression_binary_bitwise_xor = (
 	input: ArmInput<PathInput<RustMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
-): ReturnType<typeof b.binaryExpression> {
-	currentHandle()?.admitArguments?.('expression.binary.bitwise.xor', arguments.length, 1);
+): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.bitwise.xor', input);
 	return expression_binary_bitwise_xor$270(input);
-}
-
-function expression_binary_comparison_equal(
+};
+const expression_binary_comparison_equal = (
 	input: ArmInput<PathInput<RustMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
-): ReturnType<typeof b.binaryExpression> {
-	currentHandle()?.admitArguments?.('expression.binary.comparison.equal', arguments.length, 1);
+): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.comparison.equal', input);
 	return expression_binary_comparison_equal$270(input);
-}
-
-function expression_binary_comparison_greater(
+};
+const expression_binary_comparison_greater = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.binary.comparison.greater'>,
 		expression_binary_comparison_greater$Slots
 	>
-): ReturnType<typeof b.binaryExpression> {
-	currentHandle()?.admitArguments?.('expression.binary.comparison.greater', arguments.length, 1);
+): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.comparison.greater', input);
 	return expression_binary_comparison_greater$270(input);
-}
-
-function expression_binary_comparison_greater_equal(
+};
+const expression_binary_comparison_greater_equal = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.binary.comparison.greater_equal'>,
 		expression_binary_comparison_greater_equal$Slots
 	>
-): ReturnType<typeof b.binaryExpression> {
-	currentHandle()?.admitArguments?.('expression.binary.comparison.greater_equal', arguments.length, 1);
+): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.comparison.greater_equal', input);
 	return expression_binary_comparison_greater_equal$270(input);
-}
-
-function expression_binary_comparison_less(
+};
+const expression_binary_comparison_less = (
 	input: ArmInput<PathInput<RustMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
-): ReturnType<typeof b.binaryExpression> {
-	currentHandle()?.admitArguments?.('expression.binary.comparison.less', arguments.length, 1);
+): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.comparison.less', input);
 	return expression_binary_comparison_less$270(input);
-}
-
-function expression_binary_comparison_less_equal(
+};
+const expression_binary_comparison_less_equal = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.binary.comparison.less_equal'>,
 		expression_binary_comparison_less_equal$Slots
 	>
-): ReturnType<typeof b.binaryExpression> {
-	currentHandle()?.admitArguments?.('expression.binary.comparison.less_equal', arguments.length, 1);
+): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.comparison.less_equal', input);
 	return expression_binary_comparison_less_equal$270(input);
-}
-
-function expression_binary_comparison_not_equal(
+};
+const expression_binary_comparison_not_equal = (
 	input: ArmInput<
 		PathInput<RustMap, 'expression.binary.comparison.not_equal'>,
 		expression_binary_comparison_not_equal$Slots
 	>
-): ReturnType<typeof b.binaryExpression> {
-	currentHandle()?.admitArguments?.('expression.binary.comparison.not_equal', arguments.length, 1);
+): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.comparison.not_equal', input);
 	return expression_binary_comparison_not_equal$270(input);
-}
-
-function expression_binary_logical_and(
+};
+const expression_binary_logical_and = (
 	input: ArmInput<PathInput<RustMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
-): ReturnType<typeof b.binaryExpression> {
-	currentHandle()?.admitArguments?.('expression.binary.logical.and', arguments.length, 1);
+): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.logical.and', input);
 	return expression_binary_logical_and$270(input);
-}
-
-function expression_binary_logical_or(
+};
+const expression_binary_logical_or = (
 	input: ArmInput<PathInput<RustMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
-): ReturnType<typeof b.binaryExpression> {
-	currentHandle()?.admitArguments?.('expression.binary.logical.or', arguments.length, 1);
+): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.logical.or', input);
 	return expression_binary_logical_or$270(input);
-}
-
-function expression_binary_shift_left(
+};
+const expression_binary_shift_left = (
 	input: ArmInput<PathInput<RustMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
-): ReturnType<typeof b.binaryExpression> {
-	currentHandle()?.admitArguments?.('expression.binary.shift.left', arguments.length, 1);
+): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.shift.left', input);
 	return expression_binary_shift_left$270(input);
-}
-
-function expression_binary_shift_right(
+};
+const expression_binary_shift_right = (
 	input: ArmInput<PathInput<RustMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
-): ReturnType<typeof b.binaryExpression> {
-	currentHandle()?.admitArguments?.('expression.binary.shift.right', arguments.length, 1);
+): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.shift.right', input);
 	return expression_binary_shift_right$270(input);
-}
-
-function expression_call(
+};
+const expression_call = (
 	input: ArmInput<PathInput<RustMap, 'expression.call'>, expression_call$Slots>
-): ReturnType<typeof b.callExpression> {
-	currentHandle()?.admitArguments?.('expression.call', arguments.length, 1);
+): ReturnType<typeof b.callExpression> => {
 	refuseOtherPath('expression.call', input);
 	return expression_call$276(input);
-}
-
+};
 function expression_call_macro<const I>(
 	input: StatedInput<I, ArmInput<PathInput<RustMap, 'expression.call.macro'>, expression_call_macro$Slots>>
 ): WrappedBuild<
@@ -210979,7 +210576,6 @@ function expression_call_macro<const I>(
 function expression_call_macro(
 	input: ArmInput<PathInput<RustMap, 'expression.call.macro'>, expression_call_macro$Slots>
 ) {
-	currentHandle()?.admitArguments?.('expression.call.macro', arguments.length, 1);
 	refuseOtherPath('expression.call.macro', input);
 	if (!(input.$modifiers ?? []).includes('terminated')) return expression_call_macro$259(input);
 	if ((input.$modifiers ?? []).includes('terminated'))
@@ -210987,74 +210583,57 @@ function expression_call_macro(
 	throw new Error('expression.call.macro: no seat of the root sets the modifiers it states');
 }
 
-function expression_call_member(
+const expression_call_member = (
 	input: ArmInput<PathInput<RustMap, 'expression.call.member'>, expression_call_member$Slots>
-): ReturnType<typeof b.callExpression> {
-	currentHandle()?.admitArguments?.('expression.call.member', arguments.length, 1);
+): ReturnType<typeof b.callExpression> => {
 	refuseOtherPath('expression.call.member', input);
 	return expression_call_member$276(input);
-}
-
-function expression_call_qualified(
+};
+const expression_call_qualified = (
 	input: ArmInput<PathInput<RustMap, 'expression.call.qualified'>, expression_call_qualified$Slots>
-): ReturnType<typeof b.callExpression> {
-	currentHandle()?.admitArguments?.('expression.call.qualified', arguments.length, 1);
+): ReturnType<typeof b.callExpression> => {
 	refuseOtherPath('expression.call.qualified', input);
 	return expression_call_qualified$276(input);
-}
-
-function expression_cast_conversion(
+};
+const expression_cast_conversion = (
 	input: ArmInput<PathInput<RustMap, 'expression.cast.conversion'>, expression_cast_conversion$Slots>
-): ReturnType<typeof b.typeCastExpression> {
-	currentHandle()?.admitArguments?.('expression.cast.conversion', arguments.length, 1);
+): ReturnType<typeof b.typeCastExpression> => {
 	refuseOtherPath('expression.cast.conversion', input);
 	return expression_cast_conversion$273(input);
-}
-
-function expression_collection_list(
+};
+const expression_collection_list = (
 	input: ArmInput<PathInput<RustMap, 'expression.collection.list'>, expression_collection_list$Slots>
-): ReturnType<typeof b.arrayExpressionList> {
-	currentHandle()?.admitArguments?.('expression.collection.list', arguments.length, 1);
+): ReturnType<typeof b.arrayExpressionList> => {
 	refuseOtherPath('expression.collection.list', input);
 	return expression_collection_list$451(input);
-}
-
-function expression_collection_list_repeat(
+};
+const expression_collection_list_repeat = (
 	input: ArmInput<PathInput<RustMap, 'expression.collection.list.repeat'>, expression_collection_list_repeat$Slots>
-): ReturnType<typeof b.arrayExpressionRepeat> {
-	currentHandle()?.admitArguments?.('expression.collection.list.repeat', arguments.length, 1);
+): ReturnType<typeof b.arrayExpressionRepeat> => {
 	refuseOtherPath('expression.collection.list.repeat', input);
 	return expression_collection_list_repeat$450(input);
-}
-
-function expression_collection_struct(
+};
+const expression_collection_struct = (
 	input: ArmInput<PathInput<RustMap, 'expression.collection.struct'>, expression_collection_struct$Slots>
-): ReturnType<typeof b.structExpression> {
-	currentHandle()?.admitArguments?.('expression.collection.struct', arguments.length, 1);
+): ReturnType<typeof b.structExpression> => {
 	refuseOtherPath('expression.collection.struct', input);
 	return expression_collection_struct$282(input);
-}
-
-function expression_collection_tuple(
+};
+const expression_collection_tuple = (
 	input: ArmInput<PathInput<RustMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
-): ReturnType<typeof b.tupleExpression> {
-	currentHandle()?.admitArguments?.('expression.collection.tuple', arguments.length, 1);
+): ReturnType<typeof b.tupleExpression> => {
 	refuseOtherPath('expression.collection.tuple', input);
 	return expression_collection_tuple$280(input);
-}
-
-function expression_instantiation(
+};
+const expression_instantiation = (
 	input: ArmInput<PathInput<RustMap, 'expression.instantiation'>, expression_instantiation$Slots>
-): ReturnType<typeof b.genericFunction> {
-	currentHandle()?.admitArguments?.('expression.instantiation', arguments.length, 1);
+): ReturnType<typeof b.genericFunction> => {
 	refuseOtherPath('expression.instantiation', input);
 	return expression_instantiation$245(input);
-}
-
-function expression_lambda(
+};
+const expression_lambda = (
 	input: ArmInput<PathInput<RustMap, 'expression.lambda'>, expression_lambda$Slots>
-): ReturnType<typeof b.closureExpressionExpr> | ReturnType<typeof b.closureExpressionBlock> {
-	currentHandle()?.admitArguments?.('expression.lambda', arguments.length, 1);
+): ReturnType<typeof b.closureExpressionExpr> | ReturnType<typeof b.closureExpressionBlock> => {
 	refuseOtherPath('expression.lambda', input);
 	if (
 		(listed(input.parameters)
@@ -211080,81 +210659,65 @@ function expression_lambda(
 	)
 		return expression_lambda$382(input);
 	return expression_lambda$381(input);
-}
-
-function expression_member(
+};
+const expression_member = (
 	input: ArmInput<PathInput<RustMap, 'expression.member'>, expression_member$Slots>
-): ReturnType<typeof b.fieldExpression> {
-	currentHandle()?.admitArguments?.('expression.member', arguments.length, 1);
+): ReturnType<typeof b.fieldExpression> => {
 	refuseOtherPath('expression.member', input);
 	return expression_member$308(input);
-}
-
-function expression_parenthesized(
+};
+const expression_parenthesized = (
 	input: ArmInput<PathInput<RustMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
-): ReturnType<typeof b.parenthesizedExpression> {
-	currentHandle()?.admitArguments?.('expression.parenthesized', arguments.length, 1);
+): ReturnType<typeof b.parenthesizedExpression> => {
 	refuseOtherPath('expression.parenthesized', input);
 	return expression_parenthesized$279(input);
-}
-
-function expression_propagate(
+};
+const expression_propagate = (
 	input: ArmInput<PathInput<RustMap, 'expression.propagate'>, expression_propagate$Slots>
-): ReturnType<typeof b.tryExpression> {
-	currentHandle()?.admitArguments?.('expression.propagate', arguments.length, 1);
+): ReturnType<typeof b.tryExpression> => {
 	refuseOtherPath('expression.propagate', input);
 	return expression_propagate$268(input);
-}
-
-function expression_range(
+};
+const expression_range = (
 	input: ArmInput<PathInput<RustMap, 'expression.range'>, expression_range$Slots>
-): ReturnType<typeof b.rangeExpressionUnbounded> | ReturnType<typeof b.rangeExpressionLowerBounded> {
-	currentHandle()?.admitArguments?.('expression.range', arguments.length, 1);
+): ReturnType<typeof b.rangeExpressionUnbounded> | ReturnType<typeof b.rangeExpressionLowerBounded> => {
 	refuseOtherPath('expression.range', input);
 	if (input.start === undefined) return expression_range$404(input);
 	return expression_range$402(input);
-}
-
-function expression_range_exclusive(
+};
+const expression_range_exclusive = (
 	input: ArmInput<PathInput<RustMap, 'expression.range.exclusive'>, expression_range_exclusive$Slots>
 ):
 	| ReturnType<typeof b.rangeExpressionUnbounded>
 	| ReturnType<typeof b.rangeExpressionLowerBounded>
 	| ReturnType<typeof b.rangeExpressionUpperBounded>
-	| ReturnType<typeof b.rangeExpressionBounded> {
-	currentHandle()?.admitArguments?.('expression.range.exclusive', arguments.length, 1);
+	| ReturnType<typeof b.rangeExpressionBounded> => {
 	refuseOtherPath('expression.range.exclusive', input);
 	if (input.end === undefined && input.start === undefined) return expression_range_exclusive$404(input);
 	if (input.start !== undefined && input.end === undefined) return expression_range_exclusive$402(input);
 	if (input.end !== undefined && input.start === undefined) return expression_range_exclusive$403(input);
 	return expression_range_exclusive$401(input);
-}
-
-function expression_range_inclusive(
+};
+const expression_range_inclusive = (
 	input: ArmInput<PathInput<RustMap, 'expression.range.inclusive'>, expression_range_inclusive$Slots>
-): ReturnType<typeof b.rangeExpressionUpperBounded> | ReturnType<typeof b.rangeExpressionBounded> {
-	currentHandle()?.admitArguments?.('expression.range.inclusive', arguments.length, 1);
+): ReturnType<typeof b.rangeExpressionUpperBounded> | ReturnType<typeof b.rangeExpressionBounded> => {
 	refuseOtherPath('expression.range.inclusive', input);
 	if (input.end !== undefined && input.start === undefined) return expression_range_inclusive$403(input);
 	return expression_range_inclusive$401(input);
-}
-
-function expression_range_inclusive_legacy(
+};
+const expression_range_inclusive_legacy = (
 	input: ArmInput<PathInput<RustMap, 'expression.range.inclusive.legacy'>, expression_range_inclusive_legacy$Slots>
-): ReturnType<typeof b.rangeExpressionBounded> {
-	currentHandle()?.admitArguments?.('expression.range.inclusive.legacy', arguments.length, 1);
+): ReturnType<typeof b.rangeExpressionBounded> => {
 	refuseOtherPath('expression.range.inclusive.legacy', input);
 	return expression_range_inclusive_legacy$401(input);
-}
-
-function expression_reference(
+};
+const expression_reference = (
 	input: ArmInput<PathInput<RustMap, 'expression.reference'>, expression_reference$Slots>
 ):
 	| ReturnType<typeof b.referenceExpressionMutable>
 	| ReturnType<typeof b.referenceExpressionRawMutable>
 	| ReturnType<typeof b.referenceExpressionRaw>
-	| ReturnType<typeof b.referenceExpressionBare> {
-	currentHandle()?.admitArguments?.('expression.reference', arguments.length, 1);
+	| ReturnType<typeof b.referenceExpressionBare> => {
 	refuseOtherPath('expression.reference', input);
 	if ((input.$modifiers ?? []).includes('exclusive') && input.argument !== undefined)
 		return expression_reference$385(input);
@@ -211173,105 +210736,76 @@ function expression_reference(
 	)
 		return expression_reference$383(input);
 	return expression_reference$386(input);
-}
-
-function expression_subscript(
+};
+const expression_subscript = (
 	input: ArmInput<PathInput<RustMap, 'expression.subscript'>, expression_subscript$Slots>
-): ReturnType<typeof b.indexExpression> {
-	currentHandle()?.admitArguments?.('expression.subscript', arguments.length, 1);
+): ReturnType<typeof b.indexExpression> => {
 	refuseOtherPath('expression.subscript', input);
 	return expression_subscript$306(input);
-}
-
-function expression_unary_deref(
+};
+const expression_unary_deref = (
 	input: ArmInput<PathInput<RustMap, 'expression.unary.deref'>, expression_unary_deref$Slots>
-): ReturnType<typeof b.unaryExpression> {
-	currentHandle()?.admitArguments?.('expression.unary.deref', arguments.length, 1);
+): ReturnType<typeof b.unaryExpression> => {
 	refuseOtherPath('expression.unary.deref', input);
 	return expression_unary_deref$267(input);
-}
-
-function expression_unary_negation(
+};
+const expression_unary_negation = (
 	input: ArmInput<PathInput<RustMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
-): ReturnType<typeof b.unaryExpression> {
-	currentHandle()?.admitArguments?.('expression.unary.negation', arguments.length, 1);
+): ReturnType<typeof b.unaryExpression> => {
 	refuseOtherPath('expression.unary.negation', input);
 	return expression_unary_negation$267(input);
-}
-
-function expression_unary_not(
+};
+const expression_unary_not = (
 	input: ArmInput<PathInput<RustMap, 'expression.unary.not'>, expression_unary_not$Slots>
-): ReturnType<typeof b.unaryExpression> {
-	currentHandle()?.admitArguments?.('expression.unary.not', arguments.length, 1);
+): ReturnType<typeof b.unaryExpression> => {
 	refuseOtherPath('expression.unary.not', input);
 	return expression_unary_not$267(input);
-}
-
-function expression_unit(input: PathInput<RustMap, 'expression.unit'>) {
-	currentHandle()?.admitArguments?.('expression.unit', arguments.length, 1);
+};
+const expression_unit = (input: PathInput<RustMap, 'expression.unit'>) => {
 	refuseOtherPath('expression.unit', input, ['()']);
 	return expression_unit$281(input);
-}
-
-function expression_yield(
+};
+const expression_yield = (
 	input: ArmInput<PathInput<RustMap, 'expression.yield'>, expression_yield$Slots>
-): ReturnType<typeof b.yieldExpression> {
-	currentHandle()?.admitArguments?.('expression.yield', arguments.length, 1);
+): ReturnType<typeof b.yieldExpression> => {
 	refuseOtherPath('expression.yield', input);
 	return expression_yield$275(input);
-}
-
-function file(input: ArmInput<PathInput<RustMap, 'file'>, file$Slots>): ReturnType<typeof b.sourceFile> {
-	currentHandle()?.admitArguments?.('file', arguments.length, 1);
+};
+const file = (input: ArmInput<PathInput<RustMap, 'file'>, file$Slots>): ReturnType<typeof b.sourceFile> => {
 	refuseOtherPath('file', input);
 	return file$179(input);
-}
-
-function identifier(input: PathInput<RustMap, 'identifier'>): ReturnType<typeof b.identifier> {
-	currentHandle()?.admitArguments?.('identifier', arguments.length, 1);
+};
+const identifier = (input: PathInput<RustMap, 'identifier'>): ReturnType<typeof b.identifier> => {
 	refuseOtherPath('identifier', input, true);
 	return identifier$1(input);
-}
-
-function identifier_label(input: PathInput<RustMap, 'identifier.label'>): ReturnType<typeof b.label> {
-	currentHandle()?.admitArguments?.('identifier.label', arguments.length, 1);
+};
+const identifier_label = (input: PathInput<RustMap, 'identifier.label'>): ReturnType<typeof b.label> => {
 	refuseOtherPath('identifier.label', input);
 	return identifier_label$303(input);
-}
-
-function identifier_lifetime(input: PathInput<RustMap, 'identifier.lifetime'>): ReturnType<typeof b.lifetime> {
-	currentHandle()?.admitArguments?.('identifier.lifetime', arguments.length, 1);
+};
+const identifier_lifetime = (input: PathInput<RustMap, 'identifier.lifetime'>): ReturnType<typeof b.lifetime> => {
 	refuseOtherPath('identifier.lifetime', input);
 	return identifier_lifetime$240(input);
-}
-
-function identifier_receiver(input: PathInput<RustMap, 'identifier.receiver'>) {
-	currentHandle()?.admitArguments?.('identifier.receiver', arguments.length, 1);
+};
+const identifier_receiver = (input: PathInput<RustMap, 'identifier.receiver'>) => {
 	refuseOtherPath('identifier.receiver', input, ['self']);
 	return identifier_receiver$128(input);
-}
-
-function literal_boolean(input: PathInput<RustMap, 'literal.boolean'>) {
-	currentHandle()?.admitArguments?.('literal.boolean', arguments.length, 1);
+};
+const literal_boolean = (input: PathInput<RustMap, 'literal.boolean'>) => {
 	refuseOtherPath('literal.boolean', input);
 	if (literalValueIs(input.$value, true)) return literal_boolean$118(input);
 	if (literalValueIs(input.$value, false)) return literal_boolean$119(input);
 	throw noFormBuildsError('rust', 'literal.boolean', input, []);
-}
-
-function literal_boolean_false(input: PathInput<RustMap, 'literal.boolean.false'>) {
-	currentHandle()?.admitArguments?.('literal.boolean.false', arguments.length, 1);
+};
+const literal_boolean_false = (input: PathInput<RustMap, 'literal.boolean.false'>) => {
 	refuseOtherPath('literal.boolean.false', input);
 	return literal_boolean_false$119(input);
-}
-
-function literal_boolean_true(input: PathInput<RustMap, 'literal.boolean.true'>) {
-	currentHandle()?.admitArguments?.('literal.boolean.true', arguments.length, 1);
+};
+const literal_boolean_true = (input: PathInput<RustMap, 'literal.boolean.true'>) => {
 	refuseOtherPath('literal.boolean.true', input);
 	return literal_boolean_true$118(input);
-}
-
-function literal_character(
+};
+const literal_character = (
 	input: PathInput<RustMap, 'literal.character'>
 ):
 	| ReturnType<typeof b.charLiteralPlain>
@@ -211279,8 +210813,7 @@ function literal_character(
 	| ReturnType<typeof b.charLiteralEscapedSimple>
 	| ReturnType<typeof b.charLiteralEscapedUnicodeBraced>
 	| ReturnType<typeof b.charLiteralEscapedUnicodeFixed>
-	| ReturnType<typeof b.charLiteral.empty> {
-	currentHandle()?.admitArguments?.('literal.character', arguments.length, 1);
+	| ReturnType<typeof b.charLiteral.empty> => {
 	refuseOtherPath('literal.character', input, true);
 	if (
 		(typeof input.content !== 'string'
@@ -211314,96 +210847,74 @@ function literal_character(
 	)
 		return literal_character$150(input);
 	return literal_character$148(input);
-}
-
-function literal_number_float(input: PathInput<RustMap, 'literal.number.float'>): ReturnType<typeof b.floatLiteral> {
-	currentHandle()?.admitArguments?.('literal.number.float', arguments.length, 1);
+};
+const literal_number_float = (input: PathInput<RustMap, 'literal.number.float'>): ReturnType<typeof b.floatLiteral> => {
 	refuseOtherPath('literal.number.float', input);
 	return literal_number_float$164(input);
-}
-
-function literal_number_integer(
+};
+const literal_number_integer = (
 	input: PathInput<RustMap, 'literal.number.integer'>
-): ReturnType<typeof b.integerLiteralDecimal> {
-	currentHandle()?.admitArguments?.('literal.number.integer', arguments.length, 1);
+): ReturnType<typeof b.integerLiteralDecimal> => {
 	refuseOtherPath('literal.number.integer', input);
 	return literal_number_integer$143(input);
-}
-
-function literal_number_integer_binary(
+};
+const literal_number_integer_binary = (
 	input: PathInput<RustMap, 'literal.number.integer.binary'>
-): ReturnType<typeof b.integerLiteralBinary> {
-	currentHandle()?.admitArguments?.('literal.number.integer.binary', arguments.length, 1);
+): ReturnType<typeof b.integerLiteralBinary> => {
 	refuseOtherPath('literal.number.integer.binary', input);
 	return literal_number_integer_binary$145(input);
-}
-
-function literal_number_integer_hex(
+};
+const literal_number_integer_hex = (
 	input: PathInput<RustMap, 'literal.number.integer.hex'>
-): ReturnType<typeof b.integerLiteralHex> {
-	currentHandle()?.admitArguments?.('literal.number.integer.hex', arguments.length, 1);
+): ReturnType<typeof b.integerLiteralHex> => {
 	refuseOtherPath('literal.number.integer.hex', input);
 	return literal_number_integer_hex$144(input);
-}
-
-function literal_number_integer_octal(
+};
+const literal_number_integer_octal = (
 	input: PathInput<RustMap, 'literal.number.integer.octal'>
-): ReturnType<typeof b.integerLiteralOctal> {
-	currentHandle()?.admitArguments?.('literal.number.integer.octal', arguments.length, 1);
+): ReturnType<typeof b.integerLiteralOctal> => {
 	refuseOtherPath('literal.number.integer.octal', input);
 	return literal_number_integer_octal$146(input);
-}
-
-function literal_number_negative(
+};
+const literal_number_negative = (
 	input: PathInput<RustMap, 'literal.number.negative'>
-): ReturnType<typeof b.negativeLiteral> {
-	currentHandle()?.admitArguments?.('literal.number.negative', arguments.length, 1);
+): ReturnType<typeof b.negativeLiteral> => {
 	refuseOtherPath('literal.number.negative', input);
 	return literal_number_negative$330(input);
-}
-
-function literal_string(input: PathInput<RustMap, 'literal.string'>): ReturnType<typeof b.stringLiteral> {
-	currentHandle()?.admitArguments?.('literal.string', arguments.length, 1);
+};
+const literal_string = (input: PathInput<RustMap, 'literal.string'>): ReturnType<typeof b.stringLiteral> => {
 	refuseOtherPath('literal.string', input);
 	return literal_string$332(input);
-}
-
-function literal_string_bytes(input: PathInput<RustMap, 'literal.string.bytes'>): ReturnType<typeof b.stringLiteral> {
-	currentHandle()?.admitArguments?.('literal.string.bytes', arguments.length, 1);
+};
+const literal_string_bytes = (
+	input: PathInput<RustMap, 'literal.string.bytes'>
+): ReturnType<typeof b.stringLiteral> => {
 	refuseOtherPath('literal.string.bytes', input);
 	return literal_string_bytes$332(input);
-}
-
-function literal_string_bytes_raw(
+};
+const literal_string_bytes_raw = (
 	input: PathInput<RustMap, 'literal.string.bytes.raw'>
-): ReturnType<typeof b.rawStringLiteral> {
-	currentHandle()?.admitArguments?.('literal.string.bytes.raw', arguments.length, 1);
+): ReturnType<typeof b.rawStringLiteral> => {
 	refuseOtherPath('literal.string.bytes.raw', input);
 	return literal_string_bytes_raw$333(input);
-}
-
-function literal_string_c(input: PathInput<RustMap, 'literal.string.c'>): ReturnType<typeof b.stringLiteral> {
-	currentHandle()?.admitArguments?.('literal.string.c', arguments.length, 1);
+};
+const literal_string_c = (input: PathInput<RustMap, 'literal.string.c'>): ReturnType<typeof b.stringLiteral> => {
 	refuseOtherPath('literal.string.c', input);
 	return literal_string_c$332(input);
-}
-
-function literal_string_c_raw(
+};
+const literal_string_c_raw = (
 	input: PathInput<RustMap, 'literal.string.c.raw'>
-): ReturnType<typeof b.rawStringLiteral> {
-	currentHandle()?.admitArguments?.('literal.string.c.raw', arguments.length, 1);
+): ReturnType<typeof b.rawStringLiteral> => {
 	refuseOtherPath('literal.string.c.raw', input);
 	return literal_string_c_raw$333(input);
-}
-
-function literal_string_escape(
+};
+const literal_string_escape = (
 	input: PathInput<RustMap, 'literal.string.escape'>
 ):
 	| ReturnType<typeof b.escapeSequenceSimple>
 	| ReturnType<typeof b.escapeSequenceHex>
 	| ReturnType<typeof b.escapeSequenceUnicodeBraced>
-	| ReturnType<typeof b.escapeSequenceUnicodeFixed> {
-	currentHandle()?.admitArguments?.('literal.string.escape', arguments.length, 1);
+	| ReturnType<typeof b.escapeSequenceUnicodeFixed> => {
 	refuseOtherPath('literal.string.escape', input);
 	if ((typeof input.$value !== 'string' || /^(?:(?:[^xu]))$/u.test(input.$value)) && input.$value !== undefined)
 		return literal_string_escape$153(input);
@@ -211418,35 +210929,27 @@ function literal_string_escape(
 	)
 		return literal_string_escape$155(input);
 	return literal_string_escape$154(input);
-}
-
-function literal_string_raw(input: PathInput<RustMap, 'literal.string.raw'>): ReturnType<typeof b.rawStringLiteral> {
-	currentHandle()?.admitArguments?.('literal.string.raw', arguments.length, 1);
+};
+const literal_string_raw = (input: PathInput<RustMap, 'literal.string.raw'>): ReturnType<typeof b.rawStringLiteral> => {
 	refuseOtherPath('literal.string.raw', input);
 	return literal_string_raw$333(input);
-}
-
-function literal_string_text(input: PathInput<RustMap, 'literal.string.text'>): ReturnType<typeof b.stringContent> {
-	currentHandle()?.admitArguments?.('literal.string.text', arguments.length, 1);
+};
+const literal_string_text = (input: PathInput<RustMap, 'literal.string.text'>): ReturnType<typeof b.stringContent> => {
 	refuseOtherPath('literal.string.text', input, true);
 	return literal_string_text$159(input);
-}
-
-function macro_clause_case_match(
+};
+const macro_clause_case_match = (
 	input: ArmInput<PathInput<RustMap, 'macro.clause.case.match'>, macro_clause_case_match$Slots>
-): ReturnType<typeof b.macroRule> {
-	currentHandle()?.admitArguments?.('macro.clause.case.match', arguments.length, 1);
+): ReturnType<typeof b.macroRule> => {
 	refuseOtherPath('macro.clause.case.match', input);
 	return macro_clause_case_match$184(input);
-}
-
-function macro_group(
+};
+const macro_group = (
 	input: PathInput<RustMap, 'macro.group'>
 ):
 	| ReturnType<typeof b.delimTokenTreeParen>
 	| ReturnType<typeof b.delimTokenTreeBrace>
-	| ReturnType<typeof b.delimTokenTreeBracket> {
-	currentHandle()?.admitArguments?.('macro.group', arguments.length, 1);
+	| ReturnType<typeof b.delimTokenTreeBracket> => {
 	refuseOtherPath('macro.group', input);
 	if (
 		(input.tokens ?? []).every(
@@ -211627,160 +211130,124 @@ function macro_group(
 	)
 		return macro_group$422(input);
 	return macro_group$421(input);
-}
-
-function macro_group_brace(input: PathInput<RustMap, 'macro.group.brace'>): ReturnType<typeof b.delimTokenTreeBrace> {
-	currentHandle()?.admitArguments?.('macro.group.brace', arguments.length, 1);
+};
+const macro_group_brace = (
+	input: PathInput<RustMap, 'macro.group.brace'>
+): ReturnType<typeof b.delimTokenTreeBrace> => {
 	refuseOtherPath('macro.group.brace', input);
 	return macro_group_brace$422(input);
-}
-
-function macro_group_bracket(
+};
+const macro_group_bracket = (
 	input: PathInput<RustMap, 'macro.group.bracket'>
-): ReturnType<typeof b.delimTokenTreeBracket> {
-	currentHandle()?.admitArguments?.('macro.group.bracket', arguments.length, 1);
+): ReturnType<typeof b.delimTokenTreeBracket> => {
 	refuseOtherPath('macro.group.bracket', input);
 	return macro_group_bracket$421(input);
-}
-
-function macro_group_paren(input: PathInput<RustMap, 'macro.group.paren'>): ReturnType<typeof b.delimTokenTreeParen> {
-	currentHandle()?.admitArguments?.('macro.group.paren', arguments.length, 1);
+};
+const macro_group_paren = (
+	input: PathInput<RustMap, 'macro.group.paren'>
+): ReturnType<typeof b.delimTokenTreeParen> => {
 	refuseOtherPath('macro.group.paren', input);
 	return macro_group_paren$420(input);
-}
-
-function macro_identifier_metavariable(
+};
+const macro_identifier_metavariable = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable'>
-): ReturnType<typeof b.metavariable> {
-	currentHandle()?.admitArguments?.('macro.identifier.metavariable', arguments.length, 1);
+): ReturnType<typeof b.metavariable> => {
 	refuseOtherPath('macro.identifier.metavariable', input);
 	return macro_identifier_metavariable$131(input);
-}
-
-function macro_identifier_metavariable_block(
+};
+const macro_identifier_metavariable_block = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.block'>
-): ReturnType<typeof b.tokenBindingPattern> {
-	currentHandle()?.admitArguments?.('macro.identifier.metavariable.block', arguments.length, 1);
+): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseOtherPath('macro.identifier.metavariable.block', input);
 	return macro_identifier_metavariable_block$187(input);
-}
-
-function macro_identifier_metavariable_expression(
+};
+const macro_identifier_metavariable_expression = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.expression'>
-): ReturnType<typeof b.tokenBindingPattern> {
-	currentHandle()?.admitArguments?.('macro.identifier.metavariable.expression', arguments.length, 1);
+): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseOtherPath('macro.identifier.metavariable.expression', input);
 	return macro_identifier_metavariable_expression$187(input);
-}
-
-function macro_identifier_metavariable_expression_edition_2021(
+};
+const macro_identifier_metavariable_expression_edition_2021 = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.expression.edition_2021'>
-): ReturnType<typeof b.tokenBindingPattern> {
-	currentHandle()?.admitArguments?.('macro.identifier.metavariable.expression.edition_2021', arguments.length, 1);
+): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseOtherPath('macro.identifier.metavariable.expression.edition_2021', input);
 	return macro_identifier_metavariable_expression_edition_2021$187(input);
-}
-
-function macro_identifier_metavariable_identifier(
+};
+const macro_identifier_metavariable_identifier = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.identifier'>
-): ReturnType<typeof b.tokenBindingPattern> {
-	currentHandle()?.admitArguments?.('macro.identifier.metavariable.identifier', arguments.length, 1);
+): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseOtherPath('macro.identifier.metavariable.identifier', input);
 	return macro_identifier_metavariable_identifier$187(input);
-}
-
-function macro_identifier_metavariable_item(
+};
+const macro_identifier_metavariable_item = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.item'>
-): ReturnType<typeof b.tokenBindingPattern> {
-	currentHandle()?.admitArguments?.('macro.identifier.metavariable.item', arguments.length, 1);
+): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseOtherPath('macro.identifier.metavariable.item', input);
 	return macro_identifier_metavariable_item$187(input);
-}
-
-function macro_identifier_metavariable_lifetime(
+};
+const macro_identifier_metavariable_lifetime = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.lifetime'>
-): ReturnType<typeof b.tokenBindingPattern> {
-	currentHandle()?.admitArguments?.('macro.identifier.metavariable.lifetime', arguments.length, 1);
+): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseOtherPath('macro.identifier.metavariable.lifetime', input);
 	return macro_identifier_metavariable_lifetime$187(input);
-}
-
-function macro_identifier_metavariable_literal(
+};
+const macro_identifier_metavariable_literal = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.literal'>
-): ReturnType<typeof b.tokenBindingPattern> {
-	currentHandle()?.admitArguments?.('macro.identifier.metavariable.literal', arguments.length, 1);
+): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseOtherPath('macro.identifier.metavariable.literal', input);
 	return macro_identifier_metavariable_literal$187(input);
-}
-
-function macro_identifier_metavariable_meta(
+};
+const macro_identifier_metavariable_meta = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.meta'>
-): ReturnType<typeof b.tokenBindingPattern> {
-	currentHandle()?.admitArguments?.('macro.identifier.metavariable.meta', arguments.length, 1);
+): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseOtherPath('macro.identifier.metavariable.meta', input);
 	return macro_identifier_metavariable_meta$187(input);
-}
-
-function macro_identifier_metavariable_path(
+};
+const macro_identifier_metavariable_path = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.path'>
-): ReturnType<typeof b.tokenBindingPattern> {
-	currentHandle()?.admitArguments?.('macro.identifier.metavariable.path', arguments.length, 1);
+): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseOtherPath('macro.identifier.metavariable.path', input);
 	return macro_identifier_metavariable_path$187(input);
-}
-
-function macro_identifier_metavariable_pattern(
+};
+const macro_identifier_metavariable_pattern = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.pattern'>
-): ReturnType<typeof b.tokenBindingPattern> {
-	currentHandle()?.admitArguments?.('macro.identifier.metavariable.pattern', arguments.length, 1);
+): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseOtherPath('macro.identifier.metavariable.pattern', input);
 	return macro_identifier_metavariable_pattern$187(input);
-}
-
-function macro_identifier_metavariable_pattern_parameter(
+};
+const macro_identifier_metavariable_pattern_parameter = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.pattern.parameter'>
-): ReturnType<typeof b.tokenBindingPattern> {
-	currentHandle()?.admitArguments?.('macro.identifier.metavariable.pattern.parameter', arguments.length, 1);
+): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseOtherPath('macro.identifier.metavariable.pattern.parameter', input);
 	return macro_identifier_metavariable_pattern_parameter$187(input);
-}
-
-function macro_identifier_metavariable_statement(
+};
+const macro_identifier_metavariable_statement = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.statement'>
-): ReturnType<typeof b.tokenBindingPattern> {
-	currentHandle()?.admitArguments?.('macro.identifier.metavariable.statement', arguments.length, 1);
+): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseOtherPath('macro.identifier.metavariable.statement', input);
 	return macro_identifier_metavariable_statement$187(input);
-}
-
-function macro_identifier_metavariable_token_tree(
+};
+const macro_identifier_metavariable_token_tree = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.token_tree'>
-): ReturnType<typeof b.tokenBindingPattern> {
-	currentHandle()?.admitArguments?.('macro.identifier.metavariable.token_tree', arguments.length, 1);
+): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseOtherPath('macro.identifier.metavariable.token_tree', input);
 	return macro_identifier_metavariable_token_tree$187(input);
-}
-
-function macro_identifier_metavariable_type(
+};
+const macro_identifier_metavariable_type = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.type'>
-): ReturnType<typeof b.tokenBindingPattern> {
-	currentHandle()?.admitArguments?.('macro.identifier.metavariable.type', arguments.length, 1);
+): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseOtherPath('macro.identifier.metavariable.type', input);
 	return macro_identifier_metavariable_type$187(input);
-}
-
-function macro_identifier_metavariable_visibility(
+};
+const macro_identifier_metavariable_visibility = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable.visibility'>
-): ReturnType<typeof b.tokenBindingPattern> {
-	currentHandle()?.admitArguments?.('macro.identifier.metavariable.visibility', arguments.length, 1);
+): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseOtherPath('macro.identifier.metavariable.visibility', input);
 	return macro_identifier_metavariable_visibility$187(input);
-}
-
-function pattern_declaration_variable(
+};
+const pattern_declaration_variable = (
 	input: ArmInput<PathInput<RustMap, 'pattern.declaration.variable'>, pattern_declaration_variable$Slots>
-): ReturnType<typeof b.refPattern> | ReturnType<typeof b.mutPattern> | ReturnType<typeof b.capturedPattern> {
-	currentHandle()?.admitArguments?.('pattern.declaration.variable', arguments.length, 1);
+): ReturnType<typeof b.refPattern> | ReturnType<typeof b.mutPattern> | ReturnType<typeof b.capturedPattern> => {
 	refuseOtherPath('pattern.declaration.variable', input);
 	if ((input.$modifiers ?? []).includes('byReference') && input.name !== undefined)
 		return pattern_declaration_variable$324(input);
@@ -211791,38 +211258,30 @@ function pattern_declaration_variable(
 	)
 		return pattern_declaration_variable$322(input);
 	return pattern_declaration_variable$325(input);
-}
-
-function pattern_element_struct_base(input: PathInput<RustMap, 'pattern.element.struct.base'>) {
-	currentHandle()?.admitArguments?.('pattern.element.struct.base', arguments.length, 1);
+};
+const pattern_element_struct_base = (input: PathInput<RustMap, 'pattern.element.struct.base'>) => {
 	refuseOtherPath('pattern.element.struct.base', input, ['..']);
 	return pattern_element_struct_base$321(input);
-}
-
-function pattern_element_struct_field(
+};
+const pattern_element_struct_field = (
 	input: ArmInput<PathInput<RustMap, 'pattern.element.struct.field'>, pattern_element_struct_field$Slots>
-): ReturnType<typeof b.fieldPatternShorthand> | ReturnType<typeof b.fieldPatternNamed> {
-	currentHandle()?.admitArguments?.('pattern.element.struct.field', arguments.length, 1);
+): ReturnType<typeof b.fieldPatternShorthand> | ReturnType<typeof b.fieldPatternNamed> => {
 	refuseOtherPath('pattern.element.struct.field', input);
 	if (input.member !== undefined && input.pattern === undefined) return pattern_element_struct_field$423(input);
 	return pattern_element_struct_field$424(input);
-}
-
-function pattern_expression_binary_logical_or(
+};
+const pattern_expression_binary_logical_or = (
 	input: ArmInput<
 		PathInput<RustMap, 'pattern.expression.binary.logical.or'>,
 		pattern_expression_binary_logical_or$Slots
 	>
-): ReturnType<typeof b.orPatternList> {
-	currentHandle()?.admitArguments?.('pattern.expression.binary.logical.or', arguments.length, 1);
+): ReturnType<typeof b.orPatternList> => {
 	refuseOtherPath('pattern.expression.binary.logical.or', input);
 	return pattern_expression_binary_logical_or$444(input);
-}
-
-function pattern_expression_call_construct(
+};
+const pattern_expression_call_construct = (
 	input: ArmInput<PathInput<RustMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
-): ReturnType<typeof b.structPattern> | ReturnType<typeof b.tupleStructPattern> {
-	currentHandle()?.admitArguments?.('pattern.expression.call.construct', arguments.length, 1);
+): ReturnType<typeof b.structPattern> | ReturnType<typeof b.tupleStructPattern> => {
 	refuseOtherPath('pattern.expression.call.construct', input);
 	if (input.fields !== undefined && input.type !== undefined && input.arguments === undefined)
 		return pattern_expression_call_construct$319(input);
@@ -211832,397 +211291,303 @@ function pattern_expression_call_construct(
 		{ absent: ['arguments'], required: ['fields', 'type'] },
 		{ absent: ['fields'], required: ['arguments', 'type'] }
 	]);
-}
-
-function pattern_expression_call_macro(
+};
+const pattern_expression_call_macro = (
 	input: ArmInput<PathInput<RustMap, 'pattern.expression.call.macro'>, pattern_expression_call_macro$Slots>
-): ReturnType<typeof b.macroPattern> {
-	currentHandle()?.admitArguments?.('pattern.expression.call.macro', arguments.length, 1);
+): ReturnType<typeof b.macroPattern> => {
 	refuseOtherPath('pattern.expression.call.macro', input);
 	return pattern_expression_call_macro$500(input);
-}
-
-function pattern_expression_collection_list(
+};
+const pattern_expression_collection_list = (
 	input: ArmInput<PathInput<RustMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$Slots>
-): ReturnType<typeof b.slicePattern> {
-	currentHandle()?.admitArguments?.('pattern.expression.collection.list', arguments.length, 1);
+): ReturnType<typeof b.slicePattern> => {
 	refuseOtherPath('pattern.expression.collection.list', input);
 	return pattern_expression_collection_list$317(input);
-}
-
-function pattern_expression_collection_tuple(
+};
+const pattern_expression_collection_tuple = (
 	input: ArmInput<PathInput<RustMap, 'pattern.expression.collection.tuple'>, pattern_expression_collection_tuple$Slots>
-): ReturnType<typeof b.tuplePattern> {
-	currentHandle()?.admitArguments?.('pattern.expression.collection.tuple', arguments.length, 1);
+): ReturnType<typeof b.tuplePattern> => {
 	refuseOtherPath('pattern.expression.collection.tuple', input);
 	return pattern_expression_collection_tuple$316(input);
-}
-
-function pattern_expression_instantiation(
+};
+const pattern_expression_instantiation = (
 	input: ArmInput<PathInput<RustMap, 'pattern.expression.instantiation'>, pattern_expression_instantiation$Slots>
-): ReturnType<typeof b.genericPattern> {
-	currentHandle()?.admitArguments?.('pattern.expression.instantiation', arguments.length, 1);
+): ReturnType<typeof b.genericPattern> => {
 	refuseOtherPath('pattern.expression.instantiation', input);
 	return pattern_expression_instantiation$315(input);
-}
-
-function pattern_expression_parenthesized(
+};
+const pattern_expression_parenthesized = (
 	input: ArmInput<PathInput<RustMap, 'pattern.expression.parenthesized'>, pattern_expression_parenthesized$Slots>
-): ReturnType<typeof b.parenthesizedPattern> {
-	currentHandle()?.admitArguments?.('pattern.expression.parenthesized', arguments.length, 1);
+): ReturnType<typeof b.parenthesizedPattern> => {
 	refuseOtherPath('pattern.expression.parenthesized', input);
 	return pattern_expression_parenthesized$441(input);
-}
-
-function pattern_expression_range(
+};
+const pattern_expression_range = (
 	input: ArmInput<PathInput<RustMap, 'pattern.expression.range'>, pattern_expression_range$Slots>
-): ReturnType<typeof b.rangePatternLowerBounded> {
-	currentHandle()?.admitArguments?.('pattern.expression.range', arguments.length, 1);
+): ReturnType<typeof b.rangePatternLowerBounded> => {
 	refuseOtherPath('pattern.expression.range', input);
 	return pattern_expression_range$430(input);
-}
-
-function pattern_expression_range_exclusive(
+};
+const pattern_expression_range_exclusive = (
 	input: ArmInput<PathInput<RustMap, 'pattern.expression.range.exclusive'>, pattern_expression_range_exclusive$Slots>
 ):
 	| ReturnType<typeof b.rangePatternLowerBounded>
 	| ReturnType<typeof b.rangePatternUpperBounded>
-	| ReturnType<typeof b.rangePatternBounded> {
-	currentHandle()?.admitArguments?.('pattern.expression.range.exclusive', arguments.length, 1);
+	| ReturnType<typeof b.rangePatternBounded> => {
 	refuseOtherPath('pattern.expression.range.exclusive', input);
 	if (input.start !== undefined && input.end === undefined) return pattern_expression_range_exclusive$430(input);
 	if (input.end !== undefined && input.start === undefined) return pattern_expression_range_exclusive$428(input);
 	return pattern_expression_range_exclusive$429(input);
-}
-
-function pattern_expression_range_inclusive(
+};
+const pattern_expression_range_inclusive = (
 	input: ArmInput<PathInput<RustMap, 'pattern.expression.range.inclusive'>, pattern_expression_range_inclusive$Slots>
-): ReturnType<typeof b.rangePatternUpperBounded> | ReturnType<typeof b.rangePatternBounded> {
-	currentHandle()?.admitArguments?.('pattern.expression.range.inclusive', arguments.length, 1);
+): ReturnType<typeof b.rangePatternUpperBounded> | ReturnType<typeof b.rangePatternBounded> => {
 	refuseOtherPath('pattern.expression.range.inclusive', input);
 	if (input.end !== undefined && input.start === undefined) return pattern_expression_range_inclusive$428(input);
 	return pattern_expression_range_inclusive$429(input);
-}
-
-function pattern_expression_range_inclusive_legacy(
+};
+const pattern_expression_range_inclusive_legacy = (
 	input: ArmInput<
 		PathInput<RustMap, 'pattern.expression.range.inclusive.legacy'>,
 		pattern_expression_range_inclusive_legacy$Slots
 	>
-): ReturnType<typeof b.rangePatternBounded> {
-	currentHandle()?.admitArguments?.('pattern.expression.range.inclusive.legacy', arguments.length, 1);
+): ReturnType<typeof b.rangePatternBounded> => {
 	refuseOtherPath('pattern.expression.range.inclusive.legacy', input);
 	return pattern_expression_range_inclusive_legacy$429(input);
-}
-
-function pattern_expression_reference(
+};
+const pattern_expression_reference = (
 	input: ArmInput<PathInput<RustMap, 'pattern.expression.reference'>, pattern_expression_reference$Slots>
-): ReturnType<typeof b.referencePattern> {
-	currentHandle()?.admitArguments?.('pattern.expression.reference', arguments.length, 1);
+): ReturnType<typeof b.referencePattern> => {
 	refuseOtherPath('pattern.expression.reference', input);
 	return pattern_expression_reference$326(input);
-}
-
-function pattern_statement_block_const(
+};
+const pattern_statement_block_const = (
 	input: ArmInput<PathInput<RustMap, 'pattern.statement.block.const'>, pattern_statement_block_const$Slots>
-): ReturnType<typeof b.constPattern> {
-	currentHandle()?.admitArguments?.('pattern.statement.block.const', arguments.length, 1);
+): ReturnType<typeof b.constPattern> => {
 	refuseOtherPath('pattern.statement.block.const', input);
 	return pattern_statement_block_const$497(input);
-}
-
-function pattern_wildcard(input: PathInput<RustMap, 'pattern.wildcard'>) {
-	currentHandle()?.admitArguments?.('pattern.wildcard', arguments.length, 1);
+};
+const pattern_wildcard = (input: PathInput<RustMap, 'pattern.wildcard'>) => {
 	refuseOtherPath('pattern.wildcard', input, ['_']);
 	return pattern_wildcard$440(input);
-}
-
-function statement_block(
+};
+const statement_block = (
 	input: ArmInput<PathInput<RustMap, 'statement.block'>, statement_block$Slots>
-): ReturnType<typeof b.block> | ReturnType<typeof b.labeledBlock> {
-	currentHandle()?.admitArguments?.('statement.block', arguments.length, 1);
+): ReturnType<typeof b.block> | ReturnType<typeof b.labeledBlock> => {
 	refuseOtherPath('statement.block', input);
 	if (input.label === undefined) return statement_block$313(input);
 	return statement_block$373(input);
-}
-
-function statement_block_async(
+};
+const statement_block_async = (
 	input: ArmInput<PathInput<RustMap, 'statement.block.async'>, statement_block_async$Slots>
-): ReturnType<typeof b.asyncBlock> {
-	currentHandle()?.admitArguments?.('statement.block.async', arguments.length, 1);
+): ReturnType<typeof b.asyncBlock> => {
 	refuseOtherPath('statement.block.async', input);
 	return statement_block_async$310(input);
-}
-
-function statement_block_const(
+};
+const statement_block_const = (
 	input: ArmInput<PathInput<RustMap, 'statement.block.const'>, statement_block_const$Slots>
-): ReturnType<typeof b.constBlock> {
-	currentHandle()?.admitArguments?.('statement.block.const', arguments.length, 1);
+): ReturnType<typeof b.constBlock> => {
 	refuseOtherPath('statement.block.const', input);
 	return statement_block_const$300(input);
-}
-
-function statement_block_generator(
+};
+const statement_block_generator = (
 	input: ArmInput<PathInput<RustMap, 'statement.block.generator'>, statement_block_generator$Slots>
-): ReturnType<typeof b.genBlock> {
-	currentHandle()?.admitArguments?.('statement.block.generator', arguments.length, 1);
+): ReturnType<typeof b.genBlock> => {
 	refuseOtherPath('statement.block.generator', input);
 	return statement_block_generator$311(input);
-}
-
-function statement_block_try(
+};
+const statement_block_try = (
 	input: ArmInput<PathInput<RustMap, 'statement.block.try'>, statement_block_try$Slots>
-): ReturnType<typeof b.tryBlock> {
-	currentHandle()?.admitArguments?.('statement.block.try', arguments.length, 1);
+): ReturnType<typeof b.tryBlock> => {
 	refuseOtherPath('statement.block.try', input);
 	return statement_block_try$312(input);
-}
-
-function statement_block_unsafe(
+};
+const statement_block_unsafe = (
 	input: ArmInput<PathInput<RustMap, 'statement.block.unsafe'>, statement_block_unsafe$Slots>
-): ReturnType<typeof b.unsafeBlock> {
-	currentHandle()?.admitArguments?.('statement.block.unsafe', arguments.length, 1);
+): ReturnType<typeof b.unsafeBlock> => {
 	refuseOtherPath('statement.block.unsafe', input);
 	return statement_block_unsafe$309(input);
-}
-
-function statement_break(
+};
+const statement_break = (
 	input: ArmInput<PathInput<RustMap, 'statement.break'>, statement_break$Slots>
-): ReturnType<typeof b.breakExpression> {
-	currentHandle()?.admitArguments?.('statement.break', arguments.length, 1);
+): ReturnType<typeof b.breakExpression> => {
 	refuseOtherPath('statement.break', input);
 	return statement_break$304(input);
-}
-
-function statement_continue(input: PathInput<RustMap, 'statement.continue'>): ReturnType<typeof b.continueExpression> {
-	currentHandle()?.admitArguments?.('statement.continue', arguments.length, 1);
+};
+const statement_continue = (
+	input: PathInput<RustMap, 'statement.continue'>
+): ReturnType<typeof b.continueExpression> => {
 	refuseOtherPath('statement.continue', input);
 	return statement_continue$305(input);
-}
-
-function statement_empty(input: PathInput<RustMap, 'statement.empty'>) {
-	currentHandle()?.admitArguments?.('statement.empty', arguments.length, 1);
+};
+const statement_empty = (input: PathInput<RustMap, 'statement.empty'>) => {
 	refuseOtherPath('statement.empty', input, [';']);
 	return statement_empty$181(input);
-}
-
-function statement_if(
+};
+const statement_if = (
 	input: ArmInput<PathInput<RustMap, 'statement.if'>, statement_if$Slots>
-): ReturnType<typeof b.ifExpression> {
-	currentHandle()?.admitArguments?.('statement.if', arguments.length, 1);
+): ReturnType<typeof b.ifExpression> => {
 	refuseOtherPath('statement.if', input);
 	return statement_if$287(input);
-}
-
-function statement_import(
+};
+const statement_import = (
 	input: ArmInput<PathInput<RustMap, 'statement.import'>, statement_import$Slots>
-): ReturnType<typeof b.useDeclaration> {
-	currentHandle()?.admitArguments?.('statement.import', arguments.length, 1);
+): ReturnType<typeof b.useDeclaration> => {
 	refuseOtherPath('statement.import', input);
 	return statement_import$226(input);
-}
-
-function statement_import_private(
+};
+const statement_import_private = (
 	input: ArmInput<PathInput<RustMap, 'statement.import.private'>, statement_import_private$Slots>
-): ReturnType<typeof b.useDeclaration> {
-	currentHandle()?.admitArguments?.('statement.import.private', arguments.length, 1);
+): ReturnType<typeof b.useDeclaration> => {
 	refuseOtherPath('statement.import.private', input);
 	return statement_import_private$226(input);
-}
-
-function statement_import_public(
+};
+const statement_import_public = (
 	input: ArmInput<PathInput<RustMap, 'statement.import.public'>, statement_import_public$Slots>
-): ReturnType<typeof b.useDeclaration> {
-	currentHandle()?.admitArguments?.('statement.import.public', arguments.length, 1);
+): ReturnType<typeof b.useDeclaration> => {
 	refuseOtherPath('statement.import.public', input);
 	return statement_import_public$226(input);
-}
-
-function statement_import_public_internal(
+};
+const statement_import_public_internal = (
 	input: ArmInput<PathInput<RustMap, 'statement.import.public.internal'>, statement_import_public_internal$Slots>
-): ReturnType<typeof b.useDeclaration> {
-	currentHandle()?.admitArguments?.('statement.import.public.internal', arguments.length, 1);
+): ReturnType<typeof b.useDeclaration> => {
 	refuseOtherPath('statement.import.public.internal', input);
 	return statement_import_public_internal$226(input);
-}
-
-function statement_import_public_restricted(
+};
+const statement_import_public_restricted = (
 	input: ArmInput<PathInput<RustMap, 'statement.import.public.restricted'>, statement_import_public_restricted$Slots>
-): ReturnType<typeof b.useDeclaration> {
-	currentHandle()?.admitArguments?.('statement.import.public.restricted', arguments.length, 1);
+): ReturnType<typeof b.useDeclaration> => {
 	refuseOtherPath('statement.import.public.restricted', input);
 	return statement_import_public_restricted$226(input);
-}
-
-function statement_loop(
+};
+const statement_loop = (
 	input: ArmInput<PathInput<RustMap, 'statement.loop'>, statement_loop$Slots>
-): ReturnType<typeof b.loopExpression> {
-	currentHandle()?.admitArguments?.('statement.loop', arguments.length, 1);
+): ReturnType<typeof b.loopExpression> => {
 	refuseOtherPath('statement.loop', input);
 	return statement_loop$298(input);
-}
-
-function statement_loop_for_each(
+};
+const statement_loop_for_each = (
 	input: ArmInput<PathInput<RustMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
-): ReturnType<typeof b.forExpression> {
-	currentHandle()?.admitArguments?.('statement.loop.for_each', arguments.length, 1);
+): ReturnType<typeof b.forExpression> => {
 	refuseOtherPath('statement.loop.for_each', input);
 	return statement_loop_for_each$299(input);
-}
-
-function statement_loop_while(
+};
+const statement_loop_while = (
 	input: ArmInput<PathInput<RustMap, 'statement.loop.while'>, statement_loop_while$Slots>
-): ReturnType<typeof b.whileExpression> {
-	currentHandle()?.admitArguments?.('statement.loop.while', arguments.length, 1);
+): ReturnType<typeof b.whileExpression> => {
 	refuseOtherPath('statement.loop.while', input);
 	return statement_loop_while$297(input);
-}
-
-function statement_match(
+};
+const statement_match = (
 	input: ArmInput<PathInput<RustMap, 'statement.match'>, statement_match$Slots>
-): ReturnType<typeof b.matchExpression> {
-	currentHandle()?.admitArguments?.('statement.match', arguments.length, 1);
+): ReturnType<typeof b.matchExpression> => {
 	refuseOtherPath('statement.match', input);
 	return statement_match$292(input);
-}
-
-function statement_return(
+};
+const statement_return = (
 	input: ArmInput<PathInput<RustMap, 'statement.return'>, statement_return$Slots>
-): ReturnType<typeof b.returnExpression> {
-	currentHandle()?.admitArguments?.('statement.return', arguments.length, 1);
+): ReturnType<typeof b.returnExpression> => {
 	refuseOtherPath('statement.return', input);
 	return statement_return$274(input);
-}
-
-function type_abstract(
+};
+const type_abstract = (
 	input: ArmInput<PathInput<RustMap, 'type.abstract'>, type_abstract$Slots>
-): ReturnType<typeof b.abstractType> {
-	currentHandle()?.admitArguments?.('type.abstract', arguments.length, 1);
+): ReturnType<typeof b.abstractType> => {
 	refuseOtherPath('type.abstract', input);
 	return type_abstract$255(input);
-}
-
-function type_dynamic(
+};
+const type_dynamic = (
 	input: ArmInput<PathInput<RustMap, 'type.dynamic'>, type_dynamic$Slots>
-): ReturnType<typeof b.dynamicType> {
-	currentHandle()?.admitArguments?.('type.dynamic', arguments.length, 1);
+): ReturnType<typeof b.dynamicType> => {
 	refuseOtherPath('type.dynamic', input);
 	return type_dynamic$256(input);
-}
-
-function type_dynamic_bare(
+};
+const type_dynamic_bare = (
 	input: ArmInput<PathInput<RustMap, 'type.dynamic.bare'>, type_dynamic_bare$Slots>
-): ReturnType<typeof b.boundedType> {
-	currentHandle()?.admitArguments?.('type.dynamic.bare', arguments.length, 1);
+): ReturnType<typeof b.boundedType> => {
 	refuseOtherPath('type.dynamic.bare', input);
 	return type_dynamic_bare$248(input);
-}
-
-function type_expression_call_macro(
+};
+const type_expression_call_macro = (
 	input: ArmInput<PathInput<RustMap, 'type.expression.call.macro'>, type_expression_call_macro$Slots>
-): ReturnType<typeof b.macroType> {
-	currentHandle()?.admitArguments?.('type.expression.call.macro', arguments.length, 1);
+): ReturnType<typeof b.macroType> => {
 	refuseOtherPath('type.expression.call.macro', input);
 	return type_expression_call_macro$501(input);
-}
-
-function type_expression_collection_list(
+};
+const type_expression_collection_list = (
 	input: ArmInput<PathInput<RustMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
-): ReturnType<typeof b.sliceType> {
-	currentHandle()?.admitArguments?.('type.expression.collection.list', arguments.length, 1);
+): ReturnType<typeof b.sliceType> => {
 	refuseOtherPath('type.expression.collection.list', input);
 	return type_expression_collection_list$367(input);
-}
-
-function type_expression_collection_list_sized(
+};
+const type_expression_collection_list_sized = (
 	input: ArmInput<
 		PathInput<RustMap, 'type.expression.collection.list.sized'>,
 		type_expression_collection_list_sized$Slots
 	>
-): ReturnType<typeof b.arrayType> {
-	currentHandle()?.admitArguments?.('type.expression.collection.list.sized', arguments.length, 1);
+): ReturnType<typeof b.arrayType> => {
 	refuseOtherPath('type.expression.collection.list.sized', input);
 	return type_expression_collection_list_sized$241(input);
-}
-
-function type_expression_collection_tuple(
+};
+const type_expression_collection_tuple = (
 	input: ArmInput<PathInput<RustMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
-): ReturnType<typeof b.tupleType> {
-	currentHandle()?.admitArguments?.('type.expression.collection.tuple', arguments.length, 1);
+): ReturnType<typeof b.tupleType> => {
 	refuseOtherPath('type.expression.collection.tuple', input);
 	return type_expression_collection_tuple$243(input);
-}
-
-function type_expression_function(
+};
+const type_expression_function = (
 	input: ArmInput<PathInput<RustMap, 'type.expression.function'>, type_expression_function$Slots>
-): ReturnType<typeof b.functionTypeTrait> | ReturnType<typeof b.functionTypePointer> {
-	currentHandle()?.admitArguments?.('type.expression.function', arguments.length, 1);
+): ReturnType<typeof b.functionTypeTrait> | ReturnType<typeof b.functionTypePointer> => {
 	refuseOtherPath('type.expression.function', input);
 	if (input.trait !== undefined && input.typeParameters === undefined) return type_expression_function$392(input);
 	return type_expression_function$393(input);
-}
-
-function type_expression_function_extern(
+};
+const type_expression_function_extern = (
 	input: ArmInput<PathInput<RustMap, 'type.expression.function.extern'>, type_expression_function_extern$Slots>
-): ReturnType<typeof b.functionTypePointer> {
-	currentHandle()?.admitArguments?.('type.expression.function.extern', arguments.length, 1);
+): ReturnType<typeof b.functionTypePointer> => {
 	refuseOtherPath('type.expression.function.extern', input);
 	return type_expression_function_extern$393(input);
-}
-
-function type_expression_instantiation(
+};
+const type_expression_instantiation = (
 	input: ArmInput<PathInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
-): ReturnType<typeof b.genericType> {
-	currentHandle()?.admitArguments?.('type.expression.instantiation', arguments.length, 1);
+): ReturnType<typeof b.genericType> => {
 	refuseOtherPath('type.expression.instantiation', input);
 	return type_expression_instantiation$246(input);
-}
-
-function type_expression_instantiation_turbofish(
+};
+const type_expression_instantiation_turbofish = (
 	input: ArmInput<
 		PathInput<RustMap, 'type.expression.instantiation.turbofish'>,
 		type_expression_instantiation_turbofish$Slots
 	>
-): ReturnType<typeof b.genericTypeWithTurbofish> {
-	currentHandle()?.admitArguments?.('type.expression.instantiation.turbofish', arguments.length, 1);
+): ReturnType<typeof b.genericTypeWithTurbofish> => {
 	refuseOtherPath('type.expression.instantiation.turbofish', input);
 	return type_expression_instantiation_turbofish$247(input);
-}
-
-function type_expression_member(
+};
+const type_expression_member = (
 	input: ArmInput<PathInput<RustMap, 'type.expression.member'>, type_expression_member$Slots>
-): ReturnType<typeof b.bracketedType> {
-	currentHandle()?.admitArguments?.('type.expression.member', arguments.length, 1);
+): ReturnType<typeof b.bracketedType> => {
 	refuseOtherPath('type.expression.member', input);
 	return type_expression_member$239(input);
-}
-
-function type_expression_reference(
+};
+const type_expression_reference = (
 	input: ArmInput<PathInput<RustMap, 'type.expression.reference'>, type_expression_reference$Slots>
-): ReturnType<typeof b.referenceType> {
-	currentHandle()?.admitArguments?.('type.expression.reference', arguments.length, 1);
+): ReturnType<typeof b.referenceType> => {
 	refuseOtherPath('type.expression.reference', input);
 	return type_expression_reference$252(input);
-}
-
-function type_expression_reference_raw(
+};
+const type_expression_reference_raw = (
 	input: ArmInput<PathInput<RustMap, 'type.expression.reference.raw'>, type_expression_reference_raw$Slots>
-): ReturnType<typeof b.pointerTypeMutable> | ReturnType<typeof b.pointerTypeImmutable> {
-	currentHandle()?.admitArguments?.('type.expression.reference.raw', arguments.length, 1);
+): ReturnType<typeof b.pointerTypeMutable> | ReturnType<typeof b.pointerTypeImmutable> => {
 	refuseOtherPath('type.expression.reference.raw', input);
 	if ((input.$modifiers ?? []).includes('writable') && input.type !== undefined)
 		return type_expression_reference_raw$399(input);
 	return type_expression_reference_raw$398(input);
-}
-
-function type_expression_unit(input: PathInput<RustMap, 'type.expression.unit'>) {
-	currentHandle()?.admitArguments?.('type.expression.unit', arguments.length, 1);
+};
+const type_expression_unit = (input: PathInput<RustMap, 'type.expression.unit'>) => {
 	refuseOtherPath('type.expression.unit', input, ['()']);
 	return type_expression_unit$244(input);
-}
-
-function type_primitive(input: PathInput<RustMap, 'type.primitive'>) {
-	currentHandle()?.admitArguments?.('type.primitive', arguments.length, 1);
+};
+const type_primitive = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseOtherPath('type.primitive', input, [
 		'!',
 		'bool',
@@ -212261,94 +211626,68 @@ function type_primitive(input: PathInput<RustMap, 'type.primitive'>) {
 	if (input === 'str') return type_primitive$76(input);
 	if (input === 'char') return type_primitive$77(input);
 	throw noFormBuildsError('rust', 'type.primitive', input, []);
-}
-
-function type_primitive_boolean(input: PathInput<RustMap, 'type.primitive.boolean'>) {
-	currentHandle()?.admitArguments?.('type.primitive.boolean', arguments.length, 1);
+};
+const type_primitive_boolean = (input: PathInput<RustMap, 'type.primitive.boolean'>) => {
 	refuseOtherPath('type.primitive.boolean', input, ['bool']);
 	return type_primitive_boolean$75(input);
-}
-
-function type_primitive_character(input: PathInput<RustMap, 'type.primitive.character'>) {
-	currentHandle()?.admitArguments?.('type.primitive.character', arguments.length, 1);
+};
+const type_primitive_character = (input: PathInput<RustMap, 'type.primitive.character'>) => {
 	refuseOtherPath('type.primitive.character', input, ['char']);
 	return type_primitive_character$77(input);
-}
-
-function type_primitive_floating_float32(input: PathInput<RustMap, 'type.primitive.floating.float32'>) {
-	currentHandle()?.admitArguments?.('type.primitive.floating.float32', arguments.length, 1);
+};
+const type_primitive_floating_float32 = (input: PathInput<RustMap, 'type.primitive.floating.float32'>) => {
 	refuseOtherPath('type.primitive.floating.float32', input, ['f32']);
 	return type_primitive_floating_float32$73(input);
-}
-
-function type_primitive_floating_float64(input: PathInput<RustMap, 'type.primitive.floating.float64'>) {
-	currentHandle()?.admitArguments?.('type.primitive.floating.float64', arguments.length, 1);
+};
+const type_primitive_floating_float64 = (input: PathInput<RustMap, 'type.primitive.floating.float64'>) => {
 	refuseOtherPath('type.primitive.floating.float64', input, ['f64']);
 	return type_primitive_floating_float64$74(input);
-}
-
-function type_primitive_integral_int128(input: PathInput<RustMap, 'type.primitive.integral.int128'>) {
-	currentHandle()?.admitArguments?.('type.primitive.integral.int128', arguments.length, 1);
+};
+const type_primitive_integral_int128 = (input: PathInput<RustMap, 'type.primitive.integral.int128'>) => {
 	refuseOtherPath('type.primitive.integral.int128', input, ['i128', 'u128']);
 	if (input === 'u128') return type_primitive_integral_int128$69(input);
 	if (input === 'i128') return type_primitive_integral_int128$70(input);
 	throw noFormBuildsError('rust', 'type.primitive.integral.int128', input, []);
-}
-
-function type_primitive_integral_int16(input: PathInput<RustMap, 'type.primitive.integral.int16'>) {
-	currentHandle()?.admitArguments?.('type.primitive.integral.int16', arguments.length, 1);
+};
+const type_primitive_integral_int16 = (input: PathInput<RustMap, 'type.primitive.integral.int16'>) => {
 	refuseOtherPath('type.primitive.integral.int16', input, ['i16', 'u16']);
 	if (input === 'u16') return type_primitive_integral_int16$63(input);
 	if (input === 'i16') return type_primitive_integral_int16$64(input);
 	throw noFormBuildsError('rust', 'type.primitive.integral.int16', input, []);
-}
-
-function type_primitive_integral_int32(input: PathInput<RustMap, 'type.primitive.integral.int32'>) {
-	currentHandle()?.admitArguments?.('type.primitive.integral.int32', arguments.length, 1);
+};
+const type_primitive_integral_int32 = (input: PathInput<RustMap, 'type.primitive.integral.int32'>) => {
 	refuseOtherPath('type.primitive.integral.int32', input, ['i32', 'u32']);
 	if (input === 'u32') return type_primitive_integral_int32$65(input);
 	if (input === 'i32') return type_primitive_integral_int32$66(input);
 	throw noFormBuildsError('rust', 'type.primitive.integral.int32', input, []);
-}
-
-function type_primitive_integral_int64(input: PathInput<RustMap, 'type.primitive.integral.int64'>) {
-	currentHandle()?.admitArguments?.('type.primitive.integral.int64', arguments.length, 1);
+};
+const type_primitive_integral_int64 = (input: PathInput<RustMap, 'type.primitive.integral.int64'>) => {
 	refuseOtherPath('type.primitive.integral.int64', input, ['i64', 'u64']);
 	if (input === 'u64') return type_primitive_integral_int64$67(input);
 	if (input === 'i64') return type_primitive_integral_int64$68(input);
 	throw noFormBuildsError('rust', 'type.primitive.integral.int64', input, []);
-}
-
-function type_primitive_integral_int8(input: PathInput<RustMap, 'type.primitive.integral.int8'>) {
-	currentHandle()?.admitArguments?.('type.primitive.integral.int8', arguments.length, 1);
+};
+const type_primitive_integral_int8 = (input: PathInput<RustMap, 'type.primitive.integral.int8'>) => {
 	refuseOtherPath('type.primitive.integral.int8', input, ['i8', 'u8']);
 	if (input === 'u8') return type_primitive_integral_int8$61(input);
 	if (input === 'i8') return type_primitive_integral_int8$62(input);
 	throw noFormBuildsError('rust', 'type.primitive.integral.int8', input, []);
-}
-
-function type_primitive_integral_size(input: PathInput<RustMap, 'type.primitive.integral.size'>) {
-	currentHandle()?.admitArguments?.('type.primitive.integral.size', arguments.length, 1);
+};
+const type_primitive_integral_size = (input: PathInput<RustMap, 'type.primitive.integral.size'>) => {
 	refuseOtherPath('type.primitive.integral.size', input, ['isize', 'usize']);
 	if (input === 'isize') return type_primitive_integral_size$71(input);
 	if (input === 'usize') return type_primitive_integral_size$72(input);
 	throw noFormBuildsError('rust', 'type.primitive.integral.size', input, []);
-}
-
-function type_primitive_never(input: PathInput<RustMap, 'type.primitive.never'>) {
-	currentHandle()?.admitArguments?.('type.primitive.never', arguments.length, 1);
+};
+const type_primitive_never = (input: PathInput<RustMap, 'type.primitive.never'>) => {
 	refuseOtherPath('type.primitive.never', input, ['!']);
 	return type_primitive_never$254(input);
-}
-
-function type_primitive_string(input: PathInput<RustMap, 'type.primitive.string'>) {
-	currentHandle()?.admitArguments?.('type.primitive.string', arguments.length, 1);
+};
+const type_primitive_string = (input: PathInput<RustMap, 'type.primitive.string'>) => {
 	refuseOtherPath('type.primitive.string', input, ['str']);
 	return type_primitive_string$76(input);
-}
-
-function literal_number(input: PathInput<RustMap, 'literal.number'>) {
-	currentHandle()?.admitArguments?.('literal.number', arguments.length, 1);
+};
+const literal_number = (input: PathInput<RustMap, 'literal.number'>) => {
 	refuseOtherPath('literal.number', input);
 	refuseUnheld('literal.number', input, ['$value']);
 	if (typeof input.$value === 'bigint' || Number.isSafeInteger(input.$value))
@@ -212356,8 +211695,7 @@ function literal_number(input: PathInput<RustMap, 'literal.number'>) {
 	if (typeof input.$value === 'number')
 		return literal_number_float({ $path: 'literal.number.float', $value: input.$value });
 	throw noFormBuildsError('rust', 'literal.number', input, []);
-}
-
+};
 export const portableBuild = {
 	attribute: attribute,
 	clause: {

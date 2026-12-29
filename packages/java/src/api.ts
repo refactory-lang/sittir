@@ -45,10 +45,6 @@ export interface JavaAPI extends LanguageAPI {
 	};
 }
 
-/**
- * The hooks `createEngine` loads this language by. A builder taken from `namespaces` directly runs outside an engine,
- * so nothing it is given is checked at run time.
- */
 export const hooks: LanguageHooks<JavaAPI> = Object.freeze<LanguageHooks<JavaAPI>>({
 	name: 'java',
 	renderModuleHash: RENDER_MODULE_HASH,

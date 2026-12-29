@@ -823,15 +823,9 @@ export const expressionStatement$labeledBlock =
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
-export const rawStringLiteral$flatten$rawStringLiteralStart = <
-	PF extends (config: never) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) =>
-	function (config?: unknown, options?: unknown): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raw_string_literal', arguments.length, 1);
+export const rawStringLiteral$flatten$rawStringLiteralStart =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (
 			isNodeValue(config) ||
 			((typeof config !== 'object' || Array.isArray(config)) &&
@@ -850,15 +844,9 @@ export const rawStringLiteral$flatten$rawStringLiteralStart = <
 		return _fwd<ReturnType<PF>>(parent, { ...rest, rawStringLiteralStart: _c(child)(inner['prefix']) }, options);
 	};
 
-export const rawStringLiteral$flatten$rawStringLiteralEnd = <
-	PF extends (config: never) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) =>
-	function (config?: unknown, options?: unknown): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raw_string_literal', arguments.length, 1);
+export const rawStringLiteral$flatten$rawStringLiteralEnd =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (
 			isNodeValue(config) ||
 			((typeof config !== 'object' || Array.isArray(config)) &&
@@ -881,22 +869,19 @@ export const attributeInput$branch =
 	(...args: readonly unknown[]): R =>
 		_s<R>(parent)(...args);
 
-export const attribute$input = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
-	parent: PF,
-	child: CF
-) =>
-	function (
+export const attribute$input =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
 		config: OmitEach<ArgsOf<PF>[0], 'input'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
-	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('attribute', arguments.length, 1);
+	): ReturnType<PF> => {
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'value' || key === 'arguments') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, input: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, input: _c(child)(inner) } as never, options as never);
 	};
 
 export const enumVariantListElements$items = <
@@ -977,36 +962,18 @@ export const orderedFieldDeclarationList$items = <
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
 
-export const implItem$positiveClause = <
-	PF extends (config: never) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) =>
-	function (
-		config: OmitEach<ArgsOf<PF>[0], 'trait'> & { trait: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('impl_item', arguments.length, 1);
+export const implItem$positiveClause =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'trait'> & { trait: ArgsOf<CF>[0] }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { trait: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, trait: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, trait: _c(child)(seated) } as never, options as never);
 	};
 
-export const implItem$negativeClause = <
-	PF extends (config: never) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) =>
-	function (
-		config: OmitEach<ArgsOf<PF>[0], 'trait'> & { trait: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('impl_item', arguments.length, 1);
+export const implItem$negativeClause =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'trait'> & { trait: ArgsOf<CF>[0] }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { trait: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, trait: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, trait: _c(child)(seated) } as never, options as never);
 	};
 
 export const typeParametersElements$items = <
@@ -1033,46 +1000,27 @@ export const typeParameters$items = <
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
 
-export const useWildcard$flatten$useWildcardGroup = <
-	PF extends (value: never) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) =>
-	function (config?: unknown, options?: unknown): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('use_wildcard', arguments.length, 2);
-		return config === undefined || _built(config) || 'useWildcardGroup' in Object(config)
+export const useWildcard$flatten$useWildcardGroup =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config?: unknown, options?: unknown): ReturnType<PF> =>
+		config === undefined || _built(config) || 'useWildcardGroup' in Object(config)
 			? _fwd<ReturnType<PF>>(parent, config, options)
 			: _fwd<ReturnType<PF>>(parent, _c(child)(config), options);
-	};
 
-export const visibilityModifierPublicScopePath$self = <PF extends (value: never) => unknown>(
-	parent: PF,
-	value: ArgsOf<PF>[0]
-) =>
-	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('visibility_modifier_public_scope_path', arguments.length, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
-	};
+export const visibilityModifierPublicScopePath$self =
+	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
+	(options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(value as never, options as never);
 
-export const visibilityModifierPublicScopePath$super = <PF extends (value: never) => unknown>(
-	parent: PF,
-	value: ArgsOf<PF>[0]
-) =>
-	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('visibility_modifier_public_scope_path', arguments.length, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
-	};
+export const visibilityModifierPublicScopePath$super =
+	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
+	(options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(value as never, options as never);
 
-export const visibilityModifierPublicScopePath$crate = <PF extends (value: never) => unknown>(
-	parent: PF,
-	value: ArgsOf<PF>[0]
-) =>
-	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('visibility_modifier_public_scope_path', arguments.length, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
-	};
+export const visibilityModifierPublicScopePath$crate =
+	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
+	(options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(value as never, options as never);
 
 export const visibilityModifierPublicScopePath$identifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
@@ -1084,32 +1032,20 @@ export const visibilityModifierPublicScopePath$scopedIdentifier =
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
-export const visibilityModifierPublicScope$self = <PF extends (value: never) => unknown>(
-	parent: PF,
-	value: ArgsOf<PF>[0]
-) =>
-	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('visibility_modifier_public_scope', arguments.length, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
-	};
+export const visibilityModifierPublicScope$self =
+	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
+	(options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(value as never, options as never);
 
-export const visibilityModifierPublicScope$super = <PF extends (value: never) => unknown>(
-	parent: PF,
-	value: ArgsOf<PF>[0]
-) =>
-	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('visibility_modifier_public_scope', arguments.length, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
-	};
+export const visibilityModifierPublicScope$super =
+	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
+	(options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(value as never, options as never);
 
-export const visibilityModifierPublicScope$crate = <PF extends (value: never) => unknown>(
-	parent: PF,
-	value: ArgsOf<PF>[0]
-) =>
-	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('visibility_modifier_public_scope', arguments.length, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
-	};
+export const visibilityModifierPublicScope$crate =
+	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
+	(options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(value as never, options as never);
 
 export const visibilityModifierPublicScope$path =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
@@ -1191,11 +1127,10 @@ export const visibilityModifierPublic$scope$path$scopedIdentifier =
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
-export const visibilityModifier$crate = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
-	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('visibility_modifier', arguments.length, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
-	};
+export const visibilityModifier$crate =
+	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
+	(options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(value as never, options as never);
 
 export const visibilityModifier$public =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
@@ -1363,15 +1298,9 @@ export const arguments_$items = <PF extends (...args: never[]) => unknown, CF ex
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
 
-export const lastMatchArm$flatten$match = <
-	PF extends (config: never) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) =>
-	function (config?: unknown, options?: unknown): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('last_match_arm', arguments.length, 2);
+export const lastMatchArm$flatten$match =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (typeof config !== 'object' || Array.isArray(config) || isNodeValue(config))
 			return _fwd<ReturnType<PF>>(parent, config, options);
 		const rest: Record<string, unknown> = {};
@@ -1393,8 +1322,7 @@ export const tupleStructPattern$arguments = <
 	parent: PF,
 	child: CF
 ) => {
-	return function (config?: unknown, options?: unknown): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('tuple_struct_pattern', arguments.length, 1);
+	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['arguments'];
 		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
@@ -1406,8 +1334,7 @@ export const structPattern$fields = <PF extends (config: never) => unknown, CF e
 	parent: PF,
 	child: CF
 ) => {
-	return function (config?: unknown, options?: unknown): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('struct_pattern', arguments.length, 1);
+	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['fields'];
 		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
@@ -1462,95 +1389,76 @@ export const parametersElements$items = <
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
 
-export const rangeExpressionBounded$exclusive = <PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
-	parent: PF,
-	kind: number,
-	pins: Readonly<Record<string, unknown>>
-) =>
-	function (config: unknown, options?: OptionsArg<PF>): R {
-		currentHandle()?.admitArguments?.('range_expression_bounded', arguments.length, 1);
-		return _fwd<R>(parent, { ...formConfig(config, kind, pins), operator: pins.operator }, options);
-	};
+export const rangeExpressionBounded$exclusive =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>
+	) =>
+	(config: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 
-export const rangeExpressionBounded$inclusive = <PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
-	parent: PF,
-	kind: number,
-	pins: Readonly<Record<string, unknown>>
-) =>
-	function (config: unknown, options?: OptionsArg<PF>): R {
-		currentHandle()?.admitArguments?.('range_expression_bounded', arguments.length, 1);
-		return _fwd<R>(parent, { ...formConfig(config, kind, pins), operator: pins.operator }, options);
-	};
+export const rangeExpressionBounded$inclusive =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>
+	) =>
+	(config: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 
-export const rangeExpressionBounded$legacy = <PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
-	parent: PF,
-	kind: number,
-	pins: Readonly<Record<string, unknown>>
-) =>
-	function (config: unknown, options?: OptionsArg<PF>): R {
-		currentHandle()?.admitArguments?.('range_expression_bounded', arguments.length, 1);
-		return _fwd<R>(parent, { ...formConfig(config, kind, pins), operator: pins.operator }, options);
-	};
+export const rangeExpressionBounded$legacy =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>
+	) =>
+	(config: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 
-export const rangeExpressionUpperBounded$$default = <PF extends (...args: never[]) => unknown>(
-	parent: PF,
-	kind: number,
-	pins: Readonly<Record<string, unknown>>
-) =>
-	function (value: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('range_expression_upper_bounded', arguments.length, 1);
-		return _fwd<ReturnType<PF>>(
-			parent,
+export const rangeExpressionUpperBounded$$default =
+	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
 			isFormConfig(value, 'end', kind, pins, (key) => key === 'operator') || isNodeOfKind(value, kind)
 				? value
 				: { end: value },
 			options
 		);
-	};
 
-export const rangeExpressionUpperBounded$exclusive = <PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
-	parent: PF,
-	kind: number,
-	pins: Readonly<Record<string, unknown>>,
-	loose: boolean
-) =>
-	function (value: unknown, options?: OptionsArg<PF>): R {
-		currentHandle()?.admitArguments?.('range_expression_upper_bounded', arguments.length, 1);
-		return _fwd<R>(
-			parent,
+export const rangeExpressionUpperBounded$exclusive =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)(
 			loose && isFormConfig(value, 'end', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { end: value, operator: pins.operator },
 			options
 		);
-	};
 
-export const rangeExpressionUpperBounded$inclusive = <PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
-	parent: PF,
-	kind: number,
-	pins: Readonly<Record<string, unknown>>,
-	loose: boolean
-) =>
-	function (value: unknown, options?: OptionsArg<PF>): R {
-		currentHandle()?.admitArguments?.('range_expression_upper_bounded', arguments.length, 1);
-		return _fwd<R>(
-			parent,
+export const rangeExpressionUpperBounded$inclusive =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)(
 			loose && isFormConfig(value, 'end', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { end: value, operator: pins.operator },
 			options
 		);
-	};
 
-export const matchArmExpression$flatten$match = <
-	PF extends (config: never) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) =>
-	function (config?: unknown, options?: unknown): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('match_arm_expression', arguments.length, 1);
+export const matchArmExpression$flatten$match =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (typeof config !== 'object' || Array.isArray(config) || isNodeValue(config))
 			return _fwd<ReturnType<PF>>(parent, config, options);
 		const rest: Record<string, unknown> = {};
@@ -1565,15 +1473,9 @@ export const matchArmExpression$flatten$match = <
 		return _fwd<ReturnType<PF>>(parent, seated ? { ...rest, match: _c(child)(inner) } : rest, options);
 	};
 
-export const matchArmBlock$flatten$match = <
-	PF extends (config: never) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) =>
-	function (config?: unknown, options?: unknown): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('match_arm_block', arguments.length, 1);
+export const matchArmBlock$flatten$match =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (typeof config !== 'object' || Array.isArray(config) || isNodeValue(config))
 			return _fwd<ReturnType<PF>>(parent, config, options);
 		const rest: Record<string, unknown> = {};
@@ -1595,8 +1497,7 @@ export const macroDefinitionParen$macroRules = <
 	parent: PF,
 	child: CF
 ) => {
-	return function (config?: unknown, options?: unknown): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('macro_definition_paren', arguments.length, 1);
+	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['macroRules'];
 		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
@@ -1611,8 +1512,7 @@ export const macroDefinitionBracket$macroRules = <
 	parent: PF,
 	child: CF
 ) => {
-	return function (config?: unknown, options?: unknown): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('macro_definition_bracket', arguments.length, 1);
+	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['macroRules'];
 		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
@@ -1627,8 +1527,7 @@ export const macroDefinitionBrace$macroRules = <
 	parent: PF,
 	child: CF
 ) => {
-	return function (config?: unknown, options?: unknown): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('macro_definition_brace', arguments.length, 1);
+	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['macroRules'];
 		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
@@ -1636,85 +1535,72 @@ export const macroDefinitionBrace$macroRules = <
 	};
 };
 
-export const rangePatternUpperBounded$$default = <PF extends (...args: never[]) => unknown>(
-	parent: PF,
-	kind: number,
-	pins: Readonly<Record<string, unknown>>
-) =>
-	function (value: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('range_pattern_upper_bounded', arguments.length, 1);
-		return _fwd<ReturnType<PF>>(
-			parent,
+export const rangePatternUpperBounded$$default =
+	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
 			isFormConfig(value, 'end', kind, pins, (key) => key === 'operator') || isNodeOfKind(value, kind)
 				? value
 				: { end: value },
 			options
 		);
-	};
 
-export const rangePatternUpperBounded$exclusive = <PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
-	parent: PF,
-	kind: number,
-	pins: Readonly<Record<string, unknown>>,
-	loose: boolean
-) =>
-	function (value: unknown, options?: OptionsArg<PF>): R {
-		currentHandle()?.admitArguments?.('range_pattern_upper_bounded', arguments.length, 1);
-		return _fwd<R>(
-			parent,
+export const rangePatternUpperBounded$exclusive =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)(
 			loose && isFormConfig(value, 'end', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { end: value, operator: pins.operator },
 			options
 		);
-	};
 
-export const rangePatternUpperBounded$inclusive = <PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
-	parent: PF,
-	kind: number,
-	pins: Readonly<Record<string, unknown>>,
-	loose: boolean
-) =>
-	function (value: unknown, options?: OptionsArg<PF>): R {
-		currentHandle()?.admitArguments?.('range_pattern_upper_bounded', arguments.length, 1);
-		return _fwd<R>(
-			parent,
+export const rangePatternUpperBounded$inclusive =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)(
 			loose && isFormConfig(value, 'end', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { end: value, operator: pins.operator },
 			options
 		);
-	};
 
-export const rangePatternBounded$exclusive = <PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
-	parent: PF,
-	kind: number,
-	pins: Readonly<Record<string, unknown>>
-) =>
-	function (config: unknown, options?: OptionsArg<PF>): R {
-		currentHandle()?.admitArguments?.('range_pattern_bounded', arguments.length, 1);
-		return _fwd<R>(parent, { ...formConfig(config, kind, pins), operator: pins.operator }, options);
-	};
+export const rangePatternBounded$exclusive =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>
+	) =>
+	(config: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 
-export const rangePatternBounded$inclusive = <PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
-	parent: PF,
-	kind: number,
-	pins: Readonly<Record<string, unknown>>
-) =>
-	function (config: unknown, options?: OptionsArg<PF>): R {
-		currentHandle()?.admitArguments?.('range_pattern_bounded', arguments.length, 1);
-		return _fwd<R>(parent, { ...formConfig(config, kind, pins), operator: pins.operator }, options);
-	};
+export const rangePatternBounded$inclusive =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>
+	) =>
+	(config: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 
-export const rangePatternBounded$legacy = <PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
-	parent: PF,
-	kind: number,
-	pins: Readonly<Record<string, unknown>>
-) =>
-	function (config: unknown, options?: OptionsArg<PF>): R {
-		currentHandle()?.admitArguments?.('range_pattern_bounded', arguments.length, 1);
-		return _fwd<R>(parent, { ...formConfig(config, kind, pins), operator: pins.operator }, options);
-	};
+export const rangePatternBounded$legacy =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>
+	) =>
+	(config: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 
 export const parametersElementsReceiverGroup$items = <
 	PF extends (...args: never[]) => unknown,
@@ -1728,15 +1614,9 @@ export const parametersElementsReceiverGroup$items = <
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
 
-export const parametersElementsReceiver$flatten$receiver = <
-	PF extends (config: never) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) =>
-	function (config?: unknown, options?: unknown): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('parameters_elements_receiver', arguments.length, 1);
+export const parametersElementsReceiver$flatten$receiver =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (typeof config !== 'object' || Array.isArray(config) || isNodeValue(config))
 			return _fwd<ReturnType<PF>>(parent, config, options);
 		const rest: Record<string, unknown> = {};
@@ -1758,8 +1638,7 @@ export const parametersElementsReceiver$parametersElementsReceiverGroup = <
 	parent: PF,
 	child: CF
 ) => {
-	return function (config?: unknown, options?: unknown): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('parameters_elements_receiver', arguments.length, 1);
+	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['parametersElementsReceiverGroup'];
 		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
@@ -1801,32 +1680,25 @@ export const nonSpecialToken$identifier =
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
-export const nonSpecialToken$mutableSpecifier = <PF extends (value: never) => unknown>(
-	parent: PF,
-	value: ArgsOf<PF>[0]
-) =>
-	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('non_special_token', arguments.length, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
-	};
+export const nonSpecialToken$mutableSpecifier =
+	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
+	(options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(value as never, options as never);
 
-export const nonSpecialToken$self = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
-	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('non_special_token', arguments.length, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
-	};
+export const nonSpecialToken$self =
+	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
+	(options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(value as never, options as never);
 
-export const nonSpecialToken$super = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
-	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('non_special_token', arguments.length, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
-	};
+export const nonSpecialToken$super =
+	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
+	(options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(value as never, options as never);
 
-export const nonSpecialToken$crate = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
-	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('non_special_token', arguments.length, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
-	};
+export const nonSpecialToken$crate =
+	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
+	(options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(value as never, options as never);
 
 export const nonSpecialToken$char$escaped =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>

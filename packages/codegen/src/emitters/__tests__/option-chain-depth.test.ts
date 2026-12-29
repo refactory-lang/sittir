@@ -211,8 +211,7 @@ describe('a forwarder whose option bag is one hop away is supported', () => {
 		};
 		const source = `${emittedFunction(factories, 'buildOuter')}\nreturn buildOuter;`;
 		const kinds = new Proxy({}, { get: (_target, key) => String(key) });
-		const noEngine = () => undefined;
-		const buildOuter = new Function('_buildOuter', 'buildInner', 'TSKindId', 'currentHandle', source)(stub('_buildOuter'), stub('buildInner'), kinds, noEngine) as (...args: unknown[]) => unknown;
+		const buildOuter = new Function('_buildOuter', 'buildInner', 'TSKindId', source)(stub('_buildOuter'), stub('buildInner'), kinds) as (...args: unknown[]) => unknown;
 		buildOuter({ name: 'x' }, { innerComma: ',' });
 		expect(recorded.map((r) => r.builder)).toEqual(['buildInner', '_buildOuter']);
 		expect(recorded[0]!.args[1]).toEqual({ innerComma: ',' });
@@ -231,8 +230,7 @@ describe('an omitted outer input still forwards the inner options, in both stora
 			};
 			const source = `${emittedFunction(text, 'buildOuter')}\nreturn buildOuter;`;
 			const kinds = new Proxy({}, { get: (_target, key) => String(key) });
-			const noEngine = () => undefined;
-			const buildOuter = new Function('_buildOuter', 'buildInner', 'TSKindId', 'currentHandle', source)(stub('_buildOuter'), stub('buildInner'), kinds, noEngine) as (...args: unknown[]) => unknown;
+			const buildOuter = new Function('_buildOuter', 'buildInner', 'TSKindId', source)(stub('_buildOuter'), stub('buildInner'), kinds) as (...args: unknown[]) => unknown;
 			buildOuter(undefined, { innerComma: ',' });
 			expect(recorded.map((r) => r.builder)).toEqual(['buildInner', '_buildOuter']);
 			expect(recorded[0]!.args).toEqual([undefined, { innerComma: ',' }]);

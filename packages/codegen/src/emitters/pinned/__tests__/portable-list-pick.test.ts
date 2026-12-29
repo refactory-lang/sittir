@@ -60,8 +60,8 @@ const pickIn = (...arms: readonly PortableBuildArm[]): string => {
 		narrowings: {}
 	});
 	expect(diagnostics.map((found) => JSON.stringify(found)).join('\n')).toBe('');
-	const start = text.indexOf('function statement_loop_counted(');
-	return text.slice(start, text.indexOf('\n}', start));
+	const start = text.indexOf('const statement_loop_counted = ');
+	return text.slice(start, text.indexOf('\n};', start));
 };
 
 const EVERY = '(input.initializers ?? []).every(';
