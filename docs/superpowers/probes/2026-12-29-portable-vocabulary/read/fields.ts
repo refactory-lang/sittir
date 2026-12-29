@@ -9,8 +9,11 @@ type Mark<T, S extends string> = unknown extends T
 		? T
 		: T & { readonly [inherited]?: { readonly [K in S]: true } };
 
-export type BoundTo<S extends keyof Parent & string, Parent = never, Narrow extends Payload<Parent, S> = Payload<Parent, S>> =
-	[Parent] extends [never] ? { readonly [source]: S } : Mark<Narrow, S>;
+export type BoundTo<
+	S extends keyof Parent & string,
+	Parent = never,
+	Narrow extends Payload<Parent, S> = Payload<Parent, S>
+> = [Parent] extends [never] ? { readonly [source]: S } : Mark<Narrow, S>;
 
 export type Declared<T> = T | BoundTo<string>;
 

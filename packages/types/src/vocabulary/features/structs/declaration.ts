@@ -1,10 +1,9 @@
 import type { GrammarMap, Slot } from '../../map.ts';
 import type { SubKindOf, Under } from '../../utils.ts';
 import type * as V from '../../index.ts';
-import type * as Fields from '../../read/fields.ts';
 export namespace Declaration {
 	export namespace Type {
-		export interface Struct<G extends GrammarMap, K extends Under<'declaration.type.struct'> = 'declaration.type.struct'> extends SubKindOf<V.Declaration<G, K>>, Fields.Declaration.Named {
+		export interface Struct<G extends GrammarMap, K extends Under<'declaration.type.struct'> = 'declaration.type.struct'> extends SubKindOf<V.Declaration<G, K>> {
 			// claimed by r
 			readonly $path: K;
 			readonly fields?: Slot<

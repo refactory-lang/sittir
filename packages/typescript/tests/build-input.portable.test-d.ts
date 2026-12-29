@@ -10,12 +10,8 @@ export const byBigint: Element = { $path: 'literal.number', $value: 1n };
 export const byText: Element = { $path: 'literal.number', $value: '1' };
 
 declare const callRead: V.Read<TypeScriptMap, 'expression.call'>;
-type ImportType = V.BuildInput<TypeScriptMap, 'type.expression.call.import'>;
-export const importModule: ImportType['module'] = { $path: 'literal.string', elements: ['m'] };
-// @ts-expect-error the module of an import type accepts a string literal, not a call
-export const callImportModule: ImportType['module'] = callRead;
-// @ts-expect-error the grammar field is not an additional portable input
-export type ImportSource = ImportType['source'];
+// @ts-expect-error an import type's source reads only as a string literal
+export const callImportSource: V.BuildInput<TypeScriptMap, 'type.expression.call.import'>['source'] = callRead;
 
 type Getter = V.BuildInput<TypeScriptMap, 'declaration.member.accessor.getter'>;
 type Expect<X extends true> = X;

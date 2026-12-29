@@ -1,7 +1,6 @@
 import type { GrammarMap, Slot } from '../../../map.ts';
 import type { SubKindOf, Under } from '../../../utils.ts';
 import type * as V from '../../../index.ts';
-import type * as Fields from '../../../read/fields.ts';
 export namespace Clause {
 	export namespace Comprehension {
 		export interface Group<G extends GrammarMap, K extends Under<'clause.comprehension.group'> = 'clause.comprehension.group'> extends SubKindOf<V.Clause.Comprehension<G, K>> {
@@ -24,7 +23,7 @@ export namespace Clause {
 			readonly target: Slot<G, K, 'target', V.Identifier.Any<G>>;
 			readonly type?: Slot<G, K, 'type', V.Identifier.Any<G> | V.Literal.Any<G> | V.Type.AnyWithExpression<G>>;
 		}
-		export interface Let<G extends GrammarMap, K extends Under<'clause.comprehension.let'> = 'clause.comprehension.let'> extends SubKindOf<V.Clause.Comprehension<G, K>>, Fields.Named {
+		export interface Let<G extends GrammarMap, K extends Under<'clause.comprehension.let'> = 'clause.comprehension.let'> extends SubKindOf<V.Clause.Comprehension<G, K>> {
 			readonly $path: K;
 			readonly name: Slot<G, K, 'name', V.Identifier.Any<G>>;
 			readonly value: Slot<G, K, 'value', V.Expression.Any<G>>;

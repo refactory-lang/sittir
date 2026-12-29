@@ -179,7 +179,7 @@ Resolve the fields before applying the usual shared-slot and narrowing rules. If
 
 ### Other shared fields
 
-The [shared interfaces](2026-09-13-bindings-and-vocabulary-design.md#other-shared-interfaces) cover both physical and projected fields. The vocabulary and TypeScript binding already agree on the canonical `module` slot. `HasResult` and `HasGenericTarget` are declared in `packages/types/src/vocabulary/read/fields.ts`, with owner-specific bindings in `read/index.ts`. The examples below use existing condition operators and require the planned portable recorder. The declarations alone do not extend the runtime query API.
+The [shared interfaces](2026-09-13-bindings-and-vocabulary-design.md#other-shared-interfaces) cover both physical and projected fields. The [revised vocabulary](../probes/2026-12-29-portable-vocabulary/README.md) uses the canonical `module` slot in both the vocabulary and TypeScript binding. It declares `HasResult` and `HasGenericTarget` in `read/fields.ts` and the owner-specific bindings in `read/index.ts`. The shipping type import still uses `source`. The examples below use existing condition operators and require the planned portable recorder. The declarations alone do not extend the runtime query API.
 
 ```ts
 // Rust: let g = a::f::<T>

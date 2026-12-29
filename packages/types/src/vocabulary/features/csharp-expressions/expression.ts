@@ -1,7 +1,6 @@
 import type { GrammarMap, Slot } from '../../map.ts';
 import type { Modifier, SubKindOf, Under } from '../../utils.ts';
 import type * as V from '../../index.ts';
-import type * as Fields from '../../read/fields.ts';
 export namespace Expression {
 	export namespace Collection {
 		export namespace List {
@@ -16,7 +15,7 @@ export namespace Expression {
 			}
 		}
 	}
-	export interface Declaration<G extends GrammarMap, K extends Under<'expression.declaration'> = 'expression.declaration'> extends SubKindOf<V.Expression<G, K>>, Fields.Named {
+	export interface Declaration<G extends GrammarMap, K extends Under<'expression.declaration'> = 'expression.declaration'> extends SubKindOf<V.Expression<G, K>> {
 		readonly $path: K;
 		readonly name: Slot<G, K, 'name', V.Identifier.Any<G> | V.Pattern.Any<G>>;
 		readonly type: Slot<G, K, 'type', V.Identifier.Any<G> | V.Literal.Any<G> | V.Type.AnyWithExpression<G>>;
