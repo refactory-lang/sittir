@@ -2922,21 +2922,29 @@ The `AccessLevel` namespace of module visibility: the value `Public.Internal`, a
 
 The `AccessLevel` namespace of class visibility: the value `Protected`, a member its subclasses see. Its `K` names the declarations it applies to: a class's members, a constructor's parameters, and the types a class can hold.
 
-### `packages/types/src/vocabulary/features/visibility/combined-visibility/access-level.ts::AccessLevel`
+### `packages/types/src/vocabulary/features/visibility/union-visibility/access-level.ts::AccessLevel`
 
-The combined-visibility accesslevel of the vocabulary.
+The `AccessLevel` namespace of union visibility, which holds the level under `Protected`.
 
-### `packages/types/src/vocabulary/features/visibility/combined-visibility/access-level.ts::AccessLevel::Private`
+### `packages/types/src/vocabulary/features/visibility/union-visibility/access-level.ts::AccessLevel::Protected`
 
-The `Private` namespace of combined visibility: `access_level.private.protected` gains . It is C#'s `private protected`: a derived type of the same assembly.
+The `Protected` namespace of union visibility: the value `Protected.Internal`, a declaration open to the types derived from its type and to its whole compilation unit. C# writes it `protected internal` and Java `protected`, whose unit is the package.
 
-### `packages/types/src/vocabulary/features/visibility/combined-visibility/access-level.ts::AccessLevel::Protected`
+### `packages/types/src/vocabulary/features/visibility/union-visibility/index.ts::UnionVisibility`
 
-The `Protected` namespace of combined visibility: `access_level.protected.internal` gains . It is C#'s `protected internal`: a derived type, or any type of the same assembly.
+The union-visibility feature: a level that admits the readers of either of two others. C# and Java compose it. It extends no internal visibility, so a language with the union gains no `.public.internal`.
 
-### `packages/types/src/vocabulary/features/visibility/combined-visibility/index.ts::CombinedVisibility`
+### `packages/types/src/vocabulary/features/visibility/intersection-visibility/access-level.ts::AccessLevel`
 
-The combined-visibility feature: a level that is the union or the intersection of two others. C# composes it.
+The `AccessLevel` namespace of intersection visibility, which holds the level under `Private`.
+
+### `packages/types/src/vocabulary/features/visibility/intersection-visibility/access-level.ts::AccessLevel::Private`
+
+The `Private` namespace of intersection visibility: the value `Private.Protected`, a declaration open only to the derived types of its own compilation unit. It is C#'s `private protected`.
+
+### `packages/types/src/vocabulary/features/visibility/intersection-visibility/index.ts::IntersectionVisibility`
+
+The intersection-visibility feature: a level that admits only the readers two others share. C# composes it.
 
 ### `packages/types/src/vocabulary/features/visibility/file-visibility/access-level.ts::AccessLevel`
 
@@ -3768,7 +3776,7 @@ The java-declarations declaration of the vocabulary. A variable, a constant and 
 
 ### `packages/types/src/vocabulary/features/java-declarations/declaration.ts::Declaration::Member`
 
-The `Member` namespace of Java's declarations. `declaration.member.constructor.compact` is a record's compact constructor, which writes no parameters, with an access level (`.private`, `.protected`, `.public`). A constructor gains `receiver`, a method `split` and the flags `strictfp` and `synchronized`, a field the flag `transient`, an enum constant its `arguments` and the `members` of its body, and an annotation interface's method (`declaration.member.method.signature`) its `defaultValue`. `split` counts the method's `attributes` written before its type parameters (`@B <T> @A int f()`), since no annotation's kind tells its place. The flags are named for javac's `Flags`. C# marks synchronization and serialization with attributes, so they are Java's alone.
+The `Member` namespace of Java's declarations. `declaration.member.constructor.compact` is a record's compact constructor, which writes no parameters, with an access level (`.private`, `.protected.internal`, `.public`). A constructor gains `receiver`, a method `split` and the flags `strictfp` and `synchronized`, a field the flag `transient`, an enum constant its `arguments` and the `members` of its body, and an annotation interface's method (`declaration.member.method.signature`) its `defaultValue`. `split` counts the method's `attributes` written before its type parameters (`@B <T> @A int f()`), since no annotation's kind tells its place. The flags are named for javac's `Flags`. C# marks synchronization and serialization with attributes, so they are Java's alone.
 
 ### `packages/types/src/vocabulary/features/java-declarations/declaration.ts::Declaration::Parameter`
 
@@ -3776,7 +3784,7 @@ The `Parameter` namespace of Java's declarations. Its `Receiver` member adds `qu
 
 ### `packages/types/src/vocabulary/features/java-declarations/declaration.ts::Declaration::Type`
 
-The `Type` namespace of Java's declarations. A class and an interface gain the flags `sealed`, `nonSealed` and `strictfp`, and `permitting`, the types after `permits`; a class nested in another gains `static`, and an enum `strictfp`. `declaration.type.interface.annotation` is an annotation interface (Java's `@interface`), with an access level (`.private`, `.protected`, `.public`). C#'s `sealed` is Java's `final`, another fact, so Java's `sealed` is Java's alone.
+The `Type` namespace of Java's declarations. A class and an interface gain the flags `sealed`, `nonSealed` and `strictfp`, and `permitting`, the types after `permits`; a class nested in another gains `static`, and an enum `strictfp`. `declaration.type.interface.annotation` is an annotation interface (Java's `@interface`), with an access level (`.private`, `.protected.internal`, `.public`). C#'s `sealed` is Java's `final`, another fact, so Java's `sealed` is Java's alone.
 
 ### `packages/types/src/vocabulary/features/java-declarations/declaration.ts::Declaration::Variable`
 

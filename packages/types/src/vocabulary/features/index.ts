@@ -54,7 +54,6 @@ export type { ClassWhereClauses } from './parametric-polymorphism/where-clauses/
 export type { Classes } from './methods/classes/index.ts';
 export type { CoalescingAssignment } from './nullish-coalescing/coalescing-assignment/index.ts';
 export type { CoerciveEquality } from './coercive-equality/index.ts';
-export type { CombinedVisibility } from './visibility/combined-visibility/index.ts';
 export type { CompileTimeEvaluation } from './compile-time-evaluation/index.ts';
 export type { ComplexNumbers } from './complex-numbers/index.ts';
 export type { CompositeLiterals } from './composite-literals/index.ts';
@@ -184,6 +183,7 @@ export type { Interfaces } from './interfaces/index.ts';
 export type { InternalVisibility } from './visibility/internal-visibility/index.ts';
 export type { InterpolatedStrings } from './string-interpolation/interpolated-strings/index.ts';
 export type { IntersectionTypes } from './type-annotations/intersection-types/index.ts';
+export type { IntersectionVisibility } from './visibility/intersection-visibility/index.ts';
 export type { ItemWhereClauses } from './parametric-polymorphism/where-clauses/item-where-clauses/index.ts';
 export type { JavaDeclarations } from './java-declarations/index.ts';
 export type { JavaExpressions } from './java-expressions/index.ts';
@@ -364,6 +364,7 @@ export type { TypedReceivers } from './explicit-receivers/typed-receivers/index.
 export type { UndefinedValue } from './undefined-value/index.ts';
 export type { UnicodeStrings } from './unicode-strings/index.ts';
 export type { UnionTypes } from './type-annotations/union-types/index.ts';
+export type { UnionVisibility } from './visibility/union-visibility/index.ts';
 export type { UnitValues } from './tuples/unit-values/index.ts';
 export type { UnsafeCode } from './unsafe-code/index.ts';
 export type { UnsignedShift } from './unsigned-shift/index.ts';

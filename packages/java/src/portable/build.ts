@@ -1579,12 +1579,15 @@ type _I6 =
 			declaration_type_class_private$Slots
 	  >
 	| JavaMap['nodes']['declaration.type.class.private']
-	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.protected'>, declaration_type_class_protected$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.class.protected', 'class.protected'>,
-			declaration_type_class_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.class.protected.internal'>,
+			declaration_type_class_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.protected']
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.type.class.protected.internal', 'class.protected.internal'>,
+			declaration_type_class_protected_internal$Slots
+	  >
+	| JavaMap['nodes']['declaration.type.class.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.public'>, declaration_type_class_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.class.public', 'class.public'>, declaration_type_class_public$Slots>
 	| JavaMap['nodes']['declaration.type.class.public']
@@ -1598,14 +1601,14 @@ type _I6 =
 	  >
 	| JavaMap['nodes']['declaration.type.class.record.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.type.class.record.protected'>,
-			declaration_type_class_record_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.class.record.protected.internal'>,
+			declaration_type_class_record_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.class.record.protected', 'record.protected'>,
-			declaration_type_class_record_protected$Slots
+			TailInput<JavaMap, 'declaration.type.class.record.protected.internal', 'record.protected.internal'>,
+			declaration_type_class_record_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.record.protected']
+	| JavaMap['nodes']['declaration.type.class.record.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.record.public'>, declaration_type_class_record_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.class.record.public', 'record.public'>,
@@ -1618,12 +1621,15 @@ type _I6 =
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.private'>, declaration_type_enum_private$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum.private', 'enum.private'>, declaration_type_enum_private$Slots>
 	| JavaMap['nodes']['declaration.type.enum.private']
-	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.protected'>, declaration_type_enum_protected$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.enum.protected', 'enum.protected'>,
-			declaration_type_enum_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.enum.protected.internal'>,
+			declaration_type_enum_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.enum.protected']
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.type.enum.protected.internal', 'enum.protected.internal'>,
+			declaration_type_enum_protected_internal$Slots
+	  >
+	| JavaMap['nodes']['declaration.type.enum.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.public'>, declaration_type_enum_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum.public', 'enum.public'>, declaration_type_enum_public$Slots>
 	| JavaMap['nodes']['declaration.type.enum.public']
@@ -1646,14 +1652,14 @@ type _I6 =
 	  >
 	| JavaMap['nodes']['declaration.type.interface.annotation.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.type.interface.annotation.protected'>,
-			declaration_type_interface_annotation_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.interface.annotation.protected.internal'>,
+			declaration_type_interface_annotation_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.interface.annotation.protected', 'annotation.protected'>,
-			declaration_type_interface_annotation_protected$Slots
+			TailInput<JavaMap, 'declaration.type.interface.annotation.protected.internal', 'annotation.protected.internal'>,
+			declaration_type_interface_annotation_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation.protected']
+	| JavaMap['nodes']['declaration.type.interface.annotation.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.annotation.public'>,
 			declaration_type_interface_annotation_public$Slots
@@ -1669,12 +1675,15 @@ type _I6 =
 			declaration_type_interface_private$Slots
 	  >
 	| JavaMap['nodes']['declaration.type.interface.private']
-	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.protected'>, declaration_type_interface_protected$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.interface.protected', 'interface.protected'>,
-			declaration_type_interface_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.interface.protected.internal'>,
+			declaration_type_interface_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.protected']
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.type.interface.protected.internal', 'interface.protected.internal'>,
+			declaration_type_interface_protected_internal$Slots
+	  >
+	| JavaMap['nodes']['declaration.type.interface.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.public'>, declaration_type_interface_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.interface.public', 'interface.public'>,
@@ -1965,12 +1974,15 @@ type _I14 =
 			declaration_type_class_private$Slots
 	  >
 	| JavaMap['nodes']['declaration.type.class.private']
-	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.protected'>, declaration_type_class_protected$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.class.protected', 'class.protected'>,
-			declaration_type_class_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.class.protected.internal'>,
+			declaration_type_class_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.protected']
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.type.class.protected.internal', 'class.protected.internal'>,
+			declaration_type_class_protected_internal$Slots
+	  >
+	| JavaMap['nodes']['declaration.type.class.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.public'>, declaration_type_class_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.class.public', 'class.public'>, declaration_type_class_public$Slots>
 	| JavaMap['nodes']['declaration.type.class.public']
@@ -1984,14 +1996,14 @@ type _I14 =
 	  >
 	| JavaMap['nodes']['declaration.type.class.record.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.type.class.record.protected'>,
-			declaration_type_class_record_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.class.record.protected.internal'>,
+			declaration_type_class_record_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.class.record.protected', 'record.protected'>,
-			declaration_type_class_record_protected$Slots
+			TailInput<JavaMap, 'declaration.type.class.record.protected.internal', 'record.protected.internal'>,
+			declaration_type_class_record_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.record.protected']
+	| JavaMap['nodes']['declaration.type.class.record.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.record.public'>, declaration_type_class_record_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.class.record.public', 'record.public'>,
@@ -2004,12 +2016,15 @@ type _I14 =
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.private'>, declaration_type_enum_private$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum.private', 'enum.private'>, declaration_type_enum_private$Slots>
 	| JavaMap['nodes']['declaration.type.enum.private']
-	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.protected'>, declaration_type_enum_protected$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.enum.protected', 'enum.protected'>,
-			declaration_type_enum_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.enum.protected.internal'>,
+			declaration_type_enum_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.enum.protected']
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.type.enum.protected.internal', 'enum.protected.internal'>,
+			declaration_type_enum_protected_internal$Slots
+	  >
+	| JavaMap['nodes']['declaration.type.enum.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.public'>, declaration_type_enum_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum.public', 'enum.public'>, declaration_type_enum_public$Slots>
 	| JavaMap['nodes']['declaration.type.enum.public']
@@ -2032,14 +2047,14 @@ type _I14 =
 	  >
 	| JavaMap['nodes']['declaration.type.interface.annotation.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.type.interface.annotation.protected'>,
-			declaration_type_interface_annotation_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.interface.annotation.protected.internal'>,
+			declaration_type_interface_annotation_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.interface.annotation.protected', 'annotation.protected'>,
-			declaration_type_interface_annotation_protected$Slots
+			TailInput<JavaMap, 'declaration.type.interface.annotation.protected.internal', 'annotation.protected.internal'>,
+			declaration_type_interface_annotation_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation.protected']
+	| JavaMap['nodes']['declaration.type.interface.annotation.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.annotation.public'>,
 			declaration_type_interface_annotation_public$Slots
@@ -2055,12 +2070,15 @@ type _I14 =
 			declaration_type_interface_private$Slots
 	  >
 	| JavaMap['nodes']['declaration.type.interface.private']
-	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.protected'>, declaration_type_interface_protected$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.interface.protected', 'interface.protected'>,
-			declaration_type_interface_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.interface.protected.internal'>,
+			declaration_type_interface_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.protected']
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.type.interface.protected.internal', 'interface.protected.internal'>,
+			declaration_type_interface_protected_internal$Slots
+	  >
+	| JavaMap['nodes']['declaration.type.interface.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.public'>, declaration_type_interface_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.interface.public', 'interface.public'>,
@@ -2325,14 +2343,14 @@ type _I17 =
 	  >
 	| JavaMap['nodes']['declaration.member.constructor.compact.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.constructor.compact.protected'>,
-			declaration_member_constructor_compact_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.constructor.compact.protected.internal'>,
+			declaration_member_constructor_compact_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.constructor.compact.protected', 'compact.protected'>,
-			declaration_member_constructor_compact_protected$Slots
+			TailInput<JavaMap, 'declaration.member.constructor.compact.protected.internal', 'compact.protected.internal'>,
+			declaration_member_constructor_compact_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.constructor.compact.protected']
+	| JavaMap['nodes']['declaration.member.constructor.compact.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.constructor.compact.public'>,
 			declaration_member_constructor_compact_public$Slots
@@ -2352,14 +2370,14 @@ type _I17 =
 	  >
 	| JavaMap['nodes']['declaration.member.constructor.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.constructor.protected'>,
-			declaration_member_constructor_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.constructor.protected.internal'>,
+			declaration_member_constructor_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.constructor.protected', 'constructor.protected'>,
-			declaration_member_constructor_protected$Slots
+			TailInput<JavaMap, 'declaration.member.constructor.protected.internal', 'constructor.protected.internal'>,
+			declaration_member_constructor_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.constructor.protected']
+	| JavaMap['nodes']['declaration.member.constructor.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.constructor.public'>, declaration_member_constructor_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.member.constructor.public', 'constructor.public'>,
@@ -2375,12 +2393,15 @@ type _I17 =
 			declaration_member_field_private$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.field.private']
-	| ArmInput<BuildInput<JavaMap, 'declaration.member.field.protected'>, declaration_member_field_protected$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.field.protected', 'field.protected'>,
-			declaration_member_field_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.field.protected.internal'>,
+			declaration_member_field_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.field.protected']
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.field.protected.internal', 'field.protected.internal'>,
+			declaration_member_field_protected_internal$Slots
+	  >
+	| JavaMap['nodes']['declaration.member.field.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.field.public'>, declaration_member_field_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.member.field.public', 'field.public'>,
@@ -2396,12 +2417,15 @@ type _I17 =
 			declaration_member_method_private$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.private']
-	| ArmInput<BuildInput<JavaMap, 'declaration.member.method.protected'>, declaration_member_method_protected$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.protected', 'method.protected'>,
-			declaration_member_method_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.method.protected.internal'>,
+			declaration_member_method_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.protected']
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.protected.internal', 'method.protected.internal'>,
+			declaration_member_method_protected_internal$Slots
+	  >
+	| JavaMap['nodes']['declaration.member.method.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.member.method.public', 'method.public'>,
@@ -2427,14 +2451,18 @@ type _I17 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.abstract']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.protected'>,
-			declaration_member_method_signature_abstract_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.protected.internal'>,
+			declaration_member_method_signature_abstract_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.abstract.protected', 'abstract.protected'>,
-			declaration_member_method_signature_abstract_protected$Slots
+			TailInput<
+				JavaMap,
+				'declaration.member.method.signature.abstract.protected.internal',
+				'abstract.protected.internal'
+			>,
+			declaration_member_method_signature_abstract_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.abstract.protected']
+	| JavaMap['nodes']['declaration.member.method.signature.abstract.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>,
 			declaration_member_method_signature_abstract_public$296$Slots
@@ -2468,14 +2496,18 @@ type _I17 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.extern.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.extern.protected'>,
-			declaration_member_method_signature_extern_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.method.signature.extern.protected.internal'>,
+			declaration_member_method_signature_extern_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.extern.protected', 'signature.extern.protected'>,
-			declaration_member_method_signature_extern_protected$Slots
+			TailInput<
+				JavaMap,
+				'declaration.member.method.signature.extern.protected.internal',
+				'signature.extern.protected.internal'
+			>,
+			declaration_member_method_signature_extern_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.extern.protected']
+	| JavaMap['nodes']['declaration.member.method.signature.extern.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.extern.public'>,
 			declaration_member_method_signature_extern_public$Slots
@@ -2495,14 +2527,14 @@ type _I17 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.protected'>,
-			declaration_member_method_signature_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.method.signature.protected.internal'>,
+			declaration_member_method_signature_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.protected', 'signature.protected'>,
-			declaration_member_method_signature_protected$Slots
+			TailInput<JavaMap, 'declaration.member.method.signature.protected.internal', 'signature.protected.internal'>,
+			declaration_member_method_signature_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.protected']
+	| JavaMap['nodes']['declaration.member.method.signature.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>,
 			declaration_member_method_signature_public$296$Slots
@@ -2540,14 +2572,18 @@ type _I17 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.static.extern.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.static.extern.protected'>,
-			declaration_member_method_signature_static_extern_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.method.signature.static.extern.protected.internal'>,
+			declaration_member_method_signature_static_extern_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.static.extern.protected', 'static.extern.protected'>,
-			declaration_member_method_signature_static_extern_protected$Slots
+			TailInput<
+				JavaMap,
+				'declaration.member.method.signature.static.extern.protected.internal',
+				'static.extern.protected.internal'
+			>,
+			declaration_member_method_signature_static_extern_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.extern.protected']
+	| JavaMap['nodes']['declaration.member.method.signature.static.extern.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.extern.public'>,
 			declaration_member_method_signature_static_extern_public$Slots
@@ -2567,14 +2603,18 @@ type _I17 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.static.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.static.protected'>,
-			declaration_member_method_signature_static_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.method.signature.static.protected.internal'>,
+			declaration_member_method_signature_static_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.static.protected', 'signature.static.protected'>,
-			declaration_member_method_signature_static_protected$Slots
+			TailInput<
+				JavaMap,
+				'declaration.member.method.signature.static.protected.internal',
+				'signature.static.protected.internal'
+			>,
+			declaration_member_method_signature_static_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.protected']
+	| JavaMap['nodes']['declaration.member.method.signature.static.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.public'>,
 			declaration_member_method_signature_static_public$Slots
@@ -2600,14 +2640,14 @@ type _I17 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.static.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.static.protected'>,
-			declaration_member_method_static_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.method.static.protected.internal'>,
+			declaration_member_method_static_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.static.protected', 'method.static.protected'>,
-			declaration_member_method_static_protected$Slots
+			TailInput<JavaMap, 'declaration.member.method.static.protected.internal', 'method.static.protected.internal'>,
+			declaration_member_method_static_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.static.protected']
+	| JavaMap['nodes']['declaration.member.method.static.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.static.public'>,
 			declaration_member_method_static_public$Slots
@@ -2632,12 +2672,15 @@ type _I17 =
 			declaration_type_class_private$Slots
 	  >
 	| JavaMap['nodes']['declaration.type.class.private']
-	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.protected'>, declaration_type_class_protected$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.class.protected', 'class.protected'>,
-			declaration_type_class_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.class.protected.internal'>,
+			declaration_type_class_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.protected']
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.type.class.protected.internal', 'class.protected.internal'>,
+			declaration_type_class_protected_internal$Slots
+	  >
+	| JavaMap['nodes']['declaration.type.class.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.public'>, declaration_type_class_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.class.public', 'class.public'>, declaration_type_class_public$Slots>
 	| JavaMap['nodes']['declaration.type.class.public']
@@ -2651,14 +2694,14 @@ type _I17 =
 	  >
 	| JavaMap['nodes']['declaration.type.class.record.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.type.class.record.protected'>,
-			declaration_type_class_record_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.class.record.protected.internal'>,
+			declaration_type_class_record_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.class.record.protected', 'record.protected'>,
-			declaration_type_class_record_protected$Slots
+			TailInput<JavaMap, 'declaration.type.class.record.protected.internal', 'record.protected.internal'>,
+			declaration_type_class_record_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.record.protected']
+	| JavaMap['nodes']['declaration.type.class.record.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.record.public'>, declaration_type_class_record_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.class.record.public', 'record.public'>,
@@ -2671,12 +2714,15 @@ type _I17 =
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.private'>, declaration_type_enum_private$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum.private', 'enum.private'>, declaration_type_enum_private$Slots>
 	| JavaMap['nodes']['declaration.type.enum.private']
-	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.protected'>, declaration_type_enum_protected$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.enum.protected', 'enum.protected'>,
-			declaration_type_enum_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.enum.protected.internal'>,
+			declaration_type_enum_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.enum.protected']
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.type.enum.protected.internal', 'enum.protected.internal'>,
+			declaration_type_enum_protected_internal$Slots
+	  >
+	| JavaMap['nodes']['declaration.type.enum.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.public'>, declaration_type_enum_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum.public', 'enum.public'>, declaration_type_enum_public$Slots>
 	| JavaMap['nodes']['declaration.type.enum.public']
@@ -2699,14 +2745,14 @@ type _I17 =
 	  >
 	| JavaMap['nodes']['declaration.type.interface.annotation.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.type.interface.annotation.protected'>,
-			declaration_type_interface_annotation_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.interface.annotation.protected.internal'>,
+			declaration_type_interface_annotation_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.interface.annotation.protected', 'annotation.protected'>,
-			declaration_type_interface_annotation_protected$Slots
+			TailInput<JavaMap, 'declaration.type.interface.annotation.protected.internal', 'annotation.protected.internal'>,
+			declaration_type_interface_annotation_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation.protected']
+	| JavaMap['nodes']['declaration.type.interface.annotation.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.annotation.public'>,
 			declaration_type_interface_annotation_public$Slots
@@ -2722,12 +2768,15 @@ type _I17 =
 			declaration_type_interface_private$Slots
 	  >
 	| JavaMap['nodes']['declaration.type.interface.private']
-	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.protected'>, declaration_type_interface_protected$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.interface.protected', 'interface.protected'>,
-			declaration_type_interface_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.interface.protected.internal'>,
+			declaration_type_interface_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.protected']
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.type.interface.protected.internal', 'interface.protected.internal'>,
+			declaration_type_interface_protected_internal$Slots
+	  >
+	| JavaMap['nodes']['declaration.type.interface.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.public'>, declaration_type_interface_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.interface.public', 'interface.public'>,
@@ -2812,14 +2861,14 @@ type _I21 =
 	  >
 	| JavaMap['nodes']['declaration.member.constructor.compact.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.constructor.compact.protected'>,
-			declaration_member_constructor_compact_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.constructor.compact.protected.internal'>,
+			declaration_member_constructor_compact_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.constructor.compact.protected', 'compact.protected'>,
-			declaration_member_constructor_compact_protected$Slots
+			TailInput<JavaMap, 'declaration.member.constructor.compact.protected.internal', 'compact.protected.internal'>,
+			declaration_member_constructor_compact_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.constructor.compact.protected']
+	| JavaMap['nodes']['declaration.member.constructor.compact.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.constructor.compact.public'>,
 			declaration_member_constructor_compact_public$Slots
@@ -2839,14 +2888,14 @@ type _I21 =
 	  >
 	| JavaMap['nodes']['declaration.member.constructor.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.constructor.protected'>,
-			declaration_member_constructor_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.constructor.protected.internal'>,
+			declaration_member_constructor_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.constructor.protected', 'constructor.protected'>,
-			declaration_member_constructor_protected$Slots
+			TailInput<JavaMap, 'declaration.member.constructor.protected.internal', 'constructor.protected.internal'>,
+			declaration_member_constructor_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.constructor.protected']
+	| JavaMap['nodes']['declaration.member.constructor.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.constructor.public'>, declaration_member_constructor_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.member.constructor.public', 'constructor.public'>,
@@ -2865,12 +2914,15 @@ type _I21 =
 			declaration_member_field_private$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.field.private']
-	| ArmInput<BuildInput<JavaMap, 'declaration.member.field.protected'>, declaration_member_field_protected$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.field.protected', 'field.protected'>,
-			declaration_member_field_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.field.protected.internal'>,
+			declaration_member_field_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.field.protected']
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.field.protected.internal', 'field.protected.internal'>,
+			declaration_member_field_protected_internal$Slots
+	  >
+	| JavaMap['nodes']['declaration.member.field.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.field.public'>, declaration_member_field_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.member.field.public', 'field.public'>,
@@ -2886,12 +2938,15 @@ type _I21 =
 			declaration_member_method_private$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.private']
-	| ArmInput<BuildInput<JavaMap, 'declaration.member.method.protected'>, declaration_member_method_protected$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.protected', 'method.protected'>,
-			declaration_member_method_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.method.protected.internal'>,
+			declaration_member_method_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.protected']
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.protected.internal', 'method.protected.internal'>,
+			declaration_member_method_protected_internal$Slots
+	  >
+	| JavaMap['nodes']['declaration.member.method.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.member.method.public', 'method.public'>,
@@ -2917,14 +2972,18 @@ type _I21 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.abstract']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.protected'>,
-			declaration_member_method_signature_abstract_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.protected.internal'>,
+			declaration_member_method_signature_abstract_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.abstract.protected', 'abstract.protected'>,
-			declaration_member_method_signature_abstract_protected$Slots
+			TailInput<
+				JavaMap,
+				'declaration.member.method.signature.abstract.protected.internal',
+				'abstract.protected.internal'
+			>,
+			declaration_member_method_signature_abstract_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.abstract.protected']
+	| JavaMap['nodes']['declaration.member.method.signature.abstract.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>,
 			declaration_member_method_signature_abstract_public$296$Slots
@@ -2958,14 +3017,18 @@ type _I21 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.extern.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.extern.protected'>,
-			declaration_member_method_signature_extern_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.method.signature.extern.protected.internal'>,
+			declaration_member_method_signature_extern_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.extern.protected', 'signature.extern.protected'>,
-			declaration_member_method_signature_extern_protected$Slots
+			TailInput<
+				JavaMap,
+				'declaration.member.method.signature.extern.protected.internal',
+				'signature.extern.protected.internal'
+			>,
+			declaration_member_method_signature_extern_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.extern.protected']
+	| JavaMap['nodes']['declaration.member.method.signature.extern.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.extern.public'>,
 			declaration_member_method_signature_extern_public$Slots
@@ -2985,14 +3048,14 @@ type _I21 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.protected'>,
-			declaration_member_method_signature_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.method.signature.protected.internal'>,
+			declaration_member_method_signature_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.protected', 'signature.protected'>,
-			declaration_member_method_signature_protected$Slots
+			TailInput<JavaMap, 'declaration.member.method.signature.protected.internal', 'signature.protected.internal'>,
+			declaration_member_method_signature_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.protected']
+	| JavaMap['nodes']['declaration.member.method.signature.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>,
 			declaration_member_method_signature_public$296$Slots
@@ -3030,14 +3093,18 @@ type _I21 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.static.extern.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.static.extern.protected'>,
-			declaration_member_method_signature_static_extern_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.method.signature.static.extern.protected.internal'>,
+			declaration_member_method_signature_static_extern_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.static.extern.protected', 'static.extern.protected'>,
-			declaration_member_method_signature_static_extern_protected$Slots
+			TailInput<
+				JavaMap,
+				'declaration.member.method.signature.static.extern.protected.internal',
+				'static.extern.protected.internal'
+			>,
+			declaration_member_method_signature_static_extern_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.extern.protected']
+	| JavaMap['nodes']['declaration.member.method.signature.static.extern.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.extern.public'>,
 			declaration_member_method_signature_static_extern_public$Slots
@@ -3057,14 +3124,18 @@ type _I21 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.static.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.static.protected'>,
-			declaration_member_method_signature_static_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.method.signature.static.protected.internal'>,
+			declaration_member_method_signature_static_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.static.protected', 'signature.static.protected'>,
-			declaration_member_method_signature_static_protected$Slots
+			TailInput<
+				JavaMap,
+				'declaration.member.method.signature.static.protected.internal',
+				'signature.static.protected.internal'
+			>,
+			declaration_member_method_signature_static_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.protected']
+	| JavaMap['nodes']['declaration.member.method.signature.static.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.public'>,
 			declaration_member_method_signature_static_public$Slots
@@ -3090,14 +3161,14 @@ type _I21 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.static.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.static.protected'>,
-			declaration_member_method_static_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.method.static.protected.internal'>,
+			declaration_member_method_static_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.static.protected', 'method.static.protected'>,
-			declaration_member_method_static_protected$Slots
+			TailInput<JavaMap, 'declaration.member.method.static.protected.internal', 'method.static.protected.internal'>,
+			declaration_member_method_static_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.static.protected']
+	| JavaMap['nodes']['declaration.member.method.static.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.static.public'>,
 			declaration_member_method_static_public$Slots
@@ -3122,12 +3193,15 @@ type _I21 =
 			declaration_type_class_private$Slots
 	  >
 	| JavaMap['nodes']['declaration.type.class.private']
-	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.protected'>, declaration_type_class_protected$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.class.protected', 'class.protected'>,
-			declaration_type_class_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.class.protected.internal'>,
+			declaration_type_class_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.protected']
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.type.class.protected.internal', 'class.protected.internal'>,
+			declaration_type_class_protected_internal$Slots
+	  >
+	| JavaMap['nodes']['declaration.type.class.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.public'>, declaration_type_class_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.class.public', 'class.public'>, declaration_type_class_public$Slots>
 	| JavaMap['nodes']['declaration.type.class.public']
@@ -3141,14 +3215,14 @@ type _I21 =
 	  >
 	| JavaMap['nodes']['declaration.type.class.record.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.type.class.record.protected'>,
-			declaration_type_class_record_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.class.record.protected.internal'>,
+			declaration_type_class_record_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.class.record.protected', 'record.protected'>,
-			declaration_type_class_record_protected$Slots
+			TailInput<JavaMap, 'declaration.type.class.record.protected.internal', 'record.protected.internal'>,
+			declaration_type_class_record_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.record.protected']
+	| JavaMap['nodes']['declaration.type.class.record.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.record.public'>, declaration_type_class_record_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.class.record.public', 'record.public'>,
@@ -3161,12 +3235,15 @@ type _I21 =
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.private'>, declaration_type_enum_private$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum.private', 'enum.private'>, declaration_type_enum_private$Slots>
 	| JavaMap['nodes']['declaration.type.enum.private']
-	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.protected'>, declaration_type_enum_protected$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.enum.protected', 'enum.protected'>,
-			declaration_type_enum_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.enum.protected.internal'>,
+			declaration_type_enum_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.enum.protected']
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.type.enum.protected.internal', 'enum.protected.internal'>,
+			declaration_type_enum_protected_internal$Slots
+	  >
+	| JavaMap['nodes']['declaration.type.enum.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.public'>, declaration_type_enum_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum.public', 'enum.public'>, declaration_type_enum_public$Slots>
 	| JavaMap['nodes']['declaration.type.enum.public']
@@ -3189,14 +3266,14 @@ type _I21 =
 	  >
 	| JavaMap['nodes']['declaration.type.interface.annotation.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.type.interface.annotation.protected'>,
-			declaration_type_interface_annotation_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.interface.annotation.protected.internal'>,
+			declaration_type_interface_annotation_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.interface.annotation.protected', 'annotation.protected'>,
-			declaration_type_interface_annotation_protected$Slots
+			TailInput<JavaMap, 'declaration.type.interface.annotation.protected.internal', 'annotation.protected.internal'>,
+			declaration_type_interface_annotation_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation.protected']
+	| JavaMap['nodes']['declaration.type.interface.annotation.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.annotation.public'>,
 			declaration_type_interface_annotation_public$Slots
@@ -3212,12 +3289,15 @@ type _I21 =
 			declaration_type_interface_private$Slots
 	  >
 	| JavaMap['nodes']['declaration.type.interface.private']
-	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.protected'>, declaration_type_interface_protected$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.interface.protected', 'interface.protected'>,
-			declaration_type_interface_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.interface.protected.internal'>,
+			declaration_type_interface_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.protected']
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.type.interface.protected.internal', 'interface.protected.internal'>,
+			declaration_type_interface_protected_internal$Slots
+	  >
+	| JavaMap['nodes']['declaration.type.interface.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.public'>, declaration_type_interface_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.interface.public', 'interface.public'>,
@@ -3248,12 +3328,15 @@ type _I22 =
 			declaration_member_method_private$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.private']
-	| ArmInput<BuildInput<JavaMap, 'declaration.member.method.protected'>, declaration_member_method_protected$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.protected', 'method.protected'>,
-			declaration_member_method_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.method.protected.internal'>,
+			declaration_member_method_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.protected']
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.protected.internal', 'method.protected.internal'>,
+			declaration_member_method_protected_internal$Slots
+	  >
+	| JavaMap['nodes']['declaration.member.method.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.member.method.public', 'method.public'>,
@@ -3279,14 +3362,18 @@ type _I22 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.abstract']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.protected'>,
-			declaration_member_method_signature_abstract_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.protected.internal'>,
+			declaration_member_method_signature_abstract_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.abstract.protected', 'abstract.protected'>,
-			declaration_member_method_signature_abstract_protected$Slots
+			TailInput<
+				JavaMap,
+				'declaration.member.method.signature.abstract.protected.internal',
+				'abstract.protected.internal'
+			>,
+			declaration_member_method_signature_abstract_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.abstract.protected']
+	| JavaMap['nodes']['declaration.member.method.signature.abstract.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>,
 			declaration_member_method_signature_abstract_public$296$Slots
@@ -3320,14 +3407,18 @@ type _I22 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.extern.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.extern.protected'>,
-			declaration_member_method_signature_extern_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.method.signature.extern.protected.internal'>,
+			declaration_member_method_signature_extern_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.extern.protected', 'signature.extern.protected'>,
-			declaration_member_method_signature_extern_protected$Slots
+			TailInput<
+				JavaMap,
+				'declaration.member.method.signature.extern.protected.internal',
+				'signature.extern.protected.internal'
+			>,
+			declaration_member_method_signature_extern_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.extern.protected']
+	| JavaMap['nodes']['declaration.member.method.signature.extern.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.extern.public'>,
 			declaration_member_method_signature_extern_public$Slots
@@ -3347,14 +3438,14 @@ type _I22 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.protected'>,
-			declaration_member_method_signature_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.method.signature.protected.internal'>,
+			declaration_member_method_signature_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.protected', 'signature.protected'>,
-			declaration_member_method_signature_protected$Slots
+			TailInput<JavaMap, 'declaration.member.method.signature.protected.internal', 'signature.protected.internal'>,
+			declaration_member_method_signature_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.protected']
+	| JavaMap['nodes']['declaration.member.method.signature.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>,
 			declaration_member_method_signature_public$296$Slots
@@ -3392,14 +3483,18 @@ type _I22 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.static.extern.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.static.extern.protected'>,
-			declaration_member_method_signature_static_extern_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.method.signature.static.extern.protected.internal'>,
+			declaration_member_method_signature_static_extern_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.static.extern.protected', 'static.extern.protected'>,
-			declaration_member_method_signature_static_extern_protected$Slots
+			TailInput<
+				JavaMap,
+				'declaration.member.method.signature.static.extern.protected.internal',
+				'static.extern.protected.internal'
+			>,
+			declaration_member_method_signature_static_extern_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.extern.protected']
+	| JavaMap['nodes']['declaration.member.method.signature.static.extern.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.extern.public'>,
 			declaration_member_method_signature_static_extern_public$Slots
@@ -3419,14 +3514,18 @@ type _I22 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.static.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.static.protected'>,
-			declaration_member_method_signature_static_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.method.signature.static.protected.internal'>,
+			declaration_member_method_signature_static_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.static.protected', 'signature.static.protected'>,
-			declaration_member_method_signature_static_protected$Slots
+			TailInput<
+				JavaMap,
+				'declaration.member.method.signature.static.protected.internal',
+				'signature.static.protected.internal'
+			>,
+			declaration_member_method_signature_static_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.protected']
+	| JavaMap['nodes']['declaration.member.method.signature.static.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.public'>,
 			declaration_member_method_signature_static_public$Slots
@@ -3452,14 +3551,14 @@ type _I22 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.static.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.static.protected'>,
-			declaration_member_method_static_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.method.static.protected.internal'>,
+			declaration_member_method_static_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.static.protected', 'method.static.protected'>,
-			declaration_member_method_static_protected$Slots
+			TailInput<JavaMap, 'declaration.member.method.static.protected.internal', 'method.static.protected.internal'>,
+			declaration_member_method_static_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.static.protected']
+	| JavaMap['nodes']['declaration.member.method.static.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.static.public'>,
 			declaration_member_method_static_public$Slots
@@ -3478,12 +3577,15 @@ type _I22 =
 			declaration_type_class_private$Slots
 	  >
 	| JavaMap['nodes']['declaration.type.class.private']
-	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.protected'>, declaration_type_class_protected$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.class.protected', 'class.protected'>,
-			declaration_type_class_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.class.protected.internal'>,
+			declaration_type_class_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.protected']
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.type.class.protected.internal', 'class.protected.internal'>,
+			declaration_type_class_protected_internal$Slots
+	  >
+	| JavaMap['nodes']['declaration.type.class.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.public'>, declaration_type_class_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.class.public', 'class.public'>, declaration_type_class_public$Slots>
 	| JavaMap['nodes']['declaration.type.class.public']
@@ -3497,14 +3599,14 @@ type _I22 =
 	  >
 	| JavaMap['nodes']['declaration.type.class.record.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.type.class.record.protected'>,
-			declaration_type_class_record_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.class.record.protected.internal'>,
+			declaration_type_class_record_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.class.record.protected', 'record.protected'>,
-			declaration_type_class_record_protected$Slots
+			TailInput<JavaMap, 'declaration.type.class.record.protected.internal', 'record.protected.internal'>,
+			declaration_type_class_record_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.record.protected']
+	| JavaMap['nodes']['declaration.type.class.record.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.record.public'>, declaration_type_class_record_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.class.record.public', 'record.public'>,
@@ -3517,12 +3619,15 @@ type _I22 =
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.private'>, declaration_type_enum_private$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum.private', 'enum.private'>, declaration_type_enum_private$Slots>
 	| JavaMap['nodes']['declaration.type.enum.private']
-	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.protected'>, declaration_type_enum_protected$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.enum.protected', 'enum.protected'>,
-			declaration_type_enum_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.enum.protected.internal'>,
+			declaration_type_enum_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.enum.protected']
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.type.enum.protected.internal', 'enum.protected.internal'>,
+			declaration_type_enum_protected_internal$Slots
+	  >
+	| JavaMap['nodes']['declaration.type.enum.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.public'>, declaration_type_enum_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum.public', 'enum.public'>, declaration_type_enum_public$Slots>
 	| JavaMap['nodes']['declaration.type.enum.public']
@@ -3545,14 +3650,14 @@ type _I22 =
 	  >
 	| JavaMap['nodes']['declaration.type.interface.annotation.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.type.interface.annotation.protected'>,
-			declaration_type_interface_annotation_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.interface.annotation.protected.internal'>,
+			declaration_type_interface_annotation_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.interface.annotation.protected', 'annotation.protected'>,
-			declaration_type_interface_annotation_protected$Slots
+			TailInput<JavaMap, 'declaration.type.interface.annotation.protected.internal', 'annotation.protected.internal'>,
+			declaration_type_interface_annotation_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation.protected']
+	| JavaMap['nodes']['declaration.type.interface.annotation.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.annotation.public'>,
 			declaration_type_interface_annotation_public$Slots
@@ -3568,12 +3673,15 @@ type _I22 =
 			declaration_type_interface_private$Slots
 	  >
 	| JavaMap['nodes']['declaration.type.interface.private']
-	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.protected'>, declaration_type_interface_protected$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.interface.protected', 'interface.protected'>,
-			declaration_type_interface_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.interface.protected.internal'>,
+			declaration_type_interface_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.protected']
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.type.interface.protected.internal', 'interface.protected.internal'>,
+			declaration_type_interface_protected_internal$Slots
+	  >
+	| JavaMap['nodes']['declaration.type.interface.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.public'>, declaration_type_interface_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.interface.public', 'interface.public'>,
@@ -3652,12 +3760,15 @@ type _I23 =
 			declaration_type_class_private$Slots
 	  >
 	| JavaMap['nodes']['declaration.type.class.private']
-	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.protected'>, declaration_type_class_protected$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.class.protected', 'class.protected'>,
-			declaration_type_class_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.class.protected.internal'>,
+			declaration_type_class_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.protected']
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.type.class.protected.internal', 'class.protected.internal'>,
+			declaration_type_class_protected_internal$Slots
+	  >
+	| JavaMap['nodes']['declaration.type.class.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.public'>, declaration_type_class_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.class.public', 'class.public'>, declaration_type_class_public$Slots>
 	| JavaMap['nodes']['declaration.type.class.public']
@@ -3667,12 +3778,15 @@ type _I23 =
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.private'>, declaration_type_enum_private$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum.private', 'enum.private'>, declaration_type_enum_private$Slots>
 	| JavaMap['nodes']['declaration.type.enum.private']
-	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.protected'>, declaration_type_enum_protected$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.enum.protected', 'enum.protected'>,
-			declaration_type_enum_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.enum.protected.internal'>,
+			declaration_type_enum_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.enum.protected']
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.type.enum.protected.internal', 'enum.protected.internal'>,
+			declaration_type_enum_protected_internal$Slots
+	  >
+	| JavaMap['nodes']['declaration.type.enum.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.public'>, declaration_type_enum_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum.public', 'enum.public'>, declaration_type_enum_public$Slots>
 	| JavaMap['nodes']['declaration.type.enum.public']
@@ -3695,14 +3809,14 @@ type _I23 =
 	  >
 	| JavaMap['nodes']['declaration.type.interface.annotation.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.type.interface.annotation.protected'>,
-			declaration_type_interface_annotation_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.interface.annotation.protected.internal'>,
+			declaration_type_interface_annotation_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.interface.annotation.protected', 'annotation.protected'>,
-			declaration_type_interface_annotation_protected$Slots
+			TailInput<JavaMap, 'declaration.type.interface.annotation.protected.internal', 'annotation.protected.internal'>,
+			declaration_type_interface_annotation_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation.protected']
+	| JavaMap['nodes']['declaration.type.interface.annotation.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.annotation.public'>,
 			declaration_type_interface_annotation_public$Slots
@@ -3718,12 +3832,15 @@ type _I23 =
 			declaration_type_interface_private$Slots
 	  >
 	| JavaMap['nodes']['declaration.type.interface.private']
-	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.protected'>, declaration_type_interface_protected$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.interface.protected', 'interface.protected'>,
-			declaration_type_interface_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.interface.protected.internal'>,
+			declaration_type_interface_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.protected']
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.type.interface.protected.internal', 'interface.protected.internal'>,
+			declaration_type_interface_protected_internal$Slots
+	  >
+	| JavaMap['nodes']['declaration.type.interface.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.public'>, declaration_type_interface_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.interface.public', 'interface.public'>,
@@ -6628,12 +6745,15 @@ type _I48 =
 			declaration_member_method_private$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.private']
-	| ArmInput<BuildInput<JavaMap, 'declaration.member.method.protected'>, declaration_member_method_protected$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.protected', 'method.protected'>,
-			declaration_member_method_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.method.protected.internal'>,
+			declaration_member_method_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.protected']
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.protected.internal', 'method.protected.internal'>,
+			declaration_member_method_protected_internal$Slots
+	  >
+	| JavaMap['nodes']['declaration.member.method.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.member.method.public', 'method.public'>,
@@ -6659,14 +6779,18 @@ type _I48 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.abstract']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.protected'>,
-			declaration_member_method_signature_abstract_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.protected.internal'>,
+			declaration_member_method_signature_abstract_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.abstract.protected', 'abstract.protected'>,
-			declaration_member_method_signature_abstract_protected$Slots
+			TailInput<
+				JavaMap,
+				'declaration.member.method.signature.abstract.protected.internal',
+				'abstract.protected.internal'
+			>,
+			declaration_member_method_signature_abstract_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.abstract.protected']
+	| JavaMap['nodes']['declaration.member.method.signature.abstract.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>,
 			declaration_member_method_signature_abstract_public$296$Slots
@@ -6700,14 +6824,18 @@ type _I48 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.extern.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.extern.protected'>,
-			declaration_member_method_signature_extern_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.method.signature.extern.protected.internal'>,
+			declaration_member_method_signature_extern_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.extern.protected', 'signature.extern.protected'>,
-			declaration_member_method_signature_extern_protected$Slots
+			TailInput<
+				JavaMap,
+				'declaration.member.method.signature.extern.protected.internal',
+				'signature.extern.protected.internal'
+			>,
+			declaration_member_method_signature_extern_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.extern.protected']
+	| JavaMap['nodes']['declaration.member.method.signature.extern.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.extern.public'>,
 			declaration_member_method_signature_extern_public$Slots
@@ -6727,14 +6855,14 @@ type _I48 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.protected'>,
-			declaration_member_method_signature_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.method.signature.protected.internal'>,
+			declaration_member_method_signature_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.protected', 'signature.protected'>,
-			declaration_member_method_signature_protected$Slots
+			TailInput<JavaMap, 'declaration.member.method.signature.protected.internal', 'signature.protected.internal'>,
+			declaration_member_method_signature_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.protected']
+	| JavaMap['nodes']['declaration.member.method.signature.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>,
 			declaration_member_method_signature_public$296$Slots
@@ -6772,14 +6900,18 @@ type _I48 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.static.extern.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.static.extern.protected'>,
-			declaration_member_method_signature_static_extern_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.method.signature.static.extern.protected.internal'>,
+			declaration_member_method_signature_static_extern_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.static.extern.protected', 'static.extern.protected'>,
-			declaration_member_method_signature_static_extern_protected$Slots
+			TailInput<
+				JavaMap,
+				'declaration.member.method.signature.static.extern.protected.internal',
+				'static.extern.protected.internal'
+			>,
+			declaration_member_method_signature_static_extern_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.extern.protected']
+	| JavaMap['nodes']['declaration.member.method.signature.static.extern.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.extern.public'>,
 			declaration_member_method_signature_static_extern_public$Slots
@@ -6799,14 +6931,18 @@ type _I48 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.static.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.static.protected'>,
-			declaration_member_method_signature_static_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.method.signature.static.protected.internal'>,
+			declaration_member_method_signature_static_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.static.protected', 'signature.static.protected'>,
-			declaration_member_method_signature_static_protected$Slots
+			TailInput<
+				JavaMap,
+				'declaration.member.method.signature.static.protected.internal',
+				'signature.static.protected.internal'
+			>,
+			declaration_member_method_signature_static_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.signature.static.protected']
+	| JavaMap['nodes']['declaration.member.method.signature.static.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.signature.static.public'>,
 			declaration_member_method_signature_static_public$Slots
@@ -6832,14 +6968,14 @@ type _I48 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.static.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.static.protected'>,
-			declaration_member_method_static_protected$Slots
+			BuildInput<JavaMap, 'declaration.member.method.static.protected.internal'>,
+			declaration_member_method_static_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.static.protected', 'method.static.protected'>,
-			declaration_member_method_static_protected$Slots
+			TailInput<JavaMap, 'declaration.member.method.static.protected.internal', 'method.static.protected.internal'>,
+			declaration_member_method_static_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.member.method.static.protected']
+	| JavaMap['nodes']['declaration.member.method.static.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.member.method.static.public'>,
 			declaration_member_method_static_public$Slots
@@ -6860,12 +6996,15 @@ type _I48 =
 			declaration_type_class_private$Slots
 	  >
 	| JavaMap['nodes']['declaration.type.class.private']
-	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.protected'>, declaration_type_class_protected$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.class.protected', 'class.protected'>,
-			declaration_type_class_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.class.protected.internal'>,
+			declaration_type_class_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.protected']
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.type.class.protected.internal', 'class.protected.internal'>,
+			declaration_type_class_protected_internal$Slots
+	  >
+	| JavaMap['nodes']['declaration.type.class.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.public'>, declaration_type_class_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.class.public', 'class.public'>, declaration_type_class_public$Slots>
 	| JavaMap['nodes']['declaration.type.class.public']
@@ -6879,14 +7018,14 @@ type _I48 =
 	  >
 	| JavaMap['nodes']['declaration.type.class.record.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.type.class.record.protected'>,
-			declaration_type_class_record_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.class.record.protected.internal'>,
+			declaration_type_class_record_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.class.record.protected', 'record.protected'>,
-			declaration_type_class_record_protected$Slots
+			TailInput<JavaMap, 'declaration.type.class.record.protected.internal', 'record.protected.internal'>,
+			declaration_type_class_record_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.class.record.protected']
+	| JavaMap['nodes']['declaration.type.class.record.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.class.record.public'>, declaration_type_class_record_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.class.record.public', 'record.public'>,
@@ -6899,12 +7038,15 @@ type _I48 =
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.private'>, declaration_type_enum_private$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum.private', 'enum.private'>, declaration_type_enum_private$Slots>
 	| JavaMap['nodes']['declaration.type.enum.private']
-	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.protected'>, declaration_type_enum_protected$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.enum.protected', 'enum.protected'>,
-			declaration_type_enum_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.enum.protected.internal'>,
+			declaration_type_enum_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.enum.protected']
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.type.enum.protected.internal', 'enum.protected.internal'>,
+			declaration_type_enum_protected_internal$Slots
+	  >
+	| JavaMap['nodes']['declaration.type.enum.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.enum.public'>, declaration_type_enum_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.type.enum.public', 'enum.public'>, declaration_type_enum_public$Slots>
 	| JavaMap['nodes']['declaration.type.enum.public']
@@ -6927,14 +7069,14 @@ type _I48 =
 	  >
 	| JavaMap['nodes']['declaration.type.interface.annotation.private']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.type.interface.annotation.protected'>,
-			declaration_type_interface_annotation_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.interface.annotation.protected.internal'>,
+			declaration_type_interface_annotation_protected_internal$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.interface.annotation.protected', 'annotation.protected'>,
-			declaration_type_interface_annotation_protected$Slots
+			TailInput<JavaMap, 'declaration.type.interface.annotation.protected.internal', 'annotation.protected.internal'>,
+			declaration_type_interface_annotation_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.annotation.protected']
+	| JavaMap['nodes']['declaration.type.interface.annotation.protected.internal']
 	| ArmInput<
 			BuildInput<JavaMap, 'declaration.type.interface.annotation.public'>,
 			declaration_type_interface_annotation_public$Slots
@@ -6950,12 +7092,15 @@ type _I48 =
 			declaration_type_interface_private$Slots
 	  >
 	| JavaMap['nodes']['declaration.type.interface.private']
-	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.protected'>, declaration_type_interface_protected$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.type.interface.protected', 'interface.protected'>,
-			declaration_type_interface_protected$Slots
+			BuildInput<JavaMap, 'declaration.type.interface.protected.internal'>,
+			declaration_type_interface_protected_internal$Slots
 	  >
-	| JavaMap['nodes']['declaration.type.interface.protected']
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.type.interface.protected.internal', 'interface.protected.internal'>,
+			declaration_type_interface_protected_internal$Slots
+	  >
+	| JavaMap['nodes']['declaration.type.interface.protected.internal']
 	| ArmInput<BuildInput<JavaMap, 'declaration.type.interface.public'>, declaration_type_interface_public$Slots>
 	| ArmInput<
 			TailInput<JavaMap, 'declaration.type.interface.public', 'interface.public'>,
@@ -7541,9 +7686,9 @@ type declaration_member_constructor_compact_private$Slots = {
 	readonly attributes: declaration_member_constructor_compact_private$297_attributes$Item;
 	readonly statements: declaration_member_constructor_compact_private$297_statements$Item;
 };
-type declaration_member_constructor_compact_protected$Slots = {
-	readonly attributes: declaration_member_constructor_compact_protected$297_attributes$Item;
-	readonly statements: declaration_member_constructor_compact_protected$297_statements$Item;
+type declaration_member_constructor_compact_protected_internal$Slots = {
+	readonly attributes: declaration_member_constructor_compact_protected_internal$297_attributes$Item;
+	readonly statements: declaration_member_constructor_compact_protected_internal$297_statements$Item;
 };
 type declaration_member_constructor_compact_public$Slots = {
 	readonly attributes: declaration_member_constructor_compact_public$297_attributes$Item;
@@ -7559,15 +7704,15 @@ type declaration_member_constructor_private$Slots = {
 	readonly thrown: declaration_member_constructor_private$261_thrown$item$Item;
 	readonly typeParameters: declaration_member_constructor_private$261_typeParameters$item$Item;
 };
-type declaration_member_constructor_protected$Slots = {
-	readonly attributes: declaration_member_constructor_protected$261_attributes$Item;
+type declaration_member_constructor_protected_internal$Slots = {
+	readonly attributes: declaration_member_constructor_protected_internal$261_attributes$Item;
 	readonly parameters:
-		| declaration_member_constructor_protected$261_parameters$Item
-		| declaration_member_constructor_protected$261_parameters$1$Item;
-	readonly receiver: declaration_member_constructor_protected$261_receiver$Item;
-	readonly statements: declaration_member_constructor_protected$261_statements$item$Item;
-	readonly thrown: declaration_member_constructor_protected$261_thrown$item$Item;
-	readonly typeParameters: declaration_member_constructor_protected$261_typeParameters$item$Item;
+		| declaration_member_constructor_protected_internal$261_parameters$Item
+		| declaration_member_constructor_protected_internal$261_parameters$1$Item;
+	readonly receiver: declaration_member_constructor_protected_internal$261_receiver$Item;
+	readonly statements: declaration_member_constructor_protected_internal$261_statements$item$Item;
+	readonly thrown: declaration_member_constructor_protected_internal$261_thrown$item$Item;
+	readonly typeParameters: declaration_member_constructor_protected_internal$261_typeParameters$item$Item;
 };
 type declaration_member_constructor_public$Slots = {
 	readonly attributes: declaration_member_constructor_public$261_attributes$Item;
@@ -7594,10 +7739,10 @@ type declaration_member_field_private$Slots = {
 	readonly declarators: declaration_member_field_private$266_declarators$Item;
 	readonly type: declaration_member_field_private$266_type$Item;
 };
-type declaration_member_field_protected$Slots = {
-	readonly attributes: declaration_member_field_protected$266_attributes$Item;
-	readonly declarators: declaration_member_field_protected$266_declarators$Item;
-	readonly type: declaration_member_field_protected$266_type$Item;
+type declaration_member_field_protected_internal$Slots = {
+	readonly attributes: declaration_member_field_protected_internal$266_attributes$Item;
+	readonly declarators: declaration_member_field_protected_internal$266_declarators$Item;
+	readonly type: declaration_member_field_protected_internal$266_type$Item;
 };
 type declaration_member_field_public$Slots = {
 	readonly attributes: declaration_member_field_public$266_attributes$Item;
@@ -7628,19 +7773,19 @@ type declaration_member_method_private$Slots = {
 	readonly thrown: declaration_member_method_private$296_thrown$item$Item;
 	readonly typeParameters: declaration_member_method_private$296_typeParameters$item$Item;
 };
-type declaration_member_method_protected$Slots = {
+type declaration_member_method_protected_internal$Slots = {
 	readonly attributes:
-		| declaration_member_method_protected$296_attributes$Item
-		| declaration_member_method_protected$296_attributes$1$Item;
-	readonly dimensions: declaration_member_method_protected$296_dimensions$Item;
+		| declaration_member_method_protected_internal$296_attributes$Item
+		| declaration_member_method_protected_internal$296_attributes$1$Item;
+	readonly dimensions: declaration_member_method_protected_internal$296_dimensions$Item;
 	readonly parameters:
-		| declaration_member_method_protected$296_parameters$Item
-		| declaration_member_method_protected$296_parameters$1$Item;
-	readonly receiver: declaration_member_method_protected$296_receiver$Item;
-	readonly returnType: declaration_member_method_protected$296_returnType$Item;
-	readonly statements: declaration_member_method_protected$296_statements$Item;
-	readonly thrown: declaration_member_method_protected$296_thrown$item$Item;
-	readonly typeParameters: declaration_member_method_protected$296_typeParameters$item$Item;
+		| declaration_member_method_protected_internal$296_parameters$Item
+		| declaration_member_method_protected_internal$296_parameters$1$Item;
+	readonly receiver: declaration_member_method_protected_internal$296_receiver$Item;
+	readonly returnType: declaration_member_method_protected_internal$296_returnType$Item;
+	readonly statements: declaration_member_method_protected_internal$296_statements$Item;
+	readonly thrown: declaration_member_method_protected_internal$296_thrown$item$Item;
+	readonly typeParameters: declaration_member_method_protected_internal$296_typeParameters$item$Item;
 };
 type declaration_member_method_public$Slots = {
 	readonly attributes:
@@ -7698,18 +7843,18 @@ type declaration_member_method_signature_abstract$296$Slots = {
 	readonly thrown: declaration_member_method_signature_abstract$296_thrown$item$Item;
 	readonly typeParameters: declaration_member_method_signature_abstract$296_typeParameters$item$Item;
 };
-type declaration_member_method_signature_abstract_protected$Slots = {
+type declaration_member_method_signature_abstract_protected_internal$Slots = {
 	readonly attributes:
-		| declaration_member_method_signature_abstract_protected$296_attributes$Item
-		| declaration_member_method_signature_abstract_protected$296_attributes$1$Item;
-	readonly dimensions: declaration_member_method_signature_abstract_protected$296_dimensions$Item;
+		| declaration_member_method_signature_abstract_protected_internal$296_attributes$Item
+		| declaration_member_method_signature_abstract_protected_internal$296_attributes$1$Item;
+	readonly dimensions: declaration_member_method_signature_abstract_protected_internal$296_dimensions$Item;
 	readonly parameters:
-		| declaration_member_method_signature_abstract_protected$296_parameters$Item
-		| declaration_member_method_signature_abstract_protected$296_parameters$1$Item;
-	readonly receiver: declaration_member_method_signature_abstract_protected$296_receiver$Item;
-	readonly returnType: declaration_member_method_signature_abstract_protected$296_returnType$Item;
-	readonly thrown: declaration_member_method_signature_abstract_protected$296_thrown$item$Item;
-	readonly typeParameters: declaration_member_method_signature_abstract_protected$296_typeParameters$item$Item;
+		| declaration_member_method_signature_abstract_protected_internal$296_parameters$Item
+		| declaration_member_method_signature_abstract_protected_internal$296_parameters$1$Item;
+	readonly receiver: declaration_member_method_signature_abstract_protected_internal$296_receiver$Item;
+	readonly returnType: declaration_member_method_signature_abstract_protected_internal$296_returnType$Item;
+	readonly thrown: declaration_member_method_signature_abstract_protected_internal$296_thrown$item$Item;
+	readonly typeParameters: declaration_member_method_signature_abstract_protected_internal$296_typeParameters$item$Item;
 };
 type declaration_member_method_signature_abstract_public$270$Slots = {
 	readonly attributes: declaration_member_method_signature_abstract_public$270_attributes$Item;
@@ -7758,18 +7903,18 @@ type declaration_member_method_signature_extern_private$Slots = {
 	readonly thrown: declaration_member_method_signature_extern_private$296_thrown$item$Item;
 	readonly typeParameters: declaration_member_method_signature_extern_private$296_typeParameters$item$Item;
 };
-type declaration_member_method_signature_extern_protected$Slots = {
+type declaration_member_method_signature_extern_protected_internal$Slots = {
 	readonly attributes:
-		| declaration_member_method_signature_extern_protected$296_attributes$Item
-		| declaration_member_method_signature_extern_protected$296_attributes$1$Item;
-	readonly dimensions: declaration_member_method_signature_extern_protected$296_dimensions$Item;
+		| declaration_member_method_signature_extern_protected_internal$296_attributes$Item
+		| declaration_member_method_signature_extern_protected_internal$296_attributes$1$Item;
+	readonly dimensions: declaration_member_method_signature_extern_protected_internal$296_dimensions$Item;
 	readonly parameters:
-		| declaration_member_method_signature_extern_protected$296_parameters$Item
-		| declaration_member_method_signature_extern_protected$296_parameters$1$Item;
-	readonly receiver: declaration_member_method_signature_extern_protected$296_receiver$Item;
-	readonly returnType: declaration_member_method_signature_extern_protected$296_returnType$Item;
-	readonly thrown: declaration_member_method_signature_extern_protected$296_thrown$item$Item;
-	readonly typeParameters: declaration_member_method_signature_extern_protected$296_typeParameters$item$Item;
+		| declaration_member_method_signature_extern_protected_internal$296_parameters$Item
+		| declaration_member_method_signature_extern_protected_internal$296_parameters$1$Item;
+	readonly receiver: declaration_member_method_signature_extern_protected_internal$296_receiver$Item;
+	readonly returnType: declaration_member_method_signature_extern_protected_internal$296_returnType$Item;
+	readonly thrown: declaration_member_method_signature_extern_protected_internal$296_thrown$item$Item;
+	readonly typeParameters: declaration_member_method_signature_extern_protected_internal$296_typeParameters$item$Item;
 };
 type declaration_member_method_signature_extern_public$Slots = {
 	readonly attributes:
@@ -7797,18 +7942,18 @@ type declaration_member_method_signature_private$Slots = {
 	readonly thrown: declaration_member_method_signature_private$296_thrown$item$Item;
 	readonly typeParameters: declaration_member_method_signature_private$296_typeParameters$item$Item;
 };
-type declaration_member_method_signature_protected$Slots = {
+type declaration_member_method_signature_protected_internal$Slots = {
 	readonly attributes:
-		| declaration_member_method_signature_protected$296_attributes$Item
-		| declaration_member_method_signature_protected$296_attributes$1$Item;
-	readonly dimensions: declaration_member_method_signature_protected$296_dimensions$Item;
+		| declaration_member_method_signature_protected_internal$296_attributes$Item
+		| declaration_member_method_signature_protected_internal$296_attributes$1$Item;
+	readonly dimensions: declaration_member_method_signature_protected_internal$296_dimensions$Item;
 	readonly parameters:
-		| declaration_member_method_signature_protected$296_parameters$Item
-		| declaration_member_method_signature_protected$296_parameters$1$Item;
-	readonly receiver: declaration_member_method_signature_protected$296_receiver$Item;
-	readonly returnType: declaration_member_method_signature_protected$296_returnType$Item;
-	readonly thrown: declaration_member_method_signature_protected$296_thrown$item$Item;
-	readonly typeParameters: declaration_member_method_signature_protected$296_typeParameters$item$Item;
+		| declaration_member_method_signature_protected_internal$296_parameters$Item
+		| declaration_member_method_signature_protected_internal$296_parameters$1$Item;
+	readonly receiver: declaration_member_method_signature_protected_internal$296_receiver$Item;
+	readonly returnType: declaration_member_method_signature_protected_internal$296_returnType$Item;
+	readonly thrown: declaration_member_method_signature_protected_internal$296_thrown$item$Item;
+	readonly typeParameters: declaration_member_method_signature_protected_internal$296_typeParameters$item$Item;
 };
 type declaration_member_method_signature_public$270$Slots = {
 	readonly attributes: declaration_member_method_signature_public$270_attributes$Item;
@@ -7870,18 +8015,18 @@ type declaration_member_method_signature_static_extern_private$Slots = {
 	readonly thrown: declaration_member_method_signature_static_extern_private$296_thrown$item$Item;
 	readonly typeParameters: declaration_member_method_signature_static_extern_private$296_typeParameters$item$Item;
 };
-type declaration_member_method_signature_static_extern_protected$Slots = {
+type declaration_member_method_signature_static_extern_protected_internal$Slots = {
 	readonly attributes:
-		| declaration_member_method_signature_static_extern_protected$296_attributes$Item
-		| declaration_member_method_signature_static_extern_protected$296_attributes$1$Item;
-	readonly dimensions: declaration_member_method_signature_static_extern_protected$296_dimensions$Item;
+		| declaration_member_method_signature_static_extern_protected_internal$296_attributes$Item
+		| declaration_member_method_signature_static_extern_protected_internal$296_attributes$1$Item;
+	readonly dimensions: declaration_member_method_signature_static_extern_protected_internal$296_dimensions$Item;
 	readonly parameters:
-		| declaration_member_method_signature_static_extern_protected$296_parameters$Item
-		| declaration_member_method_signature_static_extern_protected$296_parameters$1$Item;
-	readonly receiver: declaration_member_method_signature_static_extern_protected$296_receiver$Item;
-	readonly returnType: declaration_member_method_signature_static_extern_protected$296_returnType$Item;
-	readonly thrown: declaration_member_method_signature_static_extern_protected$296_thrown$item$Item;
-	readonly typeParameters: declaration_member_method_signature_static_extern_protected$296_typeParameters$item$Item;
+		| declaration_member_method_signature_static_extern_protected_internal$296_parameters$Item
+		| declaration_member_method_signature_static_extern_protected_internal$296_parameters$1$Item;
+	readonly receiver: declaration_member_method_signature_static_extern_protected_internal$296_receiver$Item;
+	readonly returnType: declaration_member_method_signature_static_extern_protected_internal$296_returnType$Item;
+	readonly thrown: declaration_member_method_signature_static_extern_protected_internal$296_thrown$item$Item;
+	readonly typeParameters: declaration_member_method_signature_static_extern_protected_internal$296_typeParameters$item$Item;
 };
 type declaration_member_method_signature_static_extern_public$Slots = {
 	readonly attributes:
@@ -7909,18 +8054,18 @@ type declaration_member_method_signature_static_private$Slots = {
 	readonly thrown: declaration_member_method_signature_static_private$296_thrown$item$Item;
 	readonly typeParameters: declaration_member_method_signature_static_private$296_typeParameters$item$Item;
 };
-type declaration_member_method_signature_static_protected$Slots = {
+type declaration_member_method_signature_static_protected_internal$Slots = {
 	readonly attributes:
-		| declaration_member_method_signature_static_protected$296_attributes$Item
-		| declaration_member_method_signature_static_protected$296_attributes$1$Item;
-	readonly dimensions: declaration_member_method_signature_static_protected$296_dimensions$Item;
+		| declaration_member_method_signature_static_protected_internal$296_attributes$Item
+		| declaration_member_method_signature_static_protected_internal$296_attributes$1$Item;
+	readonly dimensions: declaration_member_method_signature_static_protected_internal$296_dimensions$Item;
 	readonly parameters:
-		| declaration_member_method_signature_static_protected$296_parameters$Item
-		| declaration_member_method_signature_static_protected$296_parameters$1$Item;
-	readonly receiver: declaration_member_method_signature_static_protected$296_receiver$Item;
-	readonly returnType: declaration_member_method_signature_static_protected$296_returnType$Item;
-	readonly thrown: declaration_member_method_signature_static_protected$296_thrown$item$Item;
-	readonly typeParameters: declaration_member_method_signature_static_protected$296_typeParameters$item$Item;
+		| declaration_member_method_signature_static_protected_internal$296_parameters$Item
+		| declaration_member_method_signature_static_protected_internal$296_parameters$1$Item;
+	readonly receiver: declaration_member_method_signature_static_protected_internal$296_receiver$Item;
+	readonly returnType: declaration_member_method_signature_static_protected_internal$296_returnType$Item;
+	readonly thrown: declaration_member_method_signature_static_protected_internal$296_thrown$item$Item;
+	readonly typeParameters: declaration_member_method_signature_static_protected_internal$296_typeParameters$item$Item;
 };
 type declaration_member_method_signature_static_public$Slots = {
 	readonly attributes:
@@ -7963,19 +8108,19 @@ type declaration_member_method_static_private$Slots = {
 	readonly thrown: declaration_member_method_static_private$296_thrown$item$Item;
 	readonly typeParameters: declaration_member_method_static_private$296_typeParameters$item$Item;
 };
-type declaration_member_method_static_protected$Slots = {
+type declaration_member_method_static_protected_internal$Slots = {
 	readonly attributes:
-		| declaration_member_method_static_protected$296_attributes$Item
-		| declaration_member_method_static_protected$296_attributes$1$Item;
-	readonly dimensions: declaration_member_method_static_protected$296_dimensions$Item;
+		| declaration_member_method_static_protected_internal$296_attributes$Item
+		| declaration_member_method_static_protected_internal$296_attributes$1$Item;
+	readonly dimensions: declaration_member_method_static_protected_internal$296_dimensions$Item;
 	readonly parameters:
-		| declaration_member_method_static_protected$296_parameters$Item
-		| declaration_member_method_static_protected$296_parameters$1$Item;
-	readonly receiver: declaration_member_method_static_protected$296_receiver$Item;
-	readonly returnType: declaration_member_method_static_protected$296_returnType$Item;
-	readonly statements: declaration_member_method_static_protected$296_statements$Item;
-	readonly thrown: declaration_member_method_static_protected$296_thrown$item$Item;
-	readonly typeParameters: declaration_member_method_static_protected$296_typeParameters$item$Item;
+		| declaration_member_method_static_protected_internal$296_parameters$Item
+		| declaration_member_method_static_protected_internal$296_parameters$1$Item;
+	readonly receiver: declaration_member_method_static_protected_internal$296_receiver$Item;
+	readonly returnType: declaration_member_method_static_protected_internal$296_returnType$Item;
+	readonly statements: declaration_member_method_static_protected_internal$296_statements$Item;
+	readonly thrown: declaration_member_method_static_protected_internal$296_thrown$item$Item;
+	readonly typeParameters: declaration_member_method_static_protected_internal$296_typeParameters$item$Item;
 };
 type declaration_member_method_static_public$Slots = {
 	readonly attributes:
@@ -8042,13 +8187,13 @@ type declaration_type_class_private$Slots = {
 	readonly permitting: declaration_type_class_private$250_permitting$item$Item;
 	readonly typeParameters: declaration_type_class_private$250_typeParameters$item$Item;
 };
-type declaration_type_class_protected$Slots = {
-	readonly attributes: declaration_type_class_protected$250_attributes$Item;
-	readonly extends: declaration_type_class_protected$250_extends$Item;
-	readonly implements: declaration_type_class_protected$250_implements$item$Item;
-	readonly members: declaration_type_class_protected$250_members$item$Item;
-	readonly permitting: declaration_type_class_protected$250_permitting$item$Item;
-	readonly typeParameters: declaration_type_class_protected$250_typeParameters$item$Item;
+type declaration_type_class_protected_internal$Slots = {
+	readonly attributes: declaration_type_class_protected_internal$250_attributes$Item;
+	readonly extends: declaration_type_class_protected_internal$250_extends$Item;
+	readonly implements: declaration_type_class_protected_internal$250_implements$item$Item;
+	readonly members: declaration_type_class_protected_internal$250_members$item$Item;
+	readonly permitting: declaration_type_class_protected_internal$250_permitting$item$Item;
+	readonly typeParameters: declaration_type_class_protected_internal$250_typeParameters$item$Item;
 };
 type declaration_type_class_public$Slots = {
 	readonly attributes: declaration_type_class_public$250_attributes$Item;
@@ -8072,12 +8217,12 @@ type declaration_type_class_record_private$Slots = {
 	readonly parameters: declaration_type_class_record_private$267_parameters$Item;
 	readonly typeParameters: declaration_type_class_record_private$267_typeParameters$item$Item;
 };
-type declaration_type_class_record_protected$Slots = {
-	readonly attributes: declaration_type_class_record_protected$267_attributes$Item;
-	readonly implements: declaration_type_class_record_protected$267_implements$item$Item;
-	readonly members: declaration_type_class_record_protected$267_members$item$Item;
-	readonly parameters: declaration_type_class_record_protected$267_parameters$Item;
-	readonly typeParameters: declaration_type_class_record_protected$267_typeParameters$item$Item;
+type declaration_type_class_record_protected_internal$Slots = {
+	readonly attributes: declaration_type_class_record_protected_internal$267_attributes$Item;
+	readonly implements: declaration_type_class_record_protected_internal$267_implements$item$Item;
+	readonly members: declaration_type_class_record_protected_internal$267_members$item$Item;
+	readonly parameters: declaration_type_class_record_protected_internal$267_parameters$Item;
+	readonly typeParameters: declaration_type_class_record_protected_internal$267_typeParameters$item$Item;
 };
 type declaration_type_class_record_public$Slots = {
 	readonly attributes: declaration_type_class_record_public$267_attributes$Item;
@@ -8096,12 +8241,12 @@ type declaration_type_enum_private$Slots = {
 	readonly implements: declaration_type_enum_private$246_implements$item$Item;
 	readonly members: declaration_type_enum_private$246_members$Item | declaration_type_enum_private$246_members$1$Item;
 };
-type declaration_type_enum_protected$Slots = {
-	readonly attributes: declaration_type_enum_protected$246_attributes$Item;
-	readonly implements: declaration_type_enum_protected$246_implements$item$Item;
+type declaration_type_enum_protected_internal$Slots = {
+	readonly attributes: declaration_type_enum_protected_internal$246_attributes$Item;
+	readonly implements: declaration_type_enum_protected_internal$246_implements$item$Item;
 	readonly members:
-		| declaration_type_enum_protected$246_members$Item
-		| declaration_type_enum_protected$246_members$1$Item;
+		| declaration_type_enum_protected_internal$246_members$Item
+		| declaration_type_enum_protected_internal$246_members$1$Item;
 };
 type declaration_type_enum_public$Slots = {
 	readonly attributes: declaration_type_enum_public$246_attributes$Item;
@@ -8123,9 +8268,9 @@ type declaration_type_interface_annotation_private$Slots = {
 	readonly attributes: declaration_type_interface_annotation_private$268_attributes$Item;
 	readonly members: declaration_type_interface_annotation_private$268_members$item$Item;
 };
-type declaration_type_interface_annotation_protected$Slots = {
-	readonly attributes: declaration_type_interface_annotation_protected$268_attributes$Item;
-	readonly members: declaration_type_interface_annotation_protected$268_members$item$Item;
+type declaration_type_interface_annotation_protected_internal$Slots = {
+	readonly attributes: declaration_type_interface_annotation_protected_internal$268_attributes$Item;
+	readonly members: declaration_type_interface_annotation_protected_internal$268_members$item$Item;
 };
 type declaration_type_interface_annotation_public$Slots = {
 	readonly attributes: declaration_type_interface_annotation_public$268_attributes$Item;
@@ -8138,12 +8283,12 @@ type declaration_type_interface_private$Slots = {
 	readonly permitting: declaration_type_interface_private$272_permitting$item$Item;
 	readonly typeParameters: declaration_type_interface_private$272_typeParameters$item$Item;
 };
-type declaration_type_interface_protected$Slots = {
-	readonly attributes: declaration_type_interface_protected$272_attributes$Item;
-	readonly extends: declaration_type_interface_protected$272_extends$item$Item;
-	readonly members: declaration_type_interface_protected$272_members$item$Item;
-	readonly permitting: declaration_type_interface_protected$272_permitting$item$Item;
-	readonly typeParameters: declaration_type_interface_protected$272_typeParameters$item$Item;
+type declaration_type_interface_protected_internal$Slots = {
+	readonly attributes: declaration_type_interface_protected_internal$272_attributes$Item;
+	readonly extends: declaration_type_interface_protected_internal$272_extends$item$Item;
+	readonly members: declaration_type_interface_protected_internal$272_members$item$Item;
+	readonly permitting: declaration_type_interface_protected_internal$272_permitting$item$Item;
+	readonly typeParameters: declaration_type_interface_protected_internal$272_typeParameters$item$Item;
 };
 type declaration_type_interface_public$Slots = {
 	readonly attributes: declaration_type_interface_public$272_attributes$Item;
@@ -10175,9 +10320,9 @@ const clause_case_switch$194_statements = (value: clause_case_switch$Slots['stat
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -10187,9 +10332,9 @@ const clause_case_switch$194_statements = (value: clause_case_switch$Slots['stat
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -10199,9 +10344,9 @@ const clause_case_switch$194_statements = (value: clause_case_switch$Slots['stat
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -10214,18 +10359,18 @@ const clause_case_switch$194_statements = (value: clause_case_switch$Slots['stat
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -11533,9 +11678,9 @@ const clause_case_switch_rule$306_statements$1 = (value: clause_case_switch_rule
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -11545,9 +11690,9 @@ const clause_case_switch_rule$306_statements$1 = (value: clause_case_switch_rule
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -11557,9 +11702,9 @@ const clause_case_switch_rule$306_statements$1 = (value: clause_case_switch_rule
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -11572,18 +11717,18 @@ const clause_case_switch_rule$306_statements$1 = (value: clause_case_switch_rule
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -12622,9 +12767,9 @@ const clause_case_switch_rule$307_statements$1 = (value: clause_case_switch_rule
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -12634,9 +12779,9 @@ const clause_case_switch_rule$307_statements$1 = (value: clause_case_switch_rule
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -12646,9 +12791,9 @@ const clause_case_switch_rule$307_statements$1 = (value: clause_case_switch_rule
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -12661,18 +12806,18 @@ const clause_case_switch_rule$307_statements$1 = (value: clause_case_switch_rule
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -12997,9 +13142,9 @@ const clause_catch$215_statements = (value: clause_catch$Slots['statements']) =>
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -13009,9 +13154,9 @@ const clause_catch$215_statements = (value: clause_catch$Slots['statements']) =>
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -13021,9 +13166,9 @@ const clause_catch$215_statements = (value: clause_catch$Slots['statements']) =>
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -13036,18 +13181,18 @@ const clause_catch$215_statements = (value: clause_catch$Slots['statements']) =>
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -13951,9 +14096,9 @@ const declaration_member_constructor$261_statements$item = (
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -13963,9 +14108,9 @@ const declaration_member_constructor$261_statements$item = (
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -13975,9 +14120,9 @@ const declaration_member_constructor$261_statements$item = (
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -13990,18 +14135,18 @@ const declaration_member_constructor$261_statements$item = (
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -14340,9 +14485,9 @@ const declaration_member_constructor_compact$297_statements = (
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -14352,9 +14497,9 @@ const declaration_member_constructor_compact$297_statements = (
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -14364,9 +14509,9 @@ const declaration_member_constructor_compact$297_statements = (
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -14379,18 +14524,18 @@ const declaration_member_constructor_compact$297_statements = (
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -14643,9 +14788,9 @@ const declaration_member_constructor_compact_private$297_statements = (
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -14655,9 +14800,9 @@ const declaration_member_constructor_compact_private$297_statements = (
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -14667,9 +14812,9 @@ const declaration_member_constructor_compact_private$297_statements = (
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -14682,18 +14827,18 @@ const declaration_member_constructor_compact_private$297_statements = (
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -14844,39 +14989,40 @@ const declaration_member_constructor_compact_private$297_statements = (
 			return unbuilt('declaration.member.constructor.compact.private.statements', value);
 	}
 };
-type declaration_member_constructor_compact_protected$297_attributes$Item = _I7;
-const declaration_member_constructor_compact_protected$297_attributes = (
-	value: declaration_member_constructor_compact_protected$Slots['attributes']
+type declaration_member_constructor_compact_protected_internal$297_attributes$Item = _I7;
+const declaration_member_constructor_compact_protected_internal$297_attributes = (
+	value: declaration_member_constructor_compact_protected_internal$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.constructor.compact.protected.attributes', value);
+		return untexted('declaration.member.constructor.compact.protected.internal.attributes', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.constructor.compact.protected.attributes',
+			'declaration.member.constructor.compact.protected.internal.attributes',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [227, 228])) return value;
-		return unseated('declaration.member.constructor.compact.protected.attributes', value);
+		return unseated('declaration.member.constructor.compact.protected.internal.attributes', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.constructor.compact.protected.attributes', value);
+		return unbuilt('declaration.member.constructor.compact.protected.internal.attributes', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.constructor.compact.protected.attributes', value);
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.constructor.compact.protected.internal.attributes', value);
 		case 'attribute':
 			if (value.path !== undefined && value.arguments === undefined) return attribute$227(value);
 			if (value.arguments !== undefined && value.path !== undefined) return attribute$228(value);
-			return unbuilt('declaration.member.constructor.compact.protected.attributes', value);
+			return unbuilt('declaration.member.constructor.compact.protected.internal.attributes', value);
 		default:
-			return unbuilt('declaration.member.constructor.compact.protected.attributes', value);
+			return unbuilt('declaration.member.constructor.compact.protected.internal.attributes', value);
 	}
 };
-type declaration_member_constructor_compact_protected$297_name$Item = _I0;
-const declaration_member_constructor_compact_protected$297_name = (
-	value: declaration_member_constructor_compact_protected$297_name$Item
+type declaration_member_constructor_compact_protected_internal$297_name$Item = _I0;
+const declaration_member_constructor_compact_protected_internal$297_name = (
+	value: declaration_member_constructor_compact_protected_internal$297_name$Item
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
@@ -14885,38 +15031,38 @@ const declaration_member_constructor_compact_protected$297_name = (
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.constructor.compact.protected.name',
+			'declaration.member.constructor.compact.protected.internal.name',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1])) return value;
-		return unseated('declaration.member.constructor.compact.protected.name', value);
+		return unseated('declaration.member.constructor.compact.protected.internal.name', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.constructor.compact.protected.name', value);
+		return unbuilt('declaration.member.constructor.compact.protected.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'CompactConstructorDeclaration.name'));
 		default:
-			return unbuilt('declaration.member.constructor.compact.protected.name', value);
+			return unbuilt('declaration.member.constructor.compact.protected.internal.name', value);
 	}
 };
-type declaration_member_constructor_compact_protected$297_statements$Item = _I6;
-const declaration_member_constructor_compact_protected$297_statements = (
-	value: declaration_member_constructor_compact_protected$Slots['statements']
+type declaration_member_constructor_compact_protected_internal$297_statements$Item = _I6;
+const declaration_member_constructor_compact_protected_internal$297_statements = (
+	value: declaration_member_constructor_compact_protected_internal$Slots['statements']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
 				return 305;
 			default:
-				return untexted('declaration.member.constructor.compact.protected.statements', value);
+				return untexted('declaration.member.constructor.compact.protected.internal.statements', value);
 		}
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.constructor.compact.protected.statements',
+			'declaration.member.constructor.compact.protected.internal.statements',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
@@ -14933,10 +15079,10 @@ const declaration_member_constructor_compact_protected$297_statements = (
 			return value;
 		if (seated(value, [169, 176, 187, 304, 338, 339])) return b.expressionStatement(value);
 		if (seated(value, [183, 332])) return b.expressionStatement(b.objectCreationExpression(value));
-		return unseated('declaration.member.constructor.compact.protected.statements', value);
+		return unseated('declaration.member.constructor.compact.protected.internal.statements', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.constructor.compact.protected.statements', value);
+		return unbuilt('declaration.member.constructor.compact.protected.internal.statements', value);
 	switch (value.$path) {
 		case 'declaration.module':
 			return declaration_module$234(value);
@@ -14946,9 +15092,9 @@ const declaration_member_constructor_compact_protected$297_statements = (
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -14958,9 +15104,9 @@ const declaration_member_constructor_compact_protected$297_statements = (
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -14970,9 +15116,9 @@ const declaration_member_constructor_compact_protected$297_statements = (
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -14985,18 +15131,18 @@ const declaration_member_constructor_compact_protected$297_statements = (
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -15010,7 +15156,7 @@ const declaration_member_constructor_compact_protected$297_statements = (
 				value.value === undefined
 			)
 				return declaration_variable$295(value);
-			return unbuilt('declaration.member.constructor.compact.protected.statements', value);
+			return unbuilt('declaration.member.constructor.compact.protected.internal.statements', value);
 		case 'constant':
 		case 'declaration.variable.constant':
 			if (
@@ -15021,7 +15167,7 @@ const declaration_member_constructor_compact_protected$297_statements = (
 				value.value === undefined
 			)
 				return declaration_variable_constant$295(value);
-			return unbuilt('declaration.member.constructor.compact.protected.statements', value);
+			return unbuilt('declaration.member.constructor.compact.protected.internal.statements', value);
 		case 'assignment':
 		case 'expression.assignment':
 			return b.expressionStatement(expression_assignment$169(value));
@@ -15142,9 +15288,9 @@ const declaration_member_constructor_compact_protected$297_statements = (
 		case 'statement.try':
 			if (value.finalizer === undefined) return statement_try$336(value);
 			if (value.finalizer !== undefined) return statement_try$337(value);
-			return unbuilt('declaration.member.constructor.compact.protected.statements', value);
+			return unbuilt('declaration.member.constructor.compact.protected.internal.statements', value);
 		default:
-			return unbuilt('declaration.member.constructor.compact.protected.statements', value);
+			return unbuilt('declaration.member.constructor.compact.protected.internal.statements', value);
 	}
 };
 type declaration_member_constructor_compact_public$297_attributes$Item = _I7;
@@ -15249,9 +15395,9 @@ const declaration_member_constructor_compact_public$297_statements = (
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -15261,9 +15407,9 @@ const declaration_member_constructor_compact_public$297_statements = (
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -15273,9 +15419,9 @@ const declaration_member_constructor_compact_public$297_statements = (
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -15288,18 +15434,18 @@ const declaration_member_constructor_compact_public$297_statements = (
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -15648,9 +15794,9 @@ const declaration_member_constructor_private$261_statements$item = (
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -15660,9 +15806,9 @@ const declaration_member_constructor_private$261_statements$item = (
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -15672,9 +15818,9 @@ const declaration_member_constructor_private$261_statements$item = (
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -15687,18 +15833,18 @@ const declaration_member_constructor_private$261_statements$item = (
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -15945,39 +16091,39 @@ const declaration_member_constructor_private$261_typeParameters$item = (
 			return unbuilt('declaration.member.constructor.private.typeParameters', value);
 	}
 };
-type declaration_member_constructor_protected$261_attributes$Item = _I7;
-const declaration_member_constructor_protected$261_attributes = (
-	value: declaration_member_constructor_protected$Slots['attributes']
+type declaration_member_constructor_protected_internal$261_attributes$Item = _I7;
+const declaration_member_constructor_protected_internal$261_attributes = (
+	value: declaration_member_constructor_protected_internal$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.constructor.protected.attributes', value);
+		return untexted('declaration.member.constructor.protected.internal.attributes', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.constructor.protected.attributes',
+			'declaration.member.constructor.protected.internal.attributes',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [227, 228])) return value;
-		return unseated('declaration.member.constructor.protected.attributes', value);
+		return unseated('declaration.member.constructor.protected.internal.attributes', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.constructor.protected.attributes', value);
+		return unbuilt('declaration.member.constructor.protected.internal.attributes', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.constructor.protected.attributes', value);
+			if (Array.isArray(value)) return unbuilt('declaration.member.constructor.protected.internal.attributes', value);
 		case 'attribute':
 			if (value.path !== undefined && value.arguments === undefined) return attribute$227(value);
 			if (value.arguments !== undefined && value.path !== undefined) return attribute$228(value);
-			return unbuilt('declaration.member.constructor.protected.attributes', value);
+			return unbuilt('declaration.member.constructor.protected.internal.attributes', value);
 		default:
-			return unbuilt('declaration.member.constructor.protected.attributes', value);
+			return unbuilt('declaration.member.constructor.protected.internal.attributes', value);
 	}
 };
-type declaration_member_constructor_protected$261_name$Item = _I0;
-const declaration_member_constructor_protected$261_name = (
-	value: declaration_member_constructor_protected$261_name$Item
+type declaration_member_constructor_protected_internal$261_name$Item = _I0;
+const declaration_member_constructor_protected_internal$261_name = (
+	value: declaration_member_constructor_protected_internal$261_name$Item
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
@@ -15986,42 +16132,42 @@ const declaration_member_constructor_protected$261_name = (
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.constructor.protected.name',
+			'declaration.member.constructor.protected.internal.name',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1])) return value;
-		return unseated('declaration.member.constructor.protected.name', value);
+		return unseated('declaration.member.constructor.protected.internal.name', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.constructor.protected.name', value);
+		return unbuilt('declaration.member.constructor.protected.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ConstructorDeclaration.name'));
 		default:
-			return unbuilt('declaration.member.constructor.protected.name', value);
+			return unbuilt('declaration.member.constructor.protected.internal.name', value);
 	}
 };
-type declaration_member_constructor_protected$261_parameters$Item = _I12;
-const declaration_member_constructor_protected$261_parameters = (
-	value: declaration_member_constructor_protected$Slots['parameters']
+type declaration_member_constructor_protected_internal$261_parameters$Item = _I12;
+const declaration_member_constructor_protected_internal$261_parameters = (
+	value: declaration_member_constructor_protected_internal$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.constructor.protected.parameters', value);
+		return untexted('declaration.member.constructor.protected.internal.parameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.constructor.protected.parameters',
+			'declaration.member.constructor.protected.internal.parameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [291, 293])) return value;
-		return unseated('declaration.member.constructor.protected.parameters', value);
+		return unseated('declaration.member.constructor.protected.internal.parameters', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.constructor.protected.parameters', value);
+		return unbuilt('declaration.member.constructor.protected.internal.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -16036,28 +16182,28 @@ const declaration_member_constructor_protected$261_parameters = (
 		case 'declaration.parameter.variadic.constant':
 			return declaration_parameter_variadic_constant$293(value);
 		default:
-			return unbuilt('declaration.member.constructor.protected.parameters', value);
+			return unbuilt('declaration.member.constructor.protected.internal.parameters', value);
 	}
 };
-type declaration_member_constructor_protected$261_parameters$1$Item = _I12;
-const declaration_member_constructor_protected$261_parameters$1 = (
-	value: declaration_member_constructor_protected$Slots['parameters']
+type declaration_member_constructor_protected_internal$261_parameters$1$Item = _I12;
+const declaration_member_constructor_protected_internal$261_parameters$1 = (
+	value: declaration_member_constructor_protected_internal$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.constructor.protected.parameters', value);
+		return untexted('declaration.member.constructor.protected.internal.parameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.constructor.protected.parameters',
+			'declaration.member.constructor.protected.internal.parameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [291, 293])) return value;
-		return unseated('declaration.member.constructor.protected.parameters', value);
+		return unseated('declaration.member.constructor.protected.internal.parameters', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.constructor.protected.parameters', value);
+		return unbuilt('declaration.member.constructor.protected.internal.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -16072,52 +16218,52 @@ const declaration_member_constructor_protected$261_parameters$1 = (
 		case 'declaration.parameter.variadic.constant':
 			return declaration_parameter_variadic_constant$293(value);
 		default:
-			return unbuilt('declaration.member.constructor.protected.parameters', value);
+			return unbuilt('declaration.member.constructor.protected.internal.parameters', value);
 	}
 };
-type declaration_member_constructor_protected$261_receiver$Item = _I13;
-const declaration_member_constructor_protected$261_receiver = (
-	value: declaration_member_constructor_protected$Slots['receiver']
+type declaration_member_constructor_protected_internal$261_receiver$Item = _I13;
+const declaration_member_constructor_protected_internal$261_receiver = (
+	value: declaration_member_constructor_protected_internal$Slots['receiver']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.constructor.protected.receiver', value);
+		return untexted('declaration.member.constructor.protected.internal.receiver', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.constructor.protected.receiver',
+			'declaration.member.constructor.protected.internal.receiver',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [292])) return value;
-		return unseated('declaration.member.constructor.protected.receiver', value);
+		return unseated('declaration.member.constructor.protected.internal.receiver', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.constructor.protected.receiver', value);
+		return unbuilt('declaration.member.constructor.protected.internal.receiver', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.constructor.protected.receiver', value);
+			if (Array.isArray(value)) return unbuilt('declaration.member.constructor.protected.internal.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$292(value);
 		default:
-			return unbuilt('declaration.member.constructor.protected.receiver', value);
+			return unbuilt('declaration.member.constructor.protected.internal.receiver', value);
 	}
 };
-type declaration_member_constructor_protected$261_statements$item$Item = _I14;
-const declaration_member_constructor_protected$261_statements$item = (
-	value: declaration_member_constructor_protected$Slots['statements']
+type declaration_member_constructor_protected_internal$261_statements$item$Item = _I14;
+const declaration_member_constructor_protected_internal$261_statements$item = (
+	value: declaration_member_constructor_protected_internal$Slots['statements']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
 				return 305;
 			default:
-				return untexted('declaration.member.constructor.protected.statements', value);
+				return untexted('declaration.member.constructor.protected.internal.statements', value);
 		}
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.constructor.protected.statements',
+			'declaration.member.constructor.protected.internal.statements',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
@@ -16134,10 +16280,10 @@ const declaration_member_constructor_protected$261_statements$item = (
 			return value;
 		if (seated(value, [169, 176, 187, 304, 338, 339])) return b.expressionStatement(value);
 		if (seated(value, [183, 332])) return b.expressionStatement(b.objectCreationExpression(value));
-		return unseated('declaration.member.constructor.protected.statements', value);
+		return unseated('declaration.member.constructor.protected.internal.statements', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.constructor.protected.statements', value);
+		return unbuilt('declaration.member.constructor.protected.internal.statements', value);
 	switch (value.$path) {
 		case 'declaration.module':
 			return declaration_module$234(value);
@@ -16147,9 +16293,9 @@ const declaration_member_constructor_protected$261_statements$item = (
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -16159,9 +16305,9 @@ const declaration_member_constructor_protected$261_statements$item = (
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -16171,9 +16317,9 @@ const declaration_member_constructor_protected$261_statements$item = (
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -16186,18 +16332,18 @@ const declaration_member_constructor_protected$261_statements$item = (
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -16211,7 +16357,7 @@ const declaration_member_constructor_protected$261_statements$item = (
 				value.value === undefined
 			)
 				return declaration_variable$295(value);
-			return unbuilt('declaration.member.constructor.protected.statements', value);
+			return unbuilt('declaration.member.constructor.protected.internal.statements', value);
 		case 'constant':
 		case 'declaration.variable.constant':
 			if (
@@ -16222,7 +16368,7 @@ const declaration_member_constructor_protected$261_statements$item = (
 				value.value === undefined
 			)
 				return declaration_variable_constant$295(value);
-			return unbuilt('declaration.member.constructor.protected.statements', value);
+			return unbuilt('declaration.member.constructor.protected.internal.statements', value);
 		case 'assignment':
 		case 'expression.assignment':
 			return b.expressionStatement(expression_assignment$169(value));
@@ -16351,14 +16497,14 @@ const declaration_member_constructor_protected$261_statements$item = (
 		case 'statement.try':
 			if (value.finalizer === undefined) return statement_try$336(value);
 			if (value.finalizer !== undefined) return statement_try$337(value);
-			return unbuilt('declaration.member.constructor.protected.statements', value);
+			return unbuilt('declaration.member.constructor.protected.internal.statements', value);
 		default:
-			return unbuilt('declaration.member.constructor.protected.statements', value);
+			return unbuilt('declaration.member.constructor.protected.internal.statements', value);
 	}
 };
-type declaration_member_constructor_protected$261_thrown$item$Item = _I15;
-const declaration_member_constructor_protected$261_thrown$item = (
-	value: declaration_member_constructor_protected$Slots['thrown']
+type declaration_member_constructor_protected_internal$261_thrown$item$Item = _I15;
+const declaration_member_constructor_protected_internal$261_thrown$item = (
+	value: declaration_member_constructor_protected_internal$Slots['thrown']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -16386,17 +16532,17 @@ const declaration_member_constructor_protected$261_thrown$item = (
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.constructor.protected.thrown',
+			'declaration.member.constructor.protected.internal.thrown',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
-		return unseated('declaration.member.constructor.protected.thrown', value);
+		return unseated('declaration.member.constructor.protected.internal.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.constructor.protected.thrown', value);
+		return unbuilt('declaration.member.constructor.protected.internal.thrown', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'Throws.types'));
@@ -16413,35 +16559,36 @@ const declaration_member_constructor_protected$261_thrown$item = (
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$284(value);
 		default:
-			return unbuilt('declaration.member.constructor.protected.thrown', value);
+			return unbuilt('declaration.member.constructor.protected.internal.thrown', value);
 	}
 };
-type declaration_member_constructor_protected$261_typeParameters$item$Item = _I16;
-const declaration_member_constructor_protected$261_typeParameters$item = (
-	value: declaration_member_constructor_protected$Slots['typeParameters']
+type declaration_member_constructor_protected_internal$261_typeParameters$item$Item = _I16;
+const declaration_member_constructor_protected_internal$261_typeParameters$item = (
+	value: declaration_member_constructor_protected_internal$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.constructor.protected.typeParameters', value);
+		return untexted('declaration.member.constructor.protected.internal.typeParameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.constructor.protected.typeParameters',
+			'declaration.member.constructor.protected.internal.typeParameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [253])) return value;
-		return unseated('declaration.member.constructor.protected.typeParameters', value);
+		return unseated('declaration.member.constructor.protected.internal.typeParameters', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.constructor.protected.typeParameters', value);
+		return unbuilt('declaration.member.constructor.protected.internal.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.constructor.protected.typeParameters', value);
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.constructor.protected.internal.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$253(value);
 		default:
-			return unbuilt('declaration.member.constructor.protected.typeParameters', value);
+			return unbuilt('declaration.member.constructor.protected.internal.typeParameters', value);
 	}
 };
 type declaration_member_constructor_public$261_attributes$Item = _I7;
@@ -16640,9 +16787,9 @@ const declaration_member_constructor_public$261_statements$item = (
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -16652,9 +16799,9 @@ const declaration_member_constructor_public$261_statements$item = (
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -16664,9 +16811,9 @@ const declaration_member_constructor_public$261_statements$item = (
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -16679,18 +16826,18 @@ const declaration_member_constructor_public$261_statements$item = (
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -17280,18 +17427,18 @@ const declaration_member_enum_member$249_members = (value: declaration_member_en
 		case 'compact.private':
 		case 'declaration.member.constructor.compact.private':
 			return declaration_member_constructor_compact_private$297(value);
-		case 'compact.protected':
-		case 'declaration.member.constructor.compact.protected':
-			return declaration_member_constructor_compact_protected$297(value);
+		case 'compact.protected.internal':
+		case 'declaration.member.constructor.compact.protected.internal':
+			return declaration_member_constructor_compact_protected_internal$297(value);
 		case 'compact.public':
 		case 'declaration.member.constructor.compact.public':
 			return declaration_member_constructor_compact_public$297(value);
 		case 'constructor.private':
 		case 'declaration.member.constructor.private':
 			return declaration_member_constructor_private$261(value);
-		case 'constructor.protected':
-		case 'declaration.member.constructor.protected':
-			return declaration_member_constructor_protected$261(value);
+		case 'constructor.protected.internal':
+		case 'declaration.member.constructor.protected.internal':
+			return declaration_member_constructor_protected_internal$261(value);
 		case 'constructor.public':
 		case 'declaration.member.constructor.public':
 			return declaration_member_constructor_public$261(value);
@@ -17301,9 +17448,9 @@ const declaration_member_enum_member$249_members = (value: declaration_member_en
 		case 'field.private':
 		case 'declaration.member.field.private':
 			return declaration_member_field_private$266(value);
-		case 'field.protected':
-		case 'declaration.member.field.protected':
-			return declaration_member_field_protected$266(value);
+		case 'field.protected.internal':
+		case 'declaration.member.field.protected.internal':
+			return declaration_member_field_protected_internal$266(value);
 		case 'field.public':
 		case 'declaration.member.field.public':
 			return declaration_member_field_public$266(value);
@@ -17313,9 +17460,9 @@ const declaration_member_enum_member$249_members = (value: declaration_member_en
 		case 'method.private':
 		case 'declaration.member.method.private':
 			return declaration_member_method_private$296(value);
-		case 'method.protected':
-		case 'declaration.member.method.protected':
-			return declaration_member_method_protected$296(value);
+		case 'method.protected.internal':
+		case 'declaration.member.method.protected.internal':
+			return declaration_member_method_protected_internal$296(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
 			return declaration_member_method_public$296(value);
@@ -17325,9 +17472,9 @@ const declaration_member_enum_member$249_members = (value: declaration_member_en
 		case 'abstract':
 		case 'declaration.member.method.signature.abstract':
 			return declaration_member_method_signature_abstract$296(value);
-		case 'abstract.protected':
-		case 'declaration.member.method.signature.abstract.protected':
-			return declaration_member_method_signature_abstract_protected$296(value);
+		case 'abstract.protected.internal':
+		case 'declaration.member.method.signature.abstract.protected.internal':
+			return declaration_member_method_signature_abstract_protected_internal$296(value);
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$296(value);
@@ -17337,18 +17484,18 @@ const declaration_member_enum_member$249_members = (value: declaration_member_en
 		case 'signature.extern.private':
 		case 'declaration.member.method.signature.extern.private':
 			return declaration_member_method_signature_extern_private$296(value);
-		case 'signature.extern.protected':
-		case 'declaration.member.method.signature.extern.protected':
-			return declaration_member_method_signature_extern_protected$296(value);
+		case 'signature.extern.protected.internal':
+		case 'declaration.member.method.signature.extern.protected.internal':
+			return declaration_member_method_signature_extern_protected_internal$296(value);
 		case 'signature.extern.public':
 		case 'declaration.member.method.signature.extern.public':
 			return declaration_member_method_signature_extern_public$296(value);
 		case 'signature.private':
 		case 'declaration.member.method.signature.private':
 			return declaration_member_method_signature_private$296(value);
-		case 'signature.protected':
-		case 'declaration.member.method.signature.protected':
-			return declaration_member_method_signature_protected$296(value);
+		case 'signature.protected.internal':
+		case 'declaration.member.method.signature.protected.internal':
+			return declaration_member_method_signature_protected_internal$296(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$296(value);
@@ -17361,18 +17508,18 @@ const declaration_member_enum_member$249_members = (value: declaration_member_en
 		case 'static.extern.private':
 		case 'declaration.member.method.signature.static.extern.private':
 			return declaration_member_method_signature_static_extern_private$296(value);
-		case 'static.extern.protected':
-		case 'declaration.member.method.signature.static.extern.protected':
-			return declaration_member_method_signature_static_extern_protected$296(value);
+		case 'static.extern.protected.internal':
+		case 'declaration.member.method.signature.static.extern.protected.internal':
+			return declaration_member_method_signature_static_extern_protected_internal$296(value);
 		case 'static.extern.public':
 		case 'declaration.member.method.signature.static.extern.public':
 			return declaration_member_method_signature_static_extern_public$296(value);
 		case 'signature.static.private':
 		case 'declaration.member.method.signature.static.private':
 			return declaration_member_method_signature_static_private$296(value);
-		case 'signature.static.protected':
-		case 'declaration.member.method.signature.static.protected':
-			return declaration_member_method_signature_static_protected$296(value);
+		case 'signature.static.protected.internal':
+		case 'declaration.member.method.signature.static.protected.internal':
+			return declaration_member_method_signature_static_protected_internal$296(value);
 		case 'signature.static.public':
 		case 'declaration.member.method.signature.static.public':
 			return declaration_member_method_signature_static_public$296(value);
@@ -17382,9 +17529,9 @@ const declaration_member_enum_member$249_members = (value: declaration_member_en
 		case 'method.static.private':
 		case 'declaration.member.method.static.private':
 			return declaration_member_method_static_private$296(value);
-		case 'method.static.protected':
-		case 'declaration.member.method.static.protected':
-			return declaration_member_method_static_protected$296(value);
+		case 'method.static.protected.internal':
+		case 'declaration.member.method.static.protected.internal':
+			return declaration_member_method_static_protected_internal$296(value);
 		case 'method.static.public':
 		case 'declaration.member.method.static.public':
 			return declaration_member_method_static_public$296(value);
@@ -17397,9 +17544,9 @@ const declaration_member_enum_member$249_members = (value: declaration_member_en
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -17409,9 +17556,9 @@ const declaration_member_enum_member$249_members = (value: declaration_member_en
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -17421,9 +17568,9 @@ const declaration_member_enum_member$249_members = (value: declaration_member_en
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -17436,18 +17583,18 @@ const declaration_member_enum_member$249_members = (value: declaration_member_en
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -17680,66 +17827,68 @@ const declaration_member_field_private$266_type = (value: declaration_member_fie
 			return unbuilt('declaration.member.field.private.type', value);
 	}
 };
-type declaration_member_field_protected$266_attributes$Item = _I7;
-const declaration_member_field_protected$266_attributes = (
-	value: declaration_member_field_protected$Slots['attributes']
+type declaration_member_field_protected_internal$266_attributes$Item = _I7;
+const declaration_member_field_protected_internal$266_attributes = (
+	value: declaration_member_field_protected_internal$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.field.protected.attributes', value);
+		return untexted('declaration.member.field.protected.internal.attributes', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.field.protected.attributes',
+			'declaration.member.field.protected.internal.attributes',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [227, 228])) return value;
-		return unseated('declaration.member.field.protected.attributes', value);
+		return unseated('declaration.member.field.protected.internal.attributes', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.field.protected.attributes', value);
+		return unbuilt('declaration.member.field.protected.internal.attributes', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.field.protected.attributes', value);
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.protected.internal.attributes', value);
 		case 'attribute':
 			if (value.path !== undefined && value.arguments === undefined) return attribute$227(value);
 			if (value.arguments !== undefined && value.path !== undefined) return attribute$228(value);
-			return unbuilt('declaration.member.field.protected.attributes', value);
+			return unbuilt('declaration.member.field.protected.internal.attributes', value);
 		default:
-			return unbuilt('declaration.member.field.protected.attributes', value);
+			return unbuilt('declaration.member.field.protected.internal.attributes', value);
 	}
 };
-type declaration_member_field_protected$266_declarators$Item = _I10;
-const declaration_member_field_protected$266_declarators = (
-	value: declaration_member_field_protected$Slots['declarators']
+type declaration_member_field_protected_internal$266_declarators$Item = _I10;
+const declaration_member_field_protected_internal$266_declarators = (
+	value: declaration_member_field_protected_internal$Slots['declarators']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.field.protected.declarators', value);
+		return untexted('declaration.member.field.protected.internal.declarators', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.field.protected.declarators',
+			'declaration.member.field.protected.internal.declarators',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [277])) return value;
-		return unseated('declaration.member.field.protected.declarators', value);
+		return unseated('declaration.member.field.protected.internal.declarators', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.field.protected.declarators', value);
+		return unbuilt('declaration.member.field.protected.internal.declarators', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.field.protected.declarators', value);
+			if (Array.isArray(value)) return unbuilt('declaration.member.field.protected.internal.declarators', value);
 		case 'declaration.variable':
 			return declaration_variable$277(value);
 		default:
-			return unbuilt('declaration.member.field.protected.declarators', value);
+			return unbuilt('declaration.member.field.protected.internal.declarators', value);
 	}
 };
-type declaration_member_field_protected$266_type$Item = _I11;
-const declaration_member_field_protected$266_type = (value: declaration_member_field_protected$Slots['type']) => {
+type declaration_member_field_protected_internal$266_type$Item = _I11;
+const declaration_member_field_protected_internal$266_type = (
+	value: declaration_member_field_protected_internal$Slots['type']
+) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'boolean':
@@ -17765,13 +17914,17 @@ const declaration_member_field_protected$266_type = (value: declaration_member_f
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.member.field.protected.type', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered(
+			'declaration.member.field.protected.internal.type',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
-		return unseated('declaration.member.field.protected.type', value);
+		return unseated('declaration.member.field.protected.internal.type', value);
 	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.protected.type', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.field.protected.internal.type', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.type'));
@@ -17785,7 +17938,7 @@ const declaration_member_field_protected$266_type = (value: declaration_member_f
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$284(value);
 		default:
-			return unbuilt('declaration.member.field.protected.type', value);
+			return unbuilt('declaration.member.field.protected.internal.type', value);
 	}
 };
 type declaration_member_field_public$266_attributes$Item = _I7;
@@ -18155,9 +18308,9 @@ const declaration_member_method$296_statements = (value: declaration_member_meth
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -18167,9 +18320,9 @@ const declaration_member_method$296_statements = (value: declaration_member_meth
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -18179,9 +18332,9 @@ const declaration_member_method$296_statements = (value: declaration_member_meth
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -18194,18 +18347,18 @@ const declaration_member_method$296_statements = (value: declaration_member_meth
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -18745,9 +18898,9 @@ const declaration_member_method_private$296_statements = (
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -18757,9 +18910,9 @@ const declaration_member_method_private$296_statements = (
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -18769,9 +18922,9 @@ const declaration_member_method_private$296_statements = (
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -18784,18 +18937,18 @@ const declaration_member_method_private$296_statements = (
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -19030,135 +19183,141 @@ const declaration_member_method_private$296_typeParameters$item = (
 			return unbuilt('declaration.member.method.private.typeParameters', value);
 	}
 };
-type declaration_member_method_protected$296_attributes$Item = _I7;
-const declaration_member_method_protected$296_attributes = (
-	value: declaration_member_method_protected$Slots['attributes']
+type declaration_member_method_protected_internal$296_attributes$Item = _I7;
+const declaration_member_method_protected_internal$296_attributes = (
+	value: declaration_member_method_protected_internal$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.protected.attributes', value);
+		return untexted('declaration.member.method.protected.internal.attributes', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.protected.attributes',
+			'declaration.member.method.protected.internal.attributes',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [227, 228])) return value;
-		return unseated('declaration.member.method.protected.attributes', value);
+		return unseated('declaration.member.method.protected.internal.attributes', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.protected.attributes', value);
+		return unbuilt('declaration.member.method.protected.internal.attributes', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.method.protected.attributes', value);
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.protected.internal.attributes', value);
 		case 'attribute':
 			if (value.path !== undefined && value.arguments === undefined) return attribute$227(value);
 			if (value.arguments !== undefined && value.path !== undefined) return attribute$228(value);
-			return unbuilt('declaration.member.method.protected.attributes', value);
+			return unbuilt('declaration.member.method.protected.internal.attributes', value);
 		default:
-			return unbuilt('declaration.member.method.protected.attributes', value);
+			return unbuilt('declaration.member.method.protected.internal.attributes', value);
 	}
 };
-type declaration_member_method_protected$296_attributes$1$Item = _I7;
-const declaration_member_method_protected$296_attributes$1 = (
-	value: declaration_member_method_protected$Slots['attributes']
+type declaration_member_method_protected_internal$296_attributes$1$Item = _I7;
+const declaration_member_method_protected_internal$296_attributes$1 = (
+	value: declaration_member_method_protected_internal$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.protected.attributes', value);
+		return untexted('declaration.member.method.protected.internal.attributes', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.protected.attributes',
+			'declaration.member.method.protected.internal.attributes',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [227, 228])) return value;
-		return unseated('declaration.member.method.protected.attributes', value);
+		return unseated('declaration.member.method.protected.internal.attributes', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.protected.attributes', value);
+		return unbuilt('declaration.member.method.protected.internal.attributes', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.method.protected.attributes', value);
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.protected.internal.attributes', value);
 		case 'attribute':
 			if (value.path !== undefined && value.arguments === undefined) return attribute$227(value);
 			if (value.arguments !== undefined && value.path !== undefined) return attribute$228(value);
-			return unbuilt('declaration.member.method.protected.attributes', value);
+			return unbuilt('declaration.member.method.protected.internal.attributes', value);
 		default:
-			return unbuilt('declaration.member.method.protected.attributes', value);
+			return unbuilt('declaration.member.method.protected.internal.attributes', value);
 	}
 };
-type declaration_member_method_protected$296_dimensions$Item = _I18;
-const declaration_member_method_protected$296_dimensions = (
-	value: declaration_member_method_protected$Slots['dimensions']
+type declaration_member_method_protected_internal$296_dimensions$Item = _I18;
+const declaration_member_method_protected_internal$296_dimensions = (
+	value: declaration_member_method_protected_internal$Slots['dimensions']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.protected.dimensions', value);
+		return untexted('declaration.member.method.protected.internal.dimensions', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.protected.dimensions',
+			'declaration.member.method.protected.internal.dimensions',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [316])) return value;
-		return unseated('declaration.member.method.protected.dimensions', value);
+		return unseated('declaration.member.method.protected.internal.dimensions', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.protected.dimensions', value);
+		return unbuilt('declaration.member.method.protected.internal.dimensions', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.method.protected.dimensions', value);
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.protected.internal.dimensions', value);
 		case 'type.element.dimension':
 			return type_element_dimension$316(value);
 		default:
-			return unbuilt('declaration.member.method.protected.dimensions', value);
+			return unbuilt('declaration.member.method.protected.internal.dimensions', value);
 	}
 };
-type declaration_member_method_protected$296_name$Item = _I0;
-const declaration_member_method_protected$296_name = (value: declaration_member_method_protected$296_name$Item) => {
+type declaration_member_method_protected_internal$296_name$Item = _I0;
+const declaration_member_method_protected_internal$296_name = (
+	value: declaration_member_method_protected_internal$296_name$Item
+) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
 			return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
 		return b.identifier(admittedWord(value, refusedWords0, 'MethodDeclaration.name'));
 	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.protected.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered(
+			'declaration.member.method.protected.internal.name',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1])) return value;
-		return unseated('declaration.member.method.protected.name', value);
+		return unseated('declaration.member.method.protected.internal.name', value);
 	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.protected.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.protected.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
-			return unbuilt('declaration.member.method.protected.name', value);
+			return unbuilt('declaration.member.method.protected.internal.name', value);
 	}
 };
-type declaration_member_method_protected$296_parameters$Item = _I12;
-const declaration_member_method_protected$296_parameters = (
-	value: declaration_member_method_protected$Slots['parameters']
+type declaration_member_method_protected_internal$296_parameters$Item = _I12;
+const declaration_member_method_protected_internal$296_parameters = (
+	value: declaration_member_method_protected_internal$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.protected.parameters', value);
+		return untexted('declaration.member.method.protected.internal.parameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.protected.parameters',
+			'declaration.member.method.protected.internal.parameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [291, 293])) return value;
-		return unseated('declaration.member.method.protected.parameters', value);
+		return unseated('declaration.member.method.protected.internal.parameters', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.protected.parameters', value);
+		return unbuilt('declaration.member.method.protected.internal.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -19173,28 +19332,28 @@ const declaration_member_method_protected$296_parameters = (
 		case 'declaration.parameter.variadic.constant':
 			return declaration_parameter_variadic_constant$293(value);
 		default:
-			return unbuilt('declaration.member.method.protected.parameters', value);
+			return unbuilt('declaration.member.method.protected.internal.parameters', value);
 	}
 };
-type declaration_member_method_protected$296_parameters$1$Item = _I12;
-const declaration_member_method_protected$296_parameters$1 = (
-	value: declaration_member_method_protected$Slots['parameters']
+type declaration_member_method_protected_internal$296_parameters$1$Item = _I12;
+const declaration_member_method_protected_internal$296_parameters$1 = (
+	value: declaration_member_method_protected_internal$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.protected.parameters', value);
+		return untexted('declaration.member.method.protected.internal.parameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.protected.parameters',
+			'declaration.member.method.protected.internal.parameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [291, 293])) return value;
-		return unseated('declaration.member.method.protected.parameters', value);
+		return unseated('declaration.member.method.protected.internal.parameters', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.protected.parameters', value);
+		return unbuilt('declaration.member.method.protected.internal.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -19209,40 +19368,40 @@ const declaration_member_method_protected$296_parameters$1 = (
 		case 'declaration.parameter.variadic.constant':
 			return declaration_parameter_variadic_constant$293(value);
 		default:
-			return unbuilt('declaration.member.method.protected.parameters', value);
+			return unbuilt('declaration.member.method.protected.internal.parameters', value);
 	}
 };
-type declaration_member_method_protected$296_receiver$Item = _I13;
-const declaration_member_method_protected$296_receiver = (
-	value: declaration_member_method_protected$Slots['receiver']
+type declaration_member_method_protected_internal$296_receiver$Item = _I13;
+const declaration_member_method_protected_internal$296_receiver = (
+	value: declaration_member_method_protected_internal$Slots['receiver']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.protected.receiver', value);
+		return untexted('declaration.member.method.protected.internal.receiver', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.protected.receiver',
+			'declaration.member.method.protected.internal.receiver',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [292])) return value;
-		return unseated('declaration.member.method.protected.receiver', value);
+		return unseated('declaration.member.method.protected.internal.receiver', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.protected.receiver', value);
+		return unbuilt('declaration.member.method.protected.internal.receiver', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.method.protected.receiver', value);
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.protected.internal.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$292(value);
 		default:
-			return unbuilt('declaration.member.method.protected.receiver', value);
+			return unbuilt('declaration.member.method.protected.internal.receiver', value);
 	}
 };
-type declaration_member_method_protected$296_returnType$Item = _I19;
-const declaration_member_method_protected$296_returnType = (
-	value: declaration_member_method_protected$Slots['returnType']
+type declaration_member_method_protected_internal$296_returnType$Item = _I19;
+const declaration_member_method_protected_internal$296_returnType = (
+	value: declaration_member_method_protected_internal$Slots['returnType']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -19275,16 +19434,16 @@ const declaration_member_method_protected$296_returnType = (
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.protected.returnType',
+			'declaration.member.method.protected.internal.returnType',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
-		return unseated('declaration.member.method.protected.returnType', value);
+		return unseated('declaration.member.method.protected.internal.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.protected.returnType', value);
+		return unbuilt('declaration.member.method.protected.internal.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
 			return statesOnly(value, 'void')
@@ -19300,24 +19459,24 @@ const declaration_member_method_protected$296_returnType = (
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$284(value);
 		default:
-			return unbuilt('declaration.member.method.protected.returnType', value);
+			return unbuilt('declaration.member.method.protected.internal.returnType', value);
 	}
 };
-type declaration_member_method_protected$296_statements$Item = _I6;
-const declaration_member_method_protected$296_statements = (
-	value: declaration_member_method_protected$Slots['statements']
+type declaration_member_method_protected_internal$296_statements$Item = _I6;
+const declaration_member_method_protected_internal$296_statements = (
+	value: declaration_member_method_protected_internal$Slots['statements']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
 				return 305;
 			default:
-				return untexted('declaration.member.method.protected.statements', value);
+				return untexted('declaration.member.method.protected.internal.statements', value);
 		}
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.protected.statements',
+			'declaration.member.method.protected.internal.statements',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
@@ -19334,10 +19493,10 @@ const declaration_member_method_protected$296_statements = (
 			return value;
 		if (seated(value, [169, 176, 187, 304, 338, 339])) return b.expressionStatement(value);
 		if (seated(value, [183, 332])) return b.expressionStatement(b.objectCreationExpression(value));
-		return unseated('declaration.member.method.protected.statements', value);
+		return unseated('declaration.member.method.protected.internal.statements', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.protected.statements', value);
+		return unbuilt('declaration.member.method.protected.internal.statements', value);
 	switch (value.$path) {
 		case 'declaration.module':
 			return declaration_module$234(value);
@@ -19347,9 +19506,9 @@ const declaration_member_method_protected$296_statements = (
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -19359,9 +19518,9 @@ const declaration_member_method_protected$296_statements = (
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -19371,9 +19530,9 @@ const declaration_member_method_protected$296_statements = (
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -19386,18 +19545,18 @@ const declaration_member_method_protected$296_statements = (
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -19411,7 +19570,7 @@ const declaration_member_method_protected$296_statements = (
 				value.value === undefined
 			)
 				return declaration_variable$295(value);
-			return unbuilt('declaration.member.method.protected.statements', value);
+			return unbuilt('declaration.member.method.protected.internal.statements', value);
 		case 'constant':
 		case 'declaration.variable.constant':
 			if (
@@ -19422,7 +19581,7 @@ const declaration_member_method_protected$296_statements = (
 				value.value === undefined
 			)
 				return declaration_variable_constant$295(value);
-			return unbuilt('declaration.member.method.protected.statements', value);
+			return unbuilt('declaration.member.method.protected.internal.statements', value);
 		case 'assignment':
 		case 'expression.assignment':
 			return b.expressionStatement(expression_assignment$169(value));
@@ -19543,14 +19702,14 @@ const declaration_member_method_protected$296_statements = (
 		case 'statement.try':
 			if (value.finalizer === undefined) return statement_try$336(value);
 			if (value.finalizer !== undefined) return statement_try$337(value);
-			return unbuilt('declaration.member.method.protected.statements', value);
+			return unbuilt('declaration.member.method.protected.internal.statements', value);
 		default:
-			return unbuilt('declaration.member.method.protected.statements', value);
+			return unbuilt('declaration.member.method.protected.internal.statements', value);
 	}
 };
-type declaration_member_method_protected$296_thrown$item$Item = _I15;
-const declaration_member_method_protected$296_thrown$item = (
-	value: declaration_member_method_protected$Slots['thrown']
+type declaration_member_method_protected_internal$296_thrown$item$Item = _I15;
+const declaration_member_method_protected_internal$296_thrown$item = (
+	value: declaration_member_method_protected_internal$Slots['thrown']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -19577,14 +19736,18 @@ const declaration_member_method_protected$296_thrown$item = (
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.protected.thrown', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered(
+			'declaration.member.method.protected.internal.thrown',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
-		return unseated('declaration.member.method.protected.thrown', value);
+		return unseated('declaration.member.method.protected.internal.thrown', value);
 	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.protected.thrown', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.protected.internal.thrown', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'Throws.types'));
@@ -19601,35 +19764,35 @@ const declaration_member_method_protected$296_thrown$item = (
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$284(value);
 		default:
-			return unbuilt('declaration.member.method.protected.thrown', value);
+			return unbuilt('declaration.member.method.protected.internal.thrown', value);
 	}
 };
-type declaration_member_method_protected$296_typeParameters$item$Item = _I16;
-const declaration_member_method_protected$296_typeParameters$item = (
-	value: declaration_member_method_protected$Slots['typeParameters']
+type declaration_member_method_protected_internal$296_typeParameters$item$Item = _I16;
+const declaration_member_method_protected_internal$296_typeParameters$item = (
+	value: declaration_member_method_protected_internal$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.protected.typeParameters', value);
+		return untexted('declaration.member.method.protected.internal.typeParameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.protected.typeParameters',
+			'declaration.member.method.protected.internal.typeParameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [253])) return value;
-		return unseated('declaration.member.method.protected.typeParameters', value);
+		return unseated('declaration.member.method.protected.internal.typeParameters', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.protected.typeParameters', value);
+		return unbuilt('declaration.member.method.protected.internal.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.method.protected.typeParameters', value);
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.protected.internal.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$253(value);
 		default:
-			return unbuilt('declaration.member.method.protected.typeParameters', value);
+			return unbuilt('declaration.member.method.protected.internal.typeParameters', value);
 	}
 };
 type declaration_member_method_public$296_attributes$Item = _I7;
@@ -19915,9 +20078,9 @@ const declaration_member_method_public$296_statements = (
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -19927,9 +20090,9 @@ const declaration_member_method_public$296_statements = (
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -19939,9 +20102,9 @@ const declaration_member_method_public$296_statements = (
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -19954,18 +20117,18 @@ const declaration_member_method_public$296_statements = (
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -21906,100 +22069,100 @@ const declaration_member_method_signature_abstract$296_typeParameters$item = (
 			return unbuilt('declaration.member.method.signature.abstract.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_abstract_protected$296_attributes$Item = _I7;
-const declaration_member_method_signature_abstract_protected$296_attributes = (
-	value: declaration_member_method_signature_abstract_protected$Slots['attributes']
+type declaration_member_method_signature_abstract_protected_internal$296_attributes$Item = _I7;
+const declaration_member_method_signature_abstract_protected_internal$296_attributes = (
+	value: declaration_member_method_signature_abstract_protected_internal$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.abstract.protected.attributes', value);
+		return untexted('declaration.member.method.signature.abstract.protected.internal.attributes', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.abstract.protected.attributes',
+			'declaration.member.method.signature.abstract.protected.internal.attributes',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [227, 228])) return value;
-		return unseated('declaration.member.method.signature.abstract.protected.attributes', value);
+		return unseated('declaration.member.method.signature.abstract.protected.internal.attributes', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.abstract.protected.attributes', value);
+		return unbuilt('declaration.member.method.signature.abstract.protected.internal.attributes', value);
 	switch (value.$path) {
 		case undefined:
 			if (Array.isArray(value))
-				return unbuilt('declaration.member.method.signature.abstract.protected.attributes', value);
+				return unbuilt('declaration.member.method.signature.abstract.protected.internal.attributes', value);
 		case 'attribute':
 			if (value.path !== undefined && value.arguments === undefined) return attribute$227(value);
 			if (value.arguments !== undefined && value.path !== undefined) return attribute$228(value);
-			return unbuilt('declaration.member.method.signature.abstract.protected.attributes', value);
+			return unbuilt('declaration.member.method.signature.abstract.protected.internal.attributes', value);
 		default:
-			return unbuilt('declaration.member.method.signature.abstract.protected.attributes', value);
+			return unbuilt('declaration.member.method.signature.abstract.protected.internal.attributes', value);
 	}
 };
-type declaration_member_method_signature_abstract_protected$296_attributes$1$Item = _I7;
-const declaration_member_method_signature_abstract_protected$296_attributes$1 = (
-	value: declaration_member_method_signature_abstract_protected$Slots['attributes']
+type declaration_member_method_signature_abstract_protected_internal$296_attributes$1$Item = _I7;
+const declaration_member_method_signature_abstract_protected_internal$296_attributes$1 = (
+	value: declaration_member_method_signature_abstract_protected_internal$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.abstract.protected.attributes', value);
+		return untexted('declaration.member.method.signature.abstract.protected.internal.attributes', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.abstract.protected.attributes',
+			'declaration.member.method.signature.abstract.protected.internal.attributes',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [227, 228])) return value;
-		return unseated('declaration.member.method.signature.abstract.protected.attributes', value);
+		return unseated('declaration.member.method.signature.abstract.protected.internal.attributes', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.abstract.protected.attributes', value);
+		return unbuilt('declaration.member.method.signature.abstract.protected.internal.attributes', value);
 	switch (value.$path) {
 		case undefined:
 			if (Array.isArray(value))
-				return unbuilt('declaration.member.method.signature.abstract.protected.attributes', value);
+				return unbuilt('declaration.member.method.signature.abstract.protected.internal.attributes', value);
 		case 'attribute':
 			if (value.path !== undefined && value.arguments === undefined) return attribute$227(value);
 			if (value.arguments !== undefined && value.path !== undefined) return attribute$228(value);
-			return unbuilt('declaration.member.method.signature.abstract.protected.attributes', value);
+			return unbuilt('declaration.member.method.signature.abstract.protected.internal.attributes', value);
 		default:
-			return unbuilt('declaration.member.method.signature.abstract.protected.attributes', value);
+			return unbuilt('declaration.member.method.signature.abstract.protected.internal.attributes', value);
 	}
 };
-type declaration_member_method_signature_abstract_protected$296_dimensions$Item = _I18;
-const declaration_member_method_signature_abstract_protected$296_dimensions = (
-	value: declaration_member_method_signature_abstract_protected$Slots['dimensions']
+type declaration_member_method_signature_abstract_protected_internal$296_dimensions$Item = _I18;
+const declaration_member_method_signature_abstract_protected_internal$296_dimensions = (
+	value: declaration_member_method_signature_abstract_protected_internal$Slots['dimensions']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.abstract.protected.dimensions', value);
+		return untexted('declaration.member.method.signature.abstract.protected.internal.dimensions', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.abstract.protected.dimensions',
+			'declaration.member.method.signature.abstract.protected.internal.dimensions',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [316])) return value;
-		return unseated('declaration.member.method.signature.abstract.protected.dimensions', value);
+		return unseated('declaration.member.method.signature.abstract.protected.internal.dimensions', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.abstract.protected.dimensions', value);
+		return unbuilt('declaration.member.method.signature.abstract.protected.internal.dimensions', value);
 	switch (value.$path) {
 		case undefined:
 			if (Array.isArray(value))
-				return unbuilt('declaration.member.method.signature.abstract.protected.dimensions', value);
+				return unbuilt('declaration.member.method.signature.abstract.protected.internal.dimensions', value);
 		case 'type.element.dimension':
 			return type_element_dimension$316(value);
 		default:
-			return unbuilt('declaration.member.method.signature.abstract.protected.dimensions', value);
+			return unbuilt('declaration.member.method.signature.abstract.protected.internal.dimensions', value);
 	}
 };
-type declaration_member_method_signature_abstract_protected$296_name$Item = _I0;
-const declaration_member_method_signature_abstract_protected$296_name = (
-	value: declaration_member_method_signature_abstract_protected$296_name$Item
+type declaration_member_method_signature_abstract_protected_internal$296_name$Item = _I0;
+const declaration_member_method_signature_abstract_protected_internal$296_name = (
+	value: declaration_member_method_signature_abstract_protected_internal$296_name$Item
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
@@ -22008,42 +22171,42 @@ const declaration_member_method_signature_abstract_protected$296_name = (
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.abstract.protected.name',
+			'declaration.member.method.signature.abstract.protected.internal.name',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1])) return value;
-		return unseated('declaration.member.method.signature.abstract.protected.name', value);
+		return unseated('declaration.member.method.signature.abstract.protected.internal.name', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.abstract.protected.name', value);
+		return unbuilt('declaration.member.method.signature.abstract.protected.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
-			return unbuilt('declaration.member.method.signature.abstract.protected.name', value);
+			return unbuilt('declaration.member.method.signature.abstract.protected.internal.name', value);
 	}
 };
-type declaration_member_method_signature_abstract_protected$296_parameters$Item = _I12;
-const declaration_member_method_signature_abstract_protected$296_parameters = (
-	value: declaration_member_method_signature_abstract_protected$Slots['parameters']
+type declaration_member_method_signature_abstract_protected_internal$296_parameters$Item = _I12;
+const declaration_member_method_signature_abstract_protected_internal$296_parameters = (
+	value: declaration_member_method_signature_abstract_protected_internal$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.abstract.protected.parameters', value);
+		return untexted('declaration.member.method.signature.abstract.protected.internal.parameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.abstract.protected.parameters',
+			'declaration.member.method.signature.abstract.protected.internal.parameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [291, 293])) return value;
-		return unseated('declaration.member.method.signature.abstract.protected.parameters', value);
+		return unseated('declaration.member.method.signature.abstract.protected.internal.parameters', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.abstract.protected.parameters', value);
+		return unbuilt('declaration.member.method.signature.abstract.protected.internal.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -22058,28 +22221,28 @@ const declaration_member_method_signature_abstract_protected$296_parameters = (
 		case 'declaration.parameter.variadic.constant':
 			return declaration_parameter_variadic_constant$293(value);
 		default:
-			return unbuilt('declaration.member.method.signature.abstract.protected.parameters', value);
+			return unbuilt('declaration.member.method.signature.abstract.protected.internal.parameters', value);
 	}
 };
-type declaration_member_method_signature_abstract_protected$296_parameters$1$Item = _I12;
-const declaration_member_method_signature_abstract_protected$296_parameters$1 = (
-	value: declaration_member_method_signature_abstract_protected$Slots['parameters']
+type declaration_member_method_signature_abstract_protected_internal$296_parameters$1$Item = _I12;
+const declaration_member_method_signature_abstract_protected_internal$296_parameters$1 = (
+	value: declaration_member_method_signature_abstract_protected_internal$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.abstract.protected.parameters', value);
+		return untexted('declaration.member.method.signature.abstract.protected.internal.parameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.abstract.protected.parameters',
+			'declaration.member.method.signature.abstract.protected.internal.parameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [291, 293])) return value;
-		return unseated('declaration.member.method.signature.abstract.protected.parameters', value);
+		return unseated('declaration.member.method.signature.abstract.protected.internal.parameters', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.abstract.protected.parameters', value);
+		return unbuilt('declaration.member.method.signature.abstract.protected.internal.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -22094,41 +22257,41 @@ const declaration_member_method_signature_abstract_protected$296_parameters$1 = 
 		case 'declaration.parameter.variadic.constant':
 			return declaration_parameter_variadic_constant$293(value);
 		default:
-			return unbuilt('declaration.member.method.signature.abstract.protected.parameters', value);
+			return unbuilt('declaration.member.method.signature.abstract.protected.internal.parameters', value);
 	}
 };
-type declaration_member_method_signature_abstract_protected$296_receiver$Item = _I13;
-const declaration_member_method_signature_abstract_protected$296_receiver = (
-	value: declaration_member_method_signature_abstract_protected$Slots['receiver']
+type declaration_member_method_signature_abstract_protected_internal$296_receiver$Item = _I13;
+const declaration_member_method_signature_abstract_protected_internal$296_receiver = (
+	value: declaration_member_method_signature_abstract_protected_internal$Slots['receiver']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.abstract.protected.receiver', value);
+		return untexted('declaration.member.method.signature.abstract.protected.internal.receiver', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.abstract.protected.receiver',
+			'declaration.member.method.signature.abstract.protected.internal.receiver',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [292])) return value;
-		return unseated('declaration.member.method.signature.abstract.protected.receiver', value);
+		return unseated('declaration.member.method.signature.abstract.protected.internal.receiver', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.abstract.protected.receiver', value);
+		return unbuilt('declaration.member.method.signature.abstract.protected.internal.receiver', value);
 	switch (value.$path) {
 		case undefined:
 			if (Array.isArray(value))
-				return unbuilt('declaration.member.method.signature.abstract.protected.receiver', value);
+				return unbuilt('declaration.member.method.signature.abstract.protected.internal.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$292(value);
 		default:
-			return unbuilt('declaration.member.method.signature.abstract.protected.receiver', value);
+			return unbuilt('declaration.member.method.signature.abstract.protected.internal.receiver', value);
 	}
 };
-type declaration_member_method_signature_abstract_protected$296_returnType$Item = _I19;
-const declaration_member_method_signature_abstract_protected$296_returnType = (
-	value: declaration_member_method_signature_abstract_protected$Slots['returnType']
+type declaration_member_method_signature_abstract_protected_internal$296_returnType$Item = _I19;
+const declaration_member_method_signature_abstract_protected_internal$296_returnType = (
+	value: declaration_member_method_signature_abstract_protected_internal$Slots['returnType']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -22161,16 +22324,16 @@ const declaration_member_method_signature_abstract_protected$296_returnType = (
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.abstract.protected.returnType',
+			'declaration.member.method.signature.abstract.protected.internal.returnType',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
-		return unseated('declaration.member.method.signature.abstract.protected.returnType', value);
+		return unseated('declaration.member.method.signature.abstract.protected.internal.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.abstract.protected.returnType', value);
+		return unbuilt('declaration.member.method.signature.abstract.protected.internal.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
 			return statesOnly(value, 'void')
@@ -22186,12 +22349,12 @@ const declaration_member_method_signature_abstract_protected$296_returnType = (
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$284(value);
 		default:
-			return unbuilt('declaration.member.method.signature.abstract.protected.returnType', value);
+			return unbuilt('declaration.member.method.signature.abstract.protected.internal.returnType', value);
 	}
 };
-type declaration_member_method_signature_abstract_protected$296_thrown$item$Item = _I15;
-const declaration_member_method_signature_abstract_protected$296_thrown$item = (
-	value: declaration_member_method_signature_abstract_protected$Slots['thrown']
+type declaration_member_method_signature_abstract_protected_internal$296_thrown$item$Item = _I15;
+const declaration_member_method_signature_abstract_protected_internal$296_thrown$item = (
+	value: declaration_member_method_signature_abstract_protected_internal$Slots['thrown']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -22219,17 +22382,17 @@ const declaration_member_method_signature_abstract_protected$296_thrown$item = (
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.abstract.protected.thrown',
+			'declaration.member.method.signature.abstract.protected.internal.thrown',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
-		return unseated('declaration.member.method.signature.abstract.protected.thrown', value);
+		return unseated('declaration.member.method.signature.abstract.protected.internal.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.abstract.protected.thrown', value);
+		return unbuilt('declaration.member.method.signature.abstract.protected.internal.thrown', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'Throws.types'));
@@ -22246,36 +22409,36 @@ const declaration_member_method_signature_abstract_protected$296_thrown$item = (
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$284(value);
 		default:
-			return unbuilt('declaration.member.method.signature.abstract.protected.thrown', value);
+			return unbuilt('declaration.member.method.signature.abstract.protected.internal.thrown', value);
 	}
 };
-type declaration_member_method_signature_abstract_protected$296_typeParameters$item$Item = _I16;
-const declaration_member_method_signature_abstract_protected$296_typeParameters$item = (
-	value: declaration_member_method_signature_abstract_protected$Slots['typeParameters']
+type declaration_member_method_signature_abstract_protected_internal$296_typeParameters$item$Item = _I16;
+const declaration_member_method_signature_abstract_protected_internal$296_typeParameters$item = (
+	value: declaration_member_method_signature_abstract_protected_internal$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.abstract.protected.typeParameters', value);
+		return untexted('declaration.member.method.signature.abstract.protected.internal.typeParameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.abstract.protected.typeParameters',
+			'declaration.member.method.signature.abstract.protected.internal.typeParameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [253])) return value;
-		return unseated('declaration.member.method.signature.abstract.protected.typeParameters', value);
+		return unseated('declaration.member.method.signature.abstract.protected.internal.typeParameters', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.abstract.protected.typeParameters', value);
+		return unbuilt('declaration.member.method.signature.abstract.protected.internal.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
 			if (Array.isArray(value))
-				return unbuilt('declaration.member.method.signature.abstract.protected.typeParameters', value);
+				return unbuilt('declaration.member.method.signature.abstract.protected.internal.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$253(value);
 		default:
-			return unbuilt('declaration.member.method.signature.abstract.protected.typeParameters', value);
+			return unbuilt('declaration.member.method.signature.abstract.protected.internal.typeParameters', value);
 	}
 };
 type declaration_member_method_signature_abstract_public$270_attributes$Item = _I7;
@@ -23876,100 +24039,100 @@ const declaration_member_method_signature_extern_private$296_typeParameters$item
 			return unbuilt('declaration.member.method.signature.extern.private.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_extern_protected$296_attributes$Item = _I7;
-const declaration_member_method_signature_extern_protected$296_attributes = (
-	value: declaration_member_method_signature_extern_protected$Slots['attributes']
+type declaration_member_method_signature_extern_protected_internal$296_attributes$Item = _I7;
+const declaration_member_method_signature_extern_protected_internal$296_attributes = (
+	value: declaration_member_method_signature_extern_protected_internal$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.extern.protected.attributes', value);
+		return untexted('declaration.member.method.signature.extern.protected.internal.attributes', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.extern.protected.attributes',
+			'declaration.member.method.signature.extern.protected.internal.attributes',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [227, 228])) return value;
-		return unseated('declaration.member.method.signature.extern.protected.attributes', value);
+		return unseated('declaration.member.method.signature.extern.protected.internal.attributes', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.extern.protected.attributes', value);
+		return unbuilt('declaration.member.method.signature.extern.protected.internal.attributes', value);
 	switch (value.$path) {
 		case undefined:
 			if (Array.isArray(value))
-				return unbuilt('declaration.member.method.signature.extern.protected.attributes', value);
+				return unbuilt('declaration.member.method.signature.extern.protected.internal.attributes', value);
 		case 'attribute':
 			if (value.path !== undefined && value.arguments === undefined) return attribute$227(value);
 			if (value.arguments !== undefined && value.path !== undefined) return attribute$228(value);
-			return unbuilt('declaration.member.method.signature.extern.protected.attributes', value);
+			return unbuilt('declaration.member.method.signature.extern.protected.internal.attributes', value);
 		default:
-			return unbuilt('declaration.member.method.signature.extern.protected.attributes', value);
+			return unbuilt('declaration.member.method.signature.extern.protected.internal.attributes', value);
 	}
 };
-type declaration_member_method_signature_extern_protected$296_attributes$1$Item = _I7;
-const declaration_member_method_signature_extern_protected$296_attributes$1 = (
-	value: declaration_member_method_signature_extern_protected$Slots['attributes']
+type declaration_member_method_signature_extern_protected_internal$296_attributes$1$Item = _I7;
+const declaration_member_method_signature_extern_protected_internal$296_attributes$1 = (
+	value: declaration_member_method_signature_extern_protected_internal$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.extern.protected.attributes', value);
+		return untexted('declaration.member.method.signature.extern.protected.internal.attributes', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.extern.protected.attributes',
+			'declaration.member.method.signature.extern.protected.internal.attributes',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [227, 228])) return value;
-		return unseated('declaration.member.method.signature.extern.protected.attributes', value);
+		return unseated('declaration.member.method.signature.extern.protected.internal.attributes', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.extern.protected.attributes', value);
+		return unbuilt('declaration.member.method.signature.extern.protected.internal.attributes', value);
 	switch (value.$path) {
 		case undefined:
 			if (Array.isArray(value))
-				return unbuilt('declaration.member.method.signature.extern.protected.attributes', value);
+				return unbuilt('declaration.member.method.signature.extern.protected.internal.attributes', value);
 		case 'attribute':
 			if (value.path !== undefined && value.arguments === undefined) return attribute$227(value);
 			if (value.arguments !== undefined && value.path !== undefined) return attribute$228(value);
-			return unbuilt('declaration.member.method.signature.extern.protected.attributes', value);
+			return unbuilt('declaration.member.method.signature.extern.protected.internal.attributes', value);
 		default:
-			return unbuilt('declaration.member.method.signature.extern.protected.attributes', value);
+			return unbuilt('declaration.member.method.signature.extern.protected.internal.attributes', value);
 	}
 };
-type declaration_member_method_signature_extern_protected$296_dimensions$Item = _I18;
-const declaration_member_method_signature_extern_protected$296_dimensions = (
-	value: declaration_member_method_signature_extern_protected$Slots['dimensions']
+type declaration_member_method_signature_extern_protected_internal$296_dimensions$Item = _I18;
+const declaration_member_method_signature_extern_protected_internal$296_dimensions = (
+	value: declaration_member_method_signature_extern_protected_internal$Slots['dimensions']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.extern.protected.dimensions', value);
+		return untexted('declaration.member.method.signature.extern.protected.internal.dimensions', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.extern.protected.dimensions',
+			'declaration.member.method.signature.extern.protected.internal.dimensions',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [316])) return value;
-		return unseated('declaration.member.method.signature.extern.protected.dimensions', value);
+		return unseated('declaration.member.method.signature.extern.protected.internal.dimensions', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.extern.protected.dimensions', value);
+		return unbuilt('declaration.member.method.signature.extern.protected.internal.dimensions', value);
 	switch (value.$path) {
 		case undefined:
 			if (Array.isArray(value))
-				return unbuilt('declaration.member.method.signature.extern.protected.dimensions', value);
+				return unbuilt('declaration.member.method.signature.extern.protected.internal.dimensions', value);
 		case 'type.element.dimension':
 			return type_element_dimension$316(value);
 		default:
-			return unbuilt('declaration.member.method.signature.extern.protected.dimensions', value);
+			return unbuilt('declaration.member.method.signature.extern.protected.internal.dimensions', value);
 	}
 };
-type declaration_member_method_signature_extern_protected$296_name$Item = _I0;
-const declaration_member_method_signature_extern_protected$296_name = (
-	value: declaration_member_method_signature_extern_protected$296_name$Item
+type declaration_member_method_signature_extern_protected_internal$296_name$Item = _I0;
+const declaration_member_method_signature_extern_protected_internal$296_name = (
+	value: declaration_member_method_signature_extern_protected_internal$296_name$Item
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
@@ -23978,42 +24141,42 @@ const declaration_member_method_signature_extern_protected$296_name = (
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.extern.protected.name',
+			'declaration.member.method.signature.extern.protected.internal.name',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1])) return value;
-		return unseated('declaration.member.method.signature.extern.protected.name', value);
+		return unseated('declaration.member.method.signature.extern.protected.internal.name', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.extern.protected.name', value);
+		return unbuilt('declaration.member.method.signature.extern.protected.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
-			return unbuilt('declaration.member.method.signature.extern.protected.name', value);
+			return unbuilt('declaration.member.method.signature.extern.protected.internal.name', value);
 	}
 };
-type declaration_member_method_signature_extern_protected$296_parameters$Item = _I12;
-const declaration_member_method_signature_extern_protected$296_parameters = (
-	value: declaration_member_method_signature_extern_protected$Slots['parameters']
+type declaration_member_method_signature_extern_protected_internal$296_parameters$Item = _I12;
+const declaration_member_method_signature_extern_protected_internal$296_parameters = (
+	value: declaration_member_method_signature_extern_protected_internal$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.extern.protected.parameters', value);
+		return untexted('declaration.member.method.signature.extern.protected.internal.parameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.extern.protected.parameters',
+			'declaration.member.method.signature.extern.protected.internal.parameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [291, 293])) return value;
-		return unseated('declaration.member.method.signature.extern.protected.parameters', value);
+		return unseated('declaration.member.method.signature.extern.protected.internal.parameters', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.extern.protected.parameters', value);
+		return unbuilt('declaration.member.method.signature.extern.protected.internal.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -24028,28 +24191,28 @@ const declaration_member_method_signature_extern_protected$296_parameters = (
 		case 'declaration.parameter.variadic.constant':
 			return declaration_parameter_variadic_constant$293(value);
 		default:
-			return unbuilt('declaration.member.method.signature.extern.protected.parameters', value);
+			return unbuilt('declaration.member.method.signature.extern.protected.internal.parameters', value);
 	}
 };
-type declaration_member_method_signature_extern_protected$296_parameters$1$Item = _I12;
-const declaration_member_method_signature_extern_protected$296_parameters$1 = (
-	value: declaration_member_method_signature_extern_protected$Slots['parameters']
+type declaration_member_method_signature_extern_protected_internal$296_parameters$1$Item = _I12;
+const declaration_member_method_signature_extern_protected_internal$296_parameters$1 = (
+	value: declaration_member_method_signature_extern_protected_internal$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.extern.protected.parameters', value);
+		return untexted('declaration.member.method.signature.extern.protected.internal.parameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.extern.protected.parameters',
+			'declaration.member.method.signature.extern.protected.internal.parameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [291, 293])) return value;
-		return unseated('declaration.member.method.signature.extern.protected.parameters', value);
+		return unseated('declaration.member.method.signature.extern.protected.internal.parameters', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.extern.protected.parameters', value);
+		return unbuilt('declaration.member.method.signature.extern.protected.internal.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -24064,40 +24227,41 @@ const declaration_member_method_signature_extern_protected$296_parameters$1 = (
 		case 'declaration.parameter.variadic.constant':
 			return declaration_parameter_variadic_constant$293(value);
 		default:
-			return unbuilt('declaration.member.method.signature.extern.protected.parameters', value);
+			return unbuilt('declaration.member.method.signature.extern.protected.internal.parameters', value);
 	}
 };
-type declaration_member_method_signature_extern_protected$296_receiver$Item = _I13;
-const declaration_member_method_signature_extern_protected$296_receiver = (
-	value: declaration_member_method_signature_extern_protected$Slots['receiver']
+type declaration_member_method_signature_extern_protected_internal$296_receiver$Item = _I13;
+const declaration_member_method_signature_extern_protected_internal$296_receiver = (
+	value: declaration_member_method_signature_extern_protected_internal$Slots['receiver']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.extern.protected.receiver', value);
+		return untexted('declaration.member.method.signature.extern.protected.internal.receiver', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.extern.protected.receiver',
+			'declaration.member.method.signature.extern.protected.internal.receiver',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [292])) return value;
-		return unseated('declaration.member.method.signature.extern.protected.receiver', value);
+		return unseated('declaration.member.method.signature.extern.protected.internal.receiver', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.extern.protected.receiver', value);
+		return unbuilt('declaration.member.method.signature.extern.protected.internal.receiver', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.extern.protected.receiver', value);
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.extern.protected.internal.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$292(value);
 		default:
-			return unbuilt('declaration.member.method.signature.extern.protected.receiver', value);
+			return unbuilt('declaration.member.method.signature.extern.protected.internal.receiver', value);
 	}
 };
-type declaration_member_method_signature_extern_protected$296_returnType$Item = _I19;
-const declaration_member_method_signature_extern_protected$296_returnType = (
-	value: declaration_member_method_signature_extern_protected$Slots['returnType']
+type declaration_member_method_signature_extern_protected_internal$296_returnType$Item = _I19;
+const declaration_member_method_signature_extern_protected_internal$296_returnType = (
+	value: declaration_member_method_signature_extern_protected_internal$Slots['returnType']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -24130,16 +24294,16 @@ const declaration_member_method_signature_extern_protected$296_returnType = (
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.extern.protected.returnType',
+			'declaration.member.method.signature.extern.protected.internal.returnType',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
-		return unseated('declaration.member.method.signature.extern.protected.returnType', value);
+		return unseated('declaration.member.method.signature.extern.protected.internal.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.extern.protected.returnType', value);
+		return unbuilt('declaration.member.method.signature.extern.protected.internal.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
 			return statesOnly(value, 'void')
@@ -24155,12 +24319,12 @@ const declaration_member_method_signature_extern_protected$296_returnType = (
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$284(value);
 		default:
-			return unbuilt('declaration.member.method.signature.extern.protected.returnType', value);
+			return unbuilt('declaration.member.method.signature.extern.protected.internal.returnType', value);
 	}
 };
-type declaration_member_method_signature_extern_protected$296_thrown$item$Item = _I15;
-const declaration_member_method_signature_extern_protected$296_thrown$item = (
-	value: declaration_member_method_signature_extern_protected$Slots['thrown']
+type declaration_member_method_signature_extern_protected_internal$296_thrown$item$Item = _I15;
+const declaration_member_method_signature_extern_protected_internal$296_thrown$item = (
+	value: declaration_member_method_signature_extern_protected_internal$Slots['thrown']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -24188,17 +24352,17 @@ const declaration_member_method_signature_extern_protected$296_thrown$item = (
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.extern.protected.thrown',
+			'declaration.member.method.signature.extern.protected.internal.thrown',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
-		return unseated('declaration.member.method.signature.extern.protected.thrown', value);
+		return unseated('declaration.member.method.signature.extern.protected.internal.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.extern.protected.thrown', value);
+		return unbuilt('declaration.member.method.signature.extern.protected.internal.thrown', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'Throws.types'));
@@ -24215,36 +24379,36 @@ const declaration_member_method_signature_extern_protected$296_thrown$item = (
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$284(value);
 		default:
-			return unbuilt('declaration.member.method.signature.extern.protected.thrown', value);
+			return unbuilt('declaration.member.method.signature.extern.protected.internal.thrown', value);
 	}
 };
-type declaration_member_method_signature_extern_protected$296_typeParameters$item$Item = _I16;
-const declaration_member_method_signature_extern_protected$296_typeParameters$item = (
-	value: declaration_member_method_signature_extern_protected$Slots['typeParameters']
+type declaration_member_method_signature_extern_protected_internal$296_typeParameters$item$Item = _I16;
+const declaration_member_method_signature_extern_protected_internal$296_typeParameters$item = (
+	value: declaration_member_method_signature_extern_protected_internal$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.extern.protected.typeParameters', value);
+		return untexted('declaration.member.method.signature.extern.protected.internal.typeParameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.extern.protected.typeParameters',
+			'declaration.member.method.signature.extern.protected.internal.typeParameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [253])) return value;
-		return unseated('declaration.member.method.signature.extern.protected.typeParameters', value);
+		return unseated('declaration.member.method.signature.extern.protected.internal.typeParameters', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.extern.protected.typeParameters', value);
+		return unbuilt('declaration.member.method.signature.extern.protected.internal.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
 			if (Array.isArray(value))
-				return unbuilt('declaration.member.method.signature.extern.protected.typeParameters', value);
+				return unbuilt('declaration.member.method.signature.extern.protected.internal.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$253(value);
 		default:
-			return unbuilt('declaration.member.method.signature.extern.protected.typeParameters', value);
+			return unbuilt('declaration.member.method.signature.extern.protected.internal.typeParameters', value);
 	}
 };
 type declaration_member_method_signature_extern_public$296_attributes$Item = _I7;
@@ -24982,97 +25146,100 @@ const declaration_member_method_signature_private$296_typeParameters$item = (
 			return unbuilt('declaration.member.method.signature.private.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_protected$296_attributes$Item = _I7;
-const declaration_member_method_signature_protected$296_attributes = (
-	value: declaration_member_method_signature_protected$Slots['attributes']
+type declaration_member_method_signature_protected_internal$296_attributes$Item = _I7;
+const declaration_member_method_signature_protected_internal$296_attributes = (
+	value: declaration_member_method_signature_protected_internal$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.protected.attributes', value);
+		return untexted('declaration.member.method.signature.protected.internal.attributes', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.protected.attributes',
+			'declaration.member.method.signature.protected.internal.attributes',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [227, 228])) return value;
-		return unseated('declaration.member.method.signature.protected.attributes', value);
+		return unseated('declaration.member.method.signature.protected.internal.attributes', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.protected.attributes', value);
+		return unbuilt('declaration.member.method.signature.protected.internal.attributes', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.protected.attributes', value);
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.protected.internal.attributes', value);
 		case 'attribute':
 			if (value.path !== undefined && value.arguments === undefined) return attribute$227(value);
 			if (value.arguments !== undefined && value.path !== undefined) return attribute$228(value);
-			return unbuilt('declaration.member.method.signature.protected.attributes', value);
+			return unbuilt('declaration.member.method.signature.protected.internal.attributes', value);
 		default:
-			return unbuilt('declaration.member.method.signature.protected.attributes', value);
+			return unbuilt('declaration.member.method.signature.protected.internal.attributes', value);
 	}
 };
-type declaration_member_method_signature_protected$296_attributes$1$Item = _I7;
-const declaration_member_method_signature_protected$296_attributes$1 = (
-	value: declaration_member_method_signature_protected$Slots['attributes']
+type declaration_member_method_signature_protected_internal$296_attributes$1$Item = _I7;
+const declaration_member_method_signature_protected_internal$296_attributes$1 = (
+	value: declaration_member_method_signature_protected_internal$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.protected.attributes', value);
+		return untexted('declaration.member.method.signature.protected.internal.attributes', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.protected.attributes',
+			'declaration.member.method.signature.protected.internal.attributes',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [227, 228])) return value;
-		return unseated('declaration.member.method.signature.protected.attributes', value);
+		return unseated('declaration.member.method.signature.protected.internal.attributes', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.protected.attributes', value);
+		return unbuilt('declaration.member.method.signature.protected.internal.attributes', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.protected.attributes', value);
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.protected.internal.attributes', value);
 		case 'attribute':
 			if (value.path !== undefined && value.arguments === undefined) return attribute$227(value);
 			if (value.arguments !== undefined && value.path !== undefined) return attribute$228(value);
-			return unbuilt('declaration.member.method.signature.protected.attributes', value);
+			return unbuilt('declaration.member.method.signature.protected.internal.attributes', value);
 		default:
-			return unbuilt('declaration.member.method.signature.protected.attributes', value);
+			return unbuilt('declaration.member.method.signature.protected.internal.attributes', value);
 	}
 };
-type declaration_member_method_signature_protected$296_dimensions$Item = _I18;
-const declaration_member_method_signature_protected$296_dimensions = (
-	value: declaration_member_method_signature_protected$Slots['dimensions']
+type declaration_member_method_signature_protected_internal$296_dimensions$Item = _I18;
+const declaration_member_method_signature_protected_internal$296_dimensions = (
+	value: declaration_member_method_signature_protected_internal$Slots['dimensions']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.protected.dimensions', value);
+		return untexted('declaration.member.method.signature.protected.internal.dimensions', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.protected.dimensions',
+			'declaration.member.method.signature.protected.internal.dimensions',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [316])) return value;
-		return unseated('declaration.member.method.signature.protected.dimensions', value);
+		return unseated('declaration.member.method.signature.protected.internal.dimensions', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.protected.dimensions', value);
+		return unbuilt('declaration.member.method.signature.protected.internal.dimensions', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.protected.dimensions', value);
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.protected.internal.dimensions', value);
 		case 'type.element.dimension':
 			return type_element_dimension$316(value);
 		default:
-			return unbuilt('declaration.member.method.signature.protected.dimensions', value);
+			return unbuilt('declaration.member.method.signature.protected.internal.dimensions', value);
 	}
 };
-type declaration_member_method_signature_protected$296_name$Item = _I0;
-const declaration_member_method_signature_protected$296_name = (
-	value: declaration_member_method_signature_protected$296_name$Item
+type declaration_member_method_signature_protected_internal$296_name$Item = _I0;
+const declaration_member_method_signature_protected_internal$296_name = (
+	value: declaration_member_method_signature_protected_internal$296_name$Item
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
@@ -25081,42 +25248,42 @@ const declaration_member_method_signature_protected$296_name = (
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.protected.name',
+			'declaration.member.method.signature.protected.internal.name',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1])) return value;
-		return unseated('declaration.member.method.signature.protected.name', value);
+		return unseated('declaration.member.method.signature.protected.internal.name', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.protected.name', value);
+		return unbuilt('declaration.member.method.signature.protected.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
-			return unbuilt('declaration.member.method.signature.protected.name', value);
+			return unbuilt('declaration.member.method.signature.protected.internal.name', value);
 	}
 };
-type declaration_member_method_signature_protected$296_parameters$Item = _I12;
-const declaration_member_method_signature_protected$296_parameters = (
-	value: declaration_member_method_signature_protected$Slots['parameters']
+type declaration_member_method_signature_protected_internal$296_parameters$Item = _I12;
+const declaration_member_method_signature_protected_internal$296_parameters = (
+	value: declaration_member_method_signature_protected_internal$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.protected.parameters', value);
+		return untexted('declaration.member.method.signature.protected.internal.parameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.protected.parameters',
+			'declaration.member.method.signature.protected.internal.parameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [291, 293])) return value;
-		return unseated('declaration.member.method.signature.protected.parameters', value);
+		return unseated('declaration.member.method.signature.protected.internal.parameters', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.protected.parameters', value);
+		return unbuilt('declaration.member.method.signature.protected.internal.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -25131,28 +25298,28 @@ const declaration_member_method_signature_protected$296_parameters = (
 		case 'declaration.parameter.variadic.constant':
 			return declaration_parameter_variadic_constant$293(value);
 		default:
-			return unbuilt('declaration.member.method.signature.protected.parameters', value);
+			return unbuilt('declaration.member.method.signature.protected.internal.parameters', value);
 	}
 };
-type declaration_member_method_signature_protected$296_parameters$1$Item = _I12;
-const declaration_member_method_signature_protected$296_parameters$1 = (
-	value: declaration_member_method_signature_protected$Slots['parameters']
+type declaration_member_method_signature_protected_internal$296_parameters$1$Item = _I12;
+const declaration_member_method_signature_protected_internal$296_parameters$1 = (
+	value: declaration_member_method_signature_protected_internal$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.protected.parameters', value);
+		return untexted('declaration.member.method.signature.protected.internal.parameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.protected.parameters',
+			'declaration.member.method.signature.protected.internal.parameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [291, 293])) return value;
-		return unseated('declaration.member.method.signature.protected.parameters', value);
+		return unseated('declaration.member.method.signature.protected.internal.parameters', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.protected.parameters', value);
+		return unbuilt('declaration.member.method.signature.protected.internal.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -25167,40 +25334,41 @@ const declaration_member_method_signature_protected$296_parameters$1 = (
 		case 'declaration.parameter.variadic.constant':
 			return declaration_parameter_variadic_constant$293(value);
 		default:
-			return unbuilt('declaration.member.method.signature.protected.parameters', value);
+			return unbuilt('declaration.member.method.signature.protected.internal.parameters', value);
 	}
 };
-type declaration_member_method_signature_protected$296_receiver$Item = _I13;
-const declaration_member_method_signature_protected$296_receiver = (
-	value: declaration_member_method_signature_protected$Slots['receiver']
+type declaration_member_method_signature_protected_internal$296_receiver$Item = _I13;
+const declaration_member_method_signature_protected_internal$296_receiver = (
+	value: declaration_member_method_signature_protected_internal$Slots['receiver']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.protected.receiver', value);
+		return untexted('declaration.member.method.signature.protected.internal.receiver', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.protected.receiver',
+			'declaration.member.method.signature.protected.internal.receiver',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [292])) return value;
-		return unseated('declaration.member.method.signature.protected.receiver', value);
+		return unseated('declaration.member.method.signature.protected.internal.receiver', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.protected.receiver', value);
+		return unbuilt('declaration.member.method.signature.protected.internal.receiver', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.protected.receiver', value);
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.protected.internal.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$292(value);
 		default:
-			return unbuilt('declaration.member.method.signature.protected.receiver', value);
+			return unbuilt('declaration.member.method.signature.protected.internal.receiver', value);
 	}
 };
-type declaration_member_method_signature_protected$296_returnType$Item = _I19;
-const declaration_member_method_signature_protected$296_returnType = (
-	value: declaration_member_method_signature_protected$Slots['returnType']
+type declaration_member_method_signature_protected_internal$296_returnType$Item = _I19;
+const declaration_member_method_signature_protected_internal$296_returnType = (
+	value: declaration_member_method_signature_protected_internal$Slots['returnType']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -25233,16 +25401,16 @@ const declaration_member_method_signature_protected$296_returnType = (
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.protected.returnType',
+			'declaration.member.method.signature.protected.internal.returnType',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
-		return unseated('declaration.member.method.signature.protected.returnType', value);
+		return unseated('declaration.member.method.signature.protected.internal.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.protected.returnType', value);
+		return unbuilt('declaration.member.method.signature.protected.internal.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
 			return statesOnly(value, 'void')
@@ -25258,12 +25426,12 @@ const declaration_member_method_signature_protected$296_returnType = (
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$284(value);
 		default:
-			return unbuilt('declaration.member.method.signature.protected.returnType', value);
+			return unbuilt('declaration.member.method.signature.protected.internal.returnType', value);
 	}
 };
-type declaration_member_method_signature_protected$296_thrown$item$Item = _I15;
-const declaration_member_method_signature_protected$296_thrown$item = (
-	value: declaration_member_method_signature_protected$Slots['thrown']
+type declaration_member_method_signature_protected_internal$296_thrown$item$Item = _I15;
+const declaration_member_method_signature_protected_internal$296_thrown$item = (
+	value: declaration_member_method_signature_protected_internal$Slots['thrown']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -25291,17 +25459,17 @@ const declaration_member_method_signature_protected$296_thrown$item = (
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.protected.thrown',
+			'declaration.member.method.signature.protected.internal.thrown',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
-		return unseated('declaration.member.method.signature.protected.thrown', value);
+		return unseated('declaration.member.method.signature.protected.internal.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.protected.thrown', value);
+		return unbuilt('declaration.member.method.signature.protected.internal.thrown', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'Throws.types'));
@@ -25318,35 +25486,36 @@ const declaration_member_method_signature_protected$296_thrown$item = (
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$284(value);
 		default:
-			return unbuilt('declaration.member.method.signature.protected.thrown', value);
+			return unbuilt('declaration.member.method.signature.protected.internal.thrown', value);
 	}
 };
-type declaration_member_method_signature_protected$296_typeParameters$item$Item = _I16;
-const declaration_member_method_signature_protected$296_typeParameters$item = (
-	value: declaration_member_method_signature_protected$Slots['typeParameters']
+type declaration_member_method_signature_protected_internal$296_typeParameters$item$Item = _I16;
+const declaration_member_method_signature_protected_internal$296_typeParameters$item = (
+	value: declaration_member_method_signature_protected_internal$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.protected.typeParameters', value);
+		return untexted('declaration.member.method.signature.protected.internal.typeParameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.protected.typeParameters',
+			'declaration.member.method.signature.protected.internal.typeParameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [253])) return value;
-		return unseated('declaration.member.method.signature.protected.typeParameters', value);
+		return unseated('declaration.member.method.signature.protected.internal.typeParameters', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.protected.typeParameters', value);
+		return unbuilt('declaration.member.method.signature.protected.internal.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.protected.typeParameters', value);
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.protected.internal.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$253(value);
 		default:
-			return unbuilt('declaration.member.method.signature.protected.typeParameters', value);
+			return unbuilt('declaration.member.method.signature.protected.internal.typeParameters', value);
 	}
 };
 type declaration_member_method_signature_public$270_attributes$Item = _I7;
@@ -27318,100 +27487,100 @@ const declaration_member_method_signature_static_extern_private$296_typeParamete
 			return unbuilt('declaration.member.method.signature.static.extern.private.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_static_extern_protected$296_attributes$Item = _I7;
-const declaration_member_method_signature_static_extern_protected$296_attributes = (
-	value: declaration_member_method_signature_static_extern_protected$Slots['attributes']
+type declaration_member_method_signature_static_extern_protected_internal$296_attributes$Item = _I7;
+const declaration_member_method_signature_static_extern_protected_internal$296_attributes = (
+	value: declaration_member_method_signature_static_extern_protected_internal$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.static.extern.protected.attributes', value);
+		return untexted('declaration.member.method.signature.static.extern.protected.internal.attributes', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.static.extern.protected.attributes',
+			'declaration.member.method.signature.static.extern.protected.internal.attributes',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [227, 228])) return value;
-		return unseated('declaration.member.method.signature.static.extern.protected.attributes', value);
+		return unseated('declaration.member.method.signature.static.extern.protected.internal.attributes', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.static.extern.protected.attributes', value);
+		return unbuilt('declaration.member.method.signature.static.extern.protected.internal.attributes', value);
 	switch (value.$path) {
 		case undefined:
 			if (Array.isArray(value))
-				return unbuilt('declaration.member.method.signature.static.extern.protected.attributes', value);
+				return unbuilt('declaration.member.method.signature.static.extern.protected.internal.attributes', value);
 		case 'attribute':
 			if (value.path !== undefined && value.arguments === undefined) return attribute$227(value);
 			if (value.arguments !== undefined && value.path !== undefined) return attribute$228(value);
-			return unbuilt('declaration.member.method.signature.static.extern.protected.attributes', value);
+			return unbuilt('declaration.member.method.signature.static.extern.protected.internal.attributes', value);
 		default:
-			return unbuilt('declaration.member.method.signature.static.extern.protected.attributes', value);
+			return unbuilt('declaration.member.method.signature.static.extern.protected.internal.attributes', value);
 	}
 };
-type declaration_member_method_signature_static_extern_protected$296_attributes$1$Item = _I7;
-const declaration_member_method_signature_static_extern_protected$296_attributes$1 = (
-	value: declaration_member_method_signature_static_extern_protected$Slots['attributes']
+type declaration_member_method_signature_static_extern_protected_internal$296_attributes$1$Item = _I7;
+const declaration_member_method_signature_static_extern_protected_internal$296_attributes$1 = (
+	value: declaration_member_method_signature_static_extern_protected_internal$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.static.extern.protected.attributes', value);
+		return untexted('declaration.member.method.signature.static.extern.protected.internal.attributes', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.static.extern.protected.attributes',
+			'declaration.member.method.signature.static.extern.protected.internal.attributes',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [227, 228])) return value;
-		return unseated('declaration.member.method.signature.static.extern.protected.attributes', value);
+		return unseated('declaration.member.method.signature.static.extern.protected.internal.attributes', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.static.extern.protected.attributes', value);
+		return unbuilt('declaration.member.method.signature.static.extern.protected.internal.attributes', value);
 	switch (value.$path) {
 		case undefined:
 			if (Array.isArray(value))
-				return unbuilt('declaration.member.method.signature.static.extern.protected.attributes', value);
+				return unbuilt('declaration.member.method.signature.static.extern.protected.internal.attributes', value);
 		case 'attribute':
 			if (value.path !== undefined && value.arguments === undefined) return attribute$227(value);
 			if (value.arguments !== undefined && value.path !== undefined) return attribute$228(value);
-			return unbuilt('declaration.member.method.signature.static.extern.protected.attributes', value);
+			return unbuilt('declaration.member.method.signature.static.extern.protected.internal.attributes', value);
 		default:
-			return unbuilt('declaration.member.method.signature.static.extern.protected.attributes', value);
+			return unbuilt('declaration.member.method.signature.static.extern.protected.internal.attributes', value);
 	}
 };
-type declaration_member_method_signature_static_extern_protected$296_dimensions$Item = _I18;
-const declaration_member_method_signature_static_extern_protected$296_dimensions = (
-	value: declaration_member_method_signature_static_extern_protected$Slots['dimensions']
+type declaration_member_method_signature_static_extern_protected_internal$296_dimensions$Item = _I18;
+const declaration_member_method_signature_static_extern_protected_internal$296_dimensions = (
+	value: declaration_member_method_signature_static_extern_protected_internal$Slots['dimensions']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.static.extern.protected.dimensions', value);
+		return untexted('declaration.member.method.signature.static.extern.protected.internal.dimensions', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.static.extern.protected.dimensions',
+			'declaration.member.method.signature.static.extern.protected.internal.dimensions',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [316])) return value;
-		return unseated('declaration.member.method.signature.static.extern.protected.dimensions', value);
+		return unseated('declaration.member.method.signature.static.extern.protected.internal.dimensions', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.static.extern.protected.dimensions', value);
+		return unbuilt('declaration.member.method.signature.static.extern.protected.internal.dimensions', value);
 	switch (value.$path) {
 		case undefined:
 			if (Array.isArray(value))
-				return unbuilt('declaration.member.method.signature.static.extern.protected.dimensions', value);
+				return unbuilt('declaration.member.method.signature.static.extern.protected.internal.dimensions', value);
 		case 'type.element.dimension':
 			return type_element_dimension$316(value);
 		default:
-			return unbuilt('declaration.member.method.signature.static.extern.protected.dimensions', value);
+			return unbuilt('declaration.member.method.signature.static.extern.protected.internal.dimensions', value);
 	}
 };
-type declaration_member_method_signature_static_extern_protected$296_name$Item = _I0;
-const declaration_member_method_signature_static_extern_protected$296_name = (
-	value: declaration_member_method_signature_static_extern_protected$296_name$Item
+type declaration_member_method_signature_static_extern_protected_internal$296_name$Item = _I0;
+const declaration_member_method_signature_static_extern_protected_internal$296_name = (
+	value: declaration_member_method_signature_static_extern_protected_internal$296_name$Item
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
@@ -27420,42 +27589,42 @@ const declaration_member_method_signature_static_extern_protected$296_name = (
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.static.extern.protected.name',
+			'declaration.member.method.signature.static.extern.protected.internal.name',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1])) return value;
-		return unseated('declaration.member.method.signature.static.extern.protected.name', value);
+		return unseated('declaration.member.method.signature.static.extern.protected.internal.name', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.static.extern.protected.name', value);
+		return unbuilt('declaration.member.method.signature.static.extern.protected.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
-			return unbuilt('declaration.member.method.signature.static.extern.protected.name', value);
+			return unbuilt('declaration.member.method.signature.static.extern.protected.internal.name', value);
 	}
 };
-type declaration_member_method_signature_static_extern_protected$296_parameters$Item = _I12;
-const declaration_member_method_signature_static_extern_protected$296_parameters = (
-	value: declaration_member_method_signature_static_extern_protected$Slots['parameters']
+type declaration_member_method_signature_static_extern_protected_internal$296_parameters$Item = _I12;
+const declaration_member_method_signature_static_extern_protected_internal$296_parameters = (
+	value: declaration_member_method_signature_static_extern_protected_internal$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.static.extern.protected.parameters', value);
+		return untexted('declaration.member.method.signature.static.extern.protected.internal.parameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.static.extern.protected.parameters',
+			'declaration.member.method.signature.static.extern.protected.internal.parameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [291, 293])) return value;
-		return unseated('declaration.member.method.signature.static.extern.protected.parameters', value);
+		return unseated('declaration.member.method.signature.static.extern.protected.internal.parameters', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.static.extern.protected.parameters', value);
+		return unbuilt('declaration.member.method.signature.static.extern.protected.internal.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -27470,28 +27639,28 @@ const declaration_member_method_signature_static_extern_protected$296_parameters
 		case 'declaration.parameter.variadic.constant':
 			return declaration_parameter_variadic_constant$293(value);
 		default:
-			return unbuilt('declaration.member.method.signature.static.extern.protected.parameters', value);
+			return unbuilt('declaration.member.method.signature.static.extern.protected.internal.parameters', value);
 	}
 };
-type declaration_member_method_signature_static_extern_protected$296_parameters$1$Item = _I12;
-const declaration_member_method_signature_static_extern_protected$296_parameters$1 = (
-	value: declaration_member_method_signature_static_extern_protected$Slots['parameters']
+type declaration_member_method_signature_static_extern_protected_internal$296_parameters$1$Item = _I12;
+const declaration_member_method_signature_static_extern_protected_internal$296_parameters$1 = (
+	value: declaration_member_method_signature_static_extern_protected_internal$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.static.extern.protected.parameters', value);
+		return untexted('declaration.member.method.signature.static.extern.protected.internal.parameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.static.extern.protected.parameters',
+			'declaration.member.method.signature.static.extern.protected.internal.parameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [291, 293])) return value;
-		return unseated('declaration.member.method.signature.static.extern.protected.parameters', value);
+		return unseated('declaration.member.method.signature.static.extern.protected.internal.parameters', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.static.extern.protected.parameters', value);
+		return unbuilt('declaration.member.method.signature.static.extern.protected.internal.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -27506,41 +27675,41 @@ const declaration_member_method_signature_static_extern_protected$296_parameters
 		case 'declaration.parameter.variadic.constant':
 			return declaration_parameter_variadic_constant$293(value);
 		default:
-			return unbuilt('declaration.member.method.signature.static.extern.protected.parameters', value);
+			return unbuilt('declaration.member.method.signature.static.extern.protected.internal.parameters', value);
 	}
 };
-type declaration_member_method_signature_static_extern_protected$296_receiver$Item = _I13;
-const declaration_member_method_signature_static_extern_protected$296_receiver = (
-	value: declaration_member_method_signature_static_extern_protected$Slots['receiver']
+type declaration_member_method_signature_static_extern_protected_internal$296_receiver$Item = _I13;
+const declaration_member_method_signature_static_extern_protected_internal$296_receiver = (
+	value: declaration_member_method_signature_static_extern_protected_internal$Slots['receiver']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.static.extern.protected.receiver', value);
+		return untexted('declaration.member.method.signature.static.extern.protected.internal.receiver', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.static.extern.protected.receiver',
+			'declaration.member.method.signature.static.extern.protected.internal.receiver',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [292])) return value;
-		return unseated('declaration.member.method.signature.static.extern.protected.receiver', value);
+		return unseated('declaration.member.method.signature.static.extern.protected.internal.receiver', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.static.extern.protected.receiver', value);
+		return unbuilt('declaration.member.method.signature.static.extern.protected.internal.receiver', value);
 	switch (value.$path) {
 		case undefined:
 			if (Array.isArray(value))
-				return unbuilt('declaration.member.method.signature.static.extern.protected.receiver', value);
+				return unbuilt('declaration.member.method.signature.static.extern.protected.internal.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$292(value);
 		default:
-			return unbuilt('declaration.member.method.signature.static.extern.protected.receiver', value);
+			return unbuilt('declaration.member.method.signature.static.extern.protected.internal.receiver', value);
 	}
 };
-type declaration_member_method_signature_static_extern_protected$296_returnType$Item = _I19;
-const declaration_member_method_signature_static_extern_protected$296_returnType = (
-	value: declaration_member_method_signature_static_extern_protected$Slots['returnType']
+type declaration_member_method_signature_static_extern_protected_internal$296_returnType$Item = _I19;
+const declaration_member_method_signature_static_extern_protected_internal$296_returnType = (
+	value: declaration_member_method_signature_static_extern_protected_internal$Slots['returnType']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -27573,16 +27742,16 @@ const declaration_member_method_signature_static_extern_protected$296_returnType
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.static.extern.protected.returnType',
+			'declaration.member.method.signature.static.extern.protected.internal.returnType',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
-		return unseated('declaration.member.method.signature.static.extern.protected.returnType', value);
+		return unseated('declaration.member.method.signature.static.extern.protected.internal.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.static.extern.protected.returnType', value);
+		return unbuilt('declaration.member.method.signature.static.extern.protected.internal.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
 			return statesOnly(value, 'void')
@@ -27598,12 +27767,12 @@ const declaration_member_method_signature_static_extern_protected$296_returnType
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$284(value);
 		default:
-			return unbuilt('declaration.member.method.signature.static.extern.protected.returnType', value);
+			return unbuilt('declaration.member.method.signature.static.extern.protected.internal.returnType', value);
 	}
 };
-type declaration_member_method_signature_static_extern_protected$296_thrown$item$Item = _I15;
-const declaration_member_method_signature_static_extern_protected$296_thrown$item = (
-	value: declaration_member_method_signature_static_extern_protected$Slots['thrown']
+type declaration_member_method_signature_static_extern_protected_internal$296_thrown$item$Item = _I15;
+const declaration_member_method_signature_static_extern_protected_internal$296_thrown$item = (
+	value: declaration_member_method_signature_static_extern_protected_internal$Slots['thrown']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -27631,17 +27800,17 @@ const declaration_member_method_signature_static_extern_protected$296_thrown$ite
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.static.extern.protected.thrown',
+			'declaration.member.method.signature.static.extern.protected.internal.thrown',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
-		return unseated('declaration.member.method.signature.static.extern.protected.thrown', value);
+		return unseated('declaration.member.method.signature.static.extern.protected.internal.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.static.extern.protected.thrown', value);
+		return unbuilt('declaration.member.method.signature.static.extern.protected.internal.thrown', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'Throws.types'));
@@ -27658,36 +27827,36 @@ const declaration_member_method_signature_static_extern_protected$296_thrown$ite
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$284(value);
 		default:
-			return unbuilt('declaration.member.method.signature.static.extern.protected.thrown', value);
+			return unbuilt('declaration.member.method.signature.static.extern.protected.internal.thrown', value);
 	}
 };
-type declaration_member_method_signature_static_extern_protected$296_typeParameters$item$Item = _I16;
-const declaration_member_method_signature_static_extern_protected$296_typeParameters$item = (
-	value: declaration_member_method_signature_static_extern_protected$Slots['typeParameters']
+type declaration_member_method_signature_static_extern_protected_internal$296_typeParameters$item$Item = _I16;
+const declaration_member_method_signature_static_extern_protected_internal$296_typeParameters$item = (
+	value: declaration_member_method_signature_static_extern_protected_internal$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.static.extern.protected.typeParameters', value);
+		return untexted('declaration.member.method.signature.static.extern.protected.internal.typeParameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.static.extern.protected.typeParameters',
+			'declaration.member.method.signature.static.extern.protected.internal.typeParameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [253])) return value;
-		return unseated('declaration.member.method.signature.static.extern.protected.typeParameters', value);
+		return unseated('declaration.member.method.signature.static.extern.protected.internal.typeParameters', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.static.extern.protected.typeParameters', value);
+		return unbuilt('declaration.member.method.signature.static.extern.protected.internal.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
 			if (Array.isArray(value))
-				return unbuilt('declaration.member.method.signature.static.extern.protected.typeParameters', value);
+				return unbuilt('declaration.member.method.signature.static.extern.protected.internal.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$253(value);
 		default:
-			return unbuilt('declaration.member.method.signature.static.extern.protected.typeParameters', value);
+			return unbuilt('declaration.member.method.signature.static.extern.protected.internal.typeParameters', value);
 	}
 };
 type declaration_member_method_signature_static_extern_public$296_attributes$Item = _I7;
@@ -28430,100 +28599,100 @@ const declaration_member_method_signature_static_private$296_typeParameters$item
 			return unbuilt('declaration.member.method.signature.static.private.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_static_protected$296_attributes$Item = _I7;
-const declaration_member_method_signature_static_protected$296_attributes = (
-	value: declaration_member_method_signature_static_protected$Slots['attributes']
+type declaration_member_method_signature_static_protected_internal$296_attributes$Item = _I7;
+const declaration_member_method_signature_static_protected_internal$296_attributes = (
+	value: declaration_member_method_signature_static_protected_internal$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.static.protected.attributes', value);
+		return untexted('declaration.member.method.signature.static.protected.internal.attributes', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.static.protected.attributes',
+			'declaration.member.method.signature.static.protected.internal.attributes',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [227, 228])) return value;
-		return unseated('declaration.member.method.signature.static.protected.attributes', value);
+		return unseated('declaration.member.method.signature.static.protected.internal.attributes', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.static.protected.attributes', value);
+		return unbuilt('declaration.member.method.signature.static.protected.internal.attributes', value);
 	switch (value.$path) {
 		case undefined:
 			if (Array.isArray(value))
-				return unbuilt('declaration.member.method.signature.static.protected.attributes', value);
+				return unbuilt('declaration.member.method.signature.static.protected.internal.attributes', value);
 		case 'attribute':
 			if (value.path !== undefined && value.arguments === undefined) return attribute$227(value);
 			if (value.arguments !== undefined && value.path !== undefined) return attribute$228(value);
-			return unbuilt('declaration.member.method.signature.static.protected.attributes', value);
+			return unbuilt('declaration.member.method.signature.static.protected.internal.attributes', value);
 		default:
-			return unbuilt('declaration.member.method.signature.static.protected.attributes', value);
+			return unbuilt('declaration.member.method.signature.static.protected.internal.attributes', value);
 	}
 };
-type declaration_member_method_signature_static_protected$296_attributes$1$Item = _I7;
-const declaration_member_method_signature_static_protected$296_attributes$1 = (
-	value: declaration_member_method_signature_static_protected$Slots['attributes']
+type declaration_member_method_signature_static_protected_internal$296_attributes$1$Item = _I7;
+const declaration_member_method_signature_static_protected_internal$296_attributes$1 = (
+	value: declaration_member_method_signature_static_protected_internal$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.static.protected.attributes', value);
+		return untexted('declaration.member.method.signature.static.protected.internal.attributes', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.static.protected.attributes',
+			'declaration.member.method.signature.static.protected.internal.attributes',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [227, 228])) return value;
-		return unseated('declaration.member.method.signature.static.protected.attributes', value);
+		return unseated('declaration.member.method.signature.static.protected.internal.attributes', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.static.protected.attributes', value);
+		return unbuilt('declaration.member.method.signature.static.protected.internal.attributes', value);
 	switch (value.$path) {
 		case undefined:
 			if (Array.isArray(value))
-				return unbuilt('declaration.member.method.signature.static.protected.attributes', value);
+				return unbuilt('declaration.member.method.signature.static.protected.internal.attributes', value);
 		case 'attribute':
 			if (value.path !== undefined && value.arguments === undefined) return attribute$227(value);
 			if (value.arguments !== undefined && value.path !== undefined) return attribute$228(value);
-			return unbuilt('declaration.member.method.signature.static.protected.attributes', value);
+			return unbuilt('declaration.member.method.signature.static.protected.internal.attributes', value);
 		default:
-			return unbuilt('declaration.member.method.signature.static.protected.attributes', value);
+			return unbuilt('declaration.member.method.signature.static.protected.internal.attributes', value);
 	}
 };
-type declaration_member_method_signature_static_protected$296_dimensions$Item = _I18;
-const declaration_member_method_signature_static_protected$296_dimensions = (
-	value: declaration_member_method_signature_static_protected$Slots['dimensions']
+type declaration_member_method_signature_static_protected_internal$296_dimensions$Item = _I18;
+const declaration_member_method_signature_static_protected_internal$296_dimensions = (
+	value: declaration_member_method_signature_static_protected_internal$Slots['dimensions']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.static.protected.dimensions', value);
+		return untexted('declaration.member.method.signature.static.protected.internal.dimensions', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.static.protected.dimensions',
+			'declaration.member.method.signature.static.protected.internal.dimensions',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [316])) return value;
-		return unseated('declaration.member.method.signature.static.protected.dimensions', value);
+		return unseated('declaration.member.method.signature.static.protected.internal.dimensions', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.static.protected.dimensions', value);
+		return unbuilt('declaration.member.method.signature.static.protected.internal.dimensions', value);
 	switch (value.$path) {
 		case undefined:
 			if (Array.isArray(value))
-				return unbuilt('declaration.member.method.signature.static.protected.dimensions', value);
+				return unbuilt('declaration.member.method.signature.static.protected.internal.dimensions', value);
 		case 'type.element.dimension':
 			return type_element_dimension$316(value);
 		default:
-			return unbuilt('declaration.member.method.signature.static.protected.dimensions', value);
+			return unbuilt('declaration.member.method.signature.static.protected.internal.dimensions', value);
 	}
 };
-type declaration_member_method_signature_static_protected$296_name$Item = _I0;
-const declaration_member_method_signature_static_protected$296_name = (
-	value: declaration_member_method_signature_static_protected$296_name$Item
+type declaration_member_method_signature_static_protected_internal$296_name$Item = _I0;
+const declaration_member_method_signature_static_protected_internal$296_name = (
+	value: declaration_member_method_signature_static_protected_internal$296_name$Item
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
@@ -28532,42 +28701,42 @@ const declaration_member_method_signature_static_protected$296_name = (
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.static.protected.name',
+			'declaration.member.method.signature.static.protected.internal.name',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1])) return value;
-		return unseated('declaration.member.method.signature.static.protected.name', value);
+		return unseated('declaration.member.method.signature.static.protected.internal.name', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.static.protected.name', value);
+		return unbuilt('declaration.member.method.signature.static.protected.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
-			return unbuilt('declaration.member.method.signature.static.protected.name', value);
+			return unbuilt('declaration.member.method.signature.static.protected.internal.name', value);
 	}
 };
-type declaration_member_method_signature_static_protected$296_parameters$Item = _I12;
-const declaration_member_method_signature_static_protected$296_parameters = (
-	value: declaration_member_method_signature_static_protected$Slots['parameters']
+type declaration_member_method_signature_static_protected_internal$296_parameters$Item = _I12;
+const declaration_member_method_signature_static_protected_internal$296_parameters = (
+	value: declaration_member_method_signature_static_protected_internal$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.static.protected.parameters', value);
+		return untexted('declaration.member.method.signature.static.protected.internal.parameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.static.protected.parameters',
+			'declaration.member.method.signature.static.protected.internal.parameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [291, 293])) return value;
-		return unseated('declaration.member.method.signature.static.protected.parameters', value);
+		return unseated('declaration.member.method.signature.static.protected.internal.parameters', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.static.protected.parameters', value);
+		return unbuilt('declaration.member.method.signature.static.protected.internal.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -28582,28 +28751,28 @@ const declaration_member_method_signature_static_protected$296_parameters = (
 		case 'declaration.parameter.variadic.constant':
 			return declaration_parameter_variadic_constant$293(value);
 		default:
-			return unbuilt('declaration.member.method.signature.static.protected.parameters', value);
+			return unbuilt('declaration.member.method.signature.static.protected.internal.parameters', value);
 	}
 };
-type declaration_member_method_signature_static_protected$296_parameters$1$Item = _I12;
-const declaration_member_method_signature_static_protected$296_parameters$1 = (
-	value: declaration_member_method_signature_static_protected$Slots['parameters']
+type declaration_member_method_signature_static_protected_internal$296_parameters$1$Item = _I12;
+const declaration_member_method_signature_static_protected_internal$296_parameters$1 = (
+	value: declaration_member_method_signature_static_protected_internal$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.static.protected.parameters', value);
+		return untexted('declaration.member.method.signature.static.protected.internal.parameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.static.protected.parameters',
+			'declaration.member.method.signature.static.protected.internal.parameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [291, 293])) return value;
-		return unseated('declaration.member.method.signature.static.protected.parameters', value);
+		return unseated('declaration.member.method.signature.static.protected.internal.parameters', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.static.protected.parameters', value);
+		return unbuilt('declaration.member.method.signature.static.protected.internal.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -28618,40 +28787,41 @@ const declaration_member_method_signature_static_protected$296_parameters$1 = (
 		case 'declaration.parameter.variadic.constant':
 			return declaration_parameter_variadic_constant$293(value);
 		default:
-			return unbuilt('declaration.member.method.signature.static.protected.parameters', value);
+			return unbuilt('declaration.member.method.signature.static.protected.internal.parameters', value);
 	}
 };
-type declaration_member_method_signature_static_protected$296_receiver$Item = _I13;
-const declaration_member_method_signature_static_protected$296_receiver = (
-	value: declaration_member_method_signature_static_protected$Slots['receiver']
+type declaration_member_method_signature_static_protected_internal$296_receiver$Item = _I13;
+const declaration_member_method_signature_static_protected_internal$296_receiver = (
+	value: declaration_member_method_signature_static_protected_internal$Slots['receiver']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.static.protected.receiver', value);
+		return untexted('declaration.member.method.signature.static.protected.internal.receiver', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.static.protected.receiver',
+			'declaration.member.method.signature.static.protected.internal.receiver',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [292])) return value;
-		return unseated('declaration.member.method.signature.static.protected.receiver', value);
+		return unseated('declaration.member.method.signature.static.protected.internal.receiver', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.static.protected.receiver', value);
+		return unbuilt('declaration.member.method.signature.static.protected.internal.receiver', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.static.protected.receiver', value);
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.signature.static.protected.internal.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$292(value);
 		default:
-			return unbuilt('declaration.member.method.signature.static.protected.receiver', value);
+			return unbuilt('declaration.member.method.signature.static.protected.internal.receiver', value);
 	}
 };
-type declaration_member_method_signature_static_protected$296_returnType$Item = _I19;
-const declaration_member_method_signature_static_protected$296_returnType = (
-	value: declaration_member_method_signature_static_protected$Slots['returnType']
+type declaration_member_method_signature_static_protected_internal$296_returnType$Item = _I19;
+const declaration_member_method_signature_static_protected_internal$296_returnType = (
+	value: declaration_member_method_signature_static_protected_internal$Slots['returnType']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -28684,16 +28854,16 @@ const declaration_member_method_signature_static_protected$296_returnType = (
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.static.protected.returnType',
+			'declaration.member.method.signature.static.protected.internal.returnType',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
-		return unseated('declaration.member.method.signature.static.protected.returnType', value);
+		return unseated('declaration.member.method.signature.static.protected.internal.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.static.protected.returnType', value);
+		return unbuilt('declaration.member.method.signature.static.protected.internal.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
 			return statesOnly(value, 'void')
@@ -28709,12 +28879,12 @@ const declaration_member_method_signature_static_protected$296_returnType = (
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$284(value);
 		default:
-			return unbuilt('declaration.member.method.signature.static.protected.returnType', value);
+			return unbuilt('declaration.member.method.signature.static.protected.internal.returnType', value);
 	}
 };
-type declaration_member_method_signature_static_protected$296_thrown$item$Item = _I15;
-const declaration_member_method_signature_static_protected$296_thrown$item = (
-	value: declaration_member_method_signature_static_protected$Slots['thrown']
+type declaration_member_method_signature_static_protected_internal$296_thrown$item$Item = _I15;
+const declaration_member_method_signature_static_protected_internal$296_thrown$item = (
+	value: declaration_member_method_signature_static_protected_internal$Slots['thrown']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -28742,17 +28912,17 @@ const declaration_member_method_signature_static_protected$296_thrown$item = (
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.static.protected.thrown',
+			'declaration.member.method.signature.static.protected.internal.thrown',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
-		return unseated('declaration.member.method.signature.static.protected.thrown', value);
+		return unseated('declaration.member.method.signature.static.protected.internal.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.static.protected.thrown', value);
+		return unbuilt('declaration.member.method.signature.static.protected.internal.thrown', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'Throws.types'));
@@ -28769,36 +28939,36 @@ const declaration_member_method_signature_static_protected$296_thrown$item = (
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$284(value);
 		default:
-			return unbuilt('declaration.member.method.signature.static.protected.thrown', value);
+			return unbuilt('declaration.member.method.signature.static.protected.internal.thrown', value);
 	}
 };
-type declaration_member_method_signature_static_protected$296_typeParameters$item$Item = _I16;
-const declaration_member_method_signature_static_protected$296_typeParameters$item = (
-	value: declaration_member_method_signature_static_protected$Slots['typeParameters']
+type declaration_member_method_signature_static_protected_internal$296_typeParameters$item$Item = _I16;
+const declaration_member_method_signature_static_protected_internal$296_typeParameters$item = (
+	value: declaration_member_method_signature_static_protected_internal$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.signature.static.protected.typeParameters', value);
+		return untexted('declaration.member.method.signature.static.protected.internal.typeParameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.signature.static.protected.typeParameters',
+			'declaration.member.method.signature.static.protected.internal.typeParameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [253])) return value;
-		return unseated('declaration.member.method.signature.static.protected.typeParameters', value);
+		return unseated('declaration.member.method.signature.static.protected.internal.typeParameters', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.signature.static.protected.typeParameters', value);
+		return unbuilt('declaration.member.method.signature.static.protected.internal.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
 			if (Array.isArray(value))
-				return unbuilt('declaration.member.method.signature.static.protected.typeParameters', value);
+				return unbuilt('declaration.member.method.signature.static.protected.internal.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$253(value);
 		default:
-			return unbuilt('declaration.member.method.signature.static.protected.typeParameters', value);
+			return unbuilt('declaration.member.method.signature.static.protected.internal.typeParameters', value);
 	}
 };
 type declaration_member_method_signature_static_public$296_attributes$Item = _I7;
@@ -29452,9 +29622,9 @@ const declaration_member_method_static$296_statements = (
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -29464,9 +29634,9 @@ const declaration_member_method_static$296_statements = (
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -29476,9 +29646,9 @@ const declaration_member_method_static$296_statements = (
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -29491,18 +29661,18 @@ const declaration_member_method_static$296_statements = (
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -30058,9 +30228,9 @@ const declaration_member_method_static_private$296_statements = (
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -30070,9 +30240,9 @@ const declaration_member_method_static_private$296_statements = (
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -30082,9 +30252,9 @@ const declaration_member_method_static_private$296_statements = (
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -30097,18 +30267,18 @@ const declaration_member_method_static_private$296_statements = (
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -30347,97 +30517,97 @@ const declaration_member_method_static_private$296_typeParameters$item = (
 			return unbuilt('declaration.member.method.static.private.typeParameters', value);
 	}
 };
-type declaration_member_method_static_protected$296_attributes$Item = _I7;
-const declaration_member_method_static_protected$296_attributes = (
-	value: declaration_member_method_static_protected$Slots['attributes']
+type declaration_member_method_static_protected_internal$296_attributes$Item = _I7;
+const declaration_member_method_static_protected_internal$296_attributes = (
+	value: declaration_member_method_static_protected_internal$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.protected.attributes', value);
+		return untexted('declaration.member.method.static.protected.internal.attributes', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.static.protected.attributes',
+			'declaration.member.method.static.protected.internal.attributes',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [227, 228])) return value;
-		return unseated('declaration.member.method.static.protected.attributes', value);
+		return unseated('declaration.member.method.static.protected.internal.attributes', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.static.protected.attributes', value);
+		return unbuilt('declaration.member.method.static.protected.internal.attributes', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.protected.attributes', value);
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.protected.internal.attributes', value);
 		case 'attribute':
 			if (value.path !== undefined && value.arguments === undefined) return attribute$227(value);
 			if (value.arguments !== undefined && value.path !== undefined) return attribute$228(value);
-			return unbuilt('declaration.member.method.static.protected.attributes', value);
+			return unbuilt('declaration.member.method.static.protected.internal.attributes', value);
 		default:
-			return unbuilt('declaration.member.method.static.protected.attributes', value);
+			return unbuilt('declaration.member.method.static.protected.internal.attributes', value);
 	}
 };
-type declaration_member_method_static_protected$296_attributes$1$Item = _I7;
-const declaration_member_method_static_protected$296_attributes$1 = (
-	value: declaration_member_method_static_protected$Slots['attributes']
+type declaration_member_method_static_protected_internal$296_attributes$1$Item = _I7;
+const declaration_member_method_static_protected_internal$296_attributes$1 = (
+	value: declaration_member_method_static_protected_internal$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.protected.attributes', value);
+		return untexted('declaration.member.method.static.protected.internal.attributes', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.static.protected.attributes',
+			'declaration.member.method.static.protected.internal.attributes',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [227, 228])) return value;
-		return unseated('declaration.member.method.static.protected.attributes', value);
+		return unseated('declaration.member.method.static.protected.internal.attributes', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.static.protected.attributes', value);
+		return unbuilt('declaration.member.method.static.protected.internal.attributes', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.protected.attributes', value);
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.protected.internal.attributes', value);
 		case 'attribute':
 			if (value.path !== undefined && value.arguments === undefined) return attribute$227(value);
 			if (value.arguments !== undefined && value.path !== undefined) return attribute$228(value);
-			return unbuilt('declaration.member.method.static.protected.attributes', value);
+			return unbuilt('declaration.member.method.static.protected.internal.attributes', value);
 		default:
-			return unbuilt('declaration.member.method.static.protected.attributes', value);
+			return unbuilt('declaration.member.method.static.protected.internal.attributes', value);
 	}
 };
-type declaration_member_method_static_protected$296_dimensions$Item = _I18;
-const declaration_member_method_static_protected$296_dimensions = (
-	value: declaration_member_method_static_protected$Slots['dimensions']
+type declaration_member_method_static_protected_internal$296_dimensions$Item = _I18;
+const declaration_member_method_static_protected_internal$296_dimensions = (
+	value: declaration_member_method_static_protected_internal$Slots['dimensions']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.protected.dimensions', value);
+		return untexted('declaration.member.method.static.protected.internal.dimensions', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.static.protected.dimensions',
+			'declaration.member.method.static.protected.internal.dimensions',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [316])) return value;
-		return unseated('declaration.member.method.static.protected.dimensions', value);
+		return unseated('declaration.member.method.static.protected.internal.dimensions', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.static.protected.dimensions', value);
+		return unbuilt('declaration.member.method.static.protected.internal.dimensions', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.protected.dimensions', value);
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.protected.internal.dimensions', value);
 		case 'type.element.dimension':
 			return type_element_dimension$316(value);
 		default:
-			return unbuilt('declaration.member.method.static.protected.dimensions', value);
+			return unbuilt('declaration.member.method.static.protected.internal.dimensions', value);
 	}
 };
-type declaration_member_method_static_protected$296_name$Item = _I0;
-const declaration_member_method_static_protected$296_name = (
-	value: declaration_member_method_static_protected$296_name$Item
+type declaration_member_method_static_protected_internal$296_name$Item = _I0;
+const declaration_member_method_static_protected_internal$296_name = (
+	value: declaration_member_method_static_protected_internal$296_name$Item
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
@@ -30446,42 +30616,42 @@ const declaration_member_method_static_protected$296_name = (
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.static.protected.name',
+			'declaration.member.method.static.protected.internal.name',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1])) return value;
-		return unseated('declaration.member.method.static.protected.name', value);
+		return unseated('declaration.member.method.static.protected.internal.name', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.static.protected.name', value);
+		return unbuilt('declaration.member.method.static.protected.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
-			return unbuilt('declaration.member.method.static.protected.name', value);
+			return unbuilt('declaration.member.method.static.protected.internal.name', value);
 	}
 };
-type declaration_member_method_static_protected$296_parameters$Item = _I12;
-const declaration_member_method_static_protected$296_parameters = (
-	value: declaration_member_method_static_protected$Slots['parameters']
+type declaration_member_method_static_protected_internal$296_parameters$Item = _I12;
+const declaration_member_method_static_protected_internal$296_parameters = (
+	value: declaration_member_method_static_protected_internal$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.protected.parameters', value);
+		return untexted('declaration.member.method.static.protected.internal.parameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.static.protected.parameters',
+			'declaration.member.method.static.protected.internal.parameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [291, 293])) return value;
-		return unseated('declaration.member.method.static.protected.parameters', value);
+		return unseated('declaration.member.method.static.protected.internal.parameters', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.static.protected.parameters', value);
+		return unbuilt('declaration.member.method.static.protected.internal.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -30496,28 +30666,28 @@ const declaration_member_method_static_protected$296_parameters = (
 		case 'declaration.parameter.variadic.constant':
 			return declaration_parameter_variadic_constant$293(value);
 		default:
-			return unbuilt('declaration.member.method.static.protected.parameters', value);
+			return unbuilt('declaration.member.method.static.protected.internal.parameters', value);
 	}
 };
-type declaration_member_method_static_protected$296_parameters$1$Item = _I12;
-const declaration_member_method_static_protected$296_parameters$1 = (
-	value: declaration_member_method_static_protected$Slots['parameters']
+type declaration_member_method_static_protected_internal$296_parameters$1$Item = _I12;
+const declaration_member_method_static_protected_internal$296_parameters$1 = (
+	value: declaration_member_method_static_protected_internal$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.protected.parameters', value);
+		return untexted('declaration.member.method.static.protected.internal.parameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.static.protected.parameters',
+			'declaration.member.method.static.protected.internal.parameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [291, 293])) return value;
-		return unseated('declaration.member.method.static.protected.parameters', value);
+		return unseated('declaration.member.method.static.protected.internal.parameters', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.static.protected.parameters', value);
+		return unbuilt('declaration.member.method.static.protected.internal.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -30532,40 +30702,40 @@ const declaration_member_method_static_protected$296_parameters$1 = (
 		case 'declaration.parameter.variadic.constant':
 			return declaration_parameter_variadic_constant$293(value);
 		default:
-			return unbuilt('declaration.member.method.static.protected.parameters', value);
+			return unbuilt('declaration.member.method.static.protected.internal.parameters', value);
 	}
 };
-type declaration_member_method_static_protected$296_receiver$Item = _I13;
-const declaration_member_method_static_protected$296_receiver = (
-	value: declaration_member_method_static_protected$Slots['receiver']
+type declaration_member_method_static_protected_internal$296_receiver$Item = _I13;
+const declaration_member_method_static_protected_internal$296_receiver = (
+	value: declaration_member_method_static_protected_internal$Slots['receiver']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.protected.receiver', value);
+		return untexted('declaration.member.method.static.protected.internal.receiver', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.static.protected.receiver',
+			'declaration.member.method.static.protected.internal.receiver',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [292])) return value;
-		return unseated('declaration.member.method.static.protected.receiver', value);
+		return unseated('declaration.member.method.static.protected.internal.receiver', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.static.protected.receiver', value);
+		return unbuilt('declaration.member.method.static.protected.internal.receiver', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.protected.receiver', value);
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.protected.internal.receiver', value);
 		case 'declaration.parameter.receiver':
 			return declaration_parameter_receiver$292(value);
 		default:
-			return unbuilt('declaration.member.method.static.protected.receiver', value);
+			return unbuilt('declaration.member.method.static.protected.internal.receiver', value);
 	}
 };
-type declaration_member_method_static_protected$296_returnType$Item = _I19;
-const declaration_member_method_static_protected$296_returnType = (
-	value: declaration_member_method_static_protected$Slots['returnType']
+type declaration_member_method_static_protected_internal$296_returnType$Item = _I19;
+const declaration_member_method_static_protected_internal$296_returnType = (
+	value: declaration_member_method_static_protected_internal$Slots['returnType']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -30598,16 +30768,16 @@ const declaration_member_method_static_protected$296_returnType = (
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.static.protected.returnType',
+			'declaration.member.method.static.protected.internal.returnType',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
-		return unseated('declaration.member.method.static.protected.returnType', value);
+		return unseated('declaration.member.method.static.protected.internal.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.static.protected.returnType', value);
+		return unbuilt('declaration.member.method.static.protected.internal.returnType', value);
 	switch (value.$path) {
 		case 'identifier':
 			return statesOnly(value, 'void')
@@ -30623,24 +30793,24 @@ const declaration_member_method_static_protected$296_returnType = (
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$284(value);
 		default:
-			return unbuilt('declaration.member.method.static.protected.returnType', value);
+			return unbuilt('declaration.member.method.static.protected.internal.returnType', value);
 	}
 };
-type declaration_member_method_static_protected$296_statements$Item = _I6;
-const declaration_member_method_static_protected$296_statements = (
-	value: declaration_member_method_static_protected$Slots['statements']
+type declaration_member_method_static_protected_internal$296_statements$Item = _I6;
+const declaration_member_method_static_protected_internal$296_statements = (
+	value: declaration_member_method_static_protected_internal$Slots['statements']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
 				return 305;
 			default:
-				return untexted('declaration.member.method.static.protected.statements', value);
+				return untexted('declaration.member.method.static.protected.internal.statements', value);
 		}
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.static.protected.statements',
+			'declaration.member.method.static.protected.internal.statements',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
@@ -30657,10 +30827,10 @@ const declaration_member_method_static_protected$296_statements = (
 			return value;
 		if (seated(value, [169, 176, 187, 304, 338, 339])) return b.expressionStatement(value);
 		if (seated(value, [183, 332])) return b.expressionStatement(b.objectCreationExpression(value));
-		return unseated('declaration.member.method.static.protected.statements', value);
+		return unseated('declaration.member.method.static.protected.internal.statements', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.static.protected.statements', value);
+		return unbuilt('declaration.member.method.static.protected.internal.statements', value);
 	switch (value.$path) {
 		case 'declaration.module':
 			return declaration_module$234(value);
@@ -30670,9 +30840,9 @@ const declaration_member_method_static_protected$296_statements = (
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -30682,9 +30852,9 @@ const declaration_member_method_static_protected$296_statements = (
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -30694,9 +30864,9 @@ const declaration_member_method_static_protected$296_statements = (
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -30709,18 +30879,18 @@ const declaration_member_method_static_protected$296_statements = (
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -30734,7 +30904,7 @@ const declaration_member_method_static_protected$296_statements = (
 				value.value === undefined
 			)
 				return declaration_variable$295(value);
-			return unbuilt('declaration.member.method.static.protected.statements', value);
+			return unbuilt('declaration.member.method.static.protected.internal.statements', value);
 		case 'constant':
 		case 'declaration.variable.constant':
 			if (
@@ -30745,7 +30915,7 @@ const declaration_member_method_static_protected$296_statements = (
 				value.value === undefined
 			)
 				return declaration_variable_constant$295(value);
-			return unbuilt('declaration.member.method.static.protected.statements', value);
+			return unbuilt('declaration.member.method.static.protected.internal.statements', value);
 		case 'assignment':
 		case 'expression.assignment':
 			return b.expressionStatement(expression_assignment$169(value));
@@ -30866,14 +31036,14 @@ const declaration_member_method_static_protected$296_statements = (
 		case 'statement.try':
 			if (value.finalizer === undefined) return statement_try$336(value);
 			if (value.finalizer !== undefined) return statement_try$337(value);
-			return unbuilt('declaration.member.method.static.protected.statements', value);
+			return unbuilt('declaration.member.method.static.protected.internal.statements', value);
 		default:
-			return unbuilt('declaration.member.method.static.protected.statements', value);
+			return unbuilt('declaration.member.method.static.protected.internal.statements', value);
 	}
 };
-type declaration_member_method_static_protected$296_thrown$item$Item = _I15;
-const declaration_member_method_static_protected$296_thrown$item = (
-	value: declaration_member_method_static_protected$Slots['thrown']
+type declaration_member_method_static_protected_internal$296_thrown$item$Item = _I15;
+const declaration_member_method_static_protected_internal$296_thrown$item = (
+	value: declaration_member_method_static_protected_internal$Slots['thrown']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -30901,17 +31071,17 @@ const declaration_member_method_static_protected$296_thrown$item = (
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.static.protected.thrown',
+			'declaration.member.method.static.protected.internal.thrown',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
-		return unseated('declaration.member.method.static.protected.thrown', value);
+		return unseated('declaration.member.method.static.protected.internal.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.static.protected.thrown', value);
+		return unbuilt('declaration.member.method.static.protected.internal.thrown', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'Throws.types'));
@@ -30928,35 +31098,36 @@ const declaration_member_method_static_protected$296_thrown$item = (
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$284(value);
 		default:
-			return unbuilt('declaration.member.method.static.protected.thrown', value);
+			return unbuilt('declaration.member.method.static.protected.internal.thrown', value);
 	}
 };
-type declaration_member_method_static_protected$296_typeParameters$item$Item = _I16;
-const declaration_member_method_static_protected$296_typeParameters$item = (
-	value: declaration_member_method_static_protected$Slots['typeParameters']
+type declaration_member_method_static_protected_internal$296_typeParameters$item$Item = _I16;
+const declaration_member_method_static_protected_internal$296_typeParameters$item = (
+	value: declaration_member_method_static_protected_internal$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.protected.typeParameters', value);
+		return untexted('declaration.member.method.static.protected.internal.typeParameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.member.method.static.protected.typeParameters',
+			'declaration.member.method.static.protected.internal.typeParameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [253])) return value;
-		return unseated('declaration.member.method.static.protected.typeParameters', value);
+		return unseated('declaration.member.method.static.protected.internal.typeParameters', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.static.protected.typeParameters', value);
+		return unbuilt('declaration.member.method.static.protected.internal.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.protected.typeParameters', value);
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.method.static.protected.internal.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$253(value);
 		default:
-			return unbuilt('declaration.member.method.static.protected.typeParameters', value);
+			return unbuilt('declaration.member.method.static.protected.internal.typeParameters', value);
 	}
 };
 type declaration_member_method_static_public$296_attributes$Item = _I7;
@@ -31282,9 +31453,9 @@ const declaration_member_method_static_public$296_statements = (
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -31294,9 +31465,9 @@ const declaration_member_method_static_public$296_statements = (
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -31306,9 +31477,9 @@ const declaration_member_method_static_public$296_statements = (
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -31321,18 +31492,18 @@ const declaration_member_method_static_public$296_statements = (
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -31609,9 +31780,9 @@ const declaration_member_static_block$260_statements = (value: declaration_membe
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -31621,9 +31792,9 @@ const declaration_member_static_block$260_statements = (value: declaration_membe
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -31633,9 +31804,9 @@ const declaration_member_static_block$260_statements = (value: declaration_membe
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -31648,18 +31819,18 @@ const declaration_member_static_block$260_statements = (value: declaration_membe
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -32675,18 +32846,18 @@ const declaration_type_class$250_members$item = (value: declaration_type_class$S
 		case 'compact.private':
 		case 'declaration.member.constructor.compact.private':
 			return declaration_member_constructor_compact_private$297(value);
-		case 'compact.protected':
-		case 'declaration.member.constructor.compact.protected':
-			return declaration_member_constructor_compact_protected$297(value);
+		case 'compact.protected.internal':
+		case 'declaration.member.constructor.compact.protected.internal':
+			return declaration_member_constructor_compact_protected_internal$297(value);
 		case 'compact.public':
 		case 'declaration.member.constructor.compact.public':
 			return declaration_member_constructor_compact_public$297(value);
 		case 'constructor.private':
 		case 'declaration.member.constructor.private':
 			return declaration_member_constructor_private$261(value);
-		case 'constructor.protected':
-		case 'declaration.member.constructor.protected':
-			return declaration_member_constructor_protected$261(value);
+		case 'constructor.protected.internal':
+		case 'declaration.member.constructor.protected.internal':
+			return declaration_member_constructor_protected_internal$261(value);
 		case 'constructor.public':
 		case 'declaration.member.constructor.public':
 			return declaration_member_constructor_public$261(value);
@@ -32696,9 +32867,9 @@ const declaration_type_class$250_members$item = (value: declaration_type_class$S
 		case 'field.private':
 		case 'declaration.member.field.private':
 			return declaration_member_field_private$266(value);
-		case 'field.protected':
-		case 'declaration.member.field.protected':
-			return declaration_member_field_protected$266(value);
+		case 'field.protected.internal':
+		case 'declaration.member.field.protected.internal':
+			return declaration_member_field_protected_internal$266(value);
 		case 'field.public':
 		case 'declaration.member.field.public':
 			return declaration_member_field_public$266(value);
@@ -32708,9 +32879,9 @@ const declaration_type_class$250_members$item = (value: declaration_type_class$S
 		case 'method.private':
 		case 'declaration.member.method.private':
 			return declaration_member_method_private$296(value);
-		case 'method.protected':
-		case 'declaration.member.method.protected':
-			return declaration_member_method_protected$296(value);
+		case 'method.protected.internal':
+		case 'declaration.member.method.protected.internal':
+			return declaration_member_method_protected_internal$296(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
 			return declaration_member_method_public$296(value);
@@ -32720,9 +32891,9 @@ const declaration_type_class$250_members$item = (value: declaration_type_class$S
 		case 'abstract':
 		case 'declaration.member.method.signature.abstract':
 			return declaration_member_method_signature_abstract$296(value);
-		case 'abstract.protected':
-		case 'declaration.member.method.signature.abstract.protected':
-			return declaration_member_method_signature_abstract_protected$296(value);
+		case 'abstract.protected.internal':
+		case 'declaration.member.method.signature.abstract.protected.internal':
+			return declaration_member_method_signature_abstract_protected_internal$296(value);
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$296(value);
@@ -32732,18 +32903,18 @@ const declaration_type_class$250_members$item = (value: declaration_type_class$S
 		case 'signature.extern.private':
 		case 'declaration.member.method.signature.extern.private':
 			return declaration_member_method_signature_extern_private$296(value);
-		case 'signature.extern.protected':
-		case 'declaration.member.method.signature.extern.protected':
-			return declaration_member_method_signature_extern_protected$296(value);
+		case 'signature.extern.protected.internal':
+		case 'declaration.member.method.signature.extern.protected.internal':
+			return declaration_member_method_signature_extern_protected_internal$296(value);
 		case 'signature.extern.public':
 		case 'declaration.member.method.signature.extern.public':
 			return declaration_member_method_signature_extern_public$296(value);
 		case 'signature.private':
 		case 'declaration.member.method.signature.private':
 			return declaration_member_method_signature_private$296(value);
-		case 'signature.protected':
-		case 'declaration.member.method.signature.protected':
-			return declaration_member_method_signature_protected$296(value);
+		case 'signature.protected.internal':
+		case 'declaration.member.method.signature.protected.internal':
+			return declaration_member_method_signature_protected_internal$296(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$296(value);
@@ -32756,18 +32927,18 @@ const declaration_type_class$250_members$item = (value: declaration_type_class$S
 		case 'static.extern.private':
 		case 'declaration.member.method.signature.static.extern.private':
 			return declaration_member_method_signature_static_extern_private$296(value);
-		case 'static.extern.protected':
-		case 'declaration.member.method.signature.static.extern.protected':
-			return declaration_member_method_signature_static_extern_protected$296(value);
+		case 'static.extern.protected.internal':
+		case 'declaration.member.method.signature.static.extern.protected.internal':
+			return declaration_member_method_signature_static_extern_protected_internal$296(value);
 		case 'static.extern.public':
 		case 'declaration.member.method.signature.static.extern.public':
 			return declaration_member_method_signature_static_extern_public$296(value);
 		case 'signature.static.private':
 		case 'declaration.member.method.signature.static.private':
 			return declaration_member_method_signature_static_private$296(value);
-		case 'signature.static.protected':
-		case 'declaration.member.method.signature.static.protected':
-			return declaration_member_method_signature_static_protected$296(value);
+		case 'signature.static.protected.internal':
+		case 'declaration.member.method.signature.static.protected.internal':
+			return declaration_member_method_signature_static_protected_internal$296(value);
 		case 'signature.static.public':
 		case 'declaration.member.method.signature.static.public':
 			return declaration_member_method_signature_static_public$296(value);
@@ -32777,9 +32948,9 @@ const declaration_type_class$250_members$item = (value: declaration_type_class$S
 		case 'method.static.private':
 		case 'declaration.member.method.static.private':
 			return declaration_member_method_static_private$296(value);
-		case 'method.static.protected':
-		case 'declaration.member.method.static.protected':
-			return declaration_member_method_static_protected$296(value);
+		case 'method.static.protected.internal':
+		case 'declaration.member.method.static.protected.internal':
+			return declaration_member_method_static_protected_internal$296(value);
 		case 'method.static.public':
 		case 'declaration.member.method.static.public':
 			return declaration_member_method_static_public$296(value);
@@ -32792,9 +32963,9 @@ const declaration_type_class$250_members$item = (value: declaration_type_class$S
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -32804,9 +32975,9 @@ const declaration_type_class$250_members$item = (value: declaration_type_class$S
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -32816,9 +32987,9 @@ const declaration_type_class$250_members$item = (value: declaration_type_class$S
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -32831,18 +33002,18 @@ const declaration_type_class$250_members$item = (value: declaration_type_class$S
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -33113,18 +33284,18 @@ const declaration_type_class_private$250_members$item = (value: declaration_type
 		case 'compact.private':
 		case 'declaration.member.constructor.compact.private':
 			return declaration_member_constructor_compact_private$297(value);
-		case 'compact.protected':
-		case 'declaration.member.constructor.compact.protected':
-			return declaration_member_constructor_compact_protected$297(value);
+		case 'compact.protected.internal':
+		case 'declaration.member.constructor.compact.protected.internal':
+			return declaration_member_constructor_compact_protected_internal$297(value);
 		case 'compact.public':
 		case 'declaration.member.constructor.compact.public':
 			return declaration_member_constructor_compact_public$297(value);
 		case 'constructor.private':
 		case 'declaration.member.constructor.private':
 			return declaration_member_constructor_private$261(value);
-		case 'constructor.protected':
-		case 'declaration.member.constructor.protected':
-			return declaration_member_constructor_protected$261(value);
+		case 'constructor.protected.internal':
+		case 'declaration.member.constructor.protected.internal':
+			return declaration_member_constructor_protected_internal$261(value);
 		case 'constructor.public':
 		case 'declaration.member.constructor.public':
 			return declaration_member_constructor_public$261(value);
@@ -33134,9 +33305,9 @@ const declaration_type_class_private$250_members$item = (value: declaration_type
 		case 'field.private':
 		case 'declaration.member.field.private':
 			return declaration_member_field_private$266(value);
-		case 'field.protected':
-		case 'declaration.member.field.protected':
-			return declaration_member_field_protected$266(value);
+		case 'field.protected.internal':
+		case 'declaration.member.field.protected.internal':
+			return declaration_member_field_protected_internal$266(value);
 		case 'field.public':
 		case 'declaration.member.field.public':
 			return declaration_member_field_public$266(value);
@@ -33146,9 +33317,9 @@ const declaration_type_class_private$250_members$item = (value: declaration_type
 		case 'method.private':
 		case 'declaration.member.method.private':
 			return declaration_member_method_private$296(value);
-		case 'method.protected':
-		case 'declaration.member.method.protected':
-			return declaration_member_method_protected$296(value);
+		case 'method.protected.internal':
+		case 'declaration.member.method.protected.internal':
+			return declaration_member_method_protected_internal$296(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
 			return declaration_member_method_public$296(value);
@@ -33158,9 +33329,9 @@ const declaration_type_class_private$250_members$item = (value: declaration_type
 		case 'abstract':
 		case 'declaration.member.method.signature.abstract':
 			return declaration_member_method_signature_abstract$296(value);
-		case 'abstract.protected':
-		case 'declaration.member.method.signature.abstract.protected':
-			return declaration_member_method_signature_abstract_protected$296(value);
+		case 'abstract.protected.internal':
+		case 'declaration.member.method.signature.abstract.protected.internal':
+			return declaration_member_method_signature_abstract_protected_internal$296(value);
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$296(value);
@@ -33170,18 +33341,18 @@ const declaration_type_class_private$250_members$item = (value: declaration_type
 		case 'signature.extern.private':
 		case 'declaration.member.method.signature.extern.private':
 			return declaration_member_method_signature_extern_private$296(value);
-		case 'signature.extern.protected':
-		case 'declaration.member.method.signature.extern.protected':
-			return declaration_member_method_signature_extern_protected$296(value);
+		case 'signature.extern.protected.internal':
+		case 'declaration.member.method.signature.extern.protected.internal':
+			return declaration_member_method_signature_extern_protected_internal$296(value);
 		case 'signature.extern.public':
 		case 'declaration.member.method.signature.extern.public':
 			return declaration_member_method_signature_extern_public$296(value);
 		case 'signature.private':
 		case 'declaration.member.method.signature.private':
 			return declaration_member_method_signature_private$296(value);
-		case 'signature.protected':
-		case 'declaration.member.method.signature.protected':
-			return declaration_member_method_signature_protected$296(value);
+		case 'signature.protected.internal':
+		case 'declaration.member.method.signature.protected.internal':
+			return declaration_member_method_signature_protected_internal$296(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$296(value);
@@ -33194,18 +33365,18 @@ const declaration_type_class_private$250_members$item = (value: declaration_type
 		case 'static.extern.private':
 		case 'declaration.member.method.signature.static.extern.private':
 			return declaration_member_method_signature_static_extern_private$296(value);
-		case 'static.extern.protected':
-		case 'declaration.member.method.signature.static.extern.protected':
-			return declaration_member_method_signature_static_extern_protected$296(value);
+		case 'static.extern.protected.internal':
+		case 'declaration.member.method.signature.static.extern.protected.internal':
+			return declaration_member_method_signature_static_extern_protected_internal$296(value);
 		case 'static.extern.public':
 		case 'declaration.member.method.signature.static.extern.public':
 			return declaration_member_method_signature_static_extern_public$296(value);
 		case 'signature.static.private':
 		case 'declaration.member.method.signature.static.private':
 			return declaration_member_method_signature_static_private$296(value);
-		case 'signature.static.protected':
-		case 'declaration.member.method.signature.static.protected':
-			return declaration_member_method_signature_static_protected$296(value);
+		case 'signature.static.protected.internal':
+		case 'declaration.member.method.signature.static.protected.internal':
+			return declaration_member_method_signature_static_protected_internal$296(value);
 		case 'signature.static.public':
 		case 'declaration.member.method.signature.static.public':
 			return declaration_member_method_signature_static_public$296(value);
@@ -33215,9 +33386,9 @@ const declaration_type_class_private$250_members$item = (value: declaration_type
 		case 'method.static.private':
 		case 'declaration.member.method.static.private':
 			return declaration_member_method_static_private$296(value);
-		case 'method.static.protected':
-		case 'declaration.member.method.static.protected':
-			return declaration_member_method_static_protected$296(value);
+		case 'method.static.protected.internal':
+		case 'declaration.member.method.static.protected.internal':
+			return declaration_member_method_static_protected_internal$296(value);
 		case 'method.static.public':
 		case 'declaration.member.method.static.public':
 			return declaration_member_method_static_public$296(value);
@@ -33230,9 +33401,9 @@ const declaration_type_class_private$250_members$item = (value: declaration_type
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -33242,9 +33413,9 @@ const declaration_type_class_private$250_members$item = (value: declaration_type
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -33254,9 +33425,9 @@ const declaration_type_class_private$250_members$item = (value: declaration_type
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -33269,18 +33440,18 @@ const declaration_type_class_private$250_members$item = (value: declaration_type
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -33397,34 +33568,40 @@ const declaration_type_class_private$250_typeParameters$item = (
 			return unbuilt('declaration.type.class.private.typeParameters', value);
 	}
 };
-type declaration_type_class_protected$250_attributes$Item = _I7;
-const declaration_type_class_protected$250_attributes = (
-	value: declaration_type_class_protected$Slots['attributes']
+type declaration_type_class_protected_internal$250_attributes$Item = _I7;
+const declaration_type_class_protected_internal$250_attributes = (
+	value: declaration_type_class_protected_internal$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.type.class.protected.attributes', value);
+		return untexted('declaration.type.class.protected.internal.attributes', value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.type.class.protected.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered(
+			'declaration.type.class.protected.internal.attributes',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [227, 228])) return value;
-		return unseated('declaration.type.class.protected.attributes', value);
+		return unseated('declaration.type.class.protected.internal.attributes', value);
 	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.protected.attributes', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.class.protected.internal.attributes', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.type.class.protected.attributes', value);
+			if (Array.isArray(value)) return unbuilt('declaration.type.class.protected.internal.attributes', value);
 		case 'attribute':
 			if (value.path !== undefined && value.arguments === undefined) return attribute$227(value);
 			if (value.arguments !== undefined && value.path !== undefined) return attribute$228(value);
-			return unbuilt('declaration.type.class.protected.attributes', value);
+			return unbuilt('declaration.type.class.protected.internal.attributes', value);
 		default:
-			return unbuilt('declaration.type.class.protected.attributes', value);
+			return unbuilt('declaration.type.class.protected.internal.attributes', value);
 	}
 };
-type declaration_type_class_protected$250_extends$Item = _I15;
-const declaration_type_class_protected$250_extends = (value: declaration_type_class_protected$Slots['extends']) => {
+type declaration_type_class_protected_internal$250_extends$Item = _I15;
+const declaration_type_class_protected_internal$250_extends = (
+	value: declaration_type_class_protected_internal$Slots['extends']
+) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'boolean':
@@ -33450,14 +33627,18 @@ const declaration_type_class_protected$250_extends = (value: declaration_type_cl
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.type.class.protected.extends', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered(
+			'declaration.type.class.protected.internal.extends',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return b.superclass(value);
-		return unseated('declaration.type.class.protected.extends', value);
+		return unseated('declaration.type.class.protected.internal.extends', value);
 	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.protected.extends', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.class.protected.internal.extends', value);
 	switch (value.$path) {
 		case 'identifier':
 			return b.superclass(identifier$1(admittedStructure(value, refusedWords0, 'Superclass.type')));
@@ -33474,12 +33655,12 @@ const declaration_type_class_protected$250_extends = (value: declaration_type_cl
 		case 'type.expression.instantiation':
 			return b.superclass(type_expression_instantiation$284(value));
 		default:
-			return unbuilt('declaration.type.class.protected.extends', value);
+			return unbuilt('declaration.type.class.protected.internal.extends', value);
 	}
 };
-type declaration_type_class_protected$250_implements$item$Item = _I15;
-const declaration_type_class_protected$250_implements$item = (
-	value: declaration_type_class_protected$Slots['implements']
+type declaration_type_class_protected_internal$250_implements$item$Item = _I15;
+const declaration_type_class_protected_internal$250_implements$item = (
+	value: declaration_type_class_protected_internal$Slots['implements']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -33506,14 +33687,18 @@ const declaration_type_class_protected$250_implements$item = (
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.type.class.protected.implements', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered(
+			'declaration.type.class.protected.internal.implements',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
-		return unseated('declaration.type.class.protected.implements', value);
+		return unseated('declaration.type.class.protected.internal.implements', value);
 	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.protected.implements', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.class.protected.internal.implements', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypeList.types'));
@@ -33530,29 +33715,33 @@ const declaration_type_class_protected$250_implements$item = (
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$284(value);
 		default:
-			return unbuilt('declaration.type.class.protected.implements', value);
+			return unbuilt('declaration.type.class.protected.internal.implements', value);
 	}
 };
-type declaration_type_class_protected$250_members$item$Item = _I17;
-const declaration_type_class_protected$250_members$item = (
-	value: declaration_type_class_protected$Slots['members']
+type declaration_type_class_protected_internal$250_members$item$Item = _I17;
+const declaration_type_class_protected_internal$250_members$item = (
+	value: declaration_type_class_protected_internal$Slots['members']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
 				return 305;
 			default:
-				return untexted('declaration.type.class.protected.members', value);
+				return untexted('declaration.type.class.protected.internal.members', value);
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.type.class.protected.members', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered(
+			'declaration.type.class.protected.internal.members',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [203, 246, 250, 260, 261, 266, 267, 268, 272, 296, 297, 305])) return value;
-		return unseated('declaration.type.class.protected.members', value);
+		return unseated('declaration.type.class.protected.internal.members', value);
 	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.protected.members', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.class.protected.internal.members', value);
 	switch (value.$path) {
 		case 'constructor':
 		case 'declaration.member.constructor':
@@ -33563,18 +33752,18 @@ const declaration_type_class_protected$250_members$item = (
 		case 'compact.private':
 		case 'declaration.member.constructor.compact.private':
 			return declaration_member_constructor_compact_private$297(value);
-		case 'compact.protected':
-		case 'declaration.member.constructor.compact.protected':
-			return declaration_member_constructor_compact_protected$297(value);
+		case 'compact.protected.internal':
+		case 'declaration.member.constructor.compact.protected.internal':
+			return declaration_member_constructor_compact_protected_internal$297(value);
 		case 'compact.public':
 		case 'declaration.member.constructor.compact.public':
 			return declaration_member_constructor_compact_public$297(value);
 		case 'constructor.private':
 		case 'declaration.member.constructor.private':
 			return declaration_member_constructor_private$261(value);
-		case 'constructor.protected':
-		case 'declaration.member.constructor.protected':
-			return declaration_member_constructor_protected$261(value);
+		case 'constructor.protected.internal':
+		case 'declaration.member.constructor.protected.internal':
+			return declaration_member_constructor_protected_internal$261(value);
 		case 'constructor.public':
 		case 'declaration.member.constructor.public':
 			return declaration_member_constructor_public$261(value);
@@ -33584,9 +33773,9 @@ const declaration_type_class_protected$250_members$item = (
 		case 'field.private':
 		case 'declaration.member.field.private':
 			return declaration_member_field_private$266(value);
-		case 'field.protected':
-		case 'declaration.member.field.protected':
-			return declaration_member_field_protected$266(value);
+		case 'field.protected.internal':
+		case 'declaration.member.field.protected.internal':
+			return declaration_member_field_protected_internal$266(value);
 		case 'field.public':
 		case 'declaration.member.field.public':
 			return declaration_member_field_public$266(value);
@@ -33596,9 +33785,9 @@ const declaration_type_class_protected$250_members$item = (
 		case 'method.private':
 		case 'declaration.member.method.private':
 			return declaration_member_method_private$296(value);
-		case 'method.protected':
-		case 'declaration.member.method.protected':
-			return declaration_member_method_protected$296(value);
+		case 'method.protected.internal':
+		case 'declaration.member.method.protected.internal':
+			return declaration_member_method_protected_internal$296(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
 			return declaration_member_method_public$296(value);
@@ -33608,9 +33797,9 @@ const declaration_type_class_protected$250_members$item = (
 		case 'abstract':
 		case 'declaration.member.method.signature.abstract':
 			return declaration_member_method_signature_abstract$296(value);
-		case 'abstract.protected':
-		case 'declaration.member.method.signature.abstract.protected':
-			return declaration_member_method_signature_abstract_protected$296(value);
+		case 'abstract.protected.internal':
+		case 'declaration.member.method.signature.abstract.protected.internal':
+			return declaration_member_method_signature_abstract_protected_internal$296(value);
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$296(value);
@@ -33620,18 +33809,18 @@ const declaration_type_class_protected$250_members$item = (
 		case 'signature.extern.private':
 		case 'declaration.member.method.signature.extern.private':
 			return declaration_member_method_signature_extern_private$296(value);
-		case 'signature.extern.protected':
-		case 'declaration.member.method.signature.extern.protected':
-			return declaration_member_method_signature_extern_protected$296(value);
+		case 'signature.extern.protected.internal':
+		case 'declaration.member.method.signature.extern.protected.internal':
+			return declaration_member_method_signature_extern_protected_internal$296(value);
 		case 'signature.extern.public':
 		case 'declaration.member.method.signature.extern.public':
 			return declaration_member_method_signature_extern_public$296(value);
 		case 'signature.private':
 		case 'declaration.member.method.signature.private':
 			return declaration_member_method_signature_private$296(value);
-		case 'signature.protected':
-		case 'declaration.member.method.signature.protected':
-			return declaration_member_method_signature_protected$296(value);
+		case 'signature.protected.internal':
+		case 'declaration.member.method.signature.protected.internal':
+			return declaration_member_method_signature_protected_internal$296(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$296(value);
@@ -33644,18 +33833,18 @@ const declaration_type_class_protected$250_members$item = (
 		case 'static.extern.private':
 		case 'declaration.member.method.signature.static.extern.private':
 			return declaration_member_method_signature_static_extern_private$296(value);
-		case 'static.extern.protected':
-		case 'declaration.member.method.signature.static.extern.protected':
-			return declaration_member_method_signature_static_extern_protected$296(value);
+		case 'static.extern.protected.internal':
+		case 'declaration.member.method.signature.static.extern.protected.internal':
+			return declaration_member_method_signature_static_extern_protected_internal$296(value);
 		case 'static.extern.public':
 		case 'declaration.member.method.signature.static.extern.public':
 			return declaration_member_method_signature_static_extern_public$296(value);
 		case 'signature.static.private':
 		case 'declaration.member.method.signature.static.private':
 			return declaration_member_method_signature_static_private$296(value);
-		case 'signature.static.protected':
-		case 'declaration.member.method.signature.static.protected':
-			return declaration_member_method_signature_static_protected$296(value);
+		case 'signature.static.protected.internal':
+		case 'declaration.member.method.signature.static.protected.internal':
+			return declaration_member_method_signature_static_protected_internal$296(value);
 		case 'signature.static.public':
 		case 'declaration.member.method.signature.static.public':
 			return declaration_member_method_signature_static_public$296(value);
@@ -33665,9 +33854,9 @@ const declaration_type_class_protected$250_members$item = (
 		case 'method.static.private':
 		case 'declaration.member.method.static.private':
 			return declaration_member_method_static_private$296(value);
-		case 'method.static.protected':
-		case 'declaration.member.method.static.protected':
-			return declaration_member_method_static_protected$296(value);
+		case 'method.static.protected.internal':
+		case 'declaration.member.method.static.protected.internal':
+			return declaration_member_method_static_protected_internal$296(value);
 		case 'method.static.public':
 		case 'declaration.member.method.static.public':
 			return declaration_member_method_static_public$296(value);
@@ -33680,9 +33869,9 @@ const declaration_type_class_protected$250_members$item = (
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -33692,9 +33881,9 @@ const declaration_type_class_protected$250_members$item = (
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -33704,9 +33893,9 @@ const declaration_type_class_protected$250_members$item = (
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -33719,18 +33908,18 @@ const declaration_type_class_protected$250_members$item = (
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -33738,34 +33927,40 @@ const declaration_type_class_protected$250_members$item = (
 		case 'statement.block':
 			return statement_block$203(value);
 		default:
-			return unbuilt('declaration.type.class.protected.members', value);
+			return unbuilt('declaration.type.class.protected.internal.members', value);
 	}
 };
-type declaration_type_class_protected$250_name$Item = _I0;
-const declaration_type_class_protected$250_name = (value: declaration_type_class_protected$250_name$Item) => {
+type declaration_type_class_protected_internal$250_name$Item = _I0;
+const declaration_type_class_protected_internal$250_name = (
+	value: declaration_type_class_protected_internal$250_name$Item
+) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
 			return b.identifier(admittedWord(value, refusedWords0, 'ClassDeclaration.name'));
 		return b.identifier(admittedWord(value, refusedWords0, 'ClassDeclaration.name'));
 	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.type.class.protected.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered(
+			'declaration.type.class.protected.internal.name',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1])) return value;
-		return unseated('declaration.type.class.protected.name', value);
+		return unseated('declaration.type.class.protected.internal.name', value);
 	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.protected.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.class.protected.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'ClassDeclaration.name'));
 		default:
-			return unbuilt('declaration.type.class.protected.name', value);
+			return unbuilt('declaration.type.class.protected.internal.name', value);
 	}
 };
-type declaration_type_class_protected$250_permitting$item$Item = _I15;
-const declaration_type_class_protected$250_permitting$item = (
-	value: declaration_type_class_protected$Slots['permitting']
+type declaration_type_class_protected_internal$250_permitting$item$Item = _I15;
+const declaration_type_class_protected_internal$250_permitting$item = (
+	value: declaration_type_class_protected_internal$Slots['permitting']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -33792,14 +33987,18 @@ const declaration_type_class_protected$250_permitting$item = (
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.type.class.protected.permitting', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered(
+			'declaration.type.class.protected.internal.permitting',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
-		return unseated('declaration.type.class.protected.permitting', value);
+		return unseated('declaration.type.class.protected.internal.permitting', value);
 	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.protected.permitting', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.class.protected.internal.permitting', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypeList.types'));
@@ -33816,35 +34015,35 @@ const declaration_type_class_protected$250_permitting$item = (
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$284(value);
 		default:
-			return unbuilt('declaration.type.class.protected.permitting', value);
+			return unbuilt('declaration.type.class.protected.internal.permitting', value);
 	}
 };
-type declaration_type_class_protected$250_typeParameters$item$Item = _I16;
-const declaration_type_class_protected$250_typeParameters$item = (
-	value: declaration_type_class_protected$Slots['typeParameters']
+type declaration_type_class_protected_internal$250_typeParameters$item$Item = _I16;
+const declaration_type_class_protected_internal$250_typeParameters$item = (
+	value: declaration_type_class_protected_internal$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.type.class.protected.typeParameters', value);
+		return untexted('declaration.type.class.protected.internal.typeParameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.type.class.protected.typeParameters',
+			'declaration.type.class.protected.internal.typeParameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [253])) return value;
-		return unseated('declaration.type.class.protected.typeParameters', value);
+		return unseated('declaration.type.class.protected.internal.typeParameters', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.class.protected.typeParameters', value);
+		return unbuilt('declaration.type.class.protected.internal.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.type.class.protected.typeParameters', value);
+			if (Array.isArray(value)) return unbuilt('declaration.type.class.protected.internal.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$253(value);
 		default:
-			return unbuilt('declaration.type.class.protected.typeParameters', value);
+			return unbuilt('declaration.type.class.protected.internal.typeParameters', value);
 	}
 };
 type declaration_type_class_public$250_attributes$Item = _I7;
@@ -34009,18 +34208,18 @@ const declaration_type_class_public$250_members$item = (value: declaration_type_
 		case 'compact.private':
 		case 'declaration.member.constructor.compact.private':
 			return declaration_member_constructor_compact_private$297(value);
-		case 'compact.protected':
-		case 'declaration.member.constructor.compact.protected':
-			return declaration_member_constructor_compact_protected$297(value);
+		case 'compact.protected.internal':
+		case 'declaration.member.constructor.compact.protected.internal':
+			return declaration_member_constructor_compact_protected_internal$297(value);
 		case 'compact.public':
 		case 'declaration.member.constructor.compact.public':
 			return declaration_member_constructor_compact_public$297(value);
 		case 'constructor.private':
 		case 'declaration.member.constructor.private':
 			return declaration_member_constructor_private$261(value);
-		case 'constructor.protected':
-		case 'declaration.member.constructor.protected':
-			return declaration_member_constructor_protected$261(value);
+		case 'constructor.protected.internal':
+		case 'declaration.member.constructor.protected.internal':
+			return declaration_member_constructor_protected_internal$261(value);
 		case 'constructor.public':
 		case 'declaration.member.constructor.public':
 			return declaration_member_constructor_public$261(value);
@@ -34030,9 +34229,9 @@ const declaration_type_class_public$250_members$item = (value: declaration_type_
 		case 'field.private':
 		case 'declaration.member.field.private':
 			return declaration_member_field_private$266(value);
-		case 'field.protected':
-		case 'declaration.member.field.protected':
-			return declaration_member_field_protected$266(value);
+		case 'field.protected.internal':
+		case 'declaration.member.field.protected.internal':
+			return declaration_member_field_protected_internal$266(value);
 		case 'field.public':
 		case 'declaration.member.field.public':
 			return declaration_member_field_public$266(value);
@@ -34042,9 +34241,9 @@ const declaration_type_class_public$250_members$item = (value: declaration_type_
 		case 'method.private':
 		case 'declaration.member.method.private':
 			return declaration_member_method_private$296(value);
-		case 'method.protected':
-		case 'declaration.member.method.protected':
-			return declaration_member_method_protected$296(value);
+		case 'method.protected.internal':
+		case 'declaration.member.method.protected.internal':
+			return declaration_member_method_protected_internal$296(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
 			return declaration_member_method_public$296(value);
@@ -34054,9 +34253,9 @@ const declaration_type_class_public$250_members$item = (value: declaration_type_
 		case 'abstract':
 		case 'declaration.member.method.signature.abstract':
 			return declaration_member_method_signature_abstract$296(value);
-		case 'abstract.protected':
-		case 'declaration.member.method.signature.abstract.protected':
-			return declaration_member_method_signature_abstract_protected$296(value);
+		case 'abstract.protected.internal':
+		case 'declaration.member.method.signature.abstract.protected.internal':
+			return declaration_member_method_signature_abstract_protected_internal$296(value);
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$296(value);
@@ -34066,18 +34265,18 @@ const declaration_type_class_public$250_members$item = (value: declaration_type_
 		case 'signature.extern.private':
 		case 'declaration.member.method.signature.extern.private':
 			return declaration_member_method_signature_extern_private$296(value);
-		case 'signature.extern.protected':
-		case 'declaration.member.method.signature.extern.protected':
-			return declaration_member_method_signature_extern_protected$296(value);
+		case 'signature.extern.protected.internal':
+		case 'declaration.member.method.signature.extern.protected.internal':
+			return declaration_member_method_signature_extern_protected_internal$296(value);
 		case 'signature.extern.public':
 		case 'declaration.member.method.signature.extern.public':
 			return declaration_member_method_signature_extern_public$296(value);
 		case 'signature.private':
 		case 'declaration.member.method.signature.private':
 			return declaration_member_method_signature_private$296(value);
-		case 'signature.protected':
-		case 'declaration.member.method.signature.protected':
-			return declaration_member_method_signature_protected$296(value);
+		case 'signature.protected.internal':
+		case 'declaration.member.method.signature.protected.internal':
+			return declaration_member_method_signature_protected_internal$296(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$296(value);
@@ -34090,18 +34289,18 @@ const declaration_type_class_public$250_members$item = (value: declaration_type_
 		case 'static.extern.private':
 		case 'declaration.member.method.signature.static.extern.private':
 			return declaration_member_method_signature_static_extern_private$296(value);
-		case 'static.extern.protected':
-		case 'declaration.member.method.signature.static.extern.protected':
-			return declaration_member_method_signature_static_extern_protected$296(value);
+		case 'static.extern.protected.internal':
+		case 'declaration.member.method.signature.static.extern.protected.internal':
+			return declaration_member_method_signature_static_extern_protected_internal$296(value);
 		case 'static.extern.public':
 		case 'declaration.member.method.signature.static.extern.public':
 			return declaration_member_method_signature_static_extern_public$296(value);
 		case 'signature.static.private':
 		case 'declaration.member.method.signature.static.private':
 			return declaration_member_method_signature_static_private$296(value);
-		case 'signature.static.protected':
-		case 'declaration.member.method.signature.static.protected':
-			return declaration_member_method_signature_static_protected$296(value);
+		case 'signature.static.protected.internal':
+		case 'declaration.member.method.signature.static.protected.internal':
+			return declaration_member_method_signature_static_protected_internal$296(value);
 		case 'signature.static.public':
 		case 'declaration.member.method.signature.static.public':
 			return declaration_member_method_signature_static_public$296(value);
@@ -34111,9 +34310,9 @@ const declaration_type_class_public$250_members$item = (value: declaration_type_
 		case 'method.static.private':
 		case 'declaration.member.method.static.private':
 			return declaration_member_method_static_private$296(value);
-		case 'method.static.protected':
-		case 'declaration.member.method.static.protected':
-			return declaration_member_method_static_protected$296(value);
+		case 'method.static.protected.internal':
+		case 'declaration.member.method.static.protected.internal':
+			return declaration_member_method_static_protected_internal$296(value);
 		case 'method.static.public':
 		case 'declaration.member.method.static.public':
 			return declaration_member_method_static_public$296(value);
@@ -34126,9 +34325,9 @@ const declaration_type_class_public$250_members$item = (value: declaration_type_
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -34138,9 +34337,9 @@ const declaration_type_class_public$250_members$item = (value: declaration_type_
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -34150,9 +34349,9 @@ const declaration_type_class_public$250_members$item = (value: declaration_type_
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -34165,18 +34364,18 @@ const declaration_type_class_public$250_members$item = (value: declaration_type_
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -34401,18 +34600,18 @@ const declaration_type_class_record$267_members$item = (value: declaration_type_
 		case 'compact.private':
 		case 'declaration.member.constructor.compact.private':
 			return declaration_member_constructor_compact_private$297(value);
-		case 'compact.protected':
-		case 'declaration.member.constructor.compact.protected':
-			return declaration_member_constructor_compact_protected$297(value);
+		case 'compact.protected.internal':
+		case 'declaration.member.constructor.compact.protected.internal':
+			return declaration_member_constructor_compact_protected_internal$297(value);
 		case 'compact.public':
 		case 'declaration.member.constructor.compact.public':
 			return declaration_member_constructor_compact_public$297(value);
 		case 'constructor.private':
 		case 'declaration.member.constructor.private':
 			return declaration_member_constructor_private$261(value);
-		case 'constructor.protected':
-		case 'declaration.member.constructor.protected':
-			return declaration_member_constructor_protected$261(value);
+		case 'constructor.protected.internal':
+		case 'declaration.member.constructor.protected.internal':
+			return declaration_member_constructor_protected_internal$261(value);
 		case 'constructor.public':
 		case 'declaration.member.constructor.public':
 			return declaration_member_constructor_public$261(value);
@@ -34422,9 +34621,9 @@ const declaration_type_class_record$267_members$item = (value: declaration_type_
 		case 'field.private':
 		case 'declaration.member.field.private':
 			return declaration_member_field_private$266(value);
-		case 'field.protected':
-		case 'declaration.member.field.protected':
-			return declaration_member_field_protected$266(value);
+		case 'field.protected.internal':
+		case 'declaration.member.field.protected.internal':
+			return declaration_member_field_protected_internal$266(value);
 		case 'field.public':
 		case 'declaration.member.field.public':
 			return declaration_member_field_public$266(value);
@@ -34434,9 +34633,9 @@ const declaration_type_class_record$267_members$item = (value: declaration_type_
 		case 'method.private':
 		case 'declaration.member.method.private':
 			return declaration_member_method_private$296(value);
-		case 'method.protected':
-		case 'declaration.member.method.protected':
-			return declaration_member_method_protected$296(value);
+		case 'method.protected.internal':
+		case 'declaration.member.method.protected.internal':
+			return declaration_member_method_protected_internal$296(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
 			return declaration_member_method_public$296(value);
@@ -34446,9 +34645,9 @@ const declaration_type_class_record$267_members$item = (value: declaration_type_
 		case 'abstract':
 		case 'declaration.member.method.signature.abstract':
 			return declaration_member_method_signature_abstract$296(value);
-		case 'abstract.protected':
-		case 'declaration.member.method.signature.abstract.protected':
-			return declaration_member_method_signature_abstract_protected$296(value);
+		case 'abstract.protected.internal':
+		case 'declaration.member.method.signature.abstract.protected.internal':
+			return declaration_member_method_signature_abstract_protected_internal$296(value);
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$296(value);
@@ -34458,18 +34657,18 @@ const declaration_type_class_record$267_members$item = (value: declaration_type_
 		case 'signature.extern.private':
 		case 'declaration.member.method.signature.extern.private':
 			return declaration_member_method_signature_extern_private$296(value);
-		case 'signature.extern.protected':
-		case 'declaration.member.method.signature.extern.protected':
-			return declaration_member_method_signature_extern_protected$296(value);
+		case 'signature.extern.protected.internal':
+		case 'declaration.member.method.signature.extern.protected.internal':
+			return declaration_member_method_signature_extern_protected_internal$296(value);
 		case 'signature.extern.public':
 		case 'declaration.member.method.signature.extern.public':
 			return declaration_member_method_signature_extern_public$296(value);
 		case 'signature.private':
 		case 'declaration.member.method.signature.private':
 			return declaration_member_method_signature_private$296(value);
-		case 'signature.protected':
-		case 'declaration.member.method.signature.protected':
-			return declaration_member_method_signature_protected$296(value);
+		case 'signature.protected.internal':
+		case 'declaration.member.method.signature.protected.internal':
+			return declaration_member_method_signature_protected_internal$296(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$296(value);
@@ -34482,18 +34681,18 @@ const declaration_type_class_record$267_members$item = (value: declaration_type_
 		case 'static.extern.private':
 		case 'declaration.member.method.signature.static.extern.private':
 			return declaration_member_method_signature_static_extern_private$296(value);
-		case 'static.extern.protected':
-		case 'declaration.member.method.signature.static.extern.protected':
-			return declaration_member_method_signature_static_extern_protected$296(value);
+		case 'static.extern.protected.internal':
+		case 'declaration.member.method.signature.static.extern.protected.internal':
+			return declaration_member_method_signature_static_extern_protected_internal$296(value);
 		case 'static.extern.public':
 		case 'declaration.member.method.signature.static.extern.public':
 			return declaration_member_method_signature_static_extern_public$296(value);
 		case 'signature.static.private':
 		case 'declaration.member.method.signature.static.private':
 			return declaration_member_method_signature_static_private$296(value);
-		case 'signature.static.protected':
-		case 'declaration.member.method.signature.static.protected':
-			return declaration_member_method_signature_static_protected$296(value);
+		case 'signature.static.protected.internal':
+		case 'declaration.member.method.signature.static.protected.internal':
+			return declaration_member_method_signature_static_protected_internal$296(value);
 		case 'signature.static.public':
 		case 'declaration.member.method.signature.static.public':
 			return declaration_member_method_signature_static_public$296(value);
@@ -34503,9 +34702,9 @@ const declaration_type_class_record$267_members$item = (value: declaration_type_
 		case 'method.static.private':
 		case 'declaration.member.method.static.private':
 			return declaration_member_method_static_private$296(value);
-		case 'method.static.protected':
-		case 'declaration.member.method.static.protected':
-			return declaration_member_method_static_protected$296(value);
+		case 'method.static.protected.internal':
+		case 'declaration.member.method.static.protected.internal':
+			return declaration_member_method_static_protected_internal$296(value);
 		case 'method.static.public':
 		case 'declaration.member.method.static.public':
 			return declaration_member_method_static_public$296(value);
@@ -34518,9 +34717,9 @@ const declaration_type_class_record$267_members$item = (value: declaration_type_
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -34530,9 +34729,9 @@ const declaration_type_class_record$267_members$item = (value: declaration_type_
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -34542,9 +34741,9 @@ const declaration_type_class_record$267_members$item = (value: declaration_type_
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -34557,18 +34756,18 @@ const declaration_type_class_record$267_members$item = (value: declaration_type_
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -34783,18 +34982,18 @@ const declaration_type_class_record_private$267_members$item = (
 		case 'compact.private':
 		case 'declaration.member.constructor.compact.private':
 			return declaration_member_constructor_compact_private$297(value);
-		case 'compact.protected':
-		case 'declaration.member.constructor.compact.protected':
-			return declaration_member_constructor_compact_protected$297(value);
+		case 'compact.protected.internal':
+		case 'declaration.member.constructor.compact.protected.internal':
+			return declaration_member_constructor_compact_protected_internal$297(value);
 		case 'compact.public':
 		case 'declaration.member.constructor.compact.public':
 			return declaration_member_constructor_compact_public$297(value);
 		case 'constructor.private':
 		case 'declaration.member.constructor.private':
 			return declaration_member_constructor_private$261(value);
-		case 'constructor.protected':
-		case 'declaration.member.constructor.protected':
-			return declaration_member_constructor_protected$261(value);
+		case 'constructor.protected.internal':
+		case 'declaration.member.constructor.protected.internal':
+			return declaration_member_constructor_protected_internal$261(value);
 		case 'constructor.public':
 		case 'declaration.member.constructor.public':
 			return declaration_member_constructor_public$261(value);
@@ -34804,9 +35003,9 @@ const declaration_type_class_record_private$267_members$item = (
 		case 'field.private':
 		case 'declaration.member.field.private':
 			return declaration_member_field_private$266(value);
-		case 'field.protected':
-		case 'declaration.member.field.protected':
-			return declaration_member_field_protected$266(value);
+		case 'field.protected.internal':
+		case 'declaration.member.field.protected.internal':
+			return declaration_member_field_protected_internal$266(value);
 		case 'field.public':
 		case 'declaration.member.field.public':
 			return declaration_member_field_public$266(value);
@@ -34816,9 +35015,9 @@ const declaration_type_class_record_private$267_members$item = (
 		case 'method.private':
 		case 'declaration.member.method.private':
 			return declaration_member_method_private$296(value);
-		case 'method.protected':
-		case 'declaration.member.method.protected':
-			return declaration_member_method_protected$296(value);
+		case 'method.protected.internal':
+		case 'declaration.member.method.protected.internal':
+			return declaration_member_method_protected_internal$296(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
 			return declaration_member_method_public$296(value);
@@ -34828,9 +35027,9 @@ const declaration_type_class_record_private$267_members$item = (
 		case 'abstract':
 		case 'declaration.member.method.signature.abstract':
 			return declaration_member_method_signature_abstract$296(value);
-		case 'abstract.protected':
-		case 'declaration.member.method.signature.abstract.protected':
-			return declaration_member_method_signature_abstract_protected$296(value);
+		case 'abstract.protected.internal':
+		case 'declaration.member.method.signature.abstract.protected.internal':
+			return declaration_member_method_signature_abstract_protected_internal$296(value);
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$296(value);
@@ -34840,18 +35039,18 @@ const declaration_type_class_record_private$267_members$item = (
 		case 'signature.extern.private':
 		case 'declaration.member.method.signature.extern.private':
 			return declaration_member_method_signature_extern_private$296(value);
-		case 'signature.extern.protected':
-		case 'declaration.member.method.signature.extern.protected':
-			return declaration_member_method_signature_extern_protected$296(value);
+		case 'signature.extern.protected.internal':
+		case 'declaration.member.method.signature.extern.protected.internal':
+			return declaration_member_method_signature_extern_protected_internal$296(value);
 		case 'signature.extern.public':
 		case 'declaration.member.method.signature.extern.public':
 			return declaration_member_method_signature_extern_public$296(value);
 		case 'signature.private':
 		case 'declaration.member.method.signature.private':
 			return declaration_member_method_signature_private$296(value);
-		case 'signature.protected':
-		case 'declaration.member.method.signature.protected':
-			return declaration_member_method_signature_protected$296(value);
+		case 'signature.protected.internal':
+		case 'declaration.member.method.signature.protected.internal':
+			return declaration_member_method_signature_protected_internal$296(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$296(value);
@@ -34864,18 +35063,18 @@ const declaration_type_class_record_private$267_members$item = (
 		case 'static.extern.private':
 		case 'declaration.member.method.signature.static.extern.private':
 			return declaration_member_method_signature_static_extern_private$296(value);
-		case 'static.extern.protected':
-		case 'declaration.member.method.signature.static.extern.protected':
-			return declaration_member_method_signature_static_extern_protected$296(value);
+		case 'static.extern.protected.internal':
+		case 'declaration.member.method.signature.static.extern.protected.internal':
+			return declaration_member_method_signature_static_extern_protected_internal$296(value);
 		case 'static.extern.public':
 		case 'declaration.member.method.signature.static.extern.public':
 			return declaration_member_method_signature_static_extern_public$296(value);
 		case 'signature.static.private':
 		case 'declaration.member.method.signature.static.private':
 			return declaration_member_method_signature_static_private$296(value);
-		case 'signature.static.protected':
-		case 'declaration.member.method.signature.static.protected':
-			return declaration_member_method_signature_static_protected$296(value);
+		case 'signature.static.protected.internal':
+		case 'declaration.member.method.signature.static.protected.internal':
+			return declaration_member_method_signature_static_protected_internal$296(value);
 		case 'signature.static.public':
 		case 'declaration.member.method.signature.static.public':
 			return declaration_member_method_signature_static_public$296(value);
@@ -34885,9 +35084,9 @@ const declaration_type_class_record_private$267_members$item = (
 		case 'method.static.private':
 		case 'declaration.member.method.static.private':
 			return declaration_member_method_static_private$296(value);
-		case 'method.static.protected':
-		case 'declaration.member.method.static.protected':
-			return declaration_member_method_static_protected$296(value);
+		case 'method.static.protected.internal':
+		case 'declaration.member.method.static.protected.internal':
+			return declaration_member_method_static_protected_internal$296(value);
 		case 'method.static.public':
 		case 'declaration.member.method.static.public':
 			return declaration_member_method_static_public$296(value);
@@ -34900,9 +35099,9 @@ const declaration_type_class_record_private$267_members$item = (
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -34912,9 +35111,9 @@ const declaration_type_class_record_private$267_members$item = (
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -34924,9 +35123,9 @@ const declaration_type_class_record_private$267_members$item = (
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -34939,18 +35138,18 @@ const declaration_type_class_record_private$267_members$item = (
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -35047,39 +35246,39 @@ const declaration_type_class_record_private$267_typeParameters$item = (
 			return unbuilt('declaration.type.class.record.private.typeParameters', value);
 	}
 };
-type declaration_type_class_record_protected$267_attributes$Item = _I7;
-const declaration_type_class_record_protected$267_attributes = (
-	value: declaration_type_class_record_protected$Slots['attributes']
+type declaration_type_class_record_protected_internal$267_attributes$Item = _I7;
+const declaration_type_class_record_protected_internal$267_attributes = (
+	value: declaration_type_class_record_protected_internal$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.type.class.record.protected.attributes', value);
+		return untexted('declaration.type.class.record.protected.internal.attributes', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.type.class.record.protected.attributes',
+			'declaration.type.class.record.protected.internal.attributes',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [227, 228])) return value;
-		return unseated('declaration.type.class.record.protected.attributes', value);
+		return unseated('declaration.type.class.record.protected.internal.attributes', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.class.record.protected.attributes', value);
+		return unbuilt('declaration.type.class.record.protected.internal.attributes', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.type.class.record.protected.attributes', value);
+			if (Array.isArray(value)) return unbuilt('declaration.type.class.record.protected.internal.attributes', value);
 		case 'attribute':
 			if (value.path !== undefined && value.arguments === undefined) return attribute$227(value);
 			if (value.arguments !== undefined && value.path !== undefined) return attribute$228(value);
-			return unbuilt('declaration.type.class.record.protected.attributes', value);
+			return unbuilt('declaration.type.class.record.protected.internal.attributes', value);
 		default:
-			return unbuilt('declaration.type.class.record.protected.attributes', value);
+			return unbuilt('declaration.type.class.record.protected.internal.attributes', value);
 	}
 };
-type declaration_type_class_record_protected$267_implements$item$Item = _I15;
-const declaration_type_class_record_protected$267_implements$item = (
-	value: declaration_type_class_record_protected$Slots['implements']
+type declaration_type_class_record_protected_internal$267_implements$item$Item = _I15;
+const declaration_type_class_record_protected_internal$267_implements$item = (
+	value: declaration_type_class_record_protected_internal$Slots['implements']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -35107,17 +35306,17 @@ const declaration_type_class_record_protected$267_implements$item = (
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.type.class.record.protected.implements',
+			'declaration.type.class.record.protected.internal.implements',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
-		return unseated('declaration.type.class.record.protected.implements', value);
+		return unseated('declaration.type.class.record.protected.internal.implements', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.class.record.protected.implements', value);
+		return unbuilt('declaration.type.class.record.protected.internal.implements', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypeList.types'));
@@ -35134,33 +35333,33 @@ const declaration_type_class_record_protected$267_implements$item = (
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$284(value);
 		default:
-			return unbuilt('declaration.type.class.record.protected.implements', value);
+			return unbuilt('declaration.type.class.record.protected.internal.implements', value);
 	}
 };
-type declaration_type_class_record_protected$267_members$item$Item = _I17;
-const declaration_type_class_record_protected$267_members$item = (
-	value: declaration_type_class_record_protected$Slots['members']
+type declaration_type_class_record_protected_internal$267_members$item$Item = _I17;
+const declaration_type_class_record_protected_internal$267_members$item = (
+	value: declaration_type_class_record_protected_internal$Slots['members']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
 				return 305;
 			default:
-				return untexted('declaration.type.class.record.protected.members', value);
+				return untexted('declaration.type.class.record.protected.internal.members', value);
 		}
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.type.class.record.protected.members',
+			'declaration.type.class.record.protected.internal.members',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [203, 246, 250, 260, 261, 266, 267, 268, 272, 296, 297, 305])) return value;
-		return unseated('declaration.type.class.record.protected.members', value);
+		return unseated('declaration.type.class.record.protected.internal.members', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.class.record.protected.members', value);
+		return unbuilt('declaration.type.class.record.protected.internal.members', value);
 	switch (value.$path) {
 		case 'constructor':
 		case 'declaration.member.constructor':
@@ -35171,18 +35370,18 @@ const declaration_type_class_record_protected$267_members$item = (
 		case 'compact.private':
 		case 'declaration.member.constructor.compact.private':
 			return declaration_member_constructor_compact_private$297(value);
-		case 'compact.protected':
-		case 'declaration.member.constructor.compact.protected':
-			return declaration_member_constructor_compact_protected$297(value);
+		case 'compact.protected.internal':
+		case 'declaration.member.constructor.compact.protected.internal':
+			return declaration_member_constructor_compact_protected_internal$297(value);
 		case 'compact.public':
 		case 'declaration.member.constructor.compact.public':
 			return declaration_member_constructor_compact_public$297(value);
 		case 'constructor.private':
 		case 'declaration.member.constructor.private':
 			return declaration_member_constructor_private$261(value);
-		case 'constructor.protected':
-		case 'declaration.member.constructor.protected':
-			return declaration_member_constructor_protected$261(value);
+		case 'constructor.protected.internal':
+		case 'declaration.member.constructor.protected.internal':
+			return declaration_member_constructor_protected_internal$261(value);
 		case 'constructor.public':
 		case 'declaration.member.constructor.public':
 			return declaration_member_constructor_public$261(value);
@@ -35192,9 +35391,9 @@ const declaration_type_class_record_protected$267_members$item = (
 		case 'field.private':
 		case 'declaration.member.field.private':
 			return declaration_member_field_private$266(value);
-		case 'field.protected':
-		case 'declaration.member.field.protected':
-			return declaration_member_field_protected$266(value);
+		case 'field.protected.internal':
+		case 'declaration.member.field.protected.internal':
+			return declaration_member_field_protected_internal$266(value);
 		case 'field.public':
 		case 'declaration.member.field.public':
 			return declaration_member_field_public$266(value);
@@ -35204,9 +35403,9 @@ const declaration_type_class_record_protected$267_members$item = (
 		case 'method.private':
 		case 'declaration.member.method.private':
 			return declaration_member_method_private$296(value);
-		case 'method.protected':
-		case 'declaration.member.method.protected':
-			return declaration_member_method_protected$296(value);
+		case 'method.protected.internal':
+		case 'declaration.member.method.protected.internal':
+			return declaration_member_method_protected_internal$296(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
 			return declaration_member_method_public$296(value);
@@ -35216,9 +35415,9 @@ const declaration_type_class_record_protected$267_members$item = (
 		case 'abstract':
 		case 'declaration.member.method.signature.abstract':
 			return declaration_member_method_signature_abstract$296(value);
-		case 'abstract.protected':
-		case 'declaration.member.method.signature.abstract.protected':
-			return declaration_member_method_signature_abstract_protected$296(value);
+		case 'abstract.protected.internal':
+		case 'declaration.member.method.signature.abstract.protected.internal':
+			return declaration_member_method_signature_abstract_protected_internal$296(value);
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$296(value);
@@ -35228,18 +35427,18 @@ const declaration_type_class_record_protected$267_members$item = (
 		case 'signature.extern.private':
 		case 'declaration.member.method.signature.extern.private':
 			return declaration_member_method_signature_extern_private$296(value);
-		case 'signature.extern.protected':
-		case 'declaration.member.method.signature.extern.protected':
-			return declaration_member_method_signature_extern_protected$296(value);
+		case 'signature.extern.protected.internal':
+		case 'declaration.member.method.signature.extern.protected.internal':
+			return declaration_member_method_signature_extern_protected_internal$296(value);
 		case 'signature.extern.public':
 		case 'declaration.member.method.signature.extern.public':
 			return declaration_member_method_signature_extern_public$296(value);
 		case 'signature.private':
 		case 'declaration.member.method.signature.private':
 			return declaration_member_method_signature_private$296(value);
-		case 'signature.protected':
-		case 'declaration.member.method.signature.protected':
-			return declaration_member_method_signature_protected$296(value);
+		case 'signature.protected.internal':
+		case 'declaration.member.method.signature.protected.internal':
+			return declaration_member_method_signature_protected_internal$296(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$296(value);
@@ -35252,18 +35451,18 @@ const declaration_type_class_record_protected$267_members$item = (
 		case 'static.extern.private':
 		case 'declaration.member.method.signature.static.extern.private':
 			return declaration_member_method_signature_static_extern_private$296(value);
-		case 'static.extern.protected':
-		case 'declaration.member.method.signature.static.extern.protected':
-			return declaration_member_method_signature_static_extern_protected$296(value);
+		case 'static.extern.protected.internal':
+		case 'declaration.member.method.signature.static.extern.protected.internal':
+			return declaration_member_method_signature_static_extern_protected_internal$296(value);
 		case 'static.extern.public':
 		case 'declaration.member.method.signature.static.extern.public':
 			return declaration_member_method_signature_static_extern_public$296(value);
 		case 'signature.static.private':
 		case 'declaration.member.method.signature.static.private':
 			return declaration_member_method_signature_static_private$296(value);
-		case 'signature.static.protected':
-		case 'declaration.member.method.signature.static.protected':
-			return declaration_member_method_signature_static_protected$296(value);
+		case 'signature.static.protected.internal':
+		case 'declaration.member.method.signature.static.protected.internal':
+			return declaration_member_method_signature_static_protected_internal$296(value);
 		case 'signature.static.public':
 		case 'declaration.member.method.signature.static.public':
 			return declaration_member_method_signature_static_public$296(value);
@@ -35273,9 +35472,9 @@ const declaration_type_class_record_protected$267_members$item = (
 		case 'method.static.private':
 		case 'declaration.member.method.static.private':
 			return declaration_member_method_static_private$296(value);
-		case 'method.static.protected':
-		case 'declaration.member.method.static.protected':
-			return declaration_member_method_static_protected$296(value);
+		case 'method.static.protected.internal':
+		case 'declaration.member.method.static.protected.internal':
+			return declaration_member_method_static_protected_internal$296(value);
 		case 'method.static.public':
 		case 'declaration.member.method.static.public':
 			return declaration_member_method_static_public$296(value);
@@ -35288,9 +35487,9 @@ const declaration_type_class_record_protected$267_members$item = (
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -35300,9 +35499,9 @@ const declaration_type_class_record_protected$267_members$item = (
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -35312,9 +35511,9 @@ const declaration_type_class_record_protected$267_members$item = (
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -35327,18 +35526,18 @@ const declaration_type_class_record_protected$267_members$item = (
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -35346,12 +35545,12 @@ const declaration_type_class_record_protected$267_members$item = (
 		case 'statement.block':
 			return statement_block$203(value);
 		default:
-			return unbuilt('declaration.type.class.record.protected.members', value);
+			return unbuilt('declaration.type.class.record.protected.internal.members', value);
 	}
 };
-type declaration_type_class_record_protected$267_name$Item = _I0;
-const declaration_type_class_record_protected$267_name = (
-	value: declaration_type_class_record_protected$267_name$Item
+type declaration_type_class_record_protected_internal$267_name$Item = _I0;
+const declaration_type_class_record_protected_internal$267_name = (
+	value: declaration_type_class_record_protected_internal$267_name$Item
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
@@ -35360,42 +35559,42 @@ const declaration_type_class_record_protected$267_name = (
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.type.class.record.protected.name',
+			'declaration.type.class.record.protected.internal.name',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1])) return value;
-		return unseated('declaration.type.class.record.protected.name', value);
+		return unseated('declaration.type.class.record.protected.internal.name', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.class.record.protected.name', value);
+		return unbuilt('declaration.type.class.record.protected.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'RecordDeclaration.name'));
 		default:
-			return unbuilt('declaration.type.class.record.protected.name', value);
+			return unbuilt('declaration.type.class.record.protected.internal.name', value);
 	}
 };
-type declaration_type_class_record_protected$267_parameters$Item = _I12;
-const declaration_type_class_record_protected$267_parameters = (
-	value: declaration_type_class_record_protected$Slots['parameters']
+type declaration_type_class_record_protected_internal$267_parameters$Item = _I12;
+const declaration_type_class_record_protected_internal$267_parameters = (
+	value: declaration_type_class_record_protected_internal$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.type.class.record.protected.parameters', value);
+		return untexted('declaration.type.class.record.protected.internal.parameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.type.class.record.protected.parameters',
+			'declaration.type.class.record.protected.internal.parameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [291, 293])) return value;
-		return unseated('declaration.type.class.record.protected.parameters', value);
+		return unseated('declaration.type.class.record.protected.internal.parameters', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.class.record.protected.parameters', value);
+		return unbuilt('declaration.type.class.record.protected.internal.parameters', value);
 	switch (value.$path) {
 		case 'parameter':
 		case 'declaration.parameter':
@@ -35410,35 +35609,36 @@ const declaration_type_class_record_protected$267_parameters = (
 		case 'declaration.parameter.variadic.constant':
 			return declaration_parameter_variadic_constant$293(value);
 		default:
-			return unbuilt('declaration.type.class.record.protected.parameters', value);
+			return unbuilt('declaration.type.class.record.protected.internal.parameters', value);
 	}
 };
-type declaration_type_class_record_protected$267_typeParameters$item$Item = _I16;
-const declaration_type_class_record_protected$267_typeParameters$item = (
-	value: declaration_type_class_record_protected$Slots['typeParameters']
+type declaration_type_class_record_protected_internal$267_typeParameters$item$Item = _I16;
+const declaration_type_class_record_protected_internal$267_typeParameters$item = (
+	value: declaration_type_class_record_protected_internal$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.type.class.record.protected.typeParameters', value);
+		return untexted('declaration.type.class.record.protected.internal.typeParameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.type.class.record.protected.typeParameters',
+			'declaration.type.class.record.protected.internal.typeParameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [253])) return value;
-		return unseated('declaration.type.class.record.protected.typeParameters', value);
+		return unseated('declaration.type.class.record.protected.internal.typeParameters', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.class.record.protected.typeParameters', value);
+		return unbuilt('declaration.type.class.record.protected.internal.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.type.class.record.protected.typeParameters', value);
+			if (Array.isArray(value))
+				return unbuilt('declaration.type.class.record.protected.internal.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$253(value);
 		default:
-			return unbuilt('declaration.type.class.record.protected.typeParameters', value);
+			return unbuilt('declaration.type.class.record.protected.internal.typeParameters', value);
 	}
 };
 type declaration_type_class_record_public$267_attributes$Item = _I7;
@@ -35565,18 +35765,18 @@ const declaration_type_class_record_public$267_members$item = (
 		case 'compact.private':
 		case 'declaration.member.constructor.compact.private':
 			return declaration_member_constructor_compact_private$297(value);
-		case 'compact.protected':
-		case 'declaration.member.constructor.compact.protected':
-			return declaration_member_constructor_compact_protected$297(value);
+		case 'compact.protected.internal':
+		case 'declaration.member.constructor.compact.protected.internal':
+			return declaration_member_constructor_compact_protected_internal$297(value);
 		case 'compact.public':
 		case 'declaration.member.constructor.compact.public':
 			return declaration_member_constructor_compact_public$297(value);
 		case 'constructor.private':
 		case 'declaration.member.constructor.private':
 			return declaration_member_constructor_private$261(value);
-		case 'constructor.protected':
-		case 'declaration.member.constructor.protected':
-			return declaration_member_constructor_protected$261(value);
+		case 'constructor.protected.internal':
+		case 'declaration.member.constructor.protected.internal':
+			return declaration_member_constructor_protected_internal$261(value);
 		case 'constructor.public':
 		case 'declaration.member.constructor.public':
 			return declaration_member_constructor_public$261(value);
@@ -35586,9 +35786,9 @@ const declaration_type_class_record_public$267_members$item = (
 		case 'field.private':
 		case 'declaration.member.field.private':
 			return declaration_member_field_private$266(value);
-		case 'field.protected':
-		case 'declaration.member.field.protected':
-			return declaration_member_field_protected$266(value);
+		case 'field.protected.internal':
+		case 'declaration.member.field.protected.internal':
+			return declaration_member_field_protected_internal$266(value);
 		case 'field.public':
 		case 'declaration.member.field.public':
 			return declaration_member_field_public$266(value);
@@ -35598,9 +35798,9 @@ const declaration_type_class_record_public$267_members$item = (
 		case 'method.private':
 		case 'declaration.member.method.private':
 			return declaration_member_method_private$296(value);
-		case 'method.protected':
-		case 'declaration.member.method.protected':
-			return declaration_member_method_protected$296(value);
+		case 'method.protected.internal':
+		case 'declaration.member.method.protected.internal':
+			return declaration_member_method_protected_internal$296(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
 			return declaration_member_method_public$296(value);
@@ -35610,9 +35810,9 @@ const declaration_type_class_record_public$267_members$item = (
 		case 'abstract':
 		case 'declaration.member.method.signature.abstract':
 			return declaration_member_method_signature_abstract$296(value);
-		case 'abstract.protected':
-		case 'declaration.member.method.signature.abstract.protected':
-			return declaration_member_method_signature_abstract_protected$296(value);
+		case 'abstract.protected.internal':
+		case 'declaration.member.method.signature.abstract.protected.internal':
+			return declaration_member_method_signature_abstract_protected_internal$296(value);
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$296(value);
@@ -35622,18 +35822,18 @@ const declaration_type_class_record_public$267_members$item = (
 		case 'signature.extern.private':
 		case 'declaration.member.method.signature.extern.private':
 			return declaration_member_method_signature_extern_private$296(value);
-		case 'signature.extern.protected':
-		case 'declaration.member.method.signature.extern.protected':
-			return declaration_member_method_signature_extern_protected$296(value);
+		case 'signature.extern.protected.internal':
+		case 'declaration.member.method.signature.extern.protected.internal':
+			return declaration_member_method_signature_extern_protected_internal$296(value);
 		case 'signature.extern.public':
 		case 'declaration.member.method.signature.extern.public':
 			return declaration_member_method_signature_extern_public$296(value);
 		case 'signature.private':
 		case 'declaration.member.method.signature.private':
 			return declaration_member_method_signature_private$296(value);
-		case 'signature.protected':
-		case 'declaration.member.method.signature.protected':
-			return declaration_member_method_signature_protected$296(value);
+		case 'signature.protected.internal':
+		case 'declaration.member.method.signature.protected.internal':
+			return declaration_member_method_signature_protected_internal$296(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$296(value);
@@ -35646,18 +35846,18 @@ const declaration_type_class_record_public$267_members$item = (
 		case 'static.extern.private':
 		case 'declaration.member.method.signature.static.extern.private':
 			return declaration_member_method_signature_static_extern_private$296(value);
-		case 'static.extern.protected':
-		case 'declaration.member.method.signature.static.extern.protected':
-			return declaration_member_method_signature_static_extern_protected$296(value);
+		case 'static.extern.protected.internal':
+		case 'declaration.member.method.signature.static.extern.protected.internal':
+			return declaration_member_method_signature_static_extern_protected_internal$296(value);
 		case 'static.extern.public':
 		case 'declaration.member.method.signature.static.extern.public':
 			return declaration_member_method_signature_static_extern_public$296(value);
 		case 'signature.static.private':
 		case 'declaration.member.method.signature.static.private':
 			return declaration_member_method_signature_static_private$296(value);
-		case 'signature.static.protected':
-		case 'declaration.member.method.signature.static.protected':
-			return declaration_member_method_signature_static_protected$296(value);
+		case 'signature.static.protected.internal':
+		case 'declaration.member.method.signature.static.protected.internal':
+			return declaration_member_method_signature_static_protected_internal$296(value);
 		case 'signature.static.public':
 		case 'declaration.member.method.signature.static.public':
 			return declaration_member_method_signature_static_public$296(value);
@@ -35667,9 +35867,9 @@ const declaration_type_class_record_public$267_members$item = (
 		case 'method.static.private':
 		case 'declaration.member.method.static.private':
 			return declaration_member_method_static_private$296(value);
-		case 'method.static.protected':
-		case 'declaration.member.method.static.protected':
-			return declaration_member_method_static_protected$296(value);
+		case 'method.static.protected.internal':
+		case 'declaration.member.method.static.protected.internal':
+			return declaration_member_method_static_protected_internal$296(value);
 		case 'method.static.public':
 		case 'declaration.member.method.static.public':
 			return declaration_member_method_static_public$296(value);
@@ -35682,9 +35882,9 @@ const declaration_type_class_record_public$267_members$item = (
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -35694,9 +35894,9 @@ const declaration_type_class_record_public$267_members$item = (
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -35706,9 +35906,9 @@ const declaration_type_class_record_public$267_members$item = (
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -35721,18 +35921,18 @@ const declaration_type_class_record_public$267_members$item = (
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -35930,8 +36130,8 @@ const declaration_type_enum$246_members = (value: declaration_type_enum$Slots['m
 		case 'compact.private':
 		case 'declaration.member.constructor.compact.private':
 			return unbuilt('declaration.type.enum.members', value);
-		case 'compact.protected':
-		case 'declaration.member.constructor.compact.protected':
+		case 'compact.protected.internal':
+		case 'declaration.member.constructor.compact.protected.internal':
 			return unbuilt('declaration.type.enum.members', value);
 		case 'compact.public':
 		case 'declaration.member.constructor.compact.public':
@@ -35939,8 +36139,8 @@ const declaration_type_enum$246_members = (value: declaration_type_enum$Slots['m
 		case 'constructor.private':
 		case 'declaration.member.constructor.private':
 			return unbuilt('declaration.type.enum.members', value);
-		case 'constructor.protected':
-		case 'declaration.member.constructor.protected':
+		case 'constructor.protected.internal':
+		case 'declaration.member.constructor.protected.internal':
 			return unbuilt('declaration.type.enum.members', value);
 		case 'constructor.public':
 		case 'declaration.member.constructor.public':
@@ -35954,8 +36154,8 @@ const declaration_type_enum$246_members = (value: declaration_type_enum$Slots['m
 		case 'field.private':
 		case 'declaration.member.field.private':
 			return unbuilt('declaration.type.enum.members', value);
-		case 'field.protected':
-		case 'declaration.member.field.protected':
+		case 'field.protected.internal':
+		case 'declaration.member.field.protected.internal':
 			return unbuilt('declaration.type.enum.members', value);
 		case 'field.public':
 		case 'declaration.member.field.public':
@@ -35966,8 +36166,8 @@ const declaration_type_enum$246_members = (value: declaration_type_enum$Slots['m
 		case 'method.private':
 		case 'declaration.member.method.private':
 			return unbuilt('declaration.type.enum.members', value);
-		case 'method.protected':
-		case 'declaration.member.method.protected':
+		case 'method.protected.internal':
+		case 'declaration.member.method.protected.internal':
 			return unbuilt('declaration.type.enum.members', value);
 		case 'method.public':
 		case 'declaration.member.method.public':
@@ -35978,8 +36178,8 @@ const declaration_type_enum$246_members = (value: declaration_type_enum$Slots['m
 		case 'abstract':
 		case 'declaration.member.method.signature.abstract':
 			return unbuilt('declaration.type.enum.members', value);
-		case 'abstract.protected':
-		case 'declaration.member.method.signature.abstract.protected':
+		case 'abstract.protected.internal':
+		case 'declaration.member.method.signature.abstract.protected.internal':
 			return unbuilt('declaration.type.enum.members', value);
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
@@ -35990,8 +36190,8 @@ const declaration_type_enum$246_members = (value: declaration_type_enum$Slots['m
 		case 'signature.extern.private':
 		case 'declaration.member.method.signature.extern.private':
 			return unbuilt('declaration.type.enum.members', value);
-		case 'signature.extern.protected':
-		case 'declaration.member.method.signature.extern.protected':
+		case 'signature.extern.protected.internal':
+		case 'declaration.member.method.signature.extern.protected.internal':
 			return unbuilt('declaration.type.enum.members', value);
 		case 'signature.extern.public':
 		case 'declaration.member.method.signature.extern.public':
@@ -35999,8 +36199,8 @@ const declaration_type_enum$246_members = (value: declaration_type_enum$Slots['m
 		case 'signature.private':
 		case 'declaration.member.method.signature.private':
 			return unbuilt('declaration.type.enum.members', value);
-		case 'signature.protected':
-		case 'declaration.member.method.signature.protected':
+		case 'signature.protected.internal':
+		case 'declaration.member.method.signature.protected.internal':
 			return unbuilt('declaration.type.enum.members', value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
@@ -36014,8 +36214,8 @@ const declaration_type_enum$246_members = (value: declaration_type_enum$Slots['m
 		case 'static.extern.private':
 		case 'declaration.member.method.signature.static.extern.private':
 			return unbuilt('declaration.type.enum.members', value);
-		case 'static.extern.protected':
-		case 'declaration.member.method.signature.static.extern.protected':
+		case 'static.extern.protected.internal':
+		case 'declaration.member.method.signature.static.extern.protected.internal':
 			return unbuilt('declaration.type.enum.members', value);
 		case 'static.extern.public':
 		case 'declaration.member.method.signature.static.extern.public':
@@ -36023,8 +36223,8 @@ const declaration_type_enum$246_members = (value: declaration_type_enum$Slots['m
 		case 'signature.static.private':
 		case 'declaration.member.method.signature.static.private':
 			return unbuilt('declaration.type.enum.members', value);
-		case 'signature.static.protected':
-		case 'declaration.member.method.signature.static.protected':
+		case 'signature.static.protected.internal':
+		case 'declaration.member.method.signature.static.protected.internal':
 			return unbuilt('declaration.type.enum.members', value);
 		case 'signature.static.public':
 		case 'declaration.member.method.signature.static.public':
@@ -36035,8 +36235,8 @@ const declaration_type_enum$246_members = (value: declaration_type_enum$Slots['m
 		case 'method.static.private':
 		case 'declaration.member.method.static.private':
 			return unbuilt('declaration.type.enum.members', value);
-		case 'method.static.protected':
-		case 'declaration.member.method.static.protected':
+		case 'method.static.protected.internal':
+		case 'declaration.member.method.static.protected.internal':
 			return unbuilt('declaration.type.enum.members', value);
 		case 'method.static.public':
 		case 'declaration.member.method.static.public':
@@ -36050,8 +36250,8 @@ const declaration_type_enum$246_members = (value: declaration_type_enum$Slots['m
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return unbuilt('declaration.type.enum.members', value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
 			return unbuilt('declaration.type.enum.members', value);
 		case 'class.public':
 		case 'declaration.type.class.public':
@@ -36062,8 +36262,8 @@ const declaration_type_enum$246_members = (value: declaration_type_enum$Slots['m
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return unbuilt('declaration.type.enum.members', value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
 			return unbuilt('declaration.type.enum.members', value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
@@ -36074,8 +36274,8 @@ const declaration_type_enum$246_members = (value: declaration_type_enum$Slots['m
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return unbuilt('declaration.type.enum.members', value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
 			return unbuilt('declaration.type.enum.members', value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
@@ -36089,8 +36289,8 @@ const declaration_type_enum$246_members = (value: declaration_type_enum$Slots['m
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return unbuilt('declaration.type.enum.members', value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
 			return unbuilt('declaration.type.enum.members', value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
@@ -36098,8 +36298,8 @@ const declaration_type_enum$246_members = (value: declaration_type_enum$Slots['m
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return unbuilt('declaration.type.enum.members', value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
 			return unbuilt('declaration.type.enum.members', value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
@@ -36139,18 +36339,18 @@ const declaration_type_enum$246_members$1 = (value: declaration_type_enum$Slots[
 		case 'compact.private':
 		case 'declaration.member.constructor.compact.private':
 			return declaration_member_constructor_compact_private$297(value);
-		case 'compact.protected':
-		case 'declaration.member.constructor.compact.protected':
-			return declaration_member_constructor_compact_protected$297(value);
+		case 'compact.protected.internal':
+		case 'declaration.member.constructor.compact.protected.internal':
+			return declaration_member_constructor_compact_protected_internal$297(value);
 		case 'compact.public':
 		case 'declaration.member.constructor.compact.public':
 			return declaration_member_constructor_compact_public$297(value);
 		case 'constructor.private':
 		case 'declaration.member.constructor.private':
 			return declaration_member_constructor_private$261(value);
-		case 'constructor.protected':
-		case 'declaration.member.constructor.protected':
-			return declaration_member_constructor_protected$261(value);
+		case 'constructor.protected.internal':
+		case 'declaration.member.constructor.protected.internal':
+			return declaration_member_constructor_protected_internal$261(value);
 		case 'constructor.public':
 		case 'declaration.member.constructor.public':
 			return declaration_member_constructor_public$261(value);
@@ -36163,9 +36363,9 @@ const declaration_type_enum$246_members$1 = (value: declaration_type_enum$Slots[
 		case 'field.private':
 		case 'declaration.member.field.private':
 			return declaration_member_field_private$266(value);
-		case 'field.protected':
-		case 'declaration.member.field.protected':
-			return declaration_member_field_protected$266(value);
+		case 'field.protected.internal':
+		case 'declaration.member.field.protected.internal':
+			return declaration_member_field_protected_internal$266(value);
 		case 'field.public':
 		case 'declaration.member.field.public':
 			return declaration_member_field_public$266(value);
@@ -36175,9 +36375,9 @@ const declaration_type_enum$246_members$1 = (value: declaration_type_enum$Slots[
 		case 'method.private':
 		case 'declaration.member.method.private':
 			return declaration_member_method_private$296(value);
-		case 'method.protected':
-		case 'declaration.member.method.protected':
-			return declaration_member_method_protected$296(value);
+		case 'method.protected.internal':
+		case 'declaration.member.method.protected.internal':
+			return declaration_member_method_protected_internal$296(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
 			return declaration_member_method_public$296(value);
@@ -36187,9 +36387,9 @@ const declaration_type_enum$246_members$1 = (value: declaration_type_enum$Slots[
 		case 'abstract':
 		case 'declaration.member.method.signature.abstract':
 			return declaration_member_method_signature_abstract$296(value);
-		case 'abstract.protected':
-		case 'declaration.member.method.signature.abstract.protected':
-			return declaration_member_method_signature_abstract_protected$296(value);
+		case 'abstract.protected.internal':
+		case 'declaration.member.method.signature.abstract.protected.internal':
+			return declaration_member_method_signature_abstract_protected_internal$296(value);
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$296(value);
@@ -36199,18 +36399,18 @@ const declaration_type_enum$246_members$1 = (value: declaration_type_enum$Slots[
 		case 'signature.extern.private':
 		case 'declaration.member.method.signature.extern.private':
 			return declaration_member_method_signature_extern_private$296(value);
-		case 'signature.extern.protected':
-		case 'declaration.member.method.signature.extern.protected':
-			return declaration_member_method_signature_extern_protected$296(value);
+		case 'signature.extern.protected.internal':
+		case 'declaration.member.method.signature.extern.protected.internal':
+			return declaration_member_method_signature_extern_protected_internal$296(value);
 		case 'signature.extern.public':
 		case 'declaration.member.method.signature.extern.public':
 			return declaration_member_method_signature_extern_public$296(value);
 		case 'signature.private':
 		case 'declaration.member.method.signature.private':
 			return declaration_member_method_signature_private$296(value);
-		case 'signature.protected':
-		case 'declaration.member.method.signature.protected':
-			return declaration_member_method_signature_protected$296(value);
+		case 'signature.protected.internal':
+		case 'declaration.member.method.signature.protected.internal':
+			return declaration_member_method_signature_protected_internal$296(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$296(value);
@@ -36223,18 +36423,18 @@ const declaration_type_enum$246_members$1 = (value: declaration_type_enum$Slots[
 		case 'static.extern.private':
 		case 'declaration.member.method.signature.static.extern.private':
 			return declaration_member_method_signature_static_extern_private$296(value);
-		case 'static.extern.protected':
-		case 'declaration.member.method.signature.static.extern.protected':
-			return declaration_member_method_signature_static_extern_protected$296(value);
+		case 'static.extern.protected.internal':
+		case 'declaration.member.method.signature.static.extern.protected.internal':
+			return declaration_member_method_signature_static_extern_protected_internal$296(value);
 		case 'static.extern.public':
 		case 'declaration.member.method.signature.static.extern.public':
 			return declaration_member_method_signature_static_extern_public$296(value);
 		case 'signature.static.private':
 		case 'declaration.member.method.signature.static.private':
 			return declaration_member_method_signature_static_private$296(value);
-		case 'signature.static.protected':
-		case 'declaration.member.method.signature.static.protected':
-			return declaration_member_method_signature_static_protected$296(value);
+		case 'signature.static.protected.internal':
+		case 'declaration.member.method.signature.static.protected.internal':
+			return declaration_member_method_signature_static_protected_internal$296(value);
 		case 'signature.static.public':
 		case 'declaration.member.method.signature.static.public':
 			return declaration_member_method_signature_static_public$296(value);
@@ -36244,9 +36444,9 @@ const declaration_type_enum$246_members$1 = (value: declaration_type_enum$Slots[
 		case 'method.static.private':
 		case 'declaration.member.method.static.private':
 			return declaration_member_method_static_private$296(value);
-		case 'method.static.protected':
-		case 'declaration.member.method.static.protected':
-			return declaration_member_method_static_protected$296(value);
+		case 'method.static.protected.internal':
+		case 'declaration.member.method.static.protected.internal':
+			return declaration_member_method_static_protected_internal$296(value);
 		case 'method.static.public':
 		case 'declaration.member.method.static.public':
 			return declaration_member_method_static_public$296(value);
@@ -36259,9 +36459,9 @@ const declaration_type_enum$246_members$1 = (value: declaration_type_enum$Slots[
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -36271,9 +36471,9 @@ const declaration_type_enum$246_members$1 = (value: declaration_type_enum$Slots[
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -36283,9 +36483,9 @@ const declaration_type_enum$246_members$1 = (value: declaration_type_enum$Slots[
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -36298,18 +36498,18 @@ const declaration_type_enum$246_members$1 = (value: declaration_type_enum$Slots[
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -36445,8 +36645,8 @@ const declaration_type_enum_private$246_members = (value: declaration_type_enum_
 		case 'compact.private':
 		case 'declaration.member.constructor.compact.private':
 			return unbuilt('declaration.type.enum.private.members', value);
-		case 'compact.protected':
-		case 'declaration.member.constructor.compact.protected':
+		case 'compact.protected.internal':
+		case 'declaration.member.constructor.compact.protected.internal':
 			return unbuilt('declaration.type.enum.private.members', value);
 		case 'compact.public':
 		case 'declaration.member.constructor.compact.public':
@@ -36454,8 +36654,8 @@ const declaration_type_enum_private$246_members = (value: declaration_type_enum_
 		case 'constructor.private':
 		case 'declaration.member.constructor.private':
 			return unbuilt('declaration.type.enum.private.members', value);
-		case 'constructor.protected':
-		case 'declaration.member.constructor.protected':
+		case 'constructor.protected.internal':
+		case 'declaration.member.constructor.protected.internal':
 			return unbuilt('declaration.type.enum.private.members', value);
 		case 'constructor.public':
 		case 'declaration.member.constructor.public':
@@ -36469,8 +36669,8 @@ const declaration_type_enum_private$246_members = (value: declaration_type_enum_
 		case 'field.private':
 		case 'declaration.member.field.private':
 			return unbuilt('declaration.type.enum.private.members', value);
-		case 'field.protected':
-		case 'declaration.member.field.protected':
+		case 'field.protected.internal':
+		case 'declaration.member.field.protected.internal':
 			return unbuilt('declaration.type.enum.private.members', value);
 		case 'field.public':
 		case 'declaration.member.field.public':
@@ -36481,8 +36681,8 @@ const declaration_type_enum_private$246_members = (value: declaration_type_enum_
 		case 'method.private':
 		case 'declaration.member.method.private':
 			return unbuilt('declaration.type.enum.private.members', value);
-		case 'method.protected':
-		case 'declaration.member.method.protected':
+		case 'method.protected.internal':
+		case 'declaration.member.method.protected.internal':
 			return unbuilt('declaration.type.enum.private.members', value);
 		case 'method.public':
 		case 'declaration.member.method.public':
@@ -36493,8 +36693,8 @@ const declaration_type_enum_private$246_members = (value: declaration_type_enum_
 		case 'abstract':
 		case 'declaration.member.method.signature.abstract':
 			return unbuilt('declaration.type.enum.private.members', value);
-		case 'abstract.protected':
-		case 'declaration.member.method.signature.abstract.protected':
+		case 'abstract.protected.internal':
+		case 'declaration.member.method.signature.abstract.protected.internal':
 			return unbuilt('declaration.type.enum.private.members', value);
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
@@ -36505,8 +36705,8 @@ const declaration_type_enum_private$246_members = (value: declaration_type_enum_
 		case 'signature.extern.private':
 		case 'declaration.member.method.signature.extern.private':
 			return unbuilt('declaration.type.enum.private.members', value);
-		case 'signature.extern.protected':
-		case 'declaration.member.method.signature.extern.protected':
+		case 'signature.extern.protected.internal':
+		case 'declaration.member.method.signature.extern.protected.internal':
 			return unbuilt('declaration.type.enum.private.members', value);
 		case 'signature.extern.public':
 		case 'declaration.member.method.signature.extern.public':
@@ -36514,8 +36714,8 @@ const declaration_type_enum_private$246_members = (value: declaration_type_enum_
 		case 'signature.private':
 		case 'declaration.member.method.signature.private':
 			return unbuilt('declaration.type.enum.private.members', value);
-		case 'signature.protected':
-		case 'declaration.member.method.signature.protected':
+		case 'signature.protected.internal':
+		case 'declaration.member.method.signature.protected.internal':
 			return unbuilt('declaration.type.enum.private.members', value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
@@ -36529,8 +36729,8 @@ const declaration_type_enum_private$246_members = (value: declaration_type_enum_
 		case 'static.extern.private':
 		case 'declaration.member.method.signature.static.extern.private':
 			return unbuilt('declaration.type.enum.private.members', value);
-		case 'static.extern.protected':
-		case 'declaration.member.method.signature.static.extern.protected':
+		case 'static.extern.protected.internal':
+		case 'declaration.member.method.signature.static.extern.protected.internal':
 			return unbuilt('declaration.type.enum.private.members', value);
 		case 'static.extern.public':
 		case 'declaration.member.method.signature.static.extern.public':
@@ -36538,8 +36738,8 @@ const declaration_type_enum_private$246_members = (value: declaration_type_enum_
 		case 'signature.static.private':
 		case 'declaration.member.method.signature.static.private':
 			return unbuilt('declaration.type.enum.private.members', value);
-		case 'signature.static.protected':
-		case 'declaration.member.method.signature.static.protected':
+		case 'signature.static.protected.internal':
+		case 'declaration.member.method.signature.static.protected.internal':
 			return unbuilt('declaration.type.enum.private.members', value);
 		case 'signature.static.public':
 		case 'declaration.member.method.signature.static.public':
@@ -36550,8 +36750,8 @@ const declaration_type_enum_private$246_members = (value: declaration_type_enum_
 		case 'method.static.private':
 		case 'declaration.member.method.static.private':
 			return unbuilt('declaration.type.enum.private.members', value);
-		case 'method.static.protected':
-		case 'declaration.member.method.static.protected':
+		case 'method.static.protected.internal':
+		case 'declaration.member.method.static.protected.internal':
 			return unbuilt('declaration.type.enum.private.members', value);
 		case 'method.static.public':
 		case 'declaration.member.method.static.public':
@@ -36565,8 +36765,8 @@ const declaration_type_enum_private$246_members = (value: declaration_type_enum_
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return unbuilt('declaration.type.enum.private.members', value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
 			return unbuilt('declaration.type.enum.private.members', value);
 		case 'class.public':
 		case 'declaration.type.class.public':
@@ -36577,8 +36777,8 @@ const declaration_type_enum_private$246_members = (value: declaration_type_enum_
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return unbuilt('declaration.type.enum.private.members', value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
 			return unbuilt('declaration.type.enum.private.members', value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
@@ -36589,8 +36789,8 @@ const declaration_type_enum_private$246_members = (value: declaration_type_enum_
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return unbuilt('declaration.type.enum.private.members', value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
 			return unbuilt('declaration.type.enum.private.members', value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
@@ -36604,8 +36804,8 @@ const declaration_type_enum_private$246_members = (value: declaration_type_enum_
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return unbuilt('declaration.type.enum.private.members', value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
 			return unbuilt('declaration.type.enum.private.members', value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
@@ -36613,8 +36813,8 @@ const declaration_type_enum_private$246_members = (value: declaration_type_enum_
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return unbuilt('declaration.type.enum.private.members', value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
 			return unbuilt('declaration.type.enum.private.members', value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
@@ -36654,18 +36854,18 @@ const declaration_type_enum_private$246_members$1 = (value: declaration_type_enu
 		case 'compact.private':
 		case 'declaration.member.constructor.compact.private':
 			return declaration_member_constructor_compact_private$297(value);
-		case 'compact.protected':
-		case 'declaration.member.constructor.compact.protected':
-			return declaration_member_constructor_compact_protected$297(value);
+		case 'compact.protected.internal':
+		case 'declaration.member.constructor.compact.protected.internal':
+			return declaration_member_constructor_compact_protected_internal$297(value);
 		case 'compact.public':
 		case 'declaration.member.constructor.compact.public':
 			return declaration_member_constructor_compact_public$297(value);
 		case 'constructor.private':
 		case 'declaration.member.constructor.private':
 			return declaration_member_constructor_private$261(value);
-		case 'constructor.protected':
-		case 'declaration.member.constructor.protected':
-			return declaration_member_constructor_protected$261(value);
+		case 'constructor.protected.internal':
+		case 'declaration.member.constructor.protected.internal':
+			return declaration_member_constructor_protected_internal$261(value);
 		case 'constructor.public':
 		case 'declaration.member.constructor.public':
 			return declaration_member_constructor_public$261(value);
@@ -36678,9 +36878,9 @@ const declaration_type_enum_private$246_members$1 = (value: declaration_type_enu
 		case 'field.private':
 		case 'declaration.member.field.private':
 			return declaration_member_field_private$266(value);
-		case 'field.protected':
-		case 'declaration.member.field.protected':
-			return declaration_member_field_protected$266(value);
+		case 'field.protected.internal':
+		case 'declaration.member.field.protected.internal':
+			return declaration_member_field_protected_internal$266(value);
 		case 'field.public':
 		case 'declaration.member.field.public':
 			return declaration_member_field_public$266(value);
@@ -36690,9 +36890,9 @@ const declaration_type_enum_private$246_members$1 = (value: declaration_type_enu
 		case 'method.private':
 		case 'declaration.member.method.private':
 			return declaration_member_method_private$296(value);
-		case 'method.protected':
-		case 'declaration.member.method.protected':
-			return declaration_member_method_protected$296(value);
+		case 'method.protected.internal':
+		case 'declaration.member.method.protected.internal':
+			return declaration_member_method_protected_internal$296(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
 			return declaration_member_method_public$296(value);
@@ -36702,9 +36902,9 @@ const declaration_type_enum_private$246_members$1 = (value: declaration_type_enu
 		case 'abstract':
 		case 'declaration.member.method.signature.abstract':
 			return declaration_member_method_signature_abstract$296(value);
-		case 'abstract.protected':
-		case 'declaration.member.method.signature.abstract.protected':
-			return declaration_member_method_signature_abstract_protected$296(value);
+		case 'abstract.protected.internal':
+		case 'declaration.member.method.signature.abstract.protected.internal':
+			return declaration_member_method_signature_abstract_protected_internal$296(value);
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$296(value);
@@ -36714,18 +36914,18 @@ const declaration_type_enum_private$246_members$1 = (value: declaration_type_enu
 		case 'signature.extern.private':
 		case 'declaration.member.method.signature.extern.private':
 			return declaration_member_method_signature_extern_private$296(value);
-		case 'signature.extern.protected':
-		case 'declaration.member.method.signature.extern.protected':
-			return declaration_member_method_signature_extern_protected$296(value);
+		case 'signature.extern.protected.internal':
+		case 'declaration.member.method.signature.extern.protected.internal':
+			return declaration_member_method_signature_extern_protected_internal$296(value);
 		case 'signature.extern.public':
 		case 'declaration.member.method.signature.extern.public':
 			return declaration_member_method_signature_extern_public$296(value);
 		case 'signature.private':
 		case 'declaration.member.method.signature.private':
 			return declaration_member_method_signature_private$296(value);
-		case 'signature.protected':
-		case 'declaration.member.method.signature.protected':
-			return declaration_member_method_signature_protected$296(value);
+		case 'signature.protected.internal':
+		case 'declaration.member.method.signature.protected.internal':
+			return declaration_member_method_signature_protected_internal$296(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$296(value);
@@ -36738,18 +36938,18 @@ const declaration_type_enum_private$246_members$1 = (value: declaration_type_enu
 		case 'static.extern.private':
 		case 'declaration.member.method.signature.static.extern.private':
 			return declaration_member_method_signature_static_extern_private$296(value);
-		case 'static.extern.protected':
-		case 'declaration.member.method.signature.static.extern.protected':
-			return declaration_member_method_signature_static_extern_protected$296(value);
+		case 'static.extern.protected.internal':
+		case 'declaration.member.method.signature.static.extern.protected.internal':
+			return declaration_member_method_signature_static_extern_protected_internal$296(value);
 		case 'static.extern.public':
 		case 'declaration.member.method.signature.static.extern.public':
 			return declaration_member_method_signature_static_extern_public$296(value);
 		case 'signature.static.private':
 		case 'declaration.member.method.signature.static.private':
 			return declaration_member_method_signature_static_private$296(value);
-		case 'signature.static.protected':
-		case 'declaration.member.method.signature.static.protected':
-			return declaration_member_method_signature_static_protected$296(value);
+		case 'signature.static.protected.internal':
+		case 'declaration.member.method.signature.static.protected.internal':
+			return declaration_member_method_signature_static_protected_internal$296(value);
 		case 'signature.static.public':
 		case 'declaration.member.method.signature.static.public':
 			return declaration_member_method_signature_static_public$296(value);
@@ -36759,9 +36959,9 @@ const declaration_type_enum_private$246_members$1 = (value: declaration_type_enu
 		case 'method.static.private':
 		case 'declaration.member.method.static.private':
 			return declaration_member_method_static_private$296(value);
-		case 'method.static.protected':
-		case 'declaration.member.method.static.protected':
-			return declaration_member_method_static_protected$296(value);
+		case 'method.static.protected.internal':
+		case 'declaration.member.method.static.protected.internal':
+			return declaration_member_method_static_protected_internal$296(value);
 		case 'method.static.public':
 		case 'declaration.member.method.static.public':
 			return declaration_member_method_static_public$296(value);
@@ -36774,9 +36974,9 @@ const declaration_type_enum_private$246_members$1 = (value: declaration_type_enu
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -36786,9 +36986,9 @@ const declaration_type_enum_private$246_members$1 = (value: declaration_type_enu
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -36798,9 +36998,9 @@ const declaration_type_enum_private$246_members$1 = (value: declaration_type_enu
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -36813,18 +37013,18 @@ const declaration_type_enum_private$246_members$1 = (value: declaration_type_enu
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -36857,33 +37057,39 @@ const declaration_type_enum_private$246_name = (value: declaration_type_enum_pri
 			return unbuilt('declaration.type.enum.private.name', value);
 	}
 };
-type declaration_type_enum_protected$246_attributes$Item = _I7;
-const declaration_type_enum_protected$246_attributes = (value: declaration_type_enum_protected$Slots['attributes']) => {
+type declaration_type_enum_protected_internal$246_attributes$Item = _I7;
+const declaration_type_enum_protected_internal$246_attributes = (
+	value: declaration_type_enum_protected_internal$Slots['attributes']
+) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.type.enum.protected.attributes', value);
+		return untexted('declaration.type.enum.protected.internal.attributes', value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.type.enum.protected.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered(
+			'declaration.type.enum.protected.internal.attributes',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [227, 228])) return value;
-		return unseated('declaration.type.enum.protected.attributes', value);
+		return unseated('declaration.type.enum.protected.internal.attributes', value);
 	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.protected.attributes', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.enum.protected.internal.attributes', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.type.enum.protected.attributes', value);
+			if (Array.isArray(value)) return unbuilt('declaration.type.enum.protected.internal.attributes', value);
 		case 'attribute':
 			if (value.path !== undefined && value.arguments === undefined) return attribute$227(value);
 			if (value.arguments !== undefined && value.path !== undefined) return attribute$228(value);
-			return unbuilt('declaration.type.enum.protected.attributes', value);
+			return unbuilt('declaration.type.enum.protected.internal.attributes', value);
 		default:
-			return unbuilt('declaration.type.enum.protected.attributes', value);
+			return unbuilt('declaration.type.enum.protected.internal.attributes', value);
 	}
 };
-type declaration_type_enum_protected$246_implements$item$Item = _I15;
-const declaration_type_enum_protected$246_implements$item = (
-	value: declaration_type_enum_protected$Slots['implements']
+type declaration_type_enum_protected_internal$246_implements$item$Item = _I15;
+const declaration_type_enum_protected_internal$246_implements$item = (
+	value: declaration_type_enum_protected_internal$Slots['implements']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -36910,14 +37116,18 @@ const declaration_type_enum_protected$246_implements$item = (
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.type.enum.protected.implements', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered(
+			'declaration.type.enum.protected.internal.implements',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
-		return unseated('declaration.type.enum.protected.implements', value);
+		return unseated('declaration.type.enum.protected.internal.implements', value);
 	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.protected.implements', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.enum.protected.internal.implements', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypeList.types'));
@@ -36934,231 +37144,243 @@ const declaration_type_enum_protected$246_implements$item = (
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$284(value);
 		default:
-			return unbuilt('declaration.type.enum.protected.implements', value);
+			return unbuilt('declaration.type.enum.protected.internal.implements', value);
 	}
 };
-type declaration_type_enum_protected$246_members$Item = _I21;
-const declaration_type_enum_protected$246_members = (value: declaration_type_enum_protected$Slots['members']) => {
+type declaration_type_enum_protected_internal$246_members$Item = _I21;
+const declaration_type_enum_protected_internal$246_members = (
+	value: declaration_type_enum_protected_internal$Slots['members']
+) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.type.enum.protected.members', value);
+		return untexted('declaration.type.enum.protected.internal.members', value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.type.enum.protected.members', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered(
+			'declaration.type.enum.protected.internal.members',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [249])) return value;
-		return unseated('declaration.type.enum.protected.members', value);
+		return unseated('declaration.type.enum.protected.internal.members', value);
 	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.protected.members', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.enum.protected.internal.members', value);
 	switch (value.$path) {
 		case 'constructor':
 		case 'declaration.member.constructor':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'compact':
 		case 'declaration.member.constructor.compact':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'compact.private':
 		case 'declaration.member.constructor.compact.private':
-			return unbuilt('declaration.type.enum.protected.members', value);
-		case 'compact.protected':
-		case 'declaration.member.constructor.compact.protected':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
+		case 'compact.protected.internal':
+		case 'declaration.member.constructor.compact.protected.internal':
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'compact.public':
 		case 'declaration.member.constructor.compact.public':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'constructor.private':
 		case 'declaration.member.constructor.private':
-			return unbuilt('declaration.type.enum.protected.members', value);
-		case 'constructor.protected':
-		case 'declaration.member.constructor.protected':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
+		case 'constructor.protected.internal':
+		case 'declaration.member.constructor.protected.internal':
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'constructor.public':
 		case 'declaration.member.constructor.public':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'enum_member':
 		case 'declaration.member.enum_member':
 			return declaration_member_enum_member$249(value);
 		case 'field':
 		case 'declaration.member.field':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'field.private':
 		case 'declaration.member.field.private':
-			return unbuilt('declaration.type.enum.protected.members', value);
-		case 'field.protected':
-		case 'declaration.member.field.protected':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
+		case 'field.protected.internal':
+		case 'declaration.member.field.protected.internal':
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'field.public':
 		case 'declaration.member.field.public':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'method':
 		case 'declaration.member.method':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'method.private':
 		case 'declaration.member.method.private':
-			return unbuilt('declaration.type.enum.protected.members', value);
-		case 'method.protected':
-		case 'declaration.member.method.protected':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
+		case 'method.protected.internal':
+		case 'declaration.member.method.protected.internal':
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'method.public':
 		case 'declaration.member.method.public':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'signature':
 		case 'declaration.member.method.signature':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'abstract':
 		case 'declaration.member.method.signature.abstract':
-			return unbuilt('declaration.type.enum.protected.members', value);
-		case 'abstract.protected':
-		case 'declaration.member.method.signature.abstract.protected':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
+		case 'abstract.protected.internal':
+		case 'declaration.member.method.signature.abstract.protected.internal':
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'signature.extern':
 		case 'declaration.member.method.signature.extern':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'signature.extern.private':
 		case 'declaration.member.method.signature.extern.private':
-			return unbuilt('declaration.type.enum.protected.members', value);
-		case 'signature.extern.protected':
-		case 'declaration.member.method.signature.extern.protected':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
+		case 'signature.extern.protected.internal':
+		case 'declaration.member.method.signature.extern.protected.internal':
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'signature.extern.public':
 		case 'declaration.member.method.signature.extern.public':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'signature.private':
 		case 'declaration.member.method.signature.private':
-			return unbuilt('declaration.type.enum.protected.members', value);
-		case 'signature.protected':
-		case 'declaration.member.method.signature.protected':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
+		case 'signature.protected.internal':
+		case 'declaration.member.method.signature.protected.internal':
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'signature.static':
 		case 'declaration.member.method.signature.static':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'static.extern':
 		case 'declaration.member.method.signature.static.extern':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'static.extern.private':
 		case 'declaration.member.method.signature.static.extern.private':
-			return unbuilt('declaration.type.enum.protected.members', value);
-		case 'static.extern.protected':
-		case 'declaration.member.method.signature.static.extern.protected':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
+		case 'static.extern.protected.internal':
+		case 'declaration.member.method.signature.static.extern.protected.internal':
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'static.extern.public':
 		case 'declaration.member.method.signature.static.extern.public':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'signature.static.private':
 		case 'declaration.member.method.signature.static.private':
-			return unbuilt('declaration.type.enum.protected.members', value);
-		case 'signature.static.protected':
-		case 'declaration.member.method.signature.static.protected':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
+		case 'signature.static.protected.internal':
+		case 'declaration.member.method.signature.static.protected.internal':
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'signature.static.public':
 		case 'declaration.member.method.signature.static.public':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'method.static':
 		case 'declaration.member.method.static':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'method.static.private':
 		case 'declaration.member.method.static.private':
-			return unbuilt('declaration.type.enum.protected.members', value);
-		case 'method.static.protected':
-		case 'declaration.member.method.static.protected':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
+		case 'method.static.protected.internal':
+		case 'declaration.member.method.static.protected.internal':
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'method.static.public':
 		case 'declaration.member.method.static.public':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'static_block':
 		case 'declaration.member.static_block':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'class':
 		case 'declaration.type.class':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'class.private':
 		case 'declaration.type.class.private':
-			return unbuilt('declaration.type.enum.protected.members', value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'class.public':
 		case 'declaration.type.class.public':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'record':
 		case 'declaration.type.class.record':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'record.private':
 		case 'declaration.type.class.record.private':
-			return unbuilt('declaration.type.enum.protected.members', value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'enum':
 		case 'declaration.type.enum':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'enum.private':
 		case 'declaration.type.enum.private':
-			return unbuilt('declaration.type.enum.protected.members', value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'interface':
 		case 'declaration.type.interface':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'annotation':
 		case 'declaration.type.interface.annotation':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
-			return unbuilt('declaration.type.enum.protected.members', value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
-			return unbuilt('declaration.type.enum.protected.members', value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'block':
 		case 'statement.block':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		default:
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 	}
 };
-type declaration_type_enum_protected$246_members$1$Item = _I21;
-const declaration_type_enum_protected$246_members$1 = (value: declaration_type_enum_protected$Slots['members']) => {
+type declaration_type_enum_protected_internal$246_members$1$Item = _I21;
+const declaration_type_enum_protected_internal$246_members$1 = (
+	value: declaration_type_enum_protected_internal$Slots['members']
+) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
 				return 305;
 			default:
-				return untexted('declaration.type.enum.protected.members', value);
+				return untexted('declaration.type.enum.protected.internal.members', value);
 		}
 	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.type.enum.protected.members', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered(
+			'declaration.type.enum.protected.internal.members',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [203, 246, 250, 260, 261, 266, 267, 268, 272, 296, 297, 305])) return value;
-		return unseated('declaration.type.enum.protected.members', value);
+		return unseated('declaration.type.enum.protected.internal.members', value);
 	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.protected.members', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.enum.protected.internal.members', value);
 	switch (value.$path) {
 		case 'constructor':
 		case 'declaration.member.constructor':
@@ -37169,33 +37391,33 @@ const declaration_type_enum_protected$246_members$1 = (value: declaration_type_e
 		case 'compact.private':
 		case 'declaration.member.constructor.compact.private':
 			return declaration_member_constructor_compact_private$297(value);
-		case 'compact.protected':
-		case 'declaration.member.constructor.compact.protected':
-			return declaration_member_constructor_compact_protected$297(value);
+		case 'compact.protected.internal':
+		case 'declaration.member.constructor.compact.protected.internal':
+			return declaration_member_constructor_compact_protected_internal$297(value);
 		case 'compact.public':
 		case 'declaration.member.constructor.compact.public':
 			return declaration_member_constructor_compact_public$297(value);
 		case 'constructor.private':
 		case 'declaration.member.constructor.private':
 			return declaration_member_constructor_private$261(value);
-		case 'constructor.protected':
-		case 'declaration.member.constructor.protected':
-			return declaration_member_constructor_protected$261(value);
+		case 'constructor.protected.internal':
+		case 'declaration.member.constructor.protected.internal':
+			return declaration_member_constructor_protected_internal$261(value);
 		case 'constructor.public':
 		case 'declaration.member.constructor.public':
 			return declaration_member_constructor_public$261(value);
 		case 'enum_member':
 		case 'declaration.member.enum_member':
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 		case 'field':
 		case 'declaration.member.field':
 			return declaration_member_field$266(value);
 		case 'field.private':
 		case 'declaration.member.field.private':
 			return declaration_member_field_private$266(value);
-		case 'field.protected':
-		case 'declaration.member.field.protected':
-			return declaration_member_field_protected$266(value);
+		case 'field.protected.internal':
+		case 'declaration.member.field.protected.internal':
+			return declaration_member_field_protected_internal$266(value);
 		case 'field.public':
 		case 'declaration.member.field.public':
 			return declaration_member_field_public$266(value);
@@ -37205,9 +37427,9 @@ const declaration_type_enum_protected$246_members$1 = (value: declaration_type_e
 		case 'method.private':
 		case 'declaration.member.method.private':
 			return declaration_member_method_private$296(value);
-		case 'method.protected':
-		case 'declaration.member.method.protected':
-			return declaration_member_method_protected$296(value);
+		case 'method.protected.internal':
+		case 'declaration.member.method.protected.internal':
+			return declaration_member_method_protected_internal$296(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
 			return declaration_member_method_public$296(value);
@@ -37217,9 +37439,9 @@ const declaration_type_enum_protected$246_members$1 = (value: declaration_type_e
 		case 'abstract':
 		case 'declaration.member.method.signature.abstract':
 			return declaration_member_method_signature_abstract$296(value);
-		case 'abstract.protected':
-		case 'declaration.member.method.signature.abstract.protected':
-			return declaration_member_method_signature_abstract_protected$296(value);
+		case 'abstract.protected.internal':
+		case 'declaration.member.method.signature.abstract.protected.internal':
+			return declaration_member_method_signature_abstract_protected_internal$296(value);
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$296(value);
@@ -37229,18 +37451,18 @@ const declaration_type_enum_protected$246_members$1 = (value: declaration_type_e
 		case 'signature.extern.private':
 		case 'declaration.member.method.signature.extern.private':
 			return declaration_member_method_signature_extern_private$296(value);
-		case 'signature.extern.protected':
-		case 'declaration.member.method.signature.extern.protected':
-			return declaration_member_method_signature_extern_protected$296(value);
+		case 'signature.extern.protected.internal':
+		case 'declaration.member.method.signature.extern.protected.internal':
+			return declaration_member_method_signature_extern_protected_internal$296(value);
 		case 'signature.extern.public':
 		case 'declaration.member.method.signature.extern.public':
 			return declaration_member_method_signature_extern_public$296(value);
 		case 'signature.private':
 		case 'declaration.member.method.signature.private':
 			return declaration_member_method_signature_private$296(value);
-		case 'signature.protected':
-		case 'declaration.member.method.signature.protected':
-			return declaration_member_method_signature_protected$296(value);
+		case 'signature.protected.internal':
+		case 'declaration.member.method.signature.protected.internal':
+			return declaration_member_method_signature_protected_internal$296(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$296(value);
@@ -37253,18 +37475,18 @@ const declaration_type_enum_protected$246_members$1 = (value: declaration_type_e
 		case 'static.extern.private':
 		case 'declaration.member.method.signature.static.extern.private':
 			return declaration_member_method_signature_static_extern_private$296(value);
-		case 'static.extern.protected':
-		case 'declaration.member.method.signature.static.extern.protected':
-			return declaration_member_method_signature_static_extern_protected$296(value);
+		case 'static.extern.protected.internal':
+		case 'declaration.member.method.signature.static.extern.protected.internal':
+			return declaration_member_method_signature_static_extern_protected_internal$296(value);
 		case 'static.extern.public':
 		case 'declaration.member.method.signature.static.extern.public':
 			return declaration_member_method_signature_static_extern_public$296(value);
 		case 'signature.static.private':
 		case 'declaration.member.method.signature.static.private':
 			return declaration_member_method_signature_static_private$296(value);
-		case 'signature.static.protected':
-		case 'declaration.member.method.signature.static.protected':
-			return declaration_member_method_signature_static_protected$296(value);
+		case 'signature.static.protected.internal':
+		case 'declaration.member.method.signature.static.protected.internal':
+			return declaration_member_method_signature_static_protected_internal$296(value);
 		case 'signature.static.public':
 		case 'declaration.member.method.signature.static.public':
 			return declaration_member_method_signature_static_public$296(value);
@@ -37274,9 +37496,9 @@ const declaration_type_enum_protected$246_members$1 = (value: declaration_type_e
 		case 'method.static.private':
 		case 'declaration.member.method.static.private':
 			return declaration_member_method_static_private$296(value);
-		case 'method.static.protected':
-		case 'declaration.member.method.static.protected':
-			return declaration_member_method_static_protected$296(value);
+		case 'method.static.protected.internal':
+		case 'declaration.member.method.static.protected.internal':
+			return declaration_member_method_static_protected_internal$296(value);
 		case 'method.static.public':
 		case 'declaration.member.method.static.public':
 			return declaration_member_method_static_public$296(value);
@@ -37289,9 +37511,9 @@ const declaration_type_enum_protected$246_members$1 = (value: declaration_type_e
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -37301,9 +37523,9 @@ const declaration_type_enum_protected$246_members$1 = (value: declaration_type_e
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -37313,9 +37535,9 @@ const declaration_type_enum_protected$246_members$1 = (value: declaration_type_e
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -37328,18 +37550,18 @@ const declaration_type_enum_protected$246_members$1 = (value: declaration_type_e
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -37347,29 +37569,35 @@ const declaration_type_enum_protected$246_members$1 = (value: declaration_type_e
 		case 'statement.block':
 			return statement_block$203(value);
 		default:
-			return unbuilt('declaration.type.enum.protected.members', value);
+			return unbuilt('declaration.type.enum.protected.internal.members', value);
 	}
 };
-type declaration_type_enum_protected$246_name$Item = _I0;
-const declaration_type_enum_protected$246_name = (value: declaration_type_enum_protected$246_name$Item) => {
+type declaration_type_enum_protected_internal$246_name$Item = _I0;
+const declaration_type_enum_protected_internal$246_name = (
+	value: declaration_type_enum_protected_internal$246_name$Item
+) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
 			return b.identifier(admittedWord(value, refusedWords0, 'EnumDeclaration.name'));
 		return b.identifier(admittedWord(value, refusedWords0, 'EnumDeclaration.name'));
 	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.type.enum.protected.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered(
+			'declaration.type.enum.protected.internal.name',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1])) return value;
-		return unseated('declaration.type.enum.protected.name', value);
+		return unseated('declaration.type.enum.protected.internal.name', value);
 	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.protected.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.enum.protected.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'EnumDeclaration.name'));
 		default:
-			return unbuilt('declaration.type.enum.protected.name', value);
+			return unbuilt('declaration.type.enum.protected.internal.name', value);
 	}
 };
 type declaration_type_enum_public$246_attributes$Item = _I7;
@@ -37473,8 +37701,8 @@ const declaration_type_enum_public$246_members = (value: declaration_type_enum_p
 		case 'compact.private':
 		case 'declaration.member.constructor.compact.private':
 			return unbuilt('declaration.type.enum.public.members', value);
-		case 'compact.protected':
-		case 'declaration.member.constructor.compact.protected':
+		case 'compact.protected.internal':
+		case 'declaration.member.constructor.compact.protected.internal':
 			return unbuilt('declaration.type.enum.public.members', value);
 		case 'compact.public':
 		case 'declaration.member.constructor.compact.public':
@@ -37482,8 +37710,8 @@ const declaration_type_enum_public$246_members = (value: declaration_type_enum_p
 		case 'constructor.private':
 		case 'declaration.member.constructor.private':
 			return unbuilt('declaration.type.enum.public.members', value);
-		case 'constructor.protected':
-		case 'declaration.member.constructor.protected':
+		case 'constructor.protected.internal':
+		case 'declaration.member.constructor.protected.internal':
 			return unbuilt('declaration.type.enum.public.members', value);
 		case 'constructor.public':
 		case 'declaration.member.constructor.public':
@@ -37497,8 +37725,8 @@ const declaration_type_enum_public$246_members = (value: declaration_type_enum_p
 		case 'field.private':
 		case 'declaration.member.field.private':
 			return unbuilt('declaration.type.enum.public.members', value);
-		case 'field.protected':
-		case 'declaration.member.field.protected':
+		case 'field.protected.internal':
+		case 'declaration.member.field.protected.internal':
 			return unbuilt('declaration.type.enum.public.members', value);
 		case 'field.public':
 		case 'declaration.member.field.public':
@@ -37509,8 +37737,8 @@ const declaration_type_enum_public$246_members = (value: declaration_type_enum_p
 		case 'method.private':
 		case 'declaration.member.method.private':
 			return unbuilt('declaration.type.enum.public.members', value);
-		case 'method.protected':
-		case 'declaration.member.method.protected':
+		case 'method.protected.internal':
+		case 'declaration.member.method.protected.internal':
 			return unbuilt('declaration.type.enum.public.members', value);
 		case 'method.public':
 		case 'declaration.member.method.public':
@@ -37521,8 +37749,8 @@ const declaration_type_enum_public$246_members = (value: declaration_type_enum_p
 		case 'abstract':
 		case 'declaration.member.method.signature.abstract':
 			return unbuilt('declaration.type.enum.public.members', value);
-		case 'abstract.protected':
-		case 'declaration.member.method.signature.abstract.protected':
+		case 'abstract.protected.internal':
+		case 'declaration.member.method.signature.abstract.protected.internal':
 			return unbuilt('declaration.type.enum.public.members', value);
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
@@ -37533,8 +37761,8 @@ const declaration_type_enum_public$246_members = (value: declaration_type_enum_p
 		case 'signature.extern.private':
 		case 'declaration.member.method.signature.extern.private':
 			return unbuilt('declaration.type.enum.public.members', value);
-		case 'signature.extern.protected':
-		case 'declaration.member.method.signature.extern.protected':
+		case 'signature.extern.protected.internal':
+		case 'declaration.member.method.signature.extern.protected.internal':
 			return unbuilt('declaration.type.enum.public.members', value);
 		case 'signature.extern.public':
 		case 'declaration.member.method.signature.extern.public':
@@ -37542,8 +37770,8 @@ const declaration_type_enum_public$246_members = (value: declaration_type_enum_p
 		case 'signature.private':
 		case 'declaration.member.method.signature.private':
 			return unbuilt('declaration.type.enum.public.members', value);
-		case 'signature.protected':
-		case 'declaration.member.method.signature.protected':
+		case 'signature.protected.internal':
+		case 'declaration.member.method.signature.protected.internal':
 			return unbuilt('declaration.type.enum.public.members', value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
@@ -37557,8 +37785,8 @@ const declaration_type_enum_public$246_members = (value: declaration_type_enum_p
 		case 'static.extern.private':
 		case 'declaration.member.method.signature.static.extern.private':
 			return unbuilt('declaration.type.enum.public.members', value);
-		case 'static.extern.protected':
-		case 'declaration.member.method.signature.static.extern.protected':
+		case 'static.extern.protected.internal':
+		case 'declaration.member.method.signature.static.extern.protected.internal':
 			return unbuilt('declaration.type.enum.public.members', value);
 		case 'static.extern.public':
 		case 'declaration.member.method.signature.static.extern.public':
@@ -37566,8 +37794,8 @@ const declaration_type_enum_public$246_members = (value: declaration_type_enum_p
 		case 'signature.static.private':
 		case 'declaration.member.method.signature.static.private':
 			return unbuilt('declaration.type.enum.public.members', value);
-		case 'signature.static.protected':
-		case 'declaration.member.method.signature.static.protected':
+		case 'signature.static.protected.internal':
+		case 'declaration.member.method.signature.static.protected.internal':
 			return unbuilt('declaration.type.enum.public.members', value);
 		case 'signature.static.public':
 		case 'declaration.member.method.signature.static.public':
@@ -37578,8 +37806,8 @@ const declaration_type_enum_public$246_members = (value: declaration_type_enum_p
 		case 'method.static.private':
 		case 'declaration.member.method.static.private':
 			return unbuilt('declaration.type.enum.public.members', value);
-		case 'method.static.protected':
-		case 'declaration.member.method.static.protected':
+		case 'method.static.protected.internal':
+		case 'declaration.member.method.static.protected.internal':
 			return unbuilt('declaration.type.enum.public.members', value);
 		case 'method.static.public':
 		case 'declaration.member.method.static.public':
@@ -37593,8 +37821,8 @@ const declaration_type_enum_public$246_members = (value: declaration_type_enum_p
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return unbuilt('declaration.type.enum.public.members', value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
 			return unbuilt('declaration.type.enum.public.members', value);
 		case 'class.public':
 		case 'declaration.type.class.public':
@@ -37605,8 +37833,8 @@ const declaration_type_enum_public$246_members = (value: declaration_type_enum_p
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return unbuilt('declaration.type.enum.public.members', value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
 			return unbuilt('declaration.type.enum.public.members', value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
@@ -37617,8 +37845,8 @@ const declaration_type_enum_public$246_members = (value: declaration_type_enum_p
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return unbuilt('declaration.type.enum.public.members', value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
 			return unbuilt('declaration.type.enum.public.members', value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
@@ -37632,8 +37860,8 @@ const declaration_type_enum_public$246_members = (value: declaration_type_enum_p
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return unbuilt('declaration.type.enum.public.members', value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
 			return unbuilt('declaration.type.enum.public.members', value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
@@ -37641,8 +37869,8 @@ const declaration_type_enum_public$246_members = (value: declaration_type_enum_p
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return unbuilt('declaration.type.enum.public.members', value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
 			return unbuilt('declaration.type.enum.public.members', value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
@@ -37682,18 +37910,18 @@ const declaration_type_enum_public$246_members$1 = (value: declaration_type_enum
 		case 'compact.private':
 		case 'declaration.member.constructor.compact.private':
 			return declaration_member_constructor_compact_private$297(value);
-		case 'compact.protected':
-		case 'declaration.member.constructor.compact.protected':
-			return declaration_member_constructor_compact_protected$297(value);
+		case 'compact.protected.internal':
+		case 'declaration.member.constructor.compact.protected.internal':
+			return declaration_member_constructor_compact_protected_internal$297(value);
 		case 'compact.public':
 		case 'declaration.member.constructor.compact.public':
 			return declaration_member_constructor_compact_public$297(value);
 		case 'constructor.private':
 		case 'declaration.member.constructor.private':
 			return declaration_member_constructor_private$261(value);
-		case 'constructor.protected':
-		case 'declaration.member.constructor.protected':
-			return declaration_member_constructor_protected$261(value);
+		case 'constructor.protected.internal':
+		case 'declaration.member.constructor.protected.internal':
+			return declaration_member_constructor_protected_internal$261(value);
 		case 'constructor.public':
 		case 'declaration.member.constructor.public':
 			return declaration_member_constructor_public$261(value);
@@ -37706,9 +37934,9 @@ const declaration_type_enum_public$246_members$1 = (value: declaration_type_enum
 		case 'field.private':
 		case 'declaration.member.field.private':
 			return declaration_member_field_private$266(value);
-		case 'field.protected':
-		case 'declaration.member.field.protected':
-			return declaration_member_field_protected$266(value);
+		case 'field.protected.internal':
+		case 'declaration.member.field.protected.internal':
+			return declaration_member_field_protected_internal$266(value);
 		case 'field.public':
 		case 'declaration.member.field.public':
 			return declaration_member_field_public$266(value);
@@ -37718,9 +37946,9 @@ const declaration_type_enum_public$246_members$1 = (value: declaration_type_enum
 		case 'method.private':
 		case 'declaration.member.method.private':
 			return declaration_member_method_private$296(value);
-		case 'method.protected':
-		case 'declaration.member.method.protected':
-			return declaration_member_method_protected$296(value);
+		case 'method.protected.internal':
+		case 'declaration.member.method.protected.internal':
+			return declaration_member_method_protected_internal$296(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
 			return declaration_member_method_public$296(value);
@@ -37730,9 +37958,9 @@ const declaration_type_enum_public$246_members$1 = (value: declaration_type_enum
 		case 'abstract':
 		case 'declaration.member.method.signature.abstract':
 			return declaration_member_method_signature_abstract$296(value);
-		case 'abstract.protected':
-		case 'declaration.member.method.signature.abstract.protected':
-			return declaration_member_method_signature_abstract_protected$296(value);
+		case 'abstract.protected.internal':
+		case 'declaration.member.method.signature.abstract.protected.internal':
+			return declaration_member_method_signature_abstract_protected_internal$296(value);
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$296(value);
@@ -37742,18 +37970,18 @@ const declaration_type_enum_public$246_members$1 = (value: declaration_type_enum
 		case 'signature.extern.private':
 		case 'declaration.member.method.signature.extern.private':
 			return declaration_member_method_signature_extern_private$296(value);
-		case 'signature.extern.protected':
-		case 'declaration.member.method.signature.extern.protected':
-			return declaration_member_method_signature_extern_protected$296(value);
+		case 'signature.extern.protected.internal':
+		case 'declaration.member.method.signature.extern.protected.internal':
+			return declaration_member_method_signature_extern_protected_internal$296(value);
 		case 'signature.extern.public':
 		case 'declaration.member.method.signature.extern.public':
 			return declaration_member_method_signature_extern_public$296(value);
 		case 'signature.private':
 		case 'declaration.member.method.signature.private':
 			return declaration_member_method_signature_private$296(value);
-		case 'signature.protected':
-		case 'declaration.member.method.signature.protected':
-			return declaration_member_method_signature_protected$296(value);
+		case 'signature.protected.internal':
+		case 'declaration.member.method.signature.protected.internal':
+			return declaration_member_method_signature_protected_internal$296(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$296(value);
@@ -37766,18 +37994,18 @@ const declaration_type_enum_public$246_members$1 = (value: declaration_type_enum
 		case 'static.extern.private':
 		case 'declaration.member.method.signature.static.extern.private':
 			return declaration_member_method_signature_static_extern_private$296(value);
-		case 'static.extern.protected':
-		case 'declaration.member.method.signature.static.extern.protected':
-			return declaration_member_method_signature_static_extern_protected$296(value);
+		case 'static.extern.protected.internal':
+		case 'declaration.member.method.signature.static.extern.protected.internal':
+			return declaration_member_method_signature_static_extern_protected_internal$296(value);
 		case 'static.extern.public':
 		case 'declaration.member.method.signature.static.extern.public':
 			return declaration_member_method_signature_static_extern_public$296(value);
 		case 'signature.static.private':
 		case 'declaration.member.method.signature.static.private':
 			return declaration_member_method_signature_static_private$296(value);
-		case 'signature.static.protected':
-		case 'declaration.member.method.signature.static.protected':
-			return declaration_member_method_signature_static_protected$296(value);
+		case 'signature.static.protected.internal':
+		case 'declaration.member.method.signature.static.protected.internal':
+			return declaration_member_method_signature_static_protected_internal$296(value);
 		case 'signature.static.public':
 		case 'declaration.member.method.signature.static.public':
 			return declaration_member_method_signature_static_public$296(value);
@@ -37787,9 +38015,9 @@ const declaration_type_enum_public$246_members$1 = (value: declaration_type_enum
 		case 'method.static.private':
 		case 'declaration.member.method.static.private':
 			return declaration_member_method_static_private$296(value);
-		case 'method.static.protected':
-		case 'declaration.member.method.static.protected':
-			return declaration_member_method_static_protected$296(value);
+		case 'method.static.protected.internal':
+		case 'declaration.member.method.static.protected.internal':
+			return declaration_member_method_static_protected_internal$296(value);
 		case 'method.static.public':
 		case 'declaration.member.method.static.public':
 			return declaration_member_method_static_public$296(value);
@@ -37802,9 +38030,9 @@ const declaration_type_enum_public$246_members$1 = (value: declaration_type_enum
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -37814,9 +38042,9 @@ const declaration_type_enum_public$246_members$1 = (value: declaration_type_enum
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -37826,9 +38054,9 @@ const declaration_type_enum_public$246_members$1 = (value: declaration_type_enum
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -37841,18 +38069,18 @@ const declaration_type_enum_public$246_members$1 = (value: declaration_type_enum
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -37997,9 +38225,9 @@ const declaration_type_interface$272_members$item = (value: declaration_type_int
 		case 'method.private':
 		case 'declaration.member.method.private':
 			return declaration_member_method_private$296(value);
-		case 'method.protected':
-		case 'declaration.member.method.protected':
-			return declaration_member_method_protected$296(value);
+		case 'method.protected.internal':
+		case 'declaration.member.method.protected.internal':
+			return declaration_member_method_protected_internal$296(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
 			return declaration_member_method_public$296(value);
@@ -38009,9 +38237,9 @@ const declaration_type_interface$272_members$item = (value: declaration_type_int
 		case 'abstract':
 		case 'declaration.member.method.signature.abstract':
 			return declaration_member_method_signature_abstract$296(value);
-		case 'abstract.protected':
-		case 'declaration.member.method.signature.abstract.protected':
-			return declaration_member_method_signature_abstract_protected$296(value);
+		case 'abstract.protected.internal':
+		case 'declaration.member.method.signature.abstract.protected.internal':
+			return declaration_member_method_signature_abstract_protected_internal$296(value);
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$296(value);
@@ -38021,18 +38249,18 @@ const declaration_type_interface$272_members$item = (value: declaration_type_int
 		case 'signature.extern.private':
 		case 'declaration.member.method.signature.extern.private':
 			return declaration_member_method_signature_extern_private$296(value);
-		case 'signature.extern.protected':
-		case 'declaration.member.method.signature.extern.protected':
-			return declaration_member_method_signature_extern_protected$296(value);
+		case 'signature.extern.protected.internal':
+		case 'declaration.member.method.signature.extern.protected.internal':
+			return declaration_member_method_signature_extern_protected_internal$296(value);
 		case 'signature.extern.public':
 		case 'declaration.member.method.signature.extern.public':
 			return declaration_member_method_signature_extern_public$296(value);
 		case 'signature.private':
 		case 'declaration.member.method.signature.private':
 			return declaration_member_method_signature_private$296(value);
-		case 'signature.protected':
-		case 'declaration.member.method.signature.protected':
-			return declaration_member_method_signature_protected$296(value);
+		case 'signature.protected.internal':
+		case 'declaration.member.method.signature.protected.internal':
+			return declaration_member_method_signature_protected_internal$296(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$296(value);
@@ -38045,18 +38273,18 @@ const declaration_type_interface$272_members$item = (value: declaration_type_int
 		case 'static.extern.private':
 		case 'declaration.member.method.signature.static.extern.private':
 			return declaration_member_method_signature_static_extern_private$296(value);
-		case 'static.extern.protected':
-		case 'declaration.member.method.signature.static.extern.protected':
-			return declaration_member_method_signature_static_extern_protected$296(value);
+		case 'static.extern.protected.internal':
+		case 'declaration.member.method.signature.static.extern.protected.internal':
+			return declaration_member_method_signature_static_extern_protected_internal$296(value);
 		case 'static.extern.public':
 		case 'declaration.member.method.signature.static.extern.public':
 			return declaration_member_method_signature_static_extern_public$296(value);
 		case 'signature.static.private':
 		case 'declaration.member.method.signature.static.private':
 			return declaration_member_method_signature_static_private$296(value);
-		case 'signature.static.protected':
-		case 'declaration.member.method.signature.static.protected':
-			return declaration_member_method_signature_static_protected$296(value);
+		case 'signature.static.protected.internal':
+		case 'declaration.member.method.signature.static.protected.internal':
+			return declaration_member_method_signature_static_protected_internal$296(value);
 		case 'signature.static.public':
 		case 'declaration.member.method.signature.static.public':
 			return declaration_member_method_signature_static_public$296(value);
@@ -38066,9 +38294,9 @@ const declaration_type_interface$272_members$item = (value: declaration_type_int
 		case 'method.static.private':
 		case 'declaration.member.method.static.private':
 			return declaration_member_method_static_private$296(value);
-		case 'method.static.protected':
-		case 'declaration.member.method.static.protected':
-			return declaration_member_method_static_protected$296(value);
+		case 'method.static.protected.internal':
+		case 'declaration.member.method.static.protected.internal':
+			return declaration_member_method_static_protected_internal$296(value);
 		case 'method.static.public':
 		case 'declaration.member.method.static.public':
 			return declaration_member_method_static_public$296(value);
@@ -38078,9 +38306,9 @@ const declaration_type_interface$272_members$item = (value: declaration_type_int
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -38090,9 +38318,9 @@ const declaration_type_interface$272_members$item = (value: declaration_type_int
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -38102,9 +38330,9 @@ const declaration_type_interface$272_members$item = (value: declaration_type_int
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -38117,18 +38345,18 @@ const declaration_type_interface$272_members$item = (value: declaration_type_int
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -38370,9 +38598,9 @@ const declaration_type_interface_annotation$268_members$item = (
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -38382,9 +38610,9 @@ const declaration_type_interface_annotation$268_members$item = (
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -38397,18 +38625,18 @@ const declaration_type_interface_annotation$268_members$item = (
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -38572,9 +38800,9 @@ const declaration_type_interface_annotation_private$268_members$item = (
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -38584,9 +38812,9 @@ const declaration_type_interface_annotation_private$268_members$item = (
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -38599,18 +38827,18 @@ const declaration_type_interface_annotation_private$268_members$item = (
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -38646,60 +38874,61 @@ const declaration_type_interface_annotation_private$268_name = (
 			return unbuilt('declaration.type.interface.annotation.private.name', value);
 	}
 };
-type declaration_type_interface_annotation_protected$268_attributes$Item = _I7;
-const declaration_type_interface_annotation_protected$268_attributes = (
-	value: declaration_type_interface_annotation_protected$Slots['attributes']
+type declaration_type_interface_annotation_protected_internal$268_attributes$Item = _I7;
+const declaration_type_interface_annotation_protected_internal$268_attributes = (
+	value: declaration_type_interface_annotation_protected_internal$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.type.interface.annotation.protected.attributes', value);
+		return untexted('declaration.type.interface.annotation.protected.internal.attributes', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.type.interface.annotation.protected.attributes',
+			'declaration.type.interface.annotation.protected.internal.attributes',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [227, 228])) return value;
-		return unseated('declaration.type.interface.annotation.protected.attributes', value);
+		return unseated('declaration.type.interface.annotation.protected.internal.attributes', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.interface.annotation.protected.attributes', value);
+		return unbuilt('declaration.type.interface.annotation.protected.internal.attributes', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.type.interface.annotation.protected.attributes', value);
+			if (Array.isArray(value))
+				return unbuilt('declaration.type.interface.annotation.protected.internal.attributes', value);
 		case 'attribute':
 			if (value.path !== undefined && value.arguments === undefined) return attribute$227(value);
 			if (value.arguments !== undefined && value.path !== undefined) return attribute$228(value);
-			return unbuilt('declaration.type.interface.annotation.protected.attributes', value);
+			return unbuilt('declaration.type.interface.annotation.protected.internal.attributes', value);
 		default:
-			return unbuilt('declaration.type.interface.annotation.protected.attributes', value);
+			return unbuilt('declaration.type.interface.annotation.protected.internal.attributes', value);
 	}
 };
-type declaration_type_interface_annotation_protected$268_members$item$Item = _I23;
-const declaration_type_interface_annotation_protected$268_members$item = (
-	value: declaration_type_interface_annotation_protected$Slots['members']
+type declaration_type_interface_annotation_protected_internal$268_members$item$Item = _I23;
+const declaration_type_interface_annotation_protected_internal$268_members$item = (
+	value: declaration_type_interface_annotation_protected_internal$Slots['members']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
 				return 305;
 			default:
-				return untexted('declaration.type.interface.annotation.protected.members', value);
+				return untexted('declaration.type.interface.annotation.protected.internal.members', value);
 		}
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.type.interface.annotation.protected.members',
+			'declaration.type.interface.annotation.protected.internal.members',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [246, 250, 268, 270, 272, 275, 305])) return value;
-		return unseated('declaration.type.interface.annotation.protected.members', value);
+		return unseated('declaration.type.interface.annotation.protected.internal.members', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.interface.annotation.protected.members', value);
+		return unbuilt('declaration.type.interface.annotation.protected.internal.members', value);
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -38725,7 +38954,7 @@ const declaration_type_interface_annotation_protected$268_members$item = (
 				value.typeParameters === undefined
 			)
 				return declaration_member_method_signature$270(value);
-			return unbuilt('declaration.type.interface.annotation.protected.members', value);
+			return unbuilt('declaration.type.interface.annotation.protected.internal.members', value);
 		case 'abstract':
 		case 'declaration.member.method.signature.abstract':
 			if (
@@ -38741,7 +38970,7 @@ const declaration_type_interface_annotation_protected$268_members$item = (
 				value.typeParameters === undefined
 			)
 				return declaration_member_method_signature_abstract$270(value);
-			return unbuilt('declaration.type.interface.annotation.protected.members', value);
+			return unbuilt('declaration.type.interface.annotation.protected.internal.members', value);
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			if (
@@ -38757,7 +38986,7 @@ const declaration_type_interface_annotation_protected$268_members$item = (
 				value.typeParameters === undefined
 			)
 				return declaration_member_method_signature_abstract_public$270(value);
-			return unbuilt('declaration.type.interface.annotation.protected.members', value);
+			return unbuilt('declaration.type.interface.annotation.protected.internal.members', value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			if (
@@ -38773,16 +39002,16 @@ const declaration_type_interface_annotation_protected$268_members$item = (
 				value.typeParameters === undefined
 			)
 				return declaration_member_method_signature_public$270(value);
-			return unbuilt('declaration.type.interface.annotation.protected.members', value);
+			return unbuilt('declaration.type.interface.annotation.protected.internal.members', value);
 		case 'class':
 		case 'declaration.type.class':
 			return declaration_type_class$250(value);
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -38792,9 +39021,9 @@ const declaration_type_interface_annotation_protected$268_members$item = (
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -38807,28 +39036,28 @@ const declaration_type_interface_annotation_protected$268_members$item = (
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
 		default:
-			return unbuilt('declaration.type.interface.annotation.protected.members', value);
+			return unbuilt('declaration.type.interface.annotation.protected.internal.members', value);
 	}
 };
-type declaration_type_interface_annotation_protected$268_name$Item = _I0;
-const declaration_type_interface_annotation_protected$268_name = (
-	value: declaration_type_interface_annotation_protected$268_name$Item
+type declaration_type_interface_annotation_protected_internal$268_name$Item = _I0;
+const declaration_type_interface_annotation_protected_internal$268_name = (
+	value: declaration_type_interface_annotation_protected_internal$268_name$Item
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
@@ -38837,21 +39066,21 @@ const declaration_type_interface_annotation_protected$268_name = (
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.type.interface.annotation.protected.name',
+			'declaration.type.interface.annotation.protected.internal.name',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1])) return value;
-		return unseated('declaration.type.interface.annotation.protected.name', value);
+		return unseated('declaration.type.interface.annotation.protected.internal.name', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.interface.annotation.protected.name', value);
+		return unbuilt('declaration.type.interface.annotation.protected.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'AnnotationTypeDeclaration.name'));
 		default:
-			return unbuilt('declaration.type.interface.annotation.protected.name', value);
+			return unbuilt('declaration.type.interface.annotation.protected.internal.name', value);
 	}
 };
 type declaration_type_interface_annotation_public$268_attributes$Item = _I7;
@@ -38988,9 +39217,9 @@ const declaration_type_interface_annotation_public$268_members$item = (
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -39000,9 +39229,9 @@ const declaration_type_interface_annotation_public$268_members$item = (
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -39015,18 +39244,18 @@ const declaration_type_interface_annotation_public$268_members$item = (
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -39184,9 +39413,9 @@ const declaration_type_interface_private$272_members$item = (
 		case 'method.private':
 		case 'declaration.member.method.private':
 			return declaration_member_method_private$296(value);
-		case 'method.protected':
-		case 'declaration.member.method.protected':
-			return declaration_member_method_protected$296(value);
+		case 'method.protected.internal':
+		case 'declaration.member.method.protected.internal':
+			return declaration_member_method_protected_internal$296(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
 			return declaration_member_method_public$296(value);
@@ -39196,9 +39425,9 @@ const declaration_type_interface_private$272_members$item = (
 		case 'abstract':
 		case 'declaration.member.method.signature.abstract':
 			return declaration_member_method_signature_abstract$296(value);
-		case 'abstract.protected':
-		case 'declaration.member.method.signature.abstract.protected':
-			return declaration_member_method_signature_abstract_protected$296(value);
+		case 'abstract.protected.internal':
+		case 'declaration.member.method.signature.abstract.protected.internal':
+			return declaration_member_method_signature_abstract_protected_internal$296(value);
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$296(value);
@@ -39208,18 +39437,18 @@ const declaration_type_interface_private$272_members$item = (
 		case 'signature.extern.private':
 		case 'declaration.member.method.signature.extern.private':
 			return declaration_member_method_signature_extern_private$296(value);
-		case 'signature.extern.protected':
-		case 'declaration.member.method.signature.extern.protected':
-			return declaration_member_method_signature_extern_protected$296(value);
+		case 'signature.extern.protected.internal':
+		case 'declaration.member.method.signature.extern.protected.internal':
+			return declaration_member_method_signature_extern_protected_internal$296(value);
 		case 'signature.extern.public':
 		case 'declaration.member.method.signature.extern.public':
 			return declaration_member_method_signature_extern_public$296(value);
 		case 'signature.private':
 		case 'declaration.member.method.signature.private':
 			return declaration_member_method_signature_private$296(value);
-		case 'signature.protected':
-		case 'declaration.member.method.signature.protected':
-			return declaration_member_method_signature_protected$296(value);
+		case 'signature.protected.internal':
+		case 'declaration.member.method.signature.protected.internal':
+			return declaration_member_method_signature_protected_internal$296(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$296(value);
@@ -39232,18 +39461,18 @@ const declaration_type_interface_private$272_members$item = (
 		case 'static.extern.private':
 		case 'declaration.member.method.signature.static.extern.private':
 			return declaration_member_method_signature_static_extern_private$296(value);
-		case 'static.extern.protected':
-		case 'declaration.member.method.signature.static.extern.protected':
-			return declaration_member_method_signature_static_extern_protected$296(value);
+		case 'static.extern.protected.internal':
+		case 'declaration.member.method.signature.static.extern.protected.internal':
+			return declaration_member_method_signature_static_extern_protected_internal$296(value);
 		case 'static.extern.public':
 		case 'declaration.member.method.signature.static.extern.public':
 			return declaration_member_method_signature_static_extern_public$296(value);
 		case 'signature.static.private':
 		case 'declaration.member.method.signature.static.private':
 			return declaration_member_method_signature_static_private$296(value);
-		case 'signature.static.protected':
-		case 'declaration.member.method.signature.static.protected':
-			return declaration_member_method_signature_static_protected$296(value);
+		case 'signature.static.protected.internal':
+		case 'declaration.member.method.signature.static.protected.internal':
+			return declaration_member_method_signature_static_protected_internal$296(value);
 		case 'signature.static.public':
 		case 'declaration.member.method.signature.static.public':
 			return declaration_member_method_signature_static_public$296(value);
@@ -39253,9 +39482,9 @@ const declaration_type_interface_private$272_members$item = (
 		case 'method.static.private':
 		case 'declaration.member.method.static.private':
 			return declaration_member_method_static_private$296(value);
-		case 'method.static.protected':
-		case 'declaration.member.method.static.protected':
-			return declaration_member_method_static_protected$296(value);
+		case 'method.static.protected.internal':
+		case 'declaration.member.method.static.protected.internal':
+			return declaration_member_method_static_protected_internal$296(value);
 		case 'method.static.public':
 		case 'declaration.member.method.static.public':
 			return declaration_member_method_static_public$296(value);
@@ -39265,9 +39494,9 @@ const declaration_type_interface_private$272_members$item = (
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -39277,9 +39506,9 @@ const declaration_type_interface_private$272_members$item = (
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -39289,9 +39518,9 @@ const declaration_type_interface_private$272_members$item = (
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -39304,18 +39533,18 @@ const declaration_type_interface_private$272_members$item = (
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -39433,39 +39662,39 @@ const declaration_type_interface_private$272_typeParameters$item = (
 			return unbuilt('declaration.type.interface.private.typeParameters', value);
 	}
 };
-type declaration_type_interface_protected$272_attributes$Item = _I7;
-const declaration_type_interface_protected$272_attributes = (
-	value: declaration_type_interface_protected$Slots['attributes']
+type declaration_type_interface_protected_internal$272_attributes$Item = _I7;
+const declaration_type_interface_protected_internal$272_attributes = (
+	value: declaration_type_interface_protected_internal$Slots['attributes']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.type.interface.protected.attributes', value);
+		return untexted('declaration.type.interface.protected.internal.attributes', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.type.interface.protected.attributes',
+			'declaration.type.interface.protected.internal.attributes',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [227, 228])) return value;
-		return unseated('declaration.type.interface.protected.attributes', value);
+		return unseated('declaration.type.interface.protected.internal.attributes', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.interface.protected.attributes', value);
+		return unbuilt('declaration.type.interface.protected.internal.attributes', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.type.interface.protected.attributes', value);
+			if (Array.isArray(value)) return unbuilt('declaration.type.interface.protected.internal.attributes', value);
 		case 'attribute':
 			if (value.path !== undefined && value.arguments === undefined) return attribute$227(value);
 			if (value.arguments !== undefined && value.path !== undefined) return attribute$228(value);
-			return unbuilt('declaration.type.interface.protected.attributes', value);
+			return unbuilt('declaration.type.interface.protected.internal.attributes', value);
 		default:
-			return unbuilt('declaration.type.interface.protected.attributes', value);
+			return unbuilt('declaration.type.interface.protected.internal.attributes', value);
 	}
 };
-type declaration_type_interface_protected$272_extends$item$Item = _I15;
-const declaration_type_interface_protected$272_extends$item = (
-	value: declaration_type_interface_protected$Slots['extends']
+type declaration_type_interface_protected_internal$272_extends$item$Item = _I15;
+const declaration_type_interface_protected_internal$272_extends$item = (
+	value: declaration_type_interface_protected_internal$Slots['extends']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -39493,17 +39722,17 @@ const declaration_type_interface_protected$272_extends$item = (
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.type.interface.protected.extends',
+			'declaration.type.interface.protected.internal.extends',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
-		return unseated('declaration.type.interface.protected.extends', value);
+		return unseated('declaration.type.interface.protected.internal.extends', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.interface.protected.extends', value);
+		return unbuilt('declaration.type.interface.protected.internal.extends', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypeList.types'));
@@ -39520,33 +39749,33 @@ const declaration_type_interface_protected$272_extends$item = (
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$284(value);
 		default:
-			return unbuilt('declaration.type.interface.protected.extends', value);
+			return unbuilt('declaration.type.interface.protected.internal.extends', value);
 	}
 };
-type declaration_type_interface_protected$272_members$item$Item = _I22;
-const declaration_type_interface_protected$272_members$item = (
-	value: declaration_type_interface_protected$Slots['members']
+type declaration_type_interface_protected_internal$272_members$item$Item = _I22;
+const declaration_type_interface_protected_internal$272_members$item = (
+	value: declaration_type_interface_protected_internal$Slots['members']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
 				return 305;
 			default:
-				return untexted('declaration.type.interface.protected.members', value);
+				return untexted('declaration.type.interface.protected.internal.members', value);
 		}
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.type.interface.protected.members',
+			'declaration.type.interface.protected.internal.members',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [246, 250, 267, 268, 272, 275, 296, 305])) return value;
-		return unseated('declaration.type.interface.protected.members', value);
+		return unseated('declaration.type.interface.protected.internal.members', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.interface.protected.members', value);
+		return unbuilt('declaration.type.interface.protected.internal.members', value);
 	switch (value.$path) {
 		case 'constant':
 		case 'declaration.constant':
@@ -39563,9 +39792,9 @@ const declaration_type_interface_protected$272_members$item = (
 		case 'method.private':
 		case 'declaration.member.method.private':
 			return declaration_member_method_private$296(value);
-		case 'method.protected':
-		case 'declaration.member.method.protected':
-			return declaration_member_method_protected$296(value);
+		case 'method.protected.internal':
+		case 'declaration.member.method.protected.internal':
+			return declaration_member_method_protected_internal$296(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
 			return declaration_member_method_public$296(value);
@@ -39575,9 +39804,9 @@ const declaration_type_interface_protected$272_members$item = (
 		case 'abstract':
 		case 'declaration.member.method.signature.abstract':
 			return declaration_member_method_signature_abstract$296(value);
-		case 'abstract.protected':
-		case 'declaration.member.method.signature.abstract.protected':
-			return declaration_member_method_signature_abstract_protected$296(value);
+		case 'abstract.protected.internal':
+		case 'declaration.member.method.signature.abstract.protected.internal':
+			return declaration_member_method_signature_abstract_protected_internal$296(value);
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$296(value);
@@ -39587,18 +39816,18 @@ const declaration_type_interface_protected$272_members$item = (
 		case 'signature.extern.private':
 		case 'declaration.member.method.signature.extern.private':
 			return declaration_member_method_signature_extern_private$296(value);
-		case 'signature.extern.protected':
-		case 'declaration.member.method.signature.extern.protected':
-			return declaration_member_method_signature_extern_protected$296(value);
+		case 'signature.extern.protected.internal':
+		case 'declaration.member.method.signature.extern.protected.internal':
+			return declaration_member_method_signature_extern_protected_internal$296(value);
 		case 'signature.extern.public':
 		case 'declaration.member.method.signature.extern.public':
 			return declaration_member_method_signature_extern_public$296(value);
 		case 'signature.private':
 		case 'declaration.member.method.signature.private':
 			return declaration_member_method_signature_private$296(value);
-		case 'signature.protected':
-		case 'declaration.member.method.signature.protected':
-			return declaration_member_method_signature_protected$296(value);
+		case 'signature.protected.internal':
+		case 'declaration.member.method.signature.protected.internal':
+			return declaration_member_method_signature_protected_internal$296(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$296(value);
@@ -39611,18 +39840,18 @@ const declaration_type_interface_protected$272_members$item = (
 		case 'static.extern.private':
 		case 'declaration.member.method.signature.static.extern.private':
 			return declaration_member_method_signature_static_extern_private$296(value);
-		case 'static.extern.protected':
-		case 'declaration.member.method.signature.static.extern.protected':
-			return declaration_member_method_signature_static_extern_protected$296(value);
+		case 'static.extern.protected.internal':
+		case 'declaration.member.method.signature.static.extern.protected.internal':
+			return declaration_member_method_signature_static_extern_protected_internal$296(value);
 		case 'static.extern.public':
 		case 'declaration.member.method.signature.static.extern.public':
 			return declaration_member_method_signature_static_extern_public$296(value);
 		case 'signature.static.private':
 		case 'declaration.member.method.signature.static.private':
 			return declaration_member_method_signature_static_private$296(value);
-		case 'signature.static.protected':
-		case 'declaration.member.method.signature.static.protected':
-			return declaration_member_method_signature_static_protected$296(value);
+		case 'signature.static.protected.internal':
+		case 'declaration.member.method.signature.static.protected.internal':
+			return declaration_member_method_signature_static_protected_internal$296(value);
 		case 'signature.static.public':
 		case 'declaration.member.method.signature.static.public':
 			return declaration_member_method_signature_static_public$296(value);
@@ -39632,9 +39861,9 @@ const declaration_type_interface_protected$272_members$item = (
 		case 'method.static.private':
 		case 'declaration.member.method.static.private':
 			return declaration_member_method_static_private$296(value);
-		case 'method.static.protected':
-		case 'declaration.member.method.static.protected':
-			return declaration_member_method_static_protected$296(value);
+		case 'method.static.protected.internal':
+		case 'declaration.member.method.static.protected.internal':
+			return declaration_member_method_static_protected_internal$296(value);
 		case 'method.static.public':
 		case 'declaration.member.method.static.public':
 			return declaration_member_method_static_public$296(value);
@@ -39644,9 +39873,9 @@ const declaration_type_interface_protected$272_members$item = (
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -39656,9 +39885,9 @@ const declaration_type_interface_protected$272_members$item = (
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -39668,9 +39897,9 @@ const declaration_type_interface_protected$272_members$item = (
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -39683,50 +39912,56 @@ const declaration_type_interface_protected$272_members$item = (
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
 		default:
-			return unbuilt('declaration.type.interface.protected.members', value);
+			return unbuilt('declaration.type.interface.protected.internal.members', value);
 	}
 };
-type declaration_type_interface_protected$272_name$Item = _I0;
-const declaration_type_interface_protected$272_name = (value: declaration_type_interface_protected$272_name$Item) => {
+type declaration_type_interface_protected_internal$272_name$Item = _I0;
+const declaration_type_interface_protected_internal$272_name = (
+	value: declaration_type_interface_protected_internal$272_name$Item
+) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
 			return b.identifier(admittedWord(value, refusedWords0, 'InterfaceDeclaration.name'));
 		return b.identifier(admittedWord(value, refusedWords0, 'InterfaceDeclaration.name'));
 	}
 	if (typeof value === 'number') {
-		return unnumbered('declaration.type.interface.protected.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered(
+			'declaration.type.interface.protected.internal.name',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1])) return value;
-		return unseated('declaration.type.interface.protected.name', value);
+		return unseated('declaration.type.interface.protected.internal.name', value);
 	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.interface.protected.name', value);
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.interface.protected.internal.name', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'InterfaceDeclaration.name'));
 		default:
-			return unbuilt('declaration.type.interface.protected.name', value);
+			return unbuilt('declaration.type.interface.protected.internal.name', value);
 	}
 };
-type declaration_type_interface_protected$272_permitting$item$Item = _I15;
-const declaration_type_interface_protected$272_permitting$item = (
-	value: declaration_type_interface_protected$Slots['permitting']
+type declaration_type_interface_protected_internal$272_permitting$item$Item = _I15;
+const declaration_type_interface_protected_internal$272_permitting$item = (
+	value: declaration_type_interface_protected_internal$Slots['permitting']
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -39754,17 +39989,17 @@ const declaration_type_interface_protected$272_permitting$item = (
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.type.interface.protected.permitting',
+			'declaration.type.interface.protected.internal.permitting',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
-		return unseated('declaration.type.interface.protected.permitting', value);
+		return unseated('declaration.type.interface.protected.internal.permitting', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.interface.protected.permitting', value);
+		return unbuilt('declaration.type.interface.protected.internal.permitting', value);
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, refusedWords0, 'TypeList.types'));
@@ -39781,35 +40016,35 @@ const declaration_type_interface_protected$272_permitting$item = (
 		case 'type.expression.instantiation':
 			return type_expression_instantiation$284(value);
 		default:
-			return unbuilt('declaration.type.interface.protected.permitting', value);
+			return unbuilt('declaration.type.interface.protected.internal.permitting', value);
 	}
 };
-type declaration_type_interface_protected$272_typeParameters$item$Item = _I16;
-const declaration_type_interface_protected$272_typeParameters$item = (
-	value: declaration_type_interface_protected$Slots['typeParameters']
+type declaration_type_interface_protected_internal$272_typeParameters$item$Item = _I16;
+const declaration_type_interface_protected_internal$272_typeParameters$item = (
+	value: declaration_type_interface_protected_internal$Slots['typeParameters']
 ) => {
 	if (typeof value === 'string') {
-		return untexted('declaration.type.interface.protected.typeParameters', value);
+		return untexted('declaration.type.interface.protected.internal.typeParameters', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered(
-			'declaration.type.interface.protected.typeParameters',
+			'declaration.type.interface.protected.internal.typeParameters',
 			Number.isSafeInteger(value) ? 'integer' : 'float'
 		);
 	}
 	if (isNode(value)) {
 		if (seated(value, [253])) return value;
-		return unseated('declaration.type.interface.protected.typeParameters', value);
+		return unseated('declaration.type.interface.protected.internal.typeParameters', value);
 	}
 	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.interface.protected.typeParameters', value);
+		return unbuilt('declaration.type.interface.protected.internal.typeParameters', value);
 	switch (value.$path) {
 		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.type.interface.protected.typeParameters', value);
+			if (Array.isArray(value)) return unbuilt('declaration.type.interface.protected.internal.typeParameters', value);
 		case 'declaration.type_parameter':
 			return declaration_type_parameter$253(value);
 		default:
-			return unbuilt('declaration.type.interface.protected.typeParameters', value);
+			return unbuilt('declaration.type.interface.protected.internal.typeParameters', value);
 	}
 };
 type declaration_type_interface_public$272_attributes$Item = _I7;
@@ -39934,9 +40169,9 @@ const declaration_type_interface_public$272_members$item = (
 		case 'method.private':
 		case 'declaration.member.method.private':
 			return declaration_member_method_private$296(value);
-		case 'method.protected':
-		case 'declaration.member.method.protected':
-			return declaration_member_method_protected$296(value);
+		case 'method.protected.internal':
+		case 'declaration.member.method.protected.internal':
+			return declaration_member_method_protected_internal$296(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
 			return declaration_member_method_public$296(value);
@@ -39946,9 +40181,9 @@ const declaration_type_interface_public$272_members$item = (
 		case 'abstract':
 		case 'declaration.member.method.signature.abstract':
 			return declaration_member_method_signature_abstract$296(value);
-		case 'abstract.protected':
-		case 'declaration.member.method.signature.abstract.protected':
-			return declaration_member_method_signature_abstract_protected$296(value);
+		case 'abstract.protected.internal':
+		case 'declaration.member.method.signature.abstract.protected.internal':
+			return declaration_member_method_signature_abstract_protected_internal$296(value);
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$296(value);
@@ -39958,18 +40193,18 @@ const declaration_type_interface_public$272_members$item = (
 		case 'signature.extern.private':
 		case 'declaration.member.method.signature.extern.private':
 			return declaration_member_method_signature_extern_private$296(value);
-		case 'signature.extern.protected':
-		case 'declaration.member.method.signature.extern.protected':
-			return declaration_member_method_signature_extern_protected$296(value);
+		case 'signature.extern.protected.internal':
+		case 'declaration.member.method.signature.extern.protected.internal':
+			return declaration_member_method_signature_extern_protected_internal$296(value);
 		case 'signature.extern.public':
 		case 'declaration.member.method.signature.extern.public':
 			return declaration_member_method_signature_extern_public$296(value);
 		case 'signature.private':
 		case 'declaration.member.method.signature.private':
 			return declaration_member_method_signature_private$296(value);
-		case 'signature.protected':
-		case 'declaration.member.method.signature.protected':
-			return declaration_member_method_signature_protected$296(value);
+		case 'signature.protected.internal':
+		case 'declaration.member.method.signature.protected.internal':
+			return declaration_member_method_signature_protected_internal$296(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$296(value);
@@ -39982,18 +40217,18 @@ const declaration_type_interface_public$272_members$item = (
 		case 'static.extern.private':
 		case 'declaration.member.method.signature.static.extern.private':
 			return declaration_member_method_signature_static_extern_private$296(value);
-		case 'static.extern.protected':
-		case 'declaration.member.method.signature.static.extern.protected':
-			return declaration_member_method_signature_static_extern_protected$296(value);
+		case 'static.extern.protected.internal':
+		case 'declaration.member.method.signature.static.extern.protected.internal':
+			return declaration_member_method_signature_static_extern_protected_internal$296(value);
 		case 'static.extern.public':
 		case 'declaration.member.method.signature.static.extern.public':
 			return declaration_member_method_signature_static_extern_public$296(value);
 		case 'signature.static.private':
 		case 'declaration.member.method.signature.static.private':
 			return declaration_member_method_signature_static_private$296(value);
-		case 'signature.static.protected':
-		case 'declaration.member.method.signature.static.protected':
-			return declaration_member_method_signature_static_protected$296(value);
+		case 'signature.static.protected.internal':
+		case 'declaration.member.method.signature.static.protected.internal':
+			return declaration_member_method_signature_static_protected_internal$296(value);
 		case 'signature.static.public':
 		case 'declaration.member.method.signature.static.public':
 			return declaration_member_method_signature_static_public$296(value);
@@ -40003,9 +40238,9 @@ const declaration_type_interface_public$272_members$item = (
 		case 'method.static.private':
 		case 'declaration.member.method.static.private':
 			return declaration_member_method_static_private$296(value);
-		case 'method.static.protected':
-		case 'declaration.member.method.static.protected':
-			return declaration_member_method_static_protected$296(value);
+		case 'method.static.protected.internal':
+		case 'declaration.member.method.static.protected.internal':
+			return declaration_member_method_static_protected_internal$296(value);
 		case 'method.static.public':
 		case 'declaration.member.method.static.public':
 			return declaration_member_method_static_public$296(value);
@@ -40015,9 +40250,9 @@ const declaration_type_interface_public$272_members$item = (
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -40027,9 +40262,9 @@ const declaration_type_interface_public$272_members$item = (
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -40039,9 +40274,9 @@ const declaration_type_interface_public$272_members$item = (
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -40054,18 +40289,18 @@ const declaration_type_interface_public$272_members$item = (
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -59070,18 +59305,18 @@ const expression_call_construct$183_members = (value: expression_call_construct$
 		case 'compact.private':
 		case 'declaration.member.constructor.compact.private':
 			return declaration_member_constructor_compact_private$297(value);
-		case 'compact.protected':
-		case 'declaration.member.constructor.compact.protected':
-			return declaration_member_constructor_compact_protected$297(value);
+		case 'compact.protected.internal':
+		case 'declaration.member.constructor.compact.protected.internal':
+			return declaration_member_constructor_compact_protected_internal$297(value);
 		case 'compact.public':
 		case 'declaration.member.constructor.compact.public':
 			return declaration_member_constructor_compact_public$297(value);
 		case 'constructor.private':
 		case 'declaration.member.constructor.private':
 			return declaration_member_constructor_private$261(value);
-		case 'constructor.protected':
-		case 'declaration.member.constructor.protected':
-			return declaration_member_constructor_protected$261(value);
+		case 'constructor.protected.internal':
+		case 'declaration.member.constructor.protected.internal':
+			return declaration_member_constructor_protected_internal$261(value);
 		case 'constructor.public':
 		case 'declaration.member.constructor.public':
 			return declaration_member_constructor_public$261(value);
@@ -59091,9 +59326,9 @@ const expression_call_construct$183_members = (value: expression_call_construct$
 		case 'field.private':
 		case 'declaration.member.field.private':
 			return declaration_member_field_private$266(value);
-		case 'field.protected':
-		case 'declaration.member.field.protected':
-			return declaration_member_field_protected$266(value);
+		case 'field.protected.internal':
+		case 'declaration.member.field.protected.internal':
+			return declaration_member_field_protected_internal$266(value);
 		case 'field.public':
 		case 'declaration.member.field.public':
 			return declaration_member_field_public$266(value);
@@ -59103,9 +59338,9 @@ const expression_call_construct$183_members = (value: expression_call_construct$
 		case 'method.private':
 		case 'declaration.member.method.private':
 			return declaration_member_method_private$296(value);
-		case 'method.protected':
-		case 'declaration.member.method.protected':
-			return declaration_member_method_protected$296(value);
+		case 'method.protected.internal':
+		case 'declaration.member.method.protected.internal':
+			return declaration_member_method_protected_internal$296(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
 			return declaration_member_method_public$296(value);
@@ -59115,9 +59350,9 @@ const expression_call_construct$183_members = (value: expression_call_construct$
 		case 'abstract':
 		case 'declaration.member.method.signature.abstract':
 			return declaration_member_method_signature_abstract$296(value);
-		case 'abstract.protected':
-		case 'declaration.member.method.signature.abstract.protected':
-			return declaration_member_method_signature_abstract_protected$296(value);
+		case 'abstract.protected.internal':
+		case 'declaration.member.method.signature.abstract.protected.internal':
+			return declaration_member_method_signature_abstract_protected_internal$296(value);
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$296(value);
@@ -59127,18 +59362,18 @@ const expression_call_construct$183_members = (value: expression_call_construct$
 		case 'signature.extern.private':
 		case 'declaration.member.method.signature.extern.private':
 			return declaration_member_method_signature_extern_private$296(value);
-		case 'signature.extern.protected':
-		case 'declaration.member.method.signature.extern.protected':
-			return declaration_member_method_signature_extern_protected$296(value);
+		case 'signature.extern.protected.internal':
+		case 'declaration.member.method.signature.extern.protected.internal':
+			return declaration_member_method_signature_extern_protected_internal$296(value);
 		case 'signature.extern.public':
 		case 'declaration.member.method.signature.extern.public':
 			return declaration_member_method_signature_extern_public$296(value);
 		case 'signature.private':
 		case 'declaration.member.method.signature.private':
 			return declaration_member_method_signature_private$296(value);
-		case 'signature.protected':
-		case 'declaration.member.method.signature.protected':
-			return declaration_member_method_signature_protected$296(value);
+		case 'signature.protected.internal':
+		case 'declaration.member.method.signature.protected.internal':
+			return declaration_member_method_signature_protected_internal$296(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$296(value);
@@ -59151,18 +59386,18 @@ const expression_call_construct$183_members = (value: expression_call_construct$
 		case 'static.extern.private':
 		case 'declaration.member.method.signature.static.extern.private':
 			return declaration_member_method_signature_static_extern_private$296(value);
-		case 'static.extern.protected':
-		case 'declaration.member.method.signature.static.extern.protected':
-			return declaration_member_method_signature_static_extern_protected$296(value);
+		case 'static.extern.protected.internal':
+		case 'declaration.member.method.signature.static.extern.protected.internal':
+			return declaration_member_method_signature_static_extern_protected_internal$296(value);
 		case 'static.extern.public':
 		case 'declaration.member.method.signature.static.extern.public':
 			return declaration_member_method_signature_static_extern_public$296(value);
 		case 'signature.static.private':
 		case 'declaration.member.method.signature.static.private':
 			return declaration_member_method_signature_static_private$296(value);
-		case 'signature.static.protected':
-		case 'declaration.member.method.signature.static.protected':
-			return declaration_member_method_signature_static_protected$296(value);
+		case 'signature.static.protected.internal':
+		case 'declaration.member.method.signature.static.protected.internal':
+			return declaration_member_method_signature_static_protected_internal$296(value);
 		case 'signature.static.public':
 		case 'declaration.member.method.signature.static.public':
 			return declaration_member_method_signature_static_public$296(value);
@@ -59172,9 +59407,9 @@ const expression_call_construct$183_members = (value: expression_call_construct$
 		case 'method.static.private':
 		case 'declaration.member.method.static.private':
 			return declaration_member_method_static_private$296(value);
-		case 'method.static.protected':
-		case 'declaration.member.method.static.protected':
-			return declaration_member_method_static_protected$296(value);
+		case 'method.static.protected.internal':
+		case 'declaration.member.method.static.protected.internal':
+			return declaration_member_method_static_protected_internal$296(value);
 		case 'method.static.public':
 		case 'declaration.member.method.static.public':
 			return declaration_member_method_static_public$296(value);
@@ -59187,9 +59422,9 @@ const expression_call_construct$183_members = (value: expression_call_construct$
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -59199,9 +59434,9 @@ const expression_call_construct$183_members = (value: expression_call_construct$
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -59211,9 +59446,9 @@ const expression_call_construct$183_members = (value: expression_call_construct$
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -59226,18 +59461,18 @@ const expression_call_construct$183_members = (value: expression_call_construct$
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -59695,18 +59930,18 @@ const expression_call_construct$332$182_members = (value: expression_call_constr
 		case 'compact.private':
 		case 'declaration.member.constructor.compact.private':
 			return declaration_member_constructor_compact_private$297(value);
-		case 'compact.protected':
-		case 'declaration.member.constructor.compact.protected':
-			return declaration_member_constructor_compact_protected$297(value);
+		case 'compact.protected.internal':
+		case 'declaration.member.constructor.compact.protected.internal':
+			return declaration_member_constructor_compact_protected_internal$297(value);
 		case 'compact.public':
 		case 'declaration.member.constructor.compact.public':
 			return declaration_member_constructor_compact_public$297(value);
 		case 'constructor.private':
 		case 'declaration.member.constructor.private':
 			return declaration_member_constructor_private$261(value);
-		case 'constructor.protected':
-		case 'declaration.member.constructor.protected':
-			return declaration_member_constructor_protected$261(value);
+		case 'constructor.protected.internal':
+		case 'declaration.member.constructor.protected.internal':
+			return declaration_member_constructor_protected_internal$261(value);
 		case 'constructor.public':
 		case 'declaration.member.constructor.public':
 			return declaration_member_constructor_public$261(value);
@@ -59716,9 +59951,9 @@ const expression_call_construct$332$182_members = (value: expression_call_constr
 		case 'field.private':
 		case 'declaration.member.field.private':
 			return declaration_member_field_private$266(value);
-		case 'field.protected':
-		case 'declaration.member.field.protected':
-			return declaration_member_field_protected$266(value);
+		case 'field.protected.internal':
+		case 'declaration.member.field.protected.internal':
+			return declaration_member_field_protected_internal$266(value);
 		case 'field.public':
 		case 'declaration.member.field.public':
 			return declaration_member_field_public$266(value);
@@ -59728,9 +59963,9 @@ const expression_call_construct$332$182_members = (value: expression_call_constr
 		case 'method.private':
 		case 'declaration.member.method.private':
 			return declaration_member_method_private$296(value);
-		case 'method.protected':
-		case 'declaration.member.method.protected':
-			return declaration_member_method_protected$296(value);
+		case 'method.protected.internal':
+		case 'declaration.member.method.protected.internal':
+			return declaration_member_method_protected_internal$296(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
 			return declaration_member_method_public$296(value);
@@ -59740,9 +59975,9 @@ const expression_call_construct$332$182_members = (value: expression_call_constr
 		case 'abstract':
 		case 'declaration.member.method.signature.abstract':
 			return declaration_member_method_signature_abstract$296(value);
-		case 'abstract.protected':
-		case 'declaration.member.method.signature.abstract.protected':
-			return declaration_member_method_signature_abstract_protected$296(value);
+		case 'abstract.protected.internal':
+		case 'declaration.member.method.signature.abstract.protected.internal':
+			return declaration_member_method_signature_abstract_protected_internal$296(value);
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$296(value);
@@ -59752,18 +59987,18 @@ const expression_call_construct$332$182_members = (value: expression_call_constr
 		case 'signature.extern.private':
 		case 'declaration.member.method.signature.extern.private':
 			return declaration_member_method_signature_extern_private$296(value);
-		case 'signature.extern.protected':
-		case 'declaration.member.method.signature.extern.protected':
-			return declaration_member_method_signature_extern_protected$296(value);
+		case 'signature.extern.protected.internal':
+		case 'declaration.member.method.signature.extern.protected.internal':
+			return declaration_member_method_signature_extern_protected_internal$296(value);
 		case 'signature.extern.public':
 		case 'declaration.member.method.signature.extern.public':
 			return declaration_member_method_signature_extern_public$296(value);
 		case 'signature.private':
 		case 'declaration.member.method.signature.private':
 			return declaration_member_method_signature_private$296(value);
-		case 'signature.protected':
-		case 'declaration.member.method.signature.protected':
-			return declaration_member_method_signature_protected$296(value);
+		case 'signature.protected.internal':
+		case 'declaration.member.method.signature.protected.internal':
+			return declaration_member_method_signature_protected_internal$296(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$296(value);
@@ -59776,18 +60011,18 @@ const expression_call_construct$332$182_members = (value: expression_call_constr
 		case 'static.extern.private':
 		case 'declaration.member.method.signature.static.extern.private':
 			return declaration_member_method_signature_static_extern_private$296(value);
-		case 'static.extern.protected':
-		case 'declaration.member.method.signature.static.extern.protected':
-			return declaration_member_method_signature_static_extern_protected$296(value);
+		case 'static.extern.protected.internal':
+		case 'declaration.member.method.signature.static.extern.protected.internal':
+			return declaration_member_method_signature_static_extern_protected_internal$296(value);
 		case 'static.extern.public':
 		case 'declaration.member.method.signature.static.extern.public':
 			return declaration_member_method_signature_static_extern_public$296(value);
 		case 'signature.static.private':
 		case 'declaration.member.method.signature.static.private':
 			return declaration_member_method_signature_static_private$296(value);
-		case 'signature.static.protected':
-		case 'declaration.member.method.signature.static.protected':
-			return declaration_member_method_signature_static_protected$296(value);
+		case 'signature.static.protected.internal':
+		case 'declaration.member.method.signature.static.protected.internal':
+			return declaration_member_method_signature_static_protected_internal$296(value);
 		case 'signature.static.public':
 		case 'declaration.member.method.signature.static.public':
 			return declaration_member_method_signature_static_public$296(value);
@@ -59797,9 +60032,9 @@ const expression_call_construct$332$182_members = (value: expression_call_constr
 		case 'method.static.private':
 		case 'declaration.member.method.static.private':
 			return declaration_member_method_static_private$296(value);
-		case 'method.static.protected':
-		case 'declaration.member.method.static.protected':
-			return declaration_member_method_static_protected$296(value);
+		case 'method.static.protected.internal':
+		case 'declaration.member.method.static.protected.internal':
+			return declaration_member_method_static_protected_internal$296(value);
 		case 'method.static.public':
 		case 'declaration.member.method.static.public':
 			return declaration_member_method_static_public$296(value);
@@ -59812,9 +60047,9 @@ const expression_call_construct$332$182_members = (value: expression_call_constr
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -59824,9 +60059,9 @@ const expression_call_construct$332$182_members = (value: expression_call_constr
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -59836,9 +60071,9 @@ const expression_call_construct$332$182_members = (value: expression_call_constr
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -59851,18 +60086,18 @@ const expression_call_construct$332$182_members = (value: expression_call_constr
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -64877,9 +65112,9 @@ const expression_lambda$172_statements = (value: expression_lambda$Slots['statem
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -64889,9 +65124,9 @@ const expression_lambda$172_statements = (value: expression_lambda$Slots['statem
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -64901,9 +65136,9 @@ const expression_lambda$172_statements = (value: expression_lambda$Slots['statem
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -64916,18 +65151,18 @@ const expression_lambda$172_statements = (value: expression_lambda$Slots['statem
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -69166,9 +69401,9 @@ const file$156_statements = (value: file$Slots['statements']) => {
 		case 'method.private':
 		case 'declaration.member.method.private':
 			return declaration_member_method_private$296(value);
-		case 'method.protected':
-		case 'declaration.member.method.protected':
-			return declaration_member_method_protected$296(value);
+		case 'method.protected.internal':
+		case 'declaration.member.method.protected.internal':
+			return declaration_member_method_protected_internal$296(value);
 		case 'method.public':
 		case 'declaration.member.method.public':
 			return declaration_member_method_public$296(value);
@@ -69178,9 +69413,9 @@ const file$156_statements = (value: file$Slots['statements']) => {
 		case 'abstract':
 		case 'declaration.member.method.signature.abstract':
 			return declaration_member_method_signature_abstract$296(value);
-		case 'abstract.protected':
-		case 'declaration.member.method.signature.abstract.protected':
-			return declaration_member_method_signature_abstract_protected$296(value);
+		case 'abstract.protected.internal':
+		case 'declaration.member.method.signature.abstract.protected.internal':
+			return declaration_member_method_signature_abstract_protected_internal$296(value);
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$296(value);
@@ -69190,18 +69425,18 @@ const file$156_statements = (value: file$Slots['statements']) => {
 		case 'signature.extern.private':
 		case 'declaration.member.method.signature.extern.private':
 			return declaration_member_method_signature_extern_private$296(value);
-		case 'signature.extern.protected':
-		case 'declaration.member.method.signature.extern.protected':
-			return declaration_member_method_signature_extern_protected$296(value);
+		case 'signature.extern.protected.internal':
+		case 'declaration.member.method.signature.extern.protected.internal':
+			return declaration_member_method_signature_extern_protected_internal$296(value);
 		case 'signature.extern.public':
 		case 'declaration.member.method.signature.extern.public':
 			return declaration_member_method_signature_extern_public$296(value);
 		case 'signature.private':
 		case 'declaration.member.method.signature.private':
 			return declaration_member_method_signature_private$296(value);
-		case 'signature.protected':
-		case 'declaration.member.method.signature.protected':
-			return declaration_member_method_signature_protected$296(value);
+		case 'signature.protected.internal':
+		case 'declaration.member.method.signature.protected.internal':
+			return declaration_member_method_signature_protected_internal$296(value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$296(value);
@@ -69214,18 +69449,18 @@ const file$156_statements = (value: file$Slots['statements']) => {
 		case 'static.extern.private':
 		case 'declaration.member.method.signature.static.extern.private':
 			return declaration_member_method_signature_static_extern_private$296(value);
-		case 'static.extern.protected':
-		case 'declaration.member.method.signature.static.extern.protected':
-			return declaration_member_method_signature_static_extern_protected$296(value);
+		case 'static.extern.protected.internal':
+		case 'declaration.member.method.signature.static.extern.protected.internal':
+			return declaration_member_method_signature_static_extern_protected_internal$296(value);
 		case 'static.extern.public':
 		case 'declaration.member.method.signature.static.extern.public':
 			return declaration_member_method_signature_static_extern_public$296(value);
 		case 'signature.static.private':
 		case 'declaration.member.method.signature.static.private':
 			return declaration_member_method_signature_static_private$296(value);
-		case 'signature.static.protected':
-		case 'declaration.member.method.signature.static.protected':
-			return declaration_member_method_signature_static_protected$296(value);
+		case 'signature.static.protected.internal':
+		case 'declaration.member.method.signature.static.protected.internal':
+			return declaration_member_method_signature_static_protected_internal$296(value);
 		case 'signature.static.public':
 		case 'declaration.member.method.signature.static.public':
 			return declaration_member_method_signature_static_public$296(value);
@@ -69235,9 +69470,9 @@ const file$156_statements = (value: file$Slots['statements']) => {
 		case 'method.static.private':
 		case 'declaration.member.method.static.private':
 			return declaration_member_method_static_private$296(value);
-		case 'method.static.protected':
-		case 'declaration.member.method.static.protected':
-			return declaration_member_method_static_protected$296(value);
+		case 'method.static.protected.internal':
+		case 'declaration.member.method.static.protected.internal':
+			return declaration_member_method_static_protected_internal$296(value);
 		case 'method.static.public':
 		case 'declaration.member.method.static.public':
 			return declaration_member_method_static_public$296(value);
@@ -69249,9 +69484,9 @@ const file$156_statements = (value: file$Slots['statements']) => {
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -69261,9 +69496,9 @@ const file$156_statements = (value: file$Slots['statements']) => {
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -69273,9 +69508,9 @@ const file$156_statements = (value: file$Slots['statements']) => {
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -69288,18 +69523,18 @@ const file$156_statements = (value: file$Slots['statements']) => {
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -70792,9 +71027,9 @@ const statement_block$203_statements = (value: statement_block$Slots['statements
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -70804,9 +71039,9 @@ const statement_block$203_statements = (value: statement_block$Slots['statements
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -70816,9 +71051,9 @@ const statement_block$203_statements = (value: statement_block$Slots['statements
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -70831,18 +71066,18 @@ const statement_block$203_statements = (value: statement_block$Slots['statements
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -71366,9 +71601,9 @@ const statement_if$222_alternative$1 = (value: statement_if$Slots['alternative']
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -71378,9 +71613,9 @@ const statement_if$222_alternative$1 = (value: statement_if$Slots['alternative']
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -71390,9 +71625,9 @@ const statement_if$222_alternative$1 = (value: statement_if$Slots['alternative']
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -71405,18 +71640,18 @@ const statement_if$222_alternative$1 = (value: statement_if$Slots['alternative']
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -71645,9 +71880,9 @@ const statement_if$222_statements = (value: statement_if$Slots['statements']) =>
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -71657,9 +71892,9 @@ const statement_if$222_statements = (value: statement_if$Slots['statements']) =>
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -71669,9 +71904,9 @@ const statement_if$222_statements = (value: statement_if$Slots['statements']) =>
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -71684,18 +71919,18 @@ const statement_if$222_statements = (value: statement_if$Slots['statements']) =>
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -71939,9 +72174,9 @@ const statement_labeled$205_body = (value: statement_labeled$Slots['body']) => {
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -71951,9 +72186,9 @@ const statement_labeled$205_body = (value: statement_labeled$Slots['body']) => {
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -71963,9 +72198,9 @@ const statement_labeled$205_body = (value: statement_labeled$Slots['body']) => {
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -71978,18 +72213,18 @@ const statement_labeled$205_body = (value: statement_labeled$Slots['body']) => {
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -72200,9 +72435,9 @@ const statement_lock$212_statements = (value: statement_lock$Slots['statements']
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -72212,9 +72447,9 @@ const statement_lock$212_statements = (value: statement_lock$Slots['statements']
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -72224,9 +72459,9 @@ const statement_lock$212_statements = (value: statement_lock$Slots['statements']
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -72239,18 +72474,18 @@ const statement_lock$212_statements = (value: statement_lock$Slots['statements']
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -73173,9 +73408,9 @@ const statement_loop_counted$224$1_statements = (value: statement_loop_counted$S
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -73185,9 +73420,9 @@ const statement_loop_counted$224$1_statements = (value: statement_loop_counted$S
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -73197,9 +73432,9 @@ const statement_loop_counted$224$1_statements = (value: statement_loop_counted$S
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -73212,18 +73447,18 @@ const statement_loop_counted$224$1_statements = (value: statement_loop_counted$S
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -73863,9 +74098,9 @@ const statement_loop_counted$224_statements = (value: statement_loop_counted$Slo
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -73875,9 +74110,9 @@ const statement_loop_counted$224_statements = (value: statement_loop_counted$Slo
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -73887,9 +74122,9 @@ const statement_loop_counted$224_statements = (value: statement_loop_counted$Slo
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -73902,18 +74137,18 @@ const statement_loop_counted$224_statements = (value: statement_loop_counted$Slo
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -74124,9 +74359,9 @@ const statement_loop_do_while$207_statements = (value: statement_loop_do_while$S
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -74136,9 +74371,9 @@ const statement_loop_do_while$207_statements = (value: statement_loop_do_while$S
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -74148,9 +74383,9 @@ const statement_loop_do_while$207_statements = (value: statement_loop_do_while$S
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -74163,18 +74398,18 @@ const statement_loop_do_while$207_statements = (value: statement_loop_do_while$S
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -74654,9 +74889,9 @@ const statement_loop_for_each$225_statements = (value: statement_loop_for_each$S
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -74666,9 +74901,9 @@ const statement_loop_for_each$225_statements = (value: statement_loop_for_each$S
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -74678,9 +74913,9 @@ const statement_loop_for_each$225_statements = (value: statement_loop_for_each$S
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -74693,18 +74928,18 @@ const statement_loop_for_each$225_statements = (value: statement_loop_for_each$S
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -74939,9 +75174,9 @@ const statement_loop_while$223_statements = (value: statement_loop_while$Slots['
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -74951,9 +75186,9 @@ const statement_loop_while$223_statements = (value: statement_loop_while$Slots['
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -74963,9 +75198,9 @@ const statement_loop_while$223_statements = (value: statement_loop_while$Slots['
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -74978,18 +75213,18 @@ const statement_loop_while$223_statements = (value: statement_loop_while$Slots['
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -75178,9 +75413,9 @@ const statement_resource$219_finalizer = (value: statement_resource$Slots['final
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -75190,9 +75425,9 @@ const statement_resource$219_finalizer = (value: statement_resource$Slots['final
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -75202,9 +75437,9 @@ const statement_resource$219_finalizer = (value: statement_resource$Slots['final
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -75217,18 +75452,18 @@ const statement_resource$219_finalizer = (value: statement_resource$Slots['final
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -75478,9 +75713,9 @@ const statement_resource$219_statements = (value: statement_resource$Slots['stat
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -75490,9 +75725,9 @@ const statement_resource$219_statements = (value: statement_resource$Slots['stat
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -75502,9 +75737,9 @@ const statement_resource$219_statements = (value: statement_resource$Slots['stat
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -75517,18 +75752,18 @@ const statement_resource$219_statements = (value: statement_resource$Slots['stat
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -76636,9 +76871,9 @@ const statement_try$336_statements = (value: statement_try$Slots['statements']) 
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -76648,9 +76883,9 @@ const statement_try$336_statements = (value: statement_try$Slots['statements']) 
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -76660,9 +76895,9 @@ const statement_try$336_statements = (value: statement_try$Slots['statements']) 
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -76675,18 +76910,18 @@ const statement_try$336_statements = (value: statement_try$Slots['statements']) 
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -76875,9 +77110,9 @@ const statement_try$337_finalizer = (value: statement_try$Slots['finalizer']) =>
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -76887,9 +77122,9 @@ const statement_try$337_finalizer = (value: statement_try$Slots['finalizer']) =>
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -76899,9 +77134,9 @@ const statement_try$337_finalizer = (value: statement_try$Slots['finalizer']) =>
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -76914,18 +77149,18 @@ const statement_try$337_finalizer = (value: statement_try$Slots['finalizer']) =>
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -77136,9 +77371,9 @@ const statement_try$337_statements = (value: statement_try$Slots['statements']) 
 		case 'class.private':
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(value);
-		case 'class.protected':
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(value);
+		case 'class.protected.internal':
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(value);
 		case 'class.public':
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(value);
@@ -77148,9 +77383,9 @@ const statement_try$337_statements = (value: statement_try$Slots['statements']) 
 		case 'record.private':
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(value);
-		case 'record.protected':
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(value);
+		case 'record.protected.internal':
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(value);
 		case 'record.public':
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(value);
@@ -77160,9 +77395,9 @@ const statement_try$337_statements = (value: statement_try$Slots['statements']) 
 		case 'enum.private':
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(value);
-		case 'enum.protected':
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(value);
+		case 'enum.protected.internal':
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(value);
 		case 'enum.public':
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(value);
@@ -77175,18 +77410,18 @@ const statement_try$337_statements = (value: statement_try$Slots['statements']) 
 		case 'annotation.private':
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(value);
-		case 'annotation.protected':
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(value);
+		case 'annotation.protected.internal':
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(value);
 		case 'annotation.public':
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(value);
 		case 'interface.private':
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(value);
-		case 'interface.protected':
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(value);
+		case 'interface.protected.internal':
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(value);
 		case 'interface.public':
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(value);
@@ -79165,14 +79400,19 @@ const declaration_member_constructor_compact_private$297 = (
 		)
 	});
 };
-const declaration_member_constructor_compact_protected$297 = (
+const declaration_member_constructor_compact_protected_internal$297 = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.member.constructor.compact.protected', 'compact.protected'>,
-		declaration_member_constructor_compact_protected$Slots
+		PathInput<JavaMap, 'declaration.member.constructor.compact.protected.internal', 'compact.protected.internal'>,
+		declaration_member_constructor_compact_protected_internal$Slots
 	>
 ): ReturnType<typeof b.compactConstructorDeclaration> => {
-	refuseUnheld('declaration.member.constructor.compact.protected', input, ['attributes', 'name', 'statements']);
-	if (input.attributes === undefined) return missing('declaration.member.constructor.compact.protected.attributes');
+	refuseUnheld('declaration.member.constructor.compact.protected.internal', input, [
+		'attributes',
+		'name',
+		'statements'
+	]);
+	if (input.attributes === undefined)
+		return missing('declaration.member.constructor.compact.protected.internal.attributes');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	const attributes$first = (input.attributes ?? [])[0];
@@ -79180,29 +79420,29 @@ const declaration_member_constructor_compact_protected$297 = (
 	return b.compactConstructorDeclaration({
 		name:
 			input.name === undefined
-				? missing('declaration.member.constructor.compact.protected.name')
-				: declaration_member_constructor_compact_protected$297_name(input.name),
+				? missing('declaration.member.constructor.compact.protected.internal.name')
+				: declaration_member_constructor_compact_protected_internal$297_name(input.name),
 		body: holdsNone(
-			'declaration.member.constructor.compact.protected.statements',
+			'declaration.member.constructor.compact.protected.internal.statements',
 			statements$first,
 			input.statements ?? []
 		)
 			? b.block()
 			: b.block(
-					declaration_member_constructor_compact_protected$297_statements(statements$first),
-					...statements$rest.map(declaration_member_constructor_compact_protected$297_statements)
+					declaration_member_constructor_compact_protected_internal$297_statements(statements$first),
+					...statements$rest.map(declaration_member_constructor_compact_protected_internal$297_statements)
 				),
 		modifiers: b.modifiers(
 			...atLeast('elements', 1, [
 				...(holdsNone(
-					'declaration.member.constructor.compact.protected.attributes',
+					'declaration.member.constructor.compact.protected.internal.attributes',
 					attributes$first,
 					input.attributes ?? []
 				)
 					? []
 					: [
-							declaration_member_constructor_compact_protected$297_attributes(attributes$first),
-							...attributes$rest.map(declaration_member_constructor_compact_protected$297_attributes)
+							declaration_member_constructor_compact_protected_internal$297_attributes(attributes$first),
+							...attributes$rest.map(declaration_member_constructor_compact_protected_internal$297_attributes)
 						]),
 				123
 			])
@@ -79390,13 +79630,13 @@ const declaration_member_constructor_private$261 = (
 		});
 	throw noFormBuildsError('java', 'declaration.member.constructor.private', input, []);
 };
-const declaration_member_constructor_protected$261 = (
+const declaration_member_constructor_protected_internal$261 = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.member.constructor.protected', 'constructor.protected'>,
-		declaration_member_constructor_protected$Slots
+		PathInput<JavaMap, 'declaration.member.constructor.protected.internal', 'constructor.protected.internal'>,
+		declaration_member_constructor_protected_internal$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
-	refuseUnheld('declaration.member.constructor.protected', input, [
+	refuseUnheld('declaration.member.constructor.protected.internal', input, [
 		'attributes',
 		'name',
 		'parameters',
@@ -79405,9 +79645,9 @@ const declaration_member_constructor_protected$261 = (
 		'thrown',
 		'typeParameters'
 	]);
-	if (input.attributes === undefined) return missing('declaration.member.constructor.protected.attributes');
-	if (input.parameters === undefined) return missing('declaration.member.constructor.protected.parameters');
-	if (input.statements === undefined) return missing('declaration.member.constructor.protected.statements');
+	if (input.attributes === undefined) return missing('declaration.member.constructor.protected.internal.attributes');
+	if (input.parameters === undefined) return missing('declaration.member.constructor.protected.internal.parameters');
+	if (input.statements === undefined) return missing('declaration.member.constructor.protected.internal.statements');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const thrown$first = (input.thrown ?? [])[0];
@@ -79421,46 +79661,58 @@ const declaration_member_constructor_protected$261 = (
 	if (input.receiver === undefined)
 		return b.constructorDeclaration({
 			typeParameters: holdsNone(
-				'declaration.member.constructor.protected.typeParameters',
+				'declaration.member.constructor.protected.internal.typeParameters',
 				typeParameters$first,
 				input.typeParameters ?? []
 			)
 				? undefined
 				: b.typeParameters(
-						declaration_member_constructor_protected$261_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_member_constructor_protected$261_typeParameters$item)
+						declaration_member_constructor_protected_internal$261_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_member_constructor_protected_internal$261_typeParameters$item)
 					),
 			name:
 				input.name === undefined
-					? missing('declaration.member.constructor.protected.name')
-					: declaration_member_constructor_protected$261_name(input.name),
-			thrown: holdsNone('declaration.member.constructor.protected.thrown', thrown$first, input.thrown ?? [])
+					? missing('declaration.member.constructor.protected.internal.name')
+					: declaration_member_constructor_protected_internal$261_name(input.name),
+			thrown: holdsNone('declaration.member.constructor.protected.internal.thrown', thrown$first, input.thrown ?? [])
 				? undefined
 				: b.throws(
-						declaration_member_constructor_protected$261_thrown$item(thrown$first),
-						...thrown$rest.map(declaration_member_constructor_protected$261_thrown$item)
+						declaration_member_constructor_protected_internal$261_thrown$item(thrown$first),
+						...thrown$rest.map(declaration_member_constructor_protected_internal$261_thrown$item)
 					),
-			body: holdsNone('declaration.member.constructor.protected.statements', statements$first, input.statements ?? [])
+			body: holdsNone(
+				'declaration.member.constructor.protected.internal.statements',
+				statements$first,
+				input.statements ?? []
+			)
 				? b.constructorBody()
 				: b.constructorBody(
-						declaration_member_constructor_protected$261_statements$item(statements$first),
-						...statements$rest.map(declaration_member_constructor_protected$261_statements$item)
+						declaration_member_constructor_protected_internal$261_statements$item(statements$first),
+						...statements$rest.map(declaration_member_constructor_protected_internal$261_statements$item)
 					),
 			parameters: b.formalParameters(
-				holdsNone('declaration.member.constructor.protected.parameters', parameters$first, input.parameters ?? [])
+				holdsNone(
+					'declaration.member.constructor.protected.internal.parameters',
+					parameters$first,
+					input.parameters ?? []
+				)
 					? undefined
 					: b.formalParametersElements(
-							declaration_member_constructor_protected$261_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_constructor_protected$261_parameters)
+							declaration_member_constructor_protected_internal$261_parameters(parameters$first),
+							...parameters$rest.map(declaration_member_constructor_protected_internal$261_parameters)
 						)
 			),
 			modifiers: b.modifiers(
 				...atLeast('elements', 1, [
-					...(holdsNone('declaration.member.constructor.protected.attributes', attributes$first, input.attributes ?? [])
+					...(holdsNone(
+						'declaration.member.constructor.protected.internal.attributes',
+						attributes$first,
+						input.attributes ?? []
+					)
 						? []
 						: [
-								declaration_member_constructor_protected$261_attributes(attributes$first),
-								...attributes$rest.map(declaration_member_constructor_protected$261_attributes)
+								declaration_member_constructor_protected_internal$261_attributes(attributes$first),
+								...attributes$rest.map(declaration_member_constructor_protected_internal$261_attributes)
 							]),
 					123
 				])
@@ -79469,63 +79721,71 @@ const declaration_member_constructor_protected$261 = (
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.constructorDeclaration({
 			typeParameters: holdsNone(
-				'declaration.member.constructor.protected.typeParameters',
+				'declaration.member.constructor.protected.internal.typeParameters',
 				typeParameters$first,
 				input.typeParameters ?? []
 			)
 				? undefined
 				: b.typeParameters(
-						declaration_member_constructor_protected$261_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_member_constructor_protected$261_typeParameters$item)
+						declaration_member_constructor_protected_internal$261_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_member_constructor_protected_internal$261_typeParameters$item)
 					),
 			name:
 				input.name === undefined
-					? missing('declaration.member.constructor.protected.name')
-					: declaration_member_constructor_protected$261_name(input.name),
-			thrown: holdsNone('declaration.member.constructor.protected.thrown', thrown$first, input.thrown ?? [])
+					? missing('declaration.member.constructor.protected.internal.name')
+					: declaration_member_constructor_protected_internal$261_name(input.name),
+			thrown: holdsNone('declaration.member.constructor.protected.internal.thrown', thrown$first, input.thrown ?? [])
 				? undefined
 				: b.throws(
-						declaration_member_constructor_protected$261_thrown$item(thrown$first),
-						...thrown$rest.map(declaration_member_constructor_protected$261_thrown$item)
+						declaration_member_constructor_protected_internal$261_thrown$item(thrown$first),
+						...thrown$rest.map(declaration_member_constructor_protected_internal$261_thrown$item)
 					),
-			body: holdsNone('declaration.member.constructor.protected.statements', statements$first, input.statements ?? [])
+			body: holdsNone(
+				'declaration.member.constructor.protected.internal.statements',
+				statements$first,
+				input.statements ?? []
+			)
 				? b.constructorBody()
 				: b.constructorBody(
-						declaration_member_constructor_protected$261_statements$item(statements$first),
-						...statements$rest.map(declaration_member_constructor_protected$261_statements$item)
+						declaration_member_constructor_protected_internal$261_statements$item(statements$first),
+						...statements$rest.map(declaration_member_constructor_protected_internal$261_statements$item)
 					),
 			parameters: b.formalParameters(
 				input.receiver === undefined
 					? undefined
 					: b.formalParametersElementsReceiver({
 							formalParametersElementsReceiverGroup: holdsNone(
-								'declaration.member.constructor.protected.parameters',
+								'declaration.member.constructor.protected.internal.parameters',
 								parameters$first,
 								input.parameters ?? []
 							)
 								? undefined
 								: [
 										b.formalParametersElements(
-											declaration_member_constructor_protected$261_parameters$1(parameters$first),
-											...parameters$rest.map(declaration_member_constructor_protected$261_parameters$1)
+											declaration_member_constructor_protected_internal$261_parameters$1(parameters$first),
+											...parameters$rest.map(declaration_member_constructor_protected_internal$261_parameters$1)
 										)
 									],
-							receiver: declaration_member_constructor_protected$261_receiver(input.receiver)
+							receiver: declaration_member_constructor_protected_internal$261_receiver(input.receiver)
 						})
 			),
 			modifiers: b.modifiers(
 				...atLeast('elements', 1, [
-					...(holdsNone('declaration.member.constructor.protected.attributes', attributes$first, input.attributes ?? [])
+					...(holdsNone(
+						'declaration.member.constructor.protected.internal.attributes',
+						attributes$first,
+						input.attributes ?? []
+					)
 						? []
 						: [
-								declaration_member_constructor_protected$261_attributes(attributes$first),
-								...attributes$rest.map(declaration_member_constructor_protected$261_attributes)
+								declaration_member_constructor_protected_internal$261_attributes(attributes$first),
+								...attributes$rest.map(declaration_member_constructor_protected_internal$261_attributes)
 							]),
 					123
 				])
 			)
 		});
-	throw noFormBuildsError('java', 'declaration.member.constructor.protected', input, []);
+	throw noFormBuildsError('java', 'declaration.member.constructor.protected.internal', input, []);
 };
 const declaration_member_constructor_public$261 = (
 	input: ArmInput<
@@ -79779,39 +80039,43 @@ const declaration_member_field_private$266 = (
 		)
 	});
 };
-const declaration_member_field_protected$266 = (
+const declaration_member_field_protected_internal$266 = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.member.field.protected', 'field.protected'>,
-		declaration_member_field_protected$Slots
+		PathInput<JavaMap, 'declaration.member.field.protected.internal', 'field.protected.internal'>,
+		declaration_member_field_protected_internal$Slots
 	>
 ): ReturnType<typeof b.fieldDeclaration> => {
 	refuseUnheld(
-		'declaration.member.field.protected',
+		'declaration.member.field.protected.internal',
 		input,
 		['attributes', 'declarators', 'type'],
 		['readonly', 'static', 'transient', 'volatile']
 	);
-	if (input.attributes === undefined) return missing('declaration.member.field.protected.attributes');
-	if (input.declarators === undefined) return missing('declaration.member.field.protected.declarators');
+	if (input.attributes === undefined) return missing('declaration.member.field.protected.internal.attributes');
+	if (input.declarators === undefined) return missing('declaration.member.field.protected.internal.declarators');
 	const attributes$first = (input.attributes ?? [])[0];
 	const attributes$rest = (input.attributes ?? []).slice(1);
 	return b.fieldDeclaration({
 		type:
 			input.type === undefined
-				? missing('declaration.member.field.protected.type')
-				: declaration_member_field_protected$266_type(input.type),
+				? missing('declaration.member.field.protected.internal.type')
+				: declaration_member_field_protected_internal$266_type(input.type),
 		declarators: atLeast(
-			'declaration.member.field.protected.declarators',
+			'declaration.member.field.protected.internal.declarators',
 			1,
-			(input.declarators ?? []).map(declaration_member_field_protected$266_declarators)
+			(input.declarators ?? []).map(declaration_member_field_protected_internal$266_declarators)
 		),
 		modifiers: b.modifiers(
 			...atLeast('elements', 1, [
-				...(holdsNone('declaration.member.field.protected.attributes', attributes$first, input.attributes ?? [])
+				...(holdsNone(
+					'declaration.member.field.protected.internal.attributes',
+					attributes$first,
+					input.attributes ?? []
+				)
 					? []
 					: [
-							declaration_member_field_protected$266_attributes(attributes$first),
-							...attributes$rest.map(declaration_member_field_protected$266_attributes)
+							declaration_member_field_protected_internal$266_attributes(attributes$first),
+							...attributes$rest.map(declaration_member_field_protected_internal$266_attributes)
 						]),
 				123,
 				...((input.$modifiers ?? []).includes('static') ? ([86] as const) : []),
@@ -80199,14 +80463,14 @@ const declaration_member_method_private$296 = (
 		});
 	throw noFormBuildsError('java', 'declaration.member.method.private', input, []);
 };
-const declaration_member_method_protected$296 = (
+const declaration_member_method_protected_internal$296 = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.member.method.protected', 'method.protected'>,
-		declaration_member_method_protected$Slots
+		PathInput<JavaMap, 'declaration.member.method.protected.internal', 'method.protected.internal'>,
+		declaration_member_method_protected_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
 	refuseUnheld(
-		'declaration.member.method.protected',
+		'declaration.member.method.protected.internal',
 		input,
 		[
 			'attributes',
@@ -80222,10 +80486,10 @@ const declaration_member_method_protected$296 = (
 		],
 		['default', 'final', 'strictfp', 'synchronized']
 	);
-	if (input.attributes === undefined) return missing('declaration.member.method.protected.attributes');
-	if (input.parameters === undefined) return missing('declaration.member.method.protected.parameters');
+	if (input.attributes === undefined) return missing('declaration.member.method.protected.internal.attributes');
+	if (input.parameters === undefined) return missing('declaration.member.method.protected.internal.parameters');
 	const attributes$divided = dividedAt(
-		'declaration.member.method.protected.split',
+		'declaration.member.method.protected.internal.split',
 		input.attributes ?? [],
 		input.split
 	);
@@ -80240,18 +80504,18 @@ const declaration_member_method_protected$296 = (
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
 			typeParameters: holdsNone(
-				'declaration.member.method.protected.typeParameters',
+				'declaration.member.method.protected.internal.typeParameters',
 				typeParameters$first,
 				input.typeParameters ?? []
 			)
 				? undefined
 				: b.typeParameters(
-						declaration_member_method_protected$296_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_member_method_protected$296_typeParameters$item)
+						declaration_member_method_protected_internal$296_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_member_method_protected_internal$296_typeParameters$item)
 					),
 			modifiers: b.modifiers(
 				...atLeast('elements', 1, [
-					...(attributes$divided.leading ?? []).map(declaration_member_method_protected$296_attributes),
+					...(attributes$divided.leading ?? []).map(declaration_member_method_protected_internal$296_attributes),
 					123,
 					...((input.$modifiers ?? []).includes('final') ? ([119] as const) : []),
 					...((input.$modifiers ?? []).includes('strictfp') ? ([126] as const) : []),
@@ -80261,50 +80525,54 @@ const declaration_member_method_protected$296 = (
 			),
 			returnType:
 				input.returnType === undefined
-					? missing('declaration.member.method.protected.returnType')
-					: declaration_member_method_protected$296_returnType(input.returnType),
-			name: declaration_member_method_protected$296_name(input.name),
-			thrown: holdsNone('declaration.member.method.protected.thrown', thrown$first, input.thrown ?? [])
+					? missing('declaration.member.method.protected.internal.returnType')
+					: declaration_member_method_protected_internal$296_returnType(input.returnType),
+			name: declaration_member_method_protected_internal$296_name(input.name),
+			thrown: holdsNone('declaration.member.method.protected.internal.thrown', thrown$first, input.thrown ?? [])
 				? undefined
 				: b.throws(
-						declaration_member_method_protected$296_thrown$item(thrown$first),
-						...thrown$rest.map(declaration_member_method_protected$296_thrown$item)
+						declaration_member_method_protected_internal$296_thrown$item(thrown$first),
+						...thrown$rest.map(declaration_member_method_protected_internal$296_thrown$item)
 					),
 			parameters: b.formalParameters(
-				holdsNone('declaration.member.method.protected.parameters', parameters$first, input.parameters ?? [])
+				holdsNone('declaration.member.method.protected.internal.parameters', parameters$first, input.parameters ?? [])
 					? undefined
 					: b.formalParametersElements(
-							declaration_member_method_protected$296_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method_protected$296_parameters)
+							declaration_member_method_protected_internal$296_parameters(parameters$first),
+							...parameters$rest.map(declaration_member_method_protected_internal$296_parameters)
 						)
 			),
-			dimensions: holdsNone('declaration.member.method.protected.dimensions', dimensions$first, input.dimensions ?? [])
+			dimensions: holdsNone(
+				'declaration.member.method.protected.internal.dimensions',
+				dimensions$first,
+				input.dimensions ?? []
+			)
 				? undefined
 				: b.dimensions(
-						declaration_member_method_protected$296_dimensions(dimensions$first),
-						...dimensions$rest.map(declaration_member_method_protected$296_dimensions)
+						declaration_member_method_protected_internal$296_dimensions(dimensions$first),
+						...dimensions$rest.map(declaration_member_method_protected_internal$296_dimensions)
 					),
 			body:
 				input.statements === undefined
 					? b.block()
-					: b.block(...(input.statements ?? []).map(declaration_member_method_protected$296_statements)),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_protected$296_attributes$1)
+					: b.block(...(input.statements ?? []).map(declaration_member_method_protected_internal$296_statements)),
+			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_protected_internal$296_attributes$1)
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
 			typeParameters: holdsNone(
-				'declaration.member.method.protected.typeParameters',
+				'declaration.member.method.protected.internal.typeParameters',
 				typeParameters$first,
 				input.typeParameters ?? []
 			)
 				? undefined
 				: b.typeParameters(
-						declaration_member_method_protected$296_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_member_method_protected$296_typeParameters$item)
+						declaration_member_method_protected_internal$296_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_member_method_protected_internal$296_typeParameters$item)
 					),
 			modifiers: b.modifiers(
 				...atLeast('elements', 1, [
-					...(attributes$divided.leading ?? []).map(declaration_member_method_protected$296_attributes),
+					...(attributes$divided.leading ?? []).map(declaration_member_method_protected_internal$296_attributes),
 					123,
 					...((input.$modifiers ?? []).includes('final') ? ([119] as const) : []),
 					...((input.$modifiers ?? []).includes('strictfp') ? ([126] as const) : []),
@@ -80314,47 +80582,51 @@ const declaration_member_method_protected$296 = (
 			),
 			returnType:
 				input.returnType === undefined
-					? missing('declaration.member.method.protected.returnType')
-					: declaration_member_method_protected$296_returnType(input.returnType),
-			name: declaration_member_method_protected$296_name(input.name),
-			thrown: holdsNone('declaration.member.method.protected.thrown', thrown$first, input.thrown ?? [])
+					? missing('declaration.member.method.protected.internal.returnType')
+					: declaration_member_method_protected_internal$296_returnType(input.returnType),
+			name: declaration_member_method_protected_internal$296_name(input.name),
+			thrown: holdsNone('declaration.member.method.protected.internal.thrown', thrown$first, input.thrown ?? [])
 				? undefined
 				: b.throws(
-						declaration_member_method_protected$296_thrown$item(thrown$first),
-						...thrown$rest.map(declaration_member_method_protected$296_thrown$item)
+						declaration_member_method_protected_internal$296_thrown$item(thrown$first),
+						...thrown$rest.map(declaration_member_method_protected_internal$296_thrown$item)
 					),
 			parameters: b.formalParameters(
 				input.receiver === undefined
 					? undefined
 					: b.formalParametersElementsReceiver({
 							formalParametersElementsReceiverGroup: holdsNone(
-								'declaration.member.method.protected.parameters',
+								'declaration.member.method.protected.internal.parameters',
 								parameters$first,
 								input.parameters ?? []
 							)
 								? undefined
 								: [
 										b.formalParametersElements(
-											declaration_member_method_protected$296_parameters$1(parameters$first),
-											...parameters$rest.map(declaration_member_method_protected$296_parameters$1)
+											declaration_member_method_protected_internal$296_parameters$1(parameters$first),
+											...parameters$rest.map(declaration_member_method_protected_internal$296_parameters$1)
 										)
 									],
-							receiver: declaration_member_method_protected$296_receiver(input.receiver)
+							receiver: declaration_member_method_protected_internal$296_receiver(input.receiver)
 						})
 			),
-			dimensions: holdsNone('declaration.member.method.protected.dimensions', dimensions$first, input.dimensions ?? [])
+			dimensions: holdsNone(
+				'declaration.member.method.protected.internal.dimensions',
+				dimensions$first,
+				input.dimensions ?? []
+			)
 				? undefined
 				: b.dimensions(
-						declaration_member_method_protected$296_dimensions(dimensions$first),
-						...dimensions$rest.map(declaration_member_method_protected$296_dimensions)
+						declaration_member_method_protected_internal$296_dimensions(dimensions$first),
+						...dimensions$rest.map(declaration_member_method_protected_internal$296_dimensions)
 					),
 			body:
 				input.statements === undefined
 					? b.block()
-					: b.block(...(input.statements ?? []).map(declaration_member_method_protected$296_statements)),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_protected$296_attributes$1)
+					: b.block(...(input.statements ?? []).map(declaration_member_method_protected_internal$296_statements)),
+			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_protected_internal$296_attributes$1)
 		});
-	throw noFormBuildsError('java', 'declaration.member.method.protected', input, []);
+	throw noFormBuildsError('java', 'declaration.member.method.protected.internal', input, []);
 };
 const declaration_member_method_public$296 = (
 	input: ArmInput<
@@ -80930,24 +81202,28 @@ const declaration_member_method_signature_abstract$296 = (
 		});
 	throw noFormBuildsError('java', 'declaration.member.method.signature.abstract', input, []);
 };
-const declaration_member_method_signature_abstract_protected$296 = (
+const declaration_member_method_signature_abstract_protected_internal$296 = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.member.method.signature.abstract.protected', 'abstract.protected'>,
-		declaration_member_method_signature_abstract_protected$Slots
+		PathInput<
+			JavaMap,
+			'declaration.member.method.signature.abstract.protected.internal',
+			'abstract.protected.internal'
+		>,
+		declaration_member_method_signature_abstract_protected_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
 	refuseUnheld(
-		'declaration.member.method.signature.abstract.protected',
+		'declaration.member.method.signature.abstract.protected.internal',
 		input,
 		['attributes', 'dimensions', 'name', 'parameters', 'receiver', 'returnType', 'split', 'thrown', 'typeParameters'],
 		['default', 'final', 'strictfp', 'synchronized']
 	);
 	if (input.attributes === undefined)
-		return missing('declaration.member.method.signature.abstract.protected.attributes');
+		return missing('declaration.member.method.signature.abstract.protected.internal.attributes');
 	if (input.parameters === undefined)
-		return missing('declaration.member.method.signature.abstract.protected.parameters');
+		return missing('declaration.member.method.signature.abstract.protected.internal.parameters');
 	const attributes$divided = dividedAt(
-		'declaration.member.method.signature.abstract.protected.split',
+		'declaration.member.method.signature.abstract.protected.internal.split',
 		input.attributes ?? [],
 		input.split
 	);
@@ -80962,19 +81238,23 @@ const declaration_member_method_signature_abstract_protected$296 = (
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
 			typeParameters: holdsNone(
-				'declaration.member.method.signature.abstract.protected.typeParameters',
+				'declaration.member.method.signature.abstract.protected.internal.typeParameters',
 				typeParameters$first,
 				input.typeParameters ?? []
 			)
 				? undefined
 				: b.typeParameters(
-						declaration_member_method_signature_abstract_protected$296_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_member_method_signature_abstract_protected$296_typeParameters$item)
+						declaration_member_method_signature_abstract_protected_internal$296_typeParameters$item(
+							typeParameters$first
+						),
+						...typeParameters$rest.map(
+							declaration_member_method_signature_abstract_protected_internal$296_typeParameters$item
+						)
 					),
 			modifiers: b.modifiers(
 				...atLeast('elements', 1, [
 					...(attributes$divided.leading ?? []).map(
-						declaration_member_method_signature_abstract_protected$296_attributes
+						declaration_member_method_signature_abstract_protected_internal$296_attributes
 					),
 					123,
 					125,
@@ -80986,61 +81266,65 @@ const declaration_member_method_signature_abstract_protected$296 = (
 			),
 			returnType:
 				input.returnType === undefined
-					? missing('declaration.member.method.signature.abstract.protected.returnType')
-					: declaration_member_method_signature_abstract_protected$296_returnType(input.returnType),
-			name: declaration_member_method_signature_abstract_protected$296_name(input.name),
+					? missing('declaration.member.method.signature.abstract.protected.internal.returnType')
+					: declaration_member_method_signature_abstract_protected_internal$296_returnType(input.returnType),
+			name: declaration_member_method_signature_abstract_protected_internal$296_name(input.name),
 			thrown: holdsNone(
-				'declaration.member.method.signature.abstract.protected.thrown',
+				'declaration.member.method.signature.abstract.protected.internal.thrown',
 				thrown$first,
 				input.thrown ?? []
 			)
 				? undefined
 				: b.throws(
-						declaration_member_method_signature_abstract_protected$296_thrown$item(thrown$first),
-						...thrown$rest.map(declaration_member_method_signature_abstract_protected$296_thrown$item)
+						declaration_member_method_signature_abstract_protected_internal$296_thrown$item(thrown$first),
+						...thrown$rest.map(declaration_member_method_signature_abstract_protected_internal$296_thrown$item)
 					),
 			parameters: b.formalParameters(
 				holdsNone(
-					'declaration.member.method.signature.abstract.protected.parameters',
+					'declaration.member.method.signature.abstract.protected.internal.parameters',
 					parameters$first,
 					input.parameters ?? []
 				)
 					? undefined
 					: b.formalParametersElements(
-							declaration_member_method_signature_abstract_protected$296_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method_signature_abstract_protected$296_parameters)
+							declaration_member_method_signature_abstract_protected_internal$296_parameters(parameters$first),
+							...parameters$rest.map(declaration_member_method_signature_abstract_protected_internal$296_parameters)
 						)
 			),
 			dimensions: holdsNone(
-				'declaration.member.method.signature.abstract.protected.dimensions',
+				'declaration.member.method.signature.abstract.protected.internal.dimensions',
 				dimensions$first,
 				input.dimensions ?? []
 			)
 				? undefined
 				: b.dimensions(
-						declaration_member_method_signature_abstract_protected$296_dimensions(dimensions$first),
-						...dimensions$rest.map(declaration_member_method_signature_abstract_protected$296_dimensions)
+						declaration_member_method_signature_abstract_protected_internal$296_dimensions(dimensions$first),
+						...dimensions$rest.map(declaration_member_method_signature_abstract_protected_internal$296_dimensions)
 					),
 			attributes: (attributes$divided.trailing ?? []).map(
-				declaration_member_method_signature_abstract_protected$296_attributes$1
+				declaration_member_method_signature_abstract_protected_internal$296_attributes$1
 			)
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
 			typeParameters: holdsNone(
-				'declaration.member.method.signature.abstract.protected.typeParameters',
+				'declaration.member.method.signature.abstract.protected.internal.typeParameters',
 				typeParameters$first,
 				input.typeParameters ?? []
 			)
 				? undefined
 				: b.typeParameters(
-						declaration_member_method_signature_abstract_protected$296_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_member_method_signature_abstract_protected$296_typeParameters$item)
+						declaration_member_method_signature_abstract_protected_internal$296_typeParameters$item(
+							typeParameters$first
+						),
+						...typeParameters$rest.map(
+							declaration_member_method_signature_abstract_protected_internal$296_typeParameters$item
+						)
 					),
 			modifiers: b.modifiers(
 				...atLeast('elements', 1, [
 					...(attributes$divided.leading ?? []).map(
-						declaration_member_method_signature_abstract_protected$296_attributes
+						declaration_member_method_signature_abstract_protected_internal$296_attributes
 					),
 					123,
 					125,
@@ -81052,53 +81336,57 @@ const declaration_member_method_signature_abstract_protected$296 = (
 			),
 			returnType:
 				input.returnType === undefined
-					? missing('declaration.member.method.signature.abstract.protected.returnType')
-					: declaration_member_method_signature_abstract_protected$296_returnType(input.returnType),
-			name: declaration_member_method_signature_abstract_protected$296_name(input.name),
+					? missing('declaration.member.method.signature.abstract.protected.internal.returnType')
+					: declaration_member_method_signature_abstract_protected_internal$296_returnType(input.returnType),
+			name: declaration_member_method_signature_abstract_protected_internal$296_name(input.name),
 			thrown: holdsNone(
-				'declaration.member.method.signature.abstract.protected.thrown',
+				'declaration.member.method.signature.abstract.protected.internal.thrown',
 				thrown$first,
 				input.thrown ?? []
 			)
 				? undefined
 				: b.throws(
-						declaration_member_method_signature_abstract_protected$296_thrown$item(thrown$first),
-						...thrown$rest.map(declaration_member_method_signature_abstract_protected$296_thrown$item)
+						declaration_member_method_signature_abstract_protected_internal$296_thrown$item(thrown$first),
+						...thrown$rest.map(declaration_member_method_signature_abstract_protected_internal$296_thrown$item)
 					),
 			parameters: b.formalParameters(
 				input.receiver === undefined
 					? undefined
 					: b.formalParametersElementsReceiver({
 							formalParametersElementsReceiverGroup: holdsNone(
-								'declaration.member.method.signature.abstract.protected.parameters',
+								'declaration.member.method.signature.abstract.protected.internal.parameters',
 								parameters$first,
 								input.parameters ?? []
 							)
 								? undefined
 								: [
 										b.formalParametersElements(
-											declaration_member_method_signature_abstract_protected$296_parameters$1(parameters$first),
-											...parameters$rest.map(declaration_member_method_signature_abstract_protected$296_parameters$1)
+											declaration_member_method_signature_abstract_protected_internal$296_parameters$1(
+												parameters$first
+											),
+											...parameters$rest.map(
+												declaration_member_method_signature_abstract_protected_internal$296_parameters$1
+											)
 										)
 									],
-							receiver: declaration_member_method_signature_abstract_protected$296_receiver(input.receiver)
+							receiver: declaration_member_method_signature_abstract_protected_internal$296_receiver(input.receiver)
 						})
 			),
 			dimensions: holdsNone(
-				'declaration.member.method.signature.abstract.protected.dimensions',
+				'declaration.member.method.signature.abstract.protected.internal.dimensions',
 				dimensions$first,
 				input.dimensions ?? []
 			)
 				? undefined
 				: b.dimensions(
-						declaration_member_method_signature_abstract_protected$296_dimensions(dimensions$first),
-						...dimensions$rest.map(declaration_member_method_signature_abstract_protected$296_dimensions)
+						declaration_member_method_signature_abstract_protected_internal$296_dimensions(dimensions$first),
+						...dimensions$rest.map(declaration_member_method_signature_abstract_protected_internal$296_dimensions)
 					),
 			attributes: (attributes$divided.trailing ?? []).map(
-				declaration_member_method_signature_abstract_protected$296_attributes$1
+				declaration_member_method_signature_abstract_protected_internal$296_attributes$1
 			)
 		});
-	throw noFormBuildsError('java', 'declaration.member.method.signature.abstract.protected', input, []);
+	throw noFormBuildsError('java', 'declaration.member.method.signature.abstract.protected.internal', input, []);
 };
 const declaration_member_method_signature_abstract_public$270 = (
 	input: ArmInput<
@@ -81615,22 +81903,28 @@ const declaration_member_method_signature_extern_private$296 = (
 		});
 	throw noFormBuildsError('java', 'declaration.member.method.signature.extern.private', input, []);
 };
-const declaration_member_method_signature_extern_protected$296 = (
+const declaration_member_method_signature_extern_protected_internal$296 = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.member.method.signature.extern.protected', 'signature.extern.protected'>,
-		declaration_member_method_signature_extern_protected$Slots
+		PathInput<
+			JavaMap,
+			'declaration.member.method.signature.extern.protected.internal',
+			'signature.extern.protected.internal'
+		>,
+		declaration_member_method_signature_extern_protected_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
 	refuseUnheld(
-		'declaration.member.method.signature.extern.protected',
+		'declaration.member.method.signature.extern.protected.internal',
 		input,
 		['attributes', 'dimensions', 'name', 'parameters', 'receiver', 'returnType', 'split', 'thrown', 'typeParameters'],
 		['default', 'final', 'strictfp', 'synchronized']
 	);
-	if (input.attributes === undefined) return missing('declaration.member.method.signature.extern.protected.attributes');
-	if (input.parameters === undefined) return missing('declaration.member.method.signature.extern.protected.parameters');
+	if (input.attributes === undefined)
+		return missing('declaration.member.method.signature.extern.protected.internal.attributes');
+	if (input.parameters === undefined)
+		return missing('declaration.member.method.signature.extern.protected.internal.parameters');
 	const attributes$divided = dividedAt(
-		'declaration.member.method.signature.extern.protected.split',
+		'declaration.member.method.signature.extern.protected.internal.split',
 		input.attributes ?? [],
 		input.split
 	);
@@ -81645,19 +81939,21 @@ const declaration_member_method_signature_extern_protected$296 = (
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
 			typeParameters: holdsNone(
-				'declaration.member.method.signature.extern.protected.typeParameters',
+				'declaration.member.method.signature.extern.protected.internal.typeParameters',
 				typeParameters$first,
 				input.typeParameters ?? []
 			)
 				? undefined
 				: b.typeParameters(
-						declaration_member_method_signature_extern_protected$296_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_member_method_signature_extern_protected$296_typeParameters$item)
+						declaration_member_method_signature_extern_protected_internal$296_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(
+							declaration_member_method_signature_extern_protected_internal$296_typeParameters$item
+						)
 					),
 			modifiers: b.modifiers(
 				...atLeast('elements', 1, [
 					...(attributes$divided.leading ?? []).map(
-						declaration_member_method_signature_extern_protected$296_attributes
+						declaration_member_method_signature_extern_protected_internal$296_attributes
 					),
 					123,
 					...((input.$modifiers ?? []).includes('final') ? ([119] as const) : []),
@@ -81669,57 +81965,63 @@ const declaration_member_method_signature_extern_protected$296 = (
 			),
 			returnType:
 				input.returnType === undefined
-					? missing('declaration.member.method.signature.extern.protected.returnType')
-					: declaration_member_method_signature_extern_protected$296_returnType(input.returnType),
-			name: declaration_member_method_signature_extern_protected$296_name(input.name),
-			thrown: holdsNone('declaration.member.method.signature.extern.protected.thrown', thrown$first, input.thrown ?? [])
+					? missing('declaration.member.method.signature.extern.protected.internal.returnType')
+					: declaration_member_method_signature_extern_protected_internal$296_returnType(input.returnType),
+			name: declaration_member_method_signature_extern_protected_internal$296_name(input.name),
+			thrown: holdsNone(
+				'declaration.member.method.signature.extern.protected.internal.thrown',
+				thrown$first,
+				input.thrown ?? []
+			)
 				? undefined
 				: b.throws(
-						declaration_member_method_signature_extern_protected$296_thrown$item(thrown$first),
-						...thrown$rest.map(declaration_member_method_signature_extern_protected$296_thrown$item)
+						declaration_member_method_signature_extern_protected_internal$296_thrown$item(thrown$first),
+						...thrown$rest.map(declaration_member_method_signature_extern_protected_internal$296_thrown$item)
 					),
 			parameters: b.formalParameters(
 				holdsNone(
-					'declaration.member.method.signature.extern.protected.parameters',
+					'declaration.member.method.signature.extern.protected.internal.parameters',
 					parameters$first,
 					input.parameters ?? []
 				)
 					? undefined
 					: b.formalParametersElements(
-							declaration_member_method_signature_extern_protected$296_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method_signature_extern_protected$296_parameters)
+							declaration_member_method_signature_extern_protected_internal$296_parameters(parameters$first),
+							...parameters$rest.map(declaration_member_method_signature_extern_protected_internal$296_parameters)
 						)
 			),
 			dimensions: holdsNone(
-				'declaration.member.method.signature.extern.protected.dimensions',
+				'declaration.member.method.signature.extern.protected.internal.dimensions',
 				dimensions$first,
 				input.dimensions ?? []
 			)
 				? undefined
 				: b.dimensions(
-						declaration_member_method_signature_extern_protected$296_dimensions(dimensions$first),
-						...dimensions$rest.map(declaration_member_method_signature_extern_protected$296_dimensions)
+						declaration_member_method_signature_extern_protected_internal$296_dimensions(dimensions$first),
+						...dimensions$rest.map(declaration_member_method_signature_extern_protected_internal$296_dimensions)
 					),
 			attributes: (attributes$divided.trailing ?? []).map(
-				declaration_member_method_signature_extern_protected$296_attributes$1
+				declaration_member_method_signature_extern_protected_internal$296_attributes$1
 			)
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
 			typeParameters: holdsNone(
-				'declaration.member.method.signature.extern.protected.typeParameters',
+				'declaration.member.method.signature.extern.protected.internal.typeParameters',
 				typeParameters$first,
 				input.typeParameters ?? []
 			)
 				? undefined
 				: b.typeParameters(
-						declaration_member_method_signature_extern_protected$296_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_member_method_signature_extern_protected$296_typeParameters$item)
+						declaration_member_method_signature_extern_protected_internal$296_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(
+							declaration_member_method_signature_extern_protected_internal$296_typeParameters$item
+						)
 					),
 			modifiers: b.modifiers(
 				...atLeast('elements', 1, [
 					...(attributes$divided.leading ?? []).map(
-						declaration_member_method_signature_extern_protected$296_attributes
+						declaration_member_method_signature_extern_protected_internal$296_attributes
 					),
 					123,
 					...((input.$modifiers ?? []).includes('final') ? ([119] as const) : []),
@@ -81731,49 +82033,55 @@ const declaration_member_method_signature_extern_protected$296 = (
 			),
 			returnType:
 				input.returnType === undefined
-					? missing('declaration.member.method.signature.extern.protected.returnType')
-					: declaration_member_method_signature_extern_protected$296_returnType(input.returnType),
-			name: declaration_member_method_signature_extern_protected$296_name(input.name),
-			thrown: holdsNone('declaration.member.method.signature.extern.protected.thrown', thrown$first, input.thrown ?? [])
+					? missing('declaration.member.method.signature.extern.protected.internal.returnType')
+					: declaration_member_method_signature_extern_protected_internal$296_returnType(input.returnType),
+			name: declaration_member_method_signature_extern_protected_internal$296_name(input.name),
+			thrown: holdsNone(
+				'declaration.member.method.signature.extern.protected.internal.thrown',
+				thrown$first,
+				input.thrown ?? []
+			)
 				? undefined
 				: b.throws(
-						declaration_member_method_signature_extern_protected$296_thrown$item(thrown$first),
-						...thrown$rest.map(declaration_member_method_signature_extern_protected$296_thrown$item)
+						declaration_member_method_signature_extern_protected_internal$296_thrown$item(thrown$first),
+						...thrown$rest.map(declaration_member_method_signature_extern_protected_internal$296_thrown$item)
 					),
 			parameters: b.formalParameters(
 				input.receiver === undefined
 					? undefined
 					: b.formalParametersElementsReceiver({
 							formalParametersElementsReceiverGroup: holdsNone(
-								'declaration.member.method.signature.extern.protected.parameters',
+								'declaration.member.method.signature.extern.protected.internal.parameters',
 								parameters$first,
 								input.parameters ?? []
 							)
 								? undefined
 								: [
 										b.formalParametersElements(
-											declaration_member_method_signature_extern_protected$296_parameters$1(parameters$first),
-											...parameters$rest.map(declaration_member_method_signature_extern_protected$296_parameters$1)
+											declaration_member_method_signature_extern_protected_internal$296_parameters$1(parameters$first),
+											...parameters$rest.map(
+												declaration_member_method_signature_extern_protected_internal$296_parameters$1
+											)
 										)
 									],
-							receiver: declaration_member_method_signature_extern_protected$296_receiver(input.receiver)
+							receiver: declaration_member_method_signature_extern_protected_internal$296_receiver(input.receiver)
 						})
 			),
 			dimensions: holdsNone(
-				'declaration.member.method.signature.extern.protected.dimensions',
+				'declaration.member.method.signature.extern.protected.internal.dimensions',
 				dimensions$first,
 				input.dimensions ?? []
 			)
 				? undefined
 				: b.dimensions(
-						declaration_member_method_signature_extern_protected$296_dimensions(dimensions$first),
-						...dimensions$rest.map(declaration_member_method_signature_extern_protected$296_dimensions)
+						declaration_member_method_signature_extern_protected_internal$296_dimensions(dimensions$first),
+						...dimensions$rest.map(declaration_member_method_signature_extern_protected_internal$296_dimensions)
 					),
 			attributes: (attributes$divided.trailing ?? []).map(
-				declaration_member_method_signature_extern_protected$296_attributes$1
+				declaration_member_method_signature_extern_protected_internal$296_attributes$1
 			)
 		});
-	throw noFormBuildsError('java', 'declaration.member.method.signature.extern.protected', input, []);
+	throw noFormBuildsError('java', 'declaration.member.method.signature.extern.protected.internal', input, []);
 };
 const declaration_member_method_signature_extern_public$296 = (
 	input: ArmInput<
@@ -82077,22 +82385,24 @@ const declaration_member_method_signature_private$296 = (
 		});
 	throw noFormBuildsError('java', 'declaration.member.method.signature.private', input, []);
 };
-const declaration_member_method_signature_protected$296 = (
+const declaration_member_method_signature_protected_internal$296 = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.member.method.signature.protected', 'signature.protected'>,
-		declaration_member_method_signature_protected$Slots
+		PathInput<JavaMap, 'declaration.member.method.signature.protected.internal', 'signature.protected.internal'>,
+		declaration_member_method_signature_protected_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
 	refuseUnheld(
-		'declaration.member.method.signature.protected',
+		'declaration.member.method.signature.protected.internal',
 		input,
 		['attributes', 'dimensions', 'name', 'parameters', 'receiver', 'returnType', 'split', 'thrown', 'typeParameters'],
 		['default', 'final', 'strictfp', 'synchronized']
 	);
-	if (input.attributes === undefined) return missing('declaration.member.method.signature.protected.attributes');
-	if (input.parameters === undefined) return missing('declaration.member.method.signature.protected.parameters');
+	if (input.attributes === undefined)
+		return missing('declaration.member.method.signature.protected.internal.attributes');
+	if (input.parameters === undefined)
+		return missing('declaration.member.method.signature.protected.internal.parameters');
 	const attributes$divided = dividedAt(
-		'declaration.member.method.signature.protected.split',
+		'declaration.member.method.signature.protected.internal.split',
 		input.attributes ?? [],
 		input.split
 	);
@@ -82107,18 +82417,20 @@ const declaration_member_method_signature_protected$296 = (
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
 			typeParameters: holdsNone(
-				'declaration.member.method.signature.protected.typeParameters',
+				'declaration.member.method.signature.protected.internal.typeParameters',
 				typeParameters$first,
 				input.typeParameters ?? []
 			)
 				? undefined
 				: b.typeParameters(
-						declaration_member_method_signature_protected$296_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_member_method_signature_protected$296_typeParameters$item)
+						declaration_member_method_signature_protected_internal$296_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_member_method_signature_protected_internal$296_typeParameters$item)
 					),
 			modifiers: b.modifiers(
 				...atLeast('elements', 1, [
-					...(attributes$divided.leading ?? []).map(declaration_member_method_signature_protected$296_attributes),
+					...(attributes$divided.leading ?? []).map(
+						declaration_member_method_signature_protected_internal$296_attributes
+					),
 					123,
 					...((input.$modifiers ?? []).includes('final') ? ([119] as const) : []),
 					...((input.$modifiers ?? []).includes('strictfp') ? ([126] as const) : []),
@@ -82128,52 +82440,62 @@ const declaration_member_method_signature_protected$296 = (
 			),
 			returnType:
 				input.returnType === undefined
-					? missing('declaration.member.method.signature.protected.returnType')
-					: declaration_member_method_signature_protected$296_returnType(input.returnType),
-			name: declaration_member_method_signature_protected$296_name(input.name),
-			thrown: holdsNone('declaration.member.method.signature.protected.thrown', thrown$first, input.thrown ?? [])
+					? missing('declaration.member.method.signature.protected.internal.returnType')
+					: declaration_member_method_signature_protected_internal$296_returnType(input.returnType),
+			name: declaration_member_method_signature_protected_internal$296_name(input.name),
+			thrown: holdsNone(
+				'declaration.member.method.signature.protected.internal.thrown',
+				thrown$first,
+				input.thrown ?? []
+			)
 				? undefined
 				: b.throws(
-						declaration_member_method_signature_protected$296_thrown$item(thrown$first),
-						...thrown$rest.map(declaration_member_method_signature_protected$296_thrown$item)
+						declaration_member_method_signature_protected_internal$296_thrown$item(thrown$first),
+						...thrown$rest.map(declaration_member_method_signature_protected_internal$296_thrown$item)
 					),
 			parameters: b.formalParameters(
-				holdsNone('declaration.member.method.signature.protected.parameters', parameters$first, input.parameters ?? [])
+				holdsNone(
+					'declaration.member.method.signature.protected.internal.parameters',
+					parameters$first,
+					input.parameters ?? []
+				)
 					? undefined
 					: b.formalParametersElements(
-							declaration_member_method_signature_protected$296_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method_signature_protected$296_parameters)
+							declaration_member_method_signature_protected_internal$296_parameters(parameters$first),
+							...parameters$rest.map(declaration_member_method_signature_protected_internal$296_parameters)
 						)
 			),
 			dimensions: holdsNone(
-				'declaration.member.method.signature.protected.dimensions',
+				'declaration.member.method.signature.protected.internal.dimensions',
 				dimensions$first,
 				input.dimensions ?? []
 			)
 				? undefined
 				: b.dimensions(
-						declaration_member_method_signature_protected$296_dimensions(dimensions$first),
-						...dimensions$rest.map(declaration_member_method_signature_protected$296_dimensions)
+						declaration_member_method_signature_protected_internal$296_dimensions(dimensions$first),
+						...dimensions$rest.map(declaration_member_method_signature_protected_internal$296_dimensions)
 					),
 			attributes: (attributes$divided.trailing ?? []).map(
-				declaration_member_method_signature_protected$296_attributes$1
+				declaration_member_method_signature_protected_internal$296_attributes$1
 			)
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
 			typeParameters: holdsNone(
-				'declaration.member.method.signature.protected.typeParameters',
+				'declaration.member.method.signature.protected.internal.typeParameters',
 				typeParameters$first,
 				input.typeParameters ?? []
 			)
 				? undefined
 				: b.typeParameters(
-						declaration_member_method_signature_protected$296_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_member_method_signature_protected$296_typeParameters$item)
+						declaration_member_method_signature_protected_internal$296_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_member_method_signature_protected_internal$296_typeParameters$item)
 					),
 			modifiers: b.modifiers(
 				...atLeast('elements', 1, [
-					...(attributes$divided.leading ?? []).map(declaration_member_method_signature_protected$296_attributes),
+					...(attributes$divided.leading ?? []).map(
+						declaration_member_method_signature_protected_internal$296_attributes
+					),
 					123,
 					...((input.$modifiers ?? []).includes('final') ? ([119] as const) : []),
 					...((input.$modifiers ?? []).includes('strictfp') ? ([126] as const) : []),
@@ -82183,49 +82505,53 @@ const declaration_member_method_signature_protected$296 = (
 			),
 			returnType:
 				input.returnType === undefined
-					? missing('declaration.member.method.signature.protected.returnType')
-					: declaration_member_method_signature_protected$296_returnType(input.returnType),
-			name: declaration_member_method_signature_protected$296_name(input.name),
-			thrown: holdsNone('declaration.member.method.signature.protected.thrown', thrown$first, input.thrown ?? [])
+					? missing('declaration.member.method.signature.protected.internal.returnType')
+					: declaration_member_method_signature_protected_internal$296_returnType(input.returnType),
+			name: declaration_member_method_signature_protected_internal$296_name(input.name),
+			thrown: holdsNone(
+				'declaration.member.method.signature.protected.internal.thrown',
+				thrown$first,
+				input.thrown ?? []
+			)
 				? undefined
 				: b.throws(
-						declaration_member_method_signature_protected$296_thrown$item(thrown$first),
-						...thrown$rest.map(declaration_member_method_signature_protected$296_thrown$item)
+						declaration_member_method_signature_protected_internal$296_thrown$item(thrown$first),
+						...thrown$rest.map(declaration_member_method_signature_protected_internal$296_thrown$item)
 					),
 			parameters: b.formalParameters(
 				input.receiver === undefined
 					? undefined
 					: b.formalParametersElementsReceiver({
 							formalParametersElementsReceiverGroup: holdsNone(
-								'declaration.member.method.signature.protected.parameters',
+								'declaration.member.method.signature.protected.internal.parameters',
 								parameters$first,
 								input.parameters ?? []
 							)
 								? undefined
 								: [
 										b.formalParametersElements(
-											declaration_member_method_signature_protected$296_parameters$1(parameters$first),
-											...parameters$rest.map(declaration_member_method_signature_protected$296_parameters$1)
+											declaration_member_method_signature_protected_internal$296_parameters$1(parameters$first),
+											...parameters$rest.map(declaration_member_method_signature_protected_internal$296_parameters$1)
 										)
 									],
-							receiver: declaration_member_method_signature_protected$296_receiver(input.receiver)
+							receiver: declaration_member_method_signature_protected_internal$296_receiver(input.receiver)
 						})
 			),
 			dimensions: holdsNone(
-				'declaration.member.method.signature.protected.dimensions',
+				'declaration.member.method.signature.protected.internal.dimensions',
 				dimensions$first,
 				input.dimensions ?? []
 			)
 				? undefined
 				: b.dimensions(
-						declaration_member_method_signature_protected$296_dimensions(dimensions$first),
-						...dimensions$rest.map(declaration_member_method_signature_protected$296_dimensions)
+						declaration_member_method_signature_protected_internal$296_dimensions(dimensions$first),
+						...dimensions$rest.map(declaration_member_method_signature_protected_internal$296_dimensions)
 					),
 			attributes: (attributes$divided.trailing ?? []).map(
-				declaration_member_method_signature_protected$296_attributes$1
+				declaration_member_method_signature_protected_internal$296_attributes$1
 			)
 		});
-	throw noFormBuildsError('java', 'declaration.member.method.signature.protected', input, []);
+	throw noFormBuildsError('java', 'declaration.member.method.signature.protected.internal', input, []);
 };
 const declaration_member_method_signature_public$270 = (
 	input: ArmInput<
@@ -82903,24 +83229,28 @@ const declaration_member_method_signature_static_extern_private$296 = (
 		});
 	throw noFormBuildsError('java', 'declaration.member.method.signature.static.extern.private', input, []);
 };
-const declaration_member_method_signature_static_extern_protected$296 = (
+const declaration_member_method_signature_static_extern_protected_internal$296 = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.member.method.signature.static.extern.protected', 'static.extern.protected'>,
-		declaration_member_method_signature_static_extern_protected$Slots
+		PathInput<
+			JavaMap,
+			'declaration.member.method.signature.static.extern.protected.internal',
+			'static.extern.protected.internal'
+		>,
+		declaration_member_method_signature_static_extern_protected_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
 	refuseUnheld(
-		'declaration.member.method.signature.static.extern.protected',
+		'declaration.member.method.signature.static.extern.protected.internal',
 		input,
 		['attributes', 'dimensions', 'name', 'parameters', 'receiver', 'returnType', 'split', 'thrown', 'typeParameters'],
 		['default', 'final', 'strictfp', 'synchronized']
 	);
 	if (input.attributes === undefined)
-		return missing('declaration.member.method.signature.static.extern.protected.attributes');
+		return missing('declaration.member.method.signature.static.extern.protected.internal.attributes');
 	if (input.parameters === undefined)
-		return missing('declaration.member.method.signature.static.extern.protected.parameters');
+		return missing('declaration.member.method.signature.static.extern.protected.internal.parameters');
 	const attributes$divided = dividedAt(
-		'declaration.member.method.signature.static.extern.protected.split',
+		'declaration.member.method.signature.static.extern.protected.internal.split',
 		input.attributes ?? [],
 		input.split
 	);
@@ -82935,21 +83265,23 @@ const declaration_member_method_signature_static_extern_protected$296 = (
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
 			typeParameters: holdsNone(
-				'declaration.member.method.signature.static.extern.protected.typeParameters',
+				'declaration.member.method.signature.static.extern.protected.internal.typeParameters',
 				typeParameters$first,
 				input.typeParameters ?? []
 			)
 				? undefined
 				: b.typeParameters(
-						declaration_member_method_signature_static_extern_protected$296_typeParameters$item(typeParameters$first),
+						declaration_member_method_signature_static_extern_protected_internal$296_typeParameters$item(
+							typeParameters$first
+						),
 						...typeParameters$rest.map(
-							declaration_member_method_signature_static_extern_protected$296_typeParameters$item
+							declaration_member_method_signature_static_extern_protected_internal$296_typeParameters$item
 						)
 					),
 			modifiers: b.modifiers(
 				...atLeast('elements', 1, [
 					...(attributes$divided.leading ?? []).map(
-						declaration_member_method_signature_static_extern_protected$296_attributes
+						declaration_member_method_signature_static_extern_protected_internal$296_attributes
 					),
 					123,
 					86,
@@ -82962,63 +83294,67 @@ const declaration_member_method_signature_static_extern_protected$296 = (
 			),
 			returnType:
 				input.returnType === undefined
-					? missing('declaration.member.method.signature.static.extern.protected.returnType')
-					: declaration_member_method_signature_static_extern_protected$296_returnType(input.returnType),
-			name: declaration_member_method_signature_static_extern_protected$296_name(input.name),
+					? missing('declaration.member.method.signature.static.extern.protected.internal.returnType')
+					: declaration_member_method_signature_static_extern_protected_internal$296_returnType(input.returnType),
+			name: declaration_member_method_signature_static_extern_protected_internal$296_name(input.name),
 			thrown: holdsNone(
-				'declaration.member.method.signature.static.extern.protected.thrown',
+				'declaration.member.method.signature.static.extern.protected.internal.thrown',
 				thrown$first,
 				input.thrown ?? []
 			)
 				? undefined
 				: b.throws(
-						declaration_member_method_signature_static_extern_protected$296_thrown$item(thrown$first),
-						...thrown$rest.map(declaration_member_method_signature_static_extern_protected$296_thrown$item)
+						declaration_member_method_signature_static_extern_protected_internal$296_thrown$item(thrown$first),
+						...thrown$rest.map(declaration_member_method_signature_static_extern_protected_internal$296_thrown$item)
 					),
 			parameters: b.formalParameters(
 				holdsNone(
-					'declaration.member.method.signature.static.extern.protected.parameters',
+					'declaration.member.method.signature.static.extern.protected.internal.parameters',
 					parameters$first,
 					input.parameters ?? []
 				)
 					? undefined
 					: b.formalParametersElements(
-							declaration_member_method_signature_static_extern_protected$296_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method_signature_static_extern_protected$296_parameters)
+							declaration_member_method_signature_static_extern_protected_internal$296_parameters(parameters$first),
+							...parameters$rest.map(
+								declaration_member_method_signature_static_extern_protected_internal$296_parameters
+							)
 						)
 			),
 			dimensions: holdsNone(
-				'declaration.member.method.signature.static.extern.protected.dimensions',
+				'declaration.member.method.signature.static.extern.protected.internal.dimensions',
 				dimensions$first,
 				input.dimensions ?? []
 			)
 				? undefined
 				: b.dimensions(
-						declaration_member_method_signature_static_extern_protected$296_dimensions(dimensions$first),
-						...dimensions$rest.map(declaration_member_method_signature_static_extern_protected$296_dimensions)
+						declaration_member_method_signature_static_extern_protected_internal$296_dimensions(dimensions$first),
+						...dimensions$rest.map(declaration_member_method_signature_static_extern_protected_internal$296_dimensions)
 					),
 			attributes: (attributes$divided.trailing ?? []).map(
-				declaration_member_method_signature_static_extern_protected$296_attributes$1
+				declaration_member_method_signature_static_extern_protected_internal$296_attributes$1
 			)
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
 			typeParameters: holdsNone(
-				'declaration.member.method.signature.static.extern.protected.typeParameters',
+				'declaration.member.method.signature.static.extern.protected.internal.typeParameters',
 				typeParameters$first,
 				input.typeParameters ?? []
 			)
 				? undefined
 				: b.typeParameters(
-						declaration_member_method_signature_static_extern_protected$296_typeParameters$item(typeParameters$first),
+						declaration_member_method_signature_static_extern_protected_internal$296_typeParameters$item(
+							typeParameters$first
+						),
 						...typeParameters$rest.map(
-							declaration_member_method_signature_static_extern_protected$296_typeParameters$item
+							declaration_member_method_signature_static_extern_protected_internal$296_typeParameters$item
 						)
 					),
 			modifiers: b.modifiers(
 				...atLeast('elements', 1, [
 					...(attributes$divided.leading ?? []).map(
-						declaration_member_method_signature_static_extern_protected$296_attributes
+						declaration_member_method_signature_static_extern_protected_internal$296_attributes
 					),
 					123,
 					86,
@@ -83031,55 +83367,59 @@ const declaration_member_method_signature_static_extern_protected$296 = (
 			),
 			returnType:
 				input.returnType === undefined
-					? missing('declaration.member.method.signature.static.extern.protected.returnType')
-					: declaration_member_method_signature_static_extern_protected$296_returnType(input.returnType),
-			name: declaration_member_method_signature_static_extern_protected$296_name(input.name),
+					? missing('declaration.member.method.signature.static.extern.protected.internal.returnType')
+					: declaration_member_method_signature_static_extern_protected_internal$296_returnType(input.returnType),
+			name: declaration_member_method_signature_static_extern_protected_internal$296_name(input.name),
 			thrown: holdsNone(
-				'declaration.member.method.signature.static.extern.protected.thrown',
+				'declaration.member.method.signature.static.extern.protected.internal.thrown',
 				thrown$first,
 				input.thrown ?? []
 			)
 				? undefined
 				: b.throws(
-						declaration_member_method_signature_static_extern_protected$296_thrown$item(thrown$first),
-						...thrown$rest.map(declaration_member_method_signature_static_extern_protected$296_thrown$item)
+						declaration_member_method_signature_static_extern_protected_internal$296_thrown$item(thrown$first),
+						...thrown$rest.map(declaration_member_method_signature_static_extern_protected_internal$296_thrown$item)
 					),
 			parameters: b.formalParameters(
 				input.receiver === undefined
 					? undefined
 					: b.formalParametersElementsReceiver({
 							formalParametersElementsReceiverGroup: holdsNone(
-								'declaration.member.method.signature.static.extern.protected.parameters',
+								'declaration.member.method.signature.static.extern.protected.internal.parameters',
 								parameters$first,
 								input.parameters ?? []
 							)
 								? undefined
 								: [
 										b.formalParametersElements(
-											declaration_member_method_signature_static_extern_protected$296_parameters$1(parameters$first),
+											declaration_member_method_signature_static_extern_protected_internal$296_parameters$1(
+												parameters$first
+											),
 											...parameters$rest.map(
-												declaration_member_method_signature_static_extern_protected$296_parameters$1
+												declaration_member_method_signature_static_extern_protected_internal$296_parameters$1
 											)
 										)
 									],
-							receiver: declaration_member_method_signature_static_extern_protected$296_receiver(input.receiver)
+							receiver: declaration_member_method_signature_static_extern_protected_internal$296_receiver(
+								input.receiver
+							)
 						})
 			),
 			dimensions: holdsNone(
-				'declaration.member.method.signature.static.extern.protected.dimensions',
+				'declaration.member.method.signature.static.extern.protected.internal.dimensions',
 				dimensions$first,
 				input.dimensions ?? []
 			)
 				? undefined
 				: b.dimensions(
-						declaration_member_method_signature_static_extern_protected$296_dimensions(dimensions$first),
-						...dimensions$rest.map(declaration_member_method_signature_static_extern_protected$296_dimensions)
+						declaration_member_method_signature_static_extern_protected_internal$296_dimensions(dimensions$first),
+						...dimensions$rest.map(declaration_member_method_signature_static_extern_protected_internal$296_dimensions)
 					),
 			attributes: (attributes$divided.trailing ?? []).map(
-				declaration_member_method_signature_static_extern_protected$296_attributes$1
+				declaration_member_method_signature_static_extern_protected_internal$296_attributes$1
 			)
 		});
-	throw noFormBuildsError('java', 'declaration.member.method.signature.static.extern.protected', input, []);
+	throw noFormBuildsError('java', 'declaration.member.method.signature.static.extern.protected.internal', input, []);
 };
 const declaration_member_method_signature_static_extern_public$296 = (
 	input: ArmInput<
@@ -83409,22 +83749,28 @@ const declaration_member_method_signature_static_private$296 = (
 		});
 	throw noFormBuildsError('java', 'declaration.member.method.signature.static.private', input, []);
 };
-const declaration_member_method_signature_static_protected$296 = (
+const declaration_member_method_signature_static_protected_internal$296 = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.member.method.signature.static.protected', 'signature.static.protected'>,
-		declaration_member_method_signature_static_protected$Slots
+		PathInput<
+			JavaMap,
+			'declaration.member.method.signature.static.protected.internal',
+			'signature.static.protected.internal'
+		>,
+		declaration_member_method_signature_static_protected_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
 	refuseUnheld(
-		'declaration.member.method.signature.static.protected',
+		'declaration.member.method.signature.static.protected.internal',
 		input,
 		['attributes', 'dimensions', 'name', 'parameters', 'receiver', 'returnType', 'split', 'thrown', 'typeParameters'],
 		['default', 'final', 'strictfp', 'synchronized']
 	);
-	if (input.attributes === undefined) return missing('declaration.member.method.signature.static.protected.attributes');
-	if (input.parameters === undefined) return missing('declaration.member.method.signature.static.protected.parameters');
+	if (input.attributes === undefined)
+		return missing('declaration.member.method.signature.static.protected.internal.attributes');
+	if (input.parameters === undefined)
+		return missing('declaration.member.method.signature.static.protected.internal.parameters');
 	const attributes$divided = dividedAt(
-		'declaration.member.method.signature.static.protected.split',
+		'declaration.member.method.signature.static.protected.internal.split',
 		input.attributes ?? [],
 		input.split
 	);
@@ -83439,19 +83785,21 @@ const declaration_member_method_signature_static_protected$296 = (
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
 			typeParameters: holdsNone(
-				'declaration.member.method.signature.static.protected.typeParameters',
+				'declaration.member.method.signature.static.protected.internal.typeParameters',
 				typeParameters$first,
 				input.typeParameters ?? []
 			)
 				? undefined
 				: b.typeParameters(
-						declaration_member_method_signature_static_protected$296_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_member_method_signature_static_protected$296_typeParameters$item)
+						declaration_member_method_signature_static_protected_internal$296_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(
+							declaration_member_method_signature_static_protected_internal$296_typeParameters$item
+						)
 					),
 			modifiers: b.modifiers(
 				...atLeast('elements', 1, [
 					...(attributes$divided.leading ?? []).map(
-						declaration_member_method_signature_static_protected$296_attributes
+						declaration_member_method_signature_static_protected_internal$296_attributes
 					),
 					123,
 					86,
@@ -83463,57 +83811,63 @@ const declaration_member_method_signature_static_protected$296 = (
 			),
 			returnType:
 				input.returnType === undefined
-					? missing('declaration.member.method.signature.static.protected.returnType')
-					: declaration_member_method_signature_static_protected$296_returnType(input.returnType),
-			name: declaration_member_method_signature_static_protected$296_name(input.name),
-			thrown: holdsNone('declaration.member.method.signature.static.protected.thrown', thrown$first, input.thrown ?? [])
+					? missing('declaration.member.method.signature.static.protected.internal.returnType')
+					: declaration_member_method_signature_static_protected_internal$296_returnType(input.returnType),
+			name: declaration_member_method_signature_static_protected_internal$296_name(input.name),
+			thrown: holdsNone(
+				'declaration.member.method.signature.static.protected.internal.thrown',
+				thrown$first,
+				input.thrown ?? []
+			)
 				? undefined
 				: b.throws(
-						declaration_member_method_signature_static_protected$296_thrown$item(thrown$first),
-						...thrown$rest.map(declaration_member_method_signature_static_protected$296_thrown$item)
+						declaration_member_method_signature_static_protected_internal$296_thrown$item(thrown$first),
+						...thrown$rest.map(declaration_member_method_signature_static_protected_internal$296_thrown$item)
 					),
 			parameters: b.formalParameters(
 				holdsNone(
-					'declaration.member.method.signature.static.protected.parameters',
+					'declaration.member.method.signature.static.protected.internal.parameters',
 					parameters$first,
 					input.parameters ?? []
 				)
 					? undefined
 					: b.formalParametersElements(
-							declaration_member_method_signature_static_protected$296_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method_signature_static_protected$296_parameters)
+							declaration_member_method_signature_static_protected_internal$296_parameters(parameters$first),
+							...parameters$rest.map(declaration_member_method_signature_static_protected_internal$296_parameters)
 						)
 			),
 			dimensions: holdsNone(
-				'declaration.member.method.signature.static.protected.dimensions',
+				'declaration.member.method.signature.static.protected.internal.dimensions',
 				dimensions$first,
 				input.dimensions ?? []
 			)
 				? undefined
 				: b.dimensions(
-						declaration_member_method_signature_static_protected$296_dimensions(dimensions$first),
-						...dimensions$rest.map(declaration_member_method_signature_static_protected$296_dimensions)
+						declaration_member_method_signature_static_protected_internal$296_dimensions(dimensions$first),
+						...dimensions$rest.map(declaration_member_method_signature_static_protected_internal$296_dimensions)
 					),
 			attributes: (attributes$divided.trailing ?? []).map(
-				declaration_member_method_signature_static_protected$296_attributes$1
+				declaration_member_method_signature_static_protected_internal$296_attributes$1
 			)
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
 			typeParameters: holdsNone(
-				'declaration.member.method.signature.static.protected.typeParameters',
+				'declaration.member.method.signature.static.protected.internal.typeParameters',
 				typeParameters$first,
 				input.typeParameters ?? []
 			)
 				? undefined
 				: b.typeParameters(
-						declaration_member_method_signature_static_protected$296_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_member_method_signature_static_protected$296_typeParameters$item)
+						declaration_member_method_signature_static_protected_internal$296_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(
+							declaration_member_method_signature_static_protected_internal$296_typeParameters$item
+						)
 					),
 			modifiers: b.modifiers(
 				...atLeast('elements', 1, [
 					...(attributes$divided.leading ?? []).map(
-						declaration_member_method_signature_static_protected$296_attributes
+						declaration_member_method_signature_static_protected_internal$296_attributes
 					),
 					123,
 					86,
@@ -83525,49 +83879,55 @@ const declaration_member_method_signature_static_protected$296 = (
 			),
 			returnType:
 				input.returnType === undefined
-					? missing('declaration.member.method.signature.static.protected.returnType')
-					: declaration_member_method_signature_static_protected$296_returnType(input.returnType),
-			name: declaration_member_method_signature_static_protected$296_name(input.name),
-			thrown: holdsNone('declaration.member.method.signature.static.protected.thrown', thrown$first, input.thrown ?? [])
+					? missing('declaration.member.method.signature.static.protected.internal.returnType')
+					: declaration_member_method_signature_static_protected_internal$296_returnType(input.returnType),
+			name: declaration_member_method_signature_static_protected_internal$296_name(input.name),
+			thrown: holdsNone(
+				'declaration.member.method.signature.static.protected.internal.thrown',
+				thrown$first,
+				input.thrown ?? []
+			)
 				? undefined
 				: b.throws(
-						declaration_member_method_signature_static_protected$296_thrown$item(thrown$first),
-						...thrown$rest.map(declaration_member_method_signature_static_protected$296_thrown$item)
+						declaration_member_method_signature_static_protected_internal$296_thrown$item(thrown$first),
+						...thrown$rest.map(declaration_member_method_signature_static_protected_internal$296_thrown$item)
 					),
 			parameters: b.formalParameters(
 				input.receiver === undefined
 					? undefined
 					: b.formalParametersElementsReceiver({
 							formalParametersElementsReceiverGroup: holdsNone(
-								'declaration.member.method.signature.static.protected.parameters',
+								'declaration.member.method.signature.static.protected.internal.parameters',
 								parameters$first,
 								input.parameters ?? []
 							)
 								? undefined
 								: [
 										b.formalParametersElements(
-											declaration_member_method_signature_static_protected$296_parameters$1(parameters$first),
-											...parameters$rest.map(declaration_member_method_signature_static_protected$296_parameters$1)
+											declaration_member_method_signature_static_protected_internal$296_parameters$1(parameters$first),
+											...parameters$rest.map(
+												declaration_member_method_signature_static_protected_internal$296_parameters$1
+											)
 										)
 									],
-							receiver: declaration_member_method_signature_static_protected$296_receiver(input.receiver)
+							receiver: declaration_member_method_signature_static_protected_internal$296_receiver(input.receiver)
 						})
 			),
 			dimensions: holdsNone(
-				'declaration.member.method.signature.static.protected.dimensions',
+				'declaration.member.method.signature.static.protected.internal.dimensions',
 				dimensions$first,
 				input.dimensions ?? []
 			)
 				? undefined
 				: b.dimensions(
-						declaration_member_method_signature_static_protected$296_dimensions(dimensions$first),
-						...dimensions$rest.map(declaration_member_method_signature_static_protected$296_dimensions)
+						declaration_member_method_signature_static_protected_internal$296_dimensions(dimensions$first),
+						...dimensions$rest.map(declaration_member_method_signature_static_protected_internal$296_dimensions)
 					),
 			attributes: (attributes$divided.trailing ?? []).map(
-				declaration_member_method_signature_static_protected$296_attributes$1
+				declaration_member_method_signature_static_protected_internal$296_attributes$1
 			)
 		});
-	throw noFormBuildsError('java', 'declaration.member.method.signature.static.protected', input, []);
+	throw noFormBuildsError('java', 'declaration.member.method.signature.static.protected.internal', input, []);
 };
 const declaration_member_method_signature_static_public$296 = (
 	input: ArmInput<
@@ -84045,14 +84405,14 @@ const declaration_member_method_static_private$296 = (
 		});
 	throw noFormBuildsError('java', 'declaration.member.method.static.private', input, []);
 };
-const declaration_member_method_static_protected$296 = (
+const declaration_member_method_static_protected_internal$296 = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.member.method.static.protected', 'method.static.protected'>,
-		declaration_member_method_static_protected$Slots
+		PathInput<JavaMap, 'declaration.member.method.static.protected.internal', 'method.static.protected.internal'>,
+		declaration_member_method_static_protected_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
 	refuseUnheld(
-		'declaration.member.method.static.protected',
+		'declaration.member.method.static.protected.internal',
 		input,
 		[
 			'attributes',
@@ -84068,10 +84428,10 @@ const declaration_member_method_static_protected$296 = (
 		],
 		['default', 'final', 'strictfp', 'synchronized']
 	);
-	if (input.attributes === undefined) return missing('declaration.member.method.static.protected.attributes');
-	if (input.parameters === undefined) return missing('declaration.member.method.static.protected.parameters');
+	if (input.attributes === undefined) return missing('declaration.member.method.static.protected.internal.attributes');
+	if (input.parameters === undefined) return missing('declaration.member.method.static.protected.internal.parameters');
 	const attributes$divided = dividedAt(
-		'declaration.member.method.static.protected.split',
+		'declaration.member.method.static.protected.internal.split',
 		input.attributes ?? [],
 		input.split
 	);
@@ -84086,18 +84446,18 @@ const declaration_member_method_static_protected$296 = (
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
 			typeParameters: holdsNone(
-				'declaration.member.method.static.protected.typeParameters',
+				'declaration.member.method.static.protected.internal.typeParameters',
 				typeParameters$first,
 				input.typeParameters ?? []
 			)
 				? undefined
 				: b.typeParameters(
-						declaration_member_method_static_protected$296_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_member_method_static_protected$296_typeParameters$item)
+						declaration_member_method_static_protected_internal$296_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_member_method_static_protected_internal$296_typeParameters$item)
 					),
 			modifiers: b.modifiers(
 				...atLeast('elements', 1, [
-					...(attributes$divided.leading ?? []).map(declaration_member_method_static_protected$296_attributes),
+					...(attributes$divided.leading ?? []).map(declaration_member_method_static_protected_internal$296_attributes),
 					123,
 					86,
 					...((input.$modifiers ?? []).includes('final') ? ([119] as const) : []),
@@ -84108,54 +84468,62 @@ const declaration_member_method_static_protected$296 = (
 			),
 			returnType:
 				input.returnType === undefined
-					? missing('declaration.member.method.static.protected.returnType')
-					: declaration_member_method_static_protected$296_returnType(input.returnType),
-			name: declaration_member_method_static_protected$296_name(input.name),
-			thrown: holdsNone('declaration.member.method.static.protected.thrown', thrown$first, input.thrown ?? [])
+					? missing('declaration.member.method.static.protected.internal.returnType')
+					: declaration_member_method_static_protected_internal$296_returnType(input.returnType),
+			name: declaration_member_method_static_protected_internal$296_name(input.name),
+			thrown: holdsNone('declaration.member.method.static.protected.internal.thrown', thrown$first, input.thrown ?? [])
 				? undefined
 				: b.throws(
-						declaration_member_method_static_protected$296_thrown$item(thrown$first),
-						...thrown$rest.map(declaration_member_method_static_protected$296_thrown$item)
+						declaration_member_method_static_protected_internal$296_thrown$item(thrown$first),
+						...thrown$rest.map(declaration_member_method_static_protected_internal$296_thrown$item)
 					),
 			parameters: b.formalParameters(
-				holdsNone('declaration.member.method.static.protected.parameters', parameters$first, input.parameters ?? [])
+				holdsNone(
+					'declaration.member.method.static.protected.internal.parameters',
+					parameters$first,
+					input.parameters ?? []
+				)
 					? undefined
 					: b.formalParametersElements(
-							declaration_member_method_static_protected$296_parameters(parameters$first),
-							...parameters$rest.map(declaration_member_method_static_protected$296_parameters)
+							declaration_member_method_static_protected_internal$296_parameters(parameters$first),
+							...parameters$rest.map(declaration_member_method_static_protected_internal$296_parameters)
 						)
 			),
 			dimensions: holdsNone(
-				'declaration.member.method.static.protected.dimensions',
+				'declaration.member.method.static.protected.internal.dimensions',
 				dimensions$first,
 				input.dimensions ?? []
 			)
 				? undefined
 				: b.dimensions(
-						declaration_member_method_static_protected$296_dimensions(dimensions$first),
-						...dimensions$rest.map(declaration_member_method_static_protected$296_dimensions)
+						declaration_member_method_static_protected_internal$296_dimensions(dimensions$first),
+						...dimensions$rest.map(declaration_member_method_static_protected_internal$296_dimensions)
 					),
 			body:
 				input.statements === undefined
 					? b.block()
-					: b.block(...(input.statements ?? []).map(declaration_member_method_static_protected$296_statements)),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_static_protected$296_attributes$1)
+					: b.block(
+							...(input.statements ?? []).map(declaration_member_method_static_protected_internal$296_statements)
+						),
+			attributes: (attributes$divided.trailing ?? []).map(
+				declaration_member_method_static_protected_internal$296_attributes$1
+			)
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
 			typeParameters: holdsNone(
-				'declaration.member.method.static.protected.typeParameters',
+				'declaration.member.method.static.protected.internal.typeParameters',
 				typeParameters$first,
 				input.typeParameters ?? []
 			)
 				? undefined
 				: b.typeParameters(
-						declaration_member_method_static_protected$296_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_member_method_static_protected$296_typeParameters$item)
+						declaration_member_method_static_protected_internal$296_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_member_method_static_protected_internal$296_typeParameters$item)
 					),
 			modifiers: b.modifiers(
 				...atLeast('elements', 1, [
-					...(attributes$divided.leading ?? []).map(declaration_member_method_static_protected$296_attributes),
+					...(attributes$divided.leading ?? []).map(declaration_member_method_static_protected_internal$296_attributes),
 					123,
 					86,
 					...((input.$modifiers ?? []).includes('final') ? ([119] as const) : []),
@@ -84166,51 +84534,55 @@ const declaration_member_method_static_protected$296 = (
 			),
 			returnType:
 				input.returnType === undefined
-					? missing('declaration.member.method.static.protected.returnType')
-					: declaration_member_method_static_protected$296_returnType(input.returnType),
-			name: declaration_member_method_static_protected$296_name(input.name),
-			thrown: holdsNone('declaration.member.method.static.protected.thrown', thrown$first, input.thrown ?? [])
+					? missing('declaration.member.method.static.protected.internal.returnType')
+					: declaration_member_method_static_protected_internal$296_returnType(input.returnType),
+			name: declaration_member_method_static_protected_internal$296_name(input.name),
+			thrown: holdsNone('declaration.member.method.static.protected.internal.thrown', thrown$first, input.thrown ?? [])
 				? undefined
 				: b.throws(
-						declaration_member_method_static_protected$296_thrown$item(thrown$first),
-						...thrown$rest.map(declaration_member_method_static_protected$296_thrown$item)
+						declaration_member_method_static_protected_internal$296_thrown$item(thrown$first),
+						...thrown$rest.map(declaration_member_method_static_protected_internal$296_thrown$item)
 					),
 			parameters: b.formalParameters(
 				input.receiver === undefined
 					? undefined
 					: b.formalParametersElementsReceiver({
 							formalParametersElementsReceiverGroup: holdsNone(
-								'declaration.member.method.static.protected.parameters',
+								'declaration.member.method.static.protected.internal.parameters',
 								parameters$first,
 								input.parameters ?? []
 							)
 								? undefined
 								: [
 										b.formalParametersElements(
-											declaration_member_method_static_protected$296_parameters$1(parameters$first),
-											...parameters$rest.map(declaration_member_method_static_protected$296_parameters$1)
+											declaration_member_method_static_protected_internal$296_parameters$1(parameters$first),
+											...parameters$rest.map(declaration_member_method_static_protected_internal$296_parameters$1)
 										)
 									],
-							receiver: declaration_member_method_static_protected$296_receiver(input.receiver)
+							receiver: declaration_member_method_static_protected_internal$296_receiver(input.receiver)
 						})
 			),
 			dimensions: holdsNone(
-				'declaration.member.method.static.protected.dimensions',
+				'declaration.member.method.static.protected.internal.dimensions',
 				dimensions$first,
 				input.dimensions ?? []
 			)
 				? undefined
 				: b.dimensions(
-						declaration_member_method_static_protected$296_dimensions(dimensions$first),
-						...dimensions$rest.map(declaration_member_method_static_protected$296_dimensions)
+						declaration_member_method_static_protected_internal$296_dimensions(dimensions$first),
+						...dimensions$rest.map(declaration_member_method_static_protected_internal$296_dimensions)
 					),
 			body:
 				input.statements === undefined
 					? b.block()
-					: b.block(...(input.statements ?? []).map(declaration_member_method_static_protected$296_statements)),
-			attributes: (attributes$divided.trailing ?? []).map(declaration_member_method_static_protected$296_attributes$1)
+					: b.block(
+							...(input.statements ?? []).map(declaration_member_method_static_protected_internal$296_statements)
+						),
+			attributes: (attributes$divided.trailing ?? []).map(
+				declaration_member_method_static_protected_internal$296_attributes$1
+			)
 		});
-	throw noFormBuildsError('java', 'declaration.member.method.static.protected', input, []);
+	throw noFormBuildsError('java', 'declaration.member.method.static.protected.internal', input, []);
 };
 const declaration_member_method_static_public$296 = (
 	input: ArmInput<
@@ -84725,20 +85097,20 @@ const declaration_type_class_private$250 = (
 		)
 	});
 };
-const declaration_type_class_protected$250 = (
+const declaration_type_class_protected_internal$250 = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.type.class.protected', 'class.protected'>,
-		declaration_type_class_protected$Slots
+		PathInput<JavaMap, 'declaration.type.class.protected.internal', 'class.protected.internal'>,
+		declaration_type_class_protected_internal$Slots
 	>
 ): ReturnType<typeof b.classDeclaration> => {
 	refuseUnheld(
-		'declaration.type.class.protected',
+		'declaration.type.class.protected.internal',
 		input,
 		['attributes', 'extends', 'implements', 'members', 'name', 'permitting', 'typeParameters'],
 		['abstract', 'final', 'nonSealed', 'sealed', 'static', 'strictfp']
 	);
-	if (input.attributes === undefined) return missing('declaration.type.class.protected.attributes');
-	if (input.members === undefined) return missing('declaration.type.class.protected.members');
+	if (input.attributes === undefined) return missing('declaration.type.class.protected.internal.attributes');
+	if (input.members === undefined) return missing('declaration.type.class.protected.internal.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const implements$first = (input.implements ?? [])[0];
@@ -84750,47 +85122,56 @@ const declaration_type_class_protected$250 = (
 	const attributes$first = (input.attributes ?? [])[0];
 	const attributes$rest = (input.attributes ?? []).slice(1);
 	return b.classDeclaration({
-		name: declaration_type_class_protected$250_name(input.name),
+		name: declaration_type_class_protected_internal$250_name(input.name),
 		typeParameters: holdsNone(
-			'declaration.type.class.protected.typeParameters',
+			'declaration.type.class.protected.internal.typeParameters',
 			typeParameters$first,
 			input.typeParameters ?? []
 		)
 			? undefined
 			: b.typeParameters(
-					declaration_type_class_protected$250_typeParameters$item(typeParameters$first),
-					...typeParameters$rest.map(declaration_type_class_protected$250_typeParameters$item)
+					declaration_type_class_protected_internal$250_typeParameters$item(typeParameters$first),
+					...typeParameters$rest.map(declaration_type_class_protected_internal$250_typeParameters$item)
 				),
-		extends: input.extends === undefined ? undefined : declaration_type_class_protected$250_extends(input.extends),
-		implements: holdsNone('declaration.type.class.protected.implements', implements$first, input.implements ?? [])
+		extends:
+			input.extends === undefined ? undefined : declaration_type_class_protected_internal$250_extends(input.extends),
+		implements: holdsNone(
+			'declaration.type.class.protected.internal.implements',
+			implements$first,
+			input.implements ?? []
+		)
 			? undefined
 			: b.superInterfaces(
 					b.typeList(
-						declaration_type_class_protected$250_implements$item(implements$first),
-						...implements$rest.map(declaration_type_class_protected$250_implements$item)
+						declaration_type_class_protected_internal$250_implements$item(implements$first),
+						...implements$rest.map(declaration_type_class_protected_internal$250_implements$item)
 					)
 				),
-		permitting: holdsNone('declaration.type.class.protected.permitting', permitting$first, input.permitting ?? [])
+		permitting: holdsNone(
+			'declaration.type.class.protected.internal.permitting',
+			permitting$first,
+			input.permitting ?? []
+		)
 			? undefined
 			: b.permits(
 					b.typeList(
-						declaration_type_class_protected$250_permitting$item(permitting$first),
-						...permitting$rest.map(declaration_type_class_protected$250_permitting$item)
+						declaration_type_class_protected_internal$250_permitting$item(permitting$first),
+						...permitting$rest.map(declaration_type_class_protected_internal$250_permitting$item)
 					)
 				),
-		body: holdsNone('declaration.type.class.protected.members', members$first, input.members ?? [])
+		body: holdsNone('declaration.type.class.protected.internal.members', members$first, input.members ?? [])
 			? b.classBody()
 			: b.classBody(
-					declaration_type_class_protected$250_members$item(members$first),
-					...members$rest.map(declaration_type_class_protected$250_members$item)
+					declaration_type_class_protected_internal$250_members$item(members$first),
+					...members$rest.map(declaration_type_class_protected_internal$250_members$item)
 				),
 		modifiers: b.modifiers(
 			...atLeast('elements', 1, [
-				...(holdsNone('declaration.type.class.protected.attributes', attributes$first, input.attributes ?? [])
+				...(holdsNone('declaration.type.class.protected.internal.attributes', attributes$first, input.attributes ?? [])
 					? []
 					: [
-							declaration_type_class_protected$250_attributes(attributes$first),
-							...attributes$rest.map(declaration_type_class_protected$250_attributes)
+							declaration_type_class_protected_internal$250_attributes(attributes$first),
+							...attributes$rest.map(declaration_type_class_protected_internal$250_attributes)
 						]),
 				123,
 				...((input.$modifiers ?? []).includes('abstract') ? ([125] as const) : []),
@@ -85024,20 +85405,20 @@ const declaration_type_class_record_private$267 = (
 		)
 	});
 };
-const declaration_type_class_record_protected$267 = (
+const declaration_type_class_record_protected_internal$267 = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.type.class.record.protected', 'record.protected'>,
-		declaration_type_class_record_protected$Slots
+		PathInput<JavaMap, 'declaration.type.class.record.protected.internal', 'record.protected.internal'>,
+		declaration_type_class_record_protected_internal$Slots
 	>
 ): ReturnType<typeof b.recordDeclaration> => {
 	refuseUnheld(
-		'declaration.type.class.record.protected',
+		'declaration.type.class.record.protected.internal',
 		input,
 		['attributes', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
 		['strictfp']
 	);
-	if (input.attributes === undefined) return missing('declaration.type.class.record.protected.attributes');
-	if (input.members === undefined) return missing('declaration.type.class.record.protected.members');
+	if (input.attributes === undefined) return missing('declaration.type.class.record.protected.internal.attributes');
+	if (input.members === undefined) return missing('declaration.type.class.record.protected.internal.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const implements$first = (input.implements ?? [])[0];
@@ -85049,50 +85430,54 @@ const declaration_type_class_record_protected$267 = (
 	const attributes$first = (input.attributes ?? [])[0];
 	const attributes$rest = (input.attributes ?? []).slice(1);
 	return b.recordDeclaration({
-		name: declaration_type_class_record_protected$267_name(input.name),
+		name: declaration_type_class_record_protected_internal$267_name(input.name),
 		typeParameters: holdsNone(
-			'declaration.type.class.record.protected.typeParameters',
+			'declaration.type.class.record.protected.internal.typeParameters',
 			typeParameters$first,
 			input.typeParameters ?? []
 		)
 			? undefined
 			: b.typeParameters(
-					declaration_type_class_record_protected$267_typeParameters$item(typeParameters$first),
-					...typeParameters$rest.map(declaration_type_class_record_protected$267_typeParameters$item)
+					declaration_type_class_record_protected_internal$267_typeParameters$item(typeParameters$first),
+					...typeParameters$rest.map(declaration_type_class_record_protected_internal$267_typeParameters$item)
 				),
 		implements: holdsNone(
-			'declaration.type.class.record.protected.implements',
+			'declaration.type.class.record.protected.internal.implements',
 			implements$first,
 			input.implements ?? []
 		)
 			? undefined
 			: b.superInterfaces(
 					b.typeList(
-						declaration_type_class_record_protected$267_implements$item(implements$first),
-						...implements$rest.map(declaration_type_class_record_protected$267_implements$item)
+						declaration_type_class_record_protected_internal$267_implements$item(implements$first),
+						...implements$rest.map(declaration_type_class_record_protected_internal$267_implements$item)
 					)
 				),
-		body: holdsNone('declaration.type.class.record.protected.members', members$first, input.members ?? [])
+		body: holdsNone('declaration.type.class.record.protected.internal.members', members$first, input.members ?? [])
 			? b.classBody()
 			: b.classBody(
-					declaration_type_class_record_protected$267_members$item(members$first),
-					...members$rest.map(declaration_type_class_record_protected$267_members$item)
+					declaration_type_class_record_protected_internal$267_members$item(members$first),
+					...members$rest.map(declaration_type_class_record_protected_internal$267_members$item)
 				),
 		parameters: b.formalParameters(
-			holdsNone('declaration.type.class.record.protected.parameters', parameters$first, input.parameters ?? [])
+			holdsNone('declaration.type.class.record.protected.internal.parameters', parameters$first, input.parameters ?? [])
 				? undefined
 				: b.formalParametersElements(
-						declaration_type_class_record_protected$267_parameters(parameters$first),
-						...parameters$rest.map(declaration_type_class_record_protected$267_parameters)
+						declaration_type_class_record_protected_internal$267_parameters(parameters$first),
+						...parameters$rest.map(declaration_type_class_record_protected_internal$267_parameters)
 					)
 		),
 		modifiers: b.modifiers(
 			...atLeast('elements', 1, [
-				...(holdsNone('declaration.type.class.record.protected.attributes', attributes$first, input.attributes ?? [])
+				...(holdsNone(
+					'declaration.type.class.record.protected.internal.attributes',
+					attributes$first,
+					input.attributes ?? []
+				)
 					? []
 					: [
-							declaration_type_class_record_protected$267_attributes(attributes$first),
-							...attributes$rest.map(declaration_type_class_record_protected$267_attributes)
+							declaration_type_class_record_protected_internal$267_attributes(attributes$first),
+							...attributes$rest.map(declaration_type_class_record_protected_internal$267_attributes)
 						]),
 				123,
 				...((input.$modifiers ?? []).includes('strictfp') ? ([126] as const) : [])
@@ -85309,15 +85694,20 @@ const declaration_type_enum_private$246 = (
 		)
 	});
 };
-const declaration_type_enum_protected$246 = (
+const declaration_type_enum_protected_internal$246 = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.type.enum.protected', 'enum.protected'>,
-		declaration_type_enum_protected$Slots
+		PathInput<JavaMap, 'declaration.type.enum.protected.internal', 'enum.protected.internal'>,
+		declaration_type_enum_protected_internal$Slots
 	>
 ): ReturnType<typeof b.enumDeclaration> => {
-	refuseUnheld('declaration.type.enum.protected', input, ['attributes', 'implements', 'members', 'name'], ['strictfp']);
-	if (input.attributes === undefined) return missing('declaration.type.enum.protected.attributes');
-	if (input.members === undefined) return missing('declaration.type.enum.protected.members');
+	refuseUnheld(
+		'declaration.type.enum.protected.internal',
+		input,
+		['attributes', 'implements', 'members', 'name'],
+		['strictfp']
+	);
+	if (input.attributes === undefined) return missing('declaration.type.enum.protected.internal.attributes');
+	if (input.members === undefined) return missing('declaration.type.enum.protected.internal.members');
 	const members$divided = {
 		leading: (input.members ?? []).filter((item) =>
 			sitsIn(item, ['declaration.member.enum_member', 'enum_member'], [249])
@@ -85335,44 +85725,48 @@ const declaration_type_enum_protected$246 = (
 	const attributes$first = (input.attributes ?? [])[0];
 	const attributes$rest = (input.attributes ?? []).slice(1);
 	return b.enumDeclaration({
-		name: declaration_type_enum_protected$246_name(input.name),
-		implements: holdsNone('declaration.type.enum.protected.implements', implements$first, input.implements ?? [])
+		name: declaration_type_enum_protected_internal$246_name(input.name),
+		implements: holdsNone(
+			'declaration.type.enum.protected.internal.implements',
+			implements$first,
+			input.implements ?? []
+		)
 			? undefined
 			: b.superInterfaces(
 					b.typeList(
-						declaration_type_enum_protected$246_implements$item(implements$first),
-						...implements$rest.map(declaration_type_enum_protected$246_implements$item)
+						declaration_type_enum_protected_internal$246_implements$item(implements$first),
+						...implements$rest.map(declaration_type_enum_protected_internal$246_implements$item)
 					)
 				),
 		body: b.enumBody({
 			enumConstants: holdsNone(
-				'declaration.type.enum.protected.members',
+				'declaration.type.enum.protected.internal.members',
 				members$leading$first,
 				members$divided.leading ?? []
 			)
 				? undefined
 				: b.enumConstants(
-						declaration_type_enum_protected$246_members(members$leading$first),
-						...members$leading$rest.map(declaration_type_enum_protected$246_members)
+						declaration_type_enum_protected_internal$246_members(members$leading$first),
+						...members$leading$rest.map(declaration_type_enum_protected_internal$246_members)
 					),
 			enumBodyDeclarations: holdsNone(
-				'declaration.type.enum.protected.members',
+				'declaration.type.enum.protected.internal.members',
 				members$trailing$first,
 				members$divided.trailing ?? []
 			)
 				? undefined
 				: b.enumBodyDeclarations(
-						declaration_type_enum_protected$246_members$1(members$trailing$first),
-						...members$trailing$rest.map(declaration_type_enum_protected$246_members$1)
+						declaration_type_enum_protected_internal$246_members$1(members$trailing$first),
+						...members$trailing$rest.map(declaration_type_enum_protected_internal$246_members$1)
 					)
 		}),
 		modifiers: b.modifiers(
 			...atLeast('elements', 1, [
-				...(holdsNone('declaration.type.enum.protected.attributes', attributes$first, input.attributes ?? [])
+				...(holdsNone('declaration.type.enum.protected.internal.attributes', attributes$first, input.attributes ?? [])
 					? []
 					: [
-							declaration_type_enum_protected$246_attributes(attributes$first),
-							...attributes$rest.map(declaration_type_enum_protected$246_attributes)
+							declaration_type_enum_protected_internal$246_attributes(attributes$first),
+							...attributes$rest.map(declaration_type_enum_protected_internal$246_attributes)
 						]),
 				123,
 				...((input.$modifiers ?? []).includes('strictfp') ? ([126] as const) : [])
@@ -85603,43 +85997,48 @@ const declaration_type_interface_annotation_private$268 = (
 		)
 	});
 };
-const declaration_type_interface_annotation_protected$268 = (
+const declaration_type_interface_annotation_protected_internal$268 = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.type.interface.annotation.protected', 'annotation.protected'>,
-		declaration_type_interface_annotation_protected$Slots
+		PathInput<JavaMap, 'declaration.type.interface.annotation.protected.internal', 'annotation.protected.internal'>,
+		declaration_type_interface_annotation_protected_internal$Slots
 	>
 ): ReturnType<typeof b.annotationTypeDeclaration> => {
 	refuseUnheld(
-		'declaration.type.interface.annotation.protected',
+		'declaration.type.interface.annotation.protected.internal',
 		input,
 		['attributes', 'members', 'name'],
 		['strictfp']
 	);
-	if (input.attributes === undefined) return missing('declaration.type.interface.annotation.protected.attributes');
-	if (input.members === undefined) return missing('declaration.type.interface.annotation.protected.members');
+	if (input.attributes === undefined)
+		return missing('declaration.type.interface.annotation.protected.internal.attributes');
+	if (input.members === undefined) return missing('declaration.type.interface.annotation.protected.internal.members');
 	const members$first = (input.members ?? [])[0];
 	const members$rest = (input.members ?? []).slice(1);
 	const attributes$first = (input.attributes ?? [])[0];
 	const attributes$rest = (input.attributes ?? []).slice(1);
 	return b.annotationTypeDeclaration({
-		name: declaration_type_interface_annotation_protected$268_name(input.name),
-		body: holdsNone('declaration.type.interface.annotation.protected.members', members$first, input.members ?? [])
+		name: declaration_type_interface_annotation_protected_internal$268_name(input.name),
+		body: holdsNone(
+			'declaration.type.interface.annotation.protected.internal.members',
+			members$first,
+			input.members ?? []
+		)
 			? b.annotationTypeBody()
 			: b.annotationTypeBody(
-					declaration_type_interface_annotation_protected$268_members$item(members$first),
-					...members$rest.map(declaration_type_interface_annotation_protected$268_members$item)
+					declaration_type_interface_annotation_protected_internal$268_members$item(members$first),
+					...members$rest.map(declaration_type_interface_annotation_protected_internal$268_members$item)
 				),
 		modifiers: b.modifiers(
 			...atLeast('elements', 1, [
 				...(holdsNone(
-					'declaration.type.interface.annotation.protected.attributes',
+					'declaration.type.interface.annotation.protected.internal.attributes',
 					attributes$first,
 					input.attributes ?? []
 				)
 					? []
 					: [
-							declaration_type_interface_annotation_protected$268_attributes(attributes$first),
-							...attributes$rest.map(declaration_type_interface_annotation_protected$268_attributes)
+							declaration_type_interface_annotation_protected_internal$268_attributes(attributes$first),
+							...attributes$rest.map(declaration_type_interface_annotation_protected_internal$268_attributes)
 						]),
 				123,
 				...((input.$modifiers ?? []).includes('strictfp') ? ([126] as const) : [])
@@ -85760,20 +86159,20 @@ const declaration_type_interface_private$272 = (
 		)
 	});
 };
-const declaration_type_interface_protected$272 = (
+const declaration_type_interface_protected_internal$272 = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.type.interface.protected', 'interface.protected'>,
-		declaration_type_interface_protected$Slots
+		PathInput<JavaMap, 'declaration.type.interface.protected.internal', 'interface.protected.internal'>,
+		declaration_type_interface_protected_internal$Slots
 	>
 ): ReturnType<typeof b.interfaceDeclaration> => {
 	refuseUnheld(
-		'declaration.type.interface.protected',
+		'declaration.type.interface.protected.internal',
 		input,
 		['attributes', 'extends', 'members', 'name', 'permitting', 'typeParameters'],
 		['nonSealed', 'sealed', 'strictfp']
 	);
-	if (input.attributes === undefined) return missing('declaration.type.interface.protected.attributes');
-	if (input.members === undefined) return missing('declaration.type.interface.protected.members');
+	if (input.attributes === undefined) return missing('declaration.type.interface.protected.internal.attributes');
+	if (input.members === undefined) return missing('declaration.type.interface.protected.internal.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const extends$first = (input.extends ?? [])[0];
@@ -85785,46 +86184,54 @@ const declaration_type_interface_protected$272 = (
 	const attributes$first = (input.attributes ?? [])[0];
 	const attributes$rest = (input.attributes ?? []).slice(1);
 	return b.interfaceDeclaration({
-		name: declaration_type_interface_protected$272_name(input.name),
+		name: declaration_type_interface_protected_internal$272_name(input.name),
 		typeParameters: holdsNone(
-			'declaration.type.interface.protected.typeParameters',
+			'declaration.type.interface.protected.internal.typeParameters',
 			typeParameters$first,
 			input.typeParameters ?? []
 		)
 			? undefined
 			: b.typeParameters(
-					declaration_type_interface_protected$272_typeParameters$item(typeParameters$first),
-					...typeParameters$rest.map(declaration_type_interface_protected$272_typeParameters$item)
+					declaration_type_interface_protected_internal$272_typeParameters$item(typeParameters$first),
+					...typeParameters$rest.map(declaration_type_interface_protected_internal$272_typeParameters$item)
 				),
-		extends: holdsNone('declaration.type.interface.protected.extends', extends$first, input.extends ?? [])
+		extends: holdsNone('declaration.type.interface.protected.internal.extends', extends$first, input.extends ?? [])
 			? undefined
 			: b.extendsInterfaces(
 					b.typeList(
-						declaration_type_interface_protected$272_extends$item(extends$first),
-						...extends$rest.map(declaration_type_interface_protected$272_extends$item)
+						declaration_type_interface_protected_internal$272_extends$item(extends$first),
+						...extends$rest.map(declaration_type_interface_protected_internal$272_extends$item)
 					)
 				),
-		permitting: holdsNone('declaration.type.interface.protected.permitting', permitting$first, input.permitting ?? [])
+		permitting: holdsNone(
+			'declaration.type.interface.protected.internal.permitting',
+			permitting$first,
+			input.permitting ?? []
+		)
 			? undefined
 			: b.permits(
 					b.typeList(
-						declaration_type_interface_protected$272_permitting$item(permitting$first),
-						...permitting$rest.map(declaration_type_interface_protected$272_permitting$item)
+						declaration_type_interface_protected_internal$272_permitting$item(permitting$first),
+						...permitting$rest.map(declaration_type_interface_protected_internal$272_permitting$item)
 					)
 				),
-		body: holdsNone('declaration.type.interface.protected.members', members$first, input.members ?? [])
+		body: holdsNone('declaration.type.interface.protected.internal.members', members$first, input.members ?? [])
 			? b.interfaceBody()
 			: b.interfaceBody(
-					declaration_type_interface_protected$272_members$item(members$first),
-					...members$rest.map(declaration_type_interface_protected$272_members$item)
+					declaration_type_interface_protected_internal$272_members$item(members$first),
+					...members$rest.map(declaration_type_interface_protected_internal$272_members$item)
 				),
 		modifiers: b.modifiers(
 			...atLeast('elements', 1, [
-				...(holdsNone('declaration.type.interface.protected.attributes', attributes$first, input.attributes ?? [])
+				...(holdsNone(
+					'declaration.type.interface.protected.internal.attributes',
+					attributes$first,
+					input.attributes ?? []
+				)
 					? []
 					: [
-							declaration_type_interface_protected$272_attributes(attributes$first),
-							...attributes$rest.map(declaration_type_interface_protected$272_attributes)
+							declaration_type_interface_protected_internal$272_attributes(attributes$first),
+							...attributes$rest.map(declaration_type_interface_protected_internal$272_attributes)
 						]),
 				123,
 				...((input.$modifiers ?? []).includes('strictfp') ? ([126] as const) : []),
@@ -88320,14 +88727,14 @@ const declaration_member_constructor_compact_private = (
 	refuseOtherPath('declaration.member.constructor.compact.private', input);
 	return declaration_member_constructor_compact_private$297(input);
 };
-const declaration_member_constructor_compact_protected = (
+const declaration_member_constructor_compact_protected_internal = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.member.constructor.compact.protected'>,
-		declaration_member_constructor_compact_protected$Slots
+		PathInput<JavaMap, 'declaration.member.constructor.compact.protected.internal'>,
+		declaration_member_constructor_compact_protected_internal$Slots
 	>
 ): ReturnType<typeof b.compactConstructorDeclaration> => {
-	refuseOtherPath('declaration.member.constructor.compact.protected', input);
-	return declaration_member_constructor_compact_protected$297(input);
+	refuseOtherPath('declaration.member.constructor.compact.protected.internal', input);
+	return declaration_member_constructor_compact_protected_internal$297(input);
 };
 const declaration_member_constructor_compact_public = (
 	input: ArmInput<
@@ -88347,14 +88754,14 @@ const declaration_member_constructor_private = (
 	refuseOtherPath('declaration.member.constructor.private', input);
 	return declaration_member_constructor_private$261(input);
 };
-const declaration_member_constructor_protected = (
+const declaration_member_constructor_protected_internal = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.member.constructor.protected'>,
-		declaration_member_constructor_protected$Slots
+		PathInput<JavaMap, 'declaration.member.constructor.protected.internal'>,
+		declaration_member_constructor_protected_internal$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
-	refuseOtherPath('declaration.member.constructor.protected', input);
-	return declaration_member_constructor_protected$261(input);
+	refuseOtherPath('declaration.member.constructor.protected.internal', input);
+	return declaration_member_constructor_protected_internal$261(input);
 };
 const declaration_member_constructor_public = (
 	input: ArmInput<
@@ -88383,11 +88790,14 @@ const declaration_member_field_private = (
 	refuseOtherPath('declaration.member.field.private', input);
 	return declaration_member_field_private$266(input);
 };
-const declaration_member_field_protected = (
-	input: ArmInput<PathInput<JavaMap, 'declaration.member.field.protected'>, declaration_member_field_protected$Slots>
+const declaration_member_field_protected_internal = (
+	input: ArmInput<
+		PathInput<JavaMap, 'declaration.member.field.protected.internal'>,
+		declaration_member_field_protected_internal$Slots
+	>
 ): ReturnType<typeof b.fieldDeclaration> => {
-	refuseOtherPath('declaration.member.field.protected', input);
-	return declaration_member_field_protected$266(input);
+	refuseOtherPath('declaration.member.field.protected.internal', input);
+	return declaration_member_field_protected_internal$266(input);
 };
 const declaration_member_field_public = (
 	input: ArmInput<PathInput<JavaMap, 'declaration.member.field.public'>, declaration_member_field_public$Slots>
@@ -88407,11 +88817,14 @@ const declaration_member_method_private = (
 	refuseOtherPath('declaration.member.method.private', input);
 	return declaration_member_method_private$296(input);
 };
-const declaration_member_method_protected = (
-	input: ArmInput<PathInput<JavaMap, 'declaration.member.method.protected'>, declaration_member_method_protected$Slots>
+const declaration_member_method_protected_internal = (
+	input: ArmInput<
+		PathInput<JavaMap, 'declaration.member.method.protected.internal'>,
+		declaration_member_method_protected_internal$Slots
+	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseOtherPath('declaration.member.method.protected', input);
-	return declaration_member_method_protected$296(input);
+	refuseOtherPath('declaration.member.method.protected.internal', input);
+	return declaration_member_method_protected_internal$296(input);
 };
 const declaration_member_method_public = (
 	input: ArmInput<PathInput<JavaMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>
@@ -88419,14 +88832,14 @@ const declaration_member_method_public = (
 	refuseOtherPath('declaration.member.method.public', input);
 	return declaration_member_method_public$296(input);
 };
-const declaration_member_method_signature_abstract_protected = (
+const declaration_member_method_signature_abstract_protected_internal = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.member.method.signature.abstract.protected'>,
-		declaration_member_method_signature_abstract_protected$Slots
+		PathInput<JavaMap, 'declaration.member.method.signature.abstract.protected.internal'>,
+		declaration_member_method_signature_abstract_protected_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseOtherPath('declaration.member.method.signature.abstract.protected', input);
-	return declaration_member_method_signature_abstract_protected$296(input);
+	refuseOtherPath('declaration.member.method.signature.abstract.protected.internal', input);
+	return declaration_member_method_signature_abstract_protected_internal$296(input);
 };
 const declaration_member_method_signature_extern = (
 	input: ArmInput<
@@ -88446,14 +88859,14 @@ const declaration_member_method_signature_extern_private = (
 	refuseOtherPath('declaration.member.method.signature.extern.private', input);
 	return declaration_member_method_signature_extern_private$296(input);
 };
-const declaration_member_method_signature_extern_protected = (
+const declaration_member_method_signature_extern_protected_internal = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.member.method.signature.extern.protected'>,
-		declaration_member_method_signature_extern_protected$Slots
+		PathInput<JavaMap, 'declaration.member.method.signature.extern.protected.internal'>,
+		declaration_member_method_signature_extern_protected_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseOtherPath('declaration.member.method.signature.extern.protected', input);
-	return declaration_member_method_signature_extern_protected$296(input);
+	refuseOtherPath('declaration.member.method.signature.extern.protected.internal', input);
+	return declaration_member_method_signature_extern_protected_internal$296(input);
 };
 const declaration_member_method_signature_extern_public = (
 	input: ArmInput<
@@ -88473,14 +88886,14 @@ const declaration_member_method_signature_private = (
 	refuseOtherPath('declaration.member.method.signature.private', input);
 	return declaration_member_method_signature_private$296(input);
 };
-const declaration_member_method_signature_protected = (
+const declaration_member_method_signature_protected_internal = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.member.method.signature.protected'>,
-		declaration_member_method_signature_protected$Slots
+		PathInput<JavaMap, 'declaration.member.method.signature.protected.internal'>,
+		declaration_member_method_signature_protected_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseOtherPath('declaration.member.method.signature.protected', input);
-	return declaration_member_method_signature_protected$296(input);
+	refuseOtherPath('declaration.member.method.signature.protected.internal', input);
+	return declaration_member_method_signature_protected_internal$296(input);
 };
 const declaration_member_method_signature_static = (
 	input: ArmInput<
@@ -88509,14 +88922,14 @@ const declaration_member_method_signature_static_extern_private = (
 	refuseOtherPath('declaration.member.method.signature.static.extern.private', input);
 	return declaration_member_method_signature_static_extern_private$296(input);
 };
-const declaration_member_method_signature_static_extern_protected = (
+const declaration_member_method_signature_static_extern_protected_internal = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.member.method.signature.static.extern.protected'>,
-		declaration_member_method_signature_static_extern_protected$Slots
+		PathInput<JavaMap, 'declaration.member.method.signature.static.extern.protected.internal'>,
+		declaration_member_method_signature_static_extern_protected_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseOtherPath('declaration.member.method.signature.static.extern.protected', input);
-	return declaration_member_method_signature_static_extern_protected$296(input);
+	refuseOtherPath('declaration.member.method.signature.static.extern.protected.internal', input);
+	return declaration_member_method_signature_static_extern_protected_internal$296(input);
 };
 const declaration_member_method_signature_static_extern_public = (
 	input: ArmInput<
@@ -88536,14 +88949,14 @@ const declaration_member_method_signature_static_private = (
 	refuseOtherPath('declaration.member.method.signature.static.private', input);
 	return declaration_member_method_signature_static_private$296(input);
 };
-const declaration_member_method_signature_static_protected = (
+const declaration_member_method_signature_static_protected_internal = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.member.method.signature.static.protected'>,
-		declaration_member_method_signature_static_protected$Slots
+		PathInput<JavaMap, 'declaration.member.method.signature.static.protected.internal'>,
+		declaration_member_method_signature_static_protected_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseOtherPath('declaration.member.method.signature.static.protected', input);
-	return declaration_member_method_signature_static_protected$296(input);
+	refuseOtherPath('declaration.member.method.signature.static.protected.internal', input);
+	return declaration_member_method_signature_static_protected_internal$296(input);
 };
 const declaration_member_method_signature_static_public = (
 	input: ArmInput<
@@ -88569,14 +88982,14 @@ const declaration_member_method_static_private = (
 	refuseOtherPath('declaration.member.method.static.private', input);
 	return declaration_member_method_static_private$296(input);
 };
-const declaration_member_method_static_protected = (
+const declaration_member_method_static_protected_internal = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.member.method.static.protected'>,
-		declaration_member_method_static_protected$Slots
+		PathInput<JavaMap, 'declaration.member.method.static.protected.internal'>,
+		declaration_member_method_static_protected_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseOtherPath('declaration.member.method.static.protected', input);
-	return declaration_member_method_static_protected$296(input);
+	refuseOtherPath('declaration.member.method.static.protected.internal', input);
+	return declaration_member_method_static_protected_internal$296(input);
 };
 const declaration_member_method_static_public = (
 	input: ArmInput<
@@ -88644,11 +89057,14 @@ const declaration_type_class_private = (
 	refuseOtherPath('declaration.type.class.private', input);
 	return declaration_type_class_private$250(input);
 };
-const declaration_type_class_protected = (
-	input: ArmInput<PathInput<JavaMap, 'declaration.type.class.protected'>, declaration_type_class_protected$Slots>
+const declaration_type_class_protected_internal = (
+	input: ArmInput<
+		PathInput<JavaMap, 'declaration.type.class.protected.internal'>,
+		declaration_type_class_protected_internal$Slots
+	>
 ): ReturnType<typeof b.classDeclaration> => {
-	refuseOtherPath('declaration.type.class.protected', input);
-	return declaration_type_class_protected$250(input);
+	refuseOtherPath('declaration.type.class.protected.internal', input);
+	return declaration_type_class_protected_internal$250(input);
 };
 const declaration_type_class_public = (
 	input: ArmInput<PathInput<JavaMap, 'declaration.type.class.public'>, declaration_type_class_public$Slots>
@@ -88671,14 +89087,14 @@ const declaration_type_class_record_private = (
 	refuseOtherPath('declaration.type.class.record.private', input);
 	return declaration_type_class_record_private$267(input);
 };
-const declaration_type_class_record_protected = (
+const declaration_type_class_record_protected_internal = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.type.class.record.protected'>,
-		declaration_type_class_record_protected$Slots
+		PathInput<JavaMap, 'declaration.type.class.record.protected.internal'>,
+		declaration_type_class_record_protected_internal$Slots
 	>
 ): ReturnType<typeof b.recordDeclaration> => {
-	refuseOtherPath('declaration.type.class.record.protected', input);
-	return declaration_type_class_record_protected$267(input);
+	refuseOtherPath('declaration.type.class.record.protected.internal', input);
+	return declaration_type_class_record_protected_internal$267(input);
 };
 const declaration_type_class_record_public = (
 	input: ArmInput<
@@ -88701,11 +89117,14 @@ const declaration_type_enum_private = (
 	refuseOtherPath('declaration.type.enum.private', input);
 	return declaration_type_enum_private$246(input);
 };
-const declaration_type_enum_protected = (
-	input: ArmInput<PathInput<JavaMap, 'declaration.type.enum.protected'>, declaration_type_enum_protected$Slots>
+const declaration_type_enum_protected_internal = (
+	input: ArmInput<
+		PathInput<JavaMap, 'declaration.type.enum.protected.internal'>,
+		declaration_type_enum_protected_internal$Slots
+	>
 ): ReturnType<typeof b.enumDeclaration> => {
-	refuseOtherPath('declaration.type.enum.protected', input);
-	return declaration_type_enum_protected$246(input);
+	refuseOtherPath('declaration.type.enum.protected.internal', input);
+	return declaration_type_enum_protected_internal$246(input);
 };
 const declaration_type_enum_public = (
 	input: ArmInput<PathInput<JavaMap, 'declaration.type.enum.public'>, declaration_type_enum_public$Slots>
@@ -88737,14 +89156,14 @@ const declaration_type_interface_annotation_private = (
 	refuseOtherPath('declaration.type.interface.annotation.private', input);
 	return declaration_type_interface_annotation_private$268(input);
 };
-const declaration_type_interface_annotation_protected = (
+const declaration_type_interface_annotation_protected_internal = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.type.interface.annotation.protected'>,
-		declaration_type_interface_annotation_protected$Slots
+		PathInput<JavaMap, 'declaration.type.interface.annotation.protected.internal'>,
+		declaration_type_interface_annotation_protected_internal$Slots
 	>
 ): ReturnType<typeof b.annotationTypeDeclaration> => {
-	refuseOtherPath('declaration.type.interface.annotation.protected', input);
-	return declaration_type_interface_annotation_protected$268(input);
+	refuseOtherPath('declaration.type.interface.annotation.protected.internal', input);
+	return declaration_type_interface_annotation_protected_internal$268(input);
 };
 const declaration_type_interface_annotation_public = (
 	input: ArmInput<
@@ -88761,14 +89180,14 @@ const declaration_type_interface_private = (
 	refuseOtherPath('declaration.type.interface.private', input);
 	return declaration_type_interface_private$272(input);
 };
-const declaration_type_interface_protected = (
+const declaration_type_interface_protected_internal = (
 	input: ArmInput<
-		PathInput<JavaMap, 'declaration.type.interface.protected'>,
-		declaration_type_interface_protected$Slots
+		PathInput<JavaMap, 'declaration.type.interface.protected.internal'>,
+		declaration_type_interface_protected_internal$Slots
 	>
 ): ReturnType<typeof b.interfaceDeclaration> => {
-	refuseOtherPath('declaration.type.interface.protected', input);
-	return declaration_type_interface_protected$272(input);
+	refuseOtherPath('declaration.type.interface.protected.internal', input);
+	return declaration_type_interface_protected_internal$272(input);
 };
 const declaration_type_interface_public = (
 	input: ArmInput<PathInput<JavaMap, 'declaration.type.interface.public'>, declaration_type_interface_public$Slots>
@@ -89587,46 +90006,46 @@ export const portableBuild = {
 			constructor: Object.assign(declaration_member_constructor, {
 				compact: Object.assign(declaration_member_constructor_compact, {
 					private: declaration_member_constructor_compact_private,
-					protected: declaration_member_constructor_compact_protected,
+					protected: { internal: declaration_member_constructor_compact_protected_internal },
 					public: declaration_member_constructor_compact_public
 				}),
 				private: declaration_member_constructor_private,
-				protected: declaration_member_constructor_protected,
+				protected: { internal: declaration_member_constructor_protected_internal },
 				public: declaration_member_constructor_public
 			}),
 			enum_member: declaration_member_enum_member,
 			field: Object.assign(declaration_member_field, {
 				private: declaration_member_field_private,
-				protected: declaration_member_field_protected,
+				protected: { internal: declaration_member_field_protected_internal },
 				public: declaration_member_field_public
 			}),
 			method: Object.assign(declaration_member_method, {
 				private: declaration_member_method_private,
-				protected: declaration_member_method_protected,
+				protected: { internal: declaration_member_method_protected_internal },
 				public: declaration_member_method_public,
 				signature: {
-					abstract: { protected: declaration_member_method_signature_abstract_protected },
+					abstract: { protected: { internal: declaration_member_method_signature_abstract_protected_internal } },
 					extern: Object.assign(declaration_member_method_signature_extern, {
 						private: declaration_member_method_signature_extern_private,
-						protected: declaration_member_method_signature_extern_protected,
+						protected: { internal: declaration_member_method_signature_extern_protected_internal },
 						public: declaration_member_method_signature_extern_public
 					}),
 					private: declaration_member_method_signature_private,
-					protected: declaration_member_method_signature_protected,
+					protected: { internal: declaration_member_method_signature_protected_internal },
 					static: Object.assign(declaration_member_method_signature_static, {
 						extern: Object.assign(declaration_member_method_signature_static_extern, {
 							private: declaration_member_method_signature_static_extern_private,
-							protected: declaration_member_method_signature_static_extern_protected,
+							protected: { internal: declaration_member_method_signature_static_extern_protected_internal },
 							public: declaration_member_method_signature_static_extern_public
 						}),
 						private: declaration_member_method_signature_static_private,
-						protected: declaration_member_method_signature_static_protected,
+						protected: { internal: declaration_member_method_signature_static_protected_internal },
 						public: declaration_member_method_signature_static_public
 					})
 				},
 				static: Object.assign(declaration_member_method_static, {
 					private: declaration_member_method_static_private,
-					protected: declaration_member_method_static_protected,
+					protected: { internal: declaration_member_method_static_protected_internal },
 					public: declaration_member_method_static_public
 				})
 			}),
@@ -89641,27 +90060,27 @@ export const portableBuild = {
 		type: {
 			class: Object.assign(declaration_type_class, {
 				private: declaration_type_class_private,
-				protected: declaration_type_class_protected,
+				protected: { internal: declaration_type_class_protected_internal },
 				public: declaration_type_class_public,
 				record: Object.assign(declaration_type_class_record, {
 					private: declaration_type_class_record_private,
-					protected: declaration_type_class_record_protected,
+					protected: { internal: declaration_type_class_record_protected_internal },
 					public: declaration_type_class_record_public
 				})
 			}),
 			enum: Object.assign(declaration_type_enum, {
 				private: declaration_type_enum_private,
-				protected: declaration_type_enum_protected,
+				protected: { internal: declaration_type_enum_protected_internal },
 				public: declaration_type_enum_public
 			}),
 			interface: Object.assign(declaration_type_interface, {
 				annotation: Object.assign(declaration_type_interface_annotation, {
 					private: declaration_type_interface_annotation_private,
-					protected: declaration_type_interface_annotation_protected,
+					protected: { internal: declaration_type_interface_annotation_protected_internal },
 					public: declaration_type_interface_annotation_public
 				}),
 				private: declaration_type_interface_private,
-				protected: declaration_type_interface_protected,
+				protected: { internal: declaration_type_interface_protected_internal },
 				public: declaration_type_interface_public
 			})
 		},

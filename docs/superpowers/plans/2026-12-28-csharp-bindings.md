@@ -14,6 +14,7 @@
 | --- | --- | --- | --- |
 | 2026-12-28 | `class C : B, I { }` | "bases - but let's put this behavior behind a feature common to Python and C#, so we can eventually implement a lowering targeting this" | `bases`, owned by `base-lists`, which python and C# compose |
 | 2026-12-28 | `protected internal`, `private protected`, `file` | "Nested but we should consider whether there are common cross language terms that we can alias from/to" | `.protected.internal`, `.private.protected`, `.private.file` |
+| 2026-12-28 | java's `protected`, which its package sees too | the approved split, in the user's comment on the pull request; "Can you address codex's recommendations on 1800?" (2026-12-29) | `union-visibility` owns `.protected.internal` (C# and java), `intersection-visibility` owns `.private.protected` (C#); java's 15 `protected` claims read `.protected.internal` |
 | 2026-12-28 | another language's word for a level | "Add fileprivate", then the path "`.private.fileprivate` (Recommended)" | `fileprivate` is a synonym of the segment `file`, so a claim may write `private.fileprivate` for `private.file` |
 | 2026-12-28 | `#if`, `#region`, … | "Definitely another namespace think we open an issue for it" | no directive is claimed; each stands in the inventory with its reason |
 | 2026-12-27 | a Go field's tag | "Backquotes" | the default of go's `field_declaration` tag, carried by this branch with the three defaults below |

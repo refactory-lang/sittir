@@ -54,7 +54,6 @@ import type * as classWhereClauses from './features/parametric-polymorphism/wher
 import type * as classes from './features/methods/classes/index.ts';
 import type * as coalescingAssignment from './features/nullish-coalescing/coalescing-assignment/index.ts';
 import type * as coerciveEquality from './features/coercive-equality/index.ts';
-import type * as combinedVisibility from './features/visibility/combined-visibility/index.ts';
 import type * as compileTimeEvaluation from './features/compile-time-evaluation/index.ts';
 import type * as complexNumbers from './features/complex-numbers/index.ts';
 import type * as compositeLiterals from './features/composite-literals/index.ts';
@@ -178,6 +177,7 @@ import type * as interfaces from './features/interfaces/index.ts';
 import type * as internalVisibility from './features/visibility/internal-visibility/index.ts';
 import type * as interpolatedStrings from './features/string-interpolation/interpolated-strings/index.ts';
 import type * as intersectionTypes from './features/type-annotations/intersection-types/index.ts';
+import type * as intersectionVisibility from './features/visibility/intersection-visibility/index.ts';
 import type * as itemWhereClauses from './features/parametric-polymorphism/where-clauses/item-where-clauses/index.ts';
 import type * as javaDeclarations from './features/java-declarations/index.ts';
 import type * as javaExpressions from './features/java-expressions/index.ts';
@@ -345,6 +345,7 @@ import type * as typescriptTypes from './features/typescript-types/index.ts';
 import type * as undefinedValue from './features/undefined-value/index.ts';
 import type * as unicodeStrings from './features/unicode-strings/index.ts';
 import type * as unionTypes from './features/type-annotations/union-types/index.ts';
+import type * as unionVisibility from './features/visibility/union-visibility/index.ts';
 import type * as unitValues from './features/tuples/unit-values/index.ts';
 import type * as unsafeCode from './features/unsafe-code/index.ts';
 import type * as unsignedShift from './features/unsigned-shift/index.ts';
@@ -393,7 +394,7 @@ declare module './map.ts' {
 					| gate.Under<'declaration.type.enum'>
 					| gate.Under<'declaration.type.interface'>
 					| gate.Under<'declaration.type.struct'> = never
-			> extends combinedVisibility.AccessLevel.Private.Protected<G, K> {}
+			> extends intersectionVisibility.AccessLevel.Private.Protected<G, K> {}
 		}
 		interface PrivateName<
 			G extends GrammarMap,
@@ -439,7 +440,7 @@ declare module './map.ts' {
 					| gate.Under<'declaration.type.enum'>
 					| gate.Under<'declaration.type.interface'>
 					| gate.Under<'declaration.type.struct'> = never
-			> extends combinedVisibility.AccessLevel.Protected.Internal<G, K> {}
+			> extends unionVisibility.AccessLevel.Protected.Internal<G, K> {}
 		}
 		interface Public<G extends GrammarMap, K extends string = string> extends visibility.AccessLevel.Public<G, K> {}
 		namespace Public {
@@ -17049,7 +17050,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.constant.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.Constants & features.ModuleVisibility,
+			features.Constants & features.IntersectionVisibility & features.ModuleVisibility,
 			V.Declaration.Constant.Private.Protected<G>
 		>;
 		readonly 'declaration.constant.protected': gate.In<
@@ -17059,7 +17060,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.constant.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.Constants & features.ModuleVisibility,
+			features.Constants & features.ModuleVisibility & features.UnionVisibility,
 			V.Declaration.Constant.Protected.Internal<G>
 		>;
 		readonly 'declaration.constant.public': gate.In<
@@ -17226,7 +17227,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.accessor.adder.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.Events,
+			features.Events & features.IntersectionVisibility,
 			V.Declaration.Member.Accessor.Adder.Private.Protected<G>
 		>;
 		readonly 'declaration.member.accessor.adder.private_name': gate.In<
@@ -17241,7 +17242,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.accessor.adder.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.Events,
+			features.Events & features.UnionVisibility,
 			V.Declaration.Member.Accessor.Adder.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.accessor.adder.public': gate.In<
@@ -17271,7 +17272,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.accessor.adder.signature.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.Events,
+			features.Events & features.IntersectionVisibility,
 			V.Declaration.Member.Accessor.Adder.Signature.Private.Protected<G>
 		>;
 		readonly 'declaration.member.accessor.adder.signature.private_name': gate.In<
@@ -17286,7 +17287,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.accessor.adder.signature.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.Events,
+			features.Events & features.UnionVisibility,
 			V.Declaration.Member.Accessor.Adder.Signature.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.accessor.adder.signature.public': gate.In<
@@ -17316,7 +17317,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.accessor.getter.private.protected': gate.In<
 			G,
-			features.Accessors & features.CombinedVisibility,
+			features.Accessors & features.IntersectionVisibility,
 			V.Declaration.Member.Accessor.Getter.Private.Protected<G>
 		>;
 		readonly 'declaration.member.accessor.getter.private_name': gate.In<
@@ -17331,7 +17332,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.accessor.getter.protected.internal': gate.In<
 			G,
-			features.Accessors & features.CombinedVisibility,
+			features.Accessors & features.UnionVisibility,
 			V.Declaration.Member.Accessor.Getter.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.accessor.getter.public': gate.In<
@@ -17366,7 +17367,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.accessor.getter.signature.abstract.private.protected': gate.In<
 			G,
-			features.AbstractAccessors & features.CombinedVisibility,
+			features.AbstractAccessors & features.IntersectionVisibility,
 			V.Declaration.Member.Accessor.Getter.Signature.Abstract.Private.Protected<G>
 		>;
 		readonly 'declaration.member.accessor.getter.signature.abstract.protected': gate.In<
@@ -17376,7 +17377,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.accessor.getter.signature.abstract.protected.internal': gate.In<
 			G,
-			features.AbstractAccessors & features.CombinedVisibility,
+			features.AbstractAccessors & features.UnionVisibility,
 			V.Declaration.Member.Accessor.Getter.Signature.Abstract.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.accessor.getter.signature.abstract.public': gate.In<
@@ -17401,7 +17402,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.accessor.getter.signature.private.protected': gate.In<
 			G,
-			features.AccessorSignatures & features.CombinedVisibility,
+			features.AccessorSignatures & features.IntersectionVisibility,
 			V.Declaration.Member.Accessor.Getter.Signature.Private.Protected<G>
 		>;
 		readonly 'declaration.member.accessor.getter.signature.private_name': gate.In<
@@ -17416,7 +17417,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.accessor.getter.signature.protected.internal': gate.In<
 			G,
-			features.AccessorSignatures & features.CombinedVisibility,
+			features.AccessorSignatures & features.UnionVisibility,
 			V.Declaration.Member.Accessor.Getter.Signature.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.accessor.getter.signature.public': gate.In<
@@ -17446,7 +17447,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.accessor.remover.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.Events,
+			features.Events & features.IntersectionVisibility,
 			V.Declaration.Member.Accessor.Remover.Private.Protected<G>
 		>;
 		readonly 'declaration.member.accessor.remover.private_name': gate.In<
@@ -17461,7 +17462,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.accessor.remover.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.Events,
+			features.Events & features.UnionVisibility,
 			V.Declaration.Member.Accessor.Remover.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.accessor.remover.public': gate.In<
@@ -17491,7 +17492,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.accessor.remover.signature.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.Events,
+			features.Events & features.IntersectionVisibility,
 			V.Declaration.Member.Accessor.Remover.Signature.Private.Protected<G>
 		>;
 		readonly 'declaration.member.accessor.remover.signature.private_name': gate.In<
@@ -17506,7 +17507,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.accessor.remover.signature.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.Events,
+			features.Events & features.UnionVisibility,
 			V.Declaration.Member.Accessor.Remover.Signature.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.accessor.remover.signature.public': gate.In<
@@ -17541,7 +17542,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.accessor.setter.init.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations,
+			features.CsharpDeclarations & features.IntersectionVisibility,
 			V.Declaration.Member.Accessor.Setter.Init.Private.Protected<G>
 		>;
 		readonly 'declaration.member.accessor.setter.init.private_name': gate.In<
@@ -17556,7 +17557,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.accessor.setter.init.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations,
+			features.CsharpDeclarations & features.UnionVisibility,
 			V.Declaration.Member.Accessor.Setter.Init.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.accessor.setter.init.public': gate.In<
@@ -17586,7 +17587,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.accessor.setter.init.signature.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations,
+			features.CsharpDeclarations & features.IntersectionVisibility,
 			V.Declaration.Member.Accessor.Setter.Init.Signature.Private.Protected<G>
 		>;
 		readonly 'declaration.member.accessor.setter.init.signature.private_name': gate.In<
@@ -17601,7 +17602,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.accessor.setter.init.signature.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations,
+			features.CsharpDeclarations & features.UnionVisibility,
 			V.Declaration.Member.Accessor.Setter.Init.Signature.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.accessor.setter.init.signature.public': gate.In<
@@ -17626,7 +17627,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.accessor.setter.private.protected': gate.In<
 			G,
-			features.Accessors & features.CombinedVisibility,
+			features.Accessors & features.IntersectionVisibility,
 			V.Declaration.Member.Accessor.Setter.Private.Protected<G>
 		>;
 		readonly 'declaration.member.accessor.setter.private_name': gate.In<
@@ -17641,7 +17642,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.accessor.setter.protected.internal': gate.In<
 			G,
-			features.Accessors & features.CombinedVisibility,
+			features.Accessors & features.UnionVisibility,
 			V.Declaration.Member.Accessor.Setter.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.accessor.setter.public': gate.In<
@@ -17676,7 +17677,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.accessor.setter.signature.abstract.private.protected': gate.In<
 			G,
-			features.AbstractAccessors & features.CombinedVisibility,
+			features.AbstractAccessors & features.IntersectionVisibility,
 			V.Declaration.Member.Accessor.Setter.Signature.Abstract.Private.Protected<G>
 		>;
 		readonly 'declaration.member.accessor.setter.signature.abstract.protected': gate.In<
@@ -17686,7 +17687,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.accessor.setter.signature.abstract.protected.internal': gate.In<
 			G,
-			features.AbstractAccessors & features.CombinedVisibility,
+			features.AbstractAccessors & features.UnionVisibility,
 			V.Declaration.Member.Accessor.Setter.Signature.Abstract.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.accessor.setter.signature.abstract.public': gate.In<
@@ -17711,7 +17712,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.accessor.setter.signature.private.protected': gate.In<
 			G,
-			features.AccessorSignatures & features.CombinedVisibility,
+			features.AccessorSignatures & features.IntersectionVisibility,
 			V.Declaration.Member.Accessor.Setter.Signature.Private.Protected<G>
 		>;
 		readonly 'declaration.member.accessor.setter.signature.private_name': gate.In<
@@ -17726,7 +17727,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.accessor.setter.signature.protected.internal': gate.In<
 			G,
-			features.AccessorSignatures & features.CombinedVisibility,
+			features.AccessorSignatures & features.UnionVisibility,
 			V.Declaration.Member.Accessor.Setter.Signature.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.accessor.setter.signature.public': gate.In<
@@ -17762,7 +17763,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.constructor.compact.extern.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations & features.JavaDeclarations,
+			features.CsharpDeclarations & features.IntersectionVisibility & features.JavaDeclarations,
 			V.Declaration.Member.Constructor.Compact.Extern.Private.Protected<G>
 		>;
 		readonly 'declaration.member.constructor.compact.extern.protected': gate.In<
@@ -17772,7 +17773,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.constructor.compact.extern.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations & features.JavaDeclarations,
+			features.CsharpDeclarations & features.JavaDeclarations & features.UnionVisibility,
 			V.Declaration.Member.Constructor.Compact.Extern.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.constructor.compact.extern.public': gate.In<
@@ -17797,7 +17798,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.constructor.compact.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.JavaDeclarations,
+			features.IntersectionVisibility & features.JavaDeclarations,
 			V.Declaration.Member.Constructor.Compact.Private.Protected<G>
 		>;
 		readonly 'declaration.member.constructor.compact.protected': gate.In<
@@ -17807,7 +17808,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.constructor.compact.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.JavaDeclarations,
+			features.JavaDeclarations & features.UnionVisibility,
 			V.Declaration.Member.Constructor.Compact.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.constructor.compact.public': gate.In<
@@ -17837,7 +17838,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.constructor.extern.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations,
+			features.CsharpDeclarations & features.IntersectionVisibility,
 			V.Declaration.Member.Constructor.Extern.Private.Protected<G>
 		>;
 		readonly 'declaration.member.constructor.extern.protected': gate.In<
@@ -17847,7 +17848,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.constructor.extern.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations,
+			features.CsharpDeclarations & features.UnionVisibility,
 			V.Declaration.Member.Constructor.Extern.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.constructor.extern.public': gate.In<
@@ -17872,7 +17873,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.constructor.private.protected': gate.In<
 			G,
-			features.Classes & features.CombinedVisibility,
+			features.Classes & features.IntersectionVisibility,
 			V.Declaration.Member.Constructor.Private.Protected<G>
 		>;
 		readonly 'declaration.member.constructor.protected': gate.In<
@@ -17882,7 +17883,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.constructor.protected.internal': gate.In<
 			G,
-			features.Classes & features.CombinedVisibility,
+			features.Classes & features.UnionVisibility,
 			V.Declaration.Member.Constructor.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.constructor.public': gate.In<
@@ -17917,7 +17918,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.constructor.signature.extern.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.ConstructorSignatures & features.CsharpDeclarations,
+			features.ConstructorSignatures & features.CsharpDeclarations & features.IntersectionVisibility,
 			V.Declaration.Member.Constructor.Signature.Extern.Private.Protected<G>
 		>;
 		readonly 'declaration.member.constructor.signature.extern.protected': gate.In<
@@ -17927,7 +17928,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.constructor.signature.extern.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.ConstructorSignatures & features.CsharpDeclarations,
+			features.ConstructorSignatures & features.CsharpDeclarations & features.UnionVisibility,
 			V.Declaration.Member.Constructor.Signature.Extern.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.constructor.signature.extern.public': gate.In<
@@ -17952,7 +17953,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.constructor.signature.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.ConstructorSignatures,
+			features.ConstructorSignatures & features.IntersectionVisibility,
 			V.Declaration.Member.Constructor.Signature.Private.Protected<G>
 		>;
 		readonly 'declaration.member.constructor.signature.protected': gate.In<
@@ -17962,7 +17963,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.constructor.signature.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.ConstructorSignatures,
+			features.ConstructorSignatures & features.UnionVisibility,
 			V.Declaration.Member.Constructor.Signature.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.constructor.signature.public': gate.In<
@@ -18070,7 +18071,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.event.extern.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations,
+			features.CsharpDeclarations & features.IntersectionVisibility,
 			V.Declaration.Member.Event.Extern.Private.Protected<G>
 		>;
 		readonly 'declaration.member.event.extern.protected': gate.In<
@@ -18080,7 +18081,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.event.extern.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations,
+			features.CsharpDeclarations & features.UnionVisibility,
 			V.Declaration.Member.Event.Extern.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.event.extern.public': gate.In<
@@ -18101,13 +18102,13 @@ declare module './map.ts' {
 		readonly 'declaration.member.event.private': gate.In<G, features.Events, V.Declaration.Member.Event.Private<G>>;
 		readonly 'declaration.member.event.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.Events,
+			features.Events & features.IntersectionVisibility,
 			V.Declaration.Member.Event.Private.Protected<G>
 		>;
 		readonly 'declaration.member.event.protected': gate.In<G, features.Events, V.Declaration.Member.Event.Protected<G>>;
 		readonly 'declaration.member.event.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.Events,
+			features.Events & features.UnionVisibility,
 			V.Declaration.Member.Event.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.event.public': gate.In<G, features.Events, V.Declaration.Member.Event.Public<G>>;
@@ -18138,7 +18139,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.event.signature.abstract.extern.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations,
+			features.CsharpDeclarations & features.IntersectionVisibility,
 			V.Declaration.Member.Event.Signature.Abstract.Extern.Private.Protected<G>
 		>;
 		readonly 'declaration.member.event.signature.abstract.extern.protected': gate.In<
@@ -18148,7 +18149,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.event.signature.abstract.extern.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations,
+			features.CsharpDeclarations & features.UnionVisibility,
 			V.Declaration.Member.Event.Signature.Abstract.Extern.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.event.signature.abstract.extern.public': gate.In<
@@ -18173,7 +18174,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.event.signature.abstract.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations,
+			features.CsharpDeclarations & features.IntersectionVisibility,
 			V.Declaration.Member.Event.Signature.Abstract.Private.Protected<G>
 		>;
 		readonly 'declaration.member.event.signature.abstract.protected': gate.In<
@@ -18183,7 +18184,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.event.signature.abstract.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations,
+			features.CsharpDeclarations & features.UnionVisibility,
 			V.Declaration.Member.Event.Signature.Abstract.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.event.signature.abstract.public': gate.In<
@@ -18214,7 +18215,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.field.definite.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.DefiniteAssignments & features.FieldsAndModifiers,
+			features.DefiniteAssignments & features.FieldsAndModifiers & features.IntersectionVisibility,
 			V.Declaration.Member.Field.Definite.Private.Protected<G>
 		>;
 		readonly 'declaration.member.field.definite.private_name': gate.In<
@@ -18229,7 +18230,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.field.definite.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.DefiniteAssignments & features.FieldsAndModifiers,
+			features.DefiniteAssignments & features.FieldsAndModifiers & features.UnionVisibility,
 			V.Declaration.Member.Field.Definite.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.field.definite.public': gate.In<
@@ -18260,7 +18261,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.field.event.extern.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations,
+			features.CsharpDeclarations & features.IntersectionVisibility,
 			V.Declaration.Member.Field.Event.Extern.Private.Protected<G>
 		>;
 		readonly 'declaration.member.field.event.extern.private_name': gate.In<
@@ -18275,7 +18276,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.field.event.extern.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations,
+			features.CsharpDeclarations & features.UnionVisibility,
 			V.Declaration.Member.Field.Event.Extern.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.field.event.extern.public': gate.In<
@@ -18300,7 +18301,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.field.event.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.Events,
+			features.Events & features.IntersectionVisibility,
 			V.Declaration.Member.Field.Event.Private.Protected<G>
 		>;
 		readonly 'declaration.member.field.event.private_name': gate.In<
@@ -18315,7 +18316,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.field.event.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.Events,
+			features.Events & features.UnionVisibility,
 			V.Declaration.Member.Field.Event.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.field.event.public': gate.In<
@@ -18345,7 +18346,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.field.optional.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.FieldsAndModifiers & features.OptionalMembers,
+			features.FieldsAndModifiers & features.IntersectionVisibility & features.OptionalMembers,
 			V.Declaration.Member.Field.Optional.Private.Protected<G>
 		>;
 		readonly 'declaration.member.field.optional.private_name': gate.In<
@@ -18360,7 +18361,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.field.optional.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.FieldsAndModifiers & features.OptionalMembers,
+			features.FieldsAndModifiers & features.OptionalMembers & features.UnionVisibility,
 			V.Declaration.Member.Field.Optional.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.field.optional.public': gate.In<
@@ -18385,7 +18386,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.field.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.FieldsAndModifiers,
+			features.FieldsAndModifiers & features.IntersectionVisibility,
 			V.Declaration.Member.Field.Private.Protected<G>
 		>;
 		readonly 'declaration.member.field.private_name': gate.In<
@@ -18400,7 +18401,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.field.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.FieldsAndModifiers,
+			features.FieldsAndModifiers & features.UnionVisibility,
 			V.Declaration.Member.Field.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.field.public': gate.In<
@@ -18430,7 +18431,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.field.signature.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.FieldSignatures & features.FieldsAndModifiers,
+			features.FieldSignatures & features.FieldsAndModifiers & features.IntersectionVisibility,
 			V.Declaration.Member.Field.Signature.Private.Protected<G>
 		>;
 		readonly 'declaration.member.field.signature.private_name': gate.In<
@@ -18445,7 +18446,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.field.signature.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.FieldSignatures & features.FieldsAndModifiers,
+			features.FieldSignatures & features.FieldsAndModifiers & features.UnionVisibility,
 			V.Declaration.Member.Field.Signature.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.field.signature.public': gate.In<
@@ -18476,7 +18477,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.index.extern.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations,
+			features.CsharpDeclarations & features.IntersectionVisibility,
 			V.Declaration.Member.Index.Extern.Private.Protected<G>
 		>;
 		readonly 'declaration.member.index.extern.protected': gate.In<
@@ -18486,7 +18487,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.index.extern.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations,
+			features.CsharpDeclarations & features.UnionVisibility,
 			V.Declaration.Member.Index.Extern.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.index.extern.public': gate.In<
@@ -18507,7 +18508,7 @@ declare module './map.ts' {
 		readonly 'declaration.member.index.private': gate.In<G, features.Indexers, V.Declaration.Member.Index.Private<G>>;
 		readonly 'declaration.member.index.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.Indexers,
+			features.Indexers & features.IntersectionVisibility,
 			V.Declaration.Member.Index.Private.Protected<G>
 		>;
 		readonly 'declaration.member.index.protected': gate.In<
@@ -18517,7 +18518,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.index.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.Indexers,
+			features.Indexers & features.UnionVisibility,
 			V.Declaration.Member.Index.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.index.public': gate.In<G, features.Indexers, V.Declaration.Member.Index.Public<G>>;
@@ -18548,7 +18549,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.index.signature.abstract.extern.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations,
+			features.CsharpDeclarations & features.IntersectionVisibility,
 			V.Declaration.Member.Index.Signature.Abstract.Extern.Private.Protected<G>
 		>;
 		readonly 'declaration.member.index.signature.abstract.extern.protected': gate.In<
@@ -18558,7 +18559,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.index.signature.abstract.extern.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations,
+			features.CsharpDeclarations & features.UnionVisibility,
 			V.Declaration.Member.Index.Signature.Abstract.Extern.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.index.signature.abstract.extern.public': gate.In<
@@ -18583,7 +18584,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.index.signature.abstract.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations,
+			features.CsharpDeclarations & features.IntersectionVisibility,
 			V.Declaration.Member.Index.Signature.Abstract.Private.Protected<G>
 		>;
 		readonly 'declaration.member.index.signature.abstract.protected': gate.In<
@@ -18593,7 +18594,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.index.signature.abstract.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations,
+			features.CsharpDeclarations & features.UnionVisibility,
 			V.Declaration.Member.Index.Signature.Abstract.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.index.signature.abstract.public': gate.In<
@@ -18624,7 +18625,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.method.class.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.Methods & features.PythonDeclarations,
+			features.IntersectionVisibility & features.Methods & features.PythonDeclarations,
 			V.Declaration.Member.Method.Class.Private.Protected<G>
 		>;
 		readonly 'declaration.member.method.class.private_name': gate.In<
@@ -18639,7 +18640,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.method.class.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.Methods & features.PythonDeclarations,
+			features.Methods & features.PythonDeclarations & features.UnionVisibility,
 			V.Declaration.Member.Method.Class.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.method.class.public': gate.In<
@@ -18669,7 +18670,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.method.extern.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.ForeignFunctionInterface & features.Methods,
+			features.ForeignFunctionInterface & features.IntersectionVisibility & features.Methods,
 			V.Declaration.Member.Method.Extern.Private.Protected<G>
 		>;
 		readonly 'declaration.member.method.extern.private_name': gate.In<
@@ -18684,7 +18685,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.method.extern.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.ForeignFunctionInterface & features.Methods,
+			features.ForeignFunctionInterface & features.Methods & features.UnionVisibility,
 			V.Declaration.Member.Method.Extern.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.method.extern.public': gate.In<
@@ -18709,7 +18710,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.method.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.Methods,
+			features.IntersectionVisibility & features.Methods,
 			V.Declaration.Member.Method.Private.Protected<G>
 		>;
 		readonly 'declaration.member.method.private_name': gate.In<
@@ -18724,7 +18725,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.method.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.Methods,
+			features.Methods & features.UnionVisibility,
 			V.Declaration.Member.Method.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.method.public': gate.In<
@@ -18759,7 +18760,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.method.signature.abstract.private.protected': gate.In<
 			G,
-			features.AbstractClasses & features.CombinedVisibility & features.MethodSignatures,
+			features.AbstractClasses & features.IntersectionVisibility & features.MethodSignatures,
 			V.Declaration.Member.Method.Signature.Abstract.Private.Protected<G>
 		>;
 		readonly 'declaration.member.method.signature.abstract.protected': gate.In<
@@ -18769,7 +18770,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.method.signature.abstract.protected.internal': gate.In<
 			G,
-			features.AbstractClasses & features.CombinedVisibility & features.MethodSignatures,
+			features.AbstractClasses & features.MethodSignatures & features.UnionVisibility,
 			V.Declaration.Member.Method.Signature.Abstract.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.method.signature.abstract.public': gate.In<
@@ -18799,7 +18800,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.method.signature.extern.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.ForeignFunctionInterface & features.MethodSignatures,
+			features.ForeignFunctionInterface & features.IntersectionVisibility & features.MethodSignatures,
 			V.Declaration.Member.Method.Signature.Extern.Private.Protected<G>
 		>;
 		readonly 'declaration.member.method.signature.extern.private_name': gate.In<
@@ -18814,7 +18815,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.method.signature.extern.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.ForeignFunctionInterface & features.MethodSignatures,
+			features.ForeignFunctionInterface & features.MethodSignatures & features.UnionVisibility,
 			V.Declaration.Member.Method.Signature.Extern.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.method.signature.extern.public': gate.In<
@@ -18839,7 +18840,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.method.signature.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.MethodSignatures,
+			features.IntersectionVisibility & features.MethodSignatures,
 			V.Declaration.Member.Method.Signature.Private.Protected<G>
 		>;
 		readonly 'declaration.member.method.signature.private_name': gate.In<
@@ -18854,7 +18855,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.method.signature.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.MethodSignatures,
+			features.MethodSignatures & features.UnionVisibility,
 			V.Declaration.Member.Method.Signature.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.method.signature.public': gate.In<
@@ -18889,8 +18890,8 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.method.signature.static.extern.private.protected': gate.In<
 			G,
-			features.CombinedVisibility &
-				features.ForeignFunctionInterface &
+			features.ForeignFunctionInterface &
+				features.IntersectionVisibility &
 				features.MethodSignatures &
 				features.StaticMethods,
 			V.Declaration.Member.Method.Signature.Static.Extern.Private.Protected<G>
@@ -18907,10 +18908,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.method.signature.static.extern.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility &
-				features.ForeignFunctionInterface &
-				features.MethodSignatures &
-				features.StaticMethods,
+			features.ForeignFunctionInterface & features.MethodSignatures & features.StaticMethods & features.UnionVisibility,
 			V.Declaration.Member.Method.Signature.Static.Extern.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.method.signature.static.extern.public': gate.In<
@@ -18941,7 +18939,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.method.signature.static.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.MethodSignatures & features.StaticMethods,
+			features.IntersectionVisibility & features.MethodSignatures & features.StaticMethods,
 			V.Declaration.Member.Method.Signature.Static.Private.Protected<G>
 		>;
 		readonly 'declaration.member.method.signature.static.private_name': gate.In<
@@ -18956,7 +18954,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.method.signature.static.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.MethodSignatures & features.StaticMethods,
+			features.MethodSignatures & features.StaticMethods & features.UnionVisibility,
 			V.Declaration.Member.Method.Signature.Static.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.method.signature.static.public': gate.In<
@@ -18996,7 +18994,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.method.static.extern.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.ForeignFunctionInterface & features.StaticMethods,
+			features.ForeignFunctionInterface & features.IntersectionVisibility & features.StaticMethods,
 			V.Declaration.Member.Method.Static.Extern.Private.Protected<G>
 		>;
 		readonly 'declaration.member.method.static.extern.private_name': gate.In<
@@ -19011,7 +19009,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.method.static.extern.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.ForeignFunctionInterface & features.StaticMethods,
+			features.ForeignFunctionInterface & features.StaticMethods & features.UnionVisibility,
 			V.Declaration.Member.Method.Static.Extern.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.method.static.extern.public': gate.In<
@@ -19036,7 +19034,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.method.static.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.StaticMethods,
+			features.IntersectionVisibility & features.StaticMethods,
 			V.Declaration.Member.Method.Static.Private.Protected<G>
 		>;
 		readonly 'declaration.member.method.static.private_name': gate.In<
@@ -19051,7 +19049,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.method.static.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.StaticMethods,
+			features.StaticMethods & features.UnionVisibility,
 			V.Declaration.Member.Method.Static.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.method.static.public': gate.In<
@@ -19758,7 +19756,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.property.definite.extern.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations & features.DefiniteAssignments,
+			features.CsharpDeclarations & features.DefiniteAssignments & features.IntersectionVisibility,
 			V.Declaration.Member.Property.Definite.Extern.Private.Protected<G>
 		>;
 		readonly 'declaration.member.property.definite.extern.private_name': gate.In<
@@ -19773,7 +19771,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.property.definite.extern.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations & features.DefiniteAssignments,
+			features.CsharpDeclarations & features.DefiniteAssignments & features.UnionVisibility,
 			V.Declaration.Member.Property.Definite.Extern.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.property.definite.extern.public': gate.In<
@@ -19798,7 +19796,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.property.definite.private.protected': gate.In<
 			G,
-			features.AutoAccessors & features.CombinedVisibility & features.DefiniteAssignments,
+			features.AutoAccessors & features.DefiniteAssignments & features.IntersectionVisibility,
 			V.Declaration.Member.Property.Definite.Private.Protected<G>
 		>;
 		readonly 'declaration.member.property.definite.private_name': gate.In<
@@ -19813,7 +19811,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.property.definite.protected.internal': gate.In<
 			G,
-			features.AutoAccessors & features.CombinedVisibility & features.DefiniteAssignments,
+			features.AutoAccessors & features.DefiniteAssignments & features.UnionVisibility,
 			V.Declaration.Member.Property.Definite.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.property.definite.public': gate.In<
@@ -19843,7 +19841,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.property.extern.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations,
+			features.CsharpDeclarations & features.IntersectionVisibility,
 			V.Declaration.Member.Property.Extern.Private.Protected<G>
 		>;
 		readonly 'declaration.member.property.extern.private_name': gate.In<
@@ -19858,7 +19856,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.property.extern.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations,
+			features.CsharpDeclarations & features.UnionVisibility,
 			V.Declaration.Member.Property.Extern.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.property.extern.public': gate.In<
@@ -19883,7 +19881,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.property.private.protected': gate.In<
 			G,
-			features.AutoAccessors & features.CombinedVisibility,
+			features.AutoAccessors & features.IntersectionVisibility,
 			V.Declaration.Member.Property.Private.Protected<G>
 		>;
 		readonly 'declaration.member.property.private_name': gate.In<
@@ -19898,7 +19896,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.property.protected.internal': gate.In<
 			G,
-			features.AutoAccessors & features.CombinedVisibility,
+			features.AutoAccessors & features.UnionVisibility,
 			V.Declaration.Member.Property.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.property.public': gate.In<
@@ -19938,7 +19936,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.property.signature.abstract.extern.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations,
+			features.CsharpDeclarations & features.IntersectionVisibility,
 			V.Declaration.Member.Property.Signature.Abstract.Extern.Private.Protected<G>
 		>;
 		readonly 'declaration.member.property.signature.abstract.extern.protected': gate.In<
@@ -19948,7 +19946,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.property.signature.abstract.extern.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations,
+			features.CsharpDeclarations & features.UnionVisibility,
 			V.Declaration.Member.Property.Signature.Abstract.Extern.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.property.signature.abstract.extern.public': gate.In<
@@ -19973,7 +19971,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.property.signature.abstract.private.protected': gate.In<
 			G,
-			features.AccessorSignatures & features.CombinedVisibility,
+			features.AccessorSignatures & features.IntersectionVisibility,
 			V.Declaration.Member.Property.Signature.Abstract.Private.Protected<G>
 		>;
 		readonly 'declaration.member.property.signature.abstract.protected': gate.In<
@@ -19983,7 +19981,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.property.signature.abstract.protected.internal': gate.In<
 			G,
-			features.AccessorSignatures & features.CombinedVisibility,
+			features.AccessorSignatures & features.UnionVisibility,
 			V.Declaration.Member.Property.Signature.Abstract.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.property.signature.abstract.public': gate.In<
@@ -20013,7 +20011,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.property.signature.extern.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations,
+			features.CsharpDeclarations & features.IntersectionVisibility,
 			V.Declaration.Member.Property.Signature.Extern.Private.Protected<G>
 		>;
 		readonly 'declaration.member.property.signature.extern.private_name': gate.In<
@@ -20028,7 +20026,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.property.signature.extern.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations,
+			features.CsharpDeclarations & features.UnionVisibility,
 			V.Declaration.Member.Property.Signature.Extern.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.property.signature.extern.public': gate.In<
@@ -20053,7 +20051,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.property.signature.private.protected': gate.In<
 			G,
-			features.AccessorSignatures & features.CombinedVisibility,
+			features.AccessorSignatures & features.IntersectionVisibility,
 			V.Declaration.Member.Property.Signature.Private.Protected<G>
 		>;
 		readonly 'declaration.member.property.signature.private_name': gate.In<
@@ -20068,7 +20066,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.property.signature.protected.internal': gate.In<
 			G,
-			features.AccessorSignatures & features.CombinedVisibility,
+			features.AccessorSignatures & features.UnionVisibility,
 			V.Declaration.Member.Property.Signature.Protected.Internal<G>
 		>;
 		readonly 'declaration.member.property.signature.public': gate.In<
@@ -20178,7 +20176,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.parameter.input.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.ReferenceParameters & features.TypeScriptDeclarations,
+			features.IntersectionVisibility & features.ReferenceParameters & features.TypeScriptDeclarations,
 			V.Declaration.Parameter.Input.Private.Protected<G>
 		>;
 		readonly 'declaration.parameter.input.protected': gate.In<
@@ -20188,7 +20186,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.parameter.input.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.ReferenceParameters & features.TypeScriptDeclarations,
+			features.ReferenceParameters & features.TypeScriptDeclarations & features.UnionVisibility,
 			V.Declaration.Parameter.Input.Protected.Internal<G>
 		>;
 		readonly 'declaration.parameter.input.public': gate.In<
@@ -20218,7 +20216,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.parameter.input.variable.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.ReferenceParameters & features.TypeScriptDeclarations,
+			features.IntersectionVisibility & features.ReferenceParameters & features.TypeScriptDeclarations,
 			V.Declaration.Parameter.Input.Variable.Private.Protected<G>
 		>;
 		readonly 'declaration.parameter.input.variable.protected': gate.In<
@@ -20228,7 +20226,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.parameter.input.variable.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.ReferenceParameters & features.TypeScriptDeclarations,
+			features.ReferenceParameters & features.TypeScriptDeclarations & features.UnionVisibility,
 			V.Declaration.Parameter.Input.Variable.Protected.Internal<G>
 		>;
 		readonly 'declaration.parameter.input.variable.public': gate.In<
@@ -20258,7 +20256,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.parameter.input_output.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.ReferenceParameters & features.TypeScriptDeclarations,
+			features.IntersectionVisibility & features.ReferenceParameters & features.TypeScriptDeclarations,
 			V.Declaration.Parameter.InputOutput.Private.Protected<G>
 		>;
 		readonly 'declaration.parameter.input_output.protected': gate.In<
@@ -20268,7 +20266,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.parameter.input_output.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.ReferenceParameters & features.TypeScriptDeclarations,
+			features.ReferenceParameters & features.TypeScriptDeclarations & features.UnionVisibility,
 			V.Declaration.Parameter.InputOutput.Protected.Internal<G>
 		>;
 		readonly 'declaration.parameter.input_output.public': gate.In<
@@ -20298,7 +20296,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.parameter.output.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.ReferenceParameters & features.TypeScriptDeclarations,
+			features.IntersectionVisibility & features.ReferenceParameters & features.TypeScriptDeclarations,
 			V.Declaration.Parameter.Output.Private.Protected<G>
 		>;
 		readonly 'declaration.parameter.output.protected': gate.In<
@@ -20308,7 +20306,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.parameter.output.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.ReferenceParameters & features.TypeScriptDeclarations,
+			features.ReferenceParameters & features.TypeScriptDeclarations & features.UnionVisibility,
 			V.Declaration.Parameter.Output.Protected.Internal<G>
 		>;
 		readonly 'declaration.parameter.output.public': gate.In<
@@ -20333,7 +20331,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.parameter.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.TypeScriptDeclarations,
+			features.IntersectionVisibility & features.TypeScriptDeclarations,
 			V.Declaration.Parameter.Private.Protected<G>
 		>;
 		readonly 'declaration.parameter.protected': gate.In<
@@ -20343,7 +20341,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.parameter.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.TypeScriptDeclarations,
+			features.TypeScriptDeclarations & features.UnionVisibility,
 			V.Declaration.Parameter.Protected.Internal<G>
 		>;
 		readonly 'declaration.parameter.public': gate.In<
@@ -20385,7 +20383,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.class.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.TypeVisibility,
+			features.IntersectionVisibility & features.TypeVisibility,
 			V.Declaration.Type.Class.Private.Protected<G>
 		>;
 		readonly 'declaration.type.class.protected': gate.In<
@@ -20395,7 +20393,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.class.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.TypeVisibility,
+			features.TypeVisibility & features.UnionVisibility,
 			V.Declaration.Type.Class.Protected.Internal<G>
 		>;
 		readonly 'declaration.type.class.public': gate.In<G, features.TypeVisibility, V.Declaration.Type.Class.Public<G>>;
@@ -20422,7 +20420,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.class.record.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.TypeVisibility,
+			features.IntersectionVisibility & features.TypeVisibility,
 			V.Declaration.Type.Class.Record.Private.Protected<G>
 		>;
 		readonly 'declaration.type.class.record.protected': gate.In<
@@ -20432,7 +20430,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.class.record.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.TypeVisibility,
+			features.TypeVisibility & features.UnionVisibility,
 			V.Declaration.Type.Class.Record.Protected.Internal<G>
 		>;
 		readonly 'declaration.type.class.record.public': gate.In<
@@ -20484,7 +20482,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.delegate.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations,
+			features.CsharpDeclarations & features.IntersectionVisibility,
 			V.Declaration.Type.Delegate.Private.Protected<G>
 		>;
 		readonly 'declaration.type.delegate.protected': gate.In<
@@ -20494,7 +20492,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.delegate.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations,
+			features.CsharpDeclarations & features.UnionVisibility,
 			V.Declaration.Type.Delegate.Protected.Internal<G>
 		>;
 		readonly 'declaration.type.delegate.public': gate.In<
@@ -20525,7 +20523,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.enum.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.Enumerations & features.ModuleVisibility,
+			features.Enumerations & features.IntersectionVisibility & features.ModuleVisibility,
 			V.Declaration.Type.Enum.Private.Protected<G>
 		>;
 		readonly 'declaration.type.enum.protected': gate.In<
@@ -20535,7 +20533,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.enum.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.Enumerations & features.ModuleVisibility,
+			features.Enumerations & features.ModuleVisibility & features.UnionVisibility,
 			V.Declaration.Type.Enum.Protected.Internal<G>
 		>;
 		readonly 'declaration.type.enum.public': gate.In<
@@ -20571,7 +20569,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.interface.annotation.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.InterfaceVisibility & features.JavaDeclarations,
+			features.InterfaceVisibility & features.IntersectionVisibility & features.JavaDeclarations,
 			V.Declaration.Type.Interface.Annotation.Private.Protected<G>
 		>;
 		readonly 'declaration.type.interface.annotation.protected': gate.In<
@@ -20581,7 +20579,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.interface.annotation.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.InterfaceVisibility & features.JavaDeclarations,
+			features.InterfaceVisibility & features.JavaDeclarations & features.UnionVisibility,
 			V.Declaration.Type.Interface.Annotation.Protected.Internal<G>
 		>;
 		readonly 'declaration.type.interface.annotation.public': gate.In<
@@ -20611,7 +20609,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.interface.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.InterfaceVisibility,
+			features.InterfaceVisibility & features.IntersectionVisibility,
 			V.Declaration.Type.Interface.Private.Protected<G>
 		>;
 		readonly 'declaration.type.interface.protected': gate.In<
@@ -20621,7 +20619,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.interface.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.InterfaceVisibility,
+			features.InterfaceVisibility & features.UnionVisibility,
 			V.Declaration.Type.Interface.Protected.Internal<G>
 		>;
 		readonly 'declaration.type.interface.public': gate.In<
@@ -20652,7 +20650,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.interface.trait.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.RustDeclarations & features.Traits,
+			features.IntersectionVisibility & features.RustDeclarations & features.Traits,
 			V.Declaration.Type.Interface.Trait.Private.Protected<G>
 		>;
 		readonly 'declaration.type.interface.trait.protected': gate.In<
@@ -20662,7 +20660,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.interface.trait.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.RustDeclarations & features.Traits,
+			features.RustDeclarations & features.Traits & features.UnionVisibility,
 			V.Declaration.Type.Interface.Trait.Protected.Internal<G>
 		>;
 		readonly 'declaration.type.interface.trait.public': gate.In<
@@ -20694,7 +20692,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.struct.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.StructVisibility & features.Structs,
+			features.IntersectionVisibility & features.StructVisibility & features.Structs,
 			V.Declaration.Type.Struct.Private.Protected<G>
 		>;
 		readonly 'declaration.type.struct.protected': gate.In<
@@ -20704,7 +20702,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.struct.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.StructVisibility & features.Structs,
+			features.StructVisibility & features.Structs & features.UnionVisibility,
 			V.Declaration.Type.Struct.Protected.Internal<G>
 		>;
 		readonly 'declaration.type.struct.public': gate.In<
@@ -20739,7 +20737,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.struct.record.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations & features.StructVisibility,
+			features.CsharpDeclarations & features.IntersectionVisibility & features.StructVisibility,
 			V.Declaration.Type.Struct.Record.Private.Protected<G>
 		>;
 		readonly 'declaration.type.struct.record.protected': gate.In<
@@ -20749,7 +20747,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.struct.record.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.CsharpDeclarations & features.StructVisibility,
+			features.CsharpDeclarations & features.StructVisibility & features.UnionVisibility,
 			V.Declaration.Type.Struct.Record.Protected.Internal<G>
 		>;
 		readonly 'declaration.type.struct.record.public': gate.In<
@@ -20780,7 +20778,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.struct.tuple.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.StructVisibility & features.TupleStructs,
+			features.IntersectionVisibility & features.StructVisibility & features.TupleStructs,
 			V.Declaration.Type.Struct.Tuple.Private.Protected<G>
 		>;
 		readonly 'declaration.type.struct.tuple.protected': gate.In<
@@ -20790,7 +20788,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.struct.tuple.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.StructVisibility & features.TupleStructs,
+			features.StructVisibility & features.TupleStructs & features.UnionVisibility,
 			V.Declaration.Type.Struct.Tuple.Protected.Internal<G>
 		>;
 		readonly 'declaration.type.struct.tuple.public': gate.In<
@@ -20821,7 +20819,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.struct.unit.private.protected': gate.In<
 			G,
-			features.CombinedVisibility & features.StructVisibility & features.TupleStructs,
+			features.IntersectionVisibility & features.StructVisibility & features.TupleStructs,
 			V.Declaration.Type.Struct.Unit.Private.Protected<G>
 		>;
 		readonly 'declaration.type.struct.unit.protected': gate.In<
@@ -20831,7 +20829,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.struct.unit.protected.internal': gate.In<
 			G,
-			features.CombinedVisibility & features.StructVisibility & features.TupleStructs,
+			features.StructVisibility & features.TupleStructs & features.UnionVisibility,
 			V.Declaration.Type.Struct.Unit.Protected.Internal<G>
 		>;
 		readonly 'declaration.type.struct.unit.public': gate.In<

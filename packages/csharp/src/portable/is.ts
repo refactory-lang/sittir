@@ -878,9 +878,7 @@ const paths0 = (path: any) =>
 const paths1 = (path: any) =>
 	path === 'declaration.constant.private.protected' || path === 'declaration.constant.private';
 const paths2 = (path: any) =>
-	path === 'declaration.constant.protected.internal' ||
-	path === 'declaration.constant.private.protected' ||
-	path === 'declaration.constant.protected';
+	path === 'declaration.constant.protected.internal' || path === 'declaration.constant.protected';
 const paths3 = (path: any) => path === 'declaration.constant.public' || path === 'declaration.constant.public.internal';
 const paths4 = (path: any) =>
 	path === 'declaration.function.signature.extern' || path === 'declaration.function.signature';
@@ -907,10 +905,8 @@ const paths7 = (path: any) =>
 	path === 'declaration.member.accessor.adder.signature.private.protected';
 const paths8 = (path: any) =>
 	path === 'declaration.member.accessor.adder.protected.internal' ||
-	path === 'declaration.member.accessor.adder.private.protected' ||
 	path === 'declaration.member.accessor.adder.protected' ||
 	path === 'declaration.member.accessor.adder.signature.protected.internal' ||
-	path === 'declaration.member.accessor.adder.signature.private.protected' ||
 	path === 'declaration.member.accessor.adder.signature.protected';
 const paths9 = (path: any) =>
 	path === 'declaration.member.accessor.adder.protected.internal' ||
@@ -930,7 +926,6 @@ const paths12 = (path: any) =>
 	path === 'declaration.member.accessor.adder.signature.private';
 const paths13 = (path: any) =>
 	path === 'declaration.member.accessor.adder.signature.protected.internal' ||
-	path === 'declaration.member.accessor.adder.signature.private.protected' ||
 	path === 'declaration.member.accessor.adder.signature.protected';
 const paths14 = (path: any) =>
 	path === 'declaration.member.accessor.getter.protected.internal' ||
@@ -955,10 +950,8 @@ const paths16 = (path: any) =>
 	path === 'declaration.member.accessor.getter.signature.private.protected';
 const paths17 = (path: any) =>
 	path === 'declaration.member.accessor.getter.protected.internal' ||
-	path === 'declaration.member.accessor.getter.private.protected' ||
 	path === 'declaration.member.accessor.getter.protected' ||
 	path === 'declaration.member.accessor.getter.signature.protected.internal' ||
-	path === 'declaration.member.accessor.getter.signature.private.protected' ||
 	path === 'declaration.member.accessor.getter.signature.protected';
 const paths18 = (path: any) =>
 	path === 'declaration.member.accessor.getter.protected.internal' ||
@@ -978,7 +971,6 @@ const paths21 = (path: any) =>
 	path === 'declaration.member.accessor.getter.signature.private';
 const paths22 = (path: any) =>
 	path === 'declaration.member.accessor.getter.signature.protected.internal' ||
-	path === 'declaration.member.accessor.getter.signature.private.protected' ||
 	path === 'declaration.member.accessor.getter.signature.protected';
 const paths23 = (path: any) =>
 	path === 'declaration.member.accessor.remover.protected.internal' ||
@@ -1003,10 +995,8 @@ const paths25 = (path: any) =>
 	path === 'declaration.member.accessor.remover.signature.private.protected';
 const paths26 = (path: any) =>
 	path === 'declaration.member.accessor.remover.protected.internal' ||
-	path === 'declaration.member.accessor.remover.private.protected' ||
 	path === 'declaration.member.accessor.remover.protected' ||
 	path === 'declaration.member.accessor.remover.signature.protected.internal' ||
-	path === 'declaration.member.accessor.remover.signature.private.protected' ||
 	path === 'declaration.member.accessor.remover.signature.protected';
 const paths27 = (path: any) =>
 	path === 'declaration.member.accessor.remover.protected.internal' ||
@@ -1026,7 +1016,6 @@ const paths30 = (path: any) =>
 	path === 'declaration.member.accessor.remover.signature.private';
 const paths31 = (path: any) =>
 	path === 'declaration.member.accessor.remover.signature.protected.internal' ||
-	path === 'declaration.member.accessor.remover.signature.private.protected' ||
 	path === 'declaration.member.accessor.remover.signature.protected';
 const paths32 = (path: any) =>
 	path === 'declaration.member.accessor.setter.protected.internal' ||
@@ -1076,10 +1065,8 @@ const paths35 = (path: any) =>
 	path === 'declaration.member.accessor.setter.init.signature.private.protected';
 const paths36 = (path: any) =>
 	path === 'declaration.member.accessor.setter.init.protected.internal' ||
-	path === 'declaration.member.accessor.setter.init.private.protected' ||
 	path === 'declaration.member.accessor.setter.init.protected' ||
 	path === 'declaration.member.accessor.setter.init.signature.protected.internal' ||
-	path === 'declaration.member.accessor.setter.init.signature.private.protected' ||
 	path === 'declaration.member.accessor.setter.init.signature.protected';
 const paths37 = (path: any) =>
 	path === 'declaration.member.accessor.setter.init.protected.internal' ||
@@ -1099,7 +1086,6 @@ const paths40 = (path: any) =>
 	path === 'declaration.member.accessor.setter.init.signature.private';
 const paths41 = (path: any) =>
 	path === 'declaration.member.accessor.setter.init.signature.protected.internal' ||
-	path === 'declaration.member.accessor.setter.init.signature.private.protected' ||
 	path === 'declaration.member.accessor.setter.init.signature.protected';
 const paths42 = (path: any) =>
 	path === 'declaration.member.accessor.setter.private.protected' ||
@@ -1117,15 +1103,11 @@ const paths43 = (path: any) =>
 	path === 'declaration.member.accessor.setter.init.signature.private.protected';
 const paths44 = (path: any) =>
 	path === 'declaration.member.accessor.setter.protected.internal' ||
-	path === 'declaration.member.accessor.setter.private.protected' ||
 	path === 'declaration.member.accessor.setter.init.protected.internal' ||
-	path === 'declaration.member.accessor.setter.init.private.protected' ||
 	path === 'declaration.member.accessor.setter.protected' ||
 	path === 'declaration.member.accessor.setter.init.protected' ||
 	path === 'declaration.member.accessor.setter.signature.protected.internal' ||
-	path === 'declaration.member.accessor.setter.signature.private.protected' ||
 	path === 'declaration.member.accessor.setter.init.signature.protected.internal' ||
-	path === 'declaration.member.accessor.setter.init.signature.private.protected' ||
 	path === 'declaration.member.accessor.setter.signature.protected' ||
 	path === 'declaration.member.accessor.setter.init.signature.protected';
 const paths45 = (path: any) =>
@@ -1161,9 +1143,7 @@ const paths49 = (path: any) =>
 	path === 'declaration.member.accessor.setter.init.signature.private.protected';
 const paths50 = (path: any) =>
 	path === 'declaration.member.accessor.setter.signature.protected.internal' ||
-	path === 'declaration.member.accessor.setter.signature.private.protected' ||
 	path === 'declaration.member.accessor.setter.init.signature.protected.internal' ||
-	path === 'declaration.member.accessor.setter.init.signature.private.protected' ||
 	path === 'declaration.member.accessor.setter.signature.protected' ||
 	path === 'declaration.member.accessor.setter.init.signature.protected';
 const paths51 = (path: any) =>
@@ -1185,12 +1165,9 @@ const paths54 = (path: any) =>
 	path === 'declaration.member.constructor.signature.private.protected';
 const paths55 = (path: any) =>
 	path === 'declaration.member.constructor.protected.internal' ||
-	path === 'declaration.member.constructor.private.protected' ||
 	path === 'declaration.member.constructor.protected' ||
 	path === 'declaration.member.constructor.signature.extern.protected.internal' ||
-	path === 'declaration.member.constructor.signature.extern.private.protected' ||
 	path === 'declaration.member.constructor.signature.protected.internal' ||
-	path === 'declaration.member.constructor.signature.private.protected' ||
 	path === 'declaration.member.constructor.signature.extern.protected' ||
 	path === 'declaration.member.constructor.signature.protected';
 const paths56 = (path: any) =>
@@ -1236,7 +1213,6 @@ const paths61 = (path: any) =>
 	path === 'declaration.member.constructor.signature.extern.private';
 const paths62 = (path: any) =>
 	path === 'declaration.member.constructor.signature.extern.protected.internal' ||
-	path === 'declaration.member.constructor.signature.extern.private.protected' ||
 	path === 'declaration.member.constructor.signature.extern.protected';
 const paths63 = (path: any) =>
 	path === 'declaration.member.constructor.signature.extern.public' ||
@@ -1251,9 +1227,7 @@ const paths65 = (path: any) =>
 	path === 'declaration.member.constructor.signature.private.protected';
 const paths66 = (path: any) =>
 	path === 'declaration.member.constructor.signature.extern.protected.internal' ||
-	path === 'declaration.member.constructor.signature.extern.private.protected' ||
 	path === 'declaration.member.constructor.signature.protected.internal' ||
-	path === 'declaration.member.constructor.signature.private.protected' ||
 	path === 'declaration.member.constructor.signature.extern.protected' ||
 	path === 'declaration.member.constructor.signature.protected';
 const paths67 = (path: any) =>
@@ -1278,9 +1252,7 @@ const paths70 = (path: any) =>
 const paths71 = (path: any) =>
 	path === 'declaration.member.event.extern.private.protected' || path === 'declaration.member.event.extern.private';
 const paths72 = (path: any) =>
-	path === 'declaration.member.event.extern.protected.internal' ||
-	path === 'declaration.member.event.extern.private.protected' ||
-	path === 'declaration.member.event.extern.protected';
+	path === 'declaration.member.event.extern.protected.internal' || path === 'declaration.member.event.extern.protected';
 const paths73 = (path: any) =>
 	path === 'declaration.member.event.extern.public' || path === 'declaration.member.event.extern.public.internal';
 const paths74 = (path: any) =>
@@ -1296,11 +1268,8 @@ const paths75 = (path: any) =>
 	path === 'declaration.member.event.private.protected';
 const paths76 = (path: any) =>
 	path === 'declaration.member.event.signature.abstract.protected.internal' ||
-	path === 'declaration.member.event.signature.abstract.private.protected' ||
 	path === 'declaration.member.event.extern.protected.internal' ||
-	path === 'declaration.member.event.extern.private.protected' ||
 	path === 'declaration.member.event.protected.internal' ||
-	path === 'declaration.member.event.private.protected' ||
 	path === 'declaration.member.event.signature.abstract.protected' ||
 	path === 'declaration.member.event.extern.protected' ||
 	path === 'declaration.member.event.protected';
@@ -1332,7 +1301,6 @@ const paths81 = (path: any) =>
 	path === 'declaration.member.event.signature.abstract.private';
 const paths82 = (path: any) =>
 	path === 'declaration.member.event.signature.abstract.protected.internal' ||
-	path === 'declaration.member.event.signature.abstract.private.protected' ||
 	path === 'declaration.member.event.signature.abstract.protected';
 const paths83 = (path: any) =>
 	path === 'declaration.member.event.signature.abstract.public' ||
@@ -1358,7 +1326,6 @@ const paths86 = (path: any) =>
 	path === 'declaration.member.field.event.extern.private';
 const paths87 = (path: any) =>
 	path === 'declaration.member.field.event.extern.protected.internal' ||
-	path === 'declaration.member.field.event.extern.private.protected' ||
 	path === 'declaration.member.field.event.extern.protected';
 const paths88 = (path: any) =>
 	path === 'declaration.member.field.event.extern.public' ||
@@ -1373,9 +1340,7 @@ const paths90 = (path: any) =>
 	path === 'declaration.member.field.event.private.protected';
 const paths91 = (path: any) =>
 	path === 'declaration.member.field.event.extern.protected.internal' ||
-	path === 'declaration.member.field.event.extern.private.protected' ||
 	path === 'declaration.member.field.event.protected.internal' ||
-	path === 'declaration.member.field.event.private.protected' ||
 	path === 'declaration.member.field.event.extern.protected' ||
 	path === 'declaration.member.field.event.protected';
 const paths92 = (path: any) =>
@@ -1392,9 +1357,7 @@ const paths94 = (path: any) =>
 const paths95 = (path: any) =>
 	path === 'declaration.member.field.private.protected' || path === 'declaration.member.field.private';
 const paths96 = (path: any) =>
-	path === 'declaration.member.field.protected.internal' ||
-	path === 'declaration.member.field.private.protected' ||
-	path === 'declaration.member.field.protected';
+	path === 'declaration.member.field.protected.internal' || path === 'declaration.member.field.protected';
 const paths97 = (path: any) =>
 	path === 'declaration.member.field.public' || path === 'declaration.member.field.public.internal';
 const paths98 = (path: any) =>
@@ -1408,9 +1371,7 @@ const paths98 = (path: any) =>
 const paths99 = (path: any) =>
 	path === 'declaration.member.index.extern.private.protected' || path === 'declaration.member.index.extern.private';
 const paths100 = (path: any) =>
-	path === 'declaration.member.index.extern.protected.internal' ||
-	path === 'declaration.member.index.extern.private.protected' ||
-	path === 'declaration.member.index.extern.protected';
+	path === 'declaration.member.index.extern.protected.internal' || path === 'declaration.member.index.extern.protected';
 const paths101 = (path: any) =>
 	path === 'declaration.member.index.extern.public' || path === 'declaration.member.index.extern.public.internal';
 const paths102 = (path: any) =>
@@ -1426,11 +1387,8 @@ const paths103 = (path: any) =>
 	path === 'declaration.member.index.private.protected';
 const paths104 = (path: any) =>
 	path === 'declaration.member.index.signature.abstract.protected.internal' ||
-	path === 'declaration.member.index.signature.abstract.private.protected' ||
 	path === 'declaration.member.index.extern.protected.internal' ||
-	path === 'declaration.member.index.extern.private.protected' ||
 	path === 'declaration.member.index.protected.internal' ||
-	path === 'declaration.member.index.private.protected' ||
 	path === 'declaration.member.index.signature.abstract.protected' ||
 	path === 'declaration.member.index.extern.protected' ||
 	path === 'declaration.member.index.protected';
@@ -1462,7 +1420,6 @@ const paths109 = (path: any) =>
 	path === 'declaration.member.index.signature.abstract.private';
 const paths110 = (path: any) =>
 	path === 'declaration.member.index.signature.abstract.protected.internal' ||
-	path === 'declaration.member.index.signature.abstract.private.protected' ||
 	path === 'declaration.member.index.signature.abstract.protected';
 const paths111 = (path: any) =>
 	path === 'declaration.member.index.signature.abstract.public' ||
@@ -1492,22 +1449,15 @@ const paths113 = (path: any) =>
 	path === 'declaration.member.method.signature.private.protected';
 const paths114 = (path: any) =>
 	path === 'declaration.member.method.static.protected.internal' ||
-	path === 'declaration.member.method.static.private.protected' ||
 	path === 'declaration.member.method.protected.internal' ||
-	path === 'declaration.member.method.private.protected' ||
 	path === 'declaration.member.method.static.protected' ||
 	path === 'declaration.member.method.signature.static.extern.protected.internal' ||
-	path === 'declaration.member.method.signature.static.extern.private.protected' ||
 	path === 'declaration.member.method.protected' ||
 	path === 'declaration.member.method.signature.abstract.protected.internal' ||
-	path === 'declaration.member.method.signature.abstract.private.protected' ||
 	path === 'declaration.member.method.signature.static.protected.internal' ||
-	path === 'declaration.member.method.signature.static.private.protected' ||
 	path === 'declaration.member.method.signature.extern.protected.internal' ||
-	path === 'declaration.member.method.signature.extern.private.protected' ||
 	path === 'declaration.member.method.signature.static.extern.protected' ||
 	path === 'declaration.member.method.signature.protected.internal' ||
-	path === 'declaration.member.method.signature.private.protected' ||
 	path === 'declaration.member.method.signature.abstract.protected' ||
 	path === 'declaration.member.method.signature.static.protected' ||
 	path === 'declaration.member.method.signature.extern.protected' ||
@@ -1592,7 +1542,6 @@ const paths120 = (path: any) =>
 	path === 'declaration.member.method.signature.abstract.private';
 const paths121 = (path: any) =>
 	path === 'declaration.member.method.signature.abstract.protected.internal' ||
-	path === 'declaration.member.method.signature.abstract.private.protected' ||
 	path === 'declaration.member.method.signature.abstract.protected';
 const paths122 = (path: any) =>
 	path === 'declaration.member.method.signature.abstract.public' ||
@@ -1622,9 +1571,7 @@ const paths125 = (path: any) =>
 	path === 'declaration.member.method.signature.extern.private.protected';
 const paths126 = (path: any) =>
 	path === 'declaration.member.method.signature.static.extern.protected.internal' ||
-	path === 'declaration.member.method.signature.static.extern.private.protected' ||
 	path === 'declaration.member.method.signature.extern.protected.internal' ||
-	path === 'declaration.member.method.signature.extern.private.protected' ||
 	path === 'declaration.member.method.signature.static.extern.protected' ||
 	path === 'declaration.member.method.signature.extern.protected';
 const paths127 = (path: any) =>
@@ -1657,16 +1604,11 @@ const paths131 = (path: any) =>
 	path === 'declaration.member.method.signature.private.protected';
 const paths132 = (path: any) =>
 	path === 'declaration.member.method.signature.static.extern.protected.internal' ||
-	path === 'declaration.member.method.signature.static.extern.private.protected' ||
 	path === 'declaration.member.method.signature.abstract.protected.internal' ||
-	path === 'declaration.member.method.signature.abstract.private.protected' ||
 	path === 'declaration.member.method.signature.static.protected.internal' ||
-	path === 'declaration.member.method.signature.static.private.protected' ||
 	path === 'declaration.member.method.signature.extern.protected.internal' ||
-	path === 'declaration.member.method.signature.extern.private.protected' ||
 	path === 'declaration.member.method.signature.static.extern.protected' ||
 	path === 'declaration.member.method.signature.protected.internal' ||
-	path === 'declaration.member.method.signature.private.protected' ||
 	path === 'declaration.member.method.signature.abstract.protected' ||
 	path === 'declaration.member.method.signature.static.protected' ||
 	path === 'declaration.member.method.signature.extern.protected' ||
@@ -1722,7 +1664,6 @@ const paths138 = (path: any) =>
 	path === 'declaration.member.method.signature.static.extern.private';
 const paths139 = (path: any) =>
 	path === 'declaration.member.method.signature.static.extern.protected.internal' ||
-	path === 'declaration.member.method.signature.static.extern.private.protected' ||
 	path === 'declaration.member.method.signature.static.extern.protected';
 const paths140 = (path: any) =>
 	path === 'declaration.member.method.signature.static.extern.public' ||
@@ -1737,9 +1678,7 @@ const paths142 = (path: any) =>
 	path === 'declaration.member.method.signature.static.private.protected';
 const paths143 = (path: any) =>
 	path === 'declaration.member.method.signature.static.extern.protected.internal' ||
-	path === 'declaration.member.method.signature.static.extern.private.protected' ||
 	path === 'declaration.member.method.signature.static.protected.internal' ||
-	path === 'declaration.member.method.signature.static.private.protected' ||
 	path === 'declaration.member.method.signature.static.extern.protected' ||
 	path === 'declaration.member.method.signature.static.protected';
 const paths144 = (path: any) =>
@@ -1788,12 +1727,9 @@ const paths149 = (path: any) =>
 	path === 'declaration.member.method.signature.static.private.protected';
 const paths150 = (path: any) =>
 	path === 'declaration.member.method.static.protected.internal' ||
-	path === 'declaration.member.method.static.private.protected' ||
 	path === 'declaration.member.method.static.protected' ||
 	path === 'declaration.member.method.signature.static.extern.protected.internal' ||
-	path === 'declaration.member.method.signature.static.extern.private.protected' ||
 	path === 'declaration.member.method.signature.static.protected.internal' ||
-	path === 'declaration.member.method.signature.static.private.protected' ||
 	path === 'declaration.member.method.signature.static.extern.protected' ||
 	path === 'declaration.member.method.signature.static.protected';
 const paths151 = (path: any) =>
@@ -1943,7 +1879,6 @@ const paths187 = (path: any) =>
 	path === 'declaration.member.property.extern.private';
 const paths188 = (path: any) =>
 	path === 'declaration.member.property.extern.protected.internal' ||
-	path === 'declaration.member.property.extern.private.protected' ||
 	path === 'declaration.member.property.extern.protected';
 const paths189 = (path: any) =>
 	path === 'declaration.member.property.extern.public' || path === 'declaration.member.property.extern.public.internal';
@@ -1960,11 +1895,8 @@ const paths191 = (path: any) =>
 	path === 'declaration.member.property.private.protected';
 const paths192 = (path: any) =>
 	path === 'declaration.member.property.signature.abstract.protected.internal' ||
-	path === 'declaration.member.property.signature.abstract.private.protected' ||
 	path === 'declaration.member.property.extern.protected.internal' ||
-	path === 'declaration.member.property.extern.private.protected' ||
 	path === 'declaration.member.property.protected.internal' ||
-	path === 'declaration.member.property.private.protected' ||
 	path === 'declaration.member.property.signature.abstract.protected' ||
 	path === 'declaration.member.property.extern.protected' ||
 	path === 'declaration.member.property.protected';
@@ -1996,7 +1928,6 @@ const paths197 = (path: any) =>
 	path === 'declaration.member.property.signature.abstract.private';
 const paths198 = (path: any) =>
 	path === 'declaration.member.property.signature.abstract.protected.internal' ||
-	path === 'declaration.member.property.signature.abstract.private.protected' ||
 	path === 'declaration.member.property.signature.abstract.protected';
 const paths199 = (path: any) =>
 	path === 'declaration.member.property.signature.abstract.public' ||
@@ -2012,13 +1943,9 @@ const paths202 = (path: any) =>
 	path === 'declaration.type.class.record.private.file' ||
 	path === 'declaration.type.class.record.private';
 const paths203 = (path: any) =>
-	path === 'declaration.type.class.protected.internal' ||
-	path === 'declaration.type.class.private.protected' ||
-	path === 'declaration.type.class.protected';
+	path === 'declaration.type.class.protected.internal' || path === 'declaration.type.class.protected';
 const paths204 = (path: any) =>
-	path === 'declaration.type.class.record.protected.internal' ||
-	path === 'declaration.type.class.record.private.protected' ||
-	path === 'declaration.type.class.record.protected';
+	path === 'declaration.type.class.record.protected.internal' || path === 'declaration.type.class.record.protected';
 const paths205 = (path: any) =>
 	path === 'declaration.type.class.public' || path === 'declaration.type.class.public.internal';
 const paths206 = (path: any) =>
@@ -2028,9 +1955,7 @@ const paths207 = (path: any) =>
 	path === 'declaration.type.delegate.private.file' ||
 	path === 'declaration.type.delegate.private';
 const paths208 = (path: any) =>
-	path === 'declaration.type.delegate.protected.internal' ||
-	path === 'declaration.type.delegate.private.protected' ||
-	path === 'declaration.type.delegate.protected';
+	path === 'declaration.type.delegate.protected.internal' || path === 'declaration.type.delegate.protected';
 const paths209 = (path: any) =>
 	path === 'declaration.type.delegate.public' || path === 'declaration.type.delegate.public.internal';
 const paths210 = (path: any) =>
@@ -2038,9 +1963,7 @@ const paths210 = (path: any) =>
 	path === 'declaration.type.enum.private.file' ||
 	path === 'declaration.type.enum.private';
 const paths211 = (path: any) =>
-	path === 'declaration.type.enum.protected.internal' ||
-	path === 'declaration.type.enum.private.protected' ||
-	path === 'declaration.type.enum.protected';
+	path === 'declaration.type.enum.protected.internal' || path === 'declaration.type.enum.protected';
 const paths212 = (path: any) =>
 	path === 'declaration.type.enum.public' || path === 'declaration.type.enum.public.internal';
 const paths213 = (path: any) =>
@@ -2048,9 +1971,7 @@ const paths213 = (path: any) =>
 	path === 'declaration.type.interface.private.file' ||
 	path === 'declaration.type.interface.private';
 const paths214 = (path: any) =>
-	path === 'declaration.type.interface.protected.internal' ||
-	path === 'declaration.type.interface.private.protected' ||
-	path === 'declaration.type.interface.protected';
+	path === 'declaration.type.interface.protected.internal' || path === 'declaration.type.interface.protected';
 const paths215 = (path: any) =>
 	path === 'declaration.type.interface.public' || path === 'declaration.type.interface.public.internal';
 const paths216 = (path: any) =>
@@ -2062,13 +1983,9 @@ const paths217 = (path: any) =>
 	path === 'declaration.type.struct.private.file' ||
 	path === 'declaration.type.struct.private';
 const paths218 = (path: any) =>
-	path === 'declaration.type.struct.record.protected.internal' ||
-	path === 'declaration.type.struct.record.private.protected' ||
-	path === 'declaration.type.struct.record.protected';
+	path === 'declaration.type.struct.record.protected.internal' || path === 'declaration.type.struct.record.protected';
 const paths219 = (path: any) =>
-	path === 'declaration.type.struct.protected.internal' ||
-	path === 'declaration.type.struct.private.protected' ||
-	path === 'declaration.type.struct.protected';
+	path === 'declaration.type.struct.protected.internal' || path === 'declaration.type.struct.protected';
 const paths220 = (path: any) =>
 	path === 'declaration.type.struct.record.public' || path === 'declaration.type.struct.record.public.internal';
 const paths221 = (path: any) =>
