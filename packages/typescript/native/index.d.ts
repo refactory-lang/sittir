@@ -145,10 +145,13 @@ export declare function arenaCopy(engine: object, batch: Uint32Array): number
 export declare function arenaDescendants(engine: object, from: string, kinds: Array<import('../src/types.ts').TSKindId> | undefined | null, resume: Array<ChildPosition> | undefined | null, limit: number, plan: string | undefined | null, depth: number | undefined | null, read: readonly [number, number] | undefined): string
 
 /**
- * r" The bytes the built arena's chunks take, and of them the
- * r" bytes their counts take: `{ chunks, counts }`. A diagnostic.
+ * r" The bytes the built arena's chunks take, of them the bytes
+ * r" their counts take, and the entries not yet released in the
+ * r" words chunks `builders` names, pairs of a chunk's number and
+ * r" its allocation identity: `{ chunks, counts, live }`. A
+ * r" diagnostic.
  */
-export declare function arenaMemory(engine: object): { chunks: number; counts: number; live: number }
+export declare function arenaMemory(engine: object, builders: Float64Array): { chunks: number; counts: number; live: number }
 
 /**
  * r" `planHolds` for nodes a read left records of in the built

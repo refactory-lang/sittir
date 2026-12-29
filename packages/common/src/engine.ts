@@ -240,7 +240,7 @@ export interface NativeEngineLike<TNode = unknown> {
 	/** `slotSeparator` for the node the key `node` names in the read `read`. Present when the addon carries the record codec. */
 	arenaSlotSeparator?(node: number, read: ReadIdentity | undefined): number | null;
 	/** The bytes the built arena's chunks take, and of them its counts'. Present when the addon carries the record codec. */
-	arenaMemory?(): { chunks: number; counts: number; live: number };
+	arenaMemory?(builders: Float64Array): { chunks: number; counts: number; live: number };
 	/** Refuses, by name, a runtime that does not allow external array buffers. Present when the addon carries the record codec. */
 	externalBuffers?(): void;
 	/** Renders the record at `address` of the arena `owner` holds, a built one or, with `read`, the read its route starts at, one that read left. Present when the addon carries the record codec. */
@@ -323,6 +323,8 @@ export interface NativeEngineLike<TNode = unknown> {
 
 /** The handle of a native engine: it owns the engine, and its module's engine functions take it first. */
 export type EngineHandle = object;
+
+const NO_CHUNKS = new Float64Array(0);
 
 const TREE_FUNCTIONS = [
 	'read',
@@ -843,7 +845,7 @@ export function createNativeEngine<
 
 				diagnostics: {
 					buildProfile: engine.buildProfile,
-					arenaMemory: () => (cellFormat === undefined ? undefined : engine.arenaMemory?.()),
+					arenaMemory: (builders = NO_CHUNKS) => (cellFormat === undefined ? undefined : engine.arenaMemory?.(builders)),
 					renderTemplates,
 					parseTree,
 					parseAndRead

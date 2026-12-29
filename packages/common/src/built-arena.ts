@@ -2564,6 +2564,14 @@ export class Arena {
 		return this.#words.has(chunk) || this.#parsedWords(chunk) !== undefined;
 	}
 
+	builderChunks(): Float64Array {
+		const named: number[] = [];
+		this.#words.chunks.forEach((_, chunk) => {
+			if (this.#words.has(chunk)) named.push(chunk, this.#allocations[chunk]!);
+		});
+		return Float64Array.from(named);
+	}
+
 	#chunksWritten(): ArenaChunks {
 		return { words: this.#words.chunks.map((chunk, n) => chunk.subarray(0, this.#words.written(n))) };
 	}

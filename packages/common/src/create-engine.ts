@@ -458,7 +458,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		types: undefined as unknown as API['types'],
 		diagnostics: {
 			buildProfile: native.buildProfile,
-			arenaMemory: native.arenaMemory,
+			arenaMemory: () => native.arenaMemory?.(handle.arena?.builderChunks()),
 			renderTemplates: (node) => native.renderTemplates(node),
 			parseTree: parseAndBind,
 			parseAndRead: readAndBind

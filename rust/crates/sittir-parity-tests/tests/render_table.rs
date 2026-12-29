@@ -223,12 +223,8 @@ impl ArenaRead for CountedChunks<'_> {
         self.0.text_ref_chunk(n)
     }
 
-    fn parsed_chunk(&self, n: u32) -> bool {
-        self.0.parsed_chunk(n)
-    }
-
-    fn read_entry(&self, at: Address) -> bool {
-        self.0.read_entry(at)
+    fn entry_at(&self, at: Address) -> bool {
+        self.0.entry_at(at)
     }
 }
 

@@ -30,8 +30,9 @@ describe('a batched release', () => {
 		engine.arenaRelease!(64, 0);
 		engine.arenaRelease!(96, 257);
 		expect(calls).toEqual([]);
-		engine.arenaMemory!();
-		expect(calls).toEqual([['arenaRelease', [64, 0, 96, 257]], ['arenaMemory']]);
+		const none = new Float64Array(0);
+		engine.arenaMemory!(none);
+		expect(calls).toEqual([['arenaRelease', [64, 0, 96, 257]], ['arenaMemory', none]]);
 	});
 
 	it('crosses after the holds told before it, and once', () => {

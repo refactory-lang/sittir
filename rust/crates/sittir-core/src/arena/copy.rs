@@ -323,7 +323,7 @@ impl ArenaChunks {
 mod tests {
     use super::*;
     use crate::arena::cell::{header, HeaderLayout};
-    use crate::arena::read_copies::{node, parse, parsed_live, Spelling, Under};
+    use crate::arena::read_copies::{built_live, node, parse, parsed_live, Spelling, Under};
     use crate::arena::count::tests::{Builder, LEAF, PAIR};
     use crate::arena::count::{Held, OWNED};
     use crate::arena::{BuiltWriter, ParsedWriter, RecordSpace, SideRecord, CHUNK_WORDS};
@@ -466,7 +466,7 @@ mod tests {
             built.release(order[0].0, order[0].1).expect("released");
             assert_eq!(whole(&built, order[1].0, false).0, kept, "what is left is whole");
             built.release(order[1].0, order[1].1).expect("released");
-            assert_eq!(built.arena.live_entries(), 0);
+            assert_eq!(built_live(&built.arena), 0);
             assert_eq!((built.arena.count_of(read), built.arena.text_live(text.chunk()), built.arena.text_holds(entry).is_err()), (Ok(1), Some(0), true), "the parsed tree's own count alone is left: every TextRef freed, and the entry they held retired");
             assert_eq!(parsed_live(&built.arena), parsed, "and no copy of its records");
         }
@@ -526,7 +526,7 @@ mod tests {
             let mut built = Builder::new();
             let Tree { root, text, read } = tree(&mut built);
             let entry = entry_of(&mut built, text);
-            let before = (built.arena.live_entries(), parsed_live(&built.arena), built.arena.count_of(read), built.arena.text_live(text.chunk()), built.arena.text_holds(entry));
+            let before = (built_live(&built.arena), parsed_live(&built.arena), built.arena.count_of(read), built.arena.text_live(text.chunk()), built.arena.text_holds(entry));
             built.open(4);
             let mut batch = [cell(root, 0), held::RECORD, cell(root, 0), held::RECORD];
             let mut wants = built.copy(&mut batch, None, false).expect("begun");
@@ -539,7 +539,7 @@ mod tests {
             for &copy in batch.iter().step_by(2).filter(|&&copy| copy != 0) {
                 built.arena.release(Held::Record(CellWord(copy).address()), false).expect("released");
             }
-            assert_eq!((built.arena.live_entries(), parsed_live(&built.arena), built.arena.count_of(read), built.arena.text_live(text.chunk()), built.arena.text_holds(entry)), before, "after {calls} calls");
+            assert_eq!((built_live(&built.arena), parsed_live(&built.arena), built.arena.count_of(read), built.arena.text_live(text.chunk()), built.arena.text_holds(entry)), before, "after {calls} calls");
             if wants == 0 {
                 assert!(calls > 20, "{calls} calls: one for each entry");
                 break;
@@ -567,7 +567,7 @@ mod tests {
         let (cut, sideless, countless, edged) = (holder(Address::NONE, list), holder(freed, CellWord(0)), holder(Address::NONE, ended), holder(Address::NONE, CellWord(list.0 | 1)));
         let root = cell(root, 0);
         let out_of_bounds = ArenaError::OutOfBounds { chunk: 77, word: 0, len: 1 };
-        let before = (built.arena.live_entries(), built.arena.count_of(read));
+        let before = (built_live(&built.arena), built.arena.count_of(read));
         for (mut batch, refusal) in [
             (vec![root, held::RECORD, 7], malformed("copied pair", 7)),
             (vec![root, held::RECORD, root, held::SIDE], malformed("copied form", held::SIDE)),
@@ -582,7 +582,7 @@ mod tests {
             for &copy in batch.iter().step_by(2).filter(|&&copy| copy > 7) {
                 built.arena.release(Held::Record(CellWord(copy).address()), false).expect("released");
             }
-            assert_eq!((built.arena.live_entries(), built.arena.count_of(read)), before);
+            assert_eq!((built_live(&built.arena), built.arena.count_of(read)), before);
         }
         let nowhere = built.arena.copy_built(&mut [root, held::SIDE], &mut Tail { chunk: 77, word: 0, ranked: 0 }, false);
         assert!(matches!(nowhere, Err(ArenaError::OutOfBounds { .. })), "a chunk that isn't live is refused before a form");

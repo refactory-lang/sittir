@@ -1733,6 +1733,10 @@ The words of the chunk the record at `at` lies in, a read's or a builder's, with
 
 Every words chunk the arena's builders wrote, each cut to what is written of it. For tests that compare an arena's words before and after a write.
 
+### `packages/common/src/built-arena.ts::Arena::builderChunks`
+
+The words chunks the arena's builders hold, each by its number and its allocation identity, as the pairs the native memory diagnostic counts live entries over (`arenaMemory`). The native arena keeps no mark of which chunks a read wrote, so the count of what builders hold is taken over the chunks JavaScript says are theirs.
+
 ### `packages/common/src/built-arena.ts::Arena::allocationOf`
 
 The allocation identity of the chunk the record at `at` lies in, refusing an address in no live chunk. A view keeps it from when it was made (`$allocation`), and a link keeps its record's: a chunk number handed out again takes a new identity, so the two differ once the chunk a view was made in is freed. It is a number, never a view of the chunk.

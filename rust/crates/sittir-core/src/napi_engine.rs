@@ -1391,12 +1391,15 @@ macro_rules! napi_engine {
                 engine.enter("arenaStanding")?.standing_words(at, values).map_err(|e| ::napi::Error::from_reason(e.to_string()))
             }
 
-            /// The bytes the built arena's chunks take, and of them the
-            /// bytes their counts take: `{ chunks, counts }`. A diagnostic.
+            /// The bytes the built arena's chunks take, of them the bytes
+            /// their counts take, and the entries not yet released in the
+            /// words chunks `builders` names, pairs of a chunk's number and
+            /// its allocation identity: `{ chunks, counts, live }`. A
+            /// diagnostic.
             #[::napi_derive::napi(ts_return_type = "{ chunks: number; counts: number; live: number }")]
-            pub fn arena_memory(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env) -> ::napi::Result<$crate::napi_engine::Made> {
+            pub fn arena_memory(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env, builders: ::napi::bindgen_prelude::Float64Array) -> ::napi::Result<$crate::napi_engine::Made> {
                 let engine = engine.enter("arenaMemory")?;
-                $crate::napi_engine::arena_memory(&env, engine.built())
+                $crate::napi_engine::arena_memory(&env, engine.built(), &builders)
             }
 
             /// Refuses, by name, a runtime that does not allow external
@@ -2060,18 +2063,25 @@ pub fn built_chunk(env: &napi::Env, arena: &mut crate::engine::BuiltArena, kind:
 }
 
 /// `{ chunks, counts, live }`: the bytes the arena `built` takes,
-/// of them the bytes its counts take, and the entries it holds that are not
-/// yet released.
+/// of them the bytes its counts take, and the entries not yet released in
+/// the words chunks `builders` names, pairs of a chunk's number and its
+/// allocation identity (`ArenaChunks::live_entries`).
 ///
 /// # Errors
 ///
-/// What making the object refuses.
+/// A number that is no whole one, an odd count of them, and what making
+/// the object refuses.
 #[cfg(feature = "arena")]
-pub fn arena_memory(env: &napi::Env, built: &crate::arena::ArenaChunks) -> napi::Result<Made> {
+pub fn arena_memory(env: &napi::Env, built: &crate::arena::ArenaChunks, builders: &[f64]) -> napi::Result<Made> {
     use napi::JsValue;
+    let (pairs, odd) = builders.as_chunks::<2>();
+    if !odd.is_empty() {
+        return Err(napi::Error::from_reason(format!("builder chunks come in pairs, not {} numbers", builders.len())));
+    }
+    let named = pairs.iter().map(|&[chunk, allocation]| Ok((checked_whole(chunk, "chunk")?, crate::arena::AllocationIdentity(checked_whole(allocation, "allocation")?)))).collect::<napi::Result<Vec<_>>>()?;
     let mut object = napi::bindgen_prelude::Object::new(env)?;
     #[allow(clippy::cast_precision_loss, reason = "a byte count well below 2^53")]
-    let (chunks, counts, live) = (built.allocated_bytes() as f64, built.count_bytes() as f64, built.live_entries() as f64);
+    let (chunks, counts, live) = (built.allocated_bytes() as f64, built.count_bytes() as f64, built.live_entries(&named) as f64);
     napi::bindgen_prelude::JsObjectValue::set_named_property(&mut object, "chunks", chunks)?;
     napi::bindgen_prelude::JsObjectValue::set_named_property(&mut object, "counts", counts)?;
     napi::bindgen_prelude::JsObjectValue::set_named_property(&mut object, "live", live)?;
@@ -2348,10 +2358,9 @@ where
 }
 
 /// The buffers JavaScript reads chunk `chunk` of `store`'s built arena
-/// through, when a read wrote the chunk: `{ data, meta }` for a words chunk
-/// of its records, `{ refs, meta }` for a `TextRef` chunk, and `{ meta }`
-/// alone for a string chunk of its sources, whose bytes JavaScript never
-/// holds; the meta held weakly, so freeing the chunk detaches it. Each
+/// through, for a chunk it holds none of yet: `{ data, meta }` for a words
+/// chunk, `{ refs, meta }` for a `TextRef` chunk, and `{ meta }` alone for a
+/// string chunk, whose bytes only the builder that opened it holds; the meta held weakly, so freeing the chunk detaches it. Each
 /// carries `allocation`, the chunk's allocation identity
 /// (`ArenaChunks::allocation`).
 ///
@@ -2362,10 +2371,10 @@ where
 pub fn read_chunk(env: &napi::Env, arena: &mut crate::engine::BuiltArena, chunk: u32) -> napi::Result<Option<Made>> {
     use napi::JsValue;
     let crate::engine::BuiltArena { chunks: built, buffers } = arena;
-    let (data, meta) = if let Some(read) = built.parsed_mem(chunk) {
+    let (data, meta) = if let Some(read) = built.shared_words(chunk) {
         (Some(("data", buffers.view(env, chunk, false, read.mem)?)), read.meta)
-    } else if let Some(read) = built.parsed_string_mem(chunk) {
-        (None, read.meta)
+    } else if let Some(strings) = built.strings_chunk(chunk) {
+        (None, strings.meta)
     } else if let Some(read) = built.text_refs_mem(chunk) {
         (Some(("refs", buffers.view(env, chunk, false, read.mem)?)), read.meta)
     } else {

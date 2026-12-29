@@ -367,7 +367,8 @@ export interface NativeLanguageEngine<API extends LanguageAPI> {
 		parseAndRead(options?: ParseOptions): ParsedRead<AnyUntypedNode & ParsedRoot>;
 	};
 	readonly buildProfile?: EngineDiagnostics['buildProfile'];
-	readonly arenaMemory?: EngineDiagnostics['arenaMemory'];
+	/** `EngineDiagnostics.arenaMemory`, its `live` counted over the words chunks `builders` names, pairs of a chunk's number and its allocation identity. */
+	readonly arenaMemory?: (builders?: Float64Array) => ReturnType<NonNullable<EngineDiagnostics['arenaMemory']>>;
 	renderTemplates: EngineDiagnostics['renderTemplates'];
 	/** `text` written to `path` by the native writer that saves a render: a new file when `create`, and otherwise a replacement that leaves a file already holding `text` untouched. Answers whether it wrote. */
 	writeText(path: string, text: string, create: boolean): boolean;

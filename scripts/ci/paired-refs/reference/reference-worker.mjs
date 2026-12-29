@@ -81,7 +81,7 @@ if (tool === 'oxfmt') {
         assert(root !== null, 'a root with a record');
         roots.push(root);
       }
-      readBytes += native.arenaMemory(engine.handle).chunks;
+      readBytes += native.arenaMemory(engine.handle, new Float64Array(0)).chunks;
       const start = performance.now();
       engine.dispose();
       times.releaseMs += performance.now() - start;

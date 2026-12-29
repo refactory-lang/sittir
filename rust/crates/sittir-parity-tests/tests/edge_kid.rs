@@ -74,13 +74,9 @@ impl ArenaRead for Counted<'_> {
         self.read();
         self.arena.released(at)
     }
-    fn parsed_chunk(&self, n: u32) -> bool {
+    fn entry_at(&self, at: Address) -> bool {
         self.read();
-        self.arena.parsed_chunk(n)
-    }
-    fn read_entry(&self, at: Address) -> bool {
-        self.read();
-        self.arena.read_entry(at)
+        self.arena.entry_at(at)
     }
     fn freed(&self, n: u32) -> bool {
         self.read();

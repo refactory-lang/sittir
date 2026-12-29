@@ -59,7 +59,7 @@ describe("the engine's boundary", () => {
 		expect(entered).toEqual(['dispose']);
 		expect(() => addon.parse(mine, SOURCES[0])).toThrow('the engine is disposed, so parse is refused');
 		expect(() => addon.arenaRelease(mine, new Float64Array(0))).toThrow('the engine is disposed, so arenaRelease is refused');
-		expect(() => addon.arenaMemory(mine)).toThrow('the engine is disposed, so arenaMemory is refused');
+		expect(() => addon.arenaMemory(mine, new Float64Array(0))).toThrow('the engine is disposed, so arenaMemory is refused');
 		expect(() => engine[Symbol.dispose]()).not.toThrow();
 	});
 });

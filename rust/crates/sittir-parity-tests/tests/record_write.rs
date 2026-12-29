@@ -4,17 +4,18 @@
 //! same engine writes as many entries as the first.
 #![cfg(feature = "arena")]
 
-use sittir_core::arena::{Address, ArenaRead, HydrateNode, RecordCells, MAX_CHUNKS};
+use sittir_core::arena::{Address, ArenaRead, HydrateNode, RecordCells};
 use sittir_core::engine::{Engine, EngineGrammar};
 use sittir_parity_tests::{load_fixtures, ParityFixture};
 
-/// The entries reads wrote in `engine`'s arena.
+/// The entries of `engine`'s arena, which only reads wrote in.
 fn written<G: EngineGrammar>(engine: &Engine<G>) -> usize {
     let built = engine.built();
-    (1..MAX_CHUNKS)
-        .filter(|&n| built.parsed_chunk(n))
-        .filter_map(|n| Some((n, u32::try_from(built.chunk(n)?.len()).ok()?)))
-        .map(|(n, len)| (0..len).filter(|&word| Address::new(n, word).is_some_and(|at| built.read_entry(at))).count())
+    built
+        .word_chunks()
+        .into_iter()
+        .filter_map(|(n, _)| Some((n, u32::try_from(built.chunk(n)?.len()).ok()?)))
+        .map(|(n, len)| (0..len).filter(|&word| Address::new(n, word).is_some_and(|at| built.entry_at(at))).count())
         .sum()
 }
 

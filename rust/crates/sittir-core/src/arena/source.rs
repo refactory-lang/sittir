@@ -137,7 +137,7 @@ impl ArenaChunks {
 
     fn alloc_parsed_bytes(&mut self, len: u32) -> Result<u32, ArenaError> {
         let chunk = self.number(len)?;
-        let built = super::count::strings_chunk(len, true, &mut self.spare.bytes);
+        let built = super::count::strings_chunk(len, &mut self.spare.bytes);
         self.put(chunk, built);
         Ok(chunk)
     }

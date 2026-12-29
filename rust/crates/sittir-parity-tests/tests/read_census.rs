@@ -346,7 +346,7 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
                 }
             }
         }
-        for n in (1..MAX_CHUNKS).filter(|&n| arena.parsed_chunk(n)) {
+        for n in 1..MAX_CHUNKS {
             if let Some(chunk) = arena.chunk(n) {
                 tally.read_chunks += 1;
                 tally.textref.chunk_capacity_words += chunk.len() as u64;
@@ -802,7 +802,6 @@ struct ChunkNumbers {
     read_word_chunks: u64,
     read_words_written: u64,
     read_word_capacity: u64,
-    other_word_chunks: u64,
     string_chunks: u64,
     string_capacity: u64,
 }
@@ -819,13 +818,9 @@ fn chunk_numbers<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar:
     let arena: &dyn ArenaRead = built;
     for n in 1..MAX_CHUNKS {
         if let Some(chunk) = arena.chunk(n) {
-            if arena.parsed_chunk(n) {
-                numbers.read_word_chunks += 1;
-                numbers.read_words_written += chunk.iter().rposition(|&word| word != 0).map_or(0, |last| last + 1) as u64;
-                numbers.read_word_capacity += chunk.len() as u64;
-            } else {
-                numbers.other_word_chunks += 1;
-            }
+            numbers.read_word_chunks += 1;
+            numbers.read_words_written += chunk.iter().rposition(|&word| word != 0).map_or(0, |last| last + 1) as u64;
+            numbers.read_word_capacity += chunk.len() as u64;
         } else if let Some(bytes) = arena.string_chunk(n) {
             numbers.string_chunks += 1;
             numbers.string_capacity += bytes.len() as u64;

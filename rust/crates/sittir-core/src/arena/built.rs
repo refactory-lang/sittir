@@ -301,18 +301,17 @@ pub(crate) fn named_root<G: RecordGrammar>(built: &super::ArenaChunks, id: crate
 
 /// The record at `at` of the engine's built arena `built` as a render root
 /// whose `changed` edges have no neighbour: a record that stands as its read
-/// left it is read in the text it names, and any other is admitted. Every
-/// record a read wrote names its bytes, so a word of a read's chunk that
-/// reads as one without a side record is none.
+/// left it is read in the text it names, and any other is admitted, at an
+/// address an entry not yet released starts at.
 fn root_at<G: RecordGrammar>(built: &super::ArenaChunks, at: Address, changed: ChangedEdges) -> Result<CellAt, RenderError> {
     let kind = built.header_kind(at).map_err(RenderError::Record)?;
     let node = if super::side::stands_as_read(built, at).map_err(RenderError::Record)? {
         Some(crate::types::NodeId::record(at.0))
     } else {
-        if built.parsed_chunk(at.chunk()) && super::side_of(built, at).map_err(RenderError::Record)? == Address::NONE {
+        admit(built, at, G::shape).map_err(RenderError::Record)?;
+        if !built.entry_at(at) {
             return Err(RenderError::Record(ArenaError::Malformed { what: "record address", word: at.0 }));
         }
-        admit(built, at, G::shape).map_err(RenderError::Record)?;
         None
     };
     Ok(CellAt { cell: Cell::Child { kind, at, changed }, node, site: None })

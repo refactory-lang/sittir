@@ -126,16 +126,16 @@ pub(super) fn strings_written(cells: &ChunkMem<u8>) -> u32 {
     read_u32(unsafe { cells.slice() }, STRINGS_WRITTEN)
 }
 
-/// A string chunk of `bytes` bytes, for parsed sources (`parsed`) or the
-/// builders' texts, zeroed but for its meta's count slots' number: a slot for each 8 bytes
+/// A string chunk of `bytes` bytes, for sources or the builders' texts,
+/// zeroed but for its meta's count slots' number: a slot for each 8 bytes
 /// of a chunk builders share, padded to a word, and one for a chunk past
 /// `STRING_CHUNK_BYTES`, which one entry takes whole.
-pub(super) fn strings_chunk(bytes: u32, parsed: bool, spare: &mut SpareMem<u8>) -> ArenaChunk {
+pub(super) fn strings_chunk(bytes: u32, spare: &mut SpareMem<u8>) -> ArenaChunk {
     let slots = if bytes > super::STRING_CHUNK_BYTES { 1 } else { bytes.div_ceil(ENTRY_MIN_BYTES) };
     let cells = spare.zeroed(ENTRY_COUNTS + (slots as usize * 2).next_multiple_of(4));
     // SAFETY: the meta was just made, and no other slice of it is live.
     write_u32(unsafe { cells.slice_mut() }, ENTRY_SLOTS, slots);
-    ArenaChunk::Bytes { mem: spare.zeroed(bytes as usize), cells, parsed }
+    ArenaChunk::Bytes { mem: spare.zeroed(bytes as usize), cells }
 }
 
 /// The byte of `meta`, a string chunk's, the count slot of an entry
@@ -1365,7 +1365,6 @@ pub(crate) mod tests {
         assert_eq!((second.chunk(), second.word()), (first.chunk(), first.word() + 6), "the second read's record follows the first's");
         let whole = ParsedWriter::new(&mut arena).alloc(CHUNK_WORDS).expect("a record");
         assert_ne!(whole.chunk(), first.chunk(), "a record the open chunk has no room for takes the next");
-        assert!(arena.parsed_chunk(first.chunk()) && arena.parsed_chunk(whole.chunk()));
     }
 
     #[test]
@@ -1735,7 +1734,7 @@ pub(crate) mod tests {
         let mut arena = ArenaChunks::new(shape);
         let (source, root, written) = parsed_with_text_refs(&mut arena, "alpha", 1);
         seal_text_refs(&mut arena);
-        assert!(BuiltWriter::new(&mut arena).hold_read(root.root).expect("a held read"), "a built cell holds the root");
+        assert!(BuiltWriter::new(&mut arena).hold_entry(root.root).expect("a held read"), "a built cell holds the root");
         root.release(&mut arena);
         assert!(!arena.freed(written[0].chunk()) && arena.live_text_ref(written[0]).is_ok(), "the built cell retains the root, whose TextRef lives with it");
         arena.release(Held::Record(root.root), false).expect("the built cell's release");
