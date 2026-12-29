@@ -9,7 +9,7 @@ A query finds nodes in parsed code: in a file, below a node, or in a whole proje
 | [1. At a glance](#1-at-a-glance) | |
 | [2. Where a query starts](#2-where-a-query-starts) | built, except `$query(K)`, the verbs on `$query()` itself, and projects |
 | [3. The views](#3-the-views) | built, except `count()` and `some()` without a condition |
-| [4. Conditions](#4-conditions) | Slot text, keywords, flags, patterns, `at`, `count` and slot `some` are built. They test what the getter gives. The node's own text is pending. The [name condition](#the-name-of-an-item) is proposed |
+| [4. Conditions](#4-conditions) | Slot text, keywords, flags, patterns, `at`, `count` and slot `some` are built. They test what the getter gives. The node's own text is pending. The [name condition](#the-name-of-an-item) is planned |
 | [5. Portable paths](#5-portable-paths) | built, partly in JavaScript |
 | [6. In a project](#6-in-a-project) | not built |
 | [7. Edits at a hit](#7-edits-at-a-hit) | not built |
@@ -121,9 +121,9 @@ A condition is recorded: the function gets a stand-in for the node, calls its te
 
 ### The name of an item
 
-**Proposed, to be approved.** The working name is `isNamed`. Neither the condition nor its spelling has shipped.
+**Planned.** `isNamed` tests the written name of a slot item. It is separate from `eq` and `match`, which test the text of the entire item.
 
-| proposed test | holds when |
+| test | holds when |
 | --- | --- |
 | `n.slot.isNamed('f')` | Some item has the name `f`. |
 | `n.slot.isNamed(/^get/)` | Some item has a name that matches the [pattern](#patterns). |
@@ -137,15 +137,20 @@ The item's kind determines its name. The spelling of the slot and the path used 
 | Qualified identifier | The name of its `name` item | `a::f` gives `f`. `f::g` gives `g`. |
 | Member expression | The identifier in `property`, including an explicitly applied generic name where the kind allows one | Both `o.f` and `get().f` give `f`. Neither a numeric field nor a computed key gives a name. |
 | Function or type with explicit type arguments | The name of the item to which the arguments apply | Both `f::<T>` and `a::f::<T>` give `f`. A subscript alone does not establish type arguments. |
-| Call, subscript, literal, function expression or other unnamed item | None | The outer callee in `f(8)(9)` and the callee in `o["f"](4)` have no name. |
+| Macro definition | Its declared `name` | The definition in `macro_rules! f { () => {} }` has name `f`. |
+| Macro invocation in an expression, pattern or type | The name of its `callee` | `f!()` and `crate::f!(g)` have name `f`. The qualifier, `!` and tokens inside the delimiters contribute nothing. |
+| Keyword | None | `super` supplies no name, even when its portable path is `identifier`. |
+| Ordinary call, subscript, literal, function expression or other unnamed item | None | The outer callee in `f(8)(9)` and the callee in `o["f"](4)` have no name. |
 
-In Python the getter `callee()` of `o.f(2)` gives the member expression `o.f`. Today, `calls.where(c => c.callee.eq('o.f'))` finds that call. Neither `c.callee.eq('f')` nor `c.callee.match(/^f$/)` does. Under the proposal, `calls.where(c => c.callee.isNamed('f'))` finds it. For Rust's `CallExpression` the corresponding proposed condition is `c.function.isNamed('f')`. The result is still the call, in its original place.
+In Python the getter `callee()` of `o.f(2)` gives the member expression `o.f`. Today, `calls.where(c => c.callee.eq('o.f'))` finds that call. Neither `c.callee.eq('f')` nor `c.callee.match(/^f$/)` does. With `isNamed`, `calls.where(c => c.callee.isNamed('f'))` finds it. For Rust's `CallExpression` the corresponding condition is `c.function.isNamed('f')`. The result is still the call, in its original place.
 
 A text compares with the entire name. A pattern tests that same name. The condition fails on an unnamed item, an empty slot or a place past either end. `not()` reverses the finished test. On a list, `isNamed('f').not()` means that no item has that name. If none of the kinds the slot can hold can supply a name, the condition is refused even under negation.
 
 The existing rules for which slots a condition can mention still apply. Today a `where` over several kinds requires a shared slot. Only with narrowing by the condition can a slot on some of those kinds be used and the positive test fail on the other kinds. Today an inner test in `some` skips an item without the slot it reads, even under an inner `not()`. That case differs from a present slot whose item has no name. Changing the former depends on the same narrowing work.
 
-**Open choices.** A macro invocation and a keyword such as `super` provisionally have no name. A direct test of a macro's identifier slot still tests the identifier. Choosing a macro kind changes which items are examined, never what a given item is named.
+An invocation takes the macro name written in the source. It says nothing about the expansion or the name of a generated value. When a slot holds a macro invocation, the test on that item follows its callee. When selecting the invocation itself, the planned Rust condition `m.callee.isNamed('f')` tests the same identifier. For `make!()()`, the outer call's `function` item is the invocation `make!()`, so `c.function.isNamed('make')` holds. The outer call itself remains unnamed. No test searches a token group for an identifier.
+
+A keyword used as a qualifier does not disqualify the final identifier. For example, `super::f!()` has name `f`. A raw identifier such as Rust's `r#type` keeps its spelling. The distinction follows the grammar kind at the name, so a word used as an identifier remains eligible even if it is a keyword elsewhere.
 
 ### Keywords, and slots a form doesn't have
 
@@ -178,7 +183,7 @@ A pattern means what JavaScript means by it with the flag `u`, whether or not th
 
 A portable path selects occurrences. A slot test on a selected node reads exactly what the getter of that name gives. A grammar kind and a portable path can select the same occurrence. Changing their order leaves a valid test on that occurrence unchanged. A window between the selections still acts on its input at that point.
 
-A portable claim can give a slot a different name in a portable read. The query does not thereby gain a getter. Today a condition on `callee` is refused for Rust's `call_expression`, which has `function`. It is also refused across TypeScript's portable calls because `import` has no such slot. Making portable slot names available to a condition is a separate decision. The proposed [name test](#the-name-of-an-item) uses the grammar's own slots.
+A portable claim can give a slot a different name in a portable read. The query does not thereby gain a getter. Today a condition on `callee` is refused for Rust's `call_expression`, which has `function`. It is also refused across TypeScript's portable calls because `import` has no such slot. Making portable slot names available to a condition is a separate decision. The planned [name test](#the-name-of-an-item) uses the grammar's own slots.
 
 The guard and the condition must both hold for the same occurrence. Where one claim refines another, the choice agrees with the portable read even when the chosen form fails the condition. A negated condition still selects only occurrences that pass the guard. Two matching claims do not duplicate a hit. Two occurrences already in the input keep their order and their separate places.
 
@@ -297,7 +302,7 @@ Rust tests conditions for code that was read. The portable guards test the same 
 
 On a native walk Rust tests the portable path and its condition together before returning hits. A count returns just the number. The guard, the portable read and the walk agree on which form holds, including the required enclosing node once upward steps are available. The same agreement on built and edited trees depends on queries over those live trees and their incoming paths.
 
-For the proposed name condition, both evaluators compare the same identifier text. Qualification, member access and explicit type arguments contribute only the steps their kinds declare. On a slot holding an identifier, a test of that item can use its text through the slot. Testing an item's own text without such a slot depends on whole-text conditions. A kind test alone cannot compare text.
+For `isNamed`, both evaluators compare the same written name. Qualification, member access, generic applications and macros contribute only the steps their kinds declare. Both evaluators exclude keywords even when the portable read also claims an identifier. On a slot holding an identifier, a test of that item can use its text through the slot. Testing an item's own text without such a slot depends on whole-text conditions. A kind test alone cannot compare text.
 
 Where the two still differ, each stated in `query-open-differences.test.ts`:
 
