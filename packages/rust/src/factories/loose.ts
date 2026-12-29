@@ -295,12 +295,25 @@ export const attributeInput$seated: Seat<
 
 export const enumVariantListElements$seated: Seat<
 	T.EnumVariantListElements.LooseArgs,
-	ReturnType<typeof C.coerceToEnumVariantListElements>
+	ReturnType<typeof C.coerceToEnumVariantListElements>,
+	false,
+	undefined,
+	{},
+	never,
+	ShadowedTextsAt<T.EnumVariantListElements, 'items'>
 > = K.enumVariantListElements$items(C.coerceToEnumVariantListElements, C.coerceToAttributedEnumVariant);
 
 export const enumVariantList$seated: EmptyForm<
 	T.EmptyEnumVariantList,
-	Seat<T.EnumVariantList.LooseArgs, ReturnType<typeof C.coerceToEnumVariantList>>
+	Seat<
+		T.EnumVariantList.LooseArgs,
+		ReturnType<typeof C.coerceToEnumVariantList>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.EnumVariantList, 'elements'>
+	>
 > = withEmptyForm(K.enumVariantList$items(C.coerceToEnumVariantList, C.coerceToAttributedEnumVariant));
 
 export const fieldDeclarationListElements$seated: Seat<
@@ -343,47 +356,92 @@ export const orderedFieldDeclarationList$seated: EmptyForm<
 
 export const typeParametersElements$seated: Seat<
 	T.TypeParametersElements.LooseArgs,
-	ReturnType<typeof C.coerceToTypeParametersElements>
+	ReturnType<typeof C.coerceToTypeParametersElements>,
+	false,
+	undefined,
+	{},
+	never,
+	ShadowedTextsAt<T.TypeParametersElements, 'items'>
 > = K.typeParametersElements$items(C.coerceToTypeParametersElements, C.coerceToAttributedTypeParameter);
 
 export const typeParameters$seated: Seat<
 	T.TypeParameters.LooseArgs,
-	ReturnType<typeof C.coerceToTypeParameters>
+	ReturnType<typeof C.coerceToTypeParameters>,
+	false,
+	undefined,
+	{},
+	never,
+	ShadowedTextsAt<T.TypeParameters, 'elements'>
 > = K.typeParameters$items(C.coerceToTypeParameters, C.coerceToAttributedTypeParameter);
 
 export const useWildcard$seated: Seat<
 	T.UseWildcard.LooseArgs,
-	ReturnType<typeof C.coerceToUseWildcard>
+	ReturnType<typeof C.coerceToUseWildcard>,
+	false,
+	undefined,
+	{},
+	never,
+	ShadowedTextsAt<T.UseWildcard, 'useWildcardGroup'>
 > = K.useWildcard$flatten$useWildcardGroup(C.coerceToUseWildcard, C.coerceToUseWildcardGroup);
 
 export const boundedTypeElements$seated: Seat<
 	T.BoundedTypeElements.LooseArgs,
-	ReturnType<typeof C.coerceToBoundedTypeElements>
+	ReturnType<typeof C.coerceToBoundedTypeElements>,
+	false,
+	undefined,
+	{},
+	never,
+	ShadowedTextsAt<T.BoundedTypeElements, 'items'>
 > = K.boundedTypeElements$items(C.coerceToBoundedTypeElements, C.coerceToFunctionTypeTrait);
 
 export const boundedType$seated: Seat<
 	T.BoundedType.LooseArgs,
-	ReturnType<typeof C.coerceToBoundedType>
+	ReturnType<typeof C.coerceToBoundedType>,
+	false,
+	undefined,
+	{},
+	never,
+	ShadowedTextsAt<T.BoundedType, 'elements'>
 > = K.boundedType$items(C.coerceToBoundedType, C.coerceToFunctionTypeTrait);
 
 export const abstractTypeElements$seated: Seat<
 	T.AbstractTypeElements.LooseArgs,
-	ReturnType<typeof C.coerceToAbstractTypeElements>
+	ReturnType<typeof C.coerceToAbstractTypeElements>,
+	false,
+	undefined,
+	{},
+	never,
+	ShadowedTextsAt<T.AbstractTypeElements, 'items'>
 > = K.abstractTypeElements$items(C.coerceToAbstractTypeElements, C.coerceToFunctionTypeTrait);
 
 export const abstractType$seated: Seat<
 	T.AbstractType.LooseArgs,
-	ReturnType<typeof C.coerceToAbstractType>
+	ReturnType<typeof C.coerceToAbstractType>,
+	false,
+	undefined,
+	{},
+	never,
+	ShadowedTextsAt<T.AbstractType, 'elements'>
 > = K.abstractType$items(C.coerceToAbstractType, C.coerceToFunctionTypeTrait);
 
 export const dynamicTypeElements$seated: Seat<
 	T.DynamicTypeElements.LooseArgs,
-	ReturnType<typeof C.coerceToDynamicTypeElements>
+	ReturnType<typeof C.coerceToDynamicTypeElements>,
+	false,
+	undefined,
+	{},
+	never,
+	ShadowedTextsAt<T.DynamicTypeElements, 'items'>
 > = K.dynamicTypeElements$items(C.coerceToDynamicTypeElements, C.coerceToFunctionTypeTrait);
 
 export const dynamicType$seated: Seat<
 	T.DynamicType.LooseArgs,
-	ReturnType<typeof C.coerceToDynamicType>
+	ReturnType<typeof C.coerceToDynamicType>,
+	false,
+	undefined,
+	{},
+	never,
+	ShadowedTextsAt<T.DynamicType, 'elements'>
 > = K.dynamicType$items(C.coerceToDynamicType, C.coerceToFunctionTypeTrait);
 
 export const typeArgumentsElements$seated: Seat<

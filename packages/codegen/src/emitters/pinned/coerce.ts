@@ -118,10 +118,16 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 		const orLeave = (value: Expression | undefined): Statement => (value === undefined ? leave : ret(value)) as Statement;
 		const ids = item.ids.length === 0 ? [] : [chosen(v, [[item.ids.map(refOf), [ret(placedBy(item.idsPlaced ? place : undefined, v))]]])];
 		const memberCall = (helper: CoerceHelper, spelling: string, member: KindRefInput) => call(id(helper), where, str(spelling), str('member' in member ? member.member : String(member.id)));
-		const fixed = item.fixed.map(({ text: spelling, becomes, refusedVerifying }) => {
-			const built = orLeave(becomes?.result === 'refused' ? memberCall('_member', spelling, becomes.member!) : becomes === undefined ? undefined : textResult(becomes));
-			return [[str(spelling)], [...(refusedVerifying === undefined ? [] : [t.expressionStatement(memberCall('_memberVerified', spelling, refusedVerifying))]), built]] as const;
-		});
+		const refuse = call(id('_refuse' satisfies CoerceHelper), v, where, str(item.takes));
+		const refusedTexts = item.fixed.flatMap(({ text: spelling, becomes }) => (becomes?.result === 'refused' && becomes.member === undefined ? [str(spelling)] : []));
+		const fixed = [
+			...item.fixed.flatMap(({ text: spelling, becomes, refusedVerifying }) => {
+				if (becomes?.result === 'refused' && becomes.member === undefined) return [];
+				const built = orLeave(becomes === undefined ? undefined : becomes.result === 'refused' ? memberCall('_member', spelling, becomes.member!) : textResult(becomes));
+				return [[[str(spelling)], [...(refusedVerifying === undefined ? [] : [t.expressionStatement(memberCall('_memberVerified', spelling, refusedVerifying))]), built]] as const];
+			}),
+			...(refusedTexts.length === 0 ? [] : [[refusedTexts, [ret(refuse)]] as const])
+		];
 		const patterns = lexedRuns(item.patterns).flatMap((run, index): Statement[] => {
 			if ('becomes' in run) {
 				const tested = 'constant' in run.pattern ? call(dot(builder(run.pattern.constant), 'test'), v) : isDefined(call(id(run.pattern.lexed), v));
@@ -172,7 +178,7 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 			when(binary(binary(v, '===', id('undefined')), '||', binary(v, '===', t.null)), ret(item.absent === 'given' ? v : id('undefined'))),
 			...(item.nodes ? [when(call(id('isNodeValue'), v), asItems.length + own.length === 1 ? (own[0] as Consequence) : (block(...asItems, ...own) as Consequence))] : []),
 			...(cases.length === 0 ? [] : [chosen(t.unaryExpression({ operator: 'typeof', argument: v }), cases)]),
-			ret(call(id('_refuse' satisfies CoerceHelper), v, where, str(item.takes)))
+			ret(refuse)
 		);
 	};
 
@@ -200,12 +206,12 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 		};
 		const args = [never(given), ...(optioned ? [never(options() as Expression)] : [])];
 		return [
-			patternConstant(pattern),
+			...('constant' in pattern ? [] : [patternConstant(pattern)]),
 			declared(
 				item.name,
 				[['text', stringType], ...(optioned ? [['options', kinds.ObjectKeyword as never, true] as const] : [])],
 				anyType,
-				constant('groups', t.memberExpression({ object: call(dot(id(pattern.name), 'exec'), id('text')), operator: '?.', property: 'groups' }) as Expression),
+				constant('groups', t.memberExpression({ object: call(dot('constant' in pattern ? builder(pattern.constant) : id(pattern.name), 'exec'), id('text')), operator: '?.', property: 'groups' }) as Expression),
 				ret(ternary(binary(groups, '===', id('undefined')), id('undefined'), call(builder(item.builder), ...(args as never[]))))
 			)
 		];

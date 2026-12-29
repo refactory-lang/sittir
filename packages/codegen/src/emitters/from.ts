@@ -28,7 +28,7 @@ import { emptyOverloads, declaredOverload, functionText, signatureInput, type Pa
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
-import { classifyFactoryShape, resolveSingleFieldFactorySlot, lexedContentSlot, classifyFromEmission } from '../compiler/model/shared.ts';
+import { classifyFactoryShape, resolveSingleFieldFactorySlot, bareTextSlot, classifyFromEmission } from '../compiler/model/shared.ts';
 import { admitStatement, heldArgumentsType, heldNodeCast, childElementType, foldBuiltType, listHasOptions, separatedListSurface, spellingTypeOf, listOptionKeys, spellingKeysOf, storedSlotType } from './factories.ts';
 import { hoistedListKind, holdsOwnKind, nestsInArray } from '../compiler/model/held-lists.ts';
 import { listSpreadTarget } from '../compiler/model/factories.ts';
@@ -458,7 +458,7 @@ function emitBranchFrom(
 	const readsOwnKeys = canDirectFactoryCall && spellingType !== undefined && ownKeys.length > 0;
 	if (readsOwnKeys) body.push(...wrapperConfigReads(node.kind, soleField.propertyName, ownKeys, own));
 	else if (spellingType !== undefined) body.push(...ownOptionReads(node.kind, ownKeys));
-	const bareContent = canDirectFactoryCall ? undefined : lexedContentSlot(node);
+	const bareContent = canDirectFactoryCall ? undefined : bareTextSlot(node);
 	const bareInterior = canDirectFactoryCall || slots.length === 0 ? undefined : bareInteriorText(node.kind, node);
 	const cfg = bareContent === undefined && bareInterior === undefined && directSlot === undefined ? 'input' : '_cfg';
 	if (slots.length > 0) {
