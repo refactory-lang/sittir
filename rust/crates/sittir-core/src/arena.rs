@@ -621,10 +621,59 @@ impl ArenaChunks {
     /// chunk, one past `CHUNK_WORDS` words, or a chunk past every number a
     /// built cell names.
     pub fn alloc_words(&mut self, len: u32) -> Result<NewChunk<u32>, ArenaError> {
+        let (made, replaced) = self.open_words(len)?;
+        let sealed = replaced.and_then(|chunk| {
+            let meta = self.sized_meta(chunk)?;
+            let at = meta.at();
+            self.seal(chunk, meta);
+            Some((chunk, at))
+        });
+        Ok(NewChunk { sealed, ..made })
+    }
+
+    /// As `alloc_words`, with the chunk it replaces as the open one left
+    /// unsealed and answered beside it, when it still lives: for a caller
+    /// that tells someone of the seal, and seals only once it has
+    /// (`sized_meta`, then `seal` or `unseal`).
+    ///
+    /// # Errors
+    ///
+    /// As `alloc_words`.
+    pub fn open_words(&mut self, len: u32) -> Result<(NewChunk<u32>, Option<u32>), ArenaError> {
         if len > CHUNK_WORDS {
             return Err(ArenaError::Full);
         }
         self.new_words(len, true)
+    }
+
+    /// The meta the sealed words chunk `chunk` takes, sized for the entries
+    /// it holds (`CountTable::sized_meta`); none for a chunk whose meta
+    /// would be no smaller, or one that is no words chunk. The chunk counts
+    /// in its own meta until `seal`.
+    pub fn sized_meta(&mut self, chunk: u32) -> Option<Mem<u8>> {
+        let Some(Some(ArenaChunk::Words { counts, .. })) = self.chunks.get(chunk as usize) else { return None };
+        counts.sized_meta(&mut self.spare.bytes)
+    }
+
+    /// Seals the words chunk `chunk`: it counts in `meta` (`sized_meta`)
+    /// from here on, and the meta it had is spare. For a chunk that is no
+    /// words chunk `meta` is spare.
+    pub fn seal(&mut self, chunk: u32, meta: Mem<u8>) {
+        let before = match self.chunks.get_mut(chunk as usize) {
+            Some(Some(ArenaChunk::Words { counts, .. })) => {
+                let now = meta.byte_len();
+                let before = counts.take_meta(meta);
+                self.bytes -= before.byte_len() - now;
+                before
+            }
+            _ => meta,
+        };
+        self.spare.bytes.put(before);
+    }
+
+    /// Lets go of `meta` (`sized_meta`), which no chunk took.
+    pub fn unseal(&mut self, meta: Mem<u8>) {
+        self.spare.bytes.put(meta);
     }
 
     /// A new words chunk of `len` words, zeroed, that one entry takes whole:
@@ -637,24 +686,19 @@ impl ArenaChunks {
     /// chunk, one past `MOST_CHUNK_UNITS` words, or a chunk past every
     /// number a built cell names.
     pub fn alloc_own_words(&mut self, len: u32) -> Result<NewChunk<u32>, ArenaError> {
-        self.new_words(len, false)
+        Ok(self.new_words(len, false)?.0)
     }
 
-    fn new_words(&mut self, len: u32, shared: bool) -> Result<NewChunk<u32>, ArenaError> {
+    /// A new words chunk, and the chunk it replaced as the open one when
+    /// that one still lives, which is not sealed yet.
+    fn new_words(&mut self, len: u32, shared: bool) -> Result<(NewChunk<u32>, Option<u32>), ArenaError> {
         let chunk = self.number(len)?;
         let mem = self.spare.words.zeroed(len as usize);
         let counts = count::CountTable::new(len, &mut self.spare.bytes);
         let (at, meta) = (mem.at(), counts.meta().at());
         self.put(chunk, ArenaChunk::Words { mem, counts });
-        let sealed = self.opened(0, chunk, shared).and_then(|sealed| {
-            let Some(Some(ArenaChunk::Words { counts, .. })) = self.chunks.get_mut(sealed as usize) else { return None };
-            let before = counts.seal(&mut self.spare.bytes)?;
-            let meta = counts.meta().at();
-            self.bytes -= before.byte_len() - meta.byte_len();
-            self.spare.bytes.put(before);
-            Some((sealed, meta))
-        });
-        Ok(NewChunk { chunk, mem: at, meta, sealed })
+        let replaced = self.opened(0, chunk, shared).filter(|&replaced| matches!(self.chunks.get(replaced as usize), Some(Some(ArenaChunk::Words { .. }))));
+        Ok((NewChunk { chunk, mem: at, meta, sealed: None }, replaced))
     }
 
     /// A new words chunk of `len` words for a read's records, zeroed: its

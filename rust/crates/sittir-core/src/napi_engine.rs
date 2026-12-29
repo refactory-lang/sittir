@@ -2210,7 +2210,8 @@ fn chunk_made(env: napi::Env, arena: &mut crate::engine::BuiltArena, kind: crate
     let (chunk, sealed) = match kind {
         ChunkKind::Strings => chunks.open_strings(length).map(|made| (made.chunk, made.sealed.map(|(sealed, _)| sealed))),
         ChunkKind::TextRefs => chunks.open_text_refs(length).map(|made| (made.chunk, made.sealed.map(|(sealed, _)| sealed))),
-        ChunkKind::Words => if own { chunks.alloc_own_words(length) } else { chunks.alloc_words(length) }.map(|made| (made.chunk, made.sealed.map(|(sealed, _)| sealed))),
+        ChunkKind::Words if own => chunks.alloc_own_words(length).map(|made| (made.chunk, None)),
+        ChunkKind::Words => chunks.open_words(length).map(|(made, replaced)| (made.chunk, replaced)),
         ChunkKind::Units => return Err(napi::Error::from_reason("no builder opens chunk 0, which holds no memory")),
     }
     .map_err(refused)?;
@@ -2222,9 +2223,29 @@ fn chunk_made(env: napi::Env, arena: &mut crate::engine::BuiltArena, kind: crate
 }
 
 /// What `built_chunk` answers for the chunk `chunk` of `kind`, just made
-/// or still open, which sealed the word chunk `sealed`.
+/// or still open, which replaced the word chunk `replaced` as the open one.
+/// That chunk is sealed here, last and only when the answer was made: its
+/// smaller meta and the array over it are made first
+/// (`ArenaChunks::sized_meta`), and the chunk takes that meta once nothing
+/// can fail any more (`ArenaChunks::seal`). JavaScript learns of a seal from
+/// this answer alone, so a call that fails leaves the chunk counting in the
+/// meta JavaScript reads.
 #[cfg(feature = "arena")]
-fn chunk_views(env: napi::Env, chunks: &mut crate::arena::ArenaChunks, buffers: &mut Buffers, kind: crate::arena::ChunkKind, chunk: u32, sealed: Option<u32>) -> napi::Result<Made> {
+fn chunk_views(env: napi::Env, chunks: &mut crate::arena::ArenaChunks, buffers: &mut Buffers, kind: crate::arena::ChunkKind, chunk: u32, replaced: Option<u32>) -> napi::Result<Made> {
+    let mut sized = replaced.and_then(|replaced| chunks.sized_meta(replaced).map(|meta| (replaced, meta)));
+    let answered = chunk_answer(env, chunks, buffers, kind, chunk, sized.as_mut().map(|(replaced, meta)| (*replaced, meta)));
+    match (sized, &answered) {
+        (Some((replaced, meta)), Ok(_)) => chunks.seal(replaced, meta),
+        (Some((_, meta)), Err(_)) => chunks.unseal(meta),
+        (None, _) => {}
+    }
+    answered
+}
+
+/// The answer of `chunk_views`, `sealed` the chunk it is about to seal with
+/// the meta that chunk is to take.
+#[cfg(feature = "arena")]
+fn chunk_answer(env: napi::Env, chunks: &mut crate::arena::ArenaChunks, buffers: &mut Buffers, kind: crate::arena::ChunkKind, chunk: u32, sealed: Option<(u32, &mut crate::arena::Mem<u8>)>) -> napi::Result<Made> {
     use crate::arena::ChunkKind;
     use napi::JsValue;
     let env = &env;
@@ -2238,8 +2259,8 @@ fn chunk_views(env: napi::Env, chunks: &mut crate::arena::ArenaChunks, buffers: 
     let meta = buffers.view(env, calls, chunks.meta_part(chunk).ok_or_else(|| gone(chunk))?)?;
     settle_buffers(*env, chunks, buffers)?;
     let sealed = sealed
-        .map(|sealed| -> napi::Result<napi::bindgen_prelude::Object<'_>> {
-            let meta = buffers.view(env, calls, chunks.meta_part(sealed).ok_or_else(|| gone(sealed))?)?;
+        .map(|(sealed, meta)| -> napi::Result<napi::bindgen_prelude::Object<'_>> {
+            let meta = buffers.view(env, calls, meta)?;
             let mut object = napi::bindgen_prelude::Object::new(env)?;
             napi::bindgen_prelude::JsObjectValue::set_named_property(&mut object, "chunk", sealed)?;
             napi::bindgen_prelude::JsObjectValue::set_named_property(&mut object, "meta", meta)?;

@@ -9,6 +9,7 @@ import { createRequire } from 'node:module';
 import { setFlagsFromString } from 'node:v8';
 import { runInNewContext } from 'node:vm';
 import rust from '../../../rust/src/index.ts';
+import { arenaRefOf } from '../../src/built-ref.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const addon = createRequire(import.meta.url)('../../../rust/native/index.cjs') as Record<string, any>;
@@ -127,6 +128,35 @@ const scenarios: Record<string, () => Promise<object>> = {
 		addon.dispose(handle);
 		await finalized();
 		return { at, opened: views.length, refused, emptied, firstEmptied, detached, end: counts() };
+	},
+	// A list built and held, whose last chunk the next build's first new
+	// chunk seals while its records live; that build is then made again, both
+	// are printed and released, and what JavaScript counts is set beside what
+	// native code counts.
+	async seal() {
+		const engine = await rust.createEngine({ nodeStorage: 'arena' });
+		const root = engine.parse(LONG) as any;
+		const census = (): unknown => {
+			const { entries, counts } = arenaRefOf(root)!.arena.census();
+			return { entries, counts };
+		};
+		const native = (): unknown => (engine as any).diagnostics?.arenaMemory?.().live;
+		const built = (): any => root.$with.statements(...root.statements());
+		const held = built();
+		const at = counts();
+		const before = [census(), native()];
+		const first = tried(built);
+		const refused = typeof first === 'string' ? first : undefined;
+		const next: any = refused === undefined ? first : tried(built);
+		const both = tried(() => [String(held) === LONG, String(next) === LONG]);
+		const with2 = tried(() => [census(), native()]);
+		const freed = tried(() => engine.release(next));
+		const after = tried(() => [census(), native()]);
+		const freedHeld = tried(() => engine.release(held));
+		const empty = tried(() => [census(), native()]);
+		engine.dispose();
+		await finalized();
+		return { at, refused, both, before, with2, after, empty, freed, freedHeld, end: counts() };
 	},
 	// A chunk a release freed, whose memory the turns after it give up with
 	// no further call into the engine.

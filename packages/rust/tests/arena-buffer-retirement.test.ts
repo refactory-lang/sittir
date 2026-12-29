@@ -111,6 +111,21 @@ describe('the buffers over an arena chunk', { timeout: 120_000 }, () => {
 		]);
 	});
 
+	it.each([1, 2, 3, 4, 5, 6, 7, 8])('leave a chunk counting where JavaScript reads its counts when array %i of a build could not be made, though a new chunk had replaced it as the open one', (nth) => {
+		const plain = run('seal');
+		const report = faulted('seal', 'view', nth);
+		expect([report.refused, report.both]).toEqual([failed('View'), [true, true]]);
+		for (const read of ['before', 'with2', 'after', 'empty'] as const) {
+			const [counted, live] = report[read] as [{ entries: number; counts: number }, number];
+			expect([read, counted.entries, counted.counts]).toEqual([read, live, live]);
+			expect(report[read]).toEqual(plain[read]);
+		}
+		expect([settled(plain), settled(report)]).toEqual([
+			[true, true],
+			[true, true]
+		]);
+	});
+
 	it('over memory a release freed are detached at the next turn, and one that would not detach then is tried again a turn later, with no call in between', () => {
 		const plain = run('turn');
 		const [first] = plain.turns as number[];

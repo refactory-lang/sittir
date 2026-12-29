@@ -305,10 +305,12 @@ impl CountTable {
         unsafe { self.meta.slice() }
     }
 
-    /// Moves the meta into one sized for the entries placed, now that no
-    /// more are: its head, bitmap and ranks, then a count per entry. Answers
-    /// the one it had when the new one is smaller.
-    pub(super) fn seal(&mut self, spare: &mut SpareMem<u8>) -> Option<Mem<u8>> {
+    /// A meta sized for the entries placed, now that no more are, holding
+    /// what this one holds: its head, bitmap and ranks, then a count per
+    /// entry. None when it would be no smaller. The table counts in the one
+    /// it has until it takes the new one (`take_meta`), and no count may
+    /// change in between.
+    pub(super) fn sized_meta(&self, spare: &mut SpareMem<u8>) -> Option<Mem<u8>> {
         let exact = self.counts + read_u32(self.read(), PLACED) as usize;
         if exact >= self.meta.len() {
             return None;
@@ -317,7 +319,13 @@ impl CountTable {
         // SAFETY: the new meta is not shared yet, and the old one is read
         // through the arena's borrow, inside one native call.
         unsafe { meta.slice_mut() }.copy_from_slice(&self.read()[..exact]);
-        Some(std::mem::replace(&mut self.meta, meta))
+        Some(meta)
+    }
+
+    /// Counts in `meta` (`sized_meta`) from here on, and answers the meta it
+    /// had.
+    pub(super) fn take_meta(&mut self, meta: Mem<u8>) -> Mem<u8> {
+        std::mem::replace(&mut self.meta, meta)
     }
 
     pub(super) fn live(&self) -> u32 {
