@@ -41,31 +41,23 @@ The census also flags IDs present in a read table but omitted by a generated sel
 
 ## What the recorder accepts
 
-[The five example functions](read-rules.mjs) use the current public query API. These two queries run through the same `ofType` and `where` methods as a grammar query. The first predicate can be reused unchanged wherever every selected kind supplies a text-comparable `name`. The second is specific to the Python parameter structure.
+[One predicate, five grammars](methods.mjs) runs the same callback on the same portable method selector in Python, TypeScript, Go, Java and Rust. Every input includes both `run` and `skip`. Both storage modes returned exactly the source of the `run` method. The following excerpt uses the engines and parsed roots created in that file and [the shared predicate](read-rules.mjs).
 
 ```js
-import python from '@sittir/python';
-
-const py = await python.createEngine();
-const root = py.parse('from pkg.f import x\ndef yes(x: T): pass\ndef no(x: U, y: T): pass\n');
-const nodes = root.$query().$descendants;
-const named = name => node => node.name.eq(name);
-
-const qualified = nodes.ofType(py.kinds.portable.identifier.qualified).where(named('f'));
-const definitions = nodes.ofType(py.kinds.FunctionDefinition)
-  .where(f => f.parameters.some(p => p.name.eq('x').and(p.type.eq('T'))));
-
-const firstQualified = qualified.find();
-const matchingDefinitions = [...definitions];
+const isRun = named('run');
+const pyHits = pyRoot.$query().$descendants.ofType(py.kinds.portable.declaration.member.method).where(isRun);
+const tsHits = tsRoot.$query().$descendants.ofType(ts.kinds.portable.declaration.member.method).where(isRun);
 ```
 
-The second query should return only `yes`. In `no`, the required name and type occur on different parameters. In the call example, the Python recorder reaches an argument list and then its entries through `c.arguments.some(list => list.arguments.count().eq(1))`. Counting the outer slot alone can count a wrapper.
+[The other native examples](read-rules.mjs) check five Python queries and four TypeScript queries. They compare the ordered rendered matches with the expected source. Python's parameter test accepts `def yes(x: T)` and rejects `def no(x: U, y: T)`. In TypeScript, the same name predicate works on an import specifier and a type alias. See [handwritten declaration interfaces](read-lowerings.md#handwritten-declaration-interfaces) for the proposed sharing of vocabulary slots.
 
-[The recorder check](recorder-check.mjs) ran the same three predicates against the generated selectors and slot tables from each grammar using the [common recorder](https://github.com/refactory-lang/sittir/blob/31a47689ac3e9adf31b4f61f9e4a5b431945fa56/packages/common/src/query.ts#L389-L415). **12 of 18 combinations recorded a plan.** Each number below is the first kind ID that refused that predicate. These are measured recording outcomes on an empty walk. Successful recording establishes neither native execution nor equivalent results.
+### Deliberate compatibility probes
+
+[The recorder check](recorder-check.mjs) ran three slot comparisons against the generated selectors and slot tables from each grammar using the [common recorder](https://github.com/refactory-lang/sittir/blob/31a47689ac3e9adf31b4f61f9e4a5b431945fa56/packages/common/src/query.ts#L389-L415). **12 of 18 combinations recorded a plan.** Each number below is the first kind ID that refused that predicate. These are measured recording outcomes on an empty walk. Successful recording establishes neither native execution nor equivalent results.
 
 | Portable selection and predicate | Python | TS | Go | Java | Rust | C# preview |
 | --- | --- | --- | --- | --- | --- | --- |
-| `identifier.qualified` · `q => q.name.eq('f')` | Yes | 348 | Yes | Yes | Yes | Yes |
+| `identifier.qualified` · `named('f')` | Yes | 348 | Yes | Yes | Yes | Yes |
 | `expression.member` · `m => m.property.eq('f')` | Yes | Yes | Yes | 313 | Yes | 577 |
 | `expression.call` · `c => c.callee.eq('f')` | Yes | 199 | Yes | Yes | 276 | 312 |
 
@@ -96,7 +88,7 @@ These are **binding and query compiler responsibilities**. A handwritten portabl
 
 ## Witnesses and decisions
 
-The rows are acceptance cases for shared predicates. Source inspection establishes the mappings and candidate sets. The language snippets have not been run through six live engines.
+The rows are design witnesses based on the bindings. Only the cases in the two native scripts were executed against parsed source.
 
 ### Names, members and calls
 
@@ -145,18 +137,21 @@ For [generic instantiation](https://github.com/refactory-lang/sittir/blob/0ffdba
 
 ## Proposed shipped read lowerings
 
-[Read the design](read-lowerings.md) for the identifier hierarchy, exact binding fixes, handwritten rules and acceptance criteria. Start with identifier names, ordinary callee names, written arguments and parameter names. Add structural features for qualified calls and grouped parameters. Keep generic, method, import and type-specific contributions with their features. Ordinary grammar queries and builder lowerings remain independent.
+[Read the design](read-lowerings.md) for the identifier hierarchy, exact binding fixes, handwritten rules and acceptance criteria. Start with handwritten shared interfaces, then address the remaining differences in callee names, written arguments and parameter names. Add structural features for qualified calls and grouped parameters. Keep generic, method, import and type-specific contributions with their features. Ordinary grammar queries and builder lowerings remain independent.
 
 ## Reproduction and limits
 
-Use Node 24. From this directory, run the census on the two pinned source checkouts. The second argument is optional. The recorder check uses the built workspace containing this probe and optionally a built C# preview checkout. It imports the generated grammar modules, the actual query recorder and the repository's plan evaluator. It does not require a parse.
+
+From this directory, use a built workspace with the native engines and Node 26. The type check below uses TypeScript 6.0.3 on PATH. Supply checkout roots for the static census. The optional C# argument to the recorder check points to a separate built preview checkout.
 
 ```sh
+node read-rules.mjs
+node methods.mjs
+tsc --ignoreConfig --noEmit --allowImportingTsExtensions --allowJs --checkJs --strict --exactOptionalPropertyTypes --target esnext --module nodenext --skipLibCheck --types node read-rules.mjs methods.mjs identifier-contract.ts
 node audit.mjs /path/to/master /path/to/csharp-preview
-node --experimental-transform-types recorder-check.mjs /path/to/csharp-preview
-pnpm exec tsc --noEmit --strict --exactOptionalPropertyTypes --module nodenext --target esnext --skipLibCheck identifier-contract.ts
+node recorder-check.mjs /path/to/csharp-preview
 ```
 
-The check recorded five Python queries and evaluated 35 cases on fixture subjects, including forwarded item paths, argument counts, exact and member calls, and same-parameter correlation. It also pinned the 18 recording outcomes above. The [type check](identifier-contract.ts) tests the proposed sibling relationship and exact leaf inputs in isolation. The production vocabulary has not been changed.
+Verified with [the draft's CI build](https://github.com/refactory-lang/sittir/actions/runs/52411739380) and Node 26.15.1. The native scripts passed **28 source assertions** across `arena` and `object`. Each mode ran five method selections, five other Python queries and four TypeScript queries. The [recorder check](recorder-check.mjs) separately passed 35 Python fixture cases and reproduced all 18 matrix outcomes, including the six expected refusals.
 
-Run `node read-rules.mjs` separately in a built workspace with the native Python engine. Its source-level assertions are acceptance expectations. The measurements here used the recorder and generated tables with fixture walks and subjects. They do not include a native parser run, storage parity, a generated builder type check or a benchmark.
+C# was checked at recording time only. The broader witness tables contain acceptance cases for future work. The [identifier type probe](identifier-contract.ts) checks the proposed hierarchy in isolation. No production interface, benchmark or edit-route result is implied by these checks.
