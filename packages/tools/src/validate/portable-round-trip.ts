@@ -47,8 +47,7 @@ const DELIMITER_TOKEN = /^[\p{L}#]*['"`]+#*$/u;
 function tokenCounts(node: TSNode, atEdge = false, counts = new Map<string, number>()): ReadonlyMap<string, number> {
 	if (node.childCount === 0) {
 		if (!node.isNamed && SEPARATOR_TOKENS.has(node.text)) return counts;
-		const text = node.text.trim();
-		const token = atEdge && DELIMITER_TOKEN.test(text) ? text.replaceAll(/['"`]/g, '') : text;
+		const token = atEdge && DELIMITER_TOKEN.test(node.text) ? node.text.replaceAll(/['"`]/g, '') : node.text;
 		if (token !== '') counts.set(token, (counts.get(token) ?? 0) + 1);
 		return counts;
 	}

@@ -55,6 +55,13 @@ describe('the portable round trip', () => {
 		expect(rust).toMatchObject({ total: 1, pass: 1, astMatchPass: 0, astMismatches: [{ entry: 'crate visibility', stage: 'ast' }] });
 	});
 
+	it('counts a whitespace token the render changes: a leaf of the parse tree is a token whatever its text', async () => {
+		const java = await runPortableRoundTrip('java', [{ name: 'spaces after a text block opens', source: 'class A {\n  String s = """   \nx""";\n}\n' }]);
+		expect(java).toMatchObject({ total: 1, pass: 1, astMatchPass: 0, astMismatches: [{ entry: 'spaces after a text block opens' }] });
+		const go = await runPortableRoundTrip('go', [{ name: 'statements on one line', source: 'package p\n\nfunc f() { a(); b() }\n' }]);
+		expect(go).toMatchObject({ total: 1, pass: 1, astMatchPass: 0, astMismatches: [{ entry: 'statements on one line' }] });
+	});
+
 	it('builds a form with no content back through its nullary builder', async () => {
 		const result = await runPortableRoundTrip('rust', [{ name: 'bare range', source: 'fn f() { ..; }' }]);
 		expect(result).toMatchObject({ total: 1, pass: 1, astMatchPass: 1, carried: [], errors: [], astMismatches: [] });
