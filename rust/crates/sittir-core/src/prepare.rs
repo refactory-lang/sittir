@@ -19,6 +19,9 @@ pub struct RenderContext<'a> {
     /// root no holder gave one.
     #[cfg(feature = "arena")]
     pub(crate) root_facet: Option<&'a str>,
+    /// Where the render leaves the bytes it copied from a source as they
+    /// are (`SpacingWriter::take_copies`), for a render that asks for them.
+    pub copies: Option<&'a std::cell::Cell<Option<Vec<crate::spacing::Copied>>>>,
 }
 
 impl<'a> RenderContext<'a> {
@@ -31,7 +34,16 @@ impl<'a> RenderContext<'a> {
             sources,
             #[cfg(feature = "arena")]
             root_facet: None,
+            copies: None,
         }
+    }
+
+    /// The same context, whose render leaves in `copies` the bytes it
+    /// copied from a source as they are.
+    #[must_use]
+    pub fn with_copies(mut self, copies: &'a std::cell::Cell<Option<Vec<crate::spacing::Copied>>>) -> Self {
+        self.copies = Some(copies);
+        self
     }
 }
 

@@ -1240,10 +1240,14 @@ fn write_to<O: crate::output::Output + ?Sized>(
         .with_indent(&ctx.options.indent)
         .with_sources(ctx.sources)
         .with_options(ctx.options);
+    let w = if ctx.copies.is_some() { w.with_copies() } else { w };
     let document = document(&w);
     let mut w = w.with_document(document);
     root(&mut w)?;
     w.finish()?;
+    if let Some(copies) = ctx.copies {
+        copies.set(w.take_copies());
+    }
     Ok(())
 }
 

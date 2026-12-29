@@ -273,6 +273,13 @@ pub struct SpacingWriter<'a, O: Output + ?Sized = Vec<u8>> {
     /// already take where they reach the output as layout would.
     newline: &'a str,
     deferring: Option<Vec<u8>>,
+    /// The bytes of a source the writer copied into the output as they are,
+    /// while a render asks for them (`with_copies`); none once one could not
+    /// be placed, the output still arranging what it took.
+    copies: Option<Vec<Copied>>,
+    /// The bytes a run is about to write as they stand in its source: where
+    /// they stand there, and the address and length of the text to write.
+    copying: Option<(usize, usize, usize)>,
     /// While a trailing run defers, the ranges of its buffer that hold a
     /// token's bytes the output must take as they are (`DeferredRun::exact`).
     deferring_exact: Vec<std::ops::Range<usize>>,
@@ -577,6 +584,16 @@ fn split_into(source: &[u8], span: crate::types::Span, range: std::ops::Range<us
     }
 }
 
+/// Bytes of a source the writer copied into the output as they are: the
+/// address of the first in its source, where they start in the output, and
+/// how many they are.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Copied {
+    pub from: usize,
+    pub out: usize,
+    pub len: usize,
+}
+
 /// The bytes of a node, over `span` of `source`, as a writer copies them
 /// around the ranges it fills in place of theirs: `at` is where the copy
 /// stands, and `end` where it ends. Its lines move as a whole slice's do
@@ -624,6 +641,13 @@ impl Run<'_> {
             }
         }
         (out, exact)
+    }
+
+    /// What announces `text`, the run's bytes from `at` of its source, as a
+    /// copy of them (`SpacingWriter::copying`): none for a run whose lines
+    /// move or whose breaks are spelled anew, which writes other bytes.
+    fn copies_from(&self, at: usize, text: &[u8]) -> Option<(usize, usize, usize)> {
+        (!self.split && self.shift.is_none() && !text.is_empty()).then(|| (self.source[at..].as_ptr() as usize, text.as_ptr() as usize, text.len()))
     }
 
     /// The range filled last ends at `end`, filled with `part`.
@@ -689,6 +713,8 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             options: None,
             newline: "\n",
             deferring: None,
+            copies: None,
+            copying: None,
             deferring_exact: Vec::new(),
             swallow_cr: false,
             deferred: Vec::new(),
@@ -810,6 +836,21 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     pub fn with_sources(mut self, sources: &'a dyn crate::render::SourceTable) -> Self {
         self.sources = Some(sources);
         self
+    }
+
+    /// Has the writer record the bytes it copies from a source as they are
+    /// (`take_copies`).
+    #[must_use]
+    pub fn with_copies(mut self) -> Self {
+        self.copies = Some(Vec::new());
+        self
+    }
+
+    /// The bytes copied from a source as they are, each where it lies in
+    /// the output, in the order written; none for a writer that was not
+    /// asked, or whose output could not tell where one landed.
+    pub fn take_copies(&mut self) -> Option<Vec<Copied>> {
+        self.copies.take()
     }
 
     #[must_use]
@@ -1026,11 +1067,14 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// one too, for a range that starts where the token before it ends: what
     /// fills it touches that token as well.
     fn copy_run(&mut self, run: &mut Run<'_>, until: u32, glue: bool) {
+        let start = run.at;
         let (text, exact) = run.text(run.edge(until).max(run.at));
         let from = self.enter_run(run, &text);
         let text = &text[from..];
         let body = &text[..text.len() - text.iter().rev().take_while(|&&byte| is_blank(byte)).count()];
+        self.copying = run.copies_from(start + from, body);
         self.write_chunk(body, run_write(run.split, &exact, from));
+        self.copying = None;
         if !body.is_empty() {
             self.trailing_accepts = LayoutKinds::ALL;
         }
@@ -1090,9 +1134,12 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// Writes what is left of `run`, as a source token's bytes end
     /// (`close_leaf`).
     fn close_run(&mut self, mut run: Run<'_>) {
+        let start = run.at;
         let (text, exact) = run.text(run.end.max(run.at));
         let from = self.enter_run(&mut run, &text);
+        self.copying = run.copies_from(start + from, &text[from..]);
         self.close_leaf(run.kind, &text[from..], run_write(run.split, &exact, from));
+        self.copying = None;
         self.fill_indent = None;
     }
 
@@ -1174,14 +1221,30 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// deferred run's buffer, its range kept where it holds a `\n` the
     /// render's newline spells otherwise (`DeferredRun::exact`).
     fn emit_exact(&mut self, s: &[u8]) {
-        match self.deferring.as_mut() {
-            Some(buffer) => {
-                if self.newline != "\n" && s.contains(&b'\n') {
-                    self.deferring_exact.push(buffer.len()..buffer.len() + s.len());
-                }
-                buffer.extend_from_slice(s);
+        if let Some(buffer) = self.deferring.as_mut() {
+            if self.newline != "\n" && s.contains(&b'\n') {
+                self.deferring_exact.push(buffer.len()..buffer.len() + s.len());
             }
-            None => self.inner.exact(s),
+            buffer.extend_from_slice(s);
+        } else {
+            self.note_copy(s);
+            self.inner.exact(s);
+        }
+    }
+
+    /// Records `s`, about to be appended, as bytes copied from a source
+    /// when it is the text a run announced (`copying`).
+    fn note_copy(&mut self, s: &[u8]) {
+        let Some((from, at, len)) = self.copying else { return };
+        if at != s.as_ptr() as usize || len != s.len() {
+            return;
+        }
+        self.copying = None;
+        let out = self.inner.written();
+        if let (Some(copies), Some(out)) = (self.copies.as_mut(), out) {
+            copies.push(Copied { from, out, len });
+        } else {
+            self.copies = None;
         }
     }
 
