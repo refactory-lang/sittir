@@ -1,12 +1,13 @@
 import type * as V from '../src/vocabulary/index.ts';
 import type * as Read from '../src/vocabulary/read/index.ts';
-import type { BoundTo, HasModule, Name, Named } from '../src/vocabulary/read/fields.ts';
+import type { RefinedBy } from '../src/vocabulary/utils.ts';
+import type { BoundTo, HasModule, Name, Named, NameForm, SuppliesName } from '../src/vocabulary/read/fields.ts';
 
 type Check<T extends true> = T;
 type Same<A, B> = [A, B] extends [B, A] ? true : false;
 type Core = V.Contract<{}>;
 type TypeImport = V.Type.Expression.Call.Import<Core>;
-type Member = Read.Expression.Member<Core>;
+type Member = Read.Expression.Member.Named<Core>;
 type App = Read.Expression.Instantiation<Core>;
 type FunctionResult = Read.Declaration.Function<Core>['result'];
 type GetterResult = Read.Declaration.Member.Accessor.Getter<Core>['result'];
@@ -15,7 +16,7 @@ export type ModuleOnImport = Check<TypeImport extends HasModule ? true : false>;
 export type RequiredModule = Check<{} extends Pick<TypeImport, 'module'> ? false : true>;
 export type NoSource = Check<'source' extends keyof TypeImport ? false : true>;
 export type MemberName = Check<Member extends Named ? true : false>;
-export type NameRoute = Check<Same<Member['name'], BoundTo<'property'> | undefined>>;
+export type NameRoute = Check<Same<Member['name'], BoundTo<'property'>>>;
 export type AppName = Check<Same<App['name'], BoundTo<'function.name'> | undefined>>;
 export type AppTarget = Check<Same<App['genericTarget'], BoundTo<'function'>>>;
 export type FromReturn = Check<Same<FunctionResult, BoundTo<'returnType'> | undefined>>;
@@ -35,7 +36,10 @@ export type Wider = BoundTo<'left', Parent, string | number | boolean>;
 export type UnknownKey = BoundTo<'lef', Parent>;
 
 type ShiftMap = Omit<Core, 'overrides'> & {
-	readonly overrides: { readonly 'expression.binary.shift.left': { readonly operand: 'x'; readonly count: 'n' } };
+	readonly overrides: {
+		readonly 'expression.binary': { readonly left: 'other' };
+		readonly 'expression.binary.shift.left': { readonly operand: 'x'; readonly count: 'n' };
+	};
 };
 type Shift = Read.Expression.Binary.Shift.Left<ShiftMap>;
 export type OperandPreserved = Check<Same<Shift['operand'], 'x' | undefined>>;
@@ -52,3 +56,72 @@ export type NoLambdaInput = Check<'name' extends keyof V.Expression.Lambda<Core>
 export type DifferentMeanings = Check<Same<ReceiverName, LambdaName>>;
 // @ts-expect-error a keyword spelling is not the receiver marker
 export const receiverText: ReceiverName = 'this';
+
+type Binary = V.Expression.Binary<ShiftMap, 'expression.binary.shift.left'>;
+export type DirectLeft = Check<Same<BoundTo<'left', Binary>, 'x'>>;
+export type DirectRight = Check<Same<BoundTo<'right', Binary>, 'n'>>;
+type ReadShift = Omit<Shift, 'left' | 'right'> & Pick<Binary, 'left' | 'right'>;
+export type LeftRead = Check<Same<ReadShift['left'], ReadShift['operand']>>;
+export type RightRead = Check<Same<ReadShift['right'], ReadShift['count']>>;
+export type Isolated = Check<Same<V.Expression.Binary<ShiftMap>['left'], 'other' | undefined>>;
+type ShiftInput = V.BuildInput<ShiftMap, 'expression.binary.shift.left'>;
+export type NoInheritedInput = Check<Same<ShiftInput['left' | 'right'], undefined>>;
+type CanonicalInput = Omit<ShiftInput, 'left' | 'right'>;
+export type Reusable = Check<ReadShift extends CanonicalInput ? true : false>;
+// @ts-expect-error the original blocker cannot take a value
+export const aliasOnly: ShiftInput = { $path: 'expression.binary.shift.left', left: 'x' };
+type Qualified = V.BuildInput<Core, 'identifier.qualified'>;
+export type PhysicalSegment = Check<'segment' extends keyof Qualified ? true : false>;
+export type NoNameInput = Check<'name' extends keyof Qualified ? false : true>;
+export type LastSegment = Check<Same<Read.Identifier.Qualified<Core>['name'], BoundTo<'segment.name'> | undefined>>;
+
+type Method = V.Declaration.Member.Method<Core>;
+type Form<K extends string, T> = RefinedBy<Method, { readonly $path: K } & T>;
+type Ordinary = Form<'declaration.member.method.named', NameForm.Named<'f'>>;
+type Computed = Form<'declaration.member.method.computed', NameForm.Computed<'f'>>;
+type Literal = Form<'declaration.member.method.literal', NameForm.Literal<'f'>>;
+export type SameData = Check<Same<Ordinary['name'], Computed['name']>>;
+export type WrittenIdentifier = Check<SuppliesName<Ordinary>>;
+export type MixedOwner = Check<Same<SuppliesName<Method>, false>>;
+export type NonIdentifiers = Check<
+	Same<
+		SuppliesName<
+			| Computed
+			| Literal
+			| Read.Expression.Member.Indexed<Core>
+			| Read.Expression.MemberReference.Constructor<Core>
+			| NameForm.Blank
+			| NameForm.Destructured<readonly ['x', 'y']>
+			| Read.Expression.Lambda<Core>
+			| Read.Declaration.Parameter.Receiver<Core>
+			| Read.Expression.Function<Core>
+		>,
+		false
+	>
+>;
+
+export type NamedMember = Check<SuppliesName<Member>>;
+export type NamedReference = Check<SuppliesName<Read.Expression.MemberReference.Named<Core>>>;
+export type ActualDeclaration = Check<SuppliesName<V.Declaration.Function<Core>>>;
+export type NoStructuralOptIn = Check<Same<SuppliesName<{ readonly name: 'f' }>, false>>;
+
+type AccountedFor<Parent, Child, Restated extends keyof Parent> =
+	Exclude<Restated, keyof Child> extends never ? true : false;
+type Parameter = V.Declaration.Parameter<Core>;
+type Receiver = Read.Declaration.Parameter.Receiver<Core>;
+export type ComposedReceiver = Check<AccountedFor<Parameter, Receiver, 'name'>>;
+// @ts-expect-error the physical owner alone cannot account for the restated name
+export type MissingMeaning = Check<AccountedFor<Parameter, V.Declaration.Parameter.Receiver<Core>, 'name'>>;
+
+type Resolves<T, K, Seen = never> = K extends Seen
+	? false
+	: K extends keyof T
+		? NonNullable<T[K]> extends BoundTo<infer S extends string>
+			? Resolves<T, S, K | Seen>
+			: true
+		: false;
+export type MemberSource = Check<Resolves<Member, 'name'>>;
+// @ts-expect-error the local slot must exist on this owner
+export type MisspelledSource = Check<Resolves<{ property: string; name: BoundTo<'proprety'> }, 'name'>>;
+// @ts-expect-error no physical child was consumed
+export type LocalCycle = Check<Resolves<{ name: BoundTo<'alias'>; alias: BoundTo<'name'> }, 'name'>>;

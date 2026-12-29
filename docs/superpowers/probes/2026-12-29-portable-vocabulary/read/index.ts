@@ -1,24 +1,33 @@
 import type * as V from '../index.ts';
 import type { GrammarMap, Slot } from '../map.ts';
-import type { SubKindOf } from '../utils.ts';
 import type { BoundTo, Declared, HasGenericTarget, HasResult, Name, Named } from './fields.ts';
 
 type WrittenName = Named<Declared<V.Identifier<GrammarMap> | string>>;
 
 export namespace Identifier {
-	export interface Qualified<G extends GrammarMap> extends SubKindOf<V.Identifier.Qualified<G>, 'name'>, WrittenName {
-		readonly segment: V.Identifier.Qualified<G>['name'];
+	export interface Qualified<G extends GrammarMap> extends V.Identifier.Qualified<G>, WrittenName {
 		readonly name?: BoundTo<'segment.name'>;
 	}
 }
 
 export namespace Expression {
-	export interface Member<G extends GrammarMap> extends V.Expression.Member<G>, WrittenName {
-		readonly name?: BoundTo<'property'>;
+	export namespace Member {
+		export interface Named<G extends GrammarMap>
+			extends V.Expression.Member<G, 'expression.member.named'>, WrittenName {
+			readonly name: BoundTo<'property'>;
+		}
+		export interface Indexed<G extends GrammarMap> extends V.Expression.Member<G, 'expression.member.indexed'> {}
 	}
 
-	export interface MemberReference<G extends GrammarMap> extends V.Expression.MemberReference<G>, WrittenName {
-		readonly name?: BoundTo<'method'>;
+	export namespace MemberReference {
+		export interface Named<G extends GrammarMap>
+			extends V.Expression.MemberReference<G, 'expression.member_reference.named'>, WrittenName {
+			readonly name: BoundTo<'method'>;
+		}
+		export interface Constructor<G extends GrammarMap> extends V.Expression.MemberReference<
+			G,
+			'expression.member_reference.constructor'
+		> {}
 	}
 
 	export interface Instantiation<G extends GrammarMap>
@@ -40,27 +49,19 @@ export namespace Expression {
 
 	export namespace Binary {
 		export namespace Shift {
-			type Parent<
-				G extends GrammarMap,
-				T extends { $path: `expression.binary.${string}`; operand?: unknown; count?: unknown }
-			> = SubKindOf<V.Expression.Binary<G, T['$path']>, 'left' | 'right'> & {
-				readonly left?: Required<T>['operand'];
-				readonly right?: Required<T>['count'];
-			};
-
 			export interface Left<G extends GrammarMap> extends V.Expression.Binary.Shift.Left<G> {
-				readonly operand?: BoundTo<'left', Parent<G, V.Expression.Binary.Shift.Left<G>>>;
-				readonly count?: BoundTo<'right', Parent<G, V.Expression.Binary.Shift.Left<G>>>;
+				readonly operand?: BoundTo<'left', V.Expression.Binary<G, 'expression.binary.shift.left'>>;
+				readonly count?: BoundTo<'right', V.Expression.Binary<G, 'expression.binary.shift.left'>>;
 			}
 
 			export interface Right<G extends GrammarMap> extends V.Expression.Binary.Shift.Right<G> {
-				readonly operand?: BoundTo<'left', Parent<G, V.Expression.Binary.Shift.Right<G>>>;
-				readonly count?: BoundTo<'right', Parent<G, V.Expression.Binary.Shift.Right<G>>>;
+				readonly operand?: BoundTo<'left', V.Expression.Binary<G, 'expression.binary.shift.right'>>;
+				readonly count?: BoundTo<'right', V.Expression.Binary<G, 'expression.binary.shift.right'>>;
 			}
 
 			export interface RightUnsigned<G extends GrammarMap> extends V.Expression.Binary.Shift.RightUnsigned<G> {
-				readonly operand?: BoundTo<'left', Parent<G, V.Expression.Binary.Shift.RightUnsigned<G>>>;
-				readonly count?: BoundTo<'right', Parent<G, V.Expression.Binary.Shift.RightUnsigned<G>>>;
+				readonly operand?: BoundTo<'left', V.Expression.Binary<G, 'expression.binary.shift.right_unsigned'>>;
+				readonly count?: BoundTo<'right', V.Expression.Binary<G, 'expression.binary.shift.right_unsigned'>>;
 			}
 		}
 	}

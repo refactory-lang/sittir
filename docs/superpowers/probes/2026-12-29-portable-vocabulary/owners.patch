@@ -1,8 +1,8 @@
 diff --git a/docs/glossary/packages-types-src.md b/docs/glossary/packages-types-src.md
-index f4b5ab8..5ef8e06 100644
+index f4b5ab8..a942208 100644
 --- a/docs/glossary/packages-types-src.md
 +++ b/docs/glossary/packages-types-src.md
-@@ -5369,3 +5369,223 @@ The verbatim-strings literal of the vocabulary.
+@@ -5369,3 +5369,275 @@ The verbatim-strings literal of the vocabulary.
  ### `packages/types/src/vocabulary/features/verbatim-strings/literal.ts::Literal::String`
  
  The `String` namespace of verbatim strings: `literal.string.bytes.verbatim` is a kind of its own, with no `elements`; `literal.string.interpolated.verbatim` is a kind of its own; `literal.string.verbatim` is a kind of its own, with no `elements`. They are C#'s `@"a\b"`, `$@"{x}"` and `@"a"u8`, where a backslash is text.
@@ -226,8 +226,60 @@ index f4b5ab8..5ef8e06 100644
 +### `packages/types/src/vocabulary/read/index.ts::Declaration::Parameter::Receiver`
 +
 +Retains the inherited name role with the receiver meaning. It contributes no physical identifier or additional child.
++
++### `packages/types/src/vocabulary/map.ts::InheritedSlots`
++
++The vocabulary compiler derives this lookup from parent bindings. It resolves a concrete path and inherited key to the canonical input key before grammar overrides.
++
++### `packages/types/src/vocabulary/read/fields.ts::SuppliesName`
++
++Checks for the type-only participation marker in a composed declaration. No runtime name guard uses structural assignability.
++
++### `packages/types/src/vocabulary/read/fields.ts::HasNameForm`
++
++Declares mutually exclusive name roles on a mixed owner. Only forms admitted by a binding yield paths.
++
++### `packages/types/src/vocabulary/read/fields.ts::NameForm`
++
++The possible name roles a path can distinguish.
++
++### `packages/types/src/vocabulary/read/fields.ts::NameForm::Named`
++
++An identifier declares this individual item. The concrete value supplies the written name.
++
++### `packages/types/src/vocabulary/read/fields.ts::NameForm::Computed`
++
++The key is an expression, even when that expression is a single identifier.
++
++### `packages/types/src/vocabulary/read/fields.ts::NameForm::Literal`
++
++The key is a literal. Preserve the original literal value.
++
++### `packages/types/src/vocabulary/read/fields.ts::NameForm::Destructured`
++
++A pattern supplies the physical field. Its individual bindings remain independently queryable.
++
++### `packages/types/src/vocabulary/read/fields.ts::NameForm::Blank`
++
++An explicitly discarded binding preserves the written underscore.
++
++### `packages/types/src/vocabulary/read/index.ts::Expression::Member::Named`
++
++The property supplies a written identifier.
++
++### `packages/types/src/vocabulary/read/index.ts::Expression::Member::Indexed`
++
++A positional member keeps its numeric field and supplies no identifier.
++
++### `packages/types/src/vocabulary/read/index.ts::Expression::MemberReference::Named`
++
++The referenced method supplies a written identifier.
++
++### `packages/types/src/vocabulary/read/index.ts::Expression::MemberReference::Constructor`
++
++The constructor keyword supplies no identifier.
 diff --git a/packages/types/src/vocabulary/declaration.ts b/packages/types/src/vocabulary/declaration.ts
-index a272efc..456d80d 100644
+index a272efc..ec3b6e3 100644
 --- a/packages/types/src/vocabulary/declaration.ts
 +++ b/packages/types/src/vocabulary/declaration.ts
 @@ -1,6 +1,7 @@
@@ -251,13 +303,13 @@ index a272efc..456d80d 100644
  		readonly statements?: Slot<G, K, 'statements', V.Statement.Any<G>>[];
  	}
 -	export interface Parameter<G extends GrammarMap, K extends Under<'declaration.parameter'> = 'declaration.parameter'> extends SubKindOf<V.Declaration<G, K>> {
-+	export interface Parameter<G extends GrammarMap, K extends Under<'declaration.parameter'> = 'declaration.parameter'> extends SubKindOf<V.Declaration<G, K>>, Fields.Named {
++	export interface Parameter<G extends GrammarMap, K extends Under<'declaration.parameter'> = 'declaration.parameter'> extends SubKindOf<V.Declaration<G, K>>, Fields.HasNameForm<Fields.NameForm.Named<V.Identifier.Any<G> | string> | Fields.NameForm.Destructured<V.Pattern.Any<G>>> {
  		// claimed by prt
  		readonly $path: K;
  		readonly name?: Slot<G, K, 'name', unknown>;
  	}
 -	export interface Variable<G extends GrammarMap, K extends Under<'declaration.variable'> = 'declaration.variable'> extends SubKindOf<V.Declaration<G, K>> {
-+	export interface Variable<G extends GrammarMap, K extends Under<'declaration.variable'> = 'declaration.variable'> extends SubKindOf<V.Declaration<G, K>>, Fields.Named {
++	export interface Variable<G extends GrammarMap, K extends Under<'declaration.variable'> = 'declaration.variable'> extends SubKindOf<V.Declaration<G, K>>, Fields.HasNameForm<Fields.NameForm.Named<V.Identifier.Any<G> | string> | Fields.NameForm.Destructured<V.Pattern.Any<G>>> {
  		// claimed by prt
  		readonly $path: K;
  		readonly name?: Slot<G, K, 'name', unknown>;
@@ -330,7 +382,7 @@ index 5b44221..bf86215 100644
  			readonly attributes?: Slot<G, K, 'attributes', V.Attribute.Any<G>>[];
  			readonly bounds?: Slot<G, K, 'bounds', V.Element.Predicate.Any<G>>[];
 diff --git a/packages/types/src/vocabulary/features/csharp-expressions/expression.ts b/packages/types/src/vocabulary/features/csharp-expressions/expression.ts
-index 566e04a..799b8e8 100644
+index 566e04a..35b59a8 100644
 --- a/packages/types/src/vocabulary/features/csharp-expressions/expression.ts
 +++ b/packages/types/src/vocabulary/features/csharp-expressions/expression.ts
 @@ -1,6 +1,7 @@
@@ -346,7 +398,7 @@ index 566e04a..799b8e8 100644
  		}
  	}
 -	export interface Declaration<G extends GrammarMap, K extends Under<'expression.declaration'> = 'expression.declaration'> extends SubKindOf<V.Expression<G, K>> {
-+	export interface Declaration<G extends GrammarMap, K extends Under<'expression.declaration'> = 'expression.declaration'> extends SubKindOf<V.Expression<G, K>>, Fields.Named {
++	export interface Declaration<G extends GrammarMap, K extends Under<'expression.declaration'> = 'expression.declaration'> extends SubKindOf<V.Expression<G, K>>, Fields.HasNameForm<Fields.NameForm.Named<V.Identifier.Any<G> | string> | Fields.NameForm.Destructured<V.Pattern.Any<G>>> {
  		readonly $path: K;
  		readonly name: Slot<G, K, 'name', V.Identifier.Any<G> | V.Pattern.Any<G>>;
  		readonly type: Slot<G, K, 'type', V.Identifier.Any<G> | V.Literal.Any<G> | V.Type.AnyWithExpression<G>>;
@@ -377,7 +429,7 @@ index 40fcf19..f565ca5 100644
  				readonly $path: K;
  				readonly fields?: Slot<
 diff --git a/packages/types/src/vocabulary/features/enumerations/declaration.ts b/packages/types/src/vocabulary/features/enumerations/declaration.ts
-index 5b365df..a4bb779 100644
+index 5b365df..e045be1 100644
 --- a/packages/types/src/vocabulary/features/enumerations/declaration.ts
 +++ b/packages/types/src/vocabulary/features/enumerations/declaration.ts
 @@ -3,9 +3,10 @@ import type { Modifier, SubKindOf, Under } from '../../utils.ts';
@@ -397,7 +449,7 @@ index 5b365df..a4bb779 100644
  	}
  	export namespace Member {
 -		export interface EnumMember<G extends GrammarMap, K extends Under<'declaration.member.enum_member'> = 'declaration.member.enum_member'> extends SubKindOf<V.Declaration<G, K>> {
-+		export interface EnumMember<G extends GrammarMap, K extends Under<'declaration.member.enum_member'> = 'declaration.member.enum_member'> extends SubKindOf<V.Declaration<G, K>>, Fields.Declaration.Named {
++		export interface EnumMember<G extends GrammarMap, K extends Under<'declaration.member.enum_member'> = 'declaration.member.enum_member'> extends SubKindOf<V.Declaration<G, K>>, Fields.HasNameForm<Fields.NameForm.Named<V.Identifier.Any<G> | string> | Fields.NameForm.Literal<V.Literal.Any<G>>> {
  			// claimed by rt
  			readonly $path: K;
  			readonly fields?: Slot<
@@ -414,7 +466,7 @@ index a528705..27f6a28 100644
  	}
  }
 diff --git a/packages/types/src/vocabulary/features/fields-and-modifiers/declaration.ts b/packages/types/src/vocabulary/features/fields-and-modifiers/declaration.ts
-index e7e088d..530e179 100644
+index e7e088d..ad6dd31 100644
 --- a/packages/types/src/vocabulary/features/fields-and-modifiers/declaration.ts
 +++ b/packages/types/src/vocabulary/features/fields-and-modifiers/declaration.ts
 @@ -1,9 +1,10 @@
@@ -425,7 +477,7 @@ index e7e088d..530e179 100644
  export namespace Declaration {
  	export namespace Member {
 -		export interface Field<G extends GrammarMap, K extends Under<'declaration.member.field'> = 'declaration.member.field'> extends SubKindOf<V.Declaration<G, K>> {
-+		export interface Field<G extends GrammarMap, K extends Under<'declaration.member.field'> = 'declaration.member.field'> extends SubKindOf<V.Declaration<G, K>>, Fields.Named {
++		export interface Field<G extends GrammarMap, K extends Under<'declaration.member.field'> = 'declaration.member.field'> extends SubKindOf<V.Declaration<G, K>>, Fields.HasNameForm<Fields.NameForm.Named<V.Identifier.Any<G> | string> | Fields.NameForm.Literal<V.Literal.Any<G>> | Fields.NameForm.Computed<V.Expression.Any<G>>> {
  			// claimed by rt
  			readonly $path: K;
  			readonly name?: Slot<G, K, 'name', V.Expression.Any<G> | string>;
@@ -499,7 +551,7 @@ index d58b7ad..116636c 100644
  			readonly $path: K;
  			readonly members: Slot<G, K, 'members', V.Statement.Any<G>>[];
 diff --git a/packages/types/src/vocabulary/features/interfaces/field-signatures/declaration.ts b/packages/types/src/vocabulary/features/interfaces/field-signatures/declaration.ts
-index 53353d3..934b633 100644
+index 53353d3..f8d4e7c 100644
 --- a/packages/types/src/vocabulary/features/interfaces/field-signatures/declaration.ts
 +++ b/packages/types/src/vocabulary/features/interfaces/field-signatures/declaration.ts
 @@ -1,10 +1,11 @@
@@ -511,7 +563,7 @@ index 53353d3..934b633 100644
  	export namespace Member {
  		export namespace Field {
 -			export interface Signature<G extends GrammarMap, K extends Under<'declaration.member.field.signature'> = 'declaration.member.field.signature'> extends SubKindOf<V.Declaration.Member.Field<G, K>, 'name' | 'override' | 'readonly' | 'static' | 'type'> {
-+			export interface Signature<G extends GrammarMap, K extends Under<'declaration.member.field.signature'> = 'declaration.member.field.signature'> extends SubKindOf<V.Declaration.Member.Field<G, K>, 'name' | 'override' | 'readonly' | 'static' | 'type'>, Fields.Declaration.Named {
++			export interface Signature<G extends GrammarMap, K extends Under<'declaration.member.field.signature'> = 'declaration.member.field.signature'> extends SubKindOf<V.Declaration.Member.Field<G, K>, 'name' | 'override' | 'readonly' | 'static' | 'type'>, Fields.HasNameForm<Fields.NameForm.Named<V.Identifier.Any<G> | string> | Fields.NameForm.Literal<V.Literal.Any<G>> | Fields.NameForm.Computed<V.Expression.Any<G>>> {
  				// claimed by t
  				readonly $path: K;
  				readonly name: Slot<G, K, 'name', V.Expression.Any<G> | string>;
@@ -533,7 +585,7 @@ index 57ab30f..40c3754 100644
  				readonly $path: K;
  				readonly members: Slot<G, K, 'members', V.Statement.Any<G>>[];
 diff --git a/packages/types/src/vocabulary/features/methods/accessors/auto-accessors/declaration.ts b/packages/types/src/vocabulary/features/methods/accessors/auto-accessors/declaration.ts
-index 5e1e76e..d2d55fb 100644
+index 5e1e76e..8c4a53e 100644
 --- a/packages/types/src/vocabulary/features/methods/accessors/auto-accessors/declaration.ts
 +++ b/packages/types/src/vocabulary/features/methods/accessors/auto-accessors/declaration.ts
 @@ -1,9 +1,10 @@
@@ -544,12 +596,12 @@ index 5e1e76e..d2d55fb 100644
  export namespace Declaration {
  	export namespace Member {
 -		export interface Property<G extends GrammarMap, K extends Under<'declaration.member.property'> = 'declaration.member.property'> extends SubKindOf<V.Declaration<G, K>> {
-+		export interface Property<G extends GrammarMap, K extends Under<'declaration.member.property'> = 'declaration.member.property'> extends SubKindOf<V.Declaration<G, K>>, Fields.Declaration.Named {
++		export interface Property<G extends GrammarMap, K extends Under<'declaration.member.property'> = 'declaration.member.property'> extends SubKindOf<V.Declaration<G, K>>, Fields.HasNameForm<Fields.NameForm.Named<V.Identifier.Any<G> | string> | Fields.NameForm.Literal<V.Literal.Any<G>> | Fields.NameForm.Computed<V.Expression.Any<G>>> {
  			// claimed by t
  			readonly $path: K;
  			readonly name: Slot<G, K, 'name', V.Expression.Any<G> | string>;
 diff --git a/packages/types/src/vocabulary/features/methods/accessors/declaration.ts b/packages/types/src/vocabulary/features/methods/accessors/declaration.ts
-index 5b4f3e1..f976cf5 100644
+index 5b4f3e1..df53715 100644
 --- a/packages/types/src/vocabulary/features/methods/accessors/declaration.ts
 +++ b/packages/types/src/vocabulary/features/methods/accessors/declaration.ts
 @@ -1,16 +1,17 @@
@@ -561,14 +613,14 @@ index 5b4f3e1..f976cf5 100644
  	export namespace Member {
  		export namespace Accessor {
 -			export interface Getter<G extends GrammarMap, K extends Under<'declaration.member.accessor.getter'> = 'declaration.member.accessor.getter'> extends SubKindOf<V.Declaration<G, K>> {
-+			export interface Getter<G extends GrammarMap, K extends Under<'declaration.member.accessor.getter'> = 'declaration.member.accessor.getter'> extends SubKindOf<V.Declaration<G, K>>, Fields.Named {
++			export interface Getter<G extends GrammarMap, K extends Under<'declaration.member.accessor.getter'> = 'declaration.member.accessor.getter'> extends SubKindOf<V.Declaration<G, K>>, Fields.HasNameForm<Fields.NameForm.Named<V.Identifier.Any<G> | string> | Fields.NameForm.Literal<V.Literal.Any<G>> | Fields.NameForm.Computed<V.Expression.Any<G>>> {
  				// claimed by pt
  				readonly $path: K;
  				readonly name?: Slot<G, K, 'name', V.Expression.Any<G> | string>;
  				readonly statements?: Slot<G, K, 'statements', V.Statement.Any<G>>[];
  			}
 -			export interface Setter<G extends GrammarMap, K extends Under<'declaration.member.accessor.setter'> = 'declaration.member.accessor.setter'> extends SubKindOf<V.Declaration<G, K>> {
-+			export interface Setter<G extends GrammarMap, K extends Under<'declaration.member.accessor.setter'> = 'declaration.member.accessor.setter'> extends SubKindOf<V.Declaration<G, K>>, Fields.Named {
++			export interface Setter<G extends GrammarMap, K extends Under<'declaration.member.accessor.setter'> = 'declaration.member.accessor.setter'> extends SubKindOf<V.Declaration<G, K>>, Fields.HasNameForm<Fields.NameForm.Named<V.Identifier.Any<G> | string> | Fields.NameForm.Literal<V.Literal.Any<G>> | Fields.NameForm.Computed<V.Expression.Any<G>>> {
  				// claimed by pt
  				readonly $path: K;
  				readonly name?: Slot<G, K, 'name', V.Expression.Any<G> | string>;
@@ -589,7 +641,7 @@ index d428eb4..d85b3bd 100644
  			readonly accessors: Slot<G, K, 'accessors', V.Declaration.Member.Accessor.Any<G>>[];
  			readonly attributes?: Slot<G, K, 'attributes', V.Attribute.Any<G>>[];
 diff --git a/packages/types/src/vocabulary/features/methods/accessors/named-accessors/declaration.ts b/packages/types/src/vocabulary/features/methods/accessors/named-accessors/declaration.ts
-index fb0989c..0e3bede 100644
+index fb0989c..9660619 100644
 --- a/packages/types/src/vocabulary/features/methods/accessors/named-accessors/declaration.ts
 +++ b/packages/types/src/vocabulary/features/methods/accessors/named-accessors/declaration.ts
 @@ -1,13 +1,14 @@
@@ -601,16 +653,16 @@ index fb0989c..0e3bede 100644
  	export namespace Member {
  		export namespace Accessor {
 -			export interface Getter<G extends GrammarMap, K extends Under<'declaration.member.accessor.getter'> = 'declaration.member.accessor.getter'> {
-+			export interface Getter<G extends GrammarMap, K extends Under<'declaration.member.accessor.getter'> = 'declaration.member.accessor.getter'> extends Fields.Declaration.Named {
++			export interface Getter<G extends GrammarMap, K extends Under<'declaration.member.accessor.getter'> = 'declaration.member.accessor.getter'> extends Fields.HasNameForm<Fields.NameForm.Named<V.Identifier.Any<G> | string> | Fields.NameForm.Literal<V.Literal.Any<G>> | Fields.NameForm.Computed<V.Expression.Any<G>>> {
  				readonly name: Slot<G, K, 'name', V.Expression.Any<G> | string>;
  			}
 -			export interface Setter<G extends GrammarMap, K extends Under<'declaration.member.accessor.setter'> = 'declaration.member.accessor.setter'> {
-+			export interface Setter<G extends GrammarMap, K extends Under<'declaration.member.accessor.setter'> = 'declaration.member.accessor.setter'> extends Fields.Declaration.Named {
++			export interface Setter<G extends GrammarMap, K extends Under<'declaration.member.accessor.setter'> = 'declaration.member.accessor.setter'> extends Fields.HasNameForm<Fields.NameForm.Named<V.Identifier.Any<G> | string> | Fields.NameForm.Literal<V.Literal.Any<G>> | Fields.NameForm.Computed<V.Expression.Any<G>>> {
  				readonly name: Slot<G, K, 'name', V.Expression.Any<G> | string>;
  				readonly parameter: Slot<G, K, 'parameter', V.Declaration.Parameter.AnyWithPattern<G> | string>;
  			}
 diff --git a/packages/types/src/vocabulary/features/methods/classes/abstract-classes/declaration.ts b/packages/types/src/vocabulary/features/methods/classes/abstract-classes/declaration.ts
-index f0b1197..2ad2c95 100644
+index f0b1197..b52d29c 100644
 --- a/packages/types/src/vocabulary/features/methods/classes/abstract-classes/declaration.ts
 +++ b/packages/types/src/vocabulary/features/methods/classes/abstract-classes/declaration.ts
 @@ -1,6 +1,7 @@
@@ -626,7 +678,7 @@ index f0b1197..2ad2c95 100644
  		export namespace Method {
  			export namespace Signature {
 -				export interface Abstract<G extends GrammarMap, K extends Under<'declaration.member.method.signature.abstract'> = 'declaration.member.method.signature.abstract'> extends SubKindOf<V.Declaration.Member.Method.Signature<G, K>, 'name' | 'optional' | 'override' | 'parameters' | 'returnType' | 'typeParameters'> {
-+				export interface Abstract<G extends GrammarMap, K extends Under<'declaration.member.method.signature.abstract'> = 'declaration.member.method.signature.abstract'> extends SubKindOf<V.Declaration.Member.Method.Signature<G, K>, 'name' | 'optional' | 'override' | 'parameters' | 'returnType' | 'typeParameters'>, Fields.Declaration.Named {
++				export interface Abstract<G extends GrammarMap, K extends Under<'declaration.member.method.signature.abstract'> = 'declaration.member.method.signature.abstract'> extends SubKindOf<V.Declaration.Member.Method.Signature<G, K>, 'name' | 'optional' | 'override' | 'parameters' | 'returnType' | 'typeParameters'>, Fields.HasNameForm<Fields.NameForm.Named<V.Identifier.Any<G> | string> | Fields.NameForm.Literal<V.Literal.Any<G>> | Fields.NameForm.Computed<V.Expression.Any<G>>> {
  					// claimed by t
  					readonly $path: K;
  					readonly name: Slot<G, K, 'name', V.Expression.Any<G> | string>;
@@ -663,7 +715,7 @@ index 9da86e7..0a416eb 100644
  			readonly attributes?: Slot<G, K, 'attributes', V.Attribute.Any<G>>[];
  			readonly name: Slot<G, K, 'name', V.Identifier.Any<G>>;
 diff --git a/packages/types/src/vocabulary/features/methods/declaration.ts b/packages/types/src/vocabulary/features/methods/declaration.ts
-index e7ce8c3..0809bb2 100644
+index e7ce8c3..c48e6f2 100644
 --- a/packages/types/src/vocabulary/features/methods/declaration.ts
 +++ b/packages/types/src/vocabulary/features/methods/declaration.ts
 @@ -1,11 +1,12 @@
@@ -676,12 +728,12 @@ index e7ce8c3..0809bb2 100644
  	}
  	export namespace Member {
 -		export interface Method<G extends GrammarMap, K extends Under<'declaration.member.method'> = 'declaration.member.method'> extends SubKindOf<V.Declaration<G, K>> {
-+		export interface Method<G extends GrammarMap, K extends Under<'declaration.member.method'> = 'declaration.member.method'> extends SubKindOf<V.Declaration<G, K>>, Fields.Declaration.Named {
++		export interface Method<G extends GrammarMap, K extends Under<'declaration.member.method'> = 'declaration.member.method'> extends SubKindOf<V.Declaration<G, K>>, Fields.HasNameForm<Fields.NameForm.Named<V.Identifier.Any<G> | string> | Fields.NameForm.Literal<V.Literal.Any<G>> | Fields.NameForm.Computed<V.Expression.Any<G>>> {
  			// claimed by prt
  			readonly $path: K;
  			readonly name: Slot<G, K, 'name', V.Expression.Any<G> | string>;
 diff --git a/packages/types/src/vocabulary/features/methods/method-signatures/declaration.ts b/packages/types/src/vocabulary/features/methods/method-signatures/declaration.ts
-index 548b476..fd5eaf7 100644
+index 548b476..1966edb 100644
 --- a/packages/types/src/vocabulary/features/methods/method-signatures/declaration.ts
 +++ b/packages/types/src/vocabulary/features/methods/method-signatures/declaration.ts
 @@ -1,10 +1,11 @@
@@ -693,7 +745,7 @@ index 548b476..fd5eaf7 100644
  	export namespace Member {
  		export namespace Method {
 -			export interface Signature<G extends GrammarMap, K extends Under<'declaration.member.method.signature'> = 'declaration.member.method.signature'> extends SubKindOf<V.Declaration.Member.Method<G, K>, 'async' | 'bounds' | 'name' | 'optional' | 'override' | 'parameters' | 'readonly' | 'receiver' | 'returnType' | 'typeParameters'> {
-+			export interface Signature<G extends GrammarMap, K extends Under<'declaration.member.method.signature'> = 'declaration.member.method.signature'> extends SubKindOf<V.Declaration.Member.Method<G, K>, 'async' | 'bounds' | 'name' | 'optional' | 'override' | 'parameters' | 'readonly' | 'receiver' | 'returnType' | 'typeParameters'>, Fields.Declaration.Named {
++			export interface Signature<G extends GrammarMap, K extends Under<'declaration.member.method.signature'> = 'declaration.member.method.signature'> extends SubKindOf<V.Declaration.Member.Method<G, K>, 'async' | 'bounds' | 'name' | 'optional' | 'override' | 'parameters' | 'readonly' | 'receiver' | 'returnType' | 'typeParameters'>, Fields.HasNameForm<Fields.NameForm.Named<V.Identifier.Any<G> | string> | Fields.NameForm.Literal<V.Literal.Any<G>> | Fields.NameForm.Computed<V.Expression.Any<G>>> {
  				// claimed by rt
  				readonly $path: K;
  				readonly name: Slot<G, K, 'name', V.Expression.Any<G> | string>;
@@ -715,7 +767,7 @@ index 6f7b3e5..0e00ffd 100644
  				readonly name: `__${string}__`;
  			}
 diff --git a/packages/types/src/vocabulary/features/methods/static-methods/declaration.ts b/packages/types/src/vocabulary/features/methods/static-methods/declaration.ts
-index 373007d..c8c1fa7 100644
+index 373007d..77e73fe 100644
 --- a/packages/types/src/vocabulary/features/methods/static-methods/declaration.ts
 +++ b/packages/types/src/vocabulary/features/methods/static-methods/declaration.ts
 @@ -1,6 +1,7 @@
@@ -731,7 +783,7 @@ index 373007d..c8c1fa7 100644
  				}
  			}
 -			export interface Static<G extends GrammarMap, K extends Under<'declaration.member.method.static'> = 'declaration.member.method.static'> extends SubKindOf<V.Declaration.Member.Method<G, K>, 'name'> {
-+			export interface Static<G extends GrammarMap, K extends Under<'declaration.member.method.static'> = 'declaration.member.method.static'> extends SubKindOf<V.Declaration.Member.Method<G, K>, 'name'>, Fields.Declaration.Named {
++			export interface Static<G extends GrammarMap, K extends Under<'declaration.member.method.static'> = 'declaration.member.method.static'> extends SubKindOf<V.Declaration.Member.Method<G, K>, 'name'>, Fields.HasNameForm<Fields.NameForm.Named<V.Identifier.Any<G> | string> | Fields.NameForm.Literal<V.Literal.Any<G>> | Fields.NameForm.Computed<V.Expression.Any<G>>> {
  				// claimed by prt
  				readonly $path: K;
  				readonly name: Slot<G, K, 'name', V.Expression.Any<G> | string>;
@@ -752,7 +804,7 @@ index f5562ec..9a4ba67 100644
  			readonly $path: K;
  			readonly module: Slot<G, K, 'module', V.Clause.Import.Relative<G> | V.Identifier.Qualified<G>>;
 diff --git a/packages/types/src/vocabulary/features/modules/import-aliases/declaration.ts b/packages/types/src/vocabulary/features/modules/import-aliases/declaration.ts
-index 086bc27..3b94d2f 100644
+index 086bc27..db0a2aa 100644
 --- a/packages/types/src/vocabulary/features/modules/import-aliases/declaration.ts
 +++ b/packages/types/src/vocabulary/features/modules/import-aliases/declaration.ts
 @@ -1,9 +1,10 @@
@@ -763,7 +815,7 @@ index 086bc27..3b94d2f 100644
  export namespace Declaration {
  	export namespace Import {
 -		export interface Specifier<G extends GrammarMap, K extends Under<'declaration.import.specifier'> = 'declaration.import.specifier'> extends SubKindOf<V.Declaration.Import<G, K>> {
-+		export interface Specifier<G extends GrammarMap, K extends Under<'declaration.import.specifier'> = 'declaration.import.specifier'> extends SubKindOf<V.Declaration.Import<G, K>>, Fields.Declaration.Named {
++		export interface Specifier<G extends GrammarMap, K extends Under<'declaration.import.specifier'> = 'declaration.import.specifier'> extends SubKindOf<V.Declaration.Import<G, K>>, Fields.HasNameForm<Fields.NameForm.Named<V.Identifier.Any<G> | string> | Fields.NameForm.Literal<V.Literal.Any<G>>> {
  			// claimed by prt
  			readonly $path: K;
  			readonly name: Slot<G, K, 'name', V.Identifier.Any<G> | V.Literal.String<G> | string>;
@@ -799,7 +851,7 @@ index e3b0663..6e6c83a 100644
  			readonly module: Slot<G, K, 'module', V.Identifier.Any<G>>;
  			readonly static?: Modifier;
 diff --git a/packages/types/src/vocabulary/features/modules/javascript-modules/declaration.ts b/packages/types/src/vocabulary/features/modules/javascript-modules/declaration.ts
-index ce8a770..38193c6 100644
+index ce8a770..36e0d86 100644
 --- a/packages/types/src/vocabulary/features/modules/javascript-modules/declaration.ts
 +++ b/packages/types/src/vocabulary/features/modules/javascript-modules/declaration.ts
 @@ -1,17 +1,18 @@
@@ -813,13 +865,13 @@ index ce8a770..38193c6 100644
  	}
  	export namespace Export {
 -		export interface Namespace<G extends GrammarMap, K extends Under<'declaration.export.namespace'> = 'declaration.export.namespace'> extends SubKindOf<V.Declaration.Export<G, K>> {
-+		export interface Namespace<G extends GrammarMap, K extends Under<'declaration.export.namespace'> = 'declaration.export.namespace'> extends SubKindOf<V.Declaration.Export<G, K>>, Fields.Declaration.Named {
++		export interface Namespace<G extends GrammarMap, K extends Under<'declaration.export.namespace'> = 'declaration.export.namespace'> extends SubKindOf<V.Declaration.Export<G, K>>, Fields.HasNameForm<Fields.NameForm.Named<V.Identifier.Any<G> | string> | Fields.NameForm.Literal<V.Literal.Any<G>>> {
  			// claimed by t
  			readonly $path: K;
  			readonly name: Slot<G, K, 'name', V.Identifier.Any<G> | V.Literal.String<G>>;
  		}
 -		export interface Specifier<G extends GrammarMap, K extends Under<'declaration.export.specifier'> = 'declaration.export.specifier'> extends SubKindOf<V.Declaration.Export<G, K>> {
-+		export interface Specifier<G extends GrammarMap, K extends Under<'declaration.export.specifier'> = 'declaration.export.specifier'> extends SubKindOf<V.Declaration.Export<G, K>>, Fields.Declaration.Named {
++		export interface Specifier<G extends GrammarMap, K extends Under<'declaration.export.specifier'> = 'declaration.export.specifier'> extends SubKindOf<V.Declaration.Export<G, K>>, Fields.HasNameForm<Fields.NameForm.Named<V.Identifier.Any<G> | string> | Fields.NameForm.Literal<V.Literal.Any<G>>> {
  			// claimed by t
  			readonly $path: K;
  			readonly export?: Slot<G, K, 'export', V.Identifier.Any<G> | V.Literal.String<G>>;
@@ -881,7 +933,7 @@ index 69c6cfd..a939776 100644
  				readonly qualifier?: Slot<G, K, 'qualifier', V.Identifier.Any<G>>;
  				readonly typeArguments?: Slot<G, K, 'typeArguments', V.Type.AnyWithTypeArgument<G>>[];
 diff --git a/packages/types/src/vocabulary/features/modules/module-declarations/declaration.ts b/packages/types/src/vocabulary/features/modules/module-declarations/declaration.ts
-index 0afaa6e..a5cc617 100644
+index 0afaa6e..e192f48 100644
 --- a/packages/types/src/vocabulary/features/modules/module-declarations/declaration.ts
 +++ b/packages/types/src/vocabulary/features/modules/module-declarations/declaration.ts
 @@ -3,8 +3,9 @@ import type { SubKindOf, Under } from '../../../utils.ts';
@@ -891,12 +943,12 @@ index 0afaa6e..a5cc617 100644
 +import type * as Fields from '../../../read/fields.ts';
  export namespace Declaration {
 -	export interface Module<G extends GrammarMap, K extends Under<'declaration.module'> = 'declaration.module'> extends SubKindOf<V.Declaration<G, K>> {
-+	export interface Module<G extends GrammarMap, K extends Under<'declaration.module'> = 'declaration.module'> extends SubKindOf<V.Declaration<G, K>>, Fields.Named {
++	export interface Module<G extends GrammarMap, K extends Under<'declaration.module'> = 'declaration.module'> extends SubKindOf<V.Declaration<G, K>>, Fields.HasNameForm<Fields.NameForm.Named<V.Identifier.Any<G> | string> | Fields.NameForm.Literal<V.Literal.Any<G>>> {
  		// claimed by rt
  		readonly $path: K;
  		readonly name?: Slot<G, K, 'name', V.Identifier.Any<G> | V.Literal.String<G>>;
 diff --git a/packages/types/src/vocabulary/features/modules/module-declarations/external-modules/declaration.ts b/packages/types/src/vocabulary/features/modules/module-declarations/external-modules/declaration.ts
-index ce6056f..8efbb38 100644
+index ce6056f..6105b4a 100644
 --- a/packages/types/src/vocabulary/features/modules/module-declarations/external-modules/declaration.ts
 +++ b/packages/types/src/vocabulary/features/modules/module-declarations/external-modules/declaration.ts
 @@ -1,9 +1,10 @@
@@ -907,12 +959,12 @@ index ce6056f..8efbb38 100644
  export namespace Declaration {
  	export namespace Module {
 -		export interface External<G extends GrammarMap, K extends Under<'declaration.module.external'> = 'declaration.module.external'> extends SubKindOf<V.Declaration.Module<G, K>, 'name'> {
-+		export interface External<G extends GrammarMap, K extends Under<'declaration.module.external'> = 'declaration.module.external'> extends SubKindOf<V.Declaration.Module<G, K>, 'name'>, Fields.Declaration.Named {
++		export interface External<G extends GrammarMap, K extends Under<'declaration.module.external'> = 'declaration.module.external'> extends SubKindOf<V.Declaration.Module<G, K>, 'name'>, Fields.HasNameForm<Fields.NameForm.Named<V.Identifier.Any<G> | string> | Fields.NameForm.Literal<V.Literal.Any<G>>> {
  			// claimed by t
  			readonly $path: K;
  			readonly name: Slot<G, K, 'name', V.Identifier.Any<G> | V.Literal.String<G>>;
 diff --git a/packages/types/src/vocabulary/features/modules/namespace-imports/declaration.ts b/packages/types/src/vocabulary/features/modules/namespace-imports/declaration.ts
-index a602c0f..77e7cde 100644
+index a602c0f..c28210e 100644
 --- a/packages/types/src/vocabulary/features/modules/namespace-imports/declaration.ts
 +++ b/packages/types/src/vocabulary/features/modules/namespace-imports/declaration.ts
 @@ -1,9 +1,10 @@
@@ -923,7 +975,7 @@ index a602c0f..77e7cde 100644
  export namespace Declaration {
  	export namespace Import {
 -		export interface Namespace<G extends GrammarMap, K extends Under<'declaration.import.namespace'> = 'declaration.import.namespace'> extends SubKindOf<V.Declaration.Import<G, K>> {
-+		export interface Namespace<G extends GrammarMap, K extends Under<'declaration.import.namespace'> = 'declaration.import.namespace'> extends SubKindOf<V.Declaration.Import<G, K>>, Fields.Named {
++		export interface Namespace<G extends GrammarMap, K extends Under<'declaration.import.namespace'> = 'declaration.import.namespace'> extends SubKindOf<V.Declaration.Import<G, K>>, Fields.HasNameForm<Fields.NameForm.Named<V.Identifier.Any<G> | string> | Fields.NameForm.Blank> {
  			// claimed by pt
  			readonly $path: K;
  			readonly name?: Slot<G, K, 'name', V.Identifier.Any<G> | string>;
@@ -944,7 +996,7 @@ index 840f30f..bbd1d1d 100644
  		}
  	}
 diff --git a/packages/types/src/vocabulary/features/modules/path-aliases/declaration.ts b/packages/types/src/vocabulary/features/modules/path-aliases/declaration.ts
-index 5e180d3..bbff5c8 100644
+index 5e180d3..d78036c 100644
 --- a/packages/types/src/vocabulary/features/modules/path-aliases/declaration.ts
 +++ b/packages/types/src/vocabulary/features/modules/path-aliases/declaration.ts
 @@ -3,9 +3,10 @@ import type { SubKindOf, Under } from '../../../utils.ts';
@@ -955,7 +1007,7 @@ index 5e180d3..bbff5c8 100644
  export namespace Declaration {
  	export namespace Import {
 -		export interface Package<G extends GrammarMap, K extends Under<'declaration.import.package'> = 'declaration.import.package'> extends SubKindOf<V.Declaration.Import<G, K>> {
-+		export interface Package<G extends GrammarMap, K extends Under<'declaration.import.package'> = 'declaration.import.package'> extends SubKindOf<V.Declaration.Import<G, K>>, Fields.HasModule, Fields.Named {
++		export interface Package<G extends GrammarMap, K extends Under<'declaration.import.package'> = 'declaration.import.package'> extends SubKindOf<V.Declaration.Import<G, K>>, Fields.HasModule, Fields.HasNameForm<Fields.NameForm.Named<V.Identifier.Any<G> | string> | Fields.NameForm.Blank> {
  			readonly $path: K;
  			readonly module: Slot<G, K, 'module', V.Identifier.Any<G>>;
  			readonly name?: Slot<G, K, 'name', V.Identifier.Any<G>>;
@@ -1029,7 +1081,7 @@ index fabcd4b..2f27407 100644
  			readonly $path: K;
  			readonly const?: never;
 diff --git a/packages/types/src/vocabulary/features/pattern-variables/pattern.ts b/packages/types/src/vocabulary/features/pattern-variables/pattern.ts
-index 1ecef5a..a504a8e 100644
+index 1ecef5a..515c63d 100644
 --- a/packages/types/src/vocabulary/features/pattern-variables/pattern.ts
 +++ b/packages/types/src/vocabulary/features/pattern-variables/pattern.ts
 @@ -3,9 +3,10 @@ import type { SubKindOf, Under } from '../../utils.ts';
@@ -1040,12 +1092,12 @@ index 1ecef5a..a504a8e 100644
  export namespace Pattern {
  	export namespace Declaration {
 -		export interface Variable<G extends GrammarMap, K extends Under<'pattern.declaration.variable'> = 'pattern.declaration.variable'> extends SubKindOf<V.Pattern<G, K>> {
-+		export interface Variable<G extends GrammarMap, K extends Under<'pattern.declaration.variable'> = 'pattern.declaration.variable'> extends SubKindOf<V.Pattern<G, K>>, Fields.Declaration.Named {
++		export interface Variable<G extends GrammarMap, K extends Under<'pattern.declaration.variable'> = 'pattern.declaration.variable'> extends SubKindOf<V.Pattern<G, K>>, Fields.HasNameForm<Fields.NameForm.Named<V.Identifier.Any<G> | string> | Fields.NameForm.Destructured<V.Pattern.Any<G>>> {
  			// claimed by pr
  			readonly $path: K;
  			readonly name: Slot<G, K, 'name', V.Identifier.Any<G> | gate.In<G, features.CsharpPatterns, V.Pattern.Expression.Collection.Tuple<G>>>;
 diff --git a/packages/types/src/vocabulary/features/python-declarations/declaration.ts b/packages/types/src/vocabulary/features/python-declarations/declaration.ts
-index e5be8bb..f987204 100644
+index e5be8bb..a8bf0a0 100644
 --- a/packages/types/src/vocabulary/features/python-declarations/declaration.ts
 +++ b/packages/types/src/vocabulary/features/python-declarations/declaration.ts
 @@ -3,6 +3,7 @@ import type { SubKindOf, Under } from '../../utils.ts';
@@ -1061,7 +1113,7 @@ index e5be8bb..f987204 100644
  		}
  		export namespace Method {
 -			export interface Class<G extends GrammarMap, K extends Under<'declaration.member.method.class'> = 'declaration.member.method.class'> extends SubKindOf<V.Declaration.Member.Method<G, K>, 'name'> {
-+			export interface Class<G extends GrammarMap, K extends Under<'declaration.member.method.class'> = 'declaration.member.method.class'> extends SubKindOf<V.Declaration.Member.Method<G, K>, 'name'>, Fields.Declaration.Named {
++			export interface Class<G extends GrammarMap, K extends Under<'declaration.member.method.class'> = 'declaration.member.method.class'> extends SubKindOf<V.Declaration.Member.Method<G, K>, 'name'>, Fields.HasNameForm<Fields.NameForm.Named<V.Identifier.Any<G> | string> | Fields.NameForm.Literal<V.Literal.Any<G>> | Fields.NameForm.Computed<V.Expression.Any<G>>> {
  				readonly $path: K;
  				readonly name: Slot<G, K, 'name', V.Expression.Any<G> | string>;
  			}
@@ -1161,11 +1213,47 @@ index 8d86019..c162308 100644
  			// claimed by r
  			readonly $path: K;
  			readonly fields: Slot<
+diff --git a/packages/types/src/vocabulary/identifier.ts b/packages/types/src/vocabulary/identifier.ts
+index 00a7ece..f56009d 100644
+--- a/packages/types/src/vocabulary/identifier.ts
++++ b/packages/types/src/vocabulary/identifier.ts
+@@ -20,7 +20,7 @@ export namespace Identifier {
+ 		// claimed by prt
+ 		readonly $path: K;
+ 		readonly $value?: never;
+-		readonly name: Slot<G, K, 'name', V.Identifier.Any<G> | gate.In<G, features.AttributedTypes, V.Type.Element.Attributed<G>>>;
++		readonly segment: Slot<G, K, 'segment', V.Identifier.Any<G> | gate.In<G, features.AttributedTypes, V.Type.Element.Attributed<G>>>;
+ 		readonly qualifier?: Slot<
+ 			G,
+ 			K,
+diff --git a/packages/types/src/vocabulary/map.ts b/packages/types/src/vocabulary/map.ts
+index f90d174..1df26a5 100644
+--- a/packages/types/src/vocabulary/map.ts
++++ b/packages/types/src/vocabulary/map.ts
+@@ -87,7 +87,17 @@ export type OnlyText<G extends GrammarMap, P> = P extends keyof G['onlyTexts'] ?
+ 
+ type Held<G extends GrammarMap, D> = {} extends G['nodes'] ? D : D extends { readonly $path: infer P } ? (P extends keyof G['nodes'] ? D : never) : D;
+ 
+-export type Slot<G extends GrammarMap, P extends string, M extends string, D> =
++export interface InheritedSlots {}
++
++type CanonicalKey<P extends string, M extends string> = P extends keyof InheritedSlots
++	? M extends keyof InheritedSlots[P]
++		? InheritedSlots[P][M] & string
++		: M
++	: M;
++
++export type Slot<G extends GrammarMap, P extends string, M extends string, D> = SlotAt<G, P, CanonicalKey<P, M>, D>;
++
++type SlotAt<G extends GrammarMap, P extends string, M extends string, D> =
+ 	OverrideAt<G, P, M> extends [infer O] ? O : NamedModifiers<G, Held<G, D>> | NodeArm<G, P, M, D> | Valued<G, D>;
+ 
+ export type Text<G extends GrammarMap, P extends string> = OverrideAt<G, P, '$text'> extends [infer O] ? O : string;
 diff --git a/packages/typescript/bindings.scm b/packages/typescript/bindings.scm
-index a34f27a..da1e242 100644
+index a34f27a..0b536ed 100644
 --- a/packages/typescript/bindings.scm
 +++ b/packages/typescript/bindings.scm
-@@ -534,6 +534,7 @@
+@@ -534,11 +534,12 @@
  (infer_type type: (_) @bounds)
  (type_query) @type.expression.unary.typeof
  (import_type) @type.expression.call.import
@@ -1173,17 +1261,41 @@ index a34f27a..da1e242 100644
  (import_type_attributes) @clause.import.attributes
  (import_type_attributes (import_attribute_elements item: (_) @elements))
  ((import_type_attributes trailing_comma: _ @dropped) (#set! reason "a comma after the attributes is layout: tsc holds the same attributes without it"))
+ (type_query_member_expression ".") @identifier.qualified
+-(type_query_member_expression object: (_) @qualifier property: (_) @name)
++(type_query_member_expression object: (_) @qualifier property: (_) @segment)
+ (type_query_instantiation_expression function: [(identifier) (type_query_member_expression) (type_query_subscript_expression)]) @expression.instantiation
+ (type_predicate) @type.predicate
+ (type_predicate name: (_) @parameter)
+@@ -585,9 +586,9 @@
+ (identifier) @identifier
+ (private_property_identifier) @identifier
+ (nested_identifier) @identifier.nested
+-(nested_identifier object: (_) @qualifier property: (_) @name)
++(nested_identifier object: (_) @qualifier property: (_) @segment)
+ (nested_type_identifier) @identifier.nested
+-(nested_type_identifier module: (_) @qualifier)
++(nested_type_identifier module: (_) @qualifier name: (_) @segment)
+ (this) @identifier.this
+ "default" @identifier
+ (super) @identifier.super
 diff --git a/packages/typescript/tests/build-input.portable.test-d.ts b/packages/typescript/tests/build-input.portable.test-d.ts
-index 68568f6..48a6097 100644
+index 68568f6..8712c2f 100644
 --- a/packages/typescript/tests/build-input.portable.test-d.ts
 +++ b/packages/typescript/tests/build-input.portable.test-d.ts
-@@ -10,8 +10,12 @@ export const byBigint: Element = { $path: 'literal.number', $value: 1n };
+@@ -10,8 +10,18 @@ export const byBigint: Element = { $path: 'literal.number', $value: 1n };
  export const byText: Element = { $path: 'literal.number', $value: '1' };
  
  declare const callRead: V.Read<TypeScriptMap, 'expression.call'>;
 -// @ts-expect-error an import type's source reads only as a string literal
 -export const callImportSource: V.BuildInput<TypeScriptMap, 'type.expression.call.import'>['source'] = callRead;
++type Qualified = V.BuildInput<TypeScriptMap, 'identifier.qualified'>;
++export const dotted = { $path: 'identifier.qualified', qualifier: 'x', segment: 'y' } as const satisfies Qualified;
++// @ts-expect-error the projected name is not a portable data key
++export type QualifiedInputName = Qualified['name'];
++
 +type ImportType = V.BuildInput<TypeScriptMap, 'type.expression.call.import'>;
++export const dottedQualifier: ImportType['qualifier'] = dotted;
 +export const importModule: ImportType['module'] = { $path: 'literal.string', elements: ['m'] };
 +// @ts-expect-error the module of an import type accepts a string literal, not a call
 +export const callImportModule: ImportType['module'] = callRead;
@@ -1193,7 +1305,7 @@ index 68568f6..48a6097 100644
  type Getter = V.BuildInput<TypeScriptMap, 'declaration.member.accessor.getter'>;
  type Expect<X extends true> = X;
 diff --git a/packages/typescript/tests/portable-compiler-names.test.ts b/packages/typescript/tests/portable-compiler-names.test.ts
-index dc7939a..a5c3728 100644
+index dc7939a..472fa6f 100644
 --- a/packages/typescript/tests/portable-compiler-names.test.ts
 +++ b/packages/typescript/tests/portable-compiler-names.test.ts
 @@ -94,8 +94,8 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
@@ -1203,20 +1315,65 @@ index dc7939a..a5c3728 100644
 -	['Y12', 'let a: import("m").x;\n', 'type.expression.call.import', { source: { $path: 'literal.string', elements: ['m'] }, qualifier: 'x' }, ['$flags']],
 -	['Y12', 'let a: import("m").x.y;\n', 'type.expression.call.import', { source: { $path: 'literal.string', elements: ['m'] }, qualifier: { $path: 'identifier.qualified', qualifier: 'x', name: 'y' } }, []],
 +	['Y12', 'let a: import("m").x;\n', 'type.expression.call.import', { module: { $path: 'literal.string', elements: ['m'] }, qualifier: 'x' }, ['$flags', 'source']],
-+	['Y12', 'let a: import("m").x.y;\n', 'type.expression.call.import', { module: { $path: 'literal.string', elements: ['m'] }, qualifier: { $path: 'identifier.qualified', qualifier: 'x', name: 'y' } }, ['source']],
++	['Y12', 'let a: import("m").x.y;\n', 'type.expression.call.import', { module: { $path: 'literal.string', elements: ['m'] }, qualifier: { $path: 'identifier.qualified', qualifier: 'x', segment: 'y' } }, ['source']],
  	['Y12', 'let a: import("m").X<string>;\n', 'type.expression.call.import', { qualifier: 'X', typeArguments: ['string'] }, []],
  	['Y12', 'let a: import("m").x[];\n', 'type.expression.collection.list', { element: { $path: 'type.expression.call.import', qualifier: 'x' } }, []],
  	['Y12', 'let a: import("m").default;\n', 'type.expression.call.import', { qualifier: 'default' }, []],
-@@ -310,9 +310,9 @@ describe.each(Object.entries(engines))('typescript reads take the compiler names
+@@ -103,25 +103,25 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
+ 	['Y12', 'type T = typeof import("m").x;\n', 'type.expression.unary.typeof', { expression: { $path: 'type.expression.call.import', qualifier: 'x' } }, []],
+ 	['Y12', 'type T = typeof import("m").f<string>;\n', 'type.expression.unary.typeof', { expression: { $path: 'type.expression.call.import', qualifier: 'f', typeArguments: ['string'] } }, []],
+ 	['Y12', 'type T = typeof import("m").x["k"];\n', 'type.expression.subscript', { objectType: { $path: 'type.expression.unary.typeof', expression: { $path: 'type.expression.call.import', qualifier: 'x' } } }, []],
+-	['Y33', 'let a: A.default;\n', 'identifier.qualified', { qualifier: 'A', name: 'default' }, []],
+-	['Y33', 'let a: A.in.T;\n', 'identifier.qualified', { qualifier: { $path: 'identifier.qualified', qualifier: 'A', name: 'in' }, name: 'T' }, []],
+-	['Y33', 'let a: A.default<B>;\n', 'type.expression.instantiation', { type: { $path: 'identifier.qualified', qualifier: 'A', name: 'default' }, typeArguments: ['B'] }, ['name']],
+-	['Y33', 'let a: typeof b.default;\n', 'type.expression.unary.typeof', { expression: { $path: 'identifier.qualified', qualifier: 'b', name: 'default' } }, []],
+-	['Y33', 'namespace a.default {}\n', 'declaration.module', { name: { $path: 'identifier.qualified', qualifier: 'a', name: 'default' } }, []],
+-	['Y33', 'class C implements A.default {}\n', 'declaration.type.class', { implements: [{ $path: 'identifier.qualified', qualifier: 'A', name: 'default' }] }, []],
+-	['Y33', 'let a: import("m").x.default;\n', 'type.expression.call.import', { qualifier: { $path: 'identifier.qualified', qualifier: 'x', name: 'default' } }, []],
+-	['Y33', 'let a: import("m").get.X;\n', 'type.expression.call.import', { qualifier: { $path: 'identifier.qualified', qualifier: 'get', name: 'X' } }, []],
+-	['Y33', 'let a: import("m").class.X;\n', 'type.expression.call.import', { qualifier: { $path: 'identifier.qualified', qualifier: 'class', name: 'X' } }, []],
+-	['Y33', 'let a: import("m").default.x;\n', 'type.expression.call.import', { qualifier: { $path: 'identifier.qualified', qualifier: 'default', name: 'x' } }, []],
+-	['Y33', 'let a: import("m").get.set.X;\n', 'type.expression.call.import', { qualifier: { $path: 'identifier.qualified', qualifier: { $path: 'identifier.qualified', qualifier: 'get', name: 'set' }, name: 'X' } }, []],
+-	['Y33', 'let a: typeof import("m").get.X;\n', 'type.expression.call.import', { qualifier: { $path: 'identifier.qualified', qualifier: 'get', name: 'X' } }, []],
+-	['Y33', 'let a: import("m").get.X<string>;\n', 'type.expression.call.import', { qualifier: { $path: 'identifier.qualified', qualifier: 'get', name: 'X' }, typeArguments: ['string'] }, []],
++	['Y33', 'let a: A.default;\n', 'identifier.qualified', { qualifier: 'A', segment: 'default' }, []],
++	['Y33', 'let a: A.in.T;\n', 'identifier.qualified', { qualifier: { $path: 'identifier.qualified', qualifier: 'A', segment: 'in' }, segment: 'T' }, []],
++	['Y33', 'let a: A.default<B>;\n', 'type.expression.instantiation', { type: { $path: 'identifier.qualified', qualifier: 'A', segment: 'default' }, typeArguments: ['B'] }, ['name']],
++	['Y33', 'let a: typeof b.default;\n', 'type.expression.unary.typeof', { expression: { $path: 'identifier.qualified', qualifier: 'b', segment: 'default' } }, []],
++	['Y33', 'namespace a.default {}\n', 'declaration.module', { name: { $path: 'identifier.qualified', qualifier: 'a', segment: 'default' } }, []],
++	['Y33', 'class C implements A.default {}\n', 'declaration.type.class', { implements: [{ $path: 'identifier.qualified', qualifier: 'A', segment: 'default' }] }, []],
++	['Y33', 'let a: import("m").x.default;\n', 'type.expression.call.import', { qualifier: { $path: 'identifier.qualified', qualifier: 'x', segment: 'default' } }, []],
++	['Y33', 'let a: import("m").get.X;\n', 'type.expression.call.import', { qualifier: { $path: 'identifier.qualified', qualifier: 'get', segment: 'X' } }, []],
++	['Y33', 'let a: import("m").class.X;\n', 'type.expression.call.import', { qualifier: { $path: 'identifier.qualified', qualifier: 'class', segment: 'X' } }, []],
++	['Y33', 'let a: import("m").default.x;\n', 'type.expression.call.import', { qualifier: { $path: 'identifier.qualified', qualifier: 'default', segment: 'x' } }, []],
++	['Y33', 'let a: import("m").get.set.X;\n', 'type.expression.call.import', { qualifier: { $path: 'identifier.qualified', qualifier: { $path: 'identifier.qualified', qualifier: 'get', segment: 'set' }, segment: 'X' } }, []],
++	['Y33', 'let a: typeof import("m").get.X;\n', 'type.expression.call.import', { qualifier: { $path: 'identifier.qualified', qualifier: 'get', segment: 'X' } }, []],
++	['Y33', 'let a: import("m").get.X<string>;\n', 'type.expression.call.import', { qualifier: { $path: 'identifier.qualified', qualifier: 'get', segment: 'X' }, typeArguments: ['string'] }, []],
+ 	['C7', '@a\nclass C {}\n', 'attribute', { path: 'a' }, ['arguments', 'expression']],
+-	['C7', '@a.b\nclass C {}\n', 'attribute', { path: { $path: 'identifier.qualified', qualifier: 'a', name: 'b' } }, ['arguments', 'expression']],
+-	['Y33', '@a.default\nclass C {}\n', 'attribute', { path: { $path: 'identifier.qualified', qualifier: 'a', name: 'default' } }, []],
++	['C7', '@a.b\nclass C {}\n', 'attribute', { path: { $path: 'identifier.qualified', qualifier: 'a', segment: 'b' } }, ['arguments', 'expression']],
++	['Y33', '@a.default\nclass C {}\n', 'attribute', { path: { $path: 'identifier.qualified', qualifier: 'a', segment: 'default' } }, []],
+ 	['C7', '@f(x)\nclass C {}\n', 'attribute', { path: 'f', arguments: ['x'] }, ['expression']],
+ 	['C7', '@f()\nclass C {}\n', 'attribute', { path: 'f', arguments: [] }, ['expression']],
+-	['C7', '@a.b<T>(x)\nclass C {}\n', 'attribute', { path: { $path: 'identifier.qualified', qualifier: 'a', name: 'b' }, typeArguments: ['T'], arguments: ['x'] }, ['expression']],
++	['C7', '@a.b<T>(x)\nclass C {}\n', 'attribute', { path: { $path: 'identifier.qualified', qualifier: 'a', segment: 'b' }, typeArguments: ['T'], arguments: ['x'] }, ['expression']],
+ 	['C7', '@(g)\nclass C {}\n', 'attribute', { expression: 'g' }, ['path', 'arguments']],
+ 	['C7', '@(a[0])\nclass C {}\n', 'attribute', { expression: { $path: 'expression.subscript' } }, ['path']],
+ 	['C7', '@(a ?? b)\nclass C {}\n', 'attribute', { expression: { left: 'a', right: 'b' } }, ['path']],
+@@ -308,11 +308,11 @@ describe.each(Object.entries(engines))('typescript reads take the compiler names
+ 		[{ $path: 'type.expression.binary.logical.and', types: ['B'] }, '& B'],
+ 		[{ $path: 'attribute', path: 'f' }, '@f'],
  		[{ $path: 'attribute', path: 'f', arguments: [] }, '@f()'],
- 		[{ $path: 'attribute', path: { $path: 'identifier.qualified', qualifier: 'a', name: 'b' }, typeArguments: ['T'], arguments: ['x'] }, '@a.b<T>(x)'],
+-		[{ $path: 'attribute', path: { $path: 'identifier.qualified', qualifier: 'a', name: 'b' }, typeArguments: ['T'], arguments: ['x'] }, '@a.b<T>(x)'],
++		[{ $path: 'attribute', path: { $path: 'identifier.qualified', qualifier: 'a', segment: 'b' }, typeArguments: ['T'], arguments: ['x'] }, '@a.b<T>(x)'],
  		[{ $path: 'attribute', expression: 'g' }, '@(g)'],
 -		[{ $path: 'type.expression.call.import', source: { $path: 'literal.string', elements: ['m'] } }, 'import("m")'],
 -		[{ $path: 'type.expression.call.import', source: { $path: 'literal.string', elements: ['m'] }, qualifier: 'x' }, 'import("m").x'],
 -		[{ $path: 'type.expression.call.import', source: { $path: 'literal.string', elements: ['m'] }, qualifier: { $path: 'identifier.qualified', qualifier: 'x', name: 'y' }, typeArguments: ['string'] }, 'import("m").x.y<string>']
 +		[{ $path: 'type.expression.call.import', module: { $path: 'literal.string', elements: ['m'] } }, 'import("m")'],
 +		[{ $path: 'type.expression.call.import', module: { $path: 'literal.string', elements: ['m'] }, qualifier: 'x' }, 'import("m").x'],
-+		[{ $path: 'type.expression.call.import', module: { $path: 'literal.string', elements: ['m'] }, qualifier: { $path: 'identifier.qualified', qualifier: 'x', name: 'y' }, typeArguments: ['string'] }, 'import("m").x.y<string>']
++		[{ $path: 'type.expression.call.import', module: { $path: 'literal.string', elements: ['m'] }, qualifier: { $path: 'identifier.qualified', qualifier: 'x', segment: 'y' }, typeArguments: ['string'] }, 'import("m").x.y<string>']
  	])('%j builds %s', async (structure, text) => {
  		const { build } = await runtime;
  		expect(String(engine.render(build(structure as never) as never))).toBe(text);

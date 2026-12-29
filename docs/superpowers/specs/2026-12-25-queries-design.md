@@ -9,7 +9,7 @@ A query finds nodes in parsed code: in a file, below a node, or in a whole proje
 | [1. At a glance](#1-at-a-glance) | |
 | [2. Where a query starts](#2-where-a-query-starts) | built, except `$query(K)`, the verbs on `$query()` itself, and projects |
 | [3. The views](#3-the-views) | built, except `count()` and `some()` without a condition |
-| [4. Conditions](#4-conditions) | Slot text, keywords, flags, patterns, `at`, `count` and slot `some` are built. They test what the getter gives. The node's own text is pending. [Projected portable fields](#the-name-of-an-item) and nested conditions at an index are planned |
+| [4. Conditions](#4-conditions) | Slot text, keywords, flags, patterns, `at`, `count` and slot `some` are built. Lists with holes have a [known discrepancy](#10-two-evaluators-one-meaning). The node's own text is pending. [Projected portable fields](#the-name-of-an-item) and nested conditions at an index are planned |
 | [5. Portable paths](#5-portable-paths) | built, partly in JavaScript |
 | [6. In a project](#6-in-a-project) | not built |
 | [7. Edits at a hit](#7-edits-at-a-hit) | not built |
@@ -35,7 +35,7 @@ fn.$query().parameters.filter(isTyped).find(hasDefault);   // in python
 ```
 
 - **An accessor returns a value, a view describes a selection.** `fn.parameters()` is the array it always was. `ids` and `xs` read nothing. `find`, `count` and a loop do, each time from the start.
-- **`where` is a description, `filter` is a function.** A condition is recorded once and tested in Rust, so a node that fails it never reaches JavaScript. `filter` takes any function, and each node it sees has to be read.
+- **`where` is a description, `filter` is a function.** A condition is recorded once and tested in Rust, so a node that fails it never reaches JavaScript. `filter` takes any function, and each node it sees has to be read. These are the shipped verb names used throughout the examples. [#1821](https://github.com/refactory-lang/sittir/pull/1821) moves recorded conditions to `filter`. The Boolean rules below apply independently of that rename.
 
 What works today, for the first search: `root.$query().$descendants.ofType(rs.kinds.Identifier).filter(id => id.$text() === 'x')`.
 
@@ -110,9 +110,19 @@ A condition is recorded: the function gets a stand-in for the node, calls its te
 | `a.and(b)`, `a.or(b)`, `a.not()` | both, one, or not |
 
 - **Two tests can be met by two items.** `n.ps.some(a).and(n.ps.some(b))` holds when one parameter meets `a` and another `b`. `n.ps.some(p => a(p).and(b(p)))` asks for one that meets both. `not` turns the finished condition round.
-- **Inside `some`, `p` can be any kind the slot holds.** `p.name` is allowed when at least one of those kinds has a `name`, and an item of another kind doesn't match (the user, 2026-12-27: "Test fails on those kinds"). On the grammar recorder a python parameter can be nine kinds, and three have a `name`; without the rule the example above would be refused. A name none of them has is still an error, and so is asking one item for slots that no one kind has together, as in `some(p => p.name.eq('x').and(p.pattern.eq('x')))`. `where` over several kinds still takes only the slots they all have. `p.is('async')` follows the same rule, as `n.slot.is('async')` does.
-- **A condition inside `some` is about the kinds that have the slots it reads** (the user, 2026-12-27: "Skip it"). `p.name.eq('x')` is about the kinds with a `name`, `a.and(b)` about those of both sides, `a.or(b)` about those of either, and `a.not()` about the same ones as `a`. So on the grammar recorder `some(p => p.name.eq('x').not())` asks for a parameter that has a name other than `x`, and `def f(y)`, whose plain `y` has no `name`, doesn't match.
-- **`where` differs on purpose.** There a missing slot fails every test and `not` around it holds, as [below](#keywords-and-slots-a-form-doesnt-have). A `where` callback can only name slots that all its kinds have, so the difference shows only on a form without the slot. Letting `where` narrow its nodes the same way is a step of its own, because it would also narrow their type.
+- **Validate before evaluation.** Inside `some`, allow a field if at least one possible item supports it. Reject a wholly unsupported field, an invalid comparison or a malformed nested condition even under `not()` and even on an empty input. At the top level `where` still requires a shared field until the separate narrowing change in [#1803](https://github.com/refactory-lang/sittir/issues/1803).
+- **Boolean rule for a valid condition** ([#1821](https://github.com/refactory-lang/sittir/pull/1821)). A positive test on an unsupported item is false. Negation complements the result on that item. Two individually valid tests that no single item can meet together yield false when conjoined. Evaluate both against the same item. This supersedes the 2026-12-27 rule that skipped unsupported items under inner negation and rejected disjoint conjunctions.
+- **Keep the quantifier in place.** For an empty parameter list `f.parameters.some(p => p.name.eq('x')).not()` is true and `f.parameters.some(p => p.name.eq('x').not())` is false. There is no item to test in the second case.
+
+For a Python grammar query on functions, `f.parameters.some(p => p.name.eq('x').not())` has the following results. A plain identifier parameter has no grammar `name` slot.
+
+| Parameter spelling | Shipped skip rule | Agreed Boolean rule |
+| --- | --- | --- |
+| `y` | false | true |
+| `x: int` | false | false |
+| `y=1` | true | true |
+| `*x` | false | true |
+
 - **A place and a count are whole numbers,** and a count is never negative. Anything else is refused when the view is made.
 - **The whole text** can be asked of a kind that has `$text()`. A text made of parts is asked by its parts, and the refusal names them: typescript's `#p` by `n.content.eq('p')`, rust's `'a` by `n.name.eq('a')`.
 - **Texts are compared as they are written.** Nothing is cut off, decoded or folded.
@@ -144,7 +154,7 @@ portableCalls.where(c => c.callee.some(t => t.name.eq('f')).not())
 
 The first two find `f()`, `o.f()` and `get().f()`. They miss `f.g()`, `o["f"]()` and the outer call of `f()()`. The third asks whether **no** callee item has the name `f`. Moving `not()` inside `some` would ask a different question.
 
-**Names without identifier text.** The [typed name markers](2026-09-13-bindings-and-vocabulary-design.md#when-a-name-has-no-identifier) preserve why a form has no identifier. Neither marker is text. In a mixed selection, the receiver and lambda arms cannot satisfy an identifier name comparison. Negating a comparison does not test for anonymity. Preserve the distinction when compiling the same condition for JavaScript and Rust.
+**Names without identifier text.** [Receiver and anonymous markers](2026-09-13-bindings-and-vocabulary-design.md#when-a-name-has-no-identifier), a computed key, a tuple binding and a blank import have no shared identifier field. On these arms of a valid mixed selection both `t.name.eq('x')` and `t.name.count().eq(0)` are false. Their negations are true. An eligible optional name with no value has count zero. A query that can reach only unsupported arms fails validation. Negation alone cannot distinguish anonymity, absence and a different identifier.
 
 **Invocations have targets.** A call or macro invocation does not itself implement `Named`. The ordinary grammar slots in Rust are `CallExpression.function` and `MacroInvocation.callee`. Today one can test their exact spelling with the following.
 
@@ -175,9 +185,9 @@ rustNodes.ofType(paths.expression.call.macro)
 
 The walk visits inner occurrences independently. Never search qualifiers, arguments, type arguments, token groups or expansions. A macro definition supplies its own declared name. A simple identifier is a terminal value even when stored as a string. The final identifier in `super::f` qualifies despite the keyword qualifier. A keyword alone supplies no name. A raw identifier such as `r#type` keeps its spelling.
 
-**Position and absence.** Today `slot.at(i)` returns a text reference with `eq` and `match`. To test any field of the indexed item, extend that reference with the same nested `some` as the slot. The proposed `n.slot.at(i).some(t => t.name.eq('f'))` selects the original position first, including holes and negative indexing. A hole, an out-of-range position, an empty slot or an unnamed item fails the positive comparison. Never compact a list to its named items before indexing.
+**Position and absence.** Today `slot.at(i)` has `eq` and `match`. Gate nested `n.slot.at(i).some(t => t.name.eq('f'))` on [#1788](https://github.com/refactory-lang/sittir/issues/1788). Resolve original positions, including holes and negative indices, before applying any item guard. For `[a,,b]` require count three. Both `at(1)` and `at(-2)` address the hole, `at(2)` addresses `b`. Neither a hole nor an out-of-range index supplies a node to the nested condition. Both fail the positive existential. Negating the existential succeeds.
 
-Resolve the fields before applying the usual shared-slot and narrowing rules. If no possible arm supports the field, reject it even under negation. Keep an unsupported arm distinct from a present optional field with no value. The existing inner `some` rules above still govern negation until the general narrowing change.
+Validate fields before evaluation and follow [the same Boolean rules](#4-conditions) for indexed, nested and ordinary conditions. Never drop a position because it lacks the requested field.
 
 ### Other shared fields
 
@@ -204,6 +214,8 @@ tsNodes.ofType(tsPaths.declaration.member.accessor.getter)
 ```
 
 `genericTarget` reads the entire applied expression while `name` reaches its final identifier. Both import conditions inspect the ordinary `module` slot. The type import keeps its own `qualifier`. A dynamic import remains a call. The `result` comparisons read the written `returnType` or a getter's `type`. A construct signature (`new (): T`) and a constructor function type (`new () => T`) also supply `T` through `type`. An index signature (`[k: string]: T`) describes a property lookup and supplies no callable result. An absent annotation fails the positive test. A Go `results` list never supplies a scalar `result`, even when it has one item.
+
+**Which text is compared.** In TypeScript `function f(): T` and `get x(): T`, `result.eq('T')` tests the type inside the annotation. `result.eq(': T')` misses. The ordinary grammar `returnType` and `type` still test `: T`. Select the bound child without trimming text. In Python `o.__f()` the projected `name` tests `__f`, even though the portable `property` stores `f` alongside `privateName`. A plain `o.f()` tests `f`. Neither condition changes whole-callee equality.
 
 ### Keywords, and slots a form doesn't have
 
@@ -239,7 +251,16 @@ A pattern means what JavaScript means by it with the flag `u`, whether or not th
 **Planned portable fields.** A portable selection also carries its vocabulary contract into the recorder and nested item recorders. Resolve the winning form's canonical slots, [inherited spellings and local projections](2026-09-13-bindings-and-vocabulary-design.md#inherited-slots-with-boundto) before checking availability and recording the condition. A required shared slot must still be available across the selected forms. A missing slot on an import arm is never invented. Testing a field present only on some arms of a top-level union requires the separate narrowing work. `some` already admits fields supported by some item kinds.
 
 - On a shift, `p.left.eq('x')` and `p.operand.eq('x')` compile to the same guarded test. On a member, `t.name` follows the active declaration to `property` on the eligible arms. On an instantiation it can traverse several steps. Preserve the terminal occurrence and route. Reaching it by two names adds no child, visit or duplicate hit.
-- Resolve a shared field by the interface that declares it. Within a mixed portable item condition on `Named.name`, only the [participating forms](2026-09-13-bindings-and-vocabulary-design.md#which-forms-supply-a-name) and the terminal identifier qualify. An unrelated field with the same spelling cannot join that contract. For example, `function local() {}` as an expression can expose its physical `name` on its concrete interface without supplying the name of a callee. Reject ambiguous shared declarations. Do not silently shadow a different physical field.
+- Resolve `name` once when recording. A nested shared question follows [explicit participation on the winning path](2026-09-13-bindings-and-vocabulary-design.md#separate-paths-for-different-name-roles) and the identifier terminal. When that contract is available, bind the shared test to it for the entire mixed item recorder. Never fall back to an unrelated physical `name` on a nonparticipant. A concrete selection exposing only a physical field, such as a function expression's local `name`, keeps that field. Require that narrower selector to ask a physical question. Reject competing shared declarations.
+- A broad method selector includes named, computed and literal keys. For its shared identifier, select the named refinement explicitly until top-level narrowing lands. A specific computed path still exposes the original expression as data. In a mixed item test for an identifier it contributes no match. The grammar-only method selection is unchanged.
+
+For a TypeScript root `root`, the **proposed generated path** selects `f() {}` and excludes `[f]() {}` and `"f"() {}` even where two compact values are both `"f"`.
+
+```ts
+const methods = ts.kinds.portable.declaration.member.method
+root.$query().$descendants.ofType(methods.named).where(m => m.name.eq('f'))
+```
+
 - Keep grammar-only conditions and returned grammar nodes on their existing accessors. A numeric selection alone never activates portable projections. When a query combines numeric and portable selectors, intersect their occurrence sets and retain the explicit portable contract for later conditions in either order. Recording a later selector never changes an earlier condition. A proven equivalent grammar route may be reused. An incompatible collision must be diagnosed.
 
 The guard and the condition must both hold for the same occurrence. Where one claim refines another, the choice agrees with the portable read even when the chosen form fails the condition. A negated condition still selects only occurrences that pass the guard. Two matching claims do not duplicate a hit. Two occurrences already in the input keep their order and their separate places.
@@ -359,14 +380,14 @@ Rust tests conditions for code that was read. The portable guards test the same 
 
 On a native walk Rust tests the portable path and its condition together before returning hits. A count returns just the number. The guard, the portable read and the walk agree on which form holds, including the required enclosing node once upward steps are available. The same agreement on built and edited trees depends on queries over those live trees and their incoming paths.
 
-Compile every projected field through the same winning bindings as the [portable read](2026-12-25-portable-api-design.md#reading-a-projected-field). Generate the recorder's available fields, JavaScript checks and Rust plans from that one result. Keep the item's kind, guard, child steps and terminal comparison together. For an identifier terminal compare the original token even if a capture keeps only part of it. Check the actual grammar kind, including compact text and keyword exclusions. Testing the current token requires the whole-text operation. Ordinary child, text, pattern and presence tests handle the other cases. Neither evaluator needs a name-specific operator, runtime role table or JavaScript callback per item.
+Compile the recorder, JavaScript evaluator and Rust plan from the winning [portable binding](2026-12-25-portable-api-design.md#reading-a-projected-field). Keep the guard, canonical child route and terminal comparison together. Test a complete identifier token directly on the syntax tree. On detached portable data apply the same spelling rule to current canonical inputs. Preserve the distinction between a token and a child inside a wrapper. A private method can store a stem in a physical `name`. Its shared identifier comparison uses the full spelling without replacing that data field. Use ordinary child, whole-text, pattern and presence operations. No name-specific predicate or per-item JavaScript callback is needed.
 
 Where the two still differ, each stated in `query-open-differences.test.ts`:
 
 - a test for a trailing comma on a node that wraps its list, as in rust's `g(1u8, 2,)`: JavaScript finds it, Rust doesn't;
 - a word the grammar spells in more than one way, as the prefix of python's `UR'a'`: JavaScript reads the one spelling its accessor returns, `ur`, and Rust the text as it is written, which is right.
 
-In one case both differ from the getter: **a hole in a list,** as in typescript's `[a, , b]`. The getter gives `null` for it, so it is an item, and counts and places should include it. Both evaluators skip it. It concerns `Array.elements` in typescript, `ArrayRankSpecifier.expressions` and `ArrayType.rank` in C#, and `Alternation.terms` in regex.
+In one case both differ from the getter: **a hole in a list,** as in typescript's `[a, , b]`. The getter gives `null` for it, so it is an item, and counts and places should include it. Both evaluators skip it. It concerns `Array.elements` in typescript, `ArrayRankSpecifier.expressions` and `ArrayType.rank` in C#, and `Alternation.terms` in regex. This is the open [#1788](https://github.com/refactory-lang/sittir/issues/1788) discrepancy, and blocks indexed item conditions.
 
 **Why two:** testing in JavaScript alone would send every candidate's text across, or read every candidate. On the measured files that costs up to 1.4 times and up to 16 times as much. The [measurements](../probes/2026-10-08-one-query-evaluator/README.md) have the numbers. Rust alone would cost a guard a call of 1.3 to 19 µs, against about 1 µs in JavaScript.
 
