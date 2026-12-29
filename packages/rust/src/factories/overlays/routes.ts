@@ -180,27 +180,57 @@ export interface Routes<Builders extends AnyBuilders> {
 	) => ReturnType<Builders['buildVisibilityModifierPublicScope']>;
 	readonly visibilityModifierPublicScope$path: Seat<
 		ArgsOf<Builders['buildVisibilityModifierPublicScopePath']>,
-		ReturnType<typeof F.buildVisibilityModifierPublicScope>
+		ReturnType<typeof F.buildVisibilityModifierPublicScope>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.VisibilityModifierPublicScopePath, 'path'>
 	>;
 	readonly visibilityModifierPublicScope$path$self: Seat<
 		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPublicScopePath$self']>,
-		ReturnType<typeof F.buildVisibilityModifierPublicScope>
+		ReturnType<typeof F.buildVisibilityModifierPublicScope>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.VisibilityModifierPublicScopePath, 'path'>
 	>;
 	readonly visibilityModifierPublicScope$path$super: Seat<
 		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPublicScopePath$super']>,
-		ReturnType<typeof F.buildVisibilityModifierPublicScope>
+		ReturnType<typeof F.buildVisibilityModifierPublicScope>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.VisibilityModifierPublicScopePath, 'path'>
 	>;
 	readonly visibilityModifierPublicScope$path$crate: Seat<
 		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPublicScopePath$crate']>,
-		ReturnType<typeof F.buildVisibilityModifierPublicScope>
+		ReturnType<typeof F.buildVisibilityModifierPublicScope>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.VisibilityModifierPublicScopePath, 'path'>
 	>;
 	readonly visibilityModifierPublicScope$path$identifier: Seat<
 		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPublicScopePath$identifier']>,
-		ReturnType<typeof F.buildVisibilityModifierPublicScope>
+		ReturnType<typeof F.buildVisibilityModifierPublicScope>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.VisibilityModifierPublicScopePath, 'path'>
 	>;
 	readonly visibilityModifierPublicScope$path$scopedIdentifier: Seat<
 		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPublicScopePath$scopedIdentifier']>,
-		ReturnType<typeof F.buildVisibilityModifierPublicScope>
+		ReturnType<typeof F.buildVisibilityModifierPublicScope>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.VisibilityModifierPublicScopePath, 'path'>
 	>;
 	readonly visibilityModifierPublicScope: {
 		readonly self: Overlay.Routes<Builders>['visibilityModifierPublicScope$self'];
@@ -216,19 +246,39 @@ export interface Routes<Builders extends AnyBuilders> {
 	};
 	readonly visibilityModifierPublic$scope: Seat<
 		ArgsOf<Builders['buildVisibilityModifierPublicScope']>,
-		ReturnType<typeof F.buildVisibilityModifierPublic>
+		ReturnType<typeof F.buildVisibilityModifierPublic>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.VisibilityModifierPublicScope, 'content'>
 	>;
 	readonly visibilityModifierPublic$scope$self: Seat<
 		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPublicScope$self']>,
-		ReturnType<typeof F.buildVisibilityModifierPublic>
+		ReturnType<typeof F.buildVisibilityModifierPublic>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.VisibilityModifierPublicScope, 'content'>
 	>;
 	readonly visibilityModifierPublic$scope$super: Seat<
 		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPublicScope$super']>,
-		ReturnType<typeof F.buildVisibilityModifierPublic>
+		ReturnType<typeof F.buildVisibilityModifierPublic>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.VisibilityModifierPublicScope, 'content'>
 	>;
 	readonly visibilityModifierPublic$scope$crate: Seat<
 		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPublicScope$crate']>,
-		ReturnType<typeof F.buildVisibilityModifierPublic>
+		ReturnType<typeof F.buildVisibilityModifierPublic>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.VisibilityModifierPublicScope, 'content'>
 	>;
 	readonly visibilityModifierPublic$scope$path: Seat<
 		ArgsOf<
@@ -240,27 +290,57 @@ export interface Routes<Builders extends AnyBuilders> {
 				readonly scopedIdentifier: Overlay.Routes<Builders>['visibilityModifierPublicScope$path$scopedIdentifier'];
 			}
 		>,
-		ReturnType<typeof F.buildVisibilityModifierPublic>
+		ReturnType<typeof F.buildVisibilityModifierPublic>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.VisibilityModifierPublicScope, 'content'>
 	>;
 	readonly visibilityModifierPublic$scope$path$self: Seat<
 		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPublicScope$path$self']>,
-		ReturnType<typeof F.buildVisibilityModifierPublic>
+		ReturnType<typeof F.buildVisibilityModifierPublic>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.VisibilityModifierPublicScope, 'content'>
 	>;
 	readonly visibilityModifierPublic$scope$path$super: Seat<
 		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPublicScope$path$super']>,
-		ReturnType<typeof F.buildVisibilityModifierPublic>
+		ReturnType<typeof F.buildVisibilityModifierPublic>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.VisibilityModifierPublicScope, 'content'>
 	>;
 	readonly visibilityModifierPublic$scope$path$crate: Seat<
 		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPublicScope$path$crate']>,
-		ReturnType<typeof F.buildVisibilityModifierPublic>
+		ReturnType<typeof F.buildVisibilityModifierPublic>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.VisibilityModifierPublicScope, 'content'>
 	>;
 	readonly visibilityModifierPublic$scope$path$identifier: Seat<
 		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPublicScope$path$identifier']>,
-		ReturnType<typeof F.buildVisibilityModifierPublic>
+		ReturnType<typeof F.buildVisibilityModifierPublic>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.VisibilityModifierPublicScope, 'content'>
 	>;
 	readonly visibilityModifierPublic$scope$path$scopedIdentifier: Seat<
 		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPublicScope$path$scopedIdentifier']>,
-		ReturnType<typeof F.buildVisibilityModifierPublic>
+		ReturnType<typeof F.buildVisibilityModifierPublic>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.VisibilityModifierPublicScope, 'content'>
 	>;
 	readonly visibilityModifierPublic: {
 		readonly scope: Overlay.Routes<Builders>['visibilityModifierPublic$scope'] & {
@@ -281,7 +361,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	) => ReturnType<Builders['buildVisibilityModifier']>;
 	readonly visibilityModifier$public: Seat<
 		ArgsOf<Builders['buildVisibilityModifierPublic']>,
-		ReturnType<typeof F.buildVisibilityModifier>
+		ReturnType<typeof F.buildVisibilityModifier>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.VisibilityModifierPublic, 'visibilityModifierPublicScope'>
 	>;
 	readonly visibilityModifier$public$scope: Seat<
 		ArgsOf<
@@ -298,19 +383,39 @@ export interface Routes<Builders extends AnyBuilders> {
 				};
 			}
 		>,
-		ReturnType<typeof F.buildVisibilityModifier>
+		ReturnType<typeof F.buildVisibilityModifier>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.VisibilityModifierPublic, 'visibilityModifierPublicScope'>
 	>;
 	readonly visibilityModifier$public$scope$self: Seat<
 		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPublic$scope$self']>,
-		ReturnType<typeof F.buildVisibilityModifier>
+		ReturnType<typeof F.buildVisibilityModifier>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.VisibilityModifierPublic, 'visibilityModifierPublicScope'>
 	>;
 	readonly visibilityModifier$public$scope$super: Seat<
 		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPublic$scope$super']>,
-		ReturnType<typeof F.buildVisibilityModifier>
+		ReturnType<typeof F.buildVisibilityModifier>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.VisibilityModifierPublic, 'visibilityModifierPublicScope'>
 	>;
 	readonly visibilityModifier$public$scope$crate: Seat<
 		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPublic$scope$crate']>,
-		ReturnType<typeof F.buildVisibilityModifier>
+		ReturnType<typeof F.buildVisibilityModifier>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.VisibilityModifierPublic, 'visibilityModifierPublicScope'>
 	>;
 	readonly visibilityModifier$public$scope$path: Seat<
 		ArgsOf<
@@ -322,27 +427,57 @@ export interface Routes<Builders extends AnyBuilders> {
 				readonly scopedIdentifier: Overlay.Routes<Builders>['visibilityModifierPublic$scope$path$scopedIdentifier'];
 			}
 		>,
-		ReturnType<typeof F.buildVisibilityModifier>
+		ReturnType<typeof F.buildVisibilityModifier>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.VisibilityModifierPublic, 'visibilityModifierPublicScope'>
 	>;
 	readonly visibilityModifier$public$scope$path$self: Seat<
 		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPublic$scope$path$self']>,
-		ReturnType<typeof F.buildVisibilityModifier>
+		ReturnType<typeof F.buildVisibilityModifier>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.VisibilityModifierPublic, 'visibilityModifierPublicScope'>
 	>;
 	readonly visibilityModifier$public$scope$path$super: Seat<
 		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPublic$scope$path$super']>,
-		ReturnType<typeof F.buildVisibilityModifier>
+		ReturnType<typeof F.buildVisibilityModifier>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.VisibilityModifierPublic, 'visibilityModifierPublicScope'>
 	>;
 	readonly visibilityModifier$public$scope$path$crate: Seat<
 		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPublic$scope$path$crate']>,
-		ReturnType<typeof F.buildVisibilityModifier>
+		ReturnType<typeof F.buildVisibilityModifier>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.VisibilityModifierPublic, 'visibilityModifierPublicScope'>
 	>;
 	readonly visibilityModifier$public$scope$path$identifier: Seat<
 		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPublic$scope$path$identifier']>,
-		ReturnType<typeof F.buildVisibilityModifier>
+		ReturnType<typeof F.buildVisibilityModifier>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.VisibilityModifierPublic, 'visibilityModifierPublicScope'>
 	>;
 	readonly visibilityModifier$public$scope$path$scopedIdentifier: Seat<
 		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPublic$scope$path$scopedIdentifier']>,
-		ReturnType<typeof F.buildVisibilityModifier>
+		ReturnType<typeof F.buildVisibilityModifier>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.VisibilityModifierPublic, 'visibilityModifierPublicScope'>
 	>;
 	readonly visibilityModifier: Builders['buildVisibilityModifier'] & {
 		readonly crate: Overlay.Routes<Builders>['visibilityModifier$crate'];

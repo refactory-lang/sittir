@@ -6873,7 +6873,7 @@ Whether a slot stores a list: a repeated slot whose encoding doesn't collapse th
 ### `packages/codegen/src/compiler/model/shared.ts::lexedContentSlot`
 
 ```text
-The sole required text slot of a lexed kind, or undefined. It is the slot a bare loose value stands for.
+The sole required text slot of a lexed kind, or undefined. A lone value stands for it where `bareTextSlot` says so.
 ```
 
 ### `packages/codegen/src/compiler/model/shared.ts::FactoryDispatchContext`
@@ -6883,6 +6883,10 @@ The context a factory dispatch runs in.
 ### `packages/codegen/src/compiler/model/shared.ts::FromDispatchContext`
 
 The context a from-dispatch runs in.
+
+### `packages/codegen/src/compiler/model/shared.ts::bareTextSlot`
+
+The slot of a lexed kind that a lone text fills: its content (`lexedContentSlot`), when every other part it needs has a declared preference. Python's long integer takes `'5'` and writes its preferred `L`. Java's suffixed float has none, since `f` and `d` are different types, so it takes its config only.
 
 ### `packages/codegen/src/compiler/model/shared.ts::OwnTextLeaf`
 
@@ -8138,6 +8142,10 @@ The chosen kind's own slot places the node again, so both steps are asked here: 
 
 A word that a kind's slot holds as fixed text has no node, only a kind id (C#'s `cdecl` in `unmanaged [Cdecl]`, java's `default` label). At a slot that holds one kind, the words that kind takes (`wordsTakenBy`) are listed too, less the words the slot holds itself. A slot of several kinds takes no such word, as its builder doesn't.
 
+### `packages/codegen/src/compiler/model/from.ts::takersAt`
+
+`nodePlacementsAt` by kind: for each kind of node the slot takes without holding it, the slot's own kind it is put into.
+
 ### `packages/codegen/src/compiler/model/from.ts::formsPlacing`
 
 The forms a slot holds a kind in (`ResolvedArms.forms`) that take a node of the given kind, or all of them where none does alone, as for a word. A slot that holds a list in two forms, one for names and one for numbers, puts each node into the form that takes it.
@@ -8926,6 +8934,14 @@ The two tables the run-time router consults after the text checks: `keywordBranc
 
 Derives `BareTextTables` once per node map. It reads each kind's bare-accept closure, so it runs after the surface pass has stamped every node. Two kinds that a keyword text would both build are an error (`keyword-text-ambiguous`): a bare keyword must name one branch.
 
+### `packages/codegen/src/compiler/model/bare-text.ts::TextTaker`
+
+Where a bare text goes that reads as the leaf kind `leaf`, when the slot doesn't hold that kind itself: `taker` is the kind of the slot it is put into. No `taker` means the text is refused, though another kind of the slot could hold it.
+
+### `packages/codegen/src/compiler/model/bare-text.ts::textTakersAt`
+
+Where a slot puts a text that reads as none of its own kinds, for each of the leaf kinds asked about. The generated slot functions, the bare routes and the types all read it, so they agree on every text. A leaf goes into the one branch that takes it alone, else into the declared default, else into the list. Only a name (the grammar's word) goes further, to wherever its node goes (`takersAt`): `else { a }` from the text `a` in go. A number, a constant or another literal that only its node could place there is refused, and so is one that would pass as a name, such as rust's `self`. A slot that holds the word itself has no takers. The list is the slot's own array form (`arrayKindAt`), so nothing asks separately whether it is the array form of some slot.
+
 ### `packages/codegen/src/compiler/model/bare-text.ts::SlotTextKinds`
 
 The kinds a bare text may build at a slot: the leaves it reaches and the transparent wrappers that take their leaves' text, each as the wrapper itself since that is the node the resolver builds (`leaves`), the keyword branches that claim their own text, and the string-capable compound that takes what no leaf does (`arm`). `leafArms` are the branch kinds that a text can reach as the leaf it reads as, when no leaf of the slot reads it. A slot that holds the grammar's word has none: a text there is one of the slot's own leaves or refused, so the type of what a built node reads stays that name.
@@ -8933,6 +8949,14 @@ The kinds a bare text may build at a slot: the leaves it reaches and the transpa
 ### `packages/codegen/src/compiler/model/bare-text.ts::slotTextKinds`
 
 Derives `SlotTextKinds` from the facts the bare routes read, and picks `arm` by the same rule (`textArmOf`), so the types say of a text what the resolver does with it. The routes answer for one given text; this answers for the slot, before any text is known. `textKinds` are the kinds that have a text check. A keyword branch whose text the slot reserves is left out, since the resolver refuses that text there.
+
+### `packages/codegen/src/compiler/model/bare-text.ts::TextRoute`
+
+Where a slot sends one given text: the kind that takes it, and whether the text goes on into that kind's own slot (`via`) or is what that kind, a leaf or a keyword branch of the slot, is built from.
+
+### `packages/codegen/src/compiler/model/bare-text.ts::textRoutesAt`
+
+The route of each given text at a slot, by the steps the generated resolver takes (`stampBareRoutes` lists them). A text no kind of the slot takes has no entry. The bare routes read it for member texts, and `reservedTextsOf` for reserved words, so both follow one rule.
 
 ### `packages/codegen/src/compiler/model/bare-text.ts::stampBareRoutes`
 

@@ -187,6 +187,10 @@ export function nodePlacementsAt(slot: AssembledNonterminal, nodeMap: NodeMap, e
 	return [...placed, ...[...further].filter((kind) => !known.has(kind)).map((kind) => ({ kind, taker: sole }))];
 }
 
+export function takersAt(slot: AssembledNonterminal, nodeMap: NodeMap): ReadonlyMap<string, string> {
+	return new Map(nodePlacementsAt(slot, nodeMap).map(({ kind, taker }) => [kind, taker]));
+}
+
 export function formsPlacing({ forms }: ResolvedArms, taker: string, kind: string, nodeMap: NodeMap): readonly string[] {
 	const held = forms.get(taker) ?? [taker];
 	const placing = held.length === 1 ? held : held.filter((form) => placesNode(form, kind, nodeMap, new Set()));
