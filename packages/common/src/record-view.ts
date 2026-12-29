@@ -52,20 +52,24 @@ export function freedRecord(at: number): string {
 	return `the node at ${at} was released: the chunk its record was in is freed`;
 }
 
-export function liveWords(holder: RecordPosition, length = 1): ChunkWords {
+function checkLive(holder: RecordPosition): boolean {
 	const records = recordsOf(holder.$tree);
 	const handle = holder as Partial<RecordHandle>;
 	const passed = handle.$cache;
-	if (passed !== undefined && passed[RELEASE_COUNT] === records.releaseCount) return standingWordsOf(records, holder.$at);
+	if (passed !== undefined && passed[RELEASE_COUNT] === records.releaseCount) return true;
 	refuseExpired(holder);
 	records.refuseReleasedRead(holder.$at, handle.$allocation ?? records.allocationOf(holder.$at));
-	const cache = handle.$cache;
-	if (cache !== undefined) cache[RELEASE_COUNT] = records.releaseCount;
-	return recordWordsOf(records).words(holder.$at, length);
+	if (passed !== undefined) passed[RELEASE_COUNT] = records.releaseCount;
+	return false;
+}
+
+export function liveWords(holder: RecordPosition, length = 1): ChunkWords {
+	const records = recordsOf(holder.$tree);
+	return checkLive(holder) ? standingWordsOf(records, holder.$at) : recordWordsOf(records).words(holder.$at, length);
 }
 
 export function cacheOf(node: RecordHandle): Record<number, unknown> {
-	liveWords(node);
+	checkLive(node);
 	return (node.$cache ??= { $link: null, [RELEASE_COUNT]: recordsOf(node.$tree).releaseCount });
 }
 
