@@ -40,6 +40,14 @@ The user decided this for every rule of the kind on 2026-12-25 ("Write it; 'runt
 
 **A key a kind doesn't have.** The loose builders' types refuse it at any depth, also in a value held in a variable. What is nested too deep for the types to open is refused as too deep, not let through. The strict builders' types refuse the key in an object written at the call. In a config held in a variable they let it through, and by default the key is dropped. `'runtime'` names it: `function_declaration: undeclared config key 'nme'`.
 
+**More arguments than a builder takes.** JavaScript ignores them, so rust's `build.parameters(...list)` with two parameters writes `(input: &str)` and loses the second, where `build.parameters(list)` keeps both. The types refuse such a call. By default nothing is checked. `'runtime'` refuses it and names the builder and how many arguments it takes (the user, 2026-12-28: "Refuse under 'runtime'"): `parameters: takes one argument, not 2`. *Not built.*
+
+- **A trailing `undefined` doesn't count** (the user, 2026-12-28): the arguments are counted up to the last one that isn't `undefined`. So `globalStatement.break(undefined)`, which the types accept, builds, and code that forwards an optional it didn't get keeps working.
+- **There is no exception for a builder of one value** (the user, 2026-12-28: "Refused under 'runtime', as the rule says"). `names.map(build.identifier)` is refused, because `map` passes the index and the array as well; the caller writes `names.map((n) => build.identifier(n))`. With the check off it works as before.
+- **A setter is a builder here:** `fn.$with.name(a, b)` keeps `a` and drops `b` by default, and is refused under `'runtime'`.
+- **The check stands in the builder,** as an optional call on the engine's handle that exists only under `'runtime'`: with the check off no argument is evaluated and nothing is called. It covers the default and the strict builders, the routes and forms, the portable builders, the setters of one value, and the builders a draft's callback gets. It doesn't cover the builders `hooks.namespaces` hands out, which run without an engine; `hooks` is for `createEngine` only.
+- **What it may cost with the check off** is one read of the handle in a builder that read none before. A paired run decides: no arena row may be decided slower. If one is, the count is kept per builder where the engine hands the builder out, and the builder itself stays as it is.
+
 **A node of another language, or of none.** The types refuse it: a node's `$type` is a member of its language's own enum, and a plain number is refused as well.
 
 ## 2. What a builder is given
