@@ -254,6 +254,23 @@ function admitterOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], table: 
 	};
 }
 
+function textAdmitterOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], table: StructureTable): EngineHandle['admitText'] {
+	if (mode !== 'runtime') return undefined;
+	return (kind, pattern, text) => {
+		const name = table[kind]?.kind ?? String(kind);
+		if (!pattern.test(text)) throw new TypeError(`${name}: ${JSON.stringify(text)} is not the text of a ${name}`);
+	};
+}
+
+function groupAdmitterOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], table: StructureTable): EngineHandle['admitGroup'] {
+	if (mode !== 'runtime') return undefined;
+	return (kind, parts, needed) => {
+		const given = Object.keys(parts).find((part) => parts[part] !== undefined);
+		const missing = needed.find((part) => parts[part] === undefined);
+		if (given !== undefined && missing !== undefined) throw new TypeError(`${table[kind]?.kind ?? String(kind)}: ${given} is given without ${missing}`);
+	};
+}
+
 function ownAdmitterOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], table: StructureTable, membership: NamedMembership): EngineHandle['admitOwn'] {
 	if (mode !== 'runtime') return undefined;
 	return (kind, input) => {
@@ -313,6 +330,8 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		verifyStored: storedVerifierOf(options?.verifyStructure, hooks.structure, named),
 		admit: admitterOf(options?.verifyStructure, hooks.structure, named),
 		admitOwn: ownAdmitterOf(options?.verifyStructure, hooks.structure, named),
+		admitText: textAdmitterOf(options?.verifyStructure, hooks.structure),
+		admitGroup: groupAdmitterOf(options?.verifyStructure, hooks.structure),
 		admitHoisted: hoistedAdmitterOf(options?.verifyStructure, hooks.structure, named)
 	};
 	const interceptors = options?.intercept ?? [];

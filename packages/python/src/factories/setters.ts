@@ -3162,7 +3162,15 @@ function withExecStatement(node: object, setter: string, args: readonly unknown[
 			);
 		case 'globals':
 			return applySetter(args, (value?: Admit<NonNullable<T.ExecStatement.Config>['globals']>) =>
-				rebuilt(node, handle, () => buildExecStatement$set(node, 'globals', { globals: value }))
+				rebuilt(node, handle, () =>
+					value === undefined
+						? buildExecStatement$patch(node, {
+								...(builtInputs(node).config as T.ExecStatement.Config),
+								globals: undefined,
+								locals: undefined
+							})
+						: buildExecStatement$set(node, 'globals', { globals: value })
+				)
 			);
 		case 'locals':
 			return applySetter(args, (value?: Admit<NonNullable<T.ExecStatement.Config>['locals']>) =>

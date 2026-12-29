@@ -217,10 +217,8 @@ function _lexed_integer_decimal_imaginary(text: string, options?: object): any {
 		: F.buildIntegerDecimalImaginary(groups.content as never, { marker: groups.marker, ...options } as never);
 }
 
-const _pattern_float_point =
-	/^(?<integer>[0-9](?:_?[0-9])*_?)\.(?<fraction>[0-9](?:_?[0-9])*_?)?(?:(?<marker>e|E)?(?<exponent_sign>-|\+)?(?<exponent>[0-9](?:_?[0-9])*_?)?)?(?<imaginary>j|J)?$/su;
 function _lexed_float_point(text: string, options?: object): any {
-	const groups = _pattern_float_point.exec(text)?.groups;
+	const groups = F._leafRe_buildFloatPoint.exec(text)?.groups;
 	return groups === undefined
 		? undefined
 		: F.buildFloatPoint(
@@ -235,10 +233,8 @@ function _lexed_float_point(text: string, options?: object): any {
 			);
 }
 
-const _pattern_float_leading_point =
-	/^(?<integer>[0-9](?:_?[0-9])*_?)?\.(?<fraction>[0-9](?:_?[0-9])*_?)(?:(?<marker>e|E)?(?<exponent_sign>-|\+)?(?<exponent>[0-9](?:_?[0-9])*_?)?)?(?<imaginary>j|J)?$/su;
 function _lexed_float_leading_point(text: string, options?: object): any {
-	const groups = _pattern_float_leading_point.exec(text)?.groups;
+	const groups = F._leafRe_buildFloatLeadingPoint.exec(text)?.groups;
 	return groups === undefined
 		? undefined
 		: F.buildFloatLeadingPoint(
