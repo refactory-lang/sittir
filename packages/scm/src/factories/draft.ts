@@ -4,7 +4,7 @@ import type * as T from '../types-internal.js';
 import { TSKindId } from '../kinds.js';
 import type { Admit, LeafLiteral, NonEmptyArgs } from '@sittir/types';
 import type { EngineHandle, ListViewWrapper } from '@sittir/common/utils';
-import { restItems, isNodeValue } from '@sittir/common/utils';
+import { currentHandle, restItems, isNodeValue } from '@sittir/common/utils';
 import { stageLeaf, stageNode } from '@sittir/common/utils';
 import * as D from './data.js';
 import * as R from './raw.js';
@@ -16,17 +16,20 @@ export function buildProgram(...args: unknown[]): T.Program.Bound {
 }
 
 export function buildEscapeSequence(input: string, affix: boolean = true): T.EscapeSequence.Bound {
+	currentHandle()?.admitArguments?.(TSKindId.EscapeSequence, arguments.length, 2);
 	const { _content } = D.buildEscapeSequence$data(input, affix);
 	return stageNode(TSKindId.EscapeSequence as const, { _content }) as unknown as T.EscapeSequence.Bound;
 }
 
 export function buildIdentifier(text: string): LeafLiteral<T.Identifier.Bound['$type']> {
+	currentHandle()?.admitArguments?.(TSKindId.Identifier, arguments.length, 1);
 	return stageLeaf(TSKindId.Identifier as const, D.buildIdentifier$text(text)) as unknown as LeafLiteral<
 		T.Identifier.Bound['$type']
 	>;
 }
 
 export function buildImmediateIdentifier(text: string): LeafLiteral<T.ImmediateIdentifier.Bound['$type']> {
+	currentHandle()?.admitArguments?.(TSKindId.ImmediateIdentifier, arguments.length, 1);
 	return stageLeaf(
 		TSKindId.ImmediateIdentifier as const,
 		D.buildImmediateIdentifier$text(text)
@@ -34,6 +37,7 @@ export function buildImmediateIdentifier(text: string): LeafLiteral<T.ImmediateI
 }
 
 export function buildCapture(value: Admit<T.ImmediateIdentifier>): T.Capture.Bound {
+	currentHandle()?.admitArguments?.(TSKindId.Capture, arguments.length, 1);
 	const { _name } = D.buildCapture$data(value);
 	return stageNode(TSKindId.Capture as const, { _name }) as unknown as T.Capture.Bound;
 }
@@ -113,6 +117,7 @@ export function buildStringContent(...args: unknown[]): T.StringContent.Bound {
 }
 
 export function buildStringContentText(text: string): LeafLiteral<T.StringContentText.Bound['$type']> {
+	currentHandle()?.admitArguments?.(TSKindId.StringContentText, arguments.length, 1);
 	return stageLeaf(TSKindId.StringContentText as const, D.buildStringContentText$text(text)) as unknown as LeafLiteral<
 		T.StringContentText.Bound['$type']
 	>;
@@ -127,41 +132,49 @@ export function buildParameters(...args: unknown[]): T.Parameters.Bound {
 }
 
 export function buildComment(input: string, affix: boolean = true): T.Comment.Bound {
+	currentHandle()?.admitArguments?.(TSKindId.Comment, arguments.length, 2);
 	const { _content } = D.buildComment$data(input, affix);
 	return stageNode(TSKindId.Comment as const, { _content }) as unknown as T.Comment.Bound;
 }
 
 export function buildList(config: T.List.Config): T.List.Bound {
+	currentHandle()?.admitArguments?.(TSKindId.List, arguments.length, 1);
 	const { _definitions, _elements } = D.buildList$data(config);
 	return stageNode(TSKindId.List as const, { _definitions, _elements }) as unknown as T.List.Bound;
 }
 
 export function buildGrouping(config: T.Grouping.Config): T.Grouping.Bound {
+	currentHandle()?.admitArguments?.(TSKindId.Grouping, arguments.length, 1);
 	const { _grouping_group, _elements } = D.buildGrouping$data(config);
 	return stageNode(TSKindId.Grouping as const, { _grouping_group, _elements }) as unknown as T.Grouping.Bound;
 }
 
 export function buildMissingNode(config: Partial<T.MissingNode.Config> = {}): T.MissingNode.Bound {
+	currentHandle()?.admitArguments?.(TSKindId.MissingNode, arguments.length, 1);
 	const { _name, _elements } = D.buildMissingNode$data(config);
 	return stageNode(TSKindId.MissingNode as const, { _name, _elements }) as unknown as T.MissingNode.Bound;
 }
 
 export function buildAnonymousNode(config: T.AnonymousNode.Config): T.AnonymousNode.Bound {
+	currentHandle()?.admitArguments?.(TSKindId.AnonymousNode, arguments.length, 1);
 	const { _name, _elements } = D.buildAnonymousNode$data(config);
 	return stageNode(TSKindId.AnonymousNode as const, { _name, _elements }) as unknown as T.AnonymousNode.Bound;
 }
 
 export function buildFieldDefinition(config: T.FieldDefinition.Config): T.FieldDefinition.Bound {
+	currentHandle()?.admitArguments?.(TSKindId.FieldDefinition, arguments.length, 1);
 	const { _name, _definition } = D.buildFieldDefinition$data(config);
 	return stageNode(TSKindId.FieldDefinition as const, { _name, _definition }) as unknown as T.FieldDefinition.Bound;
 }
 
 export function buildNegatedField(value: Admit<T.Identifier>): T.NegatedField.Bound {
+	currentHandle()?.admitArguments?.(TSKindId.NegatedField, arguments.length, 1);
 	const { _identifier } = D.buildNegatedField$data(value);
 	return stageNode(TSKindId.NegatedField as const, { _identifier }) as unknown as T.NegatedField.Bound;
 }
 
 export function buildPredicate(config: T.Predicate.Config): T.Predicate.Bound {
+	currentHandle()?.admitArguments?.(TSKindId.Predicate, arguments.length, 1);
 	const { _prefix, _name, _type, _parameters } = D.buildPredicate$data(config, buildParameters);
 	return stageNode(TSKindId.Predicate as const, { _prefix, _name, _type, _parameters }) as unknown as T.Predicate.Bound;
 }
@@ -169,6 +182,7 @@ export function buildPredicate(config: T.Predicate.Config): T.Predicate.Bound {
 export function buildListElementQuantifier(
 	value: Admit<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>
 ): T.ListElementQuantifier.Bound {
+	currentHandle()?.admitArguments?.(TSKindId.ListElementQuantifier, arguments.length, 1);
 	const { _quantifier } = D.buildListElementQuantifier$data(value);
 	return stageNode(TSKindId.ListElementQuantifier as const, {
 		_quantifier
@@ -176,11 +190,13 @@ export function buildListElementQuantifier(
 }
 
 export function buildGroupExpressionArm(config: T.GroupExpressionArm.Config): T.GroupExpressionArm.Bound {
+	currentHandle()?.admitArguments?.(TSKindId.GroupExpressionArm, arguments.length, 1);
 	const { _left, _right } = D.buildGroupExpressionArm$data(config);
 	return stageNode(TSKindId.GroupExpressionArm as const, { _left, _right }) as unknown as T.GroupExpressionArm.Bound;
 }
 
 export function buildNamedNodeExpressionArm(config: T.NamedNodeExpressionArm.Config): T.NamedNodeExpressionArm.Bound {
+	currentHandle()?.admitArguments?.(TSKindId.NamedNodeExpressionArm, arguments.length, 1);
 	const { _left, _right } = D.buildNamedNodeExpressionArm$data(config);
 	return stageNode(TSKindId.NamedNodeExpressionArm as const, {
 		_left,
@@ -189,6 +205,7 @@ export function buildNamedNodeExpressionArm(config: T.NamedNodeExpressionArm.Con
 }
 
 export function buildGroupingGroup(config: T.GroupingGroup.Config): T.GroupingGroup.Bound {
+	currentHandle()?.admitArguments?.(TSKindId.GroupingGroup, arguments.length, 1);
 	const { _group_expression, _anchor } = D.buildGroupingGroup$data(config);
 	return stageNode(TSKindId.GroupingGroup as const, { _group_expression, _anchor }) as unknown as T.GroupingGroup.Bound;
 }
@@ -196,6 +213,7 @@ export function buildGroupingGroup(config: T.GroupingGroup.Config): T.GroupingGr
 export const buildAnchor: TSKindId.Anchor = TSKindId.Anchor;
 
 export function buildNamedNodePlain(config: T.NamedNodePlain.Config): T.NamedNodePlain.Bound {
+	currentHandle()?.admitArguments?.(TSKindId.NamedNodePlain, arguments.length, 1);
 	const { _name, _named_node_group, _elements } = D.buildNamedNodePlain$data(config);
 	return stageNode(TSKindId.NamedNodePlain as const, {
 		_name,
@@ -205,6 +223,7 @@ export function buildNamedNodePlain(config: T.NamedNodePlain.Config): T.NamedNod
 }
 
 export function buildNamedNodeSupertyped(config: T.NamedNodeSupertyped.Config): T.NamedNodeSupertyped.Bound {
+	currentHandle()?.admitArguments?.(TSKindId.NamedNodeSupertyped, arguments.length, 1);
 	const { _supertype, _name, _named_node_group, _elements } = D.buildNamedNodeSupertyped$data(config);
 	return stageNode(TSKindId.NamedNodeSupertyped as const, {
 		_supertype,
@@ -215,6 +234,7 @@ export function buildNamedNodeSupertyped(config: T.NamedNodeSupertyped.Config): 
 }
 
 export function buildNamedNodeGroupChildren(config: T.NamedNodeGroupChildren.Config): T.NamedNodeGroupChildren.Bound {
+	currentHandle()?.admitArguments?.(TSKindId.NamedNodeGroupChildren, arguments.length, 1);
 	const { _anchor, _named_node_expressions } = D.buildNamedNodeGroupChildren$data(config);
 	return stageNode(TSKindId.NamedNodeGroupChildren as const, {
 		_anchor,
@@ -225,6 +245,7 @@ export function buildNamedNodeGroupChildren(config: T.NamedNodeGroupChildren.Con
 export function buildNamedNodeGroupAnchoredLast(
 	config: T.NamedNodeGroupAnchoredLast.Config
 ): T.NamedNodeGroupAnchoredLast.Bound {
+	currentHandle()?.admitArguments?.(TSKindId.NamedNodeGroupAnchoredLast, arguments.length, 1);
 	const { _anchor, _named_node_expressions, _last } = D.buildNamedNodeGroupAnchoredLast$data(config);
 	return stageNode(TSKindId.NamedNodeGroupAnchoredLast as const, {
 		_anchor,

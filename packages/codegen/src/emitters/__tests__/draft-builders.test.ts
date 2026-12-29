@@ -37,8 +37,8 @@ describe('the draft builders', () => {
 		expect(drafts).not.toMatch(/\bleafLiteral\b/);
 	});
 
-	it('read no handle, check no admission and attach no member', () => {
-		expect(drafts).not.toMatch(/currentHandle|admitChildren|\.admit\?|\$with|\$engine|\$render|\[HANDLE\]/);
+	it('read no handle but to count their arguments, check no admission and attach no member', () => {
+		expect(drafts).not.toMatch(/currentHandle\(\)(?!\?\.admitArguments\?\.\()|admitChildren|\.admit\?|\$with|\$engine|\$render|\[HANDLE\]/);
 	});
 
 	it('are one for each ordinary builder, with the same constants', () => {

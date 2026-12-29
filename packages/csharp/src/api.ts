@@ -33,6 +33,10 @@ export interface CsharpAPI extends LanguageAPI {
 	readonly empty: CsharpTypeMap['empty'];
 }
 
+/**
+ * The hooks `createEngine` loads this language by. A builder taken from `namespaces` directly runs outside an engine,
+ * so nothing it is given is checked at run time.
+ */
 export const hooks: LanguageHooks<CsharpAPI> = Object.freeze<LanguageHooks<CsharpAPI>>({
 	name: 'csharp',
 	renderModuleHash: RENDER_MODULE_HASH,

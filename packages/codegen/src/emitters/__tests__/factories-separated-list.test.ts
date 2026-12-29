@@ -128,7 +128,7 @@ describe('factories emitter — separatedList', () => {
 		expect(emitted).toContain('const _delimiter = options.delimiter;');
 		expect(emitted).toContain('const _separator = options.separator;');
 		expect(emitted).not.toContain('options.separator ??');
-		expect(emitted).toMatch(/case "separator":\s+return applySetter\(args, \(v: TSKindId\.Comma \| TSKindId\.Semi\) =>/);
+		expect(emitted).toMatch(/case "separator":\s+handle\?\.admitArguments\?\.\("\w+", args\.length, 1, "separator"\);\s+return applySetter\(args, \(v: TSKindId\.Comma \| TSKindId\.Semi\) =>/);
 		expect(emitted).not.toContain('Record<string, number>');
 	});
 

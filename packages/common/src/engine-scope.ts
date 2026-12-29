@@ -38,6 +38,8 @@ export interface EngineHandle {
 	readonly settle: <T>(node: T) => T;
 	readonly admit?: (kindId: unknown, args: readonly unknown[], declared?: readonly string[], keysOnly?: boolean) => void;
 	readonly admitText?: (kind: number, pattern: RegExp, text: string) => void;
+	/** Checks that a builder of `kind`, or its `$with` setter `setter`, was given no more arguments than it takes, for an engine verifying structure at run time. */
+	readonly admitArguments?: (kind: number | string, given: number, takes: number, setter?: string) => void;
 	readonly admitGroup?: (kind: number, parts: Readonly<Record<string, unknown>>, needed: readonly string[]) => void;
 	/** Checks that a node a loose builder of `kind` is given is one of that kind, for an engine verifying structure at run time. */
 	readonly admitOwn?: (kind: number, input: unknown) => void;

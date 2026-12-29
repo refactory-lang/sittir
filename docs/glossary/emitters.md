@@ -799,7 +799,7 @@ The structure row a kind's own builder and coercer are held to: a separated list
 
 ### `packages/codegen/src/emitters/factories.ts::admitStatement`
 
-The generated line that hands a call's input to the current engine handle: `currentHandle()?.admit?.(<the kind's id>, <args>);`, which evaluates no argument when the engine has no `admit`, or nothing when the kind's row has neither `config` nor `lists`. The raw builder emits it first, over `[config]` for a config-first kind and over its rest arguments (`children`, or `args` after a leading options argument) for a spread kind; a separated list's builder over `elements`. The loose coercer of the same kind emits it over `[input]` or its rest `input`, for the keys alone (`keysOnly`): its values are not placed yet, so a node that belongs one level down would be refused, and the strict builder it ends in checks the placed values anyway. A coercer that also reads its kind's own text emits it over `[_cfg]`, after the text became the config or was built from. A `nullary` kind's strict builder takes no argument and emits none. A single-slot kind that unwraps its config (`direct` and `forwarded` shapes) emits it too, guarded by `isWrapperConfig`, so the row's `config` (its slot keys) bounds a config written under a parent's slot before the slot is read; its raw builder takes a value, not a config, and emits none. Each of these functions knows its own kind and exactly what it reads, which a proxy over the builder table does not: a form or variant builder returns the same kind but takes keys of its own, and would be refused against the kind's row. A variant builder builds through the kind's own raw builder, so what it passes on is checked there, against the kind's config. A refine form is the exception: it writes a node of the parent kind with its own narrowed config, so it emits its own call over `[config]`, with `declared` set to the slots it does not narrow, since the parent's row would refuse its valid keys (`emitRefineFormFactory`).
+The generated line that hands a call's input to the current engine handle: `currentHandle()?.admit?.(<the kind's id>, <args>);`, or `handle?.admit?.(…)` where the caller has already read the handle (its `handle` argument), which evaluates no argument when the engine has no `admit`, or nothing when the kind's row has neither `config` nor `lists`. The raw builder emits it first, over `[config]` for a config-first kind and over its rest arguments (`children`, or `args` after a leading options argument) for a spread kind; a separated list's builder over `elements`. The loose coercer of the same kind emits it over `[input]` or its rest `input`, for the keys alone (`keysOnly`): its values are not placed yet, so a node that belongs one level down would be refused, and the strict builder it ends in checks the placed values anyway. A coercer that also reads its kind's own text emits it over `[_cfg]`, after the text became the config or was built from. A `nullary` kind's strict builder takes no argument and emits none. A single-slot kind that unwraps its config (`direct` and `forwarded` shapes) emits it too, guarded by `isWrapperConfig`, so the row's `config` (its slot keys) bounds a config written under a parent's slot before the slot is read; its raw builder takes a value, not a config, and emits none. Each of these functions knows its own kind and exactly what it reads, which a proxy over the builder table does not: a form or variant builder returns the same kind but takes keys of its own, and would be refused against the kind's row. A variant builder builds through the kind's own raw builder, so what it passes on is checked there, against the kind's config. A refine form is the exception: it writes a node of the parent kind with its own narrowed config, so it emits its own call over `[config]`, with `declared` set to the slots it does not narrow, since the parent's row would refuse its valid keys (`emitRefineFormFactory`).
 
 ### `packages/codegen/src/emitters/factories.ts::listStructureRow`
 
@@ -11049,6 +11049,10 @@ Whether a type text has ` | ` outside every bracket pair, the test `parenthesize
 
 Prints the coercer of a kind whose single value may be left out: declared by an `OptionalConfigSeat` over `input` (`seatFunction`), with a plain `input?: <input>` implementation running `body`. `emitSingularChildrenFrom` uses it for both its forms.
 
+### `packages/codegen/src/emitters/from.ts::admittingArguments`
+
+The coercer `declaration` with its argument-count check first, unchanged when its implementation takes any number. A body that reads the engine's handle reads it once: the check declares `handle` and every `currentHandle()?.` in the body becomes `handle?.`. `kind` names the builder in a refusal. A coercer needs its own check because it passes a fixed number of arguments on to the builder, so extra ones would be dropped before the builder could count them.
+
 ### `packages/codegen/src/emitters/factories.ts::listOptionDefaults`
 
 The options a separated list's factory takes, each with the expression a list owner's getter falls back to when the list does not hold it: `undefined` for the delimiter, which a list built without one leaves unset (its default is the options table's, applied at render), and the separator's declared arm (`undefined` when there is none). It reads the same option flags as the options type, so a list owner's getters report what the list holds.
@@ -11434,7 +11438,7 @@ Emits one `_delimited_<factory>` constant per delimited kind into the raw module
 
 ### `packages/codegen/src/emitters/factories.ts::builderHandleLines`
 
-The lines every builder opens its node with: the engine handle in scope (`currentHandle`), then, for a builder with slots, its children's admission (`admitChildren`) under that handle, by each slot's config key and storage variable (`AdmittedSlot`). A builder outside any engine admits without a check, having no language to compare. The field-carrying, refine-form, separated-list and text builders all take their handle here.
+A builder's children's admission (`admitChildren`) under the engine handle in scope, by each slot's config key and storage variable (`AdmittedSlot`); nothing for a builder with no slots. The caller declares `handle` (`HANDLE_LINE`): a field-carrying or text builder once at its top, where the argument count and the admit line read it too, and a separated list beside these lines. A builder outside any engine admits without a check, having no language to compare. 
 
 ### `packages/codegen/src/emitters/factories.ts::refusingWhole`
 
@@ -13315,6 +13319,26 @@ The return type of a fold's builder that forwards its arguments to the builder o
 
 What a sub-builder of a fold returns: the fold's node with the slots it fills (`known`) read as what it puts there. `foldBuiltType` reads a slot missing from its input as absent, and a sub-builder's caller may still fill the others, so each of those is stated as `{} | undefined`, which reads as the slot does. `undefined` when the sub-builder fills no slot whose type is known, and it then returns what its parent returns.
 
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::RouteParent`
+
+What a route needs of the kind it builds: the kind's name, for a refusal, and whether its builder has an options place.
+
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::routeParentOf`
+
+`parent` as a `RouteParent`. Only a builder that takes exactly one argument has no options place; one that takes any number keeps it.
+
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::countLine`
+
+The line of a route function that refuses more arguments than the route takes: `required` places of its own, plus the parent's options place.
+
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::countedRoute`
+
+A route with fixed places, written as a function expression rather than an arrow so that it has `arguments`, with the count line first.
+
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::forwardCall`
+
+A call of the route's parent that passes `options` only when it was given. A parent that takes no options counts what it is given, so an absent `options` must not reach it as `undefined`.
+
 ### `packages/codegen/src/emitters/factories.ts::foldPlacementsOf`
 
 A slot's `folds` entries in the structure table: for each fold the slot holds narrowed (`foldsHeldBy`), the slot's storage key and label before the fold's kind id and the names of the grammar kinds under it the slot holds. The entry is keyed by storage because `common/src/verify-structure.ts::checkRow` reads it off the stored values, of an object node and of a record about to be written alike. The reads each grammar kind narrows live once on the fold's own row (`foldNarrowingRows`), so a fold reached through a supertype that many slots hold costs each of them one short entry.
@@ -13377,7 +13401,7 @@ Whether the grammar's word builder carries the reserved-word guard: its stamped 
 
 ### `packages/codegen/src/emitters/factories.ts::textFactoryFunction`
 
-The lines of one text-leaf builder: its signature under the given name, and the return of the kind's leaf literal over the text its text function returns (`DataConstructors.text`). A guarded word kind's unguarded builder is the same function under `unguardedFactoryName` with the shape guards only. A word kind's builders take `WORD_TEXT_PARAMS`, so they return the literal text in their type.
+The lines of one text-leaf builder: its signature under the given name, its argument-count check (a text builder takes its one `text`), and the return of the kind's leaf literal over the text its text function returns (`DataConstructors.text`). An ordinary builder reads the engine's handle once, for the check and the literal; a draft builder has no literal and reads it for the check alone. A guarded word kind's unguarded builder is the same function under `unguardedFactoryName` with the shape guards only. A word kind's builders take `WORD_TEXT_PARAMS`, so they return the literal text in their type.
 
 ### `packages/codegen/src/emitters/factories.ts::refusedWordsAt`
 
@@ -13568,6 +13592,10 @@ One kind id shown as a leaf. `interior` says that the kind stands only inside a 
 ### `packages/codegen/src/emitters/node-members.ts::groupSeatMemberLines`
 
 A kind's group seat readers, one function per seat key, written beside the kind's view: the seat's group as its stored slot reads it (`objectSlot`), then the key's field of that group (`groupField`).
+
+### `packages/codegen/src/emitters/node-members.ts::takesOneValue`
+
+Whether a `$with` setter takes exactly one value, so that a second argument is refused: it is not a rest setter, and not a hoisted slot that holds many values or a list.
 
 ### `packages/codegen/src/emitters/node-model.ts::emitNodeModel`
 
@@ -13793,6 +13821,14 @@ Every value expression an item holds, shared by the import scan and the pinned r
 
 A helper signature as the item model's signature, which `type-items.ts` prints and the pinned renderer builds. A refusal is intersected with its parameter's type and a rest tuple becomes labelled tuple members. A parameter with a default throws: an item signature has no place for one.
 
+### `packages/codegen/src/emitters/shared.ts::arityOf`
+
+The most arguments any of `signatures` takes, or `undefined` when one of them has a rest parameter. It reads the parameters as declared, before a refusal wraps them in a rest tuple.
+
+### `packages/codegen/src/emitters/shared.ts::argumentsStatement`
+
+The generated line that hands the engine the number of arguments a builder was given. `handle` is the expression for the engine's handle, `given` is `arguments.length` or a rest array's length, and `setter` names a `$with` setter. With the check off the hook is absent, so the optional call evaluates none of its arguments.
+
 ### `packages/codegen/src/emitters/type-items.ts::printSignatureLine`
 
 One function signature as text, under the head the caller gives (`export function name`, `function name`): the type parameter list, the parameter list and the return type. The one place that lays a signature line out, for item functions and for the signatures a text module still writes.
@@ -13956,6 +13992,10 @@ The value a kind-enum slot takes for a bare text with no value in hand: the gene
 ### `packages/codegen/src/emitters/factories.ts::groupStatement`
 
 The lines of a builder's shared data function that check the parts of the kind's optional group under `verifyStructure: 'runtime'`. A lexed kind has its text made of the stored parts matched against its whole-token pattern (`admitText`), and before that an option that spells the group is refused where the group is absent (`admitGroup`). A kind with no pattern has only the second check, over the group's slots. Each is an optional call on the handle, so with the check off no argument is evaluated. The lines sit in the data function because both storages' builders, the setters that rebuild and the draft builders all run it.
+
+### `packages/codegen/src/emitters/factories.ts::builderArityOf`
+
+How many arguments the public builder of `node` takes, or `undefined` when it takes any number (items, leading options) or the kind is not a compound with a builder of its own. A builder that forwards to another takes the most any of its declared signatures takes, and an affixed text builder takes its input and the affix flag. The builder emitter writes this count into the builder's check, and the route emitter reads it to know whether a parent has an options place, so the two cannot disagree.
 
 ### `packages/codegen/src/emitters/pinned/tests.ts::emitNodeTests`
 

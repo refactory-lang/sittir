@@ -32,6 +32,10 @@ export interface ScmAPI extends LanguageAPI {
 	readonly empty: ScmTypeMap['empty'];
 }
 
+/**
+ * The hooks `createEngine` loads this language by. A builder taken from `namespaces` directly runs outside an engine,
+ * so nothing it is given is checked at run time.
+ */
 export const hooks: LanguageHooks<ScmAPI> = Object.freeze<LanguageHooks<ScmAPI>>({
 	name: 'scm',
 	renderModuleHash: RENDER_MODULE_HASH,
