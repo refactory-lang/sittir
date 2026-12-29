@@ -121,7 +121,7 @@ A condition is recorded: the function gets a stand-in for the node, calls its te
 
 ### The name of an item
 
-**Planned.** `isNamed` tests the written name of a slot item. It is separate from `eq` and `match`, which test the text of the entire item.
+**Planned.** *The spelling `isNamed` is a proposal; the user ruled that this condition has a name of its own (2026-12-29) and hasn't chosen it.* `isNamed` tests the written name of a slot item. It is separate from `eq` and `match`, which test the text of the entire item.
 
 | test | holds when |
 | --- | --- |
