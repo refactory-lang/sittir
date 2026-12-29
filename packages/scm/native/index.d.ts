@@ -337,7 +337,8 @@ export declare function descendants(from: string, kinds: Array<import('../src/ty
  * detaches every buffer over them (`arenaWords`, `arenaBytes`),
  * so a record they hold no longer renders as a trivia entry. The
  * trees it parsed stay in the addon's table, since they belong to
- * whoever still names them.
+ * whoever still names them. No call enters the engine again, and
+ * disposing it again does nothing.
  */
 export declare function dispose(engine: object): void
 

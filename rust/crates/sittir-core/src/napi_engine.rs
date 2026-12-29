@@ -288,6 +288,14 @@ macro_rules! napi_engine {
                 self.hold.enter(call).map_err(|refused| ::napi::Error::from_reason(refused.to_string()))
             }
 
+            /// The engine that built what the call `call` renders, entered
+            /// beside `first`, the engine it renders through
+            /// (`EngineHold::enter_beside`). One disposed is refused as its
+            /// arena released.
+            fn beside<'a>(&'a self, first: &'a $crate::engine_hold::Entered<'a, $crate::engine::Engine<$grammar>>, call: &'static str) -> ::napi::Result<$crate::engine_hold::Beside<'a, $crate::engine::Engine<$grammar>>> {
+                self.hold.enter_beside(first, call).map_err($crate::napi_engine::owner_refused)
+            }
+
             /// Lay the style `source` shows over the defaults when `options`
             /// asks a parse to adopt it, under the options `engine`, this
             /// handle's, was created with; the root of `source` is of `root`.
@@ -403,10 +411,18 @@ macro_rules! napi_engine {
         /// detaches every buffer over them (`arenaWords`, `arenaBytes`),
         /// so a record they hold no longer renders as a trivia entry. The
         /// trees it parsed stay in the addon's table, since they belong to
-        /// whoever still names them.
+        /// whoever still names them. No call enters the engine again, and
+        /// disposing it again does nothing.
         #[::napi_derive::napi]
         pub fn dispose(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env) -> ::napi::Result<()> {
-            $crate::napi_engine::arena_release(&env, engine.enter("dispose")?.arena_mut())
+            let mut entered = match engine.hold.enter("dispose") {
+                Ok(entered) => entered,
+                Err($crate::engine_hold::Refused::Disposed { .. }) => return Ok(()),
+                Err(refused) => return Err(::napi::Error::from_reason(refused.to_string())),
+            };
+            $crate::napi_engine::arena_release(&env, entered.arena_mut())?;
+            entered.dispose();
+            Ok(())
         }
 
         /// The node at `index` of tree `treeId` read into its native node,
@@ -953,7 +969,7 @@ macro_rules! napi_engine {
             #[::napi_derive::napi(ts_args_type = "engine: object, owner: object, address: number, leading: boolean, trailing: boolean, options: object | undefined | null, read: readonly [number, number] | undefined", ts_return_type = "string")]
             pub fn arena_render(engine: &::napi::bindgen_prelude::External<EngineHandle>, owner: &::napi::bindgen_prelude::External<EngineHandle>, address: f64, leading: bool, trailing: bool, options: Option<$options>, read: $crate::napi_engine::RouteRead) -> ::napi::Result<$crate::boundary::RenderedText> {
                 let engine = engine.enter("arenaRender")?;
-                let owner = owner.hold.enter_beside(&engine, "arenaRender").map_err(|refused| ::napi::Error::from_reason(refused.to_string()))?;
+                let owner = owner.beside(&engine, "arenaRender")?;
                 let at = $crate::arena::Address($crate::napi_engine::checked_whole(address, "address")?);
                 let changed = $crate::slot::ChangedEdges { leading, trailing };
                 let chunks = owner.built();
@@ -1208,7 +1224,7 @@ macro_rules! napi_engine {
                 options: Option<$options>,
             ) -> ::napi::Result<$crate::boundary::RenderedText> {
                 let engine = engine.enter("renderBuiltLeaf")?;
-                let owner = owner.hold.enter_beside(&engine, "renderBuiltLeaf").map_err(|refused| ::napi::Error::from_reason(refused.to_string()))?;
+                let owner = owner.beside(&engine, "renderBuiltLeaf")?;
                 let kind = $crate::types::KindId(u16::try_from(kind).map_err(|_| ::napi::Error::from_reason(format!("kind {kind} is wider than a kind")))?);
                 let table = render_options(&engine, options)?;
                 let sides = sides.into_iter().flatten().map(|(side, cells)| Ok(($crate::napi_engine::trivia_side_from_wire(&side)?, cells))).collect::<::napi::Result<Vec<_>>>()?;
@@ -2173,6 +2189,17 @@ pub fn arena_copy(env: &napi::Env, arena: &mut crate::engine::BuiltArena, mut ba
         settle(env, arena)?;
     }
     copied.map_err(|e| napi::Error::from_reason(e.to_string()))
+}
+
+/// What a call answers when the engine that built what it renders refused
+/// it: one disposed, as its arena released.
+#[must_use]
+pub fn owner_refused(refused: crate::engine_hold::Refused) -> napi::Error {
+    #[cfg(feature = "arena")]
+    if matches!(refused, crate::engine_hold::Refused::Disposed { .. }) {
+        return napi::Error::from_reason(crate::arena::ARENA_RELEASED.to_string());
+    }
+    napi::Error::from_reason(refused.to_string())
 }
 
 /// Detaches every buffer over `arena`, then frees its
