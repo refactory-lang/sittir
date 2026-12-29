@@ -21,7 +21,7 @@ pub struct RenderContext<'a> {
     pub(crate) root_facet: Option<&'a str>,
     /// Where the render leaves the bytes it copied from a source as they
     /// are (`SpacingWriter::take_copies`), for a render that asks for them.
-    pub copies: Option<&'a std::cell::Cell<Option<Vec<crate::spacing::Copied>>>>,
+    pub copies: Option<&'a std::cell::Cell<Option<crate::spacing::Placed>>>,
 }
 
 impl<'a> RenderContext<'a> {
@@ -41,7 +41,7 @@ impl<'a> RenderContext<'a> {
     /// The same context, whose render leaves in `copies` the bytes it
     /// copied from a source as they are.
     #[must_use]
-    pub fn with_copies(mut self, copies: &'a std::cell::Cell<Option<Vec<crate::spacing::Copied>>>) -> Self {
+    pub fn with_copies(mut self, copies: &'a std::cell::Cell<Option<crate::spacing::Placed>>) -> Self {
         self.copies = Some(copies);
         self
     }

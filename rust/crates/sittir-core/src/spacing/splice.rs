@@ -1067,6 +1067,7 @@ pub(super) fn adds_to_line(rows: &ReplacedRows, source: &[u8], span: Span) -> bo
 /// its leaf edges. The rest goes to the writer.
 impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
     fn splice(&mut self, base: BaseSlice<'_>, body: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
+        self.w.item_spliced();
         let mut adds_lines = false;
         if let Phase::Fill { part: ReplacedPart::Node, reached: false, breaks: on_own_line, .. } = self.phase {
             if !base.rows.whole && self.value.as_ref().is_some_and(|value| value.joins) {
@@ -1088,29 +1089,10 @@ impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
     }
 
     fn splice_slot(&mut self, base: BaseSlice<'_>, slot: &str, item: ItemIndex, body: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
-        if let Some(asked) = &mut self.asked {
-            *asked |= self.levels.depth() > 0 && adds_items(base.rows, |of| of == slot);
-            return Ok(());
-        }
-        if self.value.is_some() || !(self.drops() || self.added.is_some() || (self.is_past() && self.run.is_some())) {
-            return body(self);
-        }
-        let next = ItemIndex(item.0 + 1);
-        self.parted = None;
-        self.enter_item(base.rows, slot, item);
-        let came = if let Some(added) = self.added {
-            body(self)?;
-            if added == Added::With { Came::New } else { Came::Moved }
-        } else {
-            let parts = self.node.parts(base.rows, slot, item);
-            let goes_on = self.goes_on;
-            self.goes_on |= self.node.is_next(base.rows, slot, next, ReplacedPart::Added);
-            self.splice_value(parts, body)?;
-            self.goes_on = goes_on;
-            parts.came()
-        };
-        self.leave_item(base.rows, slot, next, came);
-        Ok(())
+        let followed = self.asked.is_none() && self.w.item_begin(base.at, slot, item);
+        let written = self.slot_value(base, slot, item, body);
+        self.w.item_end(followed);
+        written
     }
     fn splice_sides(&mut self, base: BaseSlice<'_>) {
         let Some(value) = self.value.as_mut().filter(|value| value.frames == 0 && !value.in_side && value.parts == Parts::default()) else { return };
@@ -1135,6 +1117,7 @@ impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
         if let Some(value) = self.value.as_mut().filter(|value| value.frames == 0) {
             value.in_side = begins;
         }
+        self.w.within_side(begins);
     }
 
     fn open_frame(&mut self, origin: Option<NodeIdOrCoordinate<'_>>) {
@@ -1150,9 +1133,11 @@ impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
         if opens {
             self.fill_node();
         }
+        self.w.item_live(!self.drops() || self.added.is_some());
     }
 
     fn close_frame(&mut self) {
+        self.w.item_live(!self.drops() || self.added.is_some());
         let closes = self.value.as_mut().filter(|value| !value.in_side).is_some_and(|value| {
             value.frames = value.frames.saturating_sub(1);
             value.frames == 0
@@ -1574,5 +1559,35 @@ impl<'a, O: Output + ?Sized> Splice<'_, 'a, O> {
                 }
             },
         }
+    }
+}
+
+impl<O: Output + ?Sized> Splice<'_, '_, O> {
+    /// `RenderSink::splice_slot`, past what follows the value for a render
+    /// that asks where values land.
+    fn slot_value(&mut self, base: BaseSlice<'_>, slot: &str, item: ItemIndex, body: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
+        if let Some(asked) = &mut self.asked {
+            *asked |= self.levels.depth() > 0 && adds_items(base.rows, |of| of == slot);
+            return Ok(());
+        }
+        if self.value.is_some() || !(self.drops() || self.added.is_some() || (self.is_past() && self.run.is_some())) {
+            return body(self);
+        }
+        let next = ItemIndex(item.0 + 1);
+        self.parted = None;
+        self.enter_item(base.rows, slot, item);
+        let came = if let Some(added) = self.added {
+            body(self)?;
+            if added == Added::With { Came::New } else { Came::Moved }
+        } else {
+            let parts = self.node.parts(base.rows, slot, item);
+            let goes_on = self.goes_on;
+            self.goes_on |= self.node.is_next(base.rows, slot, next, ReplacedPart::Added);
+            self.splice_value(parts, body)?;
+            self.goes_on = goes_on;
+            parts.came()
+        };
+        self.leave_item(base.rows, slot, next, came);
+        Ok(())
     }
 }
