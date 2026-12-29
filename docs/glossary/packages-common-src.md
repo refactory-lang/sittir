@@ -552,6 +552,10 @@ Makes an engine and answers its handle, which owns it: nothing else holds the en
 
 Frees the chunks of the engine a handle owns and detaches every buffer over them, without waiting for the handle to be collected. The trees the engine parsed stay in the module's table for whoever still names them.
 
+### `packages/common/src/engine.ts::NativeModuleLike::arenaDrain`
+
+One cleanup turn over the engine a handle owns: gives up the memory of at most `budget` freed chunks that no chunk took, detaches their buffers, tries again each buffer an earlier call could not detach, and answers whether work is left. It throws the first refusal once every buffer was tried.
+
 ### `packages/common/src/engine.ts::NativeEngineLike`
 
 The shared TypeScript contract of a grammar addon. Record lookup, deep hydration, typed candidate metadata, chunk copies, address rendering, candidate rendering and built-record rendering are independent capabilities. Built-record rendering borrows a built arena's chunks for the one call, without copying them, and refuses a chunk that is not a typed array of its kind over an ordinary `ArrayBuffer`: a `SharedArrayBuffer` could be written by another thread while the render reads it. Candidate enumeration exports only coordinates and addresses from the native typed record tree. Candidate rendering renders a native parsed row or record with its outer trivia excluded; it does not export node fields.
@@ -1568,6 +1572,10 @@ Crosses the releases waiting in JavaScript to native now, after the holds that w
 
 Names the function each crossing of releases hands the chunks it freed to. The built arena names its sweep through `ArenaRecords.onFreed` when it is made, one per engine. A crossing that frees nothing calls nothing, and a release that waits calls nothing until it crosses, so a read pays nothing for it. Present only when the addon carries `arenaRelease`.
 
+### `packages/common/src/engine.ts::NativeEngineLike::drainLater`
+
+Asks for one cleanup turn of the event loop, after the call that asked has left the engine: the turn enters the engine once (`NativeModuleLike.arenaDrain`) and gives up freed chunk memory no chunk took, under one budget a turn. A turn that leaves work asks for the next. A turn the engine refuses, such as one in which a buffer would not detach, asks for the next too, eight times in a row at most, so what failed is tried again with no further call; past that it waits for the next freed chunk, the next call that settles the engine, or disposal. One turn waits at a time, it does not keep the process alive, and it holds the engine's handle weakly, so a collected or disposed engine has none. Absent when the addon has no `arenaDrain` and where the runtime has no `setImmediate`.
+
 ### `packages/common/src/engine.ts::NativeEngineLike::readEntryText`
 
 Bound as `ArenaRecords.entryText`. The addon copies the requested UTF-8 byte span into a JavaScript string. An optional limit extends the result up to the last UTF-8 boundary within the limit. Without bounds it returns the complete entry. An invalid address, missing bound, reversed range, out-of-range byte or split character is refused.
@@ -1886,6 +1894,10 @@ A slice's own copy. A JavaScript engine keeps a long enough slice as a reference
 ### `packages/common/src/built-arena.ts::ArenaRecords::onFreed`
 
 Names the arena's sweep as the function the engine hands each chunk a crossing of releases freed (`NativeEngineLike.onFreed`). A new built chunk hands its own freed chunks to the same sweep, so the arena forgets a chunk once, whichever call told it. The sweep drops the chunk's count table, its built views and leaf entries, and its sources' texts (each `SourceText` marked dead), and leaves a read chunk's slot holding an empty view of its kind, as `Chunks.forget` does for a built one: a record of a freed read still reads as a read's and refuses as released, and no view over the freed memory stays.
+
+### `packages/common/src/built-arena.ts::ArenaRecords::drainLater`
+
+Asks the engine for a cleanup turn (`NativeEngineLike.drainLater`). The arena's sweep calls it whenever a crossing freed a chunk, since that chunk's memory may wait for a chunk of its length that never comes.
 
 ### `packages/common/src/built-arena.ts::Arena::refuseOtherLanguage`
 

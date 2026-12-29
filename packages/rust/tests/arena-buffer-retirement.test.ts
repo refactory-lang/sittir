@@ -111,6 +111,19 @@ describe('the buffers over an arena chunk', { timeout: 120_000 }, () => {
 		]);
 	});
 
+	it('over memory a release freed are detached at the next turn, and one that would not detach then is tried again a turn later, with no call in between', () => {
+		const plain = run('turn');
+		const [first] = plain.turns as number[];
+		expect(first).toBeGreaterThan(0);
+		expect(plain.turns).toEqual([first, first, first, first]);
+		const report = faulted('turn', 'detach');
+		expect(report.turns).toEqual([first! - 1, first, first, first]);
+		expect([settled(plain), settled(report)]).toEqual([
+			[true, true],
+			[true, true]
+		]);
+	});
+
 	it('are let go of, undetached, by an engine collected without being disposed, and each then frees its memory', () => {
 		const { at, end } = run('collect');
 		expect(at.pinned).toBeGreaterThan(0);

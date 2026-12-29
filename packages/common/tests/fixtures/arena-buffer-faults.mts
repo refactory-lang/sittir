@@ -52,6 +52,7 @@ function tried(run: () => unknown): unknown {
 }
 
 const SOURCE = '// c\nfn a(x: u32) -> u32 { x + 1 }\n\nfn b() {}\n';
+const LONG = Array.from({ length: 1000 }, (_, i) => `fn name_${i}(a: u32) -> u32 { a + ${i} }\n`).join('');
 const WORDS = 64;
 const CHUNK_WORDS = 1 << 14;
 const SPARES = 280;
@@ -126,6 +127,25 @@ const scenarios: Record<string, () => Promise<object>> = {
 		addon.dispose(handle);
 		await finalized();
 		return { at, opened: views.length, refused, emptied, firstEmptied, detached, end: counts() };
+	},
+	// A chunk a release freed, whose memory the turns after it give up with
+	// no further call into the engine.
+	async turn() {
+		const engine = await rust.createEngine({ nodeStorage: 'arena' });
+		const root = engine.parse(LONG) as any;
+		const copied = (): any => root.$with.statements(...root.statements());
+		const list = copied();
+		engine.release(list);
+		engine.release(copied());
+		const at = counts();
+		const turns: number[] = [];
+		for (let turn = 0; turn < 4; turn++) {
+			await new Promise((resolve) => setImmediate(resolve));
+			turns.push(counts().detached - at.detached);
+		}
+		engine.dispose();
+		await finalized();
+		return { at, turns, end: counts() };
 	},
 	// A chunk's buffer given to another owner from JavaScript, which the
 	// arena then finds gone.

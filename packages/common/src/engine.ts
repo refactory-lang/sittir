@@ -405,10 +405,12 @@ export type NativeModuleLike<TNode = unknown> = {
 };
 
 const DRAIN_BUDGET = 64;
+const DRAIN_RETRIES = 8;
 
 interface DrainState {
 	waits: boolean;
 	disposed: boolean;
+	failed: number;
 }
 
 type Drain = NonNullable<NativeModuleLike['arenaDrain']>;
@@ -417,11 +419,13 @@ function drainTurn(owner: WeakRef<EngineHandle>, drain: Drain, state: DrainState
 	state.waits = false;
 	const handle = owner.deref();
 	if (handle === undefined || state.disposed) return;
-	let more = false;
+	let more: boolean;
 	try {
 		more = drain(handle, DRAIN_BUDGET);
+		state.failed = 0;
 	} catch {
-		return;
+		more = ++state.failed < DRAIN_RETRIES;
+		if (!more) state.failed = 0;
 	}
 	if (more) drainLater(owner, drain, state);
 }
@@ -442,7 +446,7 @@ const releaseRoom = new WeakMap<object, (releases: number) => void>();
 export function nativeEngineOf<TNode>(native: NativeModuleLike<TNode>, options?: { options?: object }): NativeEngineLike<TNode> {
 	const handle = native.createEngine(options);
 	const { arenaBump, arenaRelease, arenaBytes, arenaDrain } = native;
-	const draining: DrainState = { waits: false, disposed: false };
+	const draining: DrainState = { waits: false, disposed: false, failed: 0 };
 	const owner = new WeakRef(handle);
 	const heldPast = new Map<number, number>();
 	let releases = new Float64Array(256);
