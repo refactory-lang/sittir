@@ -22,14 +22,10 @@ const COUNTED: &[&str] = &[
 ];
 
 const CEILINGS: &[(&str, u32)] = &[
-    ("arena.rs", 14),
-    ("arena/built_write.rs", 2),
-    ("arena/count.rs", 5),
-    ("arena/memory.rs", 8),
     ("engine.rs", 31),
     ("heap.rs", 2),
     ("layout.rs", 18),
-    ("napi_engine.rs", 8),
+    ("napi_engine.rs", 4),
     ("nodes.rs", 2),
     ("read.rs", 5),
     ("trivia_table/place.rs", 42),

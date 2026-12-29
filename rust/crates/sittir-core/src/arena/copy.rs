@@ -16,7 +16,7 @@
 use super::cell::{header_of, CellWord, ListCell, RELEASED};
 use super::count::held;
 use super::side::{copied_fields, RowFields, SideFacts};
-use super::{Address, ArenaChunks, ArenaError, ArenaRead, ChunkMem, ARENA_RELEASED, LONG_RUN_WORDS};
+use super::{Address, ArenaChunks, ArenaError, ArenaRead, ARENA_RELEASED, LONG_RUN_WORDS};
 use crate::record::HEADER_WORDS;
 use crate::slot::ChangedEdges;
 use crate::types::narrow;
@@ -199,7 +199,7 @@ impl ArenaChunks {
     /// chunk has no room for it, or, for `LONG_RUN_WORDS` or more, is not a
     /// new one of just its length.
     fn room(&self, tail: &Tail, words: u32) -> Result<Option<CellWord>, ArenaError> {
-        let len = self.words_mem(tail.chunk).map_or(0, ChunkMem::len);
+        let len = self.words_mem(tail.chunk).map_or(0, |mem| mem.len());
         let end = tail.word.checked_add(words).ok_or(ArenaError::Full)? as usize;
         let fits = if words < LONG_RUN_WORDS { end <= len } else { tail.word == 0 && end == len };
         if !fits {

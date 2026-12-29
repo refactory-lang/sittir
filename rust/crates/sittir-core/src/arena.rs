@@ -49,7 +49,6 @@ mod write;
 
 use std::collections::HashMap;
 use std::fmt;
-use std::sync::Arc;
 
 use crate::types::KindId;
 
@@ -64,7 +63,7 @@ pub use built_write::{BuiltWriter, ParsedWriter};
 pub(crate) use copy::Tail;
 pub use cell::{flag, header, header_of, kind_field, text_span, Cell, CellWord, ListCell};
 pub use hydrate::{hydrate_error, hydrate_whole, hydrate_wrapped, parsed_side, span_of as hydrated_span, Draft, HydrateError, HydrateInto, HydrateNode, HydrateSlot, Hydrated, Hydration, HydrationRoom, Placed};
-pub use memory::{ChunkMem, ChunkUnit, FreedMem, SpareMem};
+pub use memory::{BufferId, Calls, CallsAt, ChunkMem, ChunkUnit, Mem, MemAt, Pinned, SpareMem};
 pub use parsed::{aligned_kids, runs_agree, AlignedKids, BackerParity, RecordGrammar};
 pub use prep::{own_seat, prepare_root, seat_through, view_kind_in, CellAt, LayoutAt, PrepareRecord, RecordAt, RecordPrep, SettingAt, SettingOf, SlotAt};
 pub use prepared::{PrepPlace, Prepared, PreparedNode, PreparedSlot};
@@ -261,13 +260,13 @@ impl std::error::Error for ArenaError {}
 /// A chunk of an arena native code writes, and the elements written of it.
 #[derive(Debug)]
 struct Chunk<T: ChunkUnit> {
-    mem: Arc<ChunkMem<T>>,
+    mem: Mem<T>,
     written: u32,
 }
 
 impl<T: ChunkUnit> Chunk<T> {
     fn with_limit(limit: u32) -> Self {
-        Self { mem: ChunkMem::zeroed(limit as usize), written: 0 }
+        Self { mem: Mem::zeroed(limit as usize), written: 0 }
     }
 
     #[allow(clippy::cast_possible_truncation, reason = "a chunk holds at most MOST_CHUNK_UNITS elements")]
@@ -499,13 +498,13 @@ pub enum ChunkKind {
 /// bytes, with the count of the cells that name an entry in them.
 #[derive(Debug)]
 enum ArenaChunk {
-    Words { mem: Arc<ChunkMem<u32>>, counts: count::CountTable },
-    Bytes { mem: Arc<ChunkMem<u8>>, cells: Arc<ChunkMem<u8>> },
+    Words { mem: Mem<u32>, counts: count::CountTable },
+    Bytes { mem: Mem<u8>, cells: Mem<u8> },
     /// `TextRefs`, which reads and builds write into: its words, and its
     /// meta, a string chunk's: its count and the words written. It holds one
     /// count of each string chunk its `TextRefs`' entries lie in, which its
     /// free finds by walking them (`seal_check`).
-    TextRefs { refs: NewChunk<u32> },
+    TextRefs { mem: Mem<u32>, meta: Mem<u8> },
 }
 
 impl ArenaChunk {
@@ -513,7 +512,7 @@ impl ArenaChunk {
         match self {
             ArenaChunk::Words { mem, counts, .. } => mem.byte_len() + counts.byte_len(),
             ArenaChunk::Bytes { mem, cells, .. } => mem.byte_len() + cells.byte_len(),
-            ArenaChunk::TextRefs { refs, .. } => refs.mem.byte_len() + refs.meta.byte_len(),
+            ArenaChunk::TextRefs { mem, meta } => mem.byte_len() + meta.byte_len(),
         }
     }
 }
@@ -524,42 +523,14 @@ pub const MAX_BUILT_CHUNKS: u32 = 1 << 16;
 
 /// A chunk a built arena made: its number, its memory and its meta
 /// (`count`).
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Copy)]
 pub struct NewChunk<T: ChunkUnit> {
     pub chunk: u32,
-    pub mem: Arc<ChunkMem<T>>,
-    pub meta: Arc<ChunkMem<u8>>,
+    pub mem: MemAt<T>,
+    pub meta: MemAt<u8>,
     /// The word chunk this one sealed, with its meta now sized for the
     /// entries it holds, when it still lives.
-    pub sealed: Option<(u32, Arc<ChunkMem<u8>>)>,
-}
-
-/// What the arena let go of, whose buffers are to be detached: a chunk, or
-/// the meta one had until it was sealed.
-#[derive(Debug)]
-pub struct FreedChunk {
-    pub chunk: u32,
-    /// What the chunk held; none when it lives on with a smaller meta.
-    pub mem: Option<FreedUnits>,
-    pub meta: FreedMem<u8>,
-}
-
-/// What a freed chunk held: words, or a string chunk's bytes.
-#[derive(Debug)]
-pub enum FreedUnits {
-    Words(FreedMem<u32>),
-    Bytes(FreedMem<u8>),
-}
-
-impl FreedChunk {
-    fn of(chunk: u32, built: &ArenaChunk) -> Self {
-        let (mem, meta) = match built {
-            ArenaChunk::Words { mem, counts, .. } => (FreedUnits::Words(FreedMem::of(mem)), counts.meta()),
-            ArenaChunk::Bytes { mem, cells, .. } => (FreedUnits::Bytes(FreedMem::of(mem)), cells),
-            ArenaChunk::TextRefs { refs } => (FreedUnits::Words(FreedMem::of(&refs.mem)), &refs.meta),
-        };
-        Self { chunk, mem: Some(mem), meta: FreedMem::of(meta) }
-    }
+    pub sealed: Option<(u32, MemAt<u8>)>,
 }
 
 /// The record shape of a kind, the grammar's (`EngineGrammar::shape`).
@@ -586,7 +557,7 @@ pub struct ArenaChunks {
     released: bool,
     open: [Option<u32>; 3],
     free: std::collections::VecDeque<u32>,
-    freed: Vec<FreedChunk>,
+    freed: Vec<u32>,
     overflow: HashMap<u32, u32, crate::heap::IndexState>,
     /// The string chunk open for reads' sources, and its bytes used.
     sources: Option<(u32, u32)>,
@@ -622,6 +593,8 @@ pub struct ArenaChunks {
     copying: copy::Copying,
     /// The memory of freed chunks the next ones take before new memory.
     spare: Spares,
+    /// How often the spare memory was settled (`settle_spares`).
+    calls: Box<Calls>,
 }
 
 /// The spare memory of an arena, by what it holds.
@@ -635,7 +608,7 @@ impl ArenaChunks {
     /// An arena whose records' shapes are `shape`'s: the grammar's stamps.
     #[must_use]
     pub fn new(shape: ShapeOf) -> Self {
-        Self { chunks: vec![None], shape, released: false, open: [None; 3], free: std::collections::VecDeque::new(), freed: Vec::new(), overflow: HashMap::default(), sources: None, reads: None, text_refs: None, pool: hashbrown::HashTable::new(), facts: HashMap::default(), pool_hasher: std::hash::RandomState::new(), bytes: 0, javascript_opens_builder_chunks: false, allocations: vec![AllocationIdentity(0)], next_allocation: 1, copying: copy::Copying::default(), spare: Spares::default() }
+        Self { chunks: vec![None], shape, released: false, open: [None; 3], free: std::collections::VecDeque::new(), freed: Vec::new(), overflow: HashMap::default(), sources: None, reads: None, text_refs: None, pool: hashbrown::HashTable::new(), facts: HashMap::default(), pool_hasher: std::hash::RandomState::new(), bytes: 0, javascript_opens_builder_chunks: false, allocations: vec![AllocationIdentity(0)], next_allocation: 1, copying: copy::Copying::default(), spare: Spares::default(), calls: Box::default() }
     }
 
     /// A new shared words chunk of `len` words, zeroed, which builders
@@ -671,16 +644,17 @@ impl ArenaChunks {
         let chunk = self.number(len)?;
         let mem = self.spare.words.zeroed(len as usize);
         let counts = count::CountTable::new(len, &mut self.spare.bytes);
-        let meta = Arc::clone(counts.meta());
-        self.put(chunk, ArenaChunk::Words { mem: Arc::clone(&mem), counts });
+        let (at, meta) = (mem.at(), counts.meta().at());
+        self.put(chunk, ArenaChunk::Words { mem, counts });
         let sealed = self.opened(0, chunk, shared).and_then(|sealed| {
             let Some(Some(ArenaChunk::Words { counts, .. })) = self.chunks.get_mut(sealed as usize) else { return None };
-            let [meta, before] = counts.seal(&mut self.spare.bytes)?;
+            let before = counts.seal(&mut self.spare.bytes)?;
+            let meta = counts.meta().at();
             self.bytes -= before.byte_len() - meta.byte_len();
-            self.freed.push(FreedChunk { chunk: sealed, mem: None, meta: FreedMem::of(&before) });
+            self.spare.bytes.put(before);
             Some((sealed, meta))
         });
-        Ok(NewChunk { chunk, mem, meta, sealed })
+        Ok(NewChunk { chunk, mem: at, meta, sealed })
     }
 
     /// A new words chunk of `len` words for a read's records, zeroed: its
@@ -706,14 +680,28 @@ impl ArenaChunks {
     fn drop_chunk(&mut self, chunk: u32) {
         if let Some(built) = self.chunks.get_mut(chunk as usize).and_then(Option::take) {
             self.bytes -= built.byte_len();
-            self.freed.push(FreedChunk::of(chunk, &built));
+            match built {
+                ArenaChunk::Words { mem, counts } => {
+                    self.spare.words.put(mem);
+                    self.spare.bytes.put(counts.into_meta());
+                }
+                ArenaChunk::Bytes { mem, cells } => {
+                    self.spare.bytes.put(mem);
+                    self.spare.bytes.put(cells);
+                }
+                ArenaChunk::TextRefs { mem, meta } => {
+                    self.spare.words.put(mem);
+                    self.spare.bytes.put(meta);
+                }
+            }
+            self.freed.push(chunk);
         }
     }
 
     /// The memory of the words chunk `chunk`.
-    pub(crate) fn words_mem(&self, chunk: u32) -> Option<&ChunkMem<u32>> {
+    pub(crate) fn words_mem(&self, chunk: u32) -> Option<MemAt<u32>> {
         match self.chunks.get(chunk as usize) {
-            Some(Some(ArenaChunk::Words { mem, .. })) => Some(mem),
+            Some(Some(ArenaChunk::Words { mem, .. })) => Some(mem.at()),
             _ => None,
         }
     }
@@ -742,7 +730,7 @@ impl ArenaChunks {
     #[cfg(feature = "napi-bindings")]
     pub(crate) fn shared_words(&self, chunk: u32) -> Option<NewChunk<u32>> {
         match self.chunks.get(chunk as usize) {
-            Some(Some(ArenaChunk::Words { mem, counts })) => Some(NewChunk { chunk, mem: Arc::clone(mem), meta: Arc::clone(counts.meta()), sealed: None }),
+            Some(Some(ArenaChunk::Words { mem, counts })) => Some(NewChunk { chunk, mem: mem.at(), meta: counts.meta().at(), sealed: None }),
             _ => None,
         }
     }
@@ -763,7 +751,7 @@ impl ArenaChunks {
     /// `shared_words` shares a words chunk; none for any other chunk.
     pub(crate) fn text_refs_mem(&self, chunk: u32) -> Option<NewChunk<u32>> {
         match self.chunks.get(chunk as usize) {
-            Some(Some(ArenaChunk::TextRefs { refs, .. })) => Some(refs.clone()),
+            Some(Some(ArenaChunk::TextRefs { mem, meta })) => Some(NewChunk { chunk, mem: mem.at(), meta: meta.at(), sealed: None }),
             _ => None,
         }
     }
@@ -782,7 +770,7 @@ impl ArenaChunks {
     /// cell count and the bytes builders wrote into it.
     pub(crate) fn strings_chunk(&self, chunk: u32) -> Option<NewChunk<u8>> {
         match self.chunks.get(chunk as usize) {
-            Some(Some(ArenaChunk::Bytes { mem, cells, .. })) => Some(NewChunk { chunk, mem: Arc::clone(mem), meta: Arc::clone(cells), sealed: None }),
+            Some(Some(ArenaChunk::Bytes { mem, cells, .. })) => Some(NewChunk { chunk, mem: mem.at(), meta: cells.at(), sealed: None }),
             _ => None,
         }
     }
@@ -813,7 +801,7 @@ impl ArenaChunks {
         if least > STRING_CHUNK_BYTES {
             return None;
         }
-        self.open[1].and_then(|chunk| self.strings_chunk(chunk)).filter(|open| open.mem.len() - count::strings_written(&open.meta) as usize >= least as usize)
+        self.open[1].and_then(|chunk| self.strings_chunk(chunk)).filter(|open| open.mem.len() - count::strings_written(open.meta) as usize >= least as usize)
     }
 
     /// Writes `text` into the open `TextRef` chunk, or a new one when it has
@@ -840,11 +828,11 @@ impl ArenaChunks {
     /// refuses.
     pub(super) fn put_text_ref(&mut self, text: &TextRef) -> Result<Address, ArenaError> {
         if let Some(open) = self.text_refs {
-            if let Some(Some(ArenaChunk::TextRefs { refs })) = self.chunks.get(open as usize) {
+            if let Some(Some(ArenaChunk::TextRefs { mem, meta })) = self.chunks.get(open as usize) {
                 // SAFETY: the arena's mutable borrow is held, so no other
                 // slice of the chunk or its meta is live, and a native call
                 // runs no JavaScript.
-                let (out, meta) = unsafe { (refs.mem.slice_mut(), refs.meta.slice_mut()) };
+                let (out, meta) = unsafe { (mem.slice_mut(), meta.slice_mut()) };
                 if let Some(put) = count::put_text_ref_in(open, out, meta, text) {
                     return put;
                 }
@@ -858,10 +846,10 @@ impl ArenaChunks {
 
     fn text_refs_room(&self, chunk: u32) -> u32 {
         match self.chunks.get(chunk as usize) {
-            Some(Some(ArenaChunk::TextRefs { refs, .. })) => {
+            Some(Some(ArenaChunk::TextRefs { mem, meta })) => {
                 // SAFETY: as `count::strings_written`.
-                let written = count::read_u32(unsafe { refs.meta.slice() }, count::STRINGS_WRITTEN);
-                u32::try_from(refs.mem.len()).map_or(0, |len| len.saturating_sub(written))
+                let written = count::read_u32(unsafe { meta.slice() }, count::STRINGS_WRITTEN);
+                u32::try_from(mem.len()).map_or(0, |len| len.saturating_sub(written))
             }
             _ => 0,
         }
@@ -871,7 +859,7 @@ impl ArenaChunks {
     /// no `TextRef` chunk, or no longer lives.
     fn text_refs_len(&self, chunk: Option<u32>) -> Option<u32> {
         match self.chunks.get(chunk? as usize) {
-            Some(Some(ArenaChunk::TextRefs { refs })) => u32::try_from(refs.mem.len()).ok(),
+            Some(Some(ArenaChunk::TextRefs { mem, .. })) => u32::try_from(mem.len()).ok(),
             _ => None,
         }
     }
@@ -882,8 +870,9 @@ impl ArenaChunks {
     fn new_text_refs(&mut self, last: Option<u32>, least: u32) -> Result<NewChunk<u32>, ArenaError> {
         let len = next_limit(last, FIRST_CHUNK_WORDS, CHUNK_WORDS, least);
         let chunk = self.number(len)?;
-        let refs = NewChunk { chunk, mem: self.spare.words.zeroed(len as usize), meta: self.spare.bytes.zeroed(count::text_refs_meta_bytes(len)), sealed: None };
-        self.put(chunk, ArenaChunk::TextRefs { refs: refs.clone() });
+        let (mem, meta) = (self.spare.words.zeroed(len as usize), self.spare.bytes.zeroed(count::text_refs_meta_bytes(len)));
+        let refs = NewChunk { chunk, mem: mem.at(), meta: meta.at(), sealed: None };
+        self.put(chunk, ArenaChunk::TextRefs { mem, meta });
         Ok(refs)
     }
 
@@ -1010,15 +999,58 @@ impl ArenaChunks {
         Some(sealed)
     }
 
-    /// What the arena let go of since the last call, whose buffers are to be
-    /// detached.
-    pub fn take_freed(&mut self) -> Vec<FreedChunk> {
+    /// Counts a native call that enters the arena (`Calls::begin`).
+    #[must_use]
+    pub fn begin_call(&self) -> bool {
+        self.calls.begin()
+    }
+
+    /// The arena's calls, for memory a buffer is pinned over (`Mem::pin`).
+    #[must_use]
+    pub fn calls(&self) -> CallsAt {
+        CallsAt::of(&self.calls)
+    }
+
+    /// The chunks the arena let go of since the last call, by number.
+    pub fn take_freed(&mut self) -> Vec<u32> {
         std::mem::take(&mut self.freed)
     }
 
-    /// The memory the next chunks take before new memory.
-    pub fn spares(&mut self) -> &mut Spares {
-        &mut self.spare
+    /// Settles the spare memory: past the bytes kept waiting
+    /// (`SPARE_BYTES`), what waited longest is given up. Answers the buffers
+    /// over it, which are to be detached and let go of.
+    pub fn settle_spares(&mut self) -> Vec<BufferId> {
+        let mut given = Vec::new();
+        self.spare.words.give_up(memory::SPARE_BYTES, &mut given);
+        self.spare.bytes.give_up(memory::SPARE_BYTES, &mut given);
+        given
+    }
+
+    /// The memory of chunk `chunk` that holds words, a words chunk's or a
+    /// `TextRef` chunk's, for a buffer to be made over it.
+    pub fn words_part(&mut self, chunk: u32) -> Option<&mut Mem<u32>> {
+        match self.chunks.get_mut(chunk as usize) {
+            Some(Some(ArenaChunk::Words { mem, .. } | ArenaChunk::TextRefs { mem, .. })) => Some(mem),
+            _ => None,
+        }
+    }
+
+    /// The bytes of the string chunk `chunk`, for a buffer to be made over
+    /// them.
+    pub fn bytes_part(&mut self, chunk: u32) -> Option<&mut Mem<u8>> {
+        match self.chunks.get_mut(chunk as usize) {
+            Some(Some(ArenaChunk::Bytes { mem, .. })) => Some(mem),
+            _ => None,
+        }
+    }
+
+    /// The meta of chunk `chunk`, for a buffer to be made over it.
+    pub fn meta_part(&mut self, chunk: u32) -> Option<&mut Mem<u8>> {
+        match self.chunks.get_mut(chunk as usize) {
+            Some(Some(ArenaChunk::Words { counts, .. })) => Some(counts.meta_mut()),
+            Some(Some(ArenaChunk::Bytes { cells: meta, .. } | ArenaChunk::TextRefs { meta, .. })) => Some(meta),
+            _ => None,
+        }
     }
 
     /// Lets go of every chunk, and answers the bytes they took: a record of
@@ -1071,7 +1103,7 @@ impl ArenaChunks {
             .map(|chunk| match chunk {
                 ArenaChunk::Words { counts, .. } => counts.byte_len(),
                 ArenaChunk::Bytes { cells, .. } => cells.byte_len(),
-                ArenaChunk::TextRefs { refs, .. } => refs.meta.byte_len(),
+                ArenaChunk::TextRefs { meta, .. } => meta.byte_len(),
             })
             .sum()
     }
@@ -1112,9 +1144,9 @@ impl ArenaRead for ArenaChunks {
 
     fn text_ref_chunk(&self, n: u32) -> Option<&[u32]> {
         match self.chunks.get(n as usize)? {
-            Some(ArenaChunk::TextRefs { refs, .. }) => {
+            Some(ArenaChunk::TextRefs { mem, meta }) => {
                 // SAFETY: as `chunk`.
-                let (words, meta) = unsafe { (refs.mem.slice(), refs.meta.slice()) };
+                let (words, meta) = unsafe { (mem.slice(), meta.slice()) };
                 words.get(..count::read_u32(meta, count::STRINGS_WRITTEN) as usize)
             }
             _ => None,
@@ -1363,7 +1395,7 @@ mod tests {
         let sizes = |words: bool| -> Vec<usize> {
             arena.chunks.iter().flatten().filter_map(|chunk| match chunk {
                 ArenaChunk::Words { mem, .. } if words => Some(mem.len()),
-                ArenaChunk::TextRefs { refs } if !words => Some(refs.mem.len()),
+                ArenaChunk::TextRefs { mem, .. } if !words => Some(mem.len()),
                 _ => None,
             }).collect()
         };

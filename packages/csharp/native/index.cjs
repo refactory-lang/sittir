@@ -697,6 +697,7 @@ module.exports = nativeBinding
 module.exports.ARENA_CHUNK_SHIFT = nativeBinding.ARENA_CHUNK_SHIFT
 module.exports.ARENA_FIRST_CHUNK_WORDS = nativeBinding.ARENA_FIRST_CHUNK_WORDS
 module.exports.ARENA_LONG_RUN_WORDS = nativeBinding.ARENA_LONG_RUN_WORDS
+module.exports.arenaBufferCounts = nativeBinding.arenaBufferCounts
 module.exports.arenaBump = nativeBinding.arenaBump
 module.exports.arenaBytes = nativeBinding.arenaBytes
 module.exports.arenaCopiedChanged = nativeBinding.arenaCopiedChanged

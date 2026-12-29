@@ -7,7 +7,7 @@
 //! keeps open for them; an entry too long for one takes a chunk of its own.
 //! The pool forgets an entry with its last hold, before its chunk can free.
 
-use super::{Address, ArenaError, ArenaRead, ArenaChunk, ArenaChunks, ChunkMem, TextRef, STRING_CHUNK_BYTES};
+use super::{Address, ArenaError, ArenaRead, ArenaChunk, ArenaChunks, MemAt, TextRef, STRING_CHUNK_BYTES};
 use crate::types::KindId;
 use std::hash::BuildHasher;
 
@@ -42,9 +42,9 @@ pub fn text<A: ArenaRead + ?Sized>(arena: &A, at: Address) -> Result<&[u8], Aren
 }
 
 impl ArenaChunks {
-    fn bytes_mem(&self, chunk: u32) -> Option<&ChunkMem<u8>> {
+    fn bytes_mem(&self, chunk: u32) -> Option<MemAt<u8>> {
         match self.chunks.get(chunk as usize) {
-            Some(Some(ArenaChunk::Bytes { mem, .. })) => Some(mem),
+            Some(Some(ArenaChunk::Bytes { mem, .. })) => Some(mem.at()),
             _ => None,
         }
     }

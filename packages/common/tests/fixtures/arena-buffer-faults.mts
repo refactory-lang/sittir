@@ -1,0 +1,167 @@
+// Run with `node --import tsx <this file> <scenario>`: prints one JSON line
+// reporting what an engine in arena storage does around one step of making
+// or retiring the buffers over its chunks. `SITTIR_ARENA_FAULT=<step>:<n>`
+// makes the `n`th run of that step fail; `at`, printed by a run without it,
+// holds the counts of the steps run before the one each scenario aims at.
+// A child process, because the variable is read once a thread, and because
+// a wrong free ends the process.
+import { createRequire } from 'node:module';
+import { setFlagsFromString } from 'node:v8';
+import { runInNewContext } from 'node:vm';
+import rust from '../../../rust/src/index.ts';
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+const addon = createRequire(import.meta.url)('../../../rust/native/index.cjs') as Record<string, any>;
+let handle: object | undefined;
+const createEngine = addon.createEngine;
+addon.createEngine = (...args: unknown[]): object => (handle = createEngine(...args) as object);
+
+interface Counts {
+	readonly made: number;
+	readonly pinned: number;
+	readonly viewed: number;
+	readonly detached: number;
+	readonly freed: number;
+}
+
+function counts(): Counts {
+	const [made, pinned, viewed, detached, freed] = addon.arenaBufferCounts() as number[];
+	return { made: made!, pinned: pinned!, viewed: viewed!, detached: detached!, freed: freed! };
+}
+
+function collect(): void {
+	const { Bun } = globalThis as { Bun?: { gc(sync: boolean): void } };
+	if (Bun !== undefined) return Bun.gc(true);
+	setFlagsFromString('--expose_gc');
+	(runInNewContext('gc') as () => void)();
+}
+
+async function finalized(): Promise<void> {
+	for (let turn = 0; turn < 6; turn++) {
+		collect();
+		await new Promise((resolve) => setImmediate(resolve));
+	}
+}
+
+function tried(run: () => unknown): unknown {
+	try {
+		return run();
+	} catch (error) {
+		return `throws: ${(error as Error).message}`;
+	}
+}
+
+const SOURCE = '// c\nfn a(x: u32) -> u32 { x + 1 }\n\nfn b() {}\n';
+const WORDS = 64;
+const CHUNK_WORDS = 1 << 14;
+const SPARES = 280;
+
+function open(length: number): unknown {
+	const { chunk, data } = addon.arenaWords(handle, length, false) as { chunk: number; data: Uint32Array };
+	const zeros = data.length === length && data.every((word) => word === 0);
+	data.fill(7);
+	return { chunk, zeros };
+}
+
+async function parsed(): Promise<{ engine: any; root: any }> {
+	const engine = await rust.createEngine({ nodeStorage: 'arena' });
+	const root = engine.parse(SOURCE) as any;
+	for (const statement of root.statements()) String(statement);
+	return { engine, root };
+}
+
+const scenarios: Record<string, () => Promise<object>> = {
+	// The first chunk a builder opens, twice, then a print.
+	async open() {
+		const { root } = await parsed();
+		const at = counts();
+		const first = tried(() => open(WORDS));
+		const after = counts();
+		const second = tried(() => open(WORDS));
+		const printed = tried(() => String(root));
+		addon.dispose(handle);
+		await finalized();
+		return { at, first, after, second, printed, end: counts() };
+	},
+	// A read of a parsed file's chunks, twice.
+	async read() {
+		const engine = await rust.createEngine({ nodeStorage: 'arena' });
+		const at = counts();
+		const read = (): string => (engine.parse(SOURCE) as any).statements().map(String).join('|');
+		const first = tried(read);
+		const after = counts();
+		const second = tried(read);
+		tried(() => addon.dispose(handle));
+		await finalized();
+		return { at, first, after, second, end: counts() };
+	},
+	// Disposal, twice, with a print between.
+	async dispose() {
+		const { root } = await parsed();
+		open(WORDS);
+		const at = counts();
+		const first = tried(() => addon.dispose(handle));
+		const printed = tried(() => String(root));
+		const second = tried(() => addon.dispose(handle));
+		await finalized();
+		return { at, first, printed, second, end: counts() };
+	},
+	// Freed chunks of 280 lengths, 18 MiB together: more than may wait for a
+	// chunk of their length, so those freed first are given up.
+	async spare() {
+		await parsed();
+		const at = counts();
+		const views: Uint32Array[] = [];
+		const refused: string[] = [];
+		for (let n = 0; n < SPARES; n++) {
+			try {
+				views.push((addon.arenaWords(handle, CHUNK_WORDS - n, false) as { data: Uint32Array }).data);
+			} catch (error) {
+				refused.push(`${n}: ${(error as Error).message}`);
+			}
+		}
+		const emptied = views.filter(({ length }) => length === 0).length;
+		const firstEmptied = views.findIndex(({ length }) => length === 0);
+		const detached = counts().detached - at.detached;
+		addon.dispose(handle);
+		await finalized();
+		return { at, opened: views.length, refused, emptied, firstEmptied, detached, end: counts() };
+	},
+	// A chunk's buffer given to another owner from JavaScript, which the
+	// arena then finds gone.
+	async transfer() {
+		const { root } = await parsed();
+		const { data } = addon.arenaWords(handle, WORDS, false) as { data: Uint32Array };
+		data.fill(7);
+		const kept = new Uint32Array((data.buffer as ArrayBuffer).transfer());
+		const first = tried(() => open(WORDS));
+		const second = tried(() => open(WORDS));
+		const printed = tried(() => String(root));
+		const disposed = tried(() => addon.dispose(handle));
+		await finalized();
+		return { emptied: data.length === 0, first, second, printed, disposed, kept: kept.length === WORDS && kept.every((word) => word === 7) };
+	},
+	// An engine nothing names any more, never disposed.
+	async collect() {
+		await (async () => {
+			const { engine, root } = await parsed();
+			open(WORDS);
+			String(engine.render(root));
+		})();
+		handle = undefined;
+		const at = counts();
+		await finalized();
+		return { at, end: counts() };
+	},
+	// The process ends with an engine in use.
+	async exit() {
+		const { root } = await parsed();
+		open(WORDS);
+		console.log(JSON.stringify({ printed: String(root), at: counts() }));
+		process.exit(0);
+	}
+};
+
+const scenario = scenarios[process.argv[2] ?? ''];
+if (scenario === undefined) throw new Error(`no scenario ${process.argv[2]}`);
+console.log(JSON.stringify(await scenario()));

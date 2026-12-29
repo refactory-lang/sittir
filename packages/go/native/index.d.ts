@@ -86,6 +86,16 @@ export declare const ARENA_FIRST_CHUNK_WORDS: number
 export declare const ARENA_LONG_RUN_WORDS: number
 
 /**
+ * r" `[made, pinned, viewed, detached, freed]`: this thread's
+ * r" counts of buffers made over arena chunk memory, of pins
+ * r" taken on them, of arrays made over them, of buffers
+ * r" detached, and of exported chunks their buffers' finalizers
+ * r" freed. A diagnostic: tests tell a chunk
+ * r" the arena let go of from memory that was freed by it.
+ */
+export declare function arenaBufferCounts(): Array<number>
+
+/**
  * r" Takes `more` counts more of the built entry at `address`,
  * r" whose count saturated. Refuses an address no entry starts at
  * r" and a count that has not saturated.

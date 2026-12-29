@@ -76,16 +76,16 @@ describe('the memory of a chunk an arena freed', () => {
 		expect(grown(400) - before).toBeLessThan(100);
 	});
 
-	it('is read by no view left over it, and the next chunk is another one, which reads as zeros', () => {
+	it('keeps its buffer for the next chunk of its length, which is another chunk and reads as zeros', () => {
 		const list = copied();
 		const { data, chunk, allocation } = opened()[0]!;
 		const { length } = data;
 		expect(data.some((word) => word !== 0)).toBe(true);
 		release(list);
 		expect(freed()).toContain(chunk);
-		expect(data.length).toBe(0);
+		expect(data.length).toBe(length);
 		const next = open(length);
-		expect([next.chunk === chunk, next.allocation === allocation]).toEqual([false, false]);
+		expect([next.chunk === chunk, next.allocation === allocation, next.data.buffer === data.buffer]).toEqual([false, false, true]);
 		expect(next.data.every((word) => word === 0)).toBe(true);
 	});
 
@@ -99,22 +99,25 @@ describe('the memory of a chunk an arena freed', () => {
 		expect(views.map(({ length }) => length)).toEqual([0, 0]);
 	});
 
-	it('stays with another owner its buffer was given to', async () => {
+	it('is refused once its buffer was given to another owner, which keeps the memory', async () => {
 		const list = copied();
-		const { chunk, data } = opened().find(({ data }) => data.length === ITEMS + 1)!;
+		const { data } = opened().find(({ data }) => data.length === ITEMS + 1)!;
 		const { length, buffer } = data;
 		const words = data.slice();
 		const kept = new Uint32Array((buffer as ArrayBuffer).transfer());
 		expect(data.length).toBe(0);
-		release(list);
-		expect(freed()).toContain(chunk);
-		for (let n = 0; n < 50; n++) open(length).data.fill(MARK);
+		expect(() => String(list)).toThrow();
+		const gone = "the buffer over an arena chunk is detached or not over the chunk's memory";
+		expect(() => String(list)).toThrow(gone);
+		expect(() => open(length)).toThrow(gone);
+		expect(() => engine.parse(source)).toThrow(gone);
 		expect(kept).toEqual(words);
+		engine.dispose();
 		await finalized();
 		expect(kept).toEqual(words);
 	});
 
-	it('is read by no view made before the last one, a chunk having one buffer', () => {
+	it('is read by no view once its engine is disposed, the first made or the last, a chunk having one buffer', () => {
 		const file = engine.parse(source);
 		expect(file.statements()).toHaveLength(ITEMS);
 		const read = readWords.mock.results.findIndex(({ value }) => value?.data !== undefined);
@@ -123,6 +126,7 @@ describe('the memory of a chunk an arena freed', () => {
 		expect([last.data.buffer === first.data.buffer, last.meta.buffer === first.meta.buffer]).toEqual([true, true]);
 		engine.release(file);
 		engine.release(copied());
+		engine.dispose();
 		expect([first.data, first.meta, last.data, last.meta].map(({ length }) => length)).toEqual([0, 0, 0, 0]);
 	});
 

@@ -80,7 +80,6 @@ describe('a built arena rendered natively', () => {
 		expect(Array.from(first.data)).toEqual([TSKindId.Identifier, 0, 0, 0]);
 		const second = native.arenaWords(8, false);
 		expect([second.chunk, second.data.length, second.freed]).toEqual([2, 8, [1]]);
-		expect(first.data.length).toBe(0);
 		expect(() => native.arenaWords(0, false)).toThrow(/chunk past/);
 	});
 

@@ -2,18 +2,17 @@
 //! builders place them, in the chunks the store holds, each with its count.
 //! The native record sink writes native nodes through it.
 
-use std::sync::Arc;
 
 use super::cell::{CellWord, ListCell};
 use super::count::OWNED;
-use super::memory::{ChunkMem, ChunkUnit};
+use super::memory::{ChunkUnit, MemAt};
 use super::{Address, ArenaError, ArenaChunks, CHUNK_WORDS, FIRST_CHUNK_WORDS, LONG_RUN_WORDS};
 use crate::types::{KindId, Span};
 
 /// The chunk entries of one form are appended to.
 struct Open<T: ChunkUnit> {
     chunk: u32,
-    mem: Arc<ChunkMem<T>>,
+    mem: MemAt<T>,
     used: u32,
 }
 

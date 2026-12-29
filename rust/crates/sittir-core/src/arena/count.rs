@@ -34,12 +34,11 @@
 //! Every word of the meta and the counts is untrusted: a count that would go
 //! below zero, or an address no entry starts at, refuses by name.
 
-use std::sync::Arc;
 
 use super::cell::{cells_in, header_of, record_cells, CellWord, ListCell, Lists, RELEASED};
-use super::memory::{ChunkMem, SpareMem};
+use super::memory::{Mem, MemAt, SpareMem};
 use super::side::{RowFields, SideRecord};
-use super::{Address, ArenaError, ArenaRead, ArenaChunk, ArenaChunks, NewChunk, RecordShape, ARENA_RELEASED};
+use super::{Address, ArenaError, ArenaRead, ArenaChunk, ArenaChunks, RecordShape, ARENA_RELEASED};
 use crate::types::KindId;
 
 /// The flag of a count the handle a builder returned holds.
@@ -120,7 +119,7 @@ fn write_u16(bytes: &mut [u8], at: usize, value: u16) {
 }
 
 /// The bytes builders wrote into the string chunk whose meta is `cells`.
-pub(super) fn strings_written(cells: &ChunkMem<u8>) -> u32 {
+pub(super) fn strings_written(cells: MemAt<u8>) -> u32 {
     // SAFETY: the meta is read through the arena's borrow, inside one native
     // call, and no slice of it that writes is live.
     read_u32(unsafe { cells.slice() }, STRINGS_WRITTEN)
@@ -230,7 +229,7 @@ impl ArenaChunks {
     pub(crate) fn text_live(&self, chunk: u32) -> Option<u32> {
         match self.chunks.get(chunk as usize) {
             // SAFETY: as `strings_written`.
-            Some(Some(ArenaChunk::Bytes { cells: meta, .. } | ArenaChunk::TextRefs { refs: NewChunk { meta, .. } })) => Some(read_u32(unsafe { meta.slice() }, LIVE)),
+            Some(Some(ArenaChunk::Bytes { cells: meta, .. } | ArenaChunk::TextRefs { meta, .. })) => Some(read_u32(unsafe { meta.slice() }, LIVE)),
             _ => None,
         }
     }
@@ -241,16 +240,16 @@ impl ArenaChunks {
             .iter()
             .map(|chunk| match chunk {
                 // SAFETY: as `strings_written`.
-                Some(ArenaChunk::TextRefs { refs }) => read_u32(unsafe { refs.meta.slice() }, LIVE),
+                Some(ArenaChunk::TextRefs { meta, .. }) => read_u32(unsafe { meta.slice() }, LIVE),
                 _ => 0,
             })
             .sum()
     }
 
     /// The memory and the meta of the string chunk `chunk`.
-    pub(super) fn strings_of(&self, chunk: u32) -> Option<(&ChunkMem<u8>, &ChunkMem<u8>)> {
+    pub(super) fn strings_of(&self, chunk: u32) -> Option<(MemAt<u8>, MemAt<u8>)> {
         match self.chunks.get(chunk as usize) {
-            Some(Some(ArenaChunk::Bytes { mem, cells, .. })) => Some((&**mem, &**cells)),
+            Some(Some(ArenaChunk::Bytes { mem, cells, .. })) => Some((mem.at(), cells.at())),
             _ => None,
         }
     }
@@ -266,7 +265,7 @@ impl ArenaChunks {
 /// A word chunk's meta, its counts included.
 #[derive(Debug)]
 pub(super) struct CountTable {
-    meta: Arc<ChunkMem<u8>>,
+    meta: Mem<u8>,
     blocks: usize,
     counts: usize,
     ranked: usize,
@@ -277,8 +276,16 @@ impl CountTable {
         Self { meta: spare.zeroed(meta_len(words)), blocks: words.div_ceil(64) as usize, counts: counts_at(words), ranked: 0 }
     }
 
-    pub(super) fn meta(&self) -> &Arc<ChunkMem<u8>> {
+    pub(super) fn meta(&self) -> &Mem<u8> {
         &self.meta
+    }
+
+    pub(super) fn meta_mut(&mut self) -> &mut Mem<u8> {
+        &mut self.meta
+    }
+
+    pub(super) fn into_meta(self) -> Mem<u8> {
+        self.meta
     }
 
     pub(super) fn byte_len(&self) -> usize {
@@ -300,8 +307,8 @@ impl CountTable {
 
     /// Moves the meta into one sized for the entries placed, now that no
     /// more are: its head, bitmap and ranks, then a count per entry. Answers
-    /// the new meta when it is smaller, and the one it had.
-    pub(super) fn seal(&mut self, spare: &mut SpareMem<u8>) -> Option<[Arc<ChunkMem<u8>>; 2]> {
+    /// the one it had when the new one is smaller.
+    pub(super) fn seal(&mut self, spare: &mut SpareMem<u8>) -> Option<Mem<u8>> {
         let exact = self.counts + read_u32(self.read(), PLACED) as usize;
         if exact >= self.meta.len() {
             return None;
@@ -310,8 +317,7 @@ impl CountTable {
         // SAFETY: the new meta is not shared yet, and the old one is read
         // through the arena's borrow, inside one native call.
         unsafe { meta.slice_mut() }.copy_from_slice(&self.read()[..exact]);
-        let before = std::mem::replace(&mut self.meta, Arc::clone(&meta));
-        Some([meta, before])
+        Some(std::mem::replace(&mut self.meta, meta))
     }
 
     pub(super) fn live(&self) -> u32 {
@@ -623,13 +629,13 @@ impl ArenaChunks {
     /// reading it refuses.
     fn text_ref_in(&mut self, at: Address) -> Result<(&mut [u8], super::TextRef), ArenaError> {
         let out_of_bounds = ArenaError::OutOfBounds { chunk: at.chunk(), word: at.word(), len: 1 };
-        let refs = match self.chunks.get(at.chunk() as usize) {
-            Some(Some(ArenaChunk::TextRefs { refs })) if (at.word() as usize) < refs.mem.len() => refs,
+        let (mem, meta) = match self.chunks.get(at.chunk() as usize) {
+            Some(Some(ArenaChunk::TextRefs { mem, meta })) if (at.word() as usize) < mem.len() => (mem.at(), meta.at()),
             _ => return Err(out_of_bounds),
         };
         // SAFETY: as `entry_slot`; the words, which lie apart from the meta,
         // are only read.
-        let (words, meta) = unsafe { (refs.mem.slice(), refs.meta.slice_mut()) };
+        let (words, meta) = unsafe { (mem.slice(), meta.slice_mut()) };
         if !start_bit(meta, TEXT_REF_STARTS, at.word()) {
             return Err(malformed("live TextRef", at.0));
         }
@@ -1145,6 +1151,13 @@ impl ArenaChunks {
         Ok(())
     }
 
+    /// Lets go of chunk `chunk`, just made, when no buffer could be made
+    /// over it for JavaScript (`seal_check`): one that is open stays, for
+    /// the next call to take.
+    pub fn retire_unused(&mut self, chunk: u32) {
+        self.seal_check(chunk);
+    }
+
     /// Frees chunk `chunk` when it is sealed and holds nothing live: a shared
     /// chunk builders append to (`open`), or the `TextRef` chunk native
     /// writers append to, is open until a new one replaces it.
@@ -1155,7 +1168,7 @@ impl ArenaChunks {
         let dead = match self.chunks.get_mut(chunk as usize) {
             Some(Some(ArenaChunk::Words { counts, .. })) => counts.live() == 0,
             // SAFETY: as `CountTable::bytes`.
-            Some(Some(ArenaChunk::Bytes { cells: meta, .. } | ArenaChunk::TextRefs { refs: NewChunk { meta, .. } })) => read_u32(unsafe { meta.slice() }, LIVE) == 0,
+            Some(Some(ArenaChunk::Bytes { cells: meta, .. } | ArenaChunk::TextRefs { meta, .. })) => read_u32(unsafe { meta.slice() }, LIVE) == 0,
             _ => false,
         };
         if !dead {
@@ -1177,7 +1190,7 @@ impl ArenaChunks {
 pub(crate) mod tests {
     use super::*;
     use crate::arena::cell::header;
-    use crate::arena::{CellShape, ChunkMem};
+    use crate::arena::{CellShape, MemAt};
 
     pub(in crate::arena) const PAIR: KindId = KindId(5);
     pub(in crate::arena) const LEAF: KindId = KindId(6);
@@ -1196,7 +1209,7 @@ pub(crate) mod tests {
 
     /// The numbers of the chunks `arena` freed since the last call.
     pub(in crate::arena) fn freed_numbers(arena: &mut ArenaChunks) -> Vec<u32> {
-        arena.take_freed().iter().filter(|freed| freed.mem.is_some()).map(|freed| freed.chunk).collect()
+        arena.take_freed()
     }
 
     /// A built arena JavaScript's builders would write: entries placed in
@@ -1204,7 +1217,7 @@ pub(crate) mod tests {
     pub(in crate::arena) struct Builder {
         pub arena: ArenaChunks,
         pub chunk: u32,
-        pub mem: Arc<ChunkMem<u32>>,
+        pub mem: MemAt<u32>,
         pub used: u32,
         pub ranked: usize,
     }

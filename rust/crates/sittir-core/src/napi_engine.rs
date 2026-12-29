@@ -285,7 +285,9 @@ macro_rules! napi_engine {
             /// The engine, entered for the call `call`
             /// (`EngineHold::enter`).
             fn enter(&self, call: &'static str) -> ::napi::Result<$crate::engine_hold::Entered<'_, $crate::engine::Engine<$grammar>>> {
-                self.hold.enter(call).map_err(|refused| ::napi::Error::from_reason(refused.to_string()))
+                let entered = self.hold.enter(call).map_err(|refused| ::napi::Error::from_reason(refused.to_string()))?;
+                $crate::napi_engine::begin_call(&entered)?;
+                Ok(entered)
             }
 
             /// The engine that built what the call `call` renders, entered
@@ -293,7 +295,9 @@ macro_rules! napi_engine {
             /// (`EngineHold::enter_beside`). One disposed is refused as its
             /// arena released.
             fn beside<'a>(&'a self, first: &'a $crate::engine_hold::Entered<'a, $crate::engine::Engine<$grammar>>, call: &'static str) -> ::napi::Result<$crate::engine_hold::Beside<'a, $crate::engine::Engine<$grammar>>> {
-                self.hold.enter_beside(first, call).map_err($crate::napi_engine::owner_refused)
+                let beside = self.hold.enter_beside(first, call).map_err($crate::napi_engine::owner_refused)?;
+                $crate::napi_engine::begin_call(&beside)?;
+                Ok(beside)
             }
 
             /// Lay the style `source` shows over the defaults when `options`
@@ -1409,6 +1413,18 @@ macro_rules! napi_engine {
             pub fn external_buffers(env: ::napi::Env) -> ::napi::Result<()> {
                 $crate::napi_engine::check_external_buffers(&env)
             }
+
+            /// `[made, pinned, viewed, detached, freed]`: this thread's
+            /// counts of buffers made over arena chunk memory, of pins
+            /// taken on them, of arrays made over them, of buffers
+            /// detached, and of exported chunks their buffers' finalizers
+            /// freed. A diagnostic: tests tell a chunk
+            /// the arena let go of from memory that was freed by it.
+            #[cfg(feature = "arena")]
+            #[::napi_derive::napi]
+            pub fn arena_buffer_counts() -> Vec<f64> {
+                $crate::napi_engine::buffer_counts()
+            }
         }
     };
 }
@@ -1683,72 +1699,156 @@ impl ChunkElement for u8 {
 /// such as Electron's sandboxed renderer under V8's memory cage.
 pub const EXTERNAL_BUFFERS_REFUSED: &str = "arena node storage needs external array buffers, which this runtime does not allow; use nodeStorage: 'object'";
 
-/// A weak reference to a JavaScript value: it does not keep the value
-/// alive, and reads as nothing once the value is collected.
+/// A strong reference to a buffer made over a chunk's memory: while it is
+/// held the buffer lives, and so does the memory its finalizer owns.
 #[cfg(feature = "arena")]
-struct WeakValue(napi::sys::napi_ref);
-
-// SAFETY: as `napi::Ref` is: a reference is made, read and deleted only on
-// the JavaScript thread, each inside a call that hands over its `env`.
-#[cfg(feature = "arena")]
-unsafe impl Send for WeakValue {}
-// SAFETY: as above; a shared reference reads nothing outside such a call.
-#[cfg(feature = "arena")]
-unsafe impl Sync for WeakValue {}
+struct Pin(napi::sys::napi_ref);
 
 #[cfg(feature = "arena")]
-impl WeakValue {
-    fn new(env: &napi::Env, value: napi::sys::napi_value) -> napi::Result<Self> {
+impl Pin {
+    fn new(env: &napi::Env, buffer: napi::sys::napi_value) -> napi::Result<Self> {
+        fault(Fault::Pin)?;
         let mut raw = std::ptr::null_mut();
-        // SAFETY: `value` is live in `env`; a reference of count 0 is weak.
-        napi::check_status!(unsafe { napi::sys::napi_create_reference(env.raw(), value, 0, &raw mut raw) })?;
+        // SAFETY: `buffer` is live in `env`; a reference of count 1 is strong.
+        napi::check_status!(unsafe { napi::sys::napi_create_reference(env.raw(), buffer, 1, &raw mut raw) })?;
         Ok(Self(raw))
     }
 
-    fn get(&self, env: &napi::Env) -> napi::Result<Option<napi::sys::napi_value>> {
+    fn get(&self, env: &napi::Env) -> napi::Result<napi::sys::napi_value> {
         let mut value = std::ptr::null_mut();
         // SAFETY: the reference was made in this addon's env and is not deleted.
         napi::check_status!(unsafe { napi::sys::napi_get_reference_value(env.raw(), self.0, &raw mut value) })?;
-        Ok((!value.is_null()).then_some(value))
-    }
-
-    fn delete(self, env: &napi::Env) -> napi::Result<()> {
-        // SAFETY: the reference was made in this addon's env, and `self` is its only owner.
-        napi::check_status!(unsafe { napi::sys::napi_delete_reference(env.raw(), self.0) })
+        if value.is_null() {
+            return Err(napi::Error::from_reason(BUFFER_GONE));
+        }
+        Ok(value)
     }
 }
 
-/// Drops the share of a chunk's memory a buffer's finalizer holds.
+/// The refusal of a chunk whose buffer no longer stands over its memory:
+/// one detached or transferred from JavaScript.
+pub const BUFFER_GONE: &str = "the buffer over an arena chunk is detached or not over the chunk's memory";
+
+/// A step of an export or a retirement a test makes fail.
 #[cfg(feature = "arena")]
-unsafe extern "C" fn release_share<T: crate::arena::ChunkUnit>(_env: napi::sys::napi_env, _data: *mut std::ffi::c_void, hint: *mut std::ffi::c_void) {
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Fault {
+    Create,
+    Pin,
+    View,
+    Detach,
+}
+
+#[cfg(feature = "arena")]
+impl Fault {
+    const NAMES: [(&'static str, Self); 4] = [("create", Self::Create), ("pin", Self::Pin), ("view", Self::View), ("detach", Self::Detach)];
+}
+
+/// The variable a test names the fault in, as `<step>:<n>`: the `n`th time
+/// the step runs on a thread it fails, once.
+pub const FAULT_VARIABLE: &str = "SITTIR_ARENA_FAULT";
+
+#[cfg(feature = "arena")]
+thread_local! {
+    static FAULT: std::cell::Cell<Option<(Fault, u32)>> = std::cell::Cell::new(std::env::var(FAULT_VARIABLE).ok().and_then(|named| {
+        let (step, nth) = named.split_once(':')?;
+        let fault = Fault::NAMES.iter().find(|(name, _)| *name == step)?.1;
+        Some((fault, nth.parse().ok().filter(|&nth| nth > 0)?))
+    }));
+    /// Buffers made, pins taken, arrays made over them, buffers detached,
+    /// and exported chunks their finalizers freed, on this thread.
+    static BUFFER_COUNTS: std::cell::Cell<[u64; 5]> = const { std::cell::Cell::new([0; 5]) };
+    /// The env this thread's pins were made in, in which they are read.
+    static PIN_ENV: std::cell::Cell<napi::sys::napi_env> = const { std::cell::Cell::new(std::ptr::null_mut()) };
+}
+
+#[cfg(feature = "arena")]
+const MADE: usize = 0;
+#[cfg(feature = "arena")]
+const PINNED: usize = 1;
+#[cfg(feature = "arena")]
+const VIEWED: usize = 2;
+#[cfg(feature = "arena")]
+const DETACHED: usize = 3;
+#[cfg(feature = "arena")]
+const FREED: usize = 4;
+
+/// Counts one more of `which` on this thread. A thread whose locals are
+/// gone, as at its exit, counts nothing.
+#[cfg(feature = "arena")]
+fn count_buffer(which: usize) {
+    let _ = BUFFER_COUNTS.try_with(|counts| {
+        let mut now = counts.get();
+        now[which] += 1;
+        counts.set(now);
+    });
+}
+
+/// Fails where a test asked `step` to (`FAULT_VARIABLE`).
+#[cfg(feature = "arena")]
+fn fault(step: Fault) -> napi::Result<()> {
+    FAULT.with(|fault| match fault.get() {
+        Some((named, left)) if named == step => {
+            fault.set((left > 1).then_some((named, left - 1)));
+            if left == 1 {
+                return Err(napi::Error::from_reason(format!("{FAULT_VARIABLE} failed {step:?}")));
+            }
+            Ok(())
+        }
+        _ => Ok(()),
+    })
+}
+
+/// Where the buffer under the strong reference `reference` stands now
+/// (`Pinned::extent`): none for a reference napi cannot read, and a null
+/// address for a buffer that was detached.
+#[cfg(feature = "arena")]
+unsafe fn pinned_extent(reference: *mut std::ffi::c_void) -> Option<(*mut u8, usize)> {
+    let env = PIN_ENV.get();
+    let (mut buffer, mut data, mut bytes) = (std::ptr::null_mut(), std::ptr::null_mut(), 0);
+    // SAFETY: the caller holds the reference, made in `env` on this thread.
+    if unsafe { napi::sys::napi_get_reference_value(env, reference.cast(), &raw mut buffer) } != napi::sys::Status::napi_ok || buffer.is_null() {
+        return None;
+    }
+    // SAFETY: `buffer` is the array buffer the reference keeps.
+    (unsafe { napi::sys::napi_get_arraybuffer_info(env, buffer, &raw mut data, &raw mut bytes) } == napi::sys::Status::napi_ok).then_some((data.cast(), bytes))
+}
+
+/// Frees the chunk memory a buffer's finalizer owns.
+#[cfg(feature = "arena")]
+unsafe extern "C" fn free_exported<T: crate::arena::ChunkUnit>(_env: napi::sys::napi_env, _data: *mut std::ffi::c_void, hint: *mut std::ffi::c_void) {
     // SAFETY: `hint` is the box `external_buffer` leaked for this buffer, and
     // the finalizer runs once.
-    drop(unsafe { Box::from_raw(hint.cast::<std::sync::Arc<crate::arena::ChunkMem<T>>>()) });
+    drop(unsafe { Box::from_raw(hint.cast::<crate::arena::ChunkMem<T>>()) });
+    count_buffer(FREED);
 }
 
-/// An array buffer over `mem`, with no copy, whose finalizer holds a share of
-/// the memory, so the buffer never names freed memory.
+/// An array buffer over `mem`, with no copy, whose finalizer owns the
+/// memory and alone frees it.
 ///
 /// # Errors
 ///
 /// `EXTERNAL_BUFFERS_REFUSED` where the runtime refuses external buffers,
-/// and any other status napi refuses with.
+/// and any other status napi refuses with, each with the memory, which no
+/// buffer was made over.
 #[cfg(feature = "arena")]
-fn external_buffer<T: crate::arena::ChunkUnit>(env: &napi::Env, mem: std::sync::Arc<crate::arena::ChunkMem<T>>) -> napi::Result<napi::sys::napi_value> {
-    let (data, bytes) = (mem.as_ptr().cast::<std::ffi::c_void>(), mem.byte_len());
-    let hint = Box::into_raw(Box::new(mem)).cast::<std::ffi::c_void>();
+fn external_buffer<T: crate::arena::ChunkUnit>(env: &napi::Env, mem: crate::arena::ChunkMem<T>) -> Result<napi::sys::napi_value, (crate::arena::ChunkMem<T>, napi::Error)> {
+    if let Err(failed) = fault(Fault::Create) {
+        return Err((mem, failed));
+    }
+    let (data, bytes) = (mem.at().as_ptr().cast::<std::ffi::c_void>(), mem.at().byte_len());
+    let hint = Box::into_raw(Box::new(mem));
     let mut buffer = std::ptr::null_mut();
-    // SAFETY: `data` names `bytes` bytes that live while `hint`'s share does,
-    // and the finalizer takes back `hint`.
-    let status = unsafe { napi::sys::napi_create_external_arraybuffer(env.raw(), data, bytes, Some(release_share::<T>), hint, &raw mut buffer) };
+    // SAFETY: `data` names `bytes` bytes that live until the finalizer
+    // drops `hint`, which only it does once the buffer is made.
+    let status = unsafe { napi::sys::napi_create_external_arraybuffer(env.raw(), data, bytes, Some(free_exported::<T>), hint.cast(), &raw mut buffer) };
     if status != napi::sys::Status::napi_ok {
         // SAFETY: napi made no buffer, so nothing else takes back `hint`.
-        drop(unsafe { Box::from_raw(hint.cast::<std::sync::Arc<crate::arena::ChunkMem<T>>>()) });
-        if status == napi::sys::Status::napi_no_external_buffers_allowed {
-            return Err(napi::Error::from_reason(EXTERNAL_BUFFERS_REFUSED));
-        }
-        napi::check_status!(status)?;
+        let mem = *unsafe { Box::from_raw(hint) };
+        let refused = if status == napi::sys::Status::napi_no_external_buffers_allowed { napi::Error::from_reason(EXTERNAL_BUFFERS_REFUSED) } else { napi::Error::new(napi::Status::from(status), "no external array buffer was made") };
+        return Err((mem, refused));
     }
+    count_buffer(MADE);
     Ok(buffer)
 }
 
@@ -1772,11 +1872,24 @@ fn extent(env: &napi::Env, buffer: napi::sys::napi_value) -> napi::Result<(*mut 
 /// A status napi refuses with.
 #[cfg(feature = "arena")]
 fn array_over<T: ChunkElement>(env: &napi::Env, buffer: napi::sys::napi_value) -> napi::Result<Made> {
+    fault(Fault::View)?;
     let (_, bytes) = extent(env, buffer)?;
     let mut array = std::ptr::null_mut();
     // SAFETY: `buffer` is live in `env` and holds `bytes` bytes.
     napi::check_status!(unsafe { napi::sys::napi_create_typedarray(env.raw(), T::TYPE, bytes / std::mem::size_of::<T>(), buffer, 0, &raw mut array) })?;
+    count_buffer(VIEWED);
     Ok(Made(array))
+}
+
+/// `[made, pinned, viewed, detached, freed]`: this thread's counts of
+/// buffers made over chunk memory, of pins taken on them, of arrays made
+/// over them, of buffers detached, and of exported chunks their buffers'
+/// finalizers freed.
+#[cfg(feature = "arena")]
+#[must_use]
+pub fn buffer_counts() -> Vec<f64> {
+    #[allow(clippy::cast_precision_loss, reason = "counts well below 2^53")]
+    BUFFER_COUNTS.get().map(|count| count as f64).to_vec()
 }
 
 /// Refuses, by name, a runtime that does not allow external array buffers.
@@ -1786,29 +1899,33 @@ fn array_over<T: ChunkElement>(env: &napi::Env, buffer: napi::sys::napi_value) -
 /// `EXTERNAL_BUFFERS_REFUSED`, or any other status napi refuses with.
 #[cfg(feature = "arena")]
 pub fn check_external_buffers(env: &napi::Env) -> napi::Result<()> {
-    external_buffer(env, crate::arena::ChunkMem::<u8>::zeroed(1)).map(|_| ())
+    external_buffer(env, crate::arena::ChunkMem::<u8>::zeroed(1)).map(drop).map_err(|(_, refused)| refused)
 }
 
-/// The buffer JavaScript reads a chunk's memory through, held weakly: it
-/// lives while any array over it does.
+/// The buffers made over one arena's chunk memory, each under the number
+/// the memory names it by (`Mem::Exported`) and pinned, so the memory its
+/// finalizer owns stands while the arena uses it; those given up and still
+/// to detach; the bytes of the arena's memory reported to V8; and the
+/// chunks freed since JavaScript was last told.
 #[cfg(feature = "arena")]
-struct View {
-    buffer: WeakValue,
-    /// Whether it is the first made over the memory for the chunk. One made
-    /// before is gone, but its bytes may have another owner.
-    first: bool,
-}
-
-/// The buffers JavaScript reads one arena's chunks through, by chunk and
-/// whether it is over the chunk's meta, each held weakly so a freed chunk can
-/// detach it, the bytes of the arena's memory reported to V8, and the chunks
-/// freed since JavaScript was last told.
-#[cfg(feature = "arena")]
-#[derive(Default)]
 pub struct Buffers {
-    held: std::collections::HashMap<(u32, bool), View, crate::heap::IndexState>,
+    pins: std::collections::HashMap<crate::arena::BufferId, Pin, crate::heap::IndexState>,
+    made: u32,
+    retiring: Vec<crate::arena::BufferId>,
+    /// Whether a buffer was made over memory the arena uses and no pin was
+    /// taken: its holder lets go of the arena before it answers.
+    lost: bool,
+    /// The env the pins were made in, for an arena collected with them.
+    env: napi::sys::napi_env,
     reported: Reported,
     unreported: Vec<u32>,
+}
+
+#[cfg(feature = "arena")]
+impl Default for Buffers {
+    fn default() -> Self {
+        Self { pins: std::collections::HashMap::default(), made: 0, retiring: Vec::new(), lost: false, env: std::ptr::null_mut(), reported: Reported::default(), unreported: Vec::new() }
+    }
 }
 
 /// The native memory a holder has reported to V8 (`napi_adjust_external_memory`).
@@ -1835,40 +1952,88 @@ impl Reported {
     }
 }
 
-// SAFETY: as `WeakValue`: every reference is read and deleted only on the
-// JavaScript thread, inside a call that hands over its `env`.
+// SAFETY: as `napi::Ref` is: every reference is made, read and deleted
+// only on the JavaScript thread, each inside a call that hands over its
+// `env`, or in the finalizer of the engine that holds them, which runs
+// there too.
 #[cfg(feature = "arena")]
 unsafe impl Send for Buffers {}
 
 #[cfg(feature = "arena")]
 impl std::fmt::Debug for Buffers {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("Buffers").field("held", &self.held.len()).field("reported", &self.reported.0).field("unreported", &self.unreported).finish_non_exhaustive()
+        f.debug_struct("Buffers").field("pins", &self.pins.len()).field("retiring", &self.retiring).field("reported", &self.reported.0).field("unreported", &self.unreported).finish_non_exhaustive()
+    }
+}
+
+#[cfg(feature = "arena")]
+impl Drop for Buffers {
+    /// Lets go of the pins of an arena collected without being released:
+    /// the buffers are JavaScript's alone from here, and each frees its
+    /// memory when it is collected. No buffer is read or detached.
+    fn drop(&mut self) {
+        for (_, pin) in self.pins.drain() {
+            // SAFETY: the reference was made in `env`, which outlives every
+            // finalizer it runs, and this is its only owner.
+            let _ = unsafe { napi::sys::napi_delete_reference(self.env, pin.0) };
+        }
     }
 }
 
 #[cfg(feature = "arena")]
 impl Buffers {
-    /// A typed array JavaScript reads chunk `chunk` through, or its meta when
-    /// `meta`: over the buffer held for it while that lives, else over a new
-    /// one over `mem`, held in its place. The buffer is held weakly, so
-    /// freeing the chunk detaches it.
+    /// A typed array JavaScript reads `mem` through: over the buffer pinned
+    /// for it, else over a new one, which takes the memory for its
+    /// finalizer to free and is pinned under a number `mem` keeps.
     ///
     /// # Errors
     ///
-    /// As `external_buffer`, and a reference napi refuses to make, read or
-    /// let go of.
-    pub fn view<T: ChunkElement + crate::arena::ChunkUnit>(&mut self, env: &napi::Env, chunk: u32, meta: bool, mem: std::sync::Arc<crate::arena::ChunkMem<T>>) -> napi::Result<Made> {
-        let before = self.held.get(&(chunk, meta));
-        if let Some(buffer) = before.map(|view| view.buffer.get(env)).transpose()?.flatten() {
+    /// As `external_buffer`, with the memory still the arena's; a pin napi
+    /// refuses, after which the arena is lost (`lost`); `BUFFER_GONE` for a
+    /// buffer detached or no longer over `mem`; and an array napi refuses,
+    /// with the buffer still pinned.
+    pub fn view<T: ChunkElement + crate::arena::ChunkUnit>(&mut self, env: &napi::Env, calls: crate::arena::CallsAt, mem: &mut crate::arena::Mem<T>) -> napi::Result<Made> {
+        if let Some(buffer) = mem.buffer() {
+            let pin = self.pins.get(&buffer).ok_or_else(|| napi::Error::from_reason(BUFFER_GONE))?;
+            let buffer = pin.get(env)?;
+            let (data, bytes) = extent(env, buffer)?;
+            if bytes != mem.byte_len() || (bytes != 0 && data != mem.at().as_ptr().cast()) {
+                return Err(napi::Error::from_reason(BUFFER_GONE));
+            }
             return array_over::<T>(env, buffer);
         }
-        let first = before.is_none();
-        let buffer = external_buffer(env, mem)?;
-        if let Some(before) = self.held.insert((chunk, meta), View { buffer: WeakValue::new(env, buffer)?, first }) {
-            before.buffer.delete(env)?;
-        }
+        self.pins.try_reserve(1).map_err(|e| napi::Error::from_reason(e.to_string()))?;
+        let number = crate::arena::BufferId(self.made);
+        let Some(owner) = mem.export(number) else { return Err(napi::Error::from_reason(BUFFER_GONE)) };
+        let buffer = match external_buffer(env, owner) {
+            Ok(buffer) => buffer,
+            Err((owner, refused)) => {
+                mem.take_back(owner);
+                return Err(refused);
+            }
+        };
+        self.made += 1;
+        let pin = Pin::new(env, buffer).inspect_err(|_| self.lost = true)?;
+        count_buffer(PINNED);
+        mem.pin(crate::arena::Pinned { reference: pin.0.cast(), extent: pinned_extent }, calls);
+        self.pins.insert(number, pin);
+        self.env = env.raw();
+        PIN_ENV.set(env.raw());
         array_over::<T>(env, buffer)
+    }
+
+    /// Whether a buffer stands over memory the arena uses with no pin
+    /// (`view`): nothing keeps that memory, so the arena is to be released
+    /// before its holder answers.
+    #[must_use]
+    pub fn lost(&self) -> bool {
+        self.lost
+    }
+
+    /// The pins held now.
+    #[must_use]
+    pub fn pinned(&self) -> usize {
+        self.pins.len()
     }
 
     /// Reports `bytes`, the memory the buffers' holder takes now, to V8, in
@@ -1881,74 +2046,62 @@ impl Buffers {
         self.reported.report(env, bytes)
     }
 
-    /// Detaches the buffers over what `freed` held, its meta's included, lets
-    /// go of each reference, and gives the memory no buffer reads any more to
-    /// `spares`.
+    /// Detaches the buffer `number`, so every array over it reads as empty,
+    /// then lets go of its pin: its memory is freed when the buffer is
+    /// collected.
     ///
     /// # Errors
     ///
-    /// A status napi refuses with; the memory is then left to its finalizers.
-    pub fn detach_chunk(&mut self, env: &napi::Env, freed: crate::arena::FreedChunk, spares: &mut crate::arena::Spares) -> napi::Result<()> {
-        use crate::arena::FreedUnits;
-        let crate::arena::FreedChunk { chunk, mem, meta } = freed;
-        detach_over(env, self.held.remove(&(chunk, true)), meta, &mut spares.bytes)?;
-        match mem {
-            Some(FreedUnits::Words(mem)) => detach_over(env, self.held.remove(&(chunk, false)), mem, &mut spares.words)?,
-            Some(FreedUnits::Bytes(mem)) => detach_over(env, self.held.remove(&(chunk, false)), mem, &mut spares.bytes)?,
-            None => return Ok(()),
+    /// A status napi refuses with; the pin is then still held.
+    fn retire(&mut self, env: &napi::Env, number: crate::arena::BufferId) -> napi::Result<()> {
+        let Some(pin) = self.pins.get(&number) else { return Ok(()) };
+        let buffer = pin.get(env)?;
+        fault(Fault::Detach)?;
+        let mut detached = false;
+        // SAFETY: `buffer` is the array buffer `external_buffer` made.
+        napi::check_status!(unsafe { napi::sys::napi_is_detached_arraybuffer(env.raw(), buffer, &raw mut detached) })?;
+        if !detached {
+            // SAFETY: as above.
+            napi::check_status!(unsafe { napi::sys::napi_detach_arraybuffer(env.raw(), buffer) })?;
         }
-        self.unreported.push(chunk);
-        Ok(())
+        count_buffer(DETACHED);
+        let Some(pin) = self.pins.remove(&number) else { return Ok(()) };
+        // SAFETY: the reference was made in this addon's env, and the pin
+        // taken out of the table is its only owner.
+        napi::check_status!(unsafe { napi::sys::napi_delete_reference(env.raw(), pin.0) })
     }
 
-    /// Detaches every buffer that lives, so it reads as empty, lets go of
-    /// each reference, reports the holder's memory as gone, and answers the
-    /// change.
+    /// Retires the buffers `given` up and those an earlier call could not
+    /// (`retire`): one that fails again waits for the next call.
     ///
     /// # Errors
     ///
-    /// A status napi refuses with.
+    /// The first status napi refused with, once every buffer was tried.
+    pub fn retire_given(&mut self, env: &napi::Env, given: Vec<crate::arena::BufferId>) -> napi::Result<()> {
+        self.retiring.extend(given);
+        let mut failed = Ok(());
+        for number in std::mem::take(&mut self.retiring) {
+            if let Err(refused) = self.retire(env, number) {
+                self.retiring.push(number);
+                failed = failed.and(Err(refused));
+            }
+        }
+        failed
+    }
+
+    /// Retires every buffer (`retire`), reports the holder's memory as
+    /// gone, and answers the change.
+    ///
+    /// # Errors
+    ///
+    /// The first status napi refused with, once every buffer was tried: the
+    /// buffers that failed are still pinned.
     pub fn detach(&mut self, env: &napi::Env) -> napi::Result<i64> {
-        self.held.drain().try_for_each(|(_, view)| detach_weak(env, view.buffer).map(drop))?;
+        let all = self.pins.keys().copied().collect();
+        self.retiring.clear();
+        self.retire_given(env, all)?;
         self.report(env, 0)
     }
-}
-
-/// Detaches the buffer of `view`, which a chunk's freed memory `mem` was read
-/// through, and gives `mem` to `spares` when no buffer reads it any more:
-/// none was made for the chunk (`view` is none), or the one detached was the
-/// only one, and over `mem` to the end. The bytes of a buffer that is gone
-/// or was detached before may have another owner, which reads them there.
-///
-/// # Errors
-///
-/// A status napi refuses with.
-#[cfg(feature = "arena")]
-fn detach_over<T: crate::arena::ChunkUnit>(env: &napi::Env, view: Option<View>, mem: crate::arena::FreedMem<T>, spares: &mut crate::arena::SpareMem<T>) -> napi::Result<()> {
-    if let Some(View { buffer, first }) = view {
-        let at = mem.as_ptr().map(<*mut T>::cast);
-        if detach_weak(env, buffer)? != at || !first {
-            return Ok(());
-        }
-    }
-    // SAFETY: the arena let go of the memory, and every buffer made for its
-    // chunk is detached, as were those of the chunks that had it before.
-    unsafe { spares.put(mem) };
-    Ok(())
-}
-
-/// Detaches the buffer under `weak` when it lives, and lets go of the
-/// reference. Answers the address the buffer was over: none for one already
-/// collected, and null for one that was detached before.
-#[cfg(feature = "arena")]
-fn detach_weak(env: &napi::Env, weak: WeakValue) -> napi::Result<Option<*mut std::ffi::c_void>> {
-    let mut detached = None;
-    if let Some(buffer) = weak.get(env)? {
-        detached = Some(extent(env, buffer)?.0);
-        // SAFETY: `buffer` is the external buffer `external_buffer` made.
-        napi::check_status!(unsafe { napi::sys::napi_detach_arraybuffer(env.raw(), buffer) })?;
-    }
-    weak.delete(env).map(|()| detached)
 }
 
 /// Without the arena no buffer is made over a chunk: only the holder's
@@ -2019,31 +2172,61 @@ impl napi::bindgen_prelude::TypeName for Made {
 /// and what `Buffers::view` does.
 #[cfg(feature = "arena")]
 pub fn built_chunk(env: &napi::Env, arena: &mut crate::engine::BuiltArena, kind: crate::arena::ChunkKind, length: u32, own: bool) -> napi::Result<Made> {
+    let made = chunk_made(*env, arena, kind, length, own);
+    release_lost(*env, arena);
+    made
+}
+
+/// Releases `arena` when a buffer was made over memory it uses and could
+/// not be pinned (`Buffers::lost`): nothing keeps that memory, so no call
+/// reads the arena again. The buffers that will not detach stay pinned.
+#[cfg(feature = "arena")]
+fn release_lost(env: napi::Env, arena: &mut crate::engine::BuiltArena) {
+    if arena.buffers.lost() {
+        let _ = arena.buffers.detach(&env);
+        arena.chunks.release_all();
+    }
+}
+
+#[cfg(feature = "arena")]
+fn chunk_made(env: napi::Env, arena: &mut crate::engine::BuiltArena, kind: crate::arena::ChunkKind, length: u32, own: bool) -> napi::Result<Made> {
     use crate::arena::ChunkKind;
-    use napi::JsValue;
+    let env = &env;
     let refused = |e: crate::arena::ArenaError| napi::Error::from_reason(e.to_string());
     let crate::engine::BuiltArena { chunks, buffers } = arena;
-    let (chunk, data, meta, sealed) = match kind {
-        ChunkKind::Strings => {
-            let made = chunks.open_strings(length).map_err(refused)?;
-            (made.chunk, buffers.view(env, made.chunk, false, made.mem)?, made.meta, made.sealed)
-        }
-        ChunkKind::TextRefs => {
-            let made = chunks.open_text_refs(length).map_err(refused)?;
-            (made.chunk, buffers.view(env, made.chunk, false, made.mem)?, made.meta, made.sealed)
-        }
-        ChunkKind::Words => {
-            let made = if own { chunks.alloc_own_words(length) } else { chunks.alloc_words(length) }.map_err(refused)?;
-            (made.chunk, buffers.view(env, made.chunk, false, made.mem)?, made.meta, made.sealed)
-        }
+    let (chunk, sealed) = match kind {
+        ChunkKind::Strings => chunks.open_strings(length).map(|made| (made.chunk, made.sealed.map(|(sealed, _)| sealed))),
+        ChunkKind::TextRefs => chunks.open_text_refs(length).map(|made| (made.chunk, made.sealed.map(|(sealed, _)| sealed))),
+        ChunkKind::Words => if own { chunks.alloc_own_words(length) } else { chunks.alloc_words(length) }.map(|made| (made.chunk, made.sealed.map(|(sealed, _)| sealed))),
         ChunkKind::Units => return Err(napi::Error::from_reason("no builder opens chunk 0, which holds no memory")),
+    }
+    .map_err(refused)?;
+    let viewed = chunk_views(*env, chunks, buffers, kind, chunk, sealed);
+    if viewed.is_err() {
+        chunks.retire_unused(chunk);
+    }
+    viewed
+}
+
+/// What `built_chunk` answers for the chunk `chunk` of `kind`, just made
+/// or still open, which sealed the word chunk `sealed`.
+#[cfg(feature = "arena")]
+fn chunk_views(env: napi::Env, chunks: &mut crate::arena::ArenaChunks, buffers: &mut Buffers, kind: crate::arena::ChunkKind, chunk: u32, sealed: Option<u32>) -> napi::Result<Made> {
+    use crate::arena::ChunkKind;
+    use napi::JsValue;
+    let env = &env;
+    let gone = |chunk: u32| napi::Error::from_reason(format!("the built chunk {chunk} is not live"));
+    let calls = chunks.calls();
+    let data = match kind {
+        ChunkKind::Strings => buffers.view(env, calls, chunks.bytes_part(chunk).ok_or_else(|| gone(chunk))?)?,
+        _ => buffers.view(env, calls, chunks.words_part(chunk).ok_or_else(|| gone(chunk))?)?,
     };
-    let allocation = chunks.allocation(chunk).ok_or_else(|| napi::Error::from_reason(format!("the built chunk {chunk} is not live")))?;
-    let meta = buffers.view(env, chunk, true, meta)?;
+    let allocation = chunks.allocation(chunk).ok_or_else(|| gone(chunk))?;
+    let meta = buffers.view(env, calls, chunks.meta_part(chunk).ok_or_else(|| gone(chunk))?)?;
     settle_buffers(*env, chunks, buffers)?;
     let sealed = sealed
-        .map(|(sealed, meta)| -> napi::Result<napi::bindgen_prelude::Object<'_>> {
-            let meta = buffers.view(env, sealed, true, meta)?;
+        .map(|sealed| -> napi::Result<napi::bindgen_prelude::Object<'_>> {
+            let meta = buffers.view(env, calls, chunks.meta_part(sealed).ok_or_else(|| gone(sealed))?)?;
             let mut object = napi::bindgen_prelude::Object::new(env)?;
             napi::bindgen_prelude::JsObjectValue::set_named_property(&mut object, "chunk", sealed)?;
             napi::bindgen_prelude::JsObjectValue::set_named_property(&mut object, "meta", meta)?;
@@ -2103,8 +2286,10 @@ pub fn settle(env: &napi::Env, arena: &mut crate::engine::BuiltArena) -> napi::R
 
 #[cfg(feature = "arena")]
 fn settle_buffers(env: napi::Env, chunks: &mut crate::arena::ArenaChunks, buffers: &mut Buffers) -> napi::Result<()> {
-    chunks.take_freed().into_iter().try_for_each(|freed| buffers.detach_chunk(&env, freed, chunks.spares()))?;
-    buffers.report(&env, chunks.allocated_bytes()).map(drop)
+    buffers.unreported.append(&mut chunks.take_freed());
+    let retired = buffers.retire_given(&env, chunks.settle_spares());
+    buffers.report(&env, chunks.allocated_bytes())?;
+    retired
 }
 
 /// Without the arena no chunk is freed.
@@ -2201,6 +2386,30 @@ pub fn arena_copy(env: &napi::Env, arena: &mut crate::engine::BuiltArena, mut ba
     copied.map_err(|e| napi::Error::from_reason(e.to_string()))
 }
 
+/// Counts a call that enters `engine`'s arena (`ArenaChunks::begin_call`).
+///
+/// # Errors
+///
+/// `BUFFER_GONE` once a buffer over the arena's memory was found detached
+/// or over other memory.
+#[cfg(feature = "arena")]
+pub fn begin_call<G: crate::engine::EngineGrammar>(engine: &crate::engine::Engine<G>) -> napi::Result<()> {
+    if engine.built().begin_call() {
+        return Ok(());
+    }
+    Err(napi::Error::from_reason(BUFFER_GONE))
+}
+
+/// Without the arena no buffer is made over an engine's memory.
+///
+/// # Errors
+///
+/// None.
+#[cfg(not(feature = "arena"))]
+pub fn begin_call<G: crate::engine::EngineGrammar>(_engine: &crate::engine::Engine<G>) -> napi::Result<()> {
+    Ok(())
+}
+
 /// What a call answers when the engine that built what it renders refused
 /// it: one disposed, as its arena released.
 #[must_use]
@@ -2212,17 +2421,17 @@ pub fn owner_refused(refused: crate::engine_hold::Refused) -> napi::Error {
     napi::Error::from_reason(refused.to_string())
 }
 
-/// Detaches every buffer over `arena`, then frees its
-/// chunks (`ArenaChunks::release_all`).
+/// Frees the chunks of `arena` (`ArenaChunks::release_all`), then detaches
+/// every buffer over them.
 ///
 /// # Errors
 ///
-/// A status napi refuses with.
+/// A status napi refuses with: the arena is released all the same, and
+/// the buffers that would not detach stay pinned for the next call.
 #[cfg(feature = "arena")]
 pub fn arena_release(env: &napi::Env, arena: &mut crate::engine::BuiltArena) -> napi::Result<()> {
-    arena.buffers.detach(env)?;
     arena.chunks.release_all();
-    Ok(())
+    arena.buffers.detach(env).map(drop)
 }
 
 /// Without the arena a store holds no built arena chunks.
@@ -2369,19 +2578,33 @@ where
 /// What making the buffer refuses.
 #[cfg(feature = "arena")]
 pub fn read_chunk(env: &napi::Env, arena: &mut crate::engine::BuiltArena, chunk: u32) -> napi::Result<Option<Made>> {
+    let read = chunk_read(*env, arena, chunk);
+    release_lost(*env, arena);
+    read
+}
+
+#[cfg(feature = "arena")]
+fn chunk_read(env: napi::Env, arena: &mut crate::engine::BuiltArena, chunk: u32) -> napi::Result<Option<Made>> {
     use napi::JsValue;
+    let env = &env;
     let crate::engine::BuiltArena { chunks: built, buffers } = arena;
-    let (data, meta) = if let Some(read) = built.shared_words(chunk) {
-        (Some(("data", buffers.view(env, chunk, false, read.mem)?)), read.meta)
-    } else if let Some(strings) = built.strings_chunk(chunk) {
-        (None, strings.meta)
-    } else if let Some(read) = built.text_refs_mem(chunk) {
-        (Some(("refs", buffers.view(env, chunk, false, read.mem)?)), read.meta)
+    let name = if built.shared_words(chunk).is_some() {
+        Some("data")
+    } else if built.text_refs_mem(chunk).is_some() {
+        Some("refs")
+    } else if built.strings_chunk(chunk).is_some() {
+        None
     } else {
         return Ok(None);
     };
     let Some(allocation) = built.allocation(chunk) else { return Ok(None) };
-    let meta = buffers.view(env, chunk, true, meta)?;
+    let calls = built.calls();
+    let data = match (name, built.words_part(chunk)) {
+        (Some(name), Some(mem)) => Some((name, buffers.view(env, calls, mem)?)),
+        _ => None,
+    };
+    let Some(meta) = built.meta_part(chunk) else { return Ok(None) };
+    let meta = buffers.view(env, calls, meta)?;
     let mut object = napi::bindgen_prelude::Object::new(env)?;
     if let Some((name, data)) = data {
         napi::bindgen_prelude::JsObjectValue::set_named_property(&mut object, name, data)?;
