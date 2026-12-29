@@ -24,10 +24,6 @@ export namespace Literal {
 					}
 				}
 			}
-			export interface Raw<G extends GrammarMap, K extends Under<'literal.string.interpolated.raw'> = 'literal.string.interpolated.raw'> extends SubKindOf<V.Literal.String.Interpolated<G, K>> {
-				// claimed by p
-				readonly $path: K;
-			}
 			export namespace Raw {
 				export interface Multiline<G extends GrammarMap, K extends Under<'literal.string.interpolated.raw.multiline'> = 'literal.string.interpolated.raw.multiline'> extends SubKindOf<V.Literal.String.Interpolated.Raw<G, K>> {
 					// claimed by p

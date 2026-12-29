@@ -203,8 +203,20 @@
           "type": "FIELD",
           "name": "module",
           "content": {
-            "type": "SYMBOL",
-            "name": "_string_literal"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "interpreted_string_literal",
+                "annotations": {
+                  "default": true
+                }
+              },
+              {
+                "type": "SYMBOL",
+                "name": "raw_string_literal"
+              }
+            ]
           },
           "annotations": {
             "fieldSource": "override"
@@ -9735,11 +9747,7 @@
                 "name": "_type"
               }
             }
-          ],
-          "annotations": {
-            "variantOf": "field_declaration",
-            "definedBy": "enrich"
-          }
+          ]
         },
         {
           "type": "FIELD",
@@ -9748,8 +9756,20 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "SYMBOL",
-                "name": "_string_literal"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "interpreted_string_literal"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "raw_string_literal",
+                    "annotations": {
+                      "default": true
+                    }
+                  }
+                ]
               },
               {
                 "type": "BLANK"
@@ -9830,8 +9850,20 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "SYMBOL",
-                "name": "_string_literal"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "interpreted_string_literal"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "raw_string_literal",
+                    "annotations": {
+                      "default": true
+                    }
+                  }
+                ]
               },
               {
                 "type": "BLANK"
@@ -11631,11 +11663,7 @@
                   "fieldSource": "override"
                 }
               }
-            ],
-            "annotations": {
-              "variantOf": "slice_expression",
-              "definedBy": "enrich"
-            }
+            ]
           },
           {
             "type": "STRING",
@@ -11714,11 +11742,7 @@
                   "name": "_expression"
                 }
               }
-            ],
-            "annotations": {
-              "variantOf": "slice_expression",
-              "definedBy": "enrich"
-            }
+            ]
           },
           {
             "type": "STRING",
@@ -11860,11 +11884,7 @@
                 "fieldSource": "override"
               }
             }
-          ],
-          "annotations": {
-            "variantOf": "var_spec",
-            "definedBy": "enrich"
-          }
+          ]
         }
       ],
       "annotations": {

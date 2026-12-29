@@ -10,12 +10,11 @@ const engines = {
 	object: await sharedEngine(() => createEngine(language, { nodeStorage: 'object' }))
 };
 
-const holding: readonly (readonly [string, string, string, string, string | undefined])[] = [
-	['a group continuation names its range variable', 'var q = from x in xs group x by x into g select g;', 'QueryBodyGroup', 'identifier', 'g'],
-	['a select continuation names its range variable', 'var q = from x in xs select x into y select y;', 'QueryBodyGroup', 'identifier', 'y'],
+const holding: readonly (readonly [string, string, string, string, string])[] = [
+	['a group continuation names its range variable', 'var q = from x in xs group x by x into g select g;', 'QueryContinuation', 'target', 'g'],
+	['a select continuation names its range variable', 'var q = from x in xs select x into y select y;', 'QueryContinuation', 'target', 'y'],
 	['yield return holds a literal', 'class C { IEnumerable<int> F() { yield return 1; } }', 'YieldStatement', 'expression', '1'],
-	['yield return holds a name', 'class C { IEnumerable<int> F() { yield return x; } }', 'YieldStatement', 'expression', 'x'],
-	['yield break holds nothing', 'class C { IEnumerable<int> F() { yield break; } }', 'YieldStatement', 'expression', undefined]
+	['yield return holds a name', 'class C { IEnumerable<int> F() { yield return x; } }', 'YieldStatement', 'expression', 'x']
 ];
 
 const named: readonly (readonly [string, string])[] = [
@@ -36,6 +35,10 @@ describe.each(Object.entries(engines))('a C# contextual keyword, in %s storage',
 		const found = read(source, kind);
 		expect(found).toHaveLength(1);
 		expect((found[0]![slot] as () => Read | undefined)()?.$render()).toBe(text);
+	});
+
+	it('is the statement itself where nothing follows: yield break', () => {
+		expect(read('class C { IEnumerable<int> F() { yield break; } }', 'YieldStatementBreak')).toHaveLength(1);
 	});
 
 	it.each(named)('is a name where the parser shows it as one: %s', (source, text) => {

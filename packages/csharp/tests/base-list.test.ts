@@ -17,11 +17,10 @@ describe.each(STORAGES)('a base list, in %s storage', (storage) => {
 	const { BaseList, PrimaryConstructorBaseType } = engine.kinds;
 
 	const classBases = (source: string) => {
-		const [declaration] = engine.parse(source).topLevelItems();
+		const [declaration] = engine.parse(source).statements();
 		if (declaration === undefined || !engine.is.classDeclaration(declaration)) throw new Error(`no class in ${source}`);
-		const elements = [...declaration.elements()];
-		const list = elements.find((element) => element.$type === BaseList);
-		if (list === undefined || !engine.is.baseList(list)) throw new Error(`no base list in ${source}`);
+		const list = declaration.$query().$descendants.ofType(BaseList).at(0);
+		if (list === undefined) throw new Error(`no base list in ${source}`);
 		return list;
 	};
 
@@ -53,7 +52,7 @@ describe.each(STORAGES)('a base list, in %s storage', (storage) => {
 	});
 
 	it('gives an interface and an enum their bases', () => {
-		const [declared] = engine.parse('interface I : A, B { }').topLevelItems();
+		const [declared] = engine.parse('interface I : A, B { }').statements();
 		if (declared === undefined || !engine.is.interfaceDeclaration(declared)) throw new Error('no interface');
 		expect(declared.baseList()).toHaveLength(2);
 	});

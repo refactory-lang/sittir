@@ -7,7 +7,7 @@ export namespace Statement {
 			// claimed by t
 			readonly $path: K;
 			readonly statements?: Slot<G, K, 'statements', V.Statement.Any<G>>[];
-			readonly condition: Slot<G, K, 'condition', V.Expression.Parenthesized<G>>;
+			readonly condition: Slot<G, K, 'condition', V.Expression.Any<G>>;
 		}
 	}
 }

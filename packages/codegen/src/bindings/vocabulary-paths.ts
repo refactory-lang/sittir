@@ -7,6 +7,7 @@ import { VOCABULARY_DIR } from './facts.ts';
 import { byCodepoint, readVocabulary, type Vocabulary } from './vocabulary.ts';
 
 export const VOCABULARY_PATHS_FILE = join(PACKAGES_DIR, 'common', 'src', 'portable', 'vocabulary-paths.ts');
+export const VOCABULARY_NESTED_VALUES_FILE = join(PACKAGES_DIR, 'codegen', 'src', 'bindings', 'vocabulary-nested-values.ts');
 
 export function emitVocabularyPaths(vocabulary: Vocabulary): string {
 	const paths = [...vocabulary.kinds.keys()].sort(byCodepoint);
@@ -24,11 +25,27 @@ export function emitVocabularyPaths(vocabulary: Vocabulary): string {
 	].join('\n');
 }
 
+export const emitVocabularyNestedValues = (vocabulary: Vocabulary): string =>
+	[
+		GENERATED_HEADER,
+		'',
+		'export const vocabularyNestedValues = /* @__PURE__ */ Object.freeze([',
+		[...vocabulary.nestedValues].sort(byCodepoint).map((value) => `\t${singleQuotedLiteral(value)}`).join(',\n'),
+		'] as const);',
+		''
+	].join('\n');
+
 export async function writeVocabularyPaths(
 	dir: string = VOCABULARY_DIR,
-	file: string = VOCABULARY_PATHS_FILE
+	file: string = VOCABULARY_PATHS_FILE,
+	nestedValuesFile: string = VOCABULARY_NESTED_VALUES_FILE
 ): Promise<void> {
-	const source = emitVocabularyPaths(await readVocabulary(dir));
-	assertAsciiSource(file, source);
-	if (!existsSync(file) || readFileSync(file, 'utf8') !== source) writeFileSync(file, source);
+	const vocabulary = await readVocabulary(dir);
+	for (const [target, source] of [
+		[file, emitVocabularyPaths(vocabulary)],
+		[nestedValuesFile, emitVocabularyNestedValues(vocabulary)]
+	] as const) {
+		assertAsciiSource(target, source);
+		if (!existsSync(target) || readFileSync(target, 'utf8') !== source) writeFileSync(target, source);
+	}
 }

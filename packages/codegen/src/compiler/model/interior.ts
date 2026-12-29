@@ -3,7 +3,7 @@ import { CHOICE, PATTERN, STRING } from '@sittir/model/rule-types'; // @rule-typ
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import { escapeRegexLiteral } from '../../util/word-matcher.ts';
 import { AbstractAssembledCompound, AssembledLexedPattern, AssembledNonterminal, AssembledPattern, isPatternValue, isRequired, storageNodeOf, type AssembledNode, type InteriorMember } from './node-map.ts';
-import { isTextLeaf, lexedContentSlot, slotLiteralValues } from './shared.ts';
+import { isTextLeaf, lexedContentSlot, registeredSlots, slotLiteralValues } from './shared.ts';
 import { anchoredLeafRegex } from './leaf-pattern.ts';
 import type { PortableDecimalParts } from '@sittir/types';
 import { asLexed, withoutCaptures } from '../../util/pattern-pieces.ts';
@@ -298,10 +298,15 @@ export interface BareInteriorText {
 	readonly number: NumberShape | undefined;
 }
 
+const holdsOnlyOptions = (node: AssembledNode): boolean => {
+	const storage = storageNodeOf(node);
+	return storage instanceof AbstractAssembledCompound && storage.slots.length > 0 && registeredSlots(storage).length === storage.slots.length;
+};
+
 export function bareInteriorText(kind: string, node: AssembledNode): BareInteriorText | undefined {
 	if (lexedContentSlot(node) !== undefined) return undefined;
 	const interior = interiorOf(node);
-	if (interior === undefined) return undefined;
+	if (interior === undefined || holdsOnlyOptions(node)) return undefined;
 	return { number: numberShape(interiorGuard(interior)) };
 }
 

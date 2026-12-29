@@ -10,7 +10,6 @@ import {
 	isNode,
 	hasKind,
 	coerceBooleanKeywordStorage,
-	coerceBitflagStorage,
 	isErrorNode,
 	ERROR_KIND_ID
 } from '../src/utils.ts';
@@ -20,7 +19,6 @@ describe('@sittir/common/utils runtime surface', () => {
 		expect(typeof isNode).toBe('function');
 		expect(typeof hasKind).toBe('function');
 		expect(typeof coerceBooleanKeywordStorage).toBe('function');
-		expect(typeof coerceBitflagStorage).toBe('function');
 	});
 
 	it('renders through the engine in scope', () => {
@@ -59,9 +57,6 @@ describe('@sittir/common/utils runtime surface', () => {
 		expect(coerceBooleanKeywordStorage(false)).toBe(false);
 		expect(coerceBooleanKeywordStorage([])).toBe(false);
 		expect(coerceBooleanKeywordStorage(['x'])).toBe(true);
-		expect(coerceBitflagStorage('a', ['a', 'b'])).toBe(1);
-		expect(coerceBitflagStorage(['a', 'b'], ['a', 'b'])).toBe(3);
-		expect(coerceBitflagStorage(false, ['a'])).toBeUndefined();
 	});
 });
 

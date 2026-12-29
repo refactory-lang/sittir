@@ -195,6 +195,8 @@ const scientificFloat = () => seq(field('integer', DECIMAL_DIGITS), decimalExpon
 
 type Symbols = Readonly<Record<string, SymbolRule<string>>>;
 
+const stringForms = ($: Symbols) => choice($.interpreted_string_literal, $.raw_string_literal);
+
 const terminator = ($: Symbols) => choice($.source_file_text, ';', '\0');
 
 const terminatedSpecs = ($: Symbols, spec: GrammarRule) => seq(field('item', spec), repeat(seq(terminator($), field('item', spec))), optional(terminator($)));
@@ -479,7 +481,6 @@ export default grammar(enrich(base), wire({
 		type_parameter_declaration: { 'name:': orPredeclared },
 		variadic_parameter_declaration: { 'name:': orPredeclared },
 		parameter_declaration: { 'name:': orPredeclared },
-		field_declaration_named: { 'name:': orPredeclared },
 		assignment_statement: { 0: variant('plain', { default: true }), 1: variant('compound') },
 		call_expression: { 0: variant('allocation'), 1: variant('call', { default: true }) },
 		channel_type: [
@@ -501,14 +502,16 @@ export default grammar(enrich(base), wire({
 		},
 		expression_case: { 'value:': field('labels'), 'statement_list:': field('statements') },
 		field_declaration: { '0/0': variant('named', { default: true }), '0/1': variant('embedded') },
-		field_declaration_embedded: {
+		field_declaration_named: [{ 'name:': orPredeclared, 'tag:/0': stringForms }, { 'tag:/0/(raw_string_literal)': arm.default }],
+		field_declaration_embedded: [{
 			'0/0': blank(),
 			'0/1': ($, original) => {
 				const type = (original as FieldRule).content;
 				const held = choice(type, $.primitive_type);
 				return field('type', choice(replace(copy($.pointer_type), 'type:', held), held));
-			}
-		},
+			},
+			'tag:/0': stringForms
+		}, { 'tag:/0/(raw_string_literal)': arm.default }],
 		float_literal: {
 			0: variant('point', { default: true }),
 			1: variant('leading_point'),
@@ -530,6 +533,7 @@ export default grammar(enrich(base), wire({
 			7: variant('float_hex')
 		},
 		import_declaration: [{ 1: field('names') }, { 'names:/(import_spec_list)': arm.default }],
+		import_spec: [{ 'path:': stringForms }, { 'path:/(interpreted_string_literal)': arm.default }],
 		int_literal: {
 			0: variant('decimal', { default: true }),
 			1: variant('binary'),

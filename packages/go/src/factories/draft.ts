@@ -1019,12 +1019,12 @@ export function buildImportSpecs(...args: unknown[]) {
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
 	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
-		Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>
+		Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>
 	>;
 	return _buildImportSpecs(elements, options);
 }
 function _buildImportSpecs(
-	elements: NonEmptyArray<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>,
+	elements: NonEmptyArray<Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>>,
 	options: {
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
@@ -3060,6 +3060,8 @@ export function listAt(kind: number, slot: string): number | undefined {
 	switch (kind) {
 		case 147 /* ImportDeclaration */:
 			return slot === 'names' ? 150 /* ImportSpecList */ : undefined;
+		case 148 /* ImportSpec */:
+			return slot === 'module' ? 240 /* InterpretedStringLiteral */ : undefined;
 		case 152 /* ConstDeclaration */:
 			return slot === 'declarators' ? 261 /* ConstSpecList */ : undefined;
 		case 154 /* VarDeclaration */:

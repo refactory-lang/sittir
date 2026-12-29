@@ -3581,10 +3581,16 @@ export interface ParenthesizedListSplat {
 		readonly _expression: 'expression';
 	};
 	readonly __bareNodes__?: {
-		readonly expression: never;
+		readonly expression: _N13;
+	};
+	readonly __placedIds__?: {
+		readonly expression: _N3;
 	};
 	readonly __slotHints__?: {
 		readonly expression: SlotHint<T.ParenthesizedListSplat | T.ListSplat>;
+		readonly $placed: {
+			readonly expression: PlacedHint<T.ParenthesizedListSplat.LooseConfig['expression'], _N3, never>;
+		};
 	};
 	readonly __draftSlots__?: DraftSlots<ParenthesizedListSplat>;
 	readonly expression: () => ParenthesizedListSplat | ListSplat;
@@ -24119,7 +24125,7 @@ export namespace StringEnd {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.StringEnd['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.StringEnd> | string;
+	export type Loose = LooseFor<TSKindId.StringEnd>;
 	export type LooseConfig = LooseConfigFor<TSKindId.StringEnd>;
 	export type BuildArgs = [
 		config?: Partial<OmitRegistered<ConfigOf<T.StringEnd>, 'content' | 'quote'>>,

@@ -13,4 +13,13 @@ export namespace Element {
 			readonly attributes?: Slot<G, K, 'attributes', V.Attribute.Any<G>>[];
 		}
 	}
+	export namespace Predicate {
+		export interface Lifetime<G extends GrammarMap, K extends Under<'element.predicate.lifetime'> = 'element.predicate.lifetime'> extends SubKindOf<V.Element.Predicate<G, K>, 'bounded'> {
+			readonly $path: K;
+			readonly bounded: Slot<G, K, 'bounded', V.Identifier.Lifetime<G>>;
+		}
+	}
+	export interface TypeArgument<G extends GrammarMap, K extends Under<'element.type_argument'> = 'element.type_argument'> {
+		readonly bounds?: Slot<G, K, 'bounds', V.Type.AnyWithBounds<G>>[];
+	}
 }

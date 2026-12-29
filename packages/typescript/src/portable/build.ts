@@ -11118,9 +11118,7 @@ type declaration_function$Slots = {
 	readonly returnType: declaration_function$251_returnType$Item | declaration_function$253_returnType$Item;
 	readonly statements: declaration_function$251_statements$Item | declaration_function$253_statements$Item;
 	readonly typeParameters:
-		| declaration_function$251_typeParameters$Item
 		| declaration_function$251_typeParameters$item$Item
-		| declaration_function$253_typeParameters$Item
 		| declaration_function$253_typeParameters$item$Item;
 };
 type declaration_function_signature$Slots = {
@@ -11412,9 +11410,7 @@ type declaration_member_method$Slots = {
 	readonly receiver: declaration_member_method$484_receiver$Item;
 	readonly returnType: declaration_member_method$484_returnType$Item;
 	readonly statements: declaration_member_method$484_statements$Item;
-	readonly typeParameters:
-		| declaration_member_method$484_typeParameters$Item
-		| declaration_member_method$484_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method$484_typeParameters$item$Item;
 };
 type declaration_member_method_private$Slots = {
 	readonly attributes: declaration_member_method_private$484_attributes$Item;
@@ -11425,9 +11421,7 @@ type declaration_member_method_private$Slots = {
 	readonly receiver: declaration_member_method_private$484_receiver$Item;
 	readonly returnType: declaration_member_method_private$484_returnType$Item;
 	readonly statements: declaration_member_method_private$484_statements$Item;
-	readonly typeParameters:
-		| declaration_member_method_private$484_typeParameters$Item
-		| declaration_member_method_private$484_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_private$484_typeParameters$item$Item;
 };
 type declaration_member_method_private_name$Slots = {
 	readonly attributes: declaration_member_method_private_name$484_attributes$Item;
@@ -11437,9 +11431,7 @@ type declaration_member_method_private_name$Slots = {
 	readonly receiver: declaration_member_method_private_name$484_receiver$Item;
 	readonly returnType: declaration_member_method_private_name$484_returnType$Item;
 	readonly statements: declaration_member_method_private_name$484_statements$Item;
-	readonly typeParameters:
-		| declaration_member_method_private_name$484_typeParameters$Item
-		| declaration_member_method_private_name$484_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_private_name$484_typeParameters$item$Item;
 };
 type declaration_member_method_protected$Slots = {
 	readonly attributes: declaration_member_method_protected$484_attributes$Item;
@@ -11450,9 +11442,7 @@ type declaration_member_method_protected$Slots = {
 	readonly receiver: declaration_member_method_protected$484_receiver$Item;
 	readonly returnType: declaration_member_method_protected$484_returnType$Item;
 	readonly statements: declaration_member_method_protected$484_statements$Item;
-	readonly typeParameters:
-		| declaration_member_method_protected$484_typeParameters$Item
-		| declaration_member_method_protected$484_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_protected$484_typeParameters$item$Item;
 };
 type declaration_member_method_public$Slots = {
 	readonly attributes: declaration_member_method_public$484_attributes$Item;
@@ -11463,9 +11453,7 @@ type declaration_member_method_public$Slots = {
 	readonly receiver: declaration_member_method_public$484_receiver$Item;
 	readonly returnType: declaration_member_method_public$484_returnType$Item;
 	readonly statements: declaration_member_method_public$484_statements$Item;
-	readonly typeParameters:
-		| declaration_member_method_public$484_typeParameters$Item
-		| declaration_member_method_public$484_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_public$484_typeParameters$item$Item;
 };
 type declaration_member_method_signature$Slots = {
 	readonly name: declaration_member_method_signature$487_name$Item;
@@ -11600,9 +11588,7 @@ type declaration_member_method_static$Slots = {
 	readonly receiver: declaration_member_method_static$484_receiver$Item;
 	readonly returnType: declaration_member_method_static$484_returnType$Item;
 	readonly statements: declaration_member_method_static$484_statements$Item;
-	readonly typeParameters:
-		| declaration_member_method_static$484_typeParameters$Item
-		| declaration_member_method_static$484_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_static$484_typeParameters$item$Item;
 };
 type declaration_member_method_static_private$Slots = {
 	readonly attributes: declaration_member_method_static_private$484_attributes$Item;
@@ -11613,9 +11599,7 @@ type declaration_member_method_static_private$Slots = {
 	readonly receiver: declaration_member_method_static_private$484_receiver$Item;
 	readonly returnType: declaration_member_method_static_private$484_returnType$Item;
 	readonly statements: declaration_member_method_static_private$484_statements$Item;
-	readonly typeParameters:
-		| declaration_member_method_static_private$484_typeParameters$Item
-		| declaration_member_method_static_private$484_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_static_private$484_typeParameters$item$Item;
 };
 type declaration_member_method_static_private_name$Slots = {
 	readonly attributes: declaration_member_method_static_private_name$484_attributes$Item;
@@ -11625,9 +11609,7 @@ type declaration_member_method_static_private_name$Slots = {
 	readonly receiver: declaration_member_method_static_private_name$484_receiver$Item;
 	readonly returnType: declaration_member_method_static_private_name$484_returnType$Item;
 	readonly statements: declaration_member_method_static_private_name$484_statements$Item;
-	readonly typeParameters:
-		| declaration_member_method_static_private_name$484_typeParameters$Item
-		| declaration_member_method_static_private_name$484_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_static_private_name$484_typeParameters$item$Item;
 };
 type declaration_member_method_static_protected$Slots = {
 	readonly attributes: declaration_member_method_static_protected$484_attributes$Item;
@@ -11638,9 +11620,7 @@ type declaration_member_method_static_protected$Slots = {
 	readonly receiver: declaration_member_method_static_protected$484_receiver$Item;
 	readonly returnType: declaration_member_method_static_protected$484_returnType$Item;
 	readonly statements: declaration_member_method_static_protected$484_statements$Item;
-	readonly typeParameters:
-		| declaration_member_method_static_protected$484_typeParameters$Item
-		| declaration_member_method_static_protected$484_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_static_protected$484_typeParameters$item$Item;
 };
 type declaration_member_method_static_public$Slots = {
 	readonly attributes: declaration_member_method_static_public$484_attributes$Item;
@@ -11651,9 +11631,7 @@ type declaration_member_method_static_public$Slots = {
 	readonly receiver: declaration_member_method_static_public$484_receiver$Item;
 	readonly returnType: declaration_member_method_static_public$484_returnType$Item;
 	readonly statements: declaration_member_method_static_public$484_statements$Item;
-	readonly typeParameters:
-		| declaration_member_method_static_public$484_typeParameters$Item
-		| declaration_member_method_static_public$484_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_static_public$484_typeParameters$item$Item;
 };
 type declaration_member_property$Slots = {
 	readonly attributes: declaration_member_property$497_attributes$Item;
@@ -11939,9 +11917,7 @@ type declaration_type_class$Slots = {
 		| declaration_type_class$313_implements$1$Item;
 	readonly members: declaration_type_class$248_members$item$Item | declaration_type_class$313_members$item$Item;
 	readonly typeParameters:
-		| declaration_type_class$248_typeParameters$Item
 		| declaration_type_class$248_typeParameters$item$Item
-		| declaration_type_class$313_typeParameters$Item
 		| declaration_type_class$313_typeParameters$item$Item;
 };
 type declaration_type_enum$Slots = {
@@ -12553,6 +12529,7 @@ type type_template$Slots = {
 };
 type attribute$287_arguments$Item = _I0;
 const attribute$287_arguments = (value: attribute$Slots['arguments']) => {
+	if (value === null) return null;
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
@@ -17595,28 +17572,6 @@ const declaration_function$251_statements = (value: declaration_function$Slots['
 			return unbuilt('declaration.function.statements', value);
 	}
 };
-type declaration_function$251_typeParameters$Item = _I14;
-const declaration_function$251_typeParameters = (value: declaration_function$Slots['typeParameters']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.function.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.function.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [363])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.function.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.typeParameters', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.function.typeParameters', value);
-		case 'declaration.type_parameter':
-			return b.typeParameters(b.typeParametersElements(declaration_type_parameter$363(value)));
-		default:
-			return unbuilt('declaration.function.typeParameters', value);
-	}
-};
 type declaration_function$251_typeParameters$item$Item = _I14;
 const declaration_function$251_typeParameters$item = (value: declaration_function$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
@@ -18686,28 +18641,6 @@ const declaration_function$253_statements = (value: declaration_function$Slots['
 			return unbuilt('declaration.function.statements', value);
 		default:
 			return unbuilt('declaration.function.statements', value);
-	}
-};
-type declaration_function$253_typeParameters$Item = _I14;
-const declaration_function$253_typeParameters = (value: declaration_function$Slots['typeParameters']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.function.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.function.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [363])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.function.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.typeParameters', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.function.typeParameters', value);
-		case 'declaration.type_parameter':
-			return b.typeParameters(b.typeParametersElements(declaration_type_parameter$363(value)));
-		default:
-			return unbuilt('declaration.function.typeParameters', value);
 	}
 };
 type declaration_function$253_typeParameters$item$Item = _I14;
@@ -62401,28 +62334,6 @@ const declaration_member_method$484_statements = (value: declaration_member_meth
 			return unbuilt('declaration.member.method.statements', value);
 	}
 };
-type declaration_member_method$484_typeParameters$Item = _I14;
-const declaration_member_method$484_typeParameters = (value: declaration_member_method$Slots['typeParameters']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [363])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.typeParameters', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.method.typeParameters', value);
-		case 'declaration.type_parameter':
-			return b.typeParameters(b.typeParametersElements(declaration_type_parameter$363(value)));
-		default:
-			return unbuilt('declaration.member.method.typeParameters', value);
-	}
-};
 type declaration_member_method$484_typeParameters$item$Item = _I14;
 const declaration_member_method$484_typeParameters$item = (
 	value: declaration_member_method$Slots['typeParameters']
@@ -63905,34 +63816,6 @@ const declaration_member_method_private$484_statements = (
 			return unbuilt('declaration.member.method.private.statements', value);
 	}
 };
-type declaration_member_method_private$484_typeParameters$Item = _I14;
-const declaration_member_method_private$484_typeParameters = (
-	value: declaration_member_method_private$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.private.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.private.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [363])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.private.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.private.typeParameters', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.method.private.typeParameters', value);
-		case 'declaration.type_parameter':
-			return b.typeParameters(b.typeParametersElements(declaration_type_parameter$363(value)));
-		default:
-			return unbuilt('declaration.member.method.private.typeParameters', value);
-	}
-};
 type declaration_member_method_private$484_typeParameters$item$Item = _I14;
 const declaration_member_method_private$484_typeParameters$item = (
 	value: declaration_member_method_private$Slots['typeParameters']
@@ -65052,34 +64935,6 @@ const declaration_member_method_private_name$484_statements = (
 			return unbuilt('declaration.member.method.private_name.statements', value);
 		default:
 			return unbuilt('declaration.member.method.private_name.statements', value);
-	}
-};
-type declaration_member_method_private_name$484_typeParameters$Item = _I14;
-const declaration_member_method_private_name$484_typeParameters = (
-	value: declaration_member_method_private_name$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.private_name.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.private_name.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [363])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.private_name.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.private_name.typeParameters', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.method.private_name.typeParameters', value);
-		case 'declaration.type_parameter':
-			return b.typeParameters(b.typeParametersElements(declaration_type_parameter$363(value)));
-		default:
-			return unbuilt('declaration.member.method.private_name.typeParameters', value);
 	}
 };
 type declaration_member_method_private_name$484_typeParameters$item$Item = _I14;
@@ -66574,34 +66429,6 @@ const declaration_member_method_protected$484_statements = (
 			return unbuilt('declaration.member.method.protected.statements', value);
 	}
 };
-type declaration_member_method_protected$484_typeParameters$Item = _I14;
-const declaration_member_method_protected$484_typeParameters = (
-	value: declaration_member_method_protected$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.protected.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.protected.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [363])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.protected.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.protected.typeParameters', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.method.protected.typeParameters', value);
-		case 'declaration.type_parameter':
-			return b.typeParameters(b.typeParametersElements(declaration_type_parameter$363(value)));
-		default:
-			return unbuilt('declaration.member.method.protected.typeParameters', value);
-	}
-};
 type declaration_member_method_protected$484_typeParameters$item$Item = _I14;
 const declaration_member_method_protected$484_typeParameters$item = (
 	value: declaration_member_method_protected$Slots['typeParameters']
@@ -68072,34 +67899,6 @@ const declaration_member_method_public$484_statements = (
 			return unbuilt('declaration.member.method.public.statements', value);
 		default:
 			return unbuilt('declaration.member.method.public.statements', value);
-	}
-};
-type declaration_member_method_public$484_typeParameters$Item = _I14;
-const declaration_member_method_public$484_typeParameters = (
-	value: declaration_member_method_public$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.public.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.public.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [363])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.public.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.public.typeParameters', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.method.public.typeParameters', value);
-		case 'declaration.type_parameter':
-			return b.typeParameters(b.typeParametersElements(declaration_type_parameter$363(value)));
-		default:
-			return unbuilt('declaration.member.method.public.typeParameters', value);
 	}
 };
 type declaration_member_method_public$484_typeParameters$item$Item = _I14;
@@ -80153,34 +79952,6 @@ const declaration_member_method_static$484_statements = (
 			return unbuilt('declaration.member.method.static.statements', value);
 	}
 };
-type declaration_member_method_static$484_typeParameters$Item = _I14;
-const declaration_member_method_static$484_typeParameters = (
-	value: declaration_member_method_static$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [363])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.static.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.static.typeParameters', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.typeParameters', value);
-		case 'declaration.type_parameter':
-			return b.typeParameters(b.typeParametersElements(declaration_type_parameter$363(value)));
-		default:
-			return unbuilt('declaration.member.method.static.typeParameters', value);
-	}
-};
 type declaration_member_method_static$484_typeParameters$item$Item = _I14;
 const declaration_member_method_static$484_typeParameters$item = (
 	value: declaration_member_method_static$Slots['typeParameters']
@@ -81676,34 +81447,6 @@ const declaration_member_method_static_private$484_statements = (
 			return unbuilt('declaration.member.method.static.private.statements', value);
 	}
 };
-type declaration_member_method_static_private$484_typeParameters$Item = _I14;
-const declaration_member_method_static_private$484_typeParameters = (
-	value: declaration_member_method_static_private$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.private.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.private.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [363])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.static.private.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.static.private.typeParameters', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.private.typeParameters', value);
-		case 'declaration.type_parameter':
-			return b.typeParameters(b.typeParametersElements(declaration_type_parameter$363(value)));
-		default:
-			return unbuilt('declaration.member.method.static.private.typeParameters', value);
-	}
-};
 type declaration_member_method_static_private$484_typeParameters$item$Item = _I14;
 const declaration_member_method_static_private$484_typeParameters$item = (
 	value: declaration_member_method_static_private$Slots['typeParameters']
@@ -82827,34 +82570,6 @@ const declaration_member_method_static_private_name$484_statements = (
 			return unbuilt('declaration.member.method.static.private_name.statements', value);
 		default:
 			return unbuilt('declaration.member.method.static.private_name.statements', value);
-	}
-};
-type declaration_member_method_static_private_name$484_typeParameters$Item = _I14;
-const declaration_member_method_static_private_name$484_typeParameters = (
-	value: declaration_member_method_static_private_name$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.private_name.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.private_name.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [363])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.static.private_name.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.static.private_name.typeParameters', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.private_name.typeParameters', value);
-		case 'declaration.type_parameter':
-			return b.typeParameters(b.typeParametersElements(declaration_type_parameter$363(value)));
-		default:
-			return unbuilt('declaration.member.method.static.private_name.typeParameters', value);
 	}
 };
 type declaration_member_method_static_private_name$484_typeParameters$item$Item = _I14;
@@ -84352,34 +84067,6 @@ const declaration_member_method_static_protected$484_statements = (
 			return unbuilt('declaration.member.method.static.protected.statements', value);
 	}
 };
-type declaration_member_method_static_protected$484_typeParameters$Item = _I14;
-const declaration_member_method_static_protected$484_typeParameters = (
-	value: declaration_member_method_static_protected$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.protected.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.protected.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [363])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.static.protected.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.static.protected.typeParameters', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.protected.typeParameters', value);
-		case 'declaration.type_parameter':
-			return b.typeParameters(b.typeParametersElements(declaration_type_parameter$363(value)));
-		default:
-			return unbuilt('declaration.member.method.static.protected.typeParameters', value);
-	}
-};
 type declaration_member_method_static_protected$484_typeParameters$item$Item = _I14;
 const declaration_member_method_static_protected$484_typeParameters$item = (
 	value: declaration_member_method_static_protected$Slots['typeParameters']
@@ -85873,34 +85560,6 @@ const declaration_member_method_static_public$484_statements = (
 			return unbuilt('declaration.member.method.static.public.statements', value);
 		default:
 			return unbuilt('declaration.member.method.static.public.statements', value);
-	}
-};
-type declaration_member_method_static_public$484_typeParameters$Item = _I14;
-const declaration_member_method_static_public$484_typeParameters = (
-	value: declaration_member_method_static_public$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.public.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.public.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [363])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.static.public.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.static.public.typeParameters', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.member.method.static.public.typeParameters', value);
-		case 'declaration.type_parameter':
-			return b.typeParameters(b.typeParametersElements(declaration_type_parameter$363(value)));
-		default:
-			return unbuilt('declaration.member.method.static.public.typeParameters', value);
 	}
 };
 type declaration_member_method_static_public$484_typeParameters$item$Item = _I14;
@@ -112077,28 +111736,6 @@ const declaration_type_class$248_name = (value: declaration_type_class$248_name$
 			return unbuilt('declaration.type.class.name', value);
 	}
 };
-type declaration_type_class$248_typeParameters$Item = _I14;
-const declaration_type_class$248_typeParameters = (value: declaration_type_class$Slots['typeParameters']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.type.class.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.type.class.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [363])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.type.class.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.typeParameters', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.type.class.typeParameters', value);
-		case 'declaration.type_parameter':
-			return b.typeParameters(b.typeParametersElements(declaration_type_parameter$363(value)));
-		default:
-			return unbuilt('declaration.type.class.typeParameters', value);
-	}
-};
 type declaration_type_class$248_typeParameters$item$Item = _I14;
 const declaration_type_class$248_typeParameters$item = (value: declaration_type_class$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
@@ -113006,28 +112643,6 @@ const declaration_type_class$313_name = (value: declaration_type_class$313_name$
 			return identifier$1(admittedStructure(value, refusedWords0, 'AbstractClassDeclaration.name'));
 		default:
 			return unbuilt('declaration.type.class.name', value);
-	}
-};
-type declaration_type_class$313_typeParameters$Item = _I14;
-const declaration_type_class$313_typeParameters = (value: declaration_type_class$Slots['typeParameters']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.type.class.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.type.class.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [363])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.type.class.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.typeParameters', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.type.class.typeParameters', value);
-		case 'declaration.type_parameter':
-			return b.typeParameters(b.typeParametersElements(declaration_type_parameter$363(value)));
-		default:
-			return unbuilt('declaration.type.class.typeParameters', value);
 	}
 };
 type declaration_type_class$313_typeParameters$item$Item = _I14;
@@ -187045,8 +186660,8 @@ const declaration_function$251 = (
 		['async']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -187054,22 +186669,14 @@ const declaration_function$251 = (
 	if (input.receiver === undefined)
 		return b.functionDeclaration({
 			name: declaration_function$251_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.function.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_function$251_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function$251_typeParameters$item)
-							)
+			typeParameters: holdsNone('declaration.function.typeParameters', typeParameters$first, input.typeParameters ?? [])
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_function$251_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_function$251_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function$251_typeParameters(input.typeParameters),
+					),
 			returnType: input.returnType === undefined ? undefined : declaration_function$251_returnType(input.returnType),
 			parameters: b.formalParameters(
 				holdsNone('declaration.function.parameters', parameters$first, input.parameters ?? [])
@@ -187090,22 +186697,14 @@ const declaration_function$251 = (
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.functionDeclaration({
 			name: declaration_function$251_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.function.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_function$251_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function$251_typeParameters$item)
-							)
+			typeParameters: holdsNone('declaration.function.typeParameters', typeParameters$first, input.typeParameters ?? [])
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_function$251_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_function$251_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function$251_typeParameters(input.typeParameters),
+					),
 			returnType: input.returnType === undefined ? undefined : declaration_function$251_returnType(input.returnType),
 			parameters: b.formalParameters(
 				input.receiver === undefined
@@ -187146,8 +186745,8 @@ const declaration_function$253 = (
 		['async', 'generator']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -187155,22 +186754,14 @@ const declaration_function$253 = (
 	if (input.receiver === undefined)
 		return b.generatorFunctionDeclaration({
 			name: declaration_function$253_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.function.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_function$253_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function$253_typeParameters$item)
-							)
+			typeParameters: holdsNone('declaration.function.typeParameters', typeParameters$first, input.typeParameters ?? [])
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_function$253_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_function$253_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function$253_typeParameters(input.typeParameters),
+					),
 			returnType: input.returnType === undefined ? undefined : declaration_function$253_returnType(input.returnType),
 			parameters: b.formalParameters(
 				holdsNone('declaration.function.parameters', parameters$first, input.parameters ?? [])
@@ -187191,22 +186782,14 @@ const declaration_function$253 = (
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.generatorFunctionDeclaration({
 			name: declaration_function$253_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.function.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_function$253_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function$253_typeParameters$item)
-							)
+			typeParameters: holdsNone('declaration.function.typeParameters', typeParameters$first, input.typeParameters ?? [])
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_function$253_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_function$253_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function$253_typeParameters(input.typeParameters),
+					),
 			returnType: input.returnType === undefined ? undefined : declaration_function$253_returnType(input.returnType),
 			parameters: b.formalParameters(
 				input.receiver === undefined
@@ -187432,11 +187015,13 @@ const declaration_member_accessor_getter$485 = (
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.methodDefinitionGetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_getter$485_name$computedPropertyName(input.name)
-					: declaration_member_accessor_getter$485_name(input.name)
-				: declaration_member_accessor_getter$485_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_getter$485_name$computedPropertyName(input.name)
+						: declaration_member_accessor_getter$485_name(input.name)
+					: declaration_member_accessor_getter$485_name(input.name),
 		type: input.type === undefined ? undefined : declaration_member_accessor_getter$485_type(input.type),
 		body: holdsNone('declaration.member.accessor.getter.statements', statements$first, input.statements ?? [])
 			? b.statementBlock()
@@ -187464,11 +187049,13 @@ const declaration_member_accessor_getter_private$485 = (
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.methodDefinitionGetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_getter_private$485_name$computedPropertyName(input.name)
-					: declaration_member_accessor_getter_private$485_name(input.name)
-				: declaration_member_accessor_getter_private$485_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.private.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_getter_private$485_name$computedPropertyName(input.name)
+						: declaration_member_accessor_getter_private$485_name(input.name)
+					: declaration_member_accessor_getter_private$485_name(input.name),
 		type: input.type === undefined ? undefined : declaration_member_accessor_getter_private$485_type(input.type),
 		body: holdsNone('declaration.member.accessor.getter.private.statements', statements$first, input.statements ?? [])
 			? b.statementBlock()
@@ -187496,7 +187083,11 @@ const declaration_member_accessor_getter_private_name$485 = (
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.methodDefinitionGetter({
-		name: b.privatePropertyIdentifier(declaration_member_accessor_getter_private_name$485_name(input.name)),
+		name: b.privatePropertyIdentifier(
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.private_name.name')
+				: declaration_member_accessor_getter_private_name$485_name(input.name)
+		),
 		type: input.type === undefined ? undefined : declaration_member_accessor_getter_private_name$485_type(input.type),
 		body: holdsNone(
 			'declaration.member.accessor.getter.private_name.statements',
@@ -187528,11 +187119,13 @@ const declaration_member_accessor_getter_protected$485 = (
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.methodDefinitionGetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_getter_protected$485_name$computedPropertyName(input.name)
-					: declaration_member_accessor_getter_protected$485_name(input.name)
-				: declaration_member_accessor_getter_protected$485_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.protected.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_getter_protected$485_name$computedPropertyName(input.name)
+						: declaration_member_accessor_getter_protected$485_name(input.name)
+					: declaration_member_accessor_getter_protected$485_name(input.name),
 		type: input.type === undefined ? undefined : declaration_member_accessor_getter_protected$485_type(input.type),
 		body: holdsNone('declaration.member.accessor.getter.protected.statements', statements$first, input.statements ?? [])
 			? b.statementBlock()
@@ -187561,11 +187154,13 @@ const declaration_member_accessor_getter_public$485 = (
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.methodDefinitionGetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_getter_public$485_name$computedPropertyName(input.name)
-					: declaration_member_accessor_getter_public$485_name(input.name)
-				: declaration_member_accessor_getter_public$485_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.public.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_getter_public$485_name$computedPropertyName(input.name)
+						: declaration_member_accessor_getter_public$485_name(input.name)
+					: declaration_member_accessor_getter_public$485_name(input.name),
 		type: input.type === undefined ? undefined : declaration_member_accessor_getter_public$485_type(input.type),
 		body: holdsNone('declaration.member.accessor.getter.public.statements', statements$first, input.statements ?? [])
 			? b.statementBlock()
@@ -187592,11 +187187,13 @@ const declaration_member_accessor_getter_signature$488 = (
 	);
 	return b.methodSignatureGetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_getter_signature$488_name$computedPropertyName(input.name)
-					: declaration_member_accessor_getter_signature$488_name(input.name)
-				: declaration_member_accessor_getter_signature$488_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.signature.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_getter_signature$488_name$computedPropertyName(input.name)
+						: declaration_member_accessor_getter_signature$488_name(input.name)
+					: declaration_member_accessor_getter_signature$488_name(input.name),
 		type: input.type === undefined ? undefined : declaration_member_accessor_getter_signature$488_type(input.type),
 		static: (input.$modifiers ?? []).includes('static'),
 		override: (input.$modifiers ?? []).includes('override')
@@ -187616,11 +187213,13 @@ const declaration_member_accessor_getter_signature_abstract$494 = (
 	);
 	return b.abstractMethodSignatureGetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_getter_signature_abstract$494_name$computedPropertyName(input.name)
-					: declaration_member_accessor_getter_signature_abstract$494_name(input.name)
-				: declaration_member_accessor_getter_signature_abstract$494_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.signature.abstract.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_getter_signature_abstract$494_name$computedPropertyName(input.name)
+						: declaration_member_accessor_getter_signature_abstract$494_name(input.name)
+					: declaration_member_accessor_getter_signature_abstract$494_name(input.name),
 		type:
 			input.type === undefined ? undefined : declaration_member_accessor_getter_signature_abstract$494_type(input.type),
 		override: (input.$modifiers ?? []).includes('override')
@@ -187644,11 +187243,13 @@ const declaration_member_accessor_getter_signature_abstract_private$494 = (
 	);
 	return b.abstractMethodSignatureGetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_getter_signature_abstract_private$494_name$computedPropertyName(input.name)
-					: declaration_member_accessor_getter_signature_abstract_private$494_name(input.name)
-				: declaration_member_accessor_getter_signature_abstract_private$494_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.signature.abstract.private.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_getter_signature_abstract_private$494_name$computedPropertyName(input.name)
+						: declaration_member_accessor_getter_signature_abstract_private$494_name(input.name)
+					: declaration_member_accessor_getter_signature_abstract_private$494_name(input.name),
 		type:
 			input.type === undefined
 				? undefined
@@ -187675,11 +187276,13 @@ const declaration_member_accessor_getter_signature_abstract_protected$494 = (
 	);
 	return b.abstractMethodSignatureGetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_getter_signature_abstract_protected$494_name$computedPropertyName(input.name)
-					: declaration_member_accessor_getter_signature_abstract_protected$494_name(input.name)
-				: declaration_member_accessor_getter_signature_abstract_protected$494_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.signature.abstract.protected.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_getter_signature_abstract_protected$494_name$computedPropertyName(input.name)
+						: declaration_member_accessor_getter_signature_abstract_protected$494_name(input.name)
+					: declaration_member_accessor_getter_signature_abstract_protected$494_name(input.name),
 		type:
 			input.type === undefined
 				? undefined
@@ -187706,11 +187309,13 @@ const declaration_member_accessor_getter_signature_abstract_public$494 = (
 	);
 	return b.abstractMethodSignatureGetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_getter_signature_abstract_public$494_name$computedPropertyName(input.name)
-					: declaration_member_accessor_getter_signature_abstract_public$494_name(input.name)
-				: declaration_member_accessor_getter_signature_abstract_public$494_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.signature.abstract.public.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_getter_signature_abstract_public$494_name$computedPropertyName(input.name)
+						: declaration_member_accessor_getter_signature_abstract_public$494_name(input.name)
+					: declaration_member_accessor_getter_signature_abstract_public$494_name(input.name),
 		type:
 			input.type === undefined
 				? undefined
@@ -187733,11 +187338,13 @@ const declaration_member_accessor_getter_signature_private$488 = (
 	);
 	return b.methodSignatureGetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_getter_signature_private$488_name$computedPropertyName(input.name)
-					: declaration_member_accessor_getter_signature_private$488_name(input.name)
-				: declaration_member_accessor_getter_signature_private$488_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.signature.private.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_getter_signature_private$488_name$computedPropertyName(input.name)
+						: declaration_member_accessor_getter_signature_private$488_name(input.name)
+					: declaration_member_accessor_getter_signature_private$488_name(input.name),
 		type:
 			input.type === undefined ? undefined : declaration_member_accessor_getter_signature_private$488_type(input.type),
 		accessibilityModifier: 53,
@@ -187762,7 +187369,11 @@ const declaration_member_accessor_getter_signature_private_name$488 = (
 		['override', 'static']
 	);
 	return b.methodSignatureGetter({
-		name: b.privatePropertyIdentifier(declaration_member_accessor_getter_signature_private_name$488_name(input.name)),
+		name: b.privatePropertyIdentifier(
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.signature.private_name.name')
+				: declaration_member_accessor_getter_signature_private_name$488_name(input.name)
+		),
 		type:
 			input.type === undefined
 				? undefined
@@ -187785,11 +187396,13 @@ const declaration_member_accessor_getter_signature_protected$488 = (
 	);
 	return b.methodSignatureGetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_getter_signature_protected$488_name$computedPropertyName(input.name)
-					: declaration_member_accessor_getter_signature_protected$488_name(input.name)
-				: declaration_member_accessor_getter_signature_protected$488_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.signature.protected.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_getter_signature_protected$488_name$computedPropertyName(input.name)
+						: declaration_member_accessor_getter_signature_protected$488_name(input.name)
+					: declaration_member_accessor_getter_signature_protected$488_name(input.name),
 		type:
 			input.type === undefined
 				? undefined
@@ -187813,11 +187426,13 @@ const declaration_member_accessor_getter_signature_public$488 = (
 	);
 	return b.methodSignatureGetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_getter_signature_public$488_name$computedPropertyName(input.name)
-					: declaration_member_accessor_getter_signature_public$488_name(input.name)
-				: declaration_member_accessor_getter_signature_public$488_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.signature.public.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_getter_signature_public$488_name$computedPropertyName(input.name)
+						: declaration_member_accessor_getter_signature_public$488_name(input.name)
+					: declaration_member_accessor_getter_signature_public$488_name(input.name),
 		type:
 			input.type === undefined ? undefined : declaration_member_accessor_getter_signature_public$488_type(input.type),
 		accessibilityModifier: 52,
@@ -187841,12 +187456,18 @@ const declaration_member_accessor_setter$486 = (
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.methodDefinitionSetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_setter$486_name$computedPropertyName(input.name)
-					: declaration_member_accessor_setter$486_name(input.name)
-				: declaration_member_accessor_setter$486_name(input.name),
-		parameter: b.setterParameters(declaration_member_accessor_setter$486_parameter(input.parameter)),
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_setter$486_name$computedPropertyName(input.name)
+						: declaration_member_accessor_setter$486_name(input.name)
+					: declaration_member_accessor_setter$486_name(input.name),
+		parameter: b.setterParameters(
+			input.parameter === undefined
+				? missing('declaration.member.accessor.setter.parameter')
+				: declaration_member_accessor_setter$486_parameter(input.parameter)
+		),
 		body: holdsNone('declaration.member.accessor.setter.statements', statements$first, input.statements ?? [])
 			? b.statementBlock()
 			: b.statementBlock(
@@ -187873,12 +187494,18 @@ const declaration_member_accessor_setter_private$486 = (
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.methodDefinitionSetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_setter_private$486_name$computedPropertyName(input.name)
-					: declaration_member_accessor_setter_private$486_name(input.name)
-				: declaration_member_accessor_setter_private$486_name(input.name),
-		parameter: b.setterParameters(declaration_member_accessor_setter_private$486_parameter(input.parameter)),
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.private.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_setter_private$486_name$computedPropertyName(input.name)
+						: declaration_member_accessor_setter_private$486_name(input.name)
+					: declaration_member_accessor_setter_private$486_name(input.name),
+		parameter: b.setterParameters(
+			input.parameter === undefined
+				? missing('declaration.member.accessor.setter.private.parameter')
+				: declaration_member_accessor_setter_private$486_parameter(input.parameter)
+		),
 		body: holdsNone('declaration.member.accessor.setter.private.statements', statements$first, input.statements ?? [])
 			? b.statementBlock()
 			: b.statementBlock(
@@ -187905,8 +187532,16 @@ const declaration_member_accessor_setter_private_name$486 = (
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.methodDefinitionSetter({
-		name: b.privatePropertyIdentifier(declaration_member_accessor_setter_private_name$486_name(input.name)),
-		parameter: b.setterParameters(declaration_member_accessor_setter_private_name$486_parameter(input.parameter)),
+		name: b.privatePropertyIdentifier(
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.private_name.name')
+				: declaration_member_accessor_setter_private_name$486_name(input.name)
+		),
+		parameter: b.setterParameters(
+			input.parameter === undefined
+				? missing('declaration.member.accessor.setter.private_name.parameter')
+				: declaration_member_accessor_setter_private_name$486_parameter(input.parameter)
+		),
 		body: holdsNone(
 			'declaration.member.accessor.setter.private_name.statements',
 			statements$first,
@@ -187937,12 +187572,18 @@ const declaration_member_accessor_setter_protected$486 = (
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.methodDefinitionSetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_setter_protected$486_name$computedPropertyName(input.name)
-					: declaration_member_accessor_setter_protected$486_name(input.name)
-				: declaration_member_accessor_setter_protected$486_name(input.name),
-		parameter: b.setterParameters(declaration_member_accessor_setter_protected$486_parameter(input.parameter)),
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.protected.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_setter_protected$486_name$computedPropertyName(input.name)
+						: declaration_member_accessor_setter_protected$486_name(input.name)
+					: declaration_member_accessor_setter_protected$486_name(input.name),
+		parameter: b.setterParameters(
+			input.parameter === undefined
+				? missing('declaration.member.accessor.setter.protected.parameter')
+				: declaration_member_accessor_setter_protected$486_parameter(input.parameter)
+		),
 		body: holdsNone('declaration.member.accessor.setter.protected.statements', statements$first, input.statements ?? [])
 			? b.statementBlock()
 			: b.statementBlock(
@@ -187970,12 +187611,18 @@ const declaration_member_accessor_setter_public$486 = (
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.methodDefinitionSetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_setter_public$486_name$computedPropertyName(input.name)
-					: declaration_member_accessor_setter_public$486_name(input.name)
-				: declaration_member_accessor_setter_public$486_name(input.name),
-		parameter: b.setterParameters(declaration_member_accessor_setter_public$486_parameter(input.parameter)),
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.public.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_setter_public$486_name$computedPropertyName(input.name)
+						: declaration_member_accessor_setter_public$486_name(input.name)
+					: declaration_member_accessor_setter_public$486_name(input.name),
+		parameter: b.setterParameters(
+			input.parameter === undefined
+				? missing('declaration.member.accessor.setter.public.parameter')
+				: declaration_member_accessor_setter_public$486_parameter(input.parameter)
+		),
 		body: holdsNone('declaration.member.accessor.setter.public.statements', statements$first, input.statements ?? [])
 			? b.statementBlock()
 			: b.statementBlock(
@@ -188001,12 +187648,18 @@ const declaration_member_accessor_setter_signature$489 = (
 	);
 	return b.methodSignatureSetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_setter_signature$489_name$computedPropertyName(input.name)
-					: declaration_member_accessor_setter_signature$489_name(input.name)
-				: declaration_member_accessor_setter_signature$489_name(input.name),
-		parameter: b.setterParameters(declaration_member_accessor_setter_signature$489_parameter(input.parameter)),
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.signature.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_setter_signature$489_name$computedPropertyName(input.name)
+						: declaration_member_accessor_setter_signature$489_name(input.name)
+					: declaration_member_accessor_setter_signature$489_name(input.name),
+		parameter: b.setterParameters(
+			input.parameter === undefined
+				? missing('declaration.member.accessor.setter.signature.parameter')
+				: declaration_member_accessor_setter_signature$489_parameter(input.parameter)
+		),
 		static: (input.$modifiers ?? []).includes('static'),
 		override: (input.$modifiers ?? []).includes('override')
 	});
@@ -188025,11 +187678,13 @@ const declaration_member_accessor_setter_signature_abstract$495 = (
 	);
 	return b.abstractMethodSignatureSetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_setter_signature_abstract$495_name$computedPropertyName(input.name)
-					: declaration_member_accessor_setter_signature_abstract$495_name(input.name)
-				: declaration_member_accessor_setter_signature_abstract$495_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.signature.abstract.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_setter_signature_abstract$495_name$computedPropertyName(input.name)
+						: declaration_member_accessor_setter_signature_abstract$495_name(input.name)
+					: declaration_member_accessor_setter_signature_abstract$495_name(input.name),
 		parameter: b.setterParameters(declaration_member_accessor_setter_signature_abstract$495_parameter(input.parameter)),
 		override: (input.$modifiers ?? []).includes('override')
 	});
@@ -188052,11 +187707,13 @@ const declaration_member_accessor_setter_signature_abstract_private$495 = (
 	);
 	return b.abstractMethodSignatureSetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_setter_signature_abstract_private$495_name$computedPropertyName(input.name)
-					: declaration_member_accessor_setter_signature_abstract_private$495_name(input.name)
-				: declaration_member_accessor_setter_signature_abstract_private$495_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.signature.abstract.private.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_setter_signature_abstract_private$495_name$computedPropertyName(input.name)
+						: declaration_member_accessor_setter_signature_abstract_private$495_name(input.name)
+					: declaration_member_accessor_setter_signature_abstract_private$495_name(input.name),
 		parameter: b.setterParameters(
 			declaration_member_accessor_setter_signature_abstract_private$495_parameter(input.parameter)
 		),
@@ -188082,11 +187739,13 @@ const declaration_member_accessor_setter_signature_abstract_protected$495 = (
 	);
 	return b.abstractMethodSignatureSetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_setter_signature_abstract_protected$495_name$computedPropertyName(input.name)
-					: declaration_member_accessor_setter_signature_abstract_protected$495_name(input.name)
-				: declaration_member_accessor_setter_signature_abstract_protected$495_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.signature.abstract.protected.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_setter_signature_abstract_protected$495_name$computedPropertyName(input.name)
+						: declaration_member_accessor_setter_signature_abstract_protected$495_name(input.name)
+					: declaration_member_accessor_setter_signature_abstract_protected$495_name(input.name),
 		parameter: b.setterParameters(
 			declaration_member_accessor_setter_signature_abstract_protected$495_parameter(input.parameter)
 		),
@@ -188112,11 +187771,13 @@ const declaration_member_accessor_setter_signature_abstract_public$495 = (
 	);
 	return b.abstractMethodSignatureSetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_setter_signature_abstract_public$495_name$computedPropertyName(input.name)
-					: declaration_member_accessor_setter_signature_abstract_public$495_name(input.name)
-				: declaration_member_accessor_setter_signature_abstract_public$495_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.signature.abstract.public.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_setter_signature_abstract_public$495_name$computedPropertyName(input.name)
+						: declaration_member_accessor_setter_signature_abstract_public$495_name(input.name)
+					: declaration_member_accessor_setter_signature_abstract_public$495_name(input.name),
 		parameter: b.setterParameters(
 			declaration_member_accessor_setter_signature_abstract_public$495_parameter(input.parameter)
 		),
@@ -188138,12 +187799,18 @@ const declaration_member_accessor_setter_signature_private$489 = (
 	);
 	return b.methodSignatureSetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_setter_signature_private$489_name$computedPropertyName(input.name)
-					: declaration_member_accessor_setter_signature_private$489_name(input.name)
-				: declaration_member_accessor_setter_signature_private$489_name(input.name),
-		parameter: b.setterParameters(declaration_member_accessor_setter_signature_private$489_parameter(input.parameter)),
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.signature.private.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_setter_signature_private$489_name$computedPropertyName(input.name)
+						: declaration_member_accessor_setter_signature_private$489_name(input.name)
+					: declaration_member_accessor_setter_signature_private$489_name(input.name),
+		parameter: b.setterParameters(
+			input.parameter === undefined
+				? missing('declaration.member.accessor.setter.signature.private.parameter')
+				: declaration_member_accessor_setter_signature_private$489_parameter(input.parameter)
+		),
 		accessibilityModifier: 53,
 		static: (input.$modifiers ?? []).includes('static'),
 		override: (input.$modifiers ?? []).includes('override')
@@ -188166,9 +187833,15 @@ const declaration_member_accessor_setter_signature_private_name$489 = (
 		['override', 'static']
 	);
 	return b.methodSignatureSetter({
-		name: b.privatePropertyIdentifier(declaration_member_accessor_setter_signature_private_name$489_name(input.name)),
+		name: b.privatePropertyIdentifier(
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.signature.private_name.name')
+				: declaration_member_accessor_setter_signature_private_name$489_name(input.name)
+		),
 		parameter: b.setterParameters(
-			declaration_member_accessor_setter_signature_private_name$489_parameter(input.parameter)
+			input.parameter === undefined
+				? missing('declaration.member.accessor.setter.signature.private_name.parameter')
+				: declaration_member_accessor_setter_signature_private_name$489_parameter(input.parameter)
 		),
 		static: (input.$modifiers ?? []).includes('static'),
 		override: (input.$modifiers ?? []).includes('override')
@@ -188188,13 +187861,17 @@ const declaration_member_accessor_setter_signature_protected$489 = (
 	);
 	return b.methodSignatureSetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_setter_signature_protected$489_name$computedPropertyName(input.name)
-					: declaration_member_accessor_setter_signature_protected$489_name(input.name)
-				: declaration_member_accessor_setter_signature_protected$489_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.signature.protected.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_setter_signature_protected$489_name$computedPropertyName(input.name)
+						: declaration_member_accessor_setter_signature_protected$489_name(input.name)
+					: declaration_member_accessor_setter_signature_protected$489_name(input.name),
 		parameter: b.setterParameters(
-			declaration_member_accessor_setter_signature_protected$489_parameter(input.parameter)
+			input.parameter === undefined
+				? missing('declaration.member.accessor.setter.signature.protected.parameter')
+				: declaration_member_accessor_setter_signature_protected$489_parameter(input.parameter)
 		),
 		accessibilityModifier: 54,
 		static: (input.$modifiers ?? []).includes('static'),
@@ -188215,12 +187892,18 @@ const declaration_member_accessor_setter_signature_public$489 = (
 	);
 	return b.methodSignatureSetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_setter_signature_public$489_name$computedPropertyName(input.name)
-					: declaration_member_accessor_setter_signature_public$489_name(input.name)
-				: declaration_member_accessor_setter_signature_public$489_name(input.name),
-		parameter: b.setterParameters(declaration_member_accessor_setter_signature_public$489_parameter(input.parameter)),
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.signature.public.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_setter_signature_public$489_name$computedPropertyName(input.name)
+						: declaration_member_accessor_setter_signature_public$489_name(input.name)
+					: declaration_member_accessor_setter_signature_public$489_name(input.name),
+		parameter: b.setterParameters(
+			input.parameter === undefined
+				? missing('declaration.member.accessor.setter.signature.public.parameter')
+				: declaration_member_accessor_setter_signature_public$489_parameter(input.parameter)
+		),
 		accessibilityModifier: 52,
 		static: (input.$modifiers ?? []).includes('static'),
 		override: (input.$modifiers ?? []).includes('override')
@@ -189068,8 +188751,8 @@ const declaration_member_method$484 = (
 		['async', 'computed', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -189082,22 +188765,18 @@ const declaration_member_method$484 = (
 						? declaration_member_method$484_name$computedPropertyName(input.name)
 						: declaration_member_method$484_name(input.name)
 					: declaration_member_method$484_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method$484_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method$484_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method$484_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method$484_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method$484_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined ? undefined : declaration_member_method$484_returnType(input.returnType),
 			parameters: b.formalParameters(
@@ -189128,22 +188807,18 @@ const declaration_member_method$484 = (
 						? declaration_member_method$484_name$computedPropertyName(input.name)
 						: declaration_member_method$484_name(input.name)
 					: declaration_member_method$484_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method$484_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method$484_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method$484_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method$484_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method$484_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined ? undefined : declaration_member_method$484_returnType(input.returnType),
 			parameters: b.formalParameters(
@@ -189192,8 +188867,8 @@ const declaration_member_method_private$484 = (
 		['async', 'computed', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.private.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -189206,22 +188881,18 @@ const declaration_member_method_private$484 = (
 						? declaration_member_method_private$484_name$computedPropertyName(input.name)
 						: declaration_member_method_private$484_name(input.name)
 					: declaration_member_method_private$484_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.private.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_private$484_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_private$484_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.private.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_private$484_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_private$484_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_private$484_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined ? undefined : declaration_member_method_private$484_returnType(input.returnType),
 			parameters: b.formalParameters(
@@ -189253,22 +188924,18 @@ const declaration_member_method_private$484 = (
 						? declaration_member_method_private$484_name$computedPropertyName(input.name)
 						: declaration_member_method_private$484_name(input.name)
 					: declaration_member_method_private$484_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.private.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_private$484_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_private$484_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.private.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_private$484_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_private$484_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_private$484_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined ? undefined : declaration_member_method_private$484_returnType(input.returnType),
 			parameters: b.formalParameters(
@@ -189318,8 +188985,8 @@ const declaration_member_method_private_name$484 = (
 		['async', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.private_name.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -189327,22 +188994,18 @@ const declaration_member_method_private_name$484 = (
 	if (input.receiver === undefined)
 		return b.methodDefinitionPlain({
 			name: b.privatePropertyIdentifier(declaration_member_method_private_name$484_name(input.name)),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.private_name.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_private_name$484_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_private_name$484_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.private_name.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_private_name$484_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_private_name$484_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_private_name$484_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -189370,22 +189033,18 @@ const declaration_member_method_private_name$484 = (
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDefinitionPlain({
 			name: b.privatePropertyIdentifier(declaration_member_method_private_name$484_name(input.name)),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.private_name.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_private_name$484_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_private_name$484_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.private_name.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_private_name$484_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_private_name$484_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_private_name$484_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -189436,8 +189095,8 @@ const declaration_member_method_protected$484 = (
 		['async', 'computed', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.protected.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -189450,22 +189109,18 @@ const declaration_member_method_protected$484 = (
 						? declaration_member_method_protected$484_name$computedPropertyName(input.name)
 						: declaration_member_method_protected$484_name(input.name)
 					: declaration_member_method_protected$484_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.protected.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_protected$484_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_protected$484_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.protected.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_protected$484_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_protected$484_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_protected$484_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -189499,22 +189154,18 @@ const declaration_member_method_protected$484 = (
 						? declaration_member_method_protected$484_name$computedPropertyName(input.name)
 						: declaration_member_method_protected$484_name(input.name)
 					: declaration_member_method_protected$484_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.protected.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_protected$484_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_protected$484_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.protected.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_protected$484_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_protected$484_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_protected$484_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -189566,8 +189217,8 @@ const declaration_member_method_public$484 = (
 		['async', 'computed', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.public.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -189580,22 +189231,18 @@ const declaration_member_method_public$484 = (
 						? declaration_member_method_public$484_name$computedPropertyName(input.name)
 						: declaration_member_method_public$484_name(input.name)
 					: declaration_member_method_public$484_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.public.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_public$484_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_public$484_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.public.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_public$484_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_public$484_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_public$484_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined ? undefined : declaration_member_method_public$484_returnType(input.returnType),
 			parameters: b.formalParameters(
@@ -189627,22 +189274,18 @@ const declaration_member_method_public$484 = (
 						? declaration_member_method_public$484_name$computedPropertyName(input.name)
 						: declaration_member_method_public$484_name(input.name)
 					: declaration_member_method_public$484_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.public.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_public$484_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_public$484_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.public.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_public$484_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_public$484_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_public$484_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined ? undefined : declaration_member_method_public$484_returnType(input.returnType),
 			parameters: b.formalParameters(
@@ -191230,8 +190873,8 @@ const declaration_member_method_static$484 = (
 		['async', 'computed', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -191244,22 +190887,18 @@ const declaration_member_method_static$484 = (
 						? declaration_member_method_static$484_name$computedPropertyName(input.name)
 						: declaration_member_method_static$484_name(input.name)
 					: declaration_member_method_static$484_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static$484_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_static$484_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static$484_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_static$484_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static$484_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined ? undefined : declaration_member_method_static$484_returnType(input.returnType),
 			parameters: b.formalParameters(
@@ -191291,22 +190930,18 @@ const declaration_member_method_static$484 = (
 						? declaration_member_method_static$484_name$computedPropertyName(input.name)
 						: declaration_member_method_static$484_name(input.name)
 					: declaration_member_method_static$484_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static$484_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_static$484_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static$484_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_static$484_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static$484_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined ? undefined : declaration_member_method_static$484_returnType(input.returnType),
 			parameters: b.formalParameters(
@@ -191356,8 +190991,8 @@ const declaration_member_method_static_private$484 = (
 		['async', 'computed', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.private.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -191370,22 +191005,18 @@ const declaration_member_method_static_private$484 = (
 						? declaration_member_method_static_private$484_name$computedPropertyName(input.name)
 						: declaration_member_method_static_private$484_name(input.name)
 					: declaration_member_method_static_private$484_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.private.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_private$484_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_static_private$484_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.private.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_private$484_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_static_private$484_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_private$484_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -191420,22 +191051,18 @@ const declaration_member_method_static_private$484 = (
 						? declaration_member_method_static_private$484_name$computedPropertyName(input.name)
 						: declaration_member_method_static_private$484_name(input.name)
 					: declaration_member_method_static_private$484_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.private.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_private$484_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_static_private$484_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.private.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_private$484_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_static_private$484_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_private$484_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -191492,8 +191119,8 @@ const declaration_member_method_static_private_name$484 = (
 		['async', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.private_name.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -191501,22 +191128,18 @@ const declaration_member_method_static_private_name$484 = (
 	if (input.receiver === undefined)
 		return b.methodDefinitionPlain({
 			name: b.privatePropertyIdentifier(declaration_member_method_static_private_name$484_name(input.name)),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.private_name.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_private_name$484_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_static_private_name$484_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.private_name.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_private_name$484_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_static_private_name$484_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_private_name$484_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -191549,22 +191172,18 @@ const declaration_member_method_static_private_name$484 = (
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDefinitionPlain({
 			name: b.privatePropertyIdentifier(declaration_member_method_static_private_name$484_name(input.name)),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.private_name.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_private_name$484_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_static_private_name$484_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.private_name.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_private_name$484_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_static_private_name$484_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_private_name$484_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -191624,8 +191243,8 @@ const declaration_member_method_static_protected$484 = (
 		['async', 'computed', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.protected.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -191638,22 +191257,18 @@ const declaration_member_method_static_protected$484 = (
 						? declaration_member_method_static_protected$484_name$computedPropertyName(input.name)
 						: declaration_member_method_static_protected$484_name(input.name)
 					: declaration_member_method_static_protected$484_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.protected.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_protected$484_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_static_protected$484_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.protected.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_protected$484_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_static_protected$484_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_protected$484_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -191688,22 +191303,18 @@ const declaration_member_method_static_protected$484 = (
 						? declaration_member_method_static_protected$484_name$computedPropertyName(input.name)
 						: declaration_member_method_static_protected$484_name(input.name)
 					: declaration_member_method_static_protected$484_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.protected.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_protected$484_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_static_protected$484_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.protected.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_protected$484_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_static_protected$484_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_protected$484_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -191756,8 +191367,8 @@ const declaration_member_method_static_public$484 = (
 		['async', 'computed', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.public.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -191770,22 +191381,18 @@ const declaration_member_method_static_public$484 = (
 						? declaration_member_method_static_public$484_name$computedPropertyName(input.name)
 						: declaration_member_method_static_public$484_name(input.name)
 					: declaration_member_method_static_public$484_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.public.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_public$484_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_static_public$484_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.public.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_public$484_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_static_public$484_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_public$484_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -191820,22 +191427,18 @@ const declaration_member_method_static_public$484 = (
 						? declaration_member_method_static_public$484_name$computedPropertyName(input.name)
 						: declaration_member_method_static_public$484_name(input.name)
 					: declaration_member_method_static_public$484_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.public.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_public$484_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_static_public$484_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.public.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_public$484_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_static_public$484_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_public$484_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -192839,8 +192442,8 @@ const declaration_type_class$248 = (
 		'typeParameters'
 	]);
 	if (input.members === undefined) return missing('declaration.type.class.members');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const members$first = (input.members ?? [])[0];
 	const members$rest = (input.members ?? []).slice(1);
 	const implements$first = (input.implements ?? [])[0];
@@ -192849,22 +192452,18 @@ const declaration_type_class$248 = (
 		return b.classDeclaration({
 			attributes: (input.attributes ?? []).map(declaration_type_class$248_attributes),
 			name: declaration_type_class$248_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.type.class.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_type_class$248_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_type_class$248_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.type.class.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_type_class$248_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_type_class$248_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_type_class$248_typeParameters(input.typeParameters),
+					),
 			body: holdsNone('declaration.type.class.members', members$first, input.members ?? [])
 				? b.classBody()
 				: b.classBody(
@@ -192888,22 +192487,18 @@ const declaration_type_class$248 = (
 		return b.classDeclaration({
 			attributes: (input.attributes ?? []).map(declaration_type_class$248_attributes),
 			name: declaration_type_class$248_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.type.class.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_type_class$248_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_type_class$248_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.type.class.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_type_class$248_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_type_class$248_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_type_class$248_typeParameters(input.typeParameters),
+					),
 			body: holdsNone('declaration.type.class.members', members$first, input.members ?? [])
 				? b.classBody()
 				: b.classBody(
@@ -192934,8 +192529,8 @@ const declaration_type_class$313 = (
 		['abstract']
 	);
 	if (input.members === undefined) return missing('declaration.type.class.members');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const members$first = (input.members ?? [])[0];
 	const members$rest = (input.members ?? []).slice(1);
 	const implements$first = (input.implements ?? [])[0];
@@ -192944,22 +192539,18 @@ const declaration_type_class$313 = (
 		return b.abstractClassDeclaration({
 			attributes: (input.attributes ?? []).map(declaration_type_class$313_attributes),
 			name: declaration_type_class$313_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.type.class.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_type_class$313_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_type_class$313_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.type.class.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_type_class$313_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_type_class$313_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_type_class$313_typeParameters(input.typeParameters),
+					),
 			body: holdsNone('declaration.type.class.members', members$first, input.members ?? [])
 				? b.classBody()
 				: b.classBody(
@@ -192983,22 +192574,18 @@ const declaration_type_class$313 = (
 		return b.abstractClassDeclaration({
 			attributes: (input.attributes ?? []).map(declaration_type_class$313_attributes),
 			name: declaration_type_class$313_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.type.class.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_type_class$313_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_type_class$313_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.type.class.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_type_class$313_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_type_class$313_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_type_class$313_typeParameters(input.typeParameters),
+					),
 			body: holdsNone('declaration.type.class.members', members$first, input.members ?? [])
 				? b.classBody()
 				: b.classBody(
@@ -194400,7 +193987,6 @@ const expression_function$250 = (
 		['name', 'parameters', 'receiver', 'returnType', 'statements', 'typeParameters'],
 		['async']
 	);
-	if (input.parameters === undefined) return missing('expression.function.parameters');
 	if (input.statements === undefined) return missing('expression.function.statements');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -194486,7 +194072,6 @@ const expression_function$252 = (
 		['name', 'parameters', 'receiver', 'returnType', 'statements', 'typeParameters'],
 		['async', 'generator']
 	);
-	if (input.parameters === undefined) return missing('expression.function.parameters');
 	if (input.statements === undefined) return missing('expression.function.statements');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);

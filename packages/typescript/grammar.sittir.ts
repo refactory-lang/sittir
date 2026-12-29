@@ -803,6 +803,7 @@ export default grammar(enrich(base), wire({
 			1: variant('block')
 		},
 		literal_type: { 0: variant('negative_number') },
+		_call_signature: { 'return_type:/0/(type_annotation)': arm.default },
 		_number: { '0/0': { type: 'STRING', value: '-' } },
 		number: {
 			'0/0/0': field('radix_prefix'),

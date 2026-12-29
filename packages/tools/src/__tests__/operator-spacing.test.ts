@@ -16,8 +16,12 @@ const SPACED: Readonly<Record<string, Readonly<Record<string, readonly string[]>
 	typescript: { binaryExpressionDefault: ['operator'], assignmentExpression: ['eq'], augmentedAssignmentExpression: ['operator'], ternaryExpression: ['qmark', 'colon'] }
 };
 
+type Builders = Readonly<Record<string, ((slots: object) => unknown) & Readonly<Record<string, (slots: object) => unknown>>>>;
+
+const CSHARP_FORMS: Readonly<Record<string, string>> = { '&': 'reference', '--': 'update', '++': 'update' };
+
 const UNARY: Readonly<Record<string, readonly [builder: string, operand: string, operators: readonly string[]]>> = {
-	csharp: ['prefixUnaryExpression', 'expression', ['-', '+', '!', '~', '&', '^', '--', '++']],
+	csharp: ['prefixUnaryExpression', 'argument', ['-', '+', '!', '~', '&', '^', '--', '++']],
 	go: ['unaryExpression', 'argument', ['-', '+', '!', '^', '*', '&', '<-']],
 	java: ['unaryExpression', 'argument', ['-', '+', '!', '~']],
 	python: ['unaryOperator', 'argument', ['-', '+', '~']],
@@ -84,10 +88,15 @@ describe.each(Object.keys(FRAMES))('%s: an operator right beside another', async
 		it.each(STORAGES)('is read as the two written apart when one is built around the other, in %s storage', async (nodeStorage) => {
 			using engine = await createEngine(language, { nodeStorage, ...options });
 			const [builder, operand, operators] = UNARY[grammar]!;
-			const build = (engine.build as unknown as Readonly<Record<string, (slots: object) => unknown>>)[builder]!;
+			const unary = (engine.build as unknown as Builders)[builder]!;
+			const formOf = (operator: string): string | undefined => (grammar === 'csharp' ? (CSHARP_FORMS[operator] ?? 'operator') : undefined);
+			const build = (operator: string, value: unknown): unknown => {
+				const form = formOf(operator);
+				return (form === undefined ? unary : unary[form]!)({ ...(form === 'reference' ? {} : { operator }), [operand]: value });
+			};
 			const otherwise = operators.flatMap((outer) =>
 				operators.flatMap((inner) => {
-					const made = String(build({ operator: outer, [operand]: build({ operator: inner, [operand]: 'a' }) }));
+					const made = String(build(outer, build(inner, 'a')));
 					return readingOf(made) === readingOf(`${outer} ${inner} a`) ? [] : [`${outer} ${inner} a -> ${made}`];
 				})
 			);

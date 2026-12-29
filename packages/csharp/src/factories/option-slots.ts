@@ -19,3 +19,18 @@ export function _resolve0(v: unknown, where: string): any {
 	}
 	return _refuse(v, where, 'one of ";"');
 }
+
+export function _resolve1(v: unknown, where: string): any {
+	if (v === undefined || v === null) return undefined;
+	switch (typeof v) {
+		case 'number':
+			return v;
+		case 'string':
+			switch (v) {
+				case ',':
+					return TSKindId.Comma;
+			}
+			break;
+	}
+	return _refuse(v, where, 'one of ","');
+}

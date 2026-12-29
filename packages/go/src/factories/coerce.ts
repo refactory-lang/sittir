@@ -597,6 +597,7 @@ function _resolve0(v: unknown, where: string): any {
 	switch (typeof v) {
 		case 'string':
 			if (F._leafRe_buildRawStringLiteralContent.test(v)) return coerceToImportSpecList(v as never);
+			if (F._leafRe_buildInterpretedStringLiteralContent.test(v)) return coerceToImportSpecList(v as never);
 			break;
 		case 'object':
 			if (Array.isArray(v)) return coerceToImportSpecList(v as never);
@@ -645,17 +646,23 @@ function _resolve1(v: unknown, where: string): any {
 function _resolve2(v: unknown, where: string): Admit<NonNullable<T.ImportSpec['_module']>>;
 function _resolve2(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place3(v);
+	if (isNodeValue(v)) {
+		if (Array.isArray(v)) return _resolve2([...v], where);
+		return F.place3(v);
+	}
 	switch (typeof v) {
+		case 'string':
+			if (F._leafRe_buildInterpretedStringLiteralContent.test(v)) return coerceToInterpretedStringLiteral(v as never);
+			break;
 		case 'object':
-			if (Array.isArray(v)) break;
+			if (Array.isArray(v)) return coerceToInterpretedStringLiteral(_only(v) as never);
 			if ('$type' in v) {
 				const tagged = _tagged5(v, where);
 				if (tagged !== undefined) return F.place3(tagged);
 			}
 			break;
 	}
-	return _refuse(v, where, 'raw_string_literal, interpreted_string_literal');
+	return _refuse(v, where, 'interpreted_string_literal, raw_string_literal');
 }
 
 function _resolve_import_specs(v: unknown, where: string): Admit<NonNullable<T.ImportSpecList['_import_specs']>>;
@@ -3292,8 +3299,29 @@ function _resolve29(v: unknown, where: string): any {
 	return _refuse(v, where, 'text');
 }
 
-function _resolve30(v: unknown, where: string): Admit<NonNullable<T.FieldDeclarationEmbedded['_type']>>;
+function _resolve30(v: unknown, where: string): Admit<NonNullable<T.FieldDeclarationNamed['_tag']>>;
 function _resolve30(v: unknown, where: string): any {
+	if (v === undefined || v === null) return v;
+	if (isNodeValue(v)) {
+		if (Array.isArray(v)) return _resolve30([...v], where);
+		return F.place45(v);
+	}
+	switch (typeof v) {
+		case 'string':
+			return coerceToRawStringLiteral(v as never);
+		case 'object':
+			if (Array.isArray(v)) return coerceToRawStringLiteral(v as never);
+			if ('$type' in v) {
+				const tagged = _tagged61(v, where);
+				if (tagged !== undefined) return F.place45(tagged);
+			}
+			break;
+	}
+	return _refuse(v, where, 'interpreted_string_literal, raw_string_literal');
+}
+
+function _resolve31(v: unknown, where: string): Admit<NonNullable<T.FieldDeclarationEmbedded['_type']>>;
+function _resolve31(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -3359,7 +3387,7 @@ function _resolve30(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged61(v, where);
+				const tagged = _tagged62(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -3380,7 +3408,7 @@ function _resolve_for_clause(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged62(v);
+				const tagged = _tagged63(v);
 				if (tagged !== undefined) return tagged;
 				break;
 			}
@@ -3429,7 +3457,7 @@ function _resolve_range_clause(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToRangeClauseBare(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged63(v, where);
+				const tagged = _tagged64(v, where);
 				if (tagged !== undefined) return F.placeRangeClause(tagged);
 			}
 			break;
@@ -3561,6 +3589,8 @@ function _tagged5(
 			return coerceToRawStringLiteral(v as never);
 		case TSKindId.InterpretedStringLiteral:
 			return coerceToInterpretedStringLiteral(v as never);
+		default:
+			return _tagged46(v, where);
 	}
 }
 
@@ -5371,6 +5401,23 @@ function _tagged61(
 	where: string
 ): any {
 	switch (v.$type) {
+		case TSKindId.RawStringLiteralContent:
+			return F.buildRawStringLiteralContent(_text(v, where) as never);
+		case TSKindId.RawStringLiteral:
+			return coerceToRawStringLiteral(v as never);
+		case TSKindId.InterpretedStringLiteral:
+			return coerceToInterpretedStringLiteral(v as never);
+	}
+}
+
+function _tagged62(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): any {
+	switch (v.$type) {
 		case TSKindId.Identifier:
 			return F.buildIdentifier_unguarded(_word(_text(v, where), refusedWords2, where) as never);
 		case TSKindId.GenericType:
@@ -5382,14 +5429,14 @@ function _tagged61(
 	}
 }
 
-function _tagged62(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged63(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.ForClause:
 			return coerceToForClause(v as never);
 	}
 }
 
-function _tagged63(
+function _tagged64(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8511,7 +8558,7 @@ export function coerceToFieldDeclarationNamed(
 			NonNullable<T.FieldDeclarationNamed['_name']>
 		>,
 		type: _resolve_type(input.type, 'FieldDeclarationNamed.type'),
-		tag: _resolve2(input.tag, 'FieldDeclarationNamed.tag')
+		tag: _resolve30(input.tag, 'FieldDeclarationNamed.tag')
 	});
 }
 
@@ -8530,8 +8577,8 @@ export function coerceToFieldDeclarationEmbedded(
 	}
 	currentHandle()?.admit?.(TSKindId.FieldDeclarationEmbedded, [_cfg], undefined, true);
 	return F.buildFieldDeclarationEmbedded({
-		type: _resolve30(_cfg.type, 'FieldDeclarationEmbedded.type'),
-		tag: _resolve2(_cfg.tag, 'FieldDeclarationEmbedded.tag')
+		type: _resolve31(_cfg.type, 'FieldDeclarationEmbedded.type'),
+		tag: _resolve30(_cfg.tag, 'FieldDeclarationEmbedded.tag')
 	});
 }
 
@@ -11279,16 +11326,16 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 				case 'type':
 					return _resolve_type(value, where);
 				case 'tag':
-					return _resolve2(value, where);
+					return _resolve30(value, where);
 			}
 			break;
 		case TSKindId.FieldDeclarationEmbedded:
 			where = 'FieldDeclarationEmbedded.' + slot;
 			switch (slot) {
 				case 'type':
-					return _resolve30(value, where);
+					return _resolve31(value, where);
 				case 'tag':
-					return _resolve2(value, where);
+					return _resolve30(value, where);
 			}
 			break;
 		case TSKindId.FloatLiteralPoint:

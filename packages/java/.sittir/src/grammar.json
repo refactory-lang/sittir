@@ -10370,11 +10370,7 @@
               "type": "SYMBOL",
               "name": "finally_clause"
             }
-          ],
-          "annotations": {
-            "variantOf": "try_statement",
-            "definedBy": "enrich"
-          }
+          ]
         }
       ],
       "annotations": {

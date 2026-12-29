@@ -198,11 +198,6 @@ export const enumBody$seated: EmptyForm<
 	Seat<T.EnumBody.LooseArgs, ReturnType<typeof C.coerceToEnumBody>>
 > = withEmptyForm(K.enumBody$enumConstants(C.coerceToEnumBody, C.coerceToEnumConstants));
 
-export const methodDeclaration$seated: Seat<
-	T.MethodDeclaration.LooseArgs,
-	ReturnType<typeof C.coerceToMethodDeclaration>
-> = K.methodDeclaration$branch(C.coerceToMethodDeclaration);
-
 export const wildcardBound$seated: Seat<
 	T.WildcardBound.LooseArgs,
 	ReturnType<typeof C.coerceToWildcardBound>

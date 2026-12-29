@@ -4,6 +4,8 @@ import type {
 	VarDeclaration,
 	ParameterDeclaration,
 	TypeDeclaration,
+	RawStringLiteral,
+	InterpretedStringLiteral,
 	Identifier,
 	BoundByKindId,
 	LeafScalarMap,
@@ -12,8 +14,14 @@ import type {
 export type * from './types.js';
 export type Declaration = ConstDeclaration | TypeDeclaration | VarDeclaration;
 
+export type StringLiteral = RawStringLiteral | InterpretedStringLiteral;
+
 export namespace Declaration {
 	export type Kind = '_declaration';
+}
+
+export namespace StringLiteral {
+	export type Kind = '_string_literal';
 }
 
 export interface FoldFacts {

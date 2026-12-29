@@ -36,7 +36,7 @@ export interface UnresolvedRef {
 	readonly name: string;
 }
 
-export type FieldStorageKind = 'verbatim' | 'boolean' | 'count' | 'bitflag' | 'kindEnum' | 'mixedEnum';
+export type FieldStorageKind = 'verbatim' | 'boolean' | 'count' | 'kindEnum' | 'mixedEnum';
 
 export type ModelType =
 	| 'envelope'
