@@ -14259,7 +14259,12 @@ export function coerceToPreprocIfInAttributeList(
 }
 
 export function coerceToPreprocElseInAttributeList<const I extends T.PreprocElseInAttributeList.Loose | undefined>(
-	input: RefusingInput<I, T.PreprocElseInAttributeList.Loose>
+	input: RefusingInput<
+		I,
+		| T.PreprocElseInAttributeList.Loose
+		| RefusedWordsAt<T.PreprocElseInAttributeList, 'attributeList'>
+		| ShadowedTextsAt<T.PreprocElseInAttributeList, 'attributeList'>
+	>
 ): ReturnType<typeof F.buildPreprocElseInAttributeList>;
 
 export function coerceToPreprocElseInAttributeList(

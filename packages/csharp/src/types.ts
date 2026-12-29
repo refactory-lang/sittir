@@ -4293,6 +4293,7 @@ export interface ClassDeclaration {
 		readonly name: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly attributes: _W0;
 		readonly name: _W0;
 		readonly typeParameters: _W0;
 		readonly parameters: _W0;
@@ -4477,6 +4478,7 @@ export interface StructDeclaration {
 		readonly name: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly attributes: _W0;
 		readonly name: _W0;
 		readonly typeParameters: _W0;
 		readonly parameters: _W0;
@@ -4600,6 +4602,7 @@ export interface EnumMemberDeclaration {
 		readonly value: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly attributes: _W0;
 		readonly name: _W0;
 		readonly value: _W1;
 	};
@@ -4753,6 +4756,7 @@ export interface InterfaceDeclaration {
 		readonly name: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly attributes: _W0;
 		readonly name: _W0;
 		readonly typeParameters: _W0;
 		readonly baseList: _W2;
@@ -4923,6 +4927,7 @@ export interface DelegateDeclaration {
 		readonly name: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly attributes: _W0;
 		readonly returnType: _W2;
 		readonly name: _W0;
 		readonly typeParameters: _W0;
@@ -5063,6 +5068,7 @@ export interface TypeParameter {
 		readonly name: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly attributes: _W0;
 		readonly name: _W0;
 	};
 	readonly __slotHints__?: {
@@ -5408,6 +5414,7 @@ export interface OperatorDeclaration {
 		readonly returnType: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly attributes: _W0;
 		readonly returnType: _W2;
 		readonly explicitInterfaceSpecifier: _W0;
 		readonly parameters: _W0;
@@ -5614,6 +5621,7 @@ export interface ConversionOperatorDeclaration {
 		readonly returnType: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly attributes: _W0;
 		readonly explicitInterfaceSpecifier: _W0;
 		readonly returnType: _W2;
 		readonly parameters: _W0;
@@ -5741,6 +5749,9 @@ export interface FieldDeclaration {
 	readonly __placedIds__?: {
 		readonly modifiers: _N11;
 	};
+	readonly __shadowedTexts__?: {
+		readonly attributes: _W0;
+	};
 	readonly __slotHints__?: {
 		readonly attributes: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
 		readonly modifiers: SlotHint<T.Modifiers, true>;
@@ -5846,6 +5857,7 @@ export interface ConstructorDeclaration {
 		readonly name: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly attributes: _W0;
 		readonly name: _W0;
 		readonly parameters: _W0;
 		readonly body: _W1;
@@ -5918,6 +5930,7 @@ export interface DestructorDeclaration {
 		readonly name: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly attributes: _W0;
 		readonly name: _W0;
 		readonly parameters: _W0;
 		readonly body: _W1;
@@ -6088,6 +6101,7 @@ export interface MethodDeclaration {
 		readonly name: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly attributes: _W0;
 		readonly returnType: _W2;
 		readonly explicitInterfaceSpecifier: _W0;
 		readonly name: _W0;
@@ -6269,6 +6283,7 @@ export interface EventDeclaration {
 		readonly name: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly attributes: _W0;
 		readonly type: _W2;
 		readonly explicitInterfaceSpecifier: _W0;
 		readonly name: _W0;
@@ -6373,6 +6388,9 @@ export interface EventFieldDeclaration {
 	};
 	readonly __placedIds__?: {
 		readonly modifiers: _N11;
+	};
+	readonly __shadowedTexts__?: {
+		readonly attributes: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly attributes: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
@@ -6488,6 +6506,7 @@ export interface AccessorDeclaration {
 		readonly body: _N5;
 	};
 	readonly __shadowedTexts__?: {
+		readonly attributes: _W0;
 		readonly body: _W1;
 	};
 	readonly __slotHints__?: {
@@ -6654,6 +6673,7 @@ export interface IndexerDeclaration {
 		readonly type: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly attributes: _W0;
 		readonly type: _W2;
 		readonly explicitInterfaceSpecifier: _W0;
 		readonly parameters: _W0;
@@ -6854,6 +6874,7 @@ export interface PropertyDeclaration {
 		readonly name: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly attributes: _W0;
 		readonly type: _W2;
 		readonly explicitInterfaceSpecifier: _W0;
 		readonly name: _W0;
@@ -7032,6 +7053,7 @@ export interface Parameter {
 		readonly expression: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly attributes: _W0;
 		readonly type: _W2;
 		readonly name: _W0;
 		readonly expression: _W1;
@@ -7133,6 +7155,7 @@ export interface ParameterArray {
 		readonly name: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly attributeLists: _W0;
 		readonly type: _W2;
 		readonly name: _W0;
 	};
@@ -9994,6 +10017,7 @@ export interface LocalFunctionStatement {
 		readonly name: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly attributes: _W0;
 		readonly returnType: _W2;
 		readonly name: _W0;
 		readonly typeParameters: _W0;
@@ -13301,6 +13325,7 @@ export interface LambdaExpression {
 		readonly body: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly attributes: _W0;
 		readonly returnType: _W2;
 		readonly parameters: _W0;
 		readonly body: _W1;
@@ -15569,6 +15594,7 @@ export interface PreprocIfInAttributeList {
 	};
 	readonly __shadowedTexts__?: {
 		readonly condition: _W11;
+		readonly attributeList: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly condition: SlotHint<NonNullable<T.PreprocIfInAttributeList.Config>['condition']>;
@@ -15608,6 +15634,9 @@ export interface PreprocElseInAttributeList {
 	};
 	readonly __bareNodes__?: {
 		readonly attribute_list: _N7;
+	};
+	readonly __shadowedTexts__?: {
+		readonly attributeList: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly attributeList: SlotHint<T.AttributeList, true>;
@@ -15665,6 +15694,7 @@ export interface PreprocElifInAttributeList {
 	};
 	readonly __shadowedTexts__?: {
 		readonly condition: _W11;
+		readonly attributeList: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly condition: SlotHint<NonNullable<T.PreprocElifInAttributeList.Config>['condition']>;
@@ -18418,6 +18448,7 @@ export interface EnumDeclarationWithBody {
 		readonly name: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly attributes: _W0;
 		readonly name: _W0;
 		readonly baseList: _W2;
 		readonly body: _W0;
@@ -18575,6 +18606,7 @@ export interface EnumDeclarationWithoutBody {
 		readonly name: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly attributes: _W0;
 		readonly name: _W0;
 		readonly baseList: _W2;
 	};
@@ -18780,6 +18812,7 @@ export interface RecordDeclarationClass {
 		readonly name: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly attributes: _W0;
 		readonly name: _W0;
 		readonly typeParameters: _W0;
 		readonly parameters: _W0;
@@ -18963,6 +18996,7 @@ export interface RecordDeclarationStruct {
 		readonly name: _W0;
 	};
 	readonly __shadowedTexts__?: {
+		readonly attributes: _W0;
 		readonly name: _W0;
 		readonly typeParameters: _W0;
 		readonly parameters: _W0;

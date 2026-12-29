@@ -107,7 +107,7 @@ import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shar
 import { classifyKindsForResolver } from '../compiler/model/shared.ts';
 import { bareTextTables, isAffixedLeaf, textRoutesAt } from '../compiler/model/bare-text.ts';
 import { wordLeafKinds } from '../compiler/model/reserved-wordsets.ts';
-import { arrayKindAt, bareContentSlot, bareNodeKindsOf, holdsList, opensAndCloses, slotResolverKinds, soleKindOf, wrapsChildren } from '../compiler/model/from.ts';
+import { arrayKindAt, bareContentSlot, bareNodeKindsOf, holdsList, opensAndCloses, placedSlotOf, slotResolverKinds, soleKindOf, wrapsChildren } from '../compiler/model/from.ts';
 import { bareValueSlot, classifyChildFactorySurface, fromBareInput, isSlotBearingCompound, soleSlotFacts, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 
 export { isRequired, isMultiple, isNonEmpty, slotMinimum, slotMaximum, hasOptionalElements, deriveSlotCardinality, deriveChildrenCardinality };
@@ -319,7 +319,7 @@ function reservedTextEnds(slot: AssembledNonterminal, words: readonly string[], 
 		else ends.set(text, !route.via && wordLeaves.includes(route.kind) && slot.reservedWords?.includes(text) === true ? 'reserved' : 'built');
 	}
 	for (const [via, texts] of onward) {
-		const content = bareContentSlot(nodeMap.nodes.get(via)!, nodeMap);
+		const content = bareContentSlot(nodeMap.nodes.get(via)!, nodeMap) ?? placedSlotOf(via, nodeMap);
 		const held = content === undefined ? undefined : reservedTextEnds(content, texts, nodeMap, kindEntries, new Set([...seen, via]));
 		for (const text of texts) ends.set(text, held?.get(text) ?? 'built');
 	}
