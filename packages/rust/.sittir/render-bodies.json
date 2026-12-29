@@ -810,7 +810,7 @@
 			"join": {
 				"previous": false,
 				"next": true,
-				"ends": "."
+				"ends": "&.<|"
 			}
 		},
 		{
@@ -1180,7 +1180,7 @@
 							"join": {
 								"previous": false,
 								"next": true,
-								"ends": "."
+								"ends": "&.<|"
 							}
 						}
 					]
@@ -6433,7 +6433,7 @@
 			"join": {
 				"previous": true,
 				"next": true,
-				"ends": "."
+				"ends": "&.<|"
 			}
 		},
 		{
@@ -6492,7 +6492,7 @@
 			"join": {
 				"previous": true,
 				"next": true,
-				"ends": "."
+				"ends": "&.<|"
 			}
 		},
 		{
@@ -7103,7 +7103,7 @@
 							"join": {
 								"previous": false,
 								"next": true,
-								"ends": "."
+								"ends": "&.<|"
 							}
 						}
 					]
@@ -9866,7 +9866,7 @@
 							"join": {
 								"previous": false,
 								"next": true,
-								"ends": "."
+								"ends": "&.<|"
 							}
 						}
 					]

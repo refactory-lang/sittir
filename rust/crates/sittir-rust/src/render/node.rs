@@ -46843,7 +46843,7 @@ fn render_return_expression<N: ReturnExpressionFields + ?Sized>(node: &N, w: &mu
     w.text("return")?;
     w.site_at(options::SITE_RETURN_EXPRESSION_RETURN_KEYWORD_AFTER);
     if expression.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("."));
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("&.<|"));
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.edge(::sittir_core::types::KindId(274), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
@@ -46856,7 +46856,7 @@ fn render_yield_expression<N: YieldExpressionFields + ?Sized>(node: &N, w: &mut 
     w.text("yield")?;
     w.site_at(options::SITE_YIELD_EXPRESSION_YIELD_KEYWORD_AFTER);
     if expression.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("."));
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("&.<|"));
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.edge(::sittir_core::types::KindId(275), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
@@ -46999,7 +46999,7 @@ fn render_base_field_initializer<N: BaseFieldInitializerFields + ?Sized>(node: &
     w.edge(::sittir_core::types::KindId(286), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("..")?;
     w.site_at(options::SITE_BASE_FIELD_INITIALIZER_DOT_DOT_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("."));
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("&.<|"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_value", ::sittir_core::types::ItemIndex(0), w, |w| value.render(w))?;
     w.edge(::sittir_core::types::KindId(286), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -47262,7 +47262,7 @@ fn render_break_expression<N: BreakExpressionFields + ?Sized>(node: &N, w: &mut 
     w.site_at(options::SITE_BREAK_EXPRESSION_BREAK_KEYWORD_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_label", ::sittir_core::types::ItemIndex(0), w, |w| label.render(w))?;
     if expression.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("."));
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("&.<|"));
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.edge(::sittir_core::types::KindId(304), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
@@ -48712,7 +48712,7 @@ fn render_range_expression_bounded<N: RangeExpressionBoundedFields + ?Sized>(nod
     w.join_arm(::sittir_core::render::JoinArm::BOTH.ending("."));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_operator", ::sittir_core::types::ItemIndex(0), w, |w| operator.render(w))?;
     w.site_at(options::SITE_RANGE_EXPRESSION_BOUNDED_OPERATOR_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::BOTH.ending("."));
+    w.join_arm(::sittir_core::render::JoinArm::BOTH.ending("&.<|"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_end", ::sittir_core::types::ItemIndex(0), w, |w| end.render(w))?;
     w.edge(::sittir_core::types::KindId(401), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -48741,7 +48741,7 @@ fn render_range_expression_upper_bounded<N: RangeExpressionUpperBoundedFields + 
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_operator", ::sittir_core::types::ItemIndex(0), w, |w| operator.render(w))?;
     w.site_at(options::SITE_RANGE_EXPRESSION_UPPER_BOUNDED_OPERATOR_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::BOTH.ending("."));
+    w.join_arm(::sittir_core::render::JoinArm::BOTH.ending("&.<|"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_end", ::sittir_core::types::ItemIndex(0), w, |w| end.render(w))?;
     w.edge(::sittir_core::types::KindId(403), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())

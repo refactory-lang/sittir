@@ -545,7 +545,7 @@ The options object of a refine form. `default` names the refine form the emitted
 
 ### `packages/codegen/src/dsl/primitives/role.ts::role`
 
-Declares what an external is for. A `sentinel` is a token of no width that no node holds and the scanner never emits, read only for where it is valid. An arm that needs one is for the parser only: it makes the lexer take a token there and the parse fail, and the model never has it. A `lookahead` is a token of no width that no node holds and the scanner emits, to tell the parser what stands next. The model has what holds it, without the token. The scanner decides it from the text ahead alone: wherever the token is valid, the same text gets it. The join seams rest on that (`compiler/model/join-seams/oracle.ts::lookaheadsBefore`).
+Declares what an external is for. A `sentinel` is a token of no width that no node holds and the scanner never emits, read only for where it is valid. An arm that needs one is for the parser only: it makes the lexer take a token there and the parse fail, and the model never has it. A `lookahead` is a token of no width that no node holds and the scanner emits, to tell the parser what stands next. The model has what holds it, without the token. The scanner decides it from the text ahead alone: wherever the token is valid, the same text gets it. The join seams rest on that (`compiler/model/join-seams/oracle.ts::statesReading`).
 
 #### body
 

@@ -38,8 +38,6 @@ import {
 	errorNear,
 	leavesOf,
 	type LexEvent,
-	lexStatesOf,
-	lookaheadsBefore,
 	memberBefore,
 	ParseOracle,
 	parsesAsBuilt,
@@ -48,7 +46,8 @@ import {
 	SEAM_SPACE,
 	SPACE_IN_HIDDEN_TOKEN,
 	SPACE_IS_PARSE_ERROR,
-	spaceIsPadding
+	spaceIsPadding,
+	statesReading
 } from './oracle.ts';
 import { readParserTables } from './parser-tables.ts';
 import { isRuleIdUnder } from '../../rule-catalog.ts';
@@ -374,11 +373,26 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 		const next = leaves[k + 1];
 		return k < 0 || next === undefined || next.startIndex !== at ? undefined : memberBefore(rules, seam, leaves[k]!, next);
 	};
-	const readIn = (check: JoinCheck, events: readonly LexEvent[], end: number): Set<number> => {
-		const states = lexStatesOf(events, end, undefined, tables.names[check.symbol]!);
-		if (lookaheadsBefore(events, end, view.lookaheads).some((name) => tables.idsByName.get(name)!.some((id) => tables.isValid(check.state, id)))) states.add(check.state);
+	const lookaheadValid = (state: number, lookahead: string): boolean => tables.idsByName.get(lookahead)!.some((id) => tables.isValid(state, id));
+	const seamStates = new Map<string, Set<number>>();
+	const seamStatesOf = (check: JoinCheck): ReadonlySet<number> => {
+		const key = `${check.seam}|${check.symbol}`;
+		let states = seamStates.get(key);
+		if (states === undefined) {
+			states = new Set([...bySeam.get(check)!.pairs].flatMap((pair) => (walk.symbolOfPair(pair) === check.symbol ? [walk.sourceOfPair(pair)] : [])));
+			seamStates.set(key, states);
+		}
 		return states;
 	};
+	const readIn = (check: JoinCheck, events: readonly LexEvent[], end: number): Set<number> =>
+		statesReading(events, {
+			end,
+			symbol: tables.names[check.symbol]!,
+			state: check.state,
+			seamStates: seamStatesOf(check),
+			lookaheads: view.lookaheads,
+			isValid: lookaheadValid
+		});
 	const resolved = new Map<string, 'differs' | 'same'>();
 	const checkKey = ({ seam, symbol, previous, next }: JoinCheck, state: number): string => `${seam}|${state}|${symbol}|${previous}|${next}`;
 	const attempt = (

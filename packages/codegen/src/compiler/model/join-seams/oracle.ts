@@ -234,6 +234,22 @@ export function lookaheadsBefore(events: readonly LexEvent[], end: number, looka
 	return events.flatMap((event) => (event.offset === event.end && starts.has(event.offset) && lookaheads.has(event.symbol) ? [event.symbol] : []));
 }
 
+export interface TokenRead {
+	readonly end: number;
+	readonly symbol: string;
+	readonly state: number;
+	readonly seamStates: ReadonlySet<number>;
+	readonly lookaheads: ReadonlySet<string>;
+	readonly isValid: (state: number, lookahead: string) => boolean;
+}
+
+export function statesReading(events: readonly LexEvent[], read: TokenRead): Set<number> {
+	const states = lexStatesOf(events, read.end, undefined, read.symbol);
+	const atSeam = [...states].some((state) => read.seamStates.has(state));
+	if (atSeam && lookaheadsBefore(events, read.end, read.lookaheads).some((lookahead) => read.isValid(read.state, lookahead))) states.add(read.state);
+	return states;
+}
+
 export function readsToken(events: readonly LexEvent[], offset: number, end: number): boolean {
 	return events.some((event) => event.state !== ERROR_STATE && event.offset <= offset && event.end === end);
 }

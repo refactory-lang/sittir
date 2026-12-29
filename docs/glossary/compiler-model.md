@@ -5981,7 +5981,19 @@ The parse states the log shows a token lexed in: those of the events ending at `
 
 ### `packages/codegen/src/compiler/model/join-seams/oracle.ts::lookaheadsBefore`
 
-The `lookahead` externals the log shows read, with no width, where the token that ends at `end` begins. A scanner emits a `lookahead` from the text ahead alone, wherever the token is valid, so the same text gets it in every state that takes it. `deriveJoinSeams` therefore counts a check's state as one that read the token whenever one of these is valid in it: the token is read right after the `lookahead`, and the tight and spaced texts answer for that state too. Rust's `break || b` reads `_before_operand` in the state after `break` and the first `|` in the next one. The same holds for a state the parser only passes by reductions, which the log never shows lexing: after `if a {}` as a statement, `|| b` gets the `lookahead` in the block's last state, and the state after the `if` takes it as well. Without this, every check in a state where a `lookahead` is valid stays unbuildable, and a seam that no other state proves keeps an unproven arm.
+The `lookahead` externals the log shows read, with no width, where the token that ends at `end` begins.
+
+### `packages/codegen/src/compiler/model/join-seams/oracle.ts::TokenRead`
+
+What `statesReading` asks about one token of a built text: where it ends, its symbol, the state of the check that asks, the states in which the walk has that symbol at the check's seam (`seamStates`), the grammar's `lookahead` externals, and whether one of them is valid in a state.
+
+### `packages/codegen/src/compiler/model/join-seams/oracle.ts::statesReading`
+
+The parse states that read a token of a built text: those the log shows lexing it, and the asking check's own state where a `lookahead` stood before the token. A scanner emits a `lookahead` from the text ahead alone, wherever the token is valid, so the same text gets it in every state that takes it, and the token is read right after it. Rust's `break || b` reads `_before_operand` in the state after `break` and the first `|` in the next one. The same holds for a state the parser only passes by reductions, which the log never shows lexing: after `if a {}` as a statement, `|| b` gets the `lookahead` in the block's last state, and the state after the `if` takes it as well.
+
+The check's state counts only where the token was read at the check's seam, that is, in a state the walk gives the seam for that symbol. After `return`, the text `& &a` reads two borrows, and it says nothing about a binary `&` before a borrow, which the walk also has in the state after `return`. Such a check stays unbuildable, and the seam keeps the mark its other states prove.
+
+Without the first rule, every check in a state where a `lookahead` is valid stays unbuildable, and a seam that no other state proves keeps an unproven arm.
 
 ### `packages/codegen/src/compiler/model/join-seams/oracle.ts::readsToken`
 
