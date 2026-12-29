@@ -1,6 +1,7 @@
 import type { AnyUntypedNode, EmptyForm, GrammarTypeMap } from '@sittir/types';
-import { describeValue, isNode as isAnyNode, isNodeWhere, nodeText } from './utils.ts';
-import { sidesOf } from './node-data.ts';
+import { describeValue, isNode as isAnyNode, isNodeValue, isNodeWhere } from './utils.ts';
+import { draftInScope } from './draft.ts';
+import { sidesOf, slotOf } from './node-data.ts';
 import { checkedKindId } from './kind-id.ts';
 
 type NamespacePart<M extends GrammarTypeMap, K, P extends 'Node' | 'Loose'> = K extends keyof M['namespaces']
@@ -42,7 +43,7 @@ function refuseBareText(value: unknown, where: string, expected: string, at: str
 }
 
 export function admitAliasContent<T = unknown>(value: unknown, build: (kind: number, content: unknown) => unknown): T {
-	if (Array.isArray(value)) return value.map((item) => admitAliasContent(item, build)) as T;
+	if (Array.isArray(value) && !isNodeValue(value)) return value.map((item) => admitAliasContent(item, build)) as T;
 	const id =
 		isRecord(value) && typeof value.$type === 'number' ? value.$type : typeof value === 'number' ? value : undefined;
 	return (id === undefined ? value : build(id, value)) as T;
@@ -51,14 +52,15 @@ export function admitAliasContent<T = unknown>(value: unknown, build: (kind: num
 export type SplicedEnvelope = readonly [kind: number, content: string, name: string];
 
 export function admitSplicedEnvelope<T = unknown>(value: unknown, envelope: SplicedEnvelope, where: string): T {
-	if (Array.isArray(value)) return value.map((item) => admitSplicedEnvelope(item, envelope, where)) as T;
+	if (Array.isArray(value) && !isNodeValue(value)) return value.map((item) => admitSplicedEnvelope(item, envelope, where)) as T;
 	const [kind, content, name] = envelope;
 	if (!isRecord(value) || value.$type !== kind) return value as T;
-	const sides = sidesOf(value);
+	const draft = draftInScope();
+	const sides = draft === undefined ? sidesOf(value) : draft.sidesOf(value);
 	if (sides !== undefined) {
 		throw new Error(`${where}: takes a ${name}'s content, and this ${name} holds ${Object.keys(sides).join(' and ')} trivia of its own; give that trivia to its content`);
 	}
-	return (value[content] as () => T)();
+	return slotOf(value, content) as T;
 }
 
 export function listStorage<T = unknown>(
@@ -83,6 +85,9 @@ export function kindIdStorage<T = unknown>(value: unknown): T {
 
 export function memberStorage<T = unknown>(value: unknown, where: string): T {
 	if (typeof value === 'string') throw new Error(`${where}: an enum member is given by its kind id, never by its spelling (${JSON.stringify(value)})`);
+	if (isRecord(value) && draftInScope()?.partOf(value)?.base.form !== 'unit') {
+		throw new Error(`${where}: an enum member is given by its kind id, never by a node (${describeValue(value)})`);
+	}
 	return kindIdStorage<T>(value);
 }
 
@@ -102,29 +107,6 @@ export function coerceBooleanKeywordStorage(value: unknown): boolean {
 	if (value === undefined || value === null || value === false) return false;
 	if (Array.isArray(value)) return value.length > 0;
 	return true;
-}
-
-export function coerceBitflagStorage(value: unknown, texts: readonly string[]): number | undefined {
-	if (value === undefined || value === null || value === false) return undefined;
-	if (typeof value === 'number') return value === 0 ? undefined : value;
-	if (Array.isArray(value)) {
-		let acc = 0;
-		for (const item of value) {
-			const bits = coerceBitflagStorage(item, texts) ?? 0;
-			acc |= bits;
-		}
-		return acc === 0 ? undefined : acc;
-	}
-	const text = extractNodeText(value);
-	if (text === undefined) return undefined;
-	const index = texts.indexOf(text);
-	if (index < 0) return undefined;
-	return 1 << index;
-}
-
-function extractNodeText(value: unknown): string | undefined {
-	if (typeof value === 'string') return value;
-	return nodeText(value);
 }
 
 export function delegate<F extends (...args: never[]) => unknown>(builder: F): NoInfer<F> {

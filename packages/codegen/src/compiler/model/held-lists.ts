@@ -25,6 +25,11 @@ export function buildsFromItems(kind: AssembledNode, nodeMap: NodeMap): boolean 
 	return isListKind(kind, nodeMap) || (kind.rawFactoryName !== undefined && factoryTakesSpreadChildren(kind, nodeMap) && soleSlotFacts(kind, nodeMap)?.multiple === true);
 }
 
+export function listKindAt(slot: AssembledNonterminal, nodeMap: NodeMap): AssembledNode | undefined {
+	const kind = isMultiple(slot) ? undefined : arrayKindAt(slot, nodeMap);
+	return kind !== undefined && buildsFromItems(kind, nodeMap) ? kind : undefined;
+}
+
 export function chainReadsAsList(nodeMap: NodeMap, chain: WrapperChain, slot: AssembledNonterminal): boolean {
 	const last = chain.slots[chain.slots.length - 1]!;
 	return (
@@ -48,8 +53,8 @@ export function hoistedListKind(
 	const last = wrappers[wrappers.length - 1]!;
 	if (buildsFromItems(last, nodeMap)) return { holder: chain.slots[wrappers.length - 2] ?? slot, kind: last, wrappers: wrappers.slice(0, -1), emptied: emptiedAbove(wrappers.length - 1) };
 	const held = chain.slots[chain.slots.length - 1]!;
-	const kind = isMultiple(held) ? undefined : arrayKindAt(held, nodeMap);
-	if (kind === undefined || !buildsFromItems(kind, nodeMap)) return undefined;
+	const kind = listKindAt(held, nodeMap);
+	if (kind === undefined) return undefined;
 	const own = storageNodeOf(last).slots.find((candidate) => candidate.name === held.name)!;
 	const forms = slotKindNames(held).map((name) => nodeMap.nodes.get(name)).filter((candidate): candidate is AssembledNode => candidate !== undefined && candidate !== kind);
 	return { holder: held, kind, wrappers, emptied: emptiedAbove(wrappers.length), ...(slotKindNames(own).length > 1 ? { forms } : {}) };

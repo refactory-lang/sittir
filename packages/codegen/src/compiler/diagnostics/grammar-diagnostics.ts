@@ -51,15 +51,17 @@ export interface AssembledDiagnosis {
 
 export class GrammarDiagnosticError extends Error {
 	readonly codes: readonly string[];
+	readonly diagnostics: readonly GrammarDiagnostic[];
+	readonly records: readonly GrammarDiagnostic[];
+	readonly assembled?: AssembledDiagnosis;
 
-	constructor(
-		readonly diagnostics: readonly GrammarDiagnostic[],
-		readonly records: readonly GrammarDiagnostic[] = diagnostics,
-		readonly assembled?: AssembledDiagnosis
-	) {
+	constructor(diagnostics: readonly GrammarDiagnostic[], records: readonly GrammarDiagnostic[] = diagnostics, assembled?: AssembledDiagnosis) {
 		super(diagnostics.map((diagnostic) => `${diagnostic.code}: ${diagnostic.message}`).join('\n'));
 		this.name = 'GrammarDiagnosticError';
 		this.codes = diagnostics.map((diagnostic) => diagnostic.code);
+		this.diagnostics = diagnostics;
+		this.records = records;
+		this.assembled = assembled;
 	}
 }
 

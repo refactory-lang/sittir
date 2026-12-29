@@ -91,7 +91,7 @@ fn.$with.name(rs.build.identifier('greet')).$render(); // "fn greet() {}"
 
 ## Comments
 
-`$trivia` attaches comments to a node. A loose string is built into the grammar's default comment.
+`$trivia.with` gives a copy of a node with other comments around it; `$update` changes them on the node itself. A loose string is built into the grammar's default comment.
 
 ```ts
 import rust from '@sittir/rust';
@@ -104,7 +104,7 @@ const fn = rs.build.statement.function({
 	body: rs.build.block()
 });
 
-fn.$trivia.leading('// entry point').$render(); // "// entry point\nfn main() {}"
+fn.$trivia.with({ leading: ['// entry point'] }).$render(); // "// entry point\nfn main() {}"
 ```
 
 ## Render options
@@ -129,7 +129,7 @@ rs.render(fn).toString(); // "fn f() {\n\ta;\n}"
 
 ## Editing a parsed tree
 
-`$with` replaces one slot of a parsed node. The edited node renders its own text, and a node the edit did not touch renders the bytes it was read from.
+`$with` replaces one slot of a parsed node. Only what the edit changed is written: everything else renders the bytes it was read from.
 
 ```ts
 import rust from '@sittir/rust';
@@ -137,7 +137,7 @@ import rust from '@sittir/rust';
 using rs = await rust.createEngine();
 
 const fn = rs.parse('fn  a( ) { 1 }\n').statements().find((statement) => rs.is.functionItem(statement));
-fn?.$with.name(rs.build.identifier('b')).$render(); // "fn b( ) { 1 }"
+fn?.$with.name(rs.build.identifier('b')).$render(); // "fn  b( ) { 1 }"
 ```
 
 ## Guards and kinds
@@ -152,8 +152,8 @@ const built = rs.build.identifier('x');
 const parsed = rs.parse('fn a() {}\n');
 
 rs.isNode(built); // true
-rs.isFactoryNode(built); // true
-rs.isParsedNode(parsed); // true
+rs.isNode(parsed); // true
+rs.isNode({ $type: built.$type }); // false
 rs.kinds.Identifier; // the kind id of `identifier`
 ```
 

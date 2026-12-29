@@ -361,11 +361,15 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return { kinds: [297], reads: reads3 };
 		case 'declaration.member.constructor.compact.protected':
 			return { kinds: [297], reads: reads4 };
+		case 'declaration.member.constructor.compact.protected.internal':
+			return { kinds: [297], reads: reads4 };
 		case 'declaration.member.constructor.compact.public':
 			return { kinds: [297], reads: reads5 };
 		case 'declaration.member.constructor.private':
 			return { kinds: [261, 297], reads: reads6 };
 		case 'declaration.member.constructor.protected':
+			return { kinds: [261, 297], reads: reads7 };
+		case 'declaration.member.constructor.protected.internal':
 			return { kinds: [261, 297], reads: reads7 };
 		case 'declaration.member.constructor.public':
 			return { kinds: [261, 297], reads: reads8 };
@@ -377,6 +381,8 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return { kinds: [266], reads: reads9 };
 		case 'declaration.member.field.protected':
 			return { kinds: [266], reads: reads10 };
+		case 'declaration.member.field.protected.internal':
+			return { kinds: [266], reads: reads10 };
 		case 'declaration.member.field.public':
 			return { kinds: [266], reads: reads11 };
 		case 'declaration.member.method':
@@ -384,6 +390,8 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'declaration.member.method.private':
 			return { kinds: [296], reads: reads12 };
 		case 'declaration.member.method.protected':
+			return { kinds: [296], reads: reads13 };
+		case 'declaration.member.method.protected.internal':
 			return { kinds: [296], reads: reads13 };
 		case 'declaration.member.method.public':
 			return { kinds: [270, 296], reads: reads14 };
@@ -393,6 +401,8 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return { kinds: [270, 296], reads: reads16 };
 		case 'declaration.member.method.signature.abstract.protected':
 			return { kinds: [296], reads: reads17 };
+		case 'declaration.member.method.signature.abstract.protected.internal':
+			return { kinds: [296], reads: reads17 };
 		case 'declaration.member.method.signature.abstract.public':
 			return { kinds: [270, 296], reads: reads18 };
 		case 'declaration.member.method.signature.extern':
@@ -401,11 +411,15 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return { kinds: [296], reads: reads20 };
 		case 'declaration.member.method.signature.extern.protected':
 			return { kinds: [296], reads: reads21 };
+		case 'declaration.member.method.signature.extern.protected.internal':
+			return { kinds: [296], reads: reads21 };
 		case 'declaration.member.method.signature.extern.public':
 			return { kinds: [296], reads: reads22 };
 		case 'declaration.member.method.signature.private':
 			return { kinds: [296], reads: reads23 };
 		case 'declaration.member.method.signature.protected':
+			return { kinds: [296], reads: reads24 };
+		case 'declaration.member.method.signature.protected.internal':
 			return { kinds: [296], reads: reads24 };
 		case 'declaration.member.method.signature.public':
 			return { kinds: [270, 296], reads: reads25 };
@@ -417,11 +431,15 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return { kinds: [296], reads: reads28 };
 		case 'declaration.member.method.signature.static.extern.protected':
 			return { kinds: [296], reads: reads29 };
+		case 'declaration.member.method.signature.static.extern.protected.internal':
+			return { kinds: [296], reads: reads29 };
 		case 'declaration.member.method.signature.static.extern.public':
 			return { kinds: [296], reads: reads30 };
 		case 'declaration.member.method.signature.static.private':
 			return { kinds: [296], reads: reads31 };
 		case 'declaration.member.method.signature.static.protected':
+			return { kinds: [296], reads: reads32 };
+		case 'declaration.member.method.signature.static.protected.internal':
 			return { kinds: [296], reads: reads32 };
 		case 'declaration.member.method.signature.static.public':
 			return { kinds: [296], reads: reads33 };
@@ -430,6 +448,8 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'declaration.member.method.static.private':
 			return { kinds: [296], reads: reads35 };
 		case 'declaration.member.method.static.protected':
+			return { kinds: [296], reads: reads36 };
+		case 'declaration.member.method.static.protected.internal':
 			return { kinds: [296], reads: reads36 };
 		case 'declaration.member.method.static.public':
 			return { kinds: [296], reads: reads37 };
@@ -455,6 +475,8 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return { kinds: [250, 267], reads: reads40 };
 		case 'declaration.type.class.protected':
 			return { kinds: [250, 267], reads: reads41 };
+		case 'declaration.type.class.protected.internal':
+			return { kinds: [250, 267], reads: reads41 };
 		case 'declaration.type.class.public':
 			return { kinds: [250, 267], reads: reads42 };
 		case 'declaration.type.class.record':
@@ -463,6 +485,8 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return { kinds: [267], reads: reads43 };
 		case 'declaration.type.class.record.protected':
 			return { kinds: [267], reads: reads44 };
+		case 'declaration.type.class.record.protected.internal':
+			return { kinds: [267], reads: reads44 };
 		case 'declaration.type.class.record.public':
 			return { kinds: [267], reads: reads45 };
 		case 'declaration.type.enum':
@@ -470,6 +494,8 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'declaration.type.enum.private':
 			return { kinds: [246], reads: reads46 };
 		case 'declaration.type.enum.protected':
+			return { kinds: [246], reads: reads47 };
+		case 'declaration.type.enum.protected.internal':
 			return { kinds: [246], reads: reads47 };
 		case 'declaration.type.enum.public':
 			return { kinds: [246], reads: reads48 };
@@ -481,11 +507,15 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return { kinds: [268], reads: reads49 };
 		case 'declaration.type.interface.annotation.protected':
 			return { kinds: [268], reads: reads50 };
+		case 'declaration.type.interface.annotation.protected.internal':
+			return { kinds: [268], reads: reads50 };
 		case 'declaration.type.interface.annotation.public':
 			return { kinds: [268], reads: reads51 };
 		case 'declaration.type.interface.private':
 			return { kinds: [268, 272], reads: reads52 };
 		case 'declaration.type.interface.protected':
+			return { kinds: [268, 272], reads: reads53 };
+		case 'declaration.type.interface.protected.internal':
 			return { kinds: [268, 272], reads: reads53 };
 		case 'declaration.type.interface.public':
 			return { kinds: [268, 272], reads: reads54 };

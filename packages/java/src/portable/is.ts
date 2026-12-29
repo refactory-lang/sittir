@@ -615,13 +615,13 @@ const paths0 = (path: any) =>
 	path === 'declaration.member.method.signature.extern.private' ||
 	path === 'declaration.member.method.signature.private';
 const paths1 = (path: any) =>
-	path === 'declaration.member.method.static.protected' ||
-	path === 'declaration.member.method.signature.static.extern.protected' ||
-	path === 'declaration.member.method.protected' ||
-	path === 'declaration.member.method.signature.abstract.protected' ||
-	path === 'declaration.member.method.signature.static.protected' ||
-	path === 'declaration.member.method.signature.extern.protected' ||
-	path === 'declaration.member.method.signature.protected';
+	path === 'declaration.member.method.static.protected.internal' ||
+	path === 'declaration.member.method.signature.static.extern.protected.internal' ||
+	path === 'declaration.member.method.protected.internal' ||
+	path === 'declaration.member.method.signature.abstract.protected.internal' ||
+	path === 'declaration.member.method.signature.static.protected.internal' ||
+	path === 'declaration.member.method.signature.extern.protected.internal' ||
+	path === 'declaration.member.method.signature.protected.internal';
 const paths2 = (path: any) =>
 	path === 'declaration.member.method.signature.abstract.public' ||
 	path === 'declaration.member.method.signature.public';
@@ -635,21 +635,21 @@ const paths3 = (path: any) =>
 	path === 'declaration.member.method.signature.public';
 const paths4 = (path: any) =>
 	path === 'declaration.member.method.signature.static.extern.public' ||
-	path === 'declaration.member.method.signature.static.extern.protected' ||
+	path === 'declaration.member.method.signature.static.extern.protected.internal' ||
 	path === 'declaration.member.method.signature.static.extern.private' ||
 	path === 'declaration.member.method.signature.abstract.public' ||
-	path === 'declaration.member.method.signature.abstract.protected' ||
+	path === 'declaration.member.method.signature.abstract.protected.internal' ||
 	path === 'declaration.member.method.signature.static.public' ||
-	path === 'declaration.member.method.signature.static.protected' ||
+	path === 'declaration.member.method.signature.static.protected.internal' ||
 	path === 'declaration.member.method.signature.static.private' ||
 	path === 'declaration.member.method.signature.static.extern' ||
 	path === 'declaration.member.method.signature.extern.public' ||
-	path === 'declaration.member.method.signature.extern.protected' ||
+	path === 'declaration.member.method.signature.extern.protected.internal' ||
 	path === 'declaration.member.method.signature.extern.private' ||
 	path === 'declaration.member.method.signature.abstract' ||
 	path === 'declaration.member.method.signature.static' ||
 	path === 'declaration.member.method.signature.public' ||
-	path === 'declaration.member.method.signature.protected' ||
+	path === 'declaration.member.method.signature.protected.internal' ||
 	path === 'declaration.member.method.signature.private' ||
 	path === 'declaration.member.method.signature.extern' ||
 	path === 'declaration.member.method.signature';
@@ -658,23 +658,23 @@ const paths5 = (path: any) =>
 	path === 'declaration.member.method.signature.abstract';
 const paths6 = (path: any) =>
 	path === 'declaration.member.method.signature.abstract.public' ||
-	path === 'declaration.member.method.signature.abstract.protected' ||
+	path === 'declaration.member.method.signature.abstract.protected.internal' ||
 	path === 'declaration.member.method.signature.abstract';
 const paths7 = (path: any) =>
 	path === 'declaration.member.method.signature.static.extern.public' ||
-	path === 'declaration.member.method.signature.static.extern.protected' ||
+	path === 'declaration.member.method.signature.static.extern.protected.internal' ||
 	path === 'declaration.member.method.signature.static.extern.private' ||
 	path === 'declaration.member.method.signature.static.extern' ||
 	path === 'declaration.member.method.signature.extern.public' ||
-	path === 'declaration.member.method.signature.extern.protected' ||
+	path === 'declaration.member.method.signature.extern.protected.internal' ||
 	path === 'declaration.member.method.signature.extern.private' ||
 	path === 'declaration.member.method.signature.extern';
 const paths8 = (path: any) =>
 	path === 'declaration.member.method.signature.static.extern.private' ||
 	path === 'declaration.member.method.signature.extern.private';
 const paths9 = (path: any) =>
-	path === 'declaration.member.method.signature.static.extern.protected' ||
-	path === 'declaration.member.method.signature.extern.protected';
+	path === 'declaration.member.method.signature.static.extern.protected.internal' ||
+	path === 'declaration.member.method.signature.extern.protected.internal';
 const paths10 = (path: any) =>
 	path === 'declaration.member.method.signature.static.extern.public' ||
 	path === 'declaration.member.method.signature.extern.public';
@@ -684,11 +684,11 @@ const paths11 = (path: any) =>
 	path === 'declaration.member.method.signature.extern.private' ||
 	path === 'declaration.member.method.signature.private';
 const paths12 = (path: any) =>
-	path === 'declaration.member.method.signature.static.extern.protected' ||
-	path === 'declaration.member.method.signature.abstract.protected' ||
-	path === 'declaration.member.method.signature.static.protected' ||
-	path === 'declaration.member.method.signature.extern.protected' ||
-	path === 'declaration.member.method.signature.protected';
+	path === 'declaration.member.method.signature.static.extern.protected.internal' ||
+	path === 'declaration.member.method.signature.abstract.protected.internal' ||
+	path === 'declaration.member.method.signature.static.protected.internal' ||
+	path === 'declaration.member.method.signature.extern.protected.internal' ||
+	path === 'declaration.member.method.signature.protected.internal';
 const paths13 = (path: any) =>
 	path === 'declaration.member.method.signature.static.extern.public' ||
 	path === 'declaration.member.method.signature.abstract.public' ||
@@ -697,37 +697,37 @@ const paths13 = (path: any) =>
 	path === 'declaration.member.method.signature.public';
 const paths14 = (path: any) =>
 	path === 'declaration.member.method.signature.static.extern.public' ||
-	path === 'declaration.member.method.signature.static.extern.protected' ||
+	path === 'declaration.member.method.signature.static.extern.protected.internal' ||
 	path === 'declaration.member.method.signature.static.extern.private' ||
 	path === 'declaration.member.method.signature.static.public' ||
-	path === 'declaration.member.method.signature.static.protected' ||
+	path === 'declaration.member.method.signature.static.protected.internal' ||
 	path === 'declaration.member.method.signature.static.private' ||
 	path === 'declaration.member.method.signature.static.extern' ||
 	path === 'declaration.member.method.signature.static';
 const paths15 = (path: any) =>
 	path === 'declaration.member.method.signature.static.extern.public' ||
-	path === 'declaration.member.method.signature.static.extern.protected' ||
+	path === 'declaration.member.method.signature.static.extern.protected.internal' ||
 	path === 'declaration.member.method.signature.static.extern.private' ||
 	path === 'declaration.member.method.signature.static.extern';
 const paths16 = (path: any) =>
 	path === 'declaration.member.method.signature.static.extern.private' ||
 	path === 'declaration.member.method.signature.static.private';
 const paths17 = (path: any) =>
-	path === 'declaration.member.method.signature.static.extern.protected' ||
-	path === 'declaration.member.method.signature.static.protected';
+	path === 'declaration.member.method.signature.static.extern.protected.internal' ||
+	path === 'declaration.member.method.signature.static.protected.internal';
 const paths18 = (path: any) =>
 	path === 'declaration.member.method.signature.static.extern.public' ||
 	path === 'declaration.member.method.signature.static.public';
 const paths19 = (path: any) =>
 	path === 'declaration.member.method.static.public' ||
-	path === 'declaration.member.method.static.protected' ||
+	path === 'declaration.member.method.static.protected.internal' ||
 	path === 'declaration.member.method.static.private' ||
 	path === 'declaration.member.method.signature.static.extern.public' ||
-	path === 'declaration.member.method.signature.static.extern.protected' ||
+	path === 'declaration.member.method.signature.static.extern.protected.internal' ||
 	path === 'declaration.member.method.signature.static.extern.private' ||
 	path === 'declaration.member.method.static' ||
 	path === 'declaration.member.method.signature.static.public' ||
-	path === 'declaration.member.method.signature.static.protected' ||
+	path === 'declaration.member.method.signature.static.protected.internal' ||
 	path === 'declaration.member.method.signature.static.private' ||
 	path === 'declaration.member.method.signature.static.extern' ||
 	path === 'declaration.member.method.signature.static';
@@ -736,9 +736,9 @@ const paths20 = (path: any) =>
 	path === 'declaration.member.method.signature.static.extern.private' ||
 	path === 'declaration.member.method.signature.static.private';
 const paths21 = (path: any) =>
-	path === 'declaration.member.method.static.protected' ||
-	path === 'declaration.member.method.signature.static.extern.protected' ||
-	path === 'declaration.member.method.signature.static.protected';
+	path === 'declaration.member.method.static.protected.internal' ||
+	path === 'declaration.member.method.signature.static.extern.protected.internal' ||
+	path === 'declaration.member.method.signature.static.protected.internal';
 const paths22 = (path: any) =>
 	path === 'declaration.member.method.static.public' ||
 	path === 'declaration.member.method.signature.static.extern.public' ||
@@ -790,7 +790,7 @@ export const reads3 = (kind: number, node: any) =>
 	kind === 297 && node !== undefined && pathOf297(node) === 'declaration.member.constructor.compact.private';
 
 export const reads4 = (kind: number, node: any) =>
-	kind === 297 && node !== undefined && pathOf297(node) === 'declaration.member.constructor.compact.protected';
+	kind === 297 && node !== undefined && pathOf297(node) === 'declaration.member.constructor.compact.protected.internal';
 
 export const reads5 = (kind: number, node: any) =>
 	kind === 297 && node !== undefined && pathOf297(node) === 'declaration.member.constructor.compact.public';
@@ -800,8 +800,10 @@ export const reads6 = (kind: number, node: any) =>
 	(kind === 261 && node !== undefined && pathOf261(node) === 'declaration.member.constructor.private');
 
 export const reads7 = (kind: number, node: any) =>
-	(kind === 297 && node !== undefined && pathOf297(node) === 'declaration.member.constructor.compact.protected') ||
-	(kind === 261 && node !== undefined && pathOf261(node) === 'declaration.member.constructor.protected');
+	(kind === 297 &&
+		node !== undefined &&
+		pathOf297(node) === 'declaration.member.constructor.compact.protected.internal') ||
+	(kind === 261 && node !== undefined && pathOf261(node) === 'declaration.member.constructor.protected.internal');
 
 export const reads8 = (kind: number, node: any) =>
 	(kind === 297 && node !== undefined && pathOf297(node) === 'declaration.member.constructor.compact.public') ||
@@ -811,7 +813,7 @@ export const reads9 = (kind: number, node: any) =>
 	kind === 266 && node !== undefined && pathOf266(node) === 'declaration.member.field.private';
 
 export const reads10 = (kind: number, node: any) =>
-	kind === 266 && node !== undefined && pathOf266(node) === 'declaration.member.field.protected';
+	kind === 266 && node !== undefined && pathOf266(node) === 'declaration.member.field.protected.internal';
 
 export const reads11 = (kind: number, node: any) =>
 	kind === 266 && node !== undefined && pathOf266(node) === 'declaration.member.field.public';
@@ -832,7 +834,9 @@ export const reads16 = (kind: number, node: any) =>
 	(kind === 296 && node !== undefined && paths6(pathOf296(node)));
 
 export const reads17 = (kind: number, node: any) =>
-	kind === 296 && node !== undefined && pathOf296(node) === 'declaration.member.method.signature.abstract.protected';
+	kind === 296 &&
+	node !== undefined &&
+	pathOf296(node) === 'declaration.member.method.signature.abstract.protected.internal';
 
 export const reads18 = (kind: number, node: any) =>
 	(kind === 270 && node !== undefined && pathOf270(node) === 'declaration.member.method.signature.abstract.public') ||
@@ -864,7 +868,7 @@ export const reads28 = (kind: number, node: any) =>
 export const reads29 = (kind: number, node: any) =>
 	kind === 296 &&
 	node !== undefined &&
-	pathOf296(node) === 'declaration.member.method.signature.static.extern.protected';
+	pathOf296(node) === 'declaration.member.method.signature.static.extern.protected.internal';
 
 export const reads30 = (kind: number, node: any) =>
 	kind === 296 && node !== undefined && pathOf296(node) === 'declaration.member.method.signature.static.extern.public';
@@ -895,8 +899,8 @@ export const reads40 = (kind: number, node: any) =>
 	(kind === 267 && node !== undefined && pathOf267(node) === 'declaration.type.class.record.private');
 
 export const reads41 = (kind: number, node: any) =>
-	(kind === 250 && node !== undefined && pathOf250(node) === 'declaration.type.class.protected') ||
-	(kind === 267 && node !== undefined && pathOf267(node) === 'declaration.type.class.record.protected');
+	(kind === 250 && node !== undefined && pathOf250(node) === 'declaration.type.class.protected.internal') ||
+	(kind === 267 && node !== undefined && pathOf267(node) === 'declaration.type.class.record.protected.internal');
 
 export const reads42 = (kind: number, node: any) =>
 	(kind === 250 && node !== undefined && pathOf250(node) === 'declaration.type.class.public') ||
@@ -906,7 +910,7 @@ export const reads43 = (kind: number, node: any) =>
 	kind === 267 && node !== undefined && pathOf267(node) === 'declaration.type.class.record.private';
 
 export const reads44 = (kind: number, node: any) =>
-	kind === 267 && node !== undefined && pathOf267(node) === 'declaration.type.class.record.protected';
+	kind === 267 && node !== undefined && pathOf267(node) === 'declaration.type.class.record.protected.internal';
 
 export const reads45 = (kind: number, node: any) =>
 	kind === 267 && node !== undefined && pathOf267(node) === 'declaration.type.class.record.public';
@@ -915,7 +919,7 @@ export const reads46 = (kind: number, node: any) =>
 	kind === 246 && node !== undefined && pathOf246(node) === 'declaration.type.enum.private';
 
 export const reads47 = (kind: number, node: any) =>
-	kind === 246 && node !== undefined && pathOf246(node) === 'declaration.type.enum.protected';
+	kind === 246 && node !== undefined && pathOf246(node) === 'declaration.type.enum.protected.internal';
 
 export const reads48 = (kind: number, node: any) =>
 	kind === 246 && node !== undefined && pathOf246(node) === 'declaration.type.enum.public';
@@ -924,7 +928,7 @@ export const reads49 = (kind: number, node: any) =>
 	kind === 268 && node !== undefined && pathOf268(node) === 'declaration.type.interface.annotation.private';
 
 export const reads50 = (kind: number, node: any) =>
-	kind === 268 && node !== undefined && pathOf268(node) === 'declaration.type.interface.annotation.protected';
+	kind === 268 && node !== undefined && pathOf268(node) === 'declaration.type.interface.annotation.protected.internal';
 
 export const reads51 = (kind: number, node: any) =>
 	kind === 268 && node !== undefined && pathOf268(node) === 'declaration.type.interface.annotation.public';
@@ -934,8 +938,10 @@ export const reads52 = (kind: number, node: any) =>
 	(kind === 272 && node !== undefined && pathOf272(node) === 'declaration.type.interface.private');
 
 export const reads53 = (kind: number, node: any) =>
-	(kind === 268 && node !== undefined && pathOf268(node) === 'declaration.type.interface.annotation.protected') ||
-	(kind === 272 && node !== undefined && pathOf272(node) === 'declaration.type.interface.protected');
+	(kind === 268 &&
+		node !== undefined &&
+		pathOf268(node) === 'declaration.type.interface.annotation.protected.internal') ||
+	(kind === 272 && node !== undefined && pathOf272(node) === 'declaration.type.interface.protected.internal');
 
 export const reads54 = (kind: number, node: any) =>
 	(kind === 268 && node !== undefined && pathOf268(node) === 'declaration.type.interface.annotation.public') ||
@@ -1385,50 +1391,70 @@ const tree = (path: any, namespace: any) => ({
 			constructor: path('declaration.member.constructor', (kind: number) => kind === 261 || kind === 297, {
 				compact: path('declaration.member.constructor.compact', (kind: number) => kind === 297, {
 					private: path('declaration.member.constructor.compact.private', reads3),
-					protected: path('declaration.member.constructor.compact.protected', reads4),
+					protected: path('declaration.member.constructor.compact.protected', reads4, {
+						internal: path('declaration.member.constructor.compact.protected.internal', reads4)
+					}),
 					public: path('declaration.member.constructor.compact.public', reads5)
 				}),
 				private: path('declaration.member.constructor.private', reads6),
-				protected: path('declaration.member.constructor.protected', reads7),
+				protected: path('declaration.member.constructor.protected', reads7, {
+					internal: path('declaration.member.constructor.protected.internal', reads7)
+				}),
 				public: path('declaration.member.constructor.public', reads8)
 			}),
 			enum_member: path('declaration.member.enum_member', (kind: number) => kind === 249),
 			field: path('declaration.member.field', (kind: number) => kind === 266, {
 				private: path('declaration.member.field.private', reads9),
-				protected: path('declaration.member.field.protected', reads10),
+				protected: path('declaration.member.field.protected', reads10, {
+					internal: path('declaration.member.field.protected.internal', reads10)
+				}),
 				public: path('declaration.member.field.public', reads11)
 			}),
 			method: path('declaration.member.method', (kind: number) => kind === 270 || kind === 296, {
 				private: path('declaration.member.method.private', reads12),
-				protected: path('declaration.member.method.protected', reads13),
+				protected: path('declaration.member.method.protected', reads13, {
+					internal: path('declaration.member.method.protected.internal', reads13)
+				}),
 				public: path('declaration.member.method.public', reads14),
 				signature: path('declaration.member.method.signature', reads15, {
 					abstract: path('declaration.member.method.signature.abstract', reads16, {
-						protected: path('declaration.member.method.signature.abstract.protected', reads17),
+						protected: path('declaration.member.method.signature.abstract.protected', reads17, {
+							internal: path('declaration.member.method.signature.abstract.protected.internal', reads17)
+						}),
 						public: path('declaration.member.method.signature.abstract.public', reads18)
 					}),
 					extern: path('declaration.member.method.signature.extern', reads19, {
 						private: path('declaration.member.method.signature.extern.private', reads20),
-						protected: path('declaration.member.method.signature.extern.protected', reads21),
+						protected: path('declaration.member.method.signature.extern.protected', reads21, {
+							internal: path('declaration.member.method.signature.extern.protected.internal', reads21)
+						}),
 						public: path('declaration.member.method.signature.extern.public', reads22)
 					}),
 					private: path('declaration.member.method.signature.private', reads23),
-					protected: path('declaration.member.method.signature.protected', reads24),
+					protected: path('declaration.member.method.signature.protected', reads24, {
+						internal: path('declaration.member.method.signature.protected.internal', reads24)
+					}),
 					public: path('declaration.member.method.signature.public', reads25),
 					static: path('declaration.member.method.signature.static', reads26, {
 						extern: path('declaration.member.method.signature.static.extern', reads27, {
 							private: path('declaration.member.method.signature.static.extern.private', reads28),
-							protected: path('declaration.member.method.signature.static.extern.protected', reads29),
+							protected: path('declaration.member.method.signature.static.extern.protected', reads29, {
+								internal: path('declaration.member.method.signature.static.extern.protected.internal', reads29)
+							}),
 							public: path('declaration.member.method.signature.static.extern.public', reads30)
 						}),
 						private: path('declaration.member.method.signature.static.private', reads31),
-						protected: path('declaration.member.method.signature.static.protected', reads32),
+						protected: path('declaration.member.method.signature.static.protected', reads32, {
+							internal: path('declaration.member.method.signature.static.protected.internal', reads32)
+						}),
 						public: path('declaration.member.method.signature.static.public', reads33)
 					})
 				}),
 				static: path('declaration.member.method.static', reads34, {
 					private: path('declaration.member.method.static.private', reads35),
-					protected: path('declaration.member.method.static.protected', reads36),
+					protected: path('declaration.member.method.static.protected', reads36, {
+						internal: path('declaration.member.method.static.protected.internal', reads36)
+					}),
 					public: path('declaration.member.method.static.public', reads37)
 				})
 			}),
@@ -1445,27 +1471,37 @@ const tree = (path: any, namespace: any) => ({
 		type: namespace('declaration.type', kinds7, {
 			class: path('declaration.type.class', (kind: number) => kind === 250 || kind === 267, {
 				private: path('declaration.type.class.private', reads40),
-				protected: path('declaration.type.class.protected', reads41),
+				protected: path('declaration.type.class.protected', reads41, {
+					internal: path('declaration.type.class.protected.internal', reads41)
+				}),
 				public: path('declaration.type.class.public', reads42),
 				record: path('declaration.type.class.record', (kind: number) => kind === 267, {
 					private: path('declaration.type.class.record.private', reads43),
-					protected: path('declaration.type.class.record.protected', reads44),
+					protected: path('declaration.type.class.record.protected', reads44, {
+						internal: path('declaration.type.class.record.protected.internal', reads44)
+					}),
 					public: path('declaration.type.class.record.public', reads45)
 				})
 			}),
 			enum: path('declaration.type.enum', (kind: number) => kind === 246, {
 				private: path('declaration.type.enum.private', reads46),
-				protected: path('declaration.type.enum.protected', reads47),
+				protected: path('declaration.type.enum.protected', reads47, {
+					internal: path('declaration.type.enum.protected.internal', reads47)
+				}),
 				public: path('declaration.type.enum.public', reads48)
 			}),
 			interface: path('declaration.type.interface', (kind: number) => kind === 268 || kind === 272, {
 				annotation: path('declaration.type.interface.annotation', (kind: number) => kind === 268, {
 					private: path('declaration.type.interface.annotation.private', reads49),
-					protected: path('declaration.type.interface.annotation.protected', reads50),
+					protected: path('declaration.type.interface.annotation.protected', reads50, {
+						internal: path('declaration.type.interface.annotation.protected.internal', reads50)
+					}),
 					public: path('declaration.type.interface.annotation.public', reads51)
 				}),
 				private: path('declaration.type.interface.private', reads52),
-				protected: path('declaration.type.interface.protected', reads53),
+				protected: path('declaration.type.interface.protected', reads53, {
+					internal: path('declaration.type.interface.protected.internal', reads53)
+				}),
 				public: path('declaration.type.interface.public', reads54)
 			})
 		}),

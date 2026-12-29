@@ -39,7 +39,7 @@ import { wordCharAsciiTable } from '../util/word-matcher.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { isAsciiIdentifier } from '../util/identifier-shape.ts';
 import type { AssembledNode, RenderTemplateSurface, AssembledNonterminal, StorageNode } from '../compiler/model/node-map.ts';
-import type { ModelType } from '@sittir/model/node-model-members';
+import type { DelimiterFacets, ModelType } from '@sittir/model/node-model-members';
 import {
 	AbstractAssembledCompound,
 	AssembledPolymorph,
@@ -146,7 +146,7 @@ import {
 	whitespaceTextOf,
 	type RenderRules
 } from '../compiler/model/render-rules.ts';
-import { escapeBraces, doubledFlanks, joinArmInput, liftGates, mentions, references, renderStatements, isWhitespaceOnly, templateOf, bodyEdgeParts, bodySlotOrder, writesDepth, type ArmSeams, type EdgePartSpec, type Flanks, type KindEdge, type ViewKind } from './render-body.ts';
+import { escapeBraces, doubledFlanks, joinArmInput, liftGates, mentions, references, renderStatements, isWhitespaceOnly, templateOf, bodyEdgeParts, bodySlotOrder, slotsPickingTokens, writesDepth, type ArmSeams, type EdgePartSpec, type Flanks, type KindEdge, type ViewKind } from './render-body.ts';
 import { type Body } from '@sittir/model/render-body';
 import { generatedFieldIds, type GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { findEntryForLiteralText } from '@sittir/model/symbol-table';
@@ -157,7 +157,7 @@ import type { Rule } from '@sittir/model/rule';
 import type { KindEntryLike } from '@sittir/model/symbol-table';
 import type { GrammarName } from '@sittir/model/grammars';
 import type { HelperSlotRead } from '../compiler/diagnostics/grammar-diagnostics.ts';
-import { continuationTriviaKinds, triviaKinds, whitespaceTriviaKinds } from '../compiler/model/trivia.ts';
+import { continuationTriviaKinds, renderedInnerGap, triviaKinds, whitespaceTriviaKinds } from '../compiler/model/trivia.ts';
 import { RESERVED_SUPERTYPE_ENUM_NAMES, classifySlotForEmit, supertypeNodeKinds } from '../compiler/model/slot-kinds.ts';
 import { RUST_KEYWORDS, rustFieldIdent, rustTypeIdent } from '../util/rust-identifier.ts';
 import { compareOrdinal } from '../util/ordinal.ts';
@@ -784,6 +784,7 @@ function renderTypedBranchFn(
 	for (const flank of doubledFlanks(struct.body)) {
 		throw new Error(`render body for '${struct.kind}' emits two seams at one flank: ${flank}`);
 	}
+	const innerGap = nodeStorage instanceof AbstractAssembledCompound ? renderedInnerGap(nodeStorage, { nodeMap, ...(joins.tight === undefined ? {} : { tight: joins.tight }) }) : undefined;
 	const written = renderStatements(struct.body, {
 		field: rustFieldIdent,
 		optional: (name) => isOptionalField(struct, name),
@@ -802,7 +803,7 @@ function renderTypedBranchFn(
 			const f = struct.fields.find((field) => rustFieldIdent(field.name) === rustFieldIdent(name));
 			return f === undefined ? undefined : holderArmSeams(armSeams, node, f.name, shapeByName.get(f.name));
 		},
-		innerGap: (name) => nodeStorage instanceof AbstractAssembledCompound && nodeStorage.innerSite({ ...joins, rules: nodeMap.normalizedRules })?.key === name
+		innerGap: (name) => innerGap === name
 	});
 	return { kind: 'render', ...renderFunctionOf(node), views, body: [...written, ...joinsNextStatements(joins, node.kind)] };
 }
@@ -928,7 +929,7 @@ export function emitRenderModule(
 	}
 
 	return {
-		optionsInput: renderOptionsInput(plan, addresses, optionsKindEntries, support.boundaries.rows, support.tokenSeams),
+		optionsInput: renderOptionsInput(plan, addresses, optionsKindEntries, support.boundaries.rows, support.tokenSeams, displayedIdsOf(nodeMap)),
 		nodeInput: { items: [{ kind: 'head', grammar: lang }, ...support.items] },
 		helperSlotReads: structs.flatMap(helperSlotReadsOf)
 	};
@@ -941,6 +942,18 @@ function helperSlotReadsOf(struct: EmittedStruct): HelperSlotRead[] {
 		f.backingNodeField !== undefined && named.has(f.name)
 			? [{ kind: struct.kind, slot: f.name, helper: f.backingNodeField }]
 			: []
+	);
+}
+
+function displayedAliasesOf(nodeMap: NodeMap): AssembledAlias[] {
+	return [...nodeMap.nodes.values()].filter((node): node is AssembledAlias => node.modelType === 'alias' && node.kindId !== undefined);
+}
+
+function displayedIdsOf(nodeMap: NodeMap): ReadonlyMap<number, number> {
+	return new Map(
+		displayedAliasesOf(nodeMap).flatMap(({ kindId, storageNode }) =>
+			kindId === undefined || storageNode.kindId === undefined ? [] : [[kindId, storageNode.kindId] as const]
+		)
 	);
 }
 
@@ -998,6 +1011,7 @@ function boundaryTableFor(
 	return boundaryTableOf({
 		templates,
 		members,
+		displays: new Map(displayedAliasesOf(nodeMap).map((node) => [node.kind, node.storageNode.kind])),
 		kindOf: (kind) => {
 			const found = known.get(kind) ?? { id: nodeMap.nodes.get(kind)?.kindId ?? facts.idByKind.get(kind), hidden: isSurfaceHiddenIn(kind, nodeMap) };
 			known.set(kind, found);
@@ -2330,7 +2344,8 @@ function renderTriviaNodeSupport(
 			}),
 			depths: depthVariants.map(({ variant, delta }) => ({ variant, delta }))
 		},
-		{ kind: 'alias', name: 'NodeLayout', type: { path: ['sittir_core', 'layout'], name: 'NodeLayout', args: [rustType(TRIVIA_NODE)] } }
+		{ kind: 'alias', name: 'NodeLayout', type: { path: ['sittir_core', 'layout'], name: 'NodeLayout', args: [rustType(TRIVIA_NODE)] } },
+		{ kind: 'alias', name: 'VerbatimNode', type: { path: ['sittir_core'], name: 'VerbatimNode', args: [rustType(TRIVIA_NODE)] } }
 	];
 	return { declaration, support: () => support };
 }
@@ -2692,14 +2707,14 @@ function defaultedSlots(plan: RenderPlan, node: AssembledNode): DefaultedSlot[] 
 		});
 }
 
-function rootFlanksOf(plan: RenderPlan, node: AssembledNode, fields: readonly string[]): PrepareFunctionInput['rootFlanks'] {
-	if (!node.grammarRoot || fields.length === 0) return undefined;
+function rootFlanksOf(plan: RenderPlan, node: AssembledNode): PrepareFunctionInput['rootFlanks'] {
+	if (!node.grammarRoot) return undefined;
 	const sites: { before?: string; after?: string } = {};
 	for (const site of synthesizedSpacingSites(plan, node)) {
 		const seam = site.spacing;
 		if (seam.at === 'seam' && isKindEdge(site)) sites[seam.side] = site.constName;
 	}
-	return { fields, ...sites };
+	return sites;
 }
 
 function preparedEdgesOf(plan: RenderPlan, node: AssembledNode, templateBody: Body | undefined): PrepareFunctionInput['edges'] {
@@ -2709,19 +2724,9 @@ function preparedEdgesOf(plan: RenderPlan, node: AssembledNode, templateBody: Bo
 	return { kindId: node.kindId, ...(before === undefined ? {} : { before: rustFieldIdent(before) }), ...(after === undefined ? {} : { after: rustFieldIdent(after) }) };
 }
 
-function preparedDelimiterOf(plan: RenderPlan, node: AssembledList, kindEntries: readonly KindEnumEntry[]): PrepareFunctionInput['delimiter'] {
+function preparedDelimiterOf(plan: RenderPlan, node: AssembledList): PrepareFunctionInput['delimiter'] {
 	const site = delimiterSiteOf(plan, node)?.constName;
-	if (site === undefined || node.trailingDelimiter !== 'optional') return site === undefined ? undefined : { site };
-	const sourceKindId = findKindEntry(kindEntries, node.kind)?.id;
-	if (sourceKindId === undefined) {
-		throw emitShapeFailure({
-			code: 'trailing-delimiter-without-kind-id',
-			ownerKind: node.kind,
-			message: `list '${node.kind}' has an optional trailing delimiter and no kind id to find its source by`,
-			details: {}
-		});
-	}
-	return { site, sourceKindId };
+	return site === undefined ? undefined : { site, trailingChoice: node.trailingDelimiter === 'optional' };
 }
 
 function prepareFunctionOf(
@@ -2739,10 +2744,12 @@ function prepareFunctionOf(
 	const nodeStorage = storageNodeOf(node);
 	const list = nodeStorage instanceof AssembledList ? nodeStorage : undefined;
 	const separator = list === undefined ? undefined : separatorSiteOf(plan, list)?.constName;
-	const rootFlanks = rootFlanksOf(plan, node, fillFields);
+	const rootFlanks = rootFlanksOf(plan, node);
 	const edges = preparedEdgesOf(plan, node, templateBody);
-	const delimiter = list === undefined ? undefined : preparedDelimiterOf(plan, list, kindEntries);
+	const delimiter = list === undefined ? undefined : preparedDelimiterOf(plan, list);
 	const delimiters = delimitersOf(node, kindEntries);
+	const { storageByName } = collectSlotEmissionMetadata(nodeStorage, renderSlotModelOf(node));
+	const pickingTokens = slotsPickingTokens(templateBody ?? []).map((name) => slotWireKey(storageByName.get(name) ?? name));
 	return {
 		...own,
 		...(rootFlanks === undefined ? {} : { rootFlanks }),
@@ -2753,6 +2760,7 @@ function prepareFunctionOf(
 		...(separator === undefined ? {} : { separator: { type, key: listItemWireKey(list!), site: separator } }),
 		units,
 		slots: fillFields,
+		...(pickingTokens.length === 0 ? {} : { pickingTokens }),
 		...(delimiters === undefined ? {} : { delimiters })
 	};
 }
@@ -2786,18 +2794,13 @@ function isCompoundOf(node: AssembledNode): boolean {
 	);
 }
 
-function recordLayoutOfSlots(
-	printedSlots: readonly StructSlot[],
-	nodeMap: NodeMap,
-	verbatim: boolean
-): RecordLayout {
-	return recordLayoutOf([
-		...printedSlots.map(({ slot }) => ({
+function recordLayoutOfSlots(printedSlots: readonly StructSlot[], nodeMap: NodeMap): RecordLayout {
+	return recordLayoutOf(
+		printedSlots.map(({ slot }) => ({
 			field: rustFieldIdent(slot.storageName),
 			form: slotRecordForm(nodeSlotShapeOf(slot, nodeMap).tag === 'presence', isMultiple(slot))
-		})),
-		...(verbatim ? [{ field: VERBATIM_FIELD, form: slotRecordForm(false, false) }] : [])
-	]);
+		}))
+	);
 }
 
 const recordLayouts = new WeakMap<NodeMap, Map<AssembledNode, RecordLayout>>();
@@ -2817,7 +2820,7 @@ export function nodeRecordLayout(node: AssembledNode, nodeMap: NodeMap): RecordL
 	}
 	let layout = layouts.get(node);
 	if (layout === undefined) {
-		layout = recordLayoutOfSlots(structSlotsOf(node, renderSlotModelOf(node), nodeMap), nodeMap, interiorOf(node) !== undefined);
+		layout = recordLayoutOfSlots(structSlotsOf(node, renderSlotModelOf(node), nodeMap), nodeMap);
 		layouts.set(node, layout);
 	}
 	return layout;
@@ -2918,12 +2921,14 @@ function renderNodeDataStruct(
 	if (isCompoundOf(node)) {
 		fields.push(LAYOUT_FIELD);
 		if (printedSlots.some(({ slot }) => slotHoldsNodes(slot, nodeMap))) fields.push(HEIGHT_FIELD);
-		const verbatim = placeOf.get(VERBATIM_FIELD);
-		if (verbatim !== undefined) fields.push(verbatimField(verbatim));
+		if (interiorOf(node) !== undefined) fields.push(VERBATIM_TEXT_FIELD);
+		const numbers = nodeSlotNumbers(node, nodeMap);
 		for (const { slot, owner, forceOptional } of printedSlots) {
 			const field = rustFieldIdent(slot.storageName);
 			const place = placeOf.get(field);
-			fields.push(renderNodeField(slot, owner.kind, owner.typeName, nodeMap, choices, slotAttr(slot, owner, node, nodeMap, read, place, prepareFlags(field, slot)), forceOptional));
+			const number = numbers.get(slot.storageName);
+			if (number === undefined) throw new Error(`render-module: ${node.kind}'s slot ${slot.name} has no number among its node's slots, so a read and a query cannot name it`);
+			fields.push(renderNodeField(slot, owner.kind, owner.typeName, nodeMap, choices, slotAttr(slot, number, owner, node, nodeMap, read, place, prepareFlags(field, slot)), forceOptional));
 			if (preparesSlot(node, place)) fillFields.push(field);
 		}
 		const nodeStorage = storageNodeOf(node);
@@ -2973,10 +2978,16 @@ function renderNodeDataStruct(
 	};
 }
 
+function chosenDelimitersOf(node: StorageNode | undefined): DelimiterFacets | undefined {
+	const facets = node instanceof AbstractAssembledCompound ? node.delimiterFacets : undefined;
+	return facets !== undefined && (facets.arms.length > 0 || facets.run !== undefined) ? facets : undefined;
+}
+
 function delimitersOf(node: AssembledNode, kindEntries: readonly KindEnumEntry[]): PrepareFunctionInput['delimiters'] {
 	const nodeStorage = storageNodeOf(node);
-	if (!(nodeStorage instanceof AbstractAssembledCompound) || nodeStorage.delimiterFacets === undefined) return undefined;
-	const { arms, run, maxRun, closeLead, escape } = nodeStorage.delimiterFacets;
+	const chosen = chosenDelimitersOf(nodeStorage);
+	if (!(nodeStorage instanceof AbstractAssembledCompound) || chosen === undefined) return undefined;
+	const { arms, run, maxRun, closeLead, escape } = chosen;
 	const { freeText } = nodeStorage;
 	const kindIdOf = (kind: string, role: string): number => {
 		const id = findKindEntry(kindEntries, kind)?.id;
@@ -3028,7 +3039,7 @@ function delimitedSlotsOf(node: AbstractAssembledCompound): DelimitedSlots {
 
 function delimitedPrepareFlags(node: AssembledNode, slot: AssembledNonterminal): Pick<PrepareFlags, 'delimiter' | 'bounded'> {
 	const nodeStorage = storageNodeOf(node);
-	if (!(nodeStorage instanceof AbstractAssembledCompound) || nodeStorage.delimiterFacets === undefined) return { delimiter: false, bounded: false };
+	if (!(nodeStorage instanceof AbstractAssembledCompound) || chosenDelimitersOf(nodeStorage) === undefined) return { delimiter: false, bounded: false };
 	const { open, close, content } = delimitedSlotsOf(nodeStorage);
 	return { delimiter: slot === open || slot === close, bounded: content.includes(slot) };
 }
@@ -3348,10 +3359,9 @@ function slotHoldsNodes(slot: AssembledNonterminal, nodeMap: NodeMap): boolean {
 	return tag !== 'presence' && tag !== 'text';
 }
 
-export const VERBATIM_FIELD = 'verbatim';
+const VERBATIM_FIELD = 'verbatim';
 
-const verbatimField = (place: RecordPlace): RustFieldInput =>
-	wireField('$verbatim', [{ name: 'slot', args: recordArgs(place) }], VERBATIM_FIELD, rustType('Option', rustType('String')));
+const VERBATIM_TEXT_FIELD = wireField('$verbatim', [{ name: 'verbatim' }], VERBATIM_FIELD, rustType('Option', rustType('String')));
 
 export interface StructSlot {
 	readonly slot: AssembledNonterminal;
@@ -3404,12 +3414,13 @@ interface PrepareFlags {
 	readonly bounded: boolean;
 }
 
-function slotAttr(slot: AssembledNonterminal, owner: AssembledNode, node: AssembledNode, nodeMap: NodeMap, read: ReadPrint, place: RecordPlace | undefined, prepare: PrepareFlags): RustAttributeInput {
-	const facts = node.modelType === 'supertypeEnvelope' ? [] : interiorOf(node) !== undefined ? captureArgs(slot) : slotArgs(slot, owner, nodeSlotShapeOf(slot, nodeMap), read.ctx);
+function slotAttr(slot: AssembledNonterminal, number: number, owner: AssembledNode, node: AssembledNode, nodeMap: NodeMap, read: ReadPrint, place: RecordPlace | undefined, prepare: PrepareFlags): RustAttributeInput {
+	const shape = nodeSlotShapeOf(slot, nodeMap);
+	const facts = node.modelType === 'supertypeEnvelope' ? [] : interiorOf(node) !== undefined ? captureArgs(slot, shape) : slotArgs(slot, owner, shape, read.ctx);
 	const flags = (['seated', 'defaulted', 'delimiter', 'bounded'] as const).filter((flag) => prepare[flag]).map((flag) => rustArg.path(flag));
 	const least = place !== undefined && 'count' in place ? countLeastOf(slot) : 0;
-	const args = [...facts, ...(place === undefined ? [] : recordArgs(place)), ...(least > 0 ? [rustArg.named('least', rustArg.number(least))] : []), ...flags];
-	return { name: 'slot', ...(args.length === 0 ? {} : { args }) };
+	const args = [rustArg.named('number', rustArg.number(number)), ...facts, ...(place === undefined ? [] : recordArgs(place)), ...(least > 0 ? [rustArg.named('least', rustArg.number(least))] : []), ...flags];
+	return { name: 'slot', args };
 }
 
 function readsItsSlots(node: AssembledNode): boolean {

@@ -1,36 +1,45 @@
 import { describe, expect, it } from 'vitest';
-import { rebuilt, snapshotOf } from '@sittir/common/utils';
+import { snapshotOf } from '@sittir/common/utils';
 import { structureOf } from '../../../examples/helpers.ts';
 import { asNode, constructions } from './constructions.mts';
 
-type Sided = { readonly $trivia: { trailing(...items: unknown[]): readonly unknown[] } };
+type Sided = { readonly $trivia: { trailing(): readonly unknown[] }; $update(callback: (draft: { readonly $trivia: { with(sides: object): unknown } }) => void): void };
 type Item = { body(): { statements(): readonly Sided[] } };
 
-describe.each(constructions)('a parsed comment in a side is read by reference (%s)', (_, rs) => {
+describe.each(constructions)('a parsed comment put in a side (%s)', (construction, rs) => {
 	const b = rs.build;
 	const rendered = (node: unknown) => rs.render(node as never).toString();
 	const parsedComment = () => (rs.parse('fn f() {\n    x(); /* c */\n}\n').statements()[0] as unknown as Item).body().statements()[0]!.$trivia.trailing()[0] as object;
 
-	it("renders in a built node's side and reads back $equals itself", () => {
-		const comment = parsedComment();
+	const onBuilt = (comment: unknown): Sided => {
 		const built = b.expressionStatement(b.identifier('y')) as unknown as Sided;
-		built.$trivia.trailing(comment);
-		expect(rendered(built)).toBe('y; /* c */');
-		expect(asNode(built.$trivia.trailing()[0]).$equals(comment)).toBe(true);
+		built.$update((draft) => {
+			draft.$trivia.with({ trailing: [comment] });
+		});
+		return built;
+	};
+	const onAnotherRead = (comment: unknown): readonly [holder: Item, target: Sided] => {
+		const root = rs.parse('fn g() {\n    z();\n}\n');
+		const item = () => root.statements()[0] as unknown as Item;
+		item().body().statements()[0]!.$update((draft) => {
+			draft.$trivia.with({ trailing: [comment] });
+		});
+		return [item(), item().body().statements()[0]!];
+	};
+
+	it("renders beside a built node, and beside another tree's parsed node", () => {
+		expect([rendered(onBuilt(parsedComment())), rendered(onAnotherRead(parsedComment())[0])]).toEqual(['y; /* c */', 'fn g() {\n    z(); /* c */\n}']);
 	});
 
-	it("renders in a side of another tree's parsed node and reads back $equals itself", () => {
+	it('is a node of its own at each place', () => {
 		const comment = parsedComment();
-		const holder = rs.parse('fn g() {\n    z();\n}\n').statements()[0] as unknown as Item;
-		const target = holder.body().statements()[0]!;
-		target.$trivia.trailing(comment);
-		expect(rendered(holder)).toBe('fn g() {\n    z(); /* c */\n}');
-		expect(asNode(target.$trivia.trailing()[0]).$equals(comment)).toBe(true);
+		const placed = [onBuilt(comment), onAnotherRead(comment)[1]].map((holder) => asNode(holder.$trivia.trailing()[0]));
+		expect(placed.map((entry) => [entry.$equals(entry), entry.$equals(comment)])).toEqual([[true, false], [true, false]]);
 	});
 
-	it("carries a parsed unit's comment into a block built from its block, by reference", () => {
+	it("goes with a parsed unit into an edit of its block", () => {
 		const parsed = (rs.parse('fn f() {\n    /* c */ ;\n    x();\n}\n').statements()[0] as unknown as Item).body();
-		const result = rebuilt(parsed, undefined, () => b.block({ statements: [...parsed.statements()] as never }));
+		const result = (parsed as unknown as { readonly $with: { statements(...items: unknown[]): object } }).$with.statements(...parsed.statements());
 		expect(rendered(result)).toBe('{\n    /* c */ ;\n    x();\n}');
 		const commentText = (comment: object) => rendered(comment);
 		expect(structureOf(snapshotOf(result), commentText)).toEqual(structureOf(snapshotOf(parsed), commentText));

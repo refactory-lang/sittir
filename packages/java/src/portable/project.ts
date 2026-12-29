@@ -7234,7 +7234,7 @@ const declaration_member_constructor_compact_private$297 = (
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_member_constructor_compact_protected$297 = (
+const declaration_member_constructor_compact_protected_internal$297 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7249,12 +7249,12 @@ const declaration_member_constructor_compact_protected$297 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined)
-		return spelledText(node, own, mode, false, 'declaration.member.constructor.compact.protected', carried);
+		return spelledText(node, own, mode, false, 'declaration.member.constructor.compact.protected.internal', carried);
 	const name_seated = route29(node);
 	const statements_seated = route30(node);
 	const attributes_seated = route31(node);
 	const structure0 = {
-		$path: 'declaration.member.constructor.compact.protected',
+		$path: 'declaration.member.constructor.compact.protected.internal',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
@@ -7328,7 +7328,7 @@ const declaration_member_constructor_private$261 = (
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_member_constructor_protected$261 = (
+const declaration_member_constructor_protected_internal$261 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7343,7 +7343,7 @@ const declaration_member_constructor_protected$261 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined)
-		return spelledText(node, own, mode, false, 'declaration.member.constructor.protected', carried);
+		return spelledText(node, own, mode, false, 'declaration.member.constructor.protected.internal', carried);
 	const typeParameters_seated = route22(node);
 	const name_seated = route23(node);
 	const thrown_seated = route24(node);
@@ -7352,7 +7352,7 @@ const declaration_member_constructor_protected$261 = (
 	const receiver_seated = route27(node);
 	const attributes_seated = route31(node);
 	const structure0 = {
-		$path: 'declaration.member.constructor.protected',
+		$path: 'declaration.member.constructor.protected.internal',
 		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		thrown: thrown_seated === undefined ? [] : read(thrown_seated, carried, 1),
@@ -7561,7 +7561,7 @@ const declaration_member_field_private$266 = (
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_member_field_protected$266 = (
+const declaration_member_field_protected_internal$266 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7575,7 +7575,8 @@ const declaration_member_field_protected$266 = (
 	if (!Array.isArray(preset0_1) && valueKind(preset0_1) !== -1 && valueKind(preset0_1) !== 123)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.member.field.protected', carried);
+	if (own !== undefined)
+		return spelledText(node, own, mode, false, 'declaration.member.field.protected.internal', carried);
 	const type_seated = route35(node);
 	const declarators_seated = route36(node);
 	const attributes_seated = route21(node);
@@ -7620,7 +7621,7 @@ const declaration_member_field_protected$266 = (
 			: [])
 	];
 	const structure0 = {
-		$path: 'declaration.member.field.protected',
+		$path: 'declaration.member.field.protected.internal',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) }),
 		declarators: declarators_seated === undefined ? [] : read(declarators_seated, carried, 1),
@@ -8119,7 +8120,7 @@ const declaration_member_method_private$296 = (
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_member_method_protected$296 = (
+const declaration_member_method_protected_internal$296 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -8133,7 +8134,8 @@ const declaration_member_method_protected$296 = (
 	if (!Array.isArray(preset0_1) && valueKind(preset0_1) !== -1 && valueKind(preset0_1) !== 123)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.member.method.protected', carried);
+	if (own !== undefined)
+		return spelledText(node, own, mode, false, 'declaration.member.method.protected.internal', carried);
 	const node_typeParameters = storedRead(node, nativeSlots[296]!.typeParameters!, 'typeParameters', '_type_parameters');
 	const typeParameters0_0 = node_typeParameters;
 	const attributes0_0 = node_modifiers;
@@ -8297,7 +8299,7 @@ const declaration_member_method_protected$296 = (
 			: [])
 	];
 	const structure0 = {
-		$path: 'declaration.member.method.protected',
+		$path: 'declaration.member.method.protected.internal',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(() => {
@@ -9003,7 +9005,7 @@ const declaration_member_method_signature_abstract$296 = (
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_member_method_signature_abstract_protected$296 = (
+const declaration_member_method_signature_abstract_protected_internal$296 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -9022,7 +9024,14 @@ const declaration_member_method_signature_abstract_protected$296 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined)
-		return spelledText(node, own, mode, false, 'declaration.member.method.signature.abstract.protected', carried);
+		return spelledText(
+			node,
+			own,
+			mode,
+			false,
+			'declaration.member.method.signature.abstract.protected.internal',
+			carried
+		);
 	const node_typeParameters = storedRead(node, nativeSlots[296]!.typeParameters!, 'typeParameters', '_type_parameters');
 	const typeParameters0_0 = node_typeParameters;
 	const attributes0_0 = node_modifiers;
@@ -9175,7 +9184,7 @@ const declaration_member_method_signature_abstract_protected$296 = (
 			: [])
 	];
 	const structure0 = {
-		$path: 'declaration.member.method.signature.abstract.protected',
+		$path: 'declaration.member.method.signature.abstract.protected.internal',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(() => {
@@ -9857,7 +9866,7 @@ const declaration_member_method_signature_extern_private$296 = (
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_member_method_signature_extern_protected$296 = (
+const declaration_member_method_signature_extern_protected_internal$296 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -9876,7 +9885,14 @@ const declaration_member_method_signature_extern_protected$296 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined)
-		return spelledText(node, own, mode, false, 'declaration.member.method.signature.extern.protected', carried);
+		return spelledText(
+			node,
+			own,
+			mode,
+			false,
+			'declaration.member.method.signature.extern.protected.internal',
+			carried
+		);
 	const node_typeParameters = storedRead(node, nativeSlots[296]!.typeParameters!, 'typeParameters', '_type_parameters');
 	const typeParameters0_0 = node_typeParameters;
 	const attributes0_0 = node_modifiers;
@@ -10029,7 +10045,7 @@ const declaration_member_method_signature_extern_protected$296 = (
 			: [])
 	];
 	const structure0 = {
-		$path: 'declaration.member.method.signature.extern.protected',
+		$path: 'declaration.member.method.signature.extern.protected.internal',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(() => {
@@ -10468,7 +10484,7 @@ const declaration_member_method_signature_private$296 = (
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_member_method_signature_protected$296 = (
+const declaration_member_method_signature_protected_internal$296 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -10483,7 +10499,7 @@ const declaration_member_method_signature_protected$296 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined)
-		return spelledText(node, own, mode, false, 'declaration.member.method.signature.protected', carried);
+		return spelledText(node, own, mode, false, 'declaration.member.method.signature.protected.internal', carried);
 	const node_typeParameters = storedRead(node, nativeSlots[296]!.typeParameters!, 'typeParameters', '_type_parameters');
 	const typeParameters0_0 = node_typeParameters;
 	const attributes0_0 = node_modifiers;
@@ -10636,7 +10652,7 @@ const declaration_member_method_signature_protected$296 = (
 			: [])
 	];
 	const structure0 = {
-		$path: 'declaration.member.method.signature.protected',
+		$path: 'declaration.member.method.signature.protected.internal',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(() => {
@@ -11519,7 +11535,7 @@ const declaration_member_method_signature_static_extern_private$296 = (
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_member_method_signature_static_extern_protected$296 = (
+const declaration_member_method_signature_static_extern_protected_internal$296 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -11542,7 +11558,14 @@ const declaration_member_method_signature_static_extern_protected$296 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined)
-		return spelledText(node, own, mode, false, 'declaration.member.method.signature.static.extern.protected', carried);
+		return spelledText(
+			node,
+			own,
+			mode,
+			false,
+			'declaration.member.method.signature.static.extern.protected.internal',
+			carried
+		);
 	const node_typeParameters = storedRead(node, nativeSlots[296]!.typeParameters!, 'typeParameters', '_type_parameters');
 	const typeParameters0_0 = node_typeParameters;
 	const attributes0_0 = node_modifiers;
@@ -11695,7 +11718,7 @@ const declaration_member_method_signature_static_extern_protected$296 = (
 			: [])
 	];
 	const structure0 = {
-		$path: 'declaration.member.method.signature.static.extern.protected',
+		$path: 'declaration.member.method.signature.static.extern.protected.internal',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(() => {
@@ -12142,7 +12165,7 @@ const declaration_member_method_signature_static_private$296 = (
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_member_method_signature_static_protected$296 = (
+const declaration_member_method_signature_static_protected_internal$296 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -12161,7 +12184,14 @@ const declaration_member_method_signature_static_protected$296 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined)
-		return spelledText(node, own, mode, false, 'declaration.member.method.signature.static.protected', carried);
+		return spelledText(
+			node,
+			own,
+			mode,
+			false,
+			'declaration.member.method.signature.static.protected.internal',
+			carried
+		);
 	const node_typeParameters = storedRead(node, nativeSlots[296]!.typeParameters!, 'typeParameters', '_type_parameters');
 	const typeParameters0_0 = node_typeParameters;
 	const attributes0_0 = node_modifiers;
@@ -12314,7 +12344,7 @@ const declaration_member_method_signature_static_protected$296 = (
 			: [])
 	];
 	const structure0 = {
-		$path: 'declaration.member.method.signature.static.protected',
+		$path: 'declaration.member.method.signature.static.protected.internal',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(() => {
@@ -12981,7 +13011,7 @@ const declaration_member_method_static_private$296 = (
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_member_method_static_protected$296 = (
+const declaration_member_method_static_protected_internal$296 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -13000,7 +13030,7 @@ const declaration_member_method_static_protected$296 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined)
-		return spelledText(node, own, mode, false, 'declaration.member.method.static.protected', carried);
+		return spelledText(node, own, mode, false, 'declaration.member.method.static.protected.internal', carried);
 	const node_typeParameters = storedRead(node, nativeSlots[296]!.typeParameters!, 'typeParameters', '_type_parameters');
 	const typeParameters0_0 = node_typeParameters;
 	const attributes0_0 = node_modifiers;
@@ -13164,7 +13194,7 @@ const declaration_member_method_static_protected$296 = (
 			: [])
 	];
 	const structure0 = {
-		$path: 'declaration.member.method.static.protected',
+		$path: 'declaration.member.method.static.protected.internal',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(() => {
@@ -13906,7 +13936,7 @@ const declaration_type_class_private$250 = (
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_type_class_protected$250 = (
+const declaration_type_class_protected_internal$250 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -13920,7 +13950,8 @@ const declaration_type_class_protected$250 = (
 	if (!Array.isArray(preset0_1) && valueKind(preset0_1) !== -1 && valueKind(preset0_1) !== 123)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.type.class.protected', carried);
+	if (own !== undefined)
+		return spelledText(node, own, mode, false, 'declaration.type.class.protected.internal', carried);
 	const name_seated = route51(node);
 	const typeParameters_seated = route52(node);
 	const extends_seated = route53(node);
@@ -13987,7 +14018,7 @@ const declaration_type_class_protected$250 = (
 			: [])
 	];
 	const structure0 = {
-		$path: 'declaration.type.class.protected',
+		$path: 'declaration.type.class.protected.internal',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
@@ -14184,7 +14215,7 @@ const declaration_type_class_record_private$267 = (
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_type_class_record_protected$267 = (
+const declaration_type_class_record_protected_internal$267 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -14198,7 +14229,8 @@ const declaration_type_class_record_protected$267 = (
 	if (!Array.isArray(preset0_1) && valueKind(preset0_1) !== -1 && valueKind(preset0_1) !== 123)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.type.class.record.protected', carried);
+	if (own !== undefined)
+		return spelledText(node, own, mode, false, 'declaration.type.class.record.protected.internal', carried);
 	const name_seated = route57(node);
 	const typeParameters_seated = route58(node);
 	const implements_seated = route59(node);
@@ -14217,7 +14249,7 @@ const declaration_type_class_record_protected$267 = (
 		? ['strictfp']
 		: [];
 	const structure0 = {
-		$path: 'declaration.type.class.record.protected',
+		$path: 'declaration.type.class.record.protected.internal',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
@@ -14514,7 +14546,7 @@ const declaration_type_enum_private$246 = (
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_type_enum_protected$246 = (
+const declaration_type_enum_protected_internal$246 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -14528,7 +14560,8 @@ const declaration_type_enum_protected$246 = (
 	if (!Array.isArray(preset0_1) && valueKind(preset0_1) !== -1 && valueKind(preset0_1) !== 123)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.type.enum.protected', carried);
+	if (own !== undefined)
+		return spelledText(node, own, mode, false, 'declaration.type.enum.protected.internal', carried);
 	const node_name = node.name();
 	const name0_0 = node_name;
 	const node_implements = storedRead(node, nativeSlots[246]!.implements!, 'implements', '_implements');
@@ -14609,7 +14642,7 @@ const declaration_type_enum_protected$246 = (
 		? ['strictfp']
 		: [];
 	const structure0 = {
-		$path: 'declaration.type.enum.protected',
+		$path: 'declaration.type.enum.protected.internal',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		implements: implements_seated === undefined ? [] : read(implements_seated, carried, 1),
@@ -14895,7 +14928,7 @@ const declaration_type_interface_annotation_private$268 = (
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_type_interface_annotation_protected$268 = (
+const declaration_type_interface_annotation_protected_internal$268 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -14910,7 +14943,7 @@ const declaration_type_interface_annotation_protected$268 = (
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
 	if (own !== undefined)
-		return spelledText(node, own, mode, false, 'declaration.type.interface.annotation.protected', carried);
+		return spelledText(node, own, mode, false, 'declaration.type.interface.annotation.protected.internal', carried);
 	const name_seated = route67(node);
 	const members_seated = route68(node);
 	const attributes_seated = route31(node);
@@ -14926,7 +14959,7 @@ const declaration_type_interface_annotation_protected$268 = (
 		? ['strictfp']
 		: [];
 	const structure0 = {
-		$path: 'declaration.type.interface.annotation.protected',
+		$path: 'declaration.type.interface.annotation.protected.internal',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		members: members_seated === undefined ? [] : read(members_seated, carried, 1),
@@ -15043,7 +15076,7 @@ const declaration_type_interface_private$272 = (
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
-const declaration_type_interface_protected$272 = (
+const declaration_type_interface_protected_internal$272 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -15057,7 +15090,8 @@ const declaration_type_interface_protected$272 = (
 	if (!Array.isArray(preset0_1) && valueKind(preset0_1) !== -1 && valueKind(preset0_1) !== 123)
 		return kept(node, { reason: 'preset' }, carried);
 	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.type.interface.protected', carried);
+	if (own !== undefined)
+		return spelledText(node, own, mode, false, 'declaration.type.interface.protected.internal', carried);
 	const name_seated = route62(node);
 	const typeParameters_seated = route63(node);
 	const extends_seated = route64(node);
@@ -15096,7 +15130,7 @@ const declaration_type_interface_protected$272 = (
 			: [])
 	];
 	const structure0 = {
-		$path: 'declaration.type.interface.protected',
+		$path: 'declaration.type.interface.protected.internal',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
@@ -20196,8 +20230,8 @@ const read246 = (
 			return declaration_type_enum$246(node, held, placed, carried, mode, extra);
 		case 'declaration.type.enum.private':
 			return declaration_type_enum_private$246(node, held, placed, carried, mode, extra);
-		case 'declaration.type.enum.protected':
-			return declaration_type_enum_protected$246(node, held, placed, carried, mode, extra);
+		case 'declaration.type.enum.protected.internal':
+			return declaration_type_enum_protected_internal$246(node, held, placed, carried, mode, extra);
 		case 'declaration.type.enum.public':
 			return declaration_type_enum_public$246(node, held, placed, carried, mode, extra);
 		default:
@@ -20251,8 +20285,8 @@ const read250 = (
 			return declaration_type_class$250(node, held, placed, carried, mode, extra);
 		case 'declaration.type.class.private':
 			return declaration_type_class_private$250(node, held, placed, carried, mode, extra);
-		case 'declaration.type.class.protected':
-			return declaration_type_class_protected$250(node, held, placed, carried, mode, extra);
+		case 'declaration.type.class.protected.internal':
+			return declaration_type_class_protected_internal$250(node, held, placed, carried, mode, extra);
 		case 'declaration.type.class.public':
 			return declaration_type_class_public$250(node, held, placed, carried, mode, extra);
 		default:
@@ -20328,8 +20362,8 @@ const read261 = (
 			return declaration_member_constructor$261(node, held, placed, carried, mode, extra);
 		case 'declaration.member.constructor.private':
 			return declaration_member_constructor_private$261(node, held, placed, carried, mode, extra);
-		case 'declaration.member.constructor.protected':
-			return declaration_member_constructor_protected$261(node, held, placed, carried, mode, extra);
+		case 'declaration.member.constructor.protected.internal':
+			return declaration_member_constructor_protected_internal$261(node, held, placed, carried, mode, extra);
 		case 'declaration.member.constructor.public':
 			return declaration_member_constructor_public$261(node, held, placed, carried, mode, extra);
 		default:
@@ -20383,8 +20417,8 @@ const read266 = (
 			return declaration_member_field$266(node, held, placed, carried, mode, extra);
 		case 'declaration.member.field.private':
 			return declaration_member_field_private$266(node, held, placed, carried, mode, extra);
-		case 'declaration.member.field.protected':
-			return declaration_member_field_protected$266(node, held, placed, carried, mode, extra);
+		case 'declaration.member.field.protected.internal':
+			return declaration_member_field_protected_internal$266(node, held, placed, carried, mode, extra);
 		case 'declaration.member.field.public':
 			return declaration_member_field_public$266(node, held, placed, carried, mode, extra);
 		default:
@@ -20416,8 +20450,8 @@ const read267 = (
 			return declaration_type_class_record$267(node, held, placed, carried, mode, extra);
 		case 'declaration.type.class.record.private':
 			return declaration_type_class_record_private$267(node, held, placed, carried, mode, extra);
-		case 'declaration.type.class.record.protected':
-			return declaration_type_class_record_protected$267(node, held, placed, carried, mode, extra);
+		case 'declaration.type.class.record.protected.internal':
+			return declaration_type_class_record_protected_internal$267(node, held, placed, carried, mode, extra);
 		case 'declaration.type.class.record.public':
 			return declaration_type_class_record_public$267(node, held, placed, carried, mode, extra);
 		default:
@@ -20449,8 +20483,8 @@ const read268 = (
 			return declaration_type_interface_annotation$268(node, held, placed, carried, mode, extra);
 		case 'declaration.type.interface.annotation.private':
 			return declaration_type_interface_annotation_private$268(node, held, placed, carried, mode, extra);
-		case 'declaration.type.interface.annotation.protected':
-			return declaration_type_interface_annotation_protected$268(node, held, placed, carried, mode, extra);
+		case 'declaration.type.interface.annotation.protected.internal':
+			return declaration_type_interface_annotation_protected_internal$268(node, held, placed, carried, mode, extra);
 		case 'declaration.type.interface.annotation.public':
 			return declaration_type_interface_annotation_public$268(node, held, placed, carried, mode, extra);
 		default:
@@ -20515,8 +20549,8 @@ const read272 = (
 			return declaration_type_interface$272(node, held, placed, carried, mode, extra);
 		case 'declaration.type.interface.private':
 			return declaration_type_interface_private$272(node, held, placed, carried, mode, extra);
-		case 'declaration.type.interface.protected':
-			return declaration_type_interface_protected$272(node, held, placed, carried, mode, extra);
+		case 'declaration.type.interface.protected.internal':
+			return declaration_type_interface_protected_internal$272(node, held, placed, carried, mode, extra);
 		case 'declaration.type.interface.public':
 			return declaration_type_interface_public$272(node, held, placed, carried, mode, extra);
 		default:
@@ -20822,30 +20856,44 @@ const read296 = (
 			return declaration_member_method$296(node, held, placed, carried, mode, extra);
 		case 'declaration.member.method.private':
 			return declaration_member_method_private$296(node, held, placed, carried, mode, extra);
-		case 'declaration.member.method.protected':
-			return declaration_member_method_protected$296(node, held, placed, carried, mode, extra);
+		case 'declaration.member.method.protected.internal':
+			return declaration_member_method_protected_internal$296(node, held, placed, carried, mode, extra);
 		case 'declaration.member.method.public':
 			return declaration_member_method_public$296(node, held, placed, carried, mode, extra);
 		case 'declaration.member.method.signature':
 			return declaration_member_method_signature$296(node, held, placed, carried, mode, extra);
 		case 'declaration.member.method.signature.abstract':
 			return declaration_member_method_signature_abstract$296(node, held, placed, carried, mode, extra);
-		case 'declaration.member.method.signature.abstract.protected':
-			return declaration_member_method_signature_abstract_protected$296(node, held, placed, carried, mode, extra);
+		case 'declaration.member.method.signature.abstract.protected.internal':
+			return declaration_member_method_signature_abstract_protected_internal$296(
+				node,
+				held,
+				placed,
+				carried,
+				mode,
+				extra
+			);
 		case 'declaration.member.method.signature.abstract.public':
 			return declaration_member_method_signature_abstract_public$296(node, held, placed, carried, mode, extra);
 		case 'declaration.member.method.signature.extern':
 			return declaration_member_method_signature_extern$296(node, held, placed, carried, mode, extra);
 		case 'declaration.member.method.signature.extern.private':
 			return declaration_member_method_signature_extern_private$296(node, held, placed, carried, mode, extra);
-		case 'declaration.member.method.signature.extern.protected':
-			return declaration_member_method_signature_extern_protected$296(node, held, placed, carried, mode, extra);
+		case 'declaration.member.method.signature.extern.protected.internal':
+			return declaration_member_method_signature_extern_protected_internal$296(
+				node,
+				held,
+				placed,
+				carried,
+				mode,
+				extra
+			);
 		case 'declaration.member.method.signature.extern.public':
 			return declaration_member_method_signature_extern_public$296(node, held, placed, carried, mode, extra);
 		case 'declaration.member.method.signature.private':
 			return declaration_member_method_signature_private$296(node, held, placed, carried, mode, extra);
-		case 'declaration.member.method.signature.protected':
-			return declaration_member_method_signature_protected$296(node, held, placed, carried, mode, extra);
+		case 'declaration.member.method.signature.protected.internal':
+			return declaration_member_method_signature_protected_internal$296(node, held, placed, carried, mode, extra);
 		case 'declaration.member.method.signature.public':
 			return declaration_member_method_signature_public$296(node, held, placed, carried, mode, extra);
 		case 'declaration.member.method.signature.static':
@@ -20854,22 +20902,36 @@ const read296 = (
 			return declaration_member_method_signature_static_extern$296(node, held, placed, carried, mode, extra);
 		case 'declaration.member.method.signature.static.extern.private':
 			return declaration_member_method_signature_static_extern_private$296(node, held, placed, carried, mode, extra);
-		case 'declaration.member.method.signature.static.extern.protected':
-			return declaration_member_method_signature_static_extern_protected$296(node, held, placed, carried, mode, extra);
+		case 'declaration.member.method.signature.static.extern.protected.internal':
+			return declaration_member_method_signature_static_extern_protected_internal$296(
+				node,
+				held,
+				placed,
+				carried,
+				mode,
+				extra
+			);
 		case 'declaration.member.method.signature.static.extern.public':
 			return declaration_member_method_signature_static_extern_public$296(node, held, placed, carried, mode, extra);
 		case 'declaration.member.method.signature.static.private':
 			return declaration_member_method_signature_static_private$296(node, held, placed, carried, mode, extra);
-		case 'declaration.member.method.signature.static.protected':
-			return declaration_member_method_signature_static_protected$296(node, held, placed, carried, mode, extra);
+		case 'declaration.member.method.signature.static.protected.internal':
+			return declaration_member_method_signature_static_protected_internal$296(
+				node,
+				held,
+				placed,
+				carried,
+				mode,
+				extra
+			);
 		case 'declaration.member.method.signature.static.public':
 			return declaration_member_method_signature_static_public$296(node, held, placed, carried, mode, extra);
 		case 'declaration.member.method.static':
 			return declaration_member_method_static$296(node, held, placed, carried, mode, extra);
 		case 'declaration.member.method.static.private':
 			return declaration_member_method_static_private$296(node, held, placed, carried, mode, extra);
-		case 'declaration.member.method.static.protected':
-			return declaration_member_method_static_protected$296(node, held, placed, carried, mode, extra);
+		case 'declaration.member.method.static.protected.internal':
+			return declaration_member_method_static_protected_internal$296(node, held, placed, carried, mode, extra);
 		case 'declaration.member.method.static.public':
 			return declaration_member_method_static_public$296(node, held, placed, carried, mode, extra);
 		default:
@@ -20901,8 +20963,8 @@ const read297 = (
 			return declaration_member_constructor_compact$297(node, held, placed, carried, mode, extra);
 		case 'declaration.member.constructor.compact.private':
 			return declaration_member_constructor_compact_private$297(node, held, placed, carried, mode, extra);
-		case 'declaration.member.constructor.compact.protected':
-			return declaration_member_constructor_compact_protected$297(node, held, placed, carried, mode, extra);
+		case 'declaration.member.constructor.compact.protected.internal':
+			return declaration_member_constructor_compact_protected_internal$297(node, held, placed, carried, mode, extra);
 		case 'declaration.member.constructor.compact.public':
 			return declaration_member_constructor_compact_public$297(node, held, placed, carried, mode, extra);
 		default:

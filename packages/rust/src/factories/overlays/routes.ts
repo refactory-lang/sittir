@@ -974,6 +974,8 @@ export const rawStringLiteral$flatten$rawStringLiteralStart =
 			if (key === 'prefix') inner[key] = value;
 			else rest[key] = value;
 		}
+		if (rest['rawStringLiteralStart'] !== undefined && currentHandle()?.admit !== undefined)
+			throw new TypeError("raw_string_literal: undeclared config key 'rawStringLiteralStart'");
 		return _fwd<ReturnType<PF>>(parent, { ...rest, rawStringLiteralStart: _c(child)(inner['prefix']) }, options);
 	};
 
@@ -992,6 +994,8 @@ export const rawStringLiteral$flatten$rawStringLiteralEnd =
 		for (const [key, value] of Object.entries(_o(config ?? {}))) {
 			rest[key] = value;
 		}
+		if (rest['rawStringLiteralEnd'] !== undefined && currentHandle()?.admit !== undefined)
+			throw new TypeError("raw_string_literal: undeclared config key 'rawStringLiteralEnd'");
 		return _fwd<ReturnType<PF>>(parent, { ...rest, rawStringLiteralEnd: _c(child)(inner) }, options);
 	};
 

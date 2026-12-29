@@ -14,7 +14,7 @@ describe.each(engines)('a name given as text goes where its node goes ($nodeStor
 	});
 
 	it('a return type refuses a number, which is no name', () => {
-		expect(() => returning('1')).toThrow('FunctionDeclaration.returnType: takes type_annotation');
+		expect(() => returning('1')).toThrow('TypeAnnotation.type: takes type, not');
 	});
 
 	it('a template string keeps a name as its own text', () => {

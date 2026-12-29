@@ -27,26 +27,26 @@ describe('holds past a saturated count', () => {
 		for (let held = 0; held < 500; held++) engine.holdSaturated!(64);
 		engine.holdSaturated!(96);
 		expect(calls).toEqual([]);
-		engine.arenaRender!({}, 64, false, false);
+		engine.arenaRender!({}, 64, false, false, undefined, undefined);
 		expect(calls).toEqual([
 			['arenaBump', 64, 500],
 			['arenaBump', 96, 1],
-			['arenaRender', {}, 64, false, false]
+			['arenaRender', {}, 64, false, false, undefined, undefined]
 		]);
 	});
 
 	it('are told once', () => {
 		const { calls, engine } = recording();
 		engine.holdSaturated!(64);
-		engine.arenaRender!({}, 64, false, false);
-		engine.arenaRender!({}, 64, false, false);
+		engine.arenaRender!({}, 64, false, false, undefined, undefined);
+		engine.arenaRender!({}, 64, false, false, undefined, undefined);
 		expect(calls.filter(([name]) => name === 'arenaBump')).toEqual([['arenaBump', 64, 1]]);
 	});
 
 	it('are told before a render reads them', () => {
 		const { calls, engine } = recording();
 		engine.holdSaturated!(64);
-		engine.arenaRender!({}, 64, false, false);
+		engine.arenaRender!({}, 64, false, false, undefined, undefined);
 		expect(calls.map(([name]) => name)).toEqual(['arenaBump', 'arenaRender']);
 	});
 

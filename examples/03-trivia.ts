@@ -10,7 +10,7 @@ export function attachDocComment() {
 			parameters: rs.build.parameters(),
 			body: rs.build.block(),
 		})
-		.$trivia.leading(rs.build.lineComment.docOuter('Entry point.'));
+		.$trivia.with({ leading: [rs.build.lineComment.docOuter('Entry point.')] });
 
 	return fn.$render();
 }
@@ -20,7 +20,7 @@ export function commentAnEmptyBody() {
 		.function({
 			name: 'todo',
 			parameters: rs.build.parameters(),
-			body: rs.build.block().$trivia.inner(rs.build.lineComment(' TODO')),
+			body: rs.build.block().$trivia.with({ inner: [rs.build.lineComment(' TODO')] }),
 		})
 		.$render();
 }

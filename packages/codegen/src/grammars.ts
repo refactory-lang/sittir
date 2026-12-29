@@ -113,6 +113,10 @@ function upstreamDirOf(pkg: Pick<GrammarPackage, 'dir' | 'name'>): string | unde
 	}
 }
 
+export function upstreamScannerDirOf(upstreamDir: string, grammar: GrammarName): string | undefined {
+	return [join(upstreamDir, 'src'), join(upstreamDir, grammar, 'src')].find((dir) => SCANNER_SOURCES.some((file) => existsSync(join(dir, file))));
+}
+
 export function upstreamConfigPath(pkg: Pick<GrammarPackage, 'dir' | 'name'>): string | undefined {
 	const packageDir = upstreamDirOf(pkg);
 	if (packageDir === undefined) return undefined;

@@ -40,6 +40,7 @@ export interface IndexSignature {
 export interface PropertySignature {
 	readonly name: PropertyName;
 	readonly type: TypeExpression;
+	readonly write?: TypeExpression;
 	readonly readonly?: boolean;
 	readonly optional?: boolean;
 }

@@ -11,18 +11,12 @@ const written = async (input: ConstsEmitInput): Promise<string> => {
 };
 
 const input: ConstsEmitInput = {
-	innerKinds: ['block', 'program'],
-	bitflags: [
-		{ name: 'Modifiers', kind: 'function_item', field: 'modifiers', none: true, members: [{ name: 'Async', shift: 0 }, { name: 'Unsafe', shift: 1 }] },
-		{ name: 'Required', kind: 'param', field: 'flags', none: false, members: [{ name: 'Le', shift: 0 }, { name: 'Ge', shift: 1 }] }
-	]
+	innerKinds: ['block', 'program']
 };
 
 describe.skipIf(!isBootstrapped(bootstrapDir()))('the consts module through the pinned builders', () => {
-	it('writes inner sites and bitflag enums', async () => {
+	it('writes the inner sites', async () => {
 		const text = await written(input);
 		expect(text).toContain("export const INNER_SITES: ReadonlySet<string> = new Set<string>(['block', 'program']);");
-		expect(text).toMatch(/export enum Modifiers \{\s*None = 0,\s*Async = 1 << 0,\s*Unsafe = 1 << 1,?\s*\}/);
-		expect(text).toMatch(/export enum Required \{\s*Le = 1 << 0,\s*Ge = 1 << 1,?\s*\}/);
 	});
 });

@@ -84,7 +84,10 @@ fn presence_slot(field: &Field<'_>, slot: &crate::attrs::SlotAttrs) -> syn::Resu
         Some(crate::attrs::Presence::Display(kind, token)) => (Some(kind), vec![token.as_ref().unwrap_or(kind)]),
         None => (None, Vec::new()),
     };
-    let kind = kind.ok_or_else(|| syn::Error::new_spanned(name, format!("`{name}` is a presence slot without its keyword (`presence = …`)")))?;
+    let kind = match kind {
+        Some(kind) => quote!(#kind),
+        None => return Err(syn::Error::new_spanned(name, format!("`{name}` is a presence slot without its keyword (`presence = …`)"))),
+    };
     let slot_field = slot_field(slot);
     if slot.cell.count {
         return Ok(quote!(::sittir_core::arena::BodySlot::Count { word: #word, kind: #kind, tokens: &[#(#tokens),*], field: #slot_field }));
@@ -92,6 +95,17 @@ fn presence_slot(field: &Field<'_>, slot: &crate::attrs::SlotAttrs) -> syn::Resu
     let bit = slot.cell.bit.ok_or_else(|| syn::Error::new_spanned(name, format!("`{name}` is a presence slot without its bit (`bit = …`) or `count`")))?;
     let bit = u8::try_from(bit).map_err(|_| syn::Error::new_spanned(name, format!("`{name}`'s bit does not fit a `u8`")))?;
     Ok(quote!(::sittir_core::arena::BodySlot::Flag { word: #word, bit: #bit, kind: #kind, tokens: &[#(#tokens),*], field: #slot_field }))
+}
+
+/// A token interior's capture kept as a bit: its stamped word and bit, and
+/// the fixed text it spells when set, as `BodySlot::TextFlag` spells them.
+fn text_flag(field: &Field<'_>, slot: &crate::attrs::SlotAttrs) -> syn::Result<TokenStream> {
+    let name = field.ident;
+    let word = slot.cell.word.ok_or_else(|| syn::Error::new_spanned(name, format!("`{name}` is a capture kept as a bit without its record word (`word = …`)")))?;
+    let bit = slot.cell.bit.ok_or_else(|| syn::Error::new_spanned(name, format!("`{name}` is a capture kept as a bit without its bit (`bit = …`)")))?;
+    let bit = u8::try_from(bit).map_err(|_| syn::Error::new_spanned(name, format!("`{name}`'s bit does not fit a `u8`")))?;
+    let spelling = slot.spelling.as_ref().ok_or_else(|| syn::Error::new_spanned(name, format!("`{name}` is a capture kept as a bit without its spelling (`spelling = …`)")))?;
+    Ok(quote!(::sittir_core::arena::BodySlot::TextFlag { word: #word, bit: #bit, spelling: #spelling }))
 }
 
 fn view_of(node: &Type) -> TokenStream {
@@ -171,7 +185,7 @@ fn view_field(owner: &Ident, field: &Field<'_>, trivia: &TokenStream, facet: Opt
             let (_, shape) = shape_of(slot)?;
             ViewField {
                 member: quote!(#name: &'a [u8],),
-                init: quote!(#name: ctx.cell_text(ctx.slot_cell(words, at, #shape)?)?,),
+                init: quote!(#name: if side.opaque_token { &[] } else { ctx.cell_text(ctx.slot_cell(words, at, #shape)?)? },),
                 accessor: quote!(fn #name(&self) -> ::sittir_core::utf8::Text<'_> { ::sittir_core::utf8::Text::Bytes(self.#name) }),
             }
         }
@@ -199,6 +213,11 @@ fn view_field(owner: &Ident, field: &Field<'_>, trivia: &TokenStream, facet: Opt
                 accessor: quote!(fn #name(&self) -> ::core::option::Option<::sittir_core::utf8::Text<'_>> { self.#name }),
             }
         }
+        (Role::Verbatim, Shape::OptionalText) => ViewField {
+            member: quote!(#name: ::core::option::Option<&'a [u8]>,),
+            init: quote!(#name: ::sittir_core::arena::opaque_text(ctx, &side)?,),
+            accessor: quote!(fn #name(&self) -> ::core::option::Option<::sittir_core::utf8::Text<'_>> { self.#name.map(::sittir_core::utf8::Text::Bytes) }),
+        },
         (Role::Slot(slot), Shape::Value) if slot.cell.count => {
             let at = cell_at(slot)? as usize;
             ViewField {
@@ -277,6 +296,39 @@ pub(crate) fn record_trivia(ident: &Ident, fields: &[Field<'_>]) -> syn::Result<
     Ok(quote!(<#layout_ty as ::sittir_core::arena::LayoutField>::Trivia))
 }
 
+/// A struct's slots its render body writes: those with a cell of its record,
+/// and its presence slots, which have none.
+type BodySlots<'f, 'a> = (Vec<(&'f Field<'a>, &'f crate::attrs::SlotAttrs)>, Vec<(&'f Field<'a>, &'f crate::attrs::SlotAttrs)>);
+
+fn body_slots<'f, 'a>(fields: &'f [Field<'a>]) -> BodySlots<'f, 'a> {
+    let slots = |takes: fn(&crate::attrs::SlotAttrs, &Shape<'_>) -> bool| {
+        fields
+            .iter()
+            .filter_map(|field| match (&field.role, shape(field)) {
+                (Role::Slot(slot), Ok(shape)) if takes(slot, &shape) => Some((field, slot)),
+                _ => None,
+            })
+            .collect()
+    };
+    (
+        slots(|slot, shape| matches!(shape, Shape::Child | Shape::OptionalChild | Shape::Items | Shape::Text | Shape::OptionalText) && slot.cell.word.is_some()),
+        slots(|slot, shape| matches!(shape, Shape::Value) && slot.cell.is_presence() && slot.presence.is_some()),
+    )
+}
+
+/// The struct's slots in the order its render body writes them: the one its
+/// `order` lists, else the order of their cells, then its presence slots.
+pub fn body_order<'f, 'a>(ident: &Ident, attrs: &KindAttrs, fields: &'f [Field<'a>]) -> syn::Result<Vec<&'f Field<'a>>> {
+    let (celled, presences) = body_slots(fields);
+    let slots: Vec<&Field<'_>> = celled.iter().chain(&presences).map(|&(field, _)| field).collect();
+    let Some(names) = &attrs.order else { return Ok(slots) };
+    let listed: Vec<&Field<'_>> = names.iter().filter_map(|name| slots.iter().copied().find(|field| field.ident == name)).collect();
+    if names.len() != slots.len() || !slots.iter().all(|slot| names.contains(slot.ident)) {
+        return Err(syn::Error::new_spanned(ident, format!("`{ident}`'s `order` names each of its cells and presence slots once")));
+    }
+    Ok(listed)
+}
+
 /// A struct's view, its `HasRecord` and `RecordView`, and its fields trait
 /// over it; none for a struct with no stamped record or no fields trait.
 pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn::Result<TokenStream> {
@@ -314,6 +366,7 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
     let (members_decl, from_cell) = if text_leaf {
         let text = fields.iter().find(|field| matches!(field.role, Role::Text)).map(|field| field.ident).ok_or_else(|| syn::Error::new_spanned(ident, "a text leaf has a `#[text]` field"))?;
         let refused = malformed("leaf cell");
+        let built_text = if attrs.swallows_cr { quote!(ctx.text_at_whole_breaks(text)?) } else { quote!(ctx.text(text)?) };
         (
             quote!(#common #(#members)*),
             quote! {
@@ -321,7 +374,7 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
                     ::sittir_core::arena::Cell::NamedLeaf { kind, text, id } if #accepts => {
                         let place = ::sittir_core::arena::leaf_place(ctx, id, site)?;
                         ::core::result::Result::Ok(Self {
-                            __layout: ::sittir_core::arena::RecordLayout::new(ctx, place, site, ::sittir_core::options::Edges::default(), ::sittir_core::slot::ChangedEdges::default(), ::core::option::Option::None),
+                            __layout: ::sittir_core::arena::RecordLayout::new(ctx, place, site, ::sittir_core::options::Edges::default(), ::sittir_core::slot::ChangedEdges::default()),
                             #text: ctx.text(text)?,
                             #(#inits)*
                         })
@@ -329,8 +382,8 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
                     ::sittir_core::arena::Cell::Leaf { kind, text, changed } if #accepts => {
                         let place = ::sittir_core::arena::built_leaf_place(site)?;
                         ::core::result::Result::Ok(Self {
-                            __layout: ::sittir_core::arena::RecordLayout::new(ctx, place, site, ::sittir_core::options::Edges::default(), changed, ::core::option::Option::None),
-                            #text: ctx.text(text)?,
+                            __layout: ::sittir_core::arena::RecordLayout::new(ctx, place, site, ::sittir_core::options::Edges::default(), changed),
+                            #text: #built_text,
                             #(#inits)*
                         })
                     }
@@ -338,9 +391,9 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
                         let ctx = ctx.child(at)?;
                         let (_, side) = ::sittir_core::arena::record_of(ctx, at, ::sittir_core::record::HEADER_WORDS, kind)?;
                         let span = side.at.and_then(::sittir_core::arena::text_span).ok_or(#refused)?;
-                        let place = ::sittir_core::arena::place_of(ctx, at)?;
+                        let place = ::sittir_core::arena::place_of(ctx, at);
                         ::core::result::Result::Ok(Self {
-                            __layout: ::sittir_core::arena::RecordLayout::new(ctx, place, site, ::sittir_core::options::Edges::default(), ::sittir_core::arena::held_changed(site.is_some(), changed, &side), side.sides),
+                            __layout: ::sittir_core::arena::RecordLayout::new(ctx, place, site, ::sittir_core::options::Edges::default(), ::sittir_core::arena::held_changed(site.is_some(), changed, &side)),
                             #text: ctx.source_text(span)?,
                             #(#inits)*
                         })
@@ -365,8 +418,8 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
                     _ => return ::core::result::Result::Err(#refused),
                 };
                 let (words, side) = ::sittir_core::arena::record_of(ctx, at, #words, kind)?;
-                let place = ::sittir_core::arena::place_of(ctx, at)?;
-                let layout = ::sittir_core::arena::RecordLayout::new(ctx, place, site, side.edges.unwrap_or_default(), ::sittir_core::arena::held_changed(site.is_some(), held, &side), side.sides);
+                let place = ::sittir_core::arena::place_of(ctx, at);
+                let layout = ::sittir_core::arena::RecordLayout::new(ctx, place, site, side.edges.unwrap_or_default(), ::sittir_core::arena::held_changed(site.is_some(), held, &side));
                 ::core::result::Result::Ok(Self {
                     __layout: layout,
                     #words_init
@@ -375,20 +428,7 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
             },
         )
     };
-    let celled: Vec<(&Field<'_>, &crate::attrs::SlotAttrs)> = fields
-        .iter()
-        .filter_map(|field| match (&field.role, shape(field)) {
-            (Role::Slot(slot), Ok(Shape::Child | Shape::OptionalChild | Shape::Items | Shape::Text | Shape::OptionalText)) if slot.cell.word.is_some() => Some((field, slot)),
-            _ => None,
-        })
-        .collect();
-    let presences: Vec<(&Field<'_>, &crate::attrs::SlotAttrs)> = fields
-        .iter()
-        .filter_map(|field| match (&field.role, shape(field)) {
-            (Role::Slot(slot), Ok(Shape::Value)) if slot.cell.is_presence() && slot.presence.is_some() => Some((field, slot)),
-            _ => None,
-        })
-        .collect();
+    let (celled, presences) = body_slots(fields);
     let cells = celled.iter().map(|(field, slot)| cell_shape(field, slot)).collect::<syn::Result<Vec<_>>>()?;
     let body_slot = |name: &Ident| -> syn::Result<TokenStream> {
         if let Some(at) = celled.iter().position(|(field, _)| field.ident == name) {
@@ -398,14 +438,21 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
         let (field, slot) = presences.iter().find(|(field, _)| field.ident == name).ok_or_else(|| syn::Error::new_spanned(name, format!("`{ident}` has no cell or presence slot `{name}`")))?;
         presence_slot(field, slot)
     };
-    let listed: Vec<&Ident> = match &attrs.order {
-        Some(names) => names.iter().collect(),
-        None => celled.iter().chain(&presences).map(|(field, _)| field.ident).collect(),
-    };
-    if listed.len() != celled.len() + presences.len() || !celled.iter().chain(&presences).all(|(field, _)| listed.contains(&field.ident)) {
-        return Err(syn::Error::new_spanned(ident, format!("`{ident}`'s `order` names each of its cells and presence slots once")));
-    }
-    let order = listed.iter().map(|name| body_slot(name)).collect::<syn::Result<Vec<_>>>()?;
+    let order = body_order(ident, attrs, fields)?.iter().map(|field| body_slot(field.ident)).collect::<syn::Result<Vec<_>>>()?;
+    let mut numbered = crate::expand::numbered_slots(fields)?;
+    numbered.sort_by_key(|&(number, ..)| number);
+    let slots = numbered
+        .iter()
+        .map(|&(_, field, slot)| {
+            if celled.iter().chain(&presences).any(|(held, _)| held.ident == field.ident) {
+                body_slot(field.ident)
+            } else if slot.capture.is_some() && slot.cell.bit.is_some() {
+                text_flag(field, slot)
+            } else {
+                Err(syn::Error::new_spanned(field.ident, format!("`{ident}`'s slot `{}` has no cell, presence or capture bit for its record shape to name", field.ident)))
+            }
+        })
+        .collect::<syn::Result<Vec<_>>>()?;
     let edge = |parts: &[crate::attrs::EdgePartAttr]| -> syn::Result<Vec<TokenStream>> {
         parts
             .iter()
@@ -451,15 +498,7 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
         let (node, _) = held(field.ty).ok_or_else(|| syn::Error::new_spanned(field.ty, "an envelope's content holds a `SlotValue<…>`"))?;
         quote!(#accepts.then(|| <#node as ::sittir_core::arena::RecordCells>::shape(kind)).flatten())
     } else {
-        quote!(#accepts.then_some({
-            const UNRANKED: ::sittir_core::arena::RecordShape = ::sittir_core::arena::RecordShape { words: #words, cells: &[#(#cells),*], order: &[#(#order),*], edges: [&[#(#before),*], &[#(#after),*]], own_text: #own_text, ranks: &[] };
-            const RANKS: [u32; #words as usize] = {
-                let mut ranks = [0; #words as usize];
-                UNRANKED.rank_words(&mut ranks);
-                ranks
-            };
-            ::sittir_core::arena::RecordShape { ranks: &RANKS, ..UNRANKED }
-        }))
+        quote!(#accepts.then_some(::sittir_core::arena::RecordShape { words: #words, cells: &[#(#cells),*], order: &[#(#order),*], slots: &[#(#slots),*], edges: [&[#(#before),*], &[#(#after),*]], own_text: #own_text }))
     };
     let refusal = format!(
         "`{ident}`, of kind `{}`, has a record of {words} words, header included, past `sittir_core::types::NodeId::SITE_WORDS`, the most words a record takes in arena storage, where a node's name gives a cell's word `NodeId::WORD_BITS` bits: give the kind fewer cells, or widen `NodeId::WORD_BITS`",
@@ -620,7 +659,7 @@ pub fn choice(ident: &Ident, attrs: &KindAttrs, variants: &[WireVariant<'_>]) ->
                 site: ::core::option::Option<::sittir_core::trivia_store::Site<::sittir_core::arena::PrepPlace>>,
             ) -> ::core::result::Result<Self, ::sittir_core::arena::ArenaError> {
                 let kind = cell.kind().ok_or(#refused)?;
-                if let ::sittir_core::arena::Cell::Unit { .. } | ::sittir_core::arena::Cell::NamedUnit { .. } = cell {
+                if let ::sittir_core::arena::Cell::Unit { .. } = cell {
                     #(#units)*
                 }
                 #(#dispatch)*
@@ -655,7 +694,7 @@ pub fn members(ident: &Ident, own: &syn::Path) -> TokenStream {
                 _: ::core::option::Option<::sittir_core::trivia_store::Site<::sittir_core::arena::PrepPlace>>,
             ) -> ::core::result::Result<Self, ::sittir_core::arena::ArenaError> {
                 match cell {
-                    ::sittir_core::arena::Cell::Unit { kind, .. } | ::sittir_core::arena::Cell::NamedUnit { kind, .. } => __member(kind, kind).ok_or(#refused),
+                    ::sittir_core::arena::Cell::Unit { kind, .. } => __member(kind, kind).ok_or(#refused),
                     _ => ::core::result::Result::Err(#refused),
                 }
             }
@@ -690,13 +729,13 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_async")]
-                #[slot(presence = kind::ASYNC, word = 2, bit = 3)]
+                #[slot(number = 0, presence = kind::ASYNC, word = 2, bit = 3)]
                 pub r#async: bool,
                 #[wire(key = "_label")]
-                #[slot(field = field::LABEL, word = 3)]
+                #[slot(number = 1, field = field::LABEL, word = 3)]
                 pub label: Option<SlotValue<LabelNode>>,
                 #[wire(key = "_statements")]
-                #[slot(field = field::STATEMENTS, word = 4, run)]
+                #[slot(number = 2, field = field::STATEMENTS, word = 4, run)]
                 pub statements: Vec<SlotValue<StatementNode, true>>,
                 #[wire(key = "_delimiter")]
                 #[flank(trailing = 0)]
@@ -712,7 +751,7 @@ mod tests {
         assert!(has(&out, "fn claims(kind: ::sittir_core::types::KindId) -> bool { (kind == kind::BLOCK) }"));
         assert!(has(&out, "let (words, side) = ::sittir_core::arena::record_of(ctx, at, 5u32, kind)?;"));
         assert!(has(&out, "ctx.child(at)?, at, changed,"));
-        assert!(has(&out, "let layout = ::sittir_core::arena::RecordLayout::new(ctx, place, site, side.edges.unwrap_or_default(), ::sittir_core::arena::held_changed(site.is_some(), held, &side), side.sides);"));
+        assert!(has(&out, "let layout = ::sittir_core::arena::RecordLayout::new(ctx, place, site, side.edges.unwrap_or_default(), ::sittir_core::arena::held_changed(site.is_some(), held, &side));"));
         assert!(has(&out, "__layout: layout, __words: words, __at: at,"));
         assert!(has(&out, "r#async: (words[2usize] >> 3u32) & 1 != 0,"));
         assert!(has(&out, r#"statements: ::sittir_core::arena::RecordItems::of_shape(ctx, place, at, words, ::sittir_core::arena::CellShape { word: 4u32, run: true, key: "_statements", listed: <StatementNode as ::sittir_core::arena::RecordCells>::listed, field: ::core::option::Option::Some(field::STATEMENTS) })?,"#));
@@ -736,7 +775,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_statements")]
-                #[slot(field = field::STATEMENTS, word = 2, run)]
+                #[slot(number = 0, field = field::STATEMENTS, word = 2, run)]
                 pub statements: ::sittir_core::NonEmptyVec<SlotValue<StatementNode>>,
             }
         })
@@ -755,7 +794,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_content")]
-                #[slot(word = 2)]
+                #[slot(number = 0, word = 2)]
                 pub content: SlotValue<ArgumentsNode>,
             }
         })
@@ -778,7 +817,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_item")]
-                #[slot(word = 2, run)]
+                #[slot(number = 0, word = 2, run)]
                 pub item: Vec<SlotValue<ItemNode>>,
             }
         })
@@ -801,7 +840,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_item")]
-                #[slot(word = 2, run)]
+                #[slot(number = 0, word = 2, run)]
                 pub item: Vec<SlotValue<ItemNode>>,
             }
         })
@@ -824,10 +863,10 @@ mod tests {
                     #[height]
                     height: u16,
                     #[wire(key = "_exclusive")]
-                    #[slot(field = field::EXCLUSIVE, presence = kind::MUT, word = 2, bit = 0)]
+                    #[slot(number = 0, field = field::EXCLUSIVE, presence = kind::MUT, word = 2, bit = 0)]
                     pub exclusive: bool,
                     #[wire(key = "_target")]
-                    #[slot(field = field::TARGET, word = 3)]
+                    #[slot(number = 1, field = field::TARGET, word = 3)]
                     pub target: SlotValue<TargetNode>,
                 }
             }
@@ -837,6 +876,76 @@ mod tests {
         assert!(out.contains("edges:[&[::sittir_core::arena::EdgePart::Token(kind::AMP)],&[::sittir_core::arena::EdgePart::Slot(::sittir_core::arena::BodySlot::Cell(0u8))]]"), "{out}");
         let refused = expand(&with(quote::quote!([target]))).expect_err("refused").to_string();
         assert!(refused.contains("names each of its cells and presence slots once"), "{refused}");
+    }
+
+    /// A shape keeps its slots by their stamped numbers, whatever the order
+    /// its render body writes them in or the struct declares them in.
+    #[test]
+    fn a_shape_s_slots_are_its_cells_and_presences_by_their_numbers() {
+        let out = expand(&parse_quote! {
+            #[node(kind = kind::REFERENCE, words = 4, order = [exclusive, target], fields = ReferenceFields, view = ReferenceNodeRecord, prepare_fn = prepare_reference)]
+            pub struct ReferenceNode {
+                #[wire(key = "$_layout")]
+                #[layout]
+                pub layout: Option<Box<NodeLayout>>,
+                #[height]
+                height: u16,
+                #[wire(key = "_exclusive")]
+                #[slot(number = 1, field = field::EXCLUSIVE, presence = kind::MUT, word = 2, bit = 0)]
+                pub exclusive: bool,
+                #[wire(key = "_target")]
+                #[slot(number = 0, field = field::TARGET, word = 3)]
+                pub target: SlotValue<TargetNode>,
+            }
+        })
+        .expect("expands")
+        .replace(' ', "");
+        let flag = "::sittir_core::arena::BodySlot::Flag{word:2u32,bit:0u8,kind:kind::MUT,tokens:&[kind::MUT],field:::core::option::Option::Some(field::EXCLUSIVE)}";
+        let cell = "::sittir_core::arena::BodySlot::Cell(0u8)";
+        assert!(out.contains(&format!("order:&[{flag},{cell}],slots:&[{cell},{flag}],")), "{out}");
+    }
+
+    /// Rust's `char_literal`, whose `byte` capture carries the slot
+    /// arguments `byte`.
+    fn char_literal(byte: &str) -> syn::DeriveInput {
+        syn::parse_str(&format!(
+            r#"#[node(kind = kind::CHAR_LITERAL, interior = "^(?<byte>b)?'(?<content>.)'$", words = 4, fields = CharLiteralFields, view = CharLiteralNodeRecord, prepare_fn = prepare_char_literal)]
+            pub struct CharLiteralNode {{
+                #[wire(key = "$_layout")]
+                #[layout]
+                pub layout: Option<Box<NodeLayout>>,
+                #[wire(key = "$verbatim")]
+                #[verbatim]
+                pub verbatim: Option<String>,
+                #[wire(key = "_byte")]
+                #[slot({byte})]
+                pub byte: bool,
+                #[wire(key = "_content")]
+                #[slot(number = 1, capture = "content", word = 3)]
+                pub content: String,
+            }}"#
+        ))
+        .expect("a struct")
+    }
+
+    /// A token interior's slots are its captures by number: a capture kept as
+    /// a bit, which has no keyword and no kind, is a text flag with the text
+    /// it spells, and its `verbatim` text is no slot.
+    #[test]
+    fn an_interior_s_slots_are_its_captures_a_bit_one_a_text_flag_with_its_spelling() {
+        let out = expand(&char_literal(r#"number = 0, capture = "byte", spelling = "b", word = 2, bit = 0"#)).expect("expands").replace(' ', "");
+        assert!(out.contains(r#"slots:&[::sittir_core::arena::BodySlot::TextFlag{word:2u32,bit:0u8,spelling:"b"},::sittir_core::arena::BodySlot::Cell(0u8)],"#), "{out}");
+        assert!(!out.contains("KindId::BLANK"), "{out}");
+    }
+
+    /// The derive refuses a capture kept as a bit that names no spelling, or
+    /// a bit past its 32-bit word.
+    #[test]
+    fn a_capture_kept_as_a_bit_without_its_spelling_or_past_its_word_is_refused() {
+        let unspelled = expand(&char_literal(r#"number = 0, capture = "byte", word = 2, bit = 0"#)).expect_err("refused").to_string();
+        assert!(unspelled.contains("without its spelling"), "{unspelled}");
+        let past = expand(&char_literal(r#"number = 0, capture = "byte", spelling = "b", word = 2, bit = 32"#)).expect_err("refused").to_string();
+        assert!(past.contains("a `bit` below 32"), "{past}");
     }
 
     #[test]
@@ -850,7 +959,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_target")]
-                #[slot(field = field::TARGET, word = 2)]
+                #[slot(number = 0, field = field::TARGET, word = 2)]
                 pub target: SlotValue<TargetNode>,
             }
         })
@@ -872,15 +981,14 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_name")]
-                #[slot(field = field::NAME, word = 2)]
+                #[slot(number = 0, field = field::NAME, word = 2)]
                 pub name: SlotValue<NameNode>,
             }
         })
         .expect("expands");
         let claims = "(kind == kind::FUNCTION_ITEM || kind == kind::METHOD)";
         assert!(has(&out, &format!("fn claims(kind: ::sittir_core::types::KindId) -> bool {{ {claims} }}")));
-        assert!(has(&out, &format!("{claims}.then_some({{ const UNRANKED: ::sittir_core::arena::RecordShape = ::sittir_core::arena::RecordShape {{ words: 3u32, cells:")));
-        assert!(has(&out, "const RANKS: [u32; 3u32 as usize] = { let mut ranks = [0; 3u32 as usize]; UNRANKED.rank_words(&mut ranks); ranks }; ::sittir_core::arena::RecordShape { ranks: &RANKS, ..UNRANKED }"));
+        assert!(has(&out, &format!("{claims}.then_some(::sittir_core::arena::RecordShape {{ words: 3u32, cells:")));
         assert!(has(&out, &format!("::sittir_core::arena::Cell::Child {{ kind, at, changed }} if {claims} =>")));
         assert!(has(&out, "__layout: layout, __words: words, __at: at, kind: kind,"));
         assert!(has(&out, "fn kind(&self) -> KindId { self.kind }"));
@@ -898,7 +1006,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_name")]
-                #[slot(field = field::NAME, word = 2)]
+                #[slot(number = 0, field = field::NAME, word = 2)]
                 pub name: SlotValue<NameNode>,
             }
         })
@@ -912,24 +1020,25 @@ mod tests {
     #[test]
     fn a_view_with_no_child_keeps_no_words() {
         let out = expand(&parse_quote! {
-            #[node(kind = kind::DECIMAL, interior = "(?<whole>[0-9]+)(?<suffix>[a-z]+)?", words = 5, fields = DecimalFields, view = DecimalNodeRecord, prepare_fn = prepare_decimal)]
+            #[node(kind = kind::DECIMAL, interior = "(?<whole>[0-9]+)(?<suffix>[a-z]+)?", words = 4, fields = DecimalFields, view = DecimalNodeRecord, prepare_fn = prepare_decimal)]
             pub struct DecimalNode {
                 #[wire(key = "$_layout")]
                 #[layout]
                 pub layout: Option<Box<NodeLayout>>,
                 #[wire(key = "_whole")]
-                #[slot(capture = "whole", word = 2)]
+                #[slot(number = 0, capture = "whole", word = 2)]
                 pub whole: String,
                 #[wire(key = "_suffix")]
-                #[slot(capture = "suffix", word = 3)]
+                #[slot(number = 1, capture = "suffix", word = 3)]
                 pub suffix: Option<String>,
                 #[wire(key = "$verbatim")]
-                #[slot(word = 4)]
+                #[verbatim]
                 pub verbatim: Option<String>,
             }
         })
         .expect("expands");
-        assert!(has(&out, r#"whole: ctx.cell_text(ctx.slot_cell(words, at, ::sittir_core::arena::CellShape { word: 2u32, run: false, key: "_whole", listed: ::sittir_core::arena::CellShape::BARE.listed, field: ::core::option::Option::None })?)?,"#));
+        assert!(has(&out, r#"whole: if side.opaque_token { &[] } else { ctx.cell_text(ctx.slot_cell(words, at, ::sittir_core::arena::CellShape { word: 2u32, run: false, key: "_whole", listed: ::sittir_core::arena::CellShape::BARE.listed, field: ::core::option::Option::None })?)? },"#));
+        assert!(has(&out, "verbatim: ::sittir_core::arena::opaque_text(ctx, &side)?,"));
         assert!(has(&out, "::sittir_core::arena::Cell::Absent => ::core::option::Option::None, cell => ::core::option::Option::Some(::sittir_core::utf8::Text::Bytes(ctx.cell_text(cell)?)),"));
         assert!(!has(&out, "__words: &'a [u32]"));
     }
@@ -954,6 +1063,25 @@ mod tests {
         assert!(has(&out, "let place = ::sittir_core::arena::built_leaf_place(site)?;"));
         assert!(has(&out, "text: ctx.text(text)?,"));
         assert!(has(&out, "fn text(&self) -> ::sittir_core::utf8::Text<'_> { ::sittir_core::utf8::Text::Bytes(self.text) }"));
+        assert!(!has(&out, "text_at_whole_breaks"));
+    }
+
+    #[test]
+    fn a_leaf_that_swallows_a_carriage_return_is_read_at_whole_line_breaks_from_the_cell_of_a_built_record() {
+        let out = expand(&parse_quote! {
+            #[node(kind = kind::PREPROC_ARG, text, swallows_cr, words = 2, fields = PreprocArgFields, view = PreprocArgNodeRecord, prepare_fn = prepare_preproc_arg)]
+            pub struct PreprocArgNode {
+                #[wire(key = "$_layout")]
+                #[layout]
+                pub layout: Option<Box<NodeLayout>>,
+                #[wire(key = "$text")]
+                #[text]
+                pub text: String,
+            }
+        })
+        .expect("expands");
+        assert!(has(&out, "changed), text: ctx.text_at_whole_breaks(text)?,"));
+        assert!(has(&out, "::sittir_core::slot::ChangedEdges::default()), text: ctx.text(text)?,"));
     }
 
     #[test]
@@ -1026,7 +1154,7 @@ mod tests {
         })
         .expect("expands");
         assert!(has(&members, "impl ::sittir_core::arena::HasRecord for OperatorNode { type Record<'a> = OperatorNode; }"));
-        assert!(has(&members, "::sittir_core::arena::Cell::Unit { kind, .. } | ::sittir_core::arena::Cell::NamedUnit { kind, .. } => __member(kind, kind).ok_or("));
+        assert!(has(&members, "::sittir_core::arena::Cell::Unit { kind, .. } => __member(kind, kind).ok_or("));
     }
 
     #[test]
@@ -1061,7 +1189,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_key")]
-                #[slot(field = field::KEY, word = 2)]
+                #[slot(number = 0, field = field::KEY, word = 2)]
                 pub key: SlotValue<KeyNode>,
             }
         })

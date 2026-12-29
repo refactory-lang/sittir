@@ -14,7 +14,7 @@ See [AGENTS.md § Wave-style decomposition before commits](../../AGENTS.md).
 
 ### `packages/codegen/src/compiler/model/node-map.ts::storesNodes`
 
-Whether a slot's storage can hold a node: every storage kind but `kindEnum` and those that collapse a repeat into one value (`collapsesMultiplicity`: `boolean`, `count`, `bitflag`), which hold a kind id, a flag, a number or a set of flags. A slot that stores nodes can store a coordinate past a read's depth, so its readers hydrate (a kind's shared accessors, `storedAccessor`; a wrap's native readers, `slotReadExpr`).
+Whether a slot's storage can hold a node: every storage kind but `kindEnum` and those that collapse a repeat into one value (`collapsesMultiplicity`: `boolean`, `count`), which hold a kind id, a flag or a number. A slot that stores nodes can store a coordinate past a read's depth, so its readers hydrate (a kind's shared accessors, `storedAccessor`; a wrap's native readers, `slotReadExpr`).
 
 ### `packages/codegen/src/compiler/model/node-map.ts::concreteKindsOf`
 
@@ -1843,7 +1843,7 @@ Whether the node has entries of its own on the generated surface: a bundle entry
  *  KIND, decided once by its class; a reference's storage is projected
  *  from its target's (`classifyValueStorage`), never decided per
  *  reference. Multiplicity is orthogonal (an array of ids, an array of
- *  nodes), and so is slot-level presence storage (boolean / bitflag),
+ *  nodes), and so is slot-level presence storage (boolean / count),
  *  which the slot's own shape decides. */
 ```
 
@@ -3305,7 +3305,7 @@ seams, exactly as a text leaf does.
 
 ### `packages/codegen/src/compiler/model/trivia.ts::lineTerminatedKinds`
 
-The kinds whose text ends only at a line break (`lineTerminated`) and that are not the end of another such kind: the outermost of each chain of line-ending kinds. A kind reached through the end edge (`lineEnds`) of a line-terminated kind is its tail, so the break belongs after the enclosing kind, not twice. rust `line_comment` is in the set and its `line_comment_regular`, `line_comment_doc_*`, `line_comment_extra_slashes` and `doc_comment` tails are not; typescript has `comment_line` and `hash_bang_line`; python and scm have `comment`. Trivia and non-trivia kinds are one set: a `hash_bang_line` ends its line exactly as a comment does. Memoised per node map.
+The kinds whose text ends only at a line break (`lineTerminated`) and that are not the end of another such kind: the outermost of each chain of line-ending kinds. A kind reached through the end edge (`lineEnds`) of a line-terminated kind is its tail, so the break belongs after the enclosing kind, not twice. rust `line_comment` is in the set and its `line_comment_regular`, `line_comment_doc_*`, `line_comment_extra_slashes` and `doc_comment` tails are not; typescript has `comment_line`, `hash_bang_line` and `html_comment`; python and scm have `comment`. Trivia and non-trivia kinds are one set: a `hash_bang_line` ends its line exactly as a comment does. Memoised per node map.
 
 Such a kind's after edge admits only the line-breaking arms and defaults to the narrowest of them. Anything written after it on its row would be read as its text.
 
@@ -4321,12 +4321,24 @@ Where an inner comment can sit in an empty node of this kind: one `InnerGap` per
 - A gap whose closing token admits only a tight join is not a gap: tree-sitter lexes no extra there. The token is authored immediate, or the join seams in the caller's context prove it tight (`admitsOnlyTight`), so the answer depends on the run's seams and the gaps are asked for with that context. The same holds for the slotless `interior` gap's second token.
 - Tokens under an optional or repeat member, or inside a choice, are conditional and not counted: they are absent from an empty node.
 - A slot is found where a rule writes it (`slotWrittenAt`), never at the rule root.
-- When several slots share a span, only the first in render order keys it, and the gap's `slots` lists all of them (by storage key, `storageKeyOf`). A slot outside the span, such as typescript's automatic-semicolon terminator after `}`, is not in it. The root gap's `slots` are every slot with no token before it, plus its repeat slot.
+- When several slots share a span, only the first in render order keys it, and the gap's `slots` lists all of them (by storage key, `storageKeyOf`). A slot outside the span, such as typescript's automatic-semicolon terminator after `}`, is not in it. The root gap's `slots` are every slot with no token before it, plus the slot that keys it.
 - A kind with several gaps still has one inner side (`innerSite`).
-- A gap before the kind's first token or after its last is not inner: tree-sitter gives an extra outside a node's own tokens to the parent. A kind with no unconditional token is the exception only when it is the grammar root (`grammarRoot`), since only the root can hold an extra there (rust `source_file`, python `module`, typescript `program`). Its one gap is its first repeat slot in render order, or the root's own rule when that is the repeat slot (scm `program`), because `inner` carries the comments of an empty repeat: a comment-only file is a root whose statements are empty. An optional single slot before it (`shebang`, `hash_bang_line`) never owns the gap.
+- A gap before the kind's first token or after its last is not inner: tree-sitter gives an extra outside a node's own tokens to the parent. A kind with no unconditional token is the exception only when it is the grammar root (`grammarRoot`), since only the root can hold an extra there (rust `source_file`, python `module`, typescript `program`). Its one gap is its first repeat slot in render order, or the root's own rule when that is the repeat slot (scm `program`), because `inner` carries the comments of an empty repeat: a comment-only file is a root whose statements are empty. A root none of whose slots repeats holds its statements in one list node, the last slot, which keys the gap (go `source_file`). An optional single slot before it (`shebang`, `hash_bang_line`, `package`) never owns the gap.
 - A compound with no slots and at least two tokens has the one gap `interior` after its first token.
 
 Slotless leaves carry no gaps. A merged literal such as rust `unit_expression` `()` no longer records its token split, so an inner comment there is a read diagnostic and a count in the trivia validation row.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AbstractAssembledCompound::flagGap`
+
+The slot before which the inner trivia renders in a node whose only children are its flags' keywords (C#'s `class ?` constraint, rust's variadic `mut ...`). Such a node has no child that holds sides, so the parser gives it the comment between its tokens as inner trivia, though the kind with its flags unset has no gap of its own. A flag's keyword counts as a token here: the gap is the first slot with a token or a flag before it and a flag or a token after it that admits more than a tight join. A kind with a named token of its own (rust's `self`) has none, since that token holds the comment.
+
+### `packages/codegen/src/compiler/model/node-map.ts::FlagGapCtx`
+
+The context of `flagGap`: that of `innerGaps`, and whether a slot is a flag, which only the node map's storage answers (`keywordPresenceKind`).
+
+### `packages/codegen/src/compiler/model/node-map.ts::GapWalk`
+
+What the one walk that `innerGaps` and `flagGap` read finds in a kind that can realize empty and is not lexically one unit: the kind's rule and its slots by rule id, its slot occurrences, and its unconditional tokens, each marked tight when it admits no extra before it. A token is `named` when the parser names it in its tree.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::InnerGap`
 
@@ -4366,6 +4378,10 @@ The single predicate for which kinds can be trivia entries: the kinds the gramma
 
 The depth members (`depthTriviaKinds`) are trivia kinds too: a layout run read from a parsed tree carries its excess indentation as indent and dedent entries.
 
+### `packages/codegen/src/compiler/model/trivia.ts::triviaWithoutFullForm`
+
+The kind ids of the trivia kinds with slots, and of the kinds with slots that only trivia is made of (`triviaInterior`), that have no full form (`fullForm`), so whose slots do not hold all of their text. A comment is one token, its content between the fixed texts it opens and closes with, so its parts spell it. C#'s preprocessor directives are several tokens, and the blanks between those and a comment behind them are in no slot; two of them have parts of several tokens, as `#line`'s `(1, 2) - (3, 4)` is. The kind flag table marks them `KindFlags::KEEPS_TEXT` (`kindFlagsOf`), so a parsed one keeps its text beside its slots and prints that until one of them changes.
+
 ### `packages/codegen/src/compiler/model/trivia.ts::namedExtras`
 
 Whether the grammar has trivia that isn't whitespace: an extra with a kind of its own (`ruleListParts` of `extras` names one), such as a comment or python's line continuation. Regex, whose only extra is a line-break pattern, has none. Emitted as `SurfaceKinds::named_extras`; the work that exists only for a placed entry (placing extras at parse, finding a list's edge item) runs only for a grammar where it is true, or a tree that holds an `ERROR`. It errs only toward true: a named extra the parser never produces costs the gated work and changes no answer.
@@ -4392,7 +4408,7 @@ The runtime's reading of loose whitespace text: `run`, the lexical-extras regex,
 
 ### `packages/codegen/src/compiler/model/trivia.ts::lineTerminated`
 
-Whether a kind's text always ends its line, so the next token must start on a new line: `true` when every arm ends in an open pattern (`lineEnds`, with symbol arms resolved through the node map), `false` when any arm ends in a literal, a closed pattern or nothing, and `undefined` when an arm ends in a kind with no rule to read. An external token is read through its render-only rule. Examples: rust `line_comment` reaches `_line_doc_content` (`.*\n?`) through its doc arms and is true; block comments, typescript `html_comment` and both python line continuations are false. Memoised per node map and kind. An undetermined trivia kind is the `trivia-line-end-undetermined` grammar diagnostic.
+Whether a kind's text always ends its line, so the next token must start on a new line: `true` when every arm ends in an open pattern (`lineEnds`, with symbol arms resolved through the node map), `false` when any arm ends in a literal, a closed pattern or nothing, and `undefined` when an arm ends in a kind with no rule to read. An external token is read through its render-only rule. Examples: rust `line_comment` reaches `_line_doc_content` (`.*\n?`) through its doc arms and is true, and so is typescript's `html_comment`, which its scanner reads to the end of the line whether or not a `-->` closes it. Block comments and both python line continuations are false. Memoised per node map and kind. An undetermined trivia kind is the `trivia-line-end-undetermined` grammar diagnostic.
 
 ### `packages/codegen/src/compiler/model/trivia.ts::lineBreakTerminated`
 
@@ -4437,8 +4453,10 @@ is lexically one unit: a comment body or a line continuation has no seam a
 space could go in without changing what it reads as (`/*!*/` spaced reads as a
 doc comment with a space of content; `\ ` before a newline is not a
 continuation). The token interior of a trivia kind covers the kinds reachable
-only through it, found as a fixpoint over the grammar's normalized rules' references (the
-doc-comment variants and their markers). Those own no seams; the trivia kind's
+only through it, found as a fixpoint over the grammar's normalized rules' references, a
+supertype's to its subtypes among them (the doc-comment variants and their markers, and a
+C# directive's argument, but not a string literal, which stands in a directive and as an
+expression). Those own no seams; the trivia kind's
 own edges stay, since it still sits among its neighbours. Stamped once at the end of assemble as `AssembledNodeBase.triviaInterior`; render-rules and `innerGaps` read the stamp.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::grammarRoot`
@@ -4517,7 +4535,7 @@ surface-hidden (`surfaceHiddenOf`: a supertype storage such as python
 and container is made by the reader from the node's grammar symbol.
 ```
 
-A display a `merge` declares as a fold (`CompoundModelTypeCtx.folds`) is not an alias envelope: it is a node of its own over several kinds.
+A display a `merge` declares as a fold (`CompoundModelTypeCtx.folds`) is not an alias envelope: it is a node of its own over several kinds. Neither is a display over several tokens: each token stays a leaf of its own, shown under the one name, as C#'s two raw string quotes are under `interpolation_quote`.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::displayRefOf`
 
@@ -4875,9 +4893,37 @@ content and is never one.
 
 The trivia kinds that are a line continuation. A kind is one when its default arm is a pattern whose every text ends at a line break (`endsWithLineBreak`) and cannot be all space (`requiresNonSpace`), and then every arm of that kind is one: python's `line_continuation` is layout in both arms, `newline` (`\` then a line break) and `nul` (`\` then NUL). Both facts are read off the pattern's automaton, so no kind name or text is matched. Whitespace trivia is merged into its gap as a seam; a continuation is the same kind of fact (layout the source carried between two tokens) with a backslash in it, so the render module answers its text as a seam too; the writer then extends the held trivia seam with it (several continuations in a row, or one after a space entry, keep all of their text), and a root edge leaves a held continuation standing since it already ends the line. Without that, an own-line trailing entry was joined by a line break written before its backslash, which ended the statement.
 
+### `packages/codegen/src/compiler/model/trivia.ts::renderedInnerGap`
+
+The slot before which a kind's render function writes its inner trivia: its `innerSite`, or else its `flagGap`. A kind with only a `flagGap` is not among `innerKinds`: without its flags it has no place for a comment, so it has no empty form and a builder gives it no inner side.
+
+### `packages/codegen/src/compiler/model/trivia.ts::isLineBreakText`
+
+Whether a text is line breaks and nothing else: one or more characters, each one that the grammar's line endings break a line with (`lineEndingsOf(nodeMap).breaks`). `kindFlagsOf` asks it of a kind entry's literal too: java's `_line_terminator`, the `"\n"` after a text block's opening delimiter, has no node of its own in the node map and is known only by its entry's literal.
+
+### `packages/codegen/src/compiler/model/trivia.ts::layoutBreakKinds`
+
+The kinds whose text ends in layout: the run of line breaks that ends it takes the newline option, where any other line break in a token or a comment keeps its bytes.
+
+- the layout trivia kinds (`layoutTriviaKinds`), python's `newline` token among them;
+- a token each of whose texts is line breaks or holds none, read off its pattern's automaton (`breaksStandAlone`) or an enum's values: go's statement terminator `source_file_text` and its `import_spec_list_arm` (`\n+`, `;` or the end of the file), C#'s `preproc_if_text2`. A character class that holds line breaks among other characters is content, so regex's `class_character` is none;
+- a token whose own last piece is a literal line break (`endTerminals`), which its render body writes as a seam: rust's `shebang`. An immediate token continues the token before it, so its break is content: python's `escape_sequence_line_break` stands inside a string;
+- a kind whose text ends only at a line break (`lineTerminated`), at any level: a line comment and each part of it that runs to the end of the line. The break that ends such a text is its line's, whether it is the `\r` the text swallows of the `\r\n` after it or the break rust's doc comment content ends with. A lone `\r` further inside is a byte of the comment;
+- a part of a comment or directive (`triviaInterior`) whose text swallows the `\r` of its line's break (`carriageReturnKinds`), though it may also stop earlier: C#'s `preproc_arg`, which ends at the line break or before a `/*`. A text of its own has no `\n` after it to tell that its last `\r` is half of a break, so its kind says it.
+
+An entry of a side ends in layout whatever its kind, which the engine knows from its place (`Kid::ends_in_layout`, `TriviaText::write`): C#'s directives are extras of several tokens, the last one their line's break. The fact is stamped once, as `KindFlags::LAYOUT_BREAKS` (`kindFlagsOf`). The writer never reads it from a text. Cached per node map.
+
+### `packages/codegen/src/compiler/model/trivia.ts::carriageReturnKinds`
+
+The kinds whose text can take the `\r` of a `\r\n` that is no part of it: a line-terminated kind (`lineTerminated`), at any level, and a token whose pattern stops at a line feed and not at the carriage return before it (`carriageReturnsOf`), such as C#'s `preproc_arg` or the string contents of C#, go and scm, which hold no `\n`. A `\r` that ends such a text, with a `\n` after it in the source, belongs to the line break after the text, so a slice of the text leaves it to that break.
+
+A token that takes either character there keeps its `\r`, as an escape does. A pattern can have places of both sorts. Then the kind's own place decides: inside an extra (`triviaInterior`) the break is the line's, and anywhere else the character stays. C#'s `preproc_arg` is the one such pattern, since its `/` takes any character but `*` after it.
+
+The fact is stamped once, as `KindFlags::SWALLOWS_CR` (`kindFlagsOf`). Cached per node map.
+
 ### `packages/codegen/src/compiler/model/trivia.ts::innerRegions`
 
-The slots inside each kind's inner gap, keyed by kind id: the `slots` of its `innerSite`, sorted by kind id. Emitted as `TriviaFacts.innerRegions` (`emitTriviaFacts`). A built node is empty when nothing that owns sides is stored there (`storesNothingIn`), the stored counterpart of the parsed rule that no child holds sides. So a slot outside the gap, such as a terminator after the closing brace, never makes a node non-empty. `inner-region-parity.test.ts` holds the two rules to the same answer over every corpus.
+The slots inside each kind's inner gap, keyed by kind id: the `slots` of its `innerSite`, sorted by kind id. Emitted as `TriviaFacts.innerRegions` (`emitTriviaFacts`). A built node is empty when nothing that owns sides is stored there (`storesNothingIn`), the stored counterpart of the parsed rule that no child holds sides. So a slot outside the gap, such as a terminator after the closing brace, never makes a node non-empty. Nor does a slot stored as a count or as flags: it holds words the parser doesn't name, which own no sides, and its number is no kind id. `inner-region-parity.test.ts` holds the two rules to the same answer over every corpus.
 
 ### `packages/codegen/src/compiler/model/trivia.ts::InnerSideCtx`
 
@@ -4886,6 +4932,18 @@ What the inner-side facts read (`innerKinds`, `innerRegions`, `emptyForms`, and 
 ### `packages/codegen/src/compiler/model/pattern-automaton.ts::endsWithLineBreak`
 
 Whether every text the pattern accepts ends with a line terminator: the start state does not accept and every edge into an accepting state is in `breaks`, the grammar's line-break characters. An accepting state may have edges out (`(?:x\n)+`): it is only entered by a line terminator, so every accepted text still ends in one.
+
+### `packages/codegen/src/compiler/model/pattern-automaton.ts::breaksStandAlone`
+
+Whether each text the pattern accepts is line breaks or holds none, `breaks` the grammar's line-break characters, and at least one text is line breaks: `\n+`, `(?:\n+)|;|\0`, and a class of single characters that has a line break among them. False for a pattern that accepts a line break beside another character (`\\\r?\n`). `layoutBreakKinds` asks it of a token's pattern.
+
+### `packages/codegen/src/compiler/model/pattern-automaton.ts::CarriageReturns`
+
+What a pattern does with a `\r` where its text can stop before the `\n` after it (`carriageReturnsOf`): `swallowed`, that a text that could end takes it and takes no `\n` there; `held`, that a text takes a `\n` there too.
+
+### `packages/codegen/src/compiler/model/pattern-automaton.ts::carriageReturnsOf`
+
+How the pattern takes a `\r` where its text can stop between it and a `\n`: the state after the `\r` accepts and takes no `\n`. Where the state before it accepts and takes no `\n` either, the `\r` is swallowed: in a source that spells its line breaks `\n` the same text ends there (`//[^\n]*`). Where that state takes a `\n` too, the `\r` is held: the character is the token's own, whichever it is (`\\[^xu]`). A state that neither accepts nor takes a `\n` tells neither (`\\.`). `carriageReturnKinds` reads both answers.
 
 ### `packages/codegen/src/compiler/model/pattern-automaton.ts::requiresNonSpace`
 
@@ -4897,7 +4955,7 @@ Stamps `delimited` on every compound whose render sequence opens and closes with
 
 `excluded` is the closing delimiter's leading characters, the leading characters of every arm that is not hazardous (python's `{`, `}` and `\` for the escape and interpolation arms), and the line terminators. Content free of them cannot end the composite or open another arm. `varying` is true when either end is a leaf, so its text differs between builds and the pair must be confirmed by a parse. `nodeKinds` are the node arms a parse-back may legitimately show among the children.
 
-It also stamps `delimiterSlots`, the slots that hold the opening or the closing token of such a kind (rust `string_literal`'s `string_open`), on every compound, whether or not its content can end it early.
+It also stamps `delimiterSlots`, the slots that hold an opening or the closing token of such a kind (rust `string_literal`'s `string_open`). Every fixed token before the content is an opening one, and the last of them is the one the closing token pairs with: C#'s raw interpolated string opens with `$` and then its quotes. It stamps them on every compound, whether or not its content can end it early.
 
 ### `packages/codegen/src/compiler/model/delimited.ts::delimitedLeafVerdicts`
 
@@ -4926,6 +4984,10 @@ The grammar-wide facts a leaf verdict reads beyond the node map: the `word` rule
 
 The content leaves of a delimited compound: the leaves its pattern reads as content, given the node map.
 
+### `packages/codegen/src/compiler/model/delimited.ts::textCanClose`
+
+Whether the content between a compound's two delimiter tokens holds variable text that can begin with a character its closer begins with, as a raw string's content can hold quotes. Only then is a delimiter's run counted from the content. C#'s `interpolation` holds code between its braces, so the braces in that code say nothing about its own: `$"{f(new A { X = 1 })}"` keeps one on each side.
+
 ### `packages/codegen/src/compiler/model/delimited.ts::freeTextOf`
 
 The free-text facet of a delimited compound, derived from its content and escape text, or undefined when it has none.
@@ -4944,7 +5006,7 @@ A slot's property name: its camel-cased storage name, pluralized when any value 
 
 ### `packages/codegen/src/compiler/model/node-map.ts::isPatternLeaf`
 
-A leaf whose text the parse carries: a pattern node, stored as its text (`$text`) and never as a kind id, so its parsed node has no slots and no wrap through the slot-bearing compounds. It is the one text-leaf fact: the set `wrapLeaf` registers and the set the node-JSON census counts. It is not the set of kinds a bare string can build (`leafTextChecks`): that set also holds lexed compounds and aliases of a pattern leaf, which have wraps, and leaves out a pattern with no text pattern of its own (an external scanner token). A fixed-text keyword or punctuation (`isFixedTextLeaf`) is stored as its kind id and is not a text leaf.
+A leaf whose text the parse carries: a pattern node, stored as its text (`$text`) and never as a kind id, so its parsed node has no slots and no wrap through the slot-bearing compounds. It is the one text-leaf fact: the set a view function shows as leaves (`viewedKinds`) and the set the node-JSON census counts. It is not the set of kinds a bare string can build (`leafTextChecks`): that set also holds lexed compounds and aliases of a pattern leaf, which have wraps, and leaves out a pattern with no text pattern of its own (an external scanner token). A fixed-text keyword or punctuation (`isFixedTextLeaf`) is stored as its kind id and is not a text leaf.
 
 ### `packages/codegen/src/compiler/model/pattern-automaton.ts::leadingChars`
 
@@ -5418,7 +5480,7 @@ A kind's slots by source rule id: each of a slot's `sourceRuleIds` maps to that 
 
 ### `packages/codegen/src/compiler/model/node-map.ts::storageCollapsesMultiplicity`
 
-Whether a storage kind holds a repeated slot as one value: `boolean` (present or not), `count` (how many) and `bitflag` (which ones). The classifier stamps `FieldStorageInfo.collapsesMultiplicity` from it, and the readers of a written node-model record ask it of the record's storage name (`isWrittenListStorage`), so a repeated slot is a list on both sides exactly when its storage doesn't collapse it.
+Whether a storage kind holds a repeated slot as one value: `boolean` (present or not) and `count` (how many). The classifier stamps `FieldStorageInfo.collapsesMultiplicity` from it, and the readers of a written node-model record ask it of the record's storage name (`isWrittenListStorage`), so a repeated slot is a list on both sides exactly when its storage doesn't collapse it.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AbstractAssembledCompound::spelledFields`
 
@@ -5581,7 +5643,7 @@ The sides on which `kind` meets its neighbours tight: before, when its rule star
 
 ### `packages/codegen/src/compiler/model/accessor-classes.ts::accessorValueClassOf`
 
-The value class a slot's low-level accessor belongs to: `boolean` for a boolean slot, `flags` for a bitflag slot, `list` for a multiple slot, `choice` for a kind enum or text enum, and `single` otherwise.
+The value class a slot's low-level accessor belongs to: `boolean` for a boolean slot, `list` for a multiple slot, `choice` for a kind enum or text enum, and `single` otherwise.
 
 ### `packages/codegen/src/compiler/model/accessor-classes.ts::accessorClassClashes`
 
@@ -6154,7 +6216,7 @@ The kinds a slot stores, each once, in the order its values name them. A value t
 
 ### `packages/codegen/src/compiler/model/field-storage.ts::keywordPresenceKind`
 
-Classifies a slot's keyword presence from its values and their multiplicity. `'boolean'`: every value is optional and together they spell one literal (is the keyword there?). `'count'`: every value is a repeat (`array` or `nonEmptyArray`) of one and the same literal (how many times does it occur?). `'bitflag'`: every value is a repeat of a literal and they spell two or more (which of them occur?). `null` otherwise: a value that is not a literal, a required or mixed multiplicity, or a slot registered as a choice option. Boolean and count slots are presence slots: a keyword with no cell, held as a bit or a word.
+Classifies a slot's keyword presence from its values and their multiplicity. `'boolean'`: every value is optional and together they spell one literal (is the keyword there?). `'count'`: every value is a repeat (`array` or `nonEmptyArray`) of one and the same literal (how many times does it occur?). `null` otherwise: a value that is not a literal, a repeat over two or more literals (a list, since their order counts), a required or mixed multiplicity, or a slot registered as a choice option. Boolean and count slots are presence slots: a keyword with no cell, held as a bit or a word.
 
 #### body
 
@@ -6189,27 +6251,6 @@ A slot registered as a choice preference is never a presence flag: its token and
 ```text
 // For single-entry optional: the entry's literal. For degenerate
 // repeat(single-literal): the one distinct literal.
-```
-
-### `packages/codegen/src/compiler/model/field-storage.ts::keywordPresenceValues`
-
-```text
-/**
- * The ordered-unique literal set for a bitflag field. Returns an empty
- * array if the field is not a bitflag field. Order follows the order
- * the literals appear in the grammar's `values` array — that order is
- * the canonical render / enum-declaration order.
- */
-```
-
-### `packages/codegen/src/compiler/model/field-storage.ts::keywordPresenceIsNonEmptyRepeat`
-
-```text
-/**
- * Returns `true` when EVERY entry in the slot's `values` has multiplicity
- * `nonEmptyArray`. Used by the consts emitter to decide whether a bitflag
- * enum needs a `None = 0` member (repeat allows zero → yes, repeat1 no).
- */
 ```
 
 ### `packages/codegen/src/compiler/model/field-storage.ts::resolveFieldStorageInfo`
@@ -6348,7 +6389,7 @@ leaf. A hidden enum is never issued by the parser and records nothing.
 
 ### `packages/codegen/src/compiler/model/field-storage.ts::classifyFieldStorageInfo`
 
-One encoding per slot, derived from `enumArmsOf`. Presence slots come first (`keywordPresenceKind`: boolean / bitflag). Otherwise: a slot whose arms are all fixed-text members (directly or through a supertype) classifies `kindEnum` (whole-slot id storage); a slot mixing those with node arms classifies `mixedEnum` — `kindId` arms seat as ids, `node` arms as nodes, and a genuinely anonymous `literal` arm (no kind at all) seats as its quoted text: it contributes to `texts` but not `enumKinds`, so no kind id stands for it and a build stores the text unchanged. `enumKinds` / `texts` / `enumKindsById` describe only the fixed-text arms. `verbatim` survives only for a slot with no kind-bearing arm at all (nothing to seat as an id), an enum arm with no resolved members, and a keyword reference with no wire identity. There is no longer an escape from `mixedEnum` back to text for layout literals, visible keyword references, or named-owner terminals: a keyword kind stores as its id everywhere, and the two ambiguities that escape used to dodge — an identifier spelled like a soft keyword (`type`), and whitespace-only layout tokens beside nodes — are answered by the coercion table (a string matching a fixed-text arm IS that arm) and measured by `validate:native`, not by a second encoding.
+One encoding per slot, derived from `enumArmsOf`. Presence slots come first (`keywordPresenceKind`: boolean / count). Otherwise: a slot whose arms are all fixed-text members (directly or through a supertype) classifies `kindEnum` (whole-slot id storage); a slot mixing those with node arms classifies `mixedEnum` — `kindId` arms seat as ids, `node` arms as nodes, and a genuinely anonymous `literal` arm (no kind at all) seats as its quoted text: it contributes to `texts` but not `enumKinds`, so no kind id stands for it and a build stores the text unchanged. `enumKinds` / `texts` / `enumKindsById` describe only the fixed-text arms. `verbatim` survives only for a slot with no kind-bearing arm at all (nothing to seat as an id), an enum arm with no resolved members, and a keyword reference with no wire identity. There is no longer an escape from `mixedEnum` back to text for layout literals, visible keyword references, or named-owner terminals: a keyword kind stores as its id everywhere, and the two ambiguities that escape used to dodge — an identifier spelled like a soft keyword (`type`), and whitespace-only layout tokens beside nodes — are answered by the coercion table (a string matching a fixed-text arm IS that arm) and measured by `validate:native`, not by a second encoding.
 
 #### body
 
@@ -6726,7 +6767,7 @@ Every kind id with the model's name for it, the second ids included.
 /** The slot a kind's factory takes as its one positional value: the
  *  compound's structural sole slot (`AbstractAssembledCompound.soleSlot`)
  *  when it is singular; never for a hidden, non-user-facing kind, and
- *  never for a keyword-presence slot (a boolean or bitflag marker), which
+ *  never for a keyword-presence slot (a boolean or count marker), which
  *  is a flag in the config object (`{ lazy: true }`), not a value. The
  *  class is the surface — no derived "user slot" filtering. */
 ```
@@ -6827,7 +6868,7 @@ Such a kind is a leaf. Its builder takes text only and has one surface. It never
 
 ### `packages/codegen/src/compiler/model/shared.ts::isListStorage`
 
-Whether a slot stores a list: a repeated slot whose encoding doesn't collapse the repeat into one value, as `boolean`, `count` and `bitflag` do.
+Whether a slot stores a list: a repeated slot whose encoding doesn't collapse the repeat into one value, as `boolean` and `count` do.
 
 ### `packages/codegen/src/compiler/model/shared.ts::lexedContentSlot`
 
@@ -7560,6 +7601,10 @@ The portable mount call a sub-factory makes.
 
 `true` on a flattened seat whose members always merge into the parent rather than nesting under the key.
 
+### `packages/codegen/src/compiler/model/widest-arms.ts::widestArms`
+
+The same choice among arms, written with as few arms as say it. An arm is the keys it holds and the keys it needs, and it admits a config that fills every needed key and only held ones. Each arm is widened by one key at a time, either a key it doesn't hold yet or a needed key it could do without, as long as every config the wider arm admits is admitted by some arm already. That question is split on a key only where an arm that could answer it disagrees with what is asked, so the work follows the arms and not the number of optional keys. An arm another arm then covers is dropped. No config is admitted or refused that wasn't before, so a choice whose arms together admit everything becomes one arm, and the kind's config needs no arms at all. `exclusiveArmsOf` and `stampArms` both ask it, so a kind has arms in its types exactly when it has them in its stamps.
+
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::WrapperChain`
 
 One holder slot's wrapper chain: the holder kind, the slot, the accessor that reads it, the wrappers it passes through by display kind (`wrappers`) and by stored kind (`storage`), and each wrapper's one slot (`slots`), as the kind held at that place has it: where a copy is held, the copy's slot, which narrows its source's (`chainHeldBy`). The single stamp every hoisted surface reads: types, getters, `$with` setters, factories, loose `from`, the validators' config reconstruction and the `is` guards.
@@ -8229,6 +8274,10 @@ Whether a kind is made of items: a list, a kind with a repeated slot, or one tha
 
 The kind a hoisted list slot builds through. It is the chain's last wrapper when that wrapper builds from items (`buildsFromItems`); otherwise it is the kind an array builds at the chain's last slot (`from.ts::arrayKindAt`), when that builds from items, and the slot's other kinds are forms seated as they are. `forms` lists them only where the wrapper's own slot holds several kinds; without them the wrapper's own setter takes the items. It also returns the slot that holds that kind (`holder`), whose own words are set whole too, as C#'s `managed` is where the slot otherwise holds a list, the wrappers around the kind, and those of them that can be built without the list (`emptied`). `undefined` when nothing on the chain builds from items, when the items are wrapped already, or when an array builds nothing at the last slot. The builder refuses an array there, so the setter takes a node: typescript's class heritage holds an `extends` clause or an `implements` list, and reading items as the list would lose the clause.
 
+### `packages/codegen/src/compiler/model/held-lists.ts::listKindAt`
+
+The kind an array builds at a slot that holds one value, when that kind builds from items (`buildsFromItems`). A hoisted slot's setter and a draft's slot build this kind from an array.
+
 ### `packages/codegen/src/compiler/model/held-lists.ts::HoistedList`
 
 What `hoistedListKind` finds: the list kind (`kind`), the slot that holds it (`holder`), the wrappers around it from the outside in (`wrappers`), those down to the first that can do without what it holds (`emptied`, `undefined` where each needs it), and the other kinds `holder` holds (`forms`).
@@ -8891,7 +8940,7 @@ Where a bare text goes that reads as the leaf kind `leaf`, when the slot doesn't
 
 ### `packages/codegen/src/compiler/model/bare-text.ts::textTakersAt`
 
-Where a slot puts a text that reads as none of its own kinds, for each of the leaf kinds asked about. The generated slot functions, the bare routes and the types all read it, so they agree on every text. A leaf goes into the one branch that takes it alone, else into the declared default, else into the list. Only a name (the grammar's word) goes further, to wherever its node goes (`takersAt`): `else { a }` from the text `a` in go. A number, a constant or another literal that only its node could place there is refused, and so is one that would pass as a name, such as rust's `self`. A slot that holds the word itself has no takers.
+Where a slot puts a text that reads as none of its own kinds, for each of the leaf kinds asked about. The generated slot functions, the bare routes and the types all read it, so they agree on every text. A leaf goes into the one branch that takes it alone, else into the declared default, else into the list. Only a name (the grammar's word) goes further, to wherever its node goes (`takersAt`): `else { a }` from the text `a` in go. A number, a constant or another literal that only its node could place there is refused, and so is one that would pass as a name, such as rust's `self`. A slot that holds the word itself has no takers. The list is the slot's own array form (`arrayKindAt`), so nothing asks separately whether it is the array form of some slot.
 
 ### `packages/codegen/src/compiler/model/bare-text.ts::SlotTextKinds`
 

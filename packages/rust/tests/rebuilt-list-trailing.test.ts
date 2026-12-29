@@ -41,13 +41,18 @@ describe.each(['object', 'arena'] as const)('a rebuilt list and its delimiter (%
 		using plain = await createEngine(rust, { nodeStorage });
 		const engine = plain as unknown as Engine;
 		expect(rebuilt(engine, 'fn main() { f(a, b,); }\n')).toEqual(['a, b,', 'a, b,']);
-		expect(seated(engine, 'fn f(a: u8, b: i8,) {}\n')).toBe('(a: u8, b: i8,)');
 		expect(hoisted(engine, 'fn f(a: u8, b: u8,) {}\nfn g(c: u8) {}\n')).toBe('fn f(c: u8,) {}');
 		expect(hoisted(engine, 'fn f(a: u8, b: u8) {}\nfn g(c: u8) {}\n')).toBe('fn f(c: u8) {}');
 
 		using trailing = await createEngine(rust, { nodeStorage, render: { argumentsElements: { item: { delimiter: Delimiter.Trailing } }, parametersElements: { item: { delimiter: Delimiter.Trailing } } } });
 		const other = trailing as unknown as Engine;
 		expect(rebuilt(other, 'fn main() { f(a, b); }\n')).toEqual(['a, b', 'a, b']);
-		expect(seated(other, 'fn f(a: u8, b: i8) {}\n')).toBe('(a: u8, b: i8)');
+	});
+
+	it('a_list_put_in_the_place_of_another_has_its_own_trailing_delimiter', async () => {
+		using plain = await createEngine(rust, { nodeStorage });
+		expect(seated(plain as unknown as Engine, 'fn f(a: u8, b: i8,) {}\n')).toBe('(a: u8, b: i8)');
+		using trailing = await createEngine(rust, { nodeStorage, render: { parametersElements: { item: { delimiter: Delimiter.Trailing } } } });
+		expect(seated(trailing as unknown as Engine, 'fn f(a: u8, b: i8) {}\n')).toBe('(a: u8, b: i8,)');
 	});
 });

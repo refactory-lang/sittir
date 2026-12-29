@@ -39,7 +39,7 @@ async function rebuiltThroughBuilders(grammar: string, source: string): Promise<
 		materializeBuildInput(root, accessorOf) as never,
 		kind!,
 		{ factoryMap, factoryShapes: model.factoryShapes, fieldAliasMap: model.fieldAliasMap, factoryFields: model.factoryFields, factorySlots: model.factorySlots } as never,
-		{ kindNameFromId: storageName, accessorOf } as never
+		{ kindNameFromId: storageName, accessorOf, tree: handle } as never
 	);
 	return render(built as never);
 }
@@ -178,7 +178,7 @@ describe('a C# directive inside an edited declaration', () => {
 		const root = engine.parse(`class A {\n    [Old]\n${directive}\n    public int Z;${closing}\n}\n`);
 		const field = [...root.$query().$descendants.ofType(engine.kinds.FieldDeclaration)][0] as any;
 		if (field === undefined) return expect.fail('the source reads no field declaration');
-		const text = String(field.$with.modifiers(...field.modifiers()));
+		const text = String(field.$with.modifiers(field.modifiers()));
 		expect(text).toMatch(/(^|\n)[ \t]*#/);
 		expect(text).not.toMatch(/[^ \t\n][ \t]*#/);
 	});
@@ -204,21 +204,29 @@ describe.each(['object', 'arena'] as const)('a go statement list rendered on its
 describe.each(['object', 'arena'] as const)('a comment with its line break set before a go statement (%s storage)', (nodeStorage) => {
 	const listOf = (engine: any, root: any) => [...root.$query().$descendants.ofType(engine.kinds.StatementList)][0] as any;
 
-	it.each([
-		['package p\n\nfunc f() {\n\ta(); b()\n}\n', 'package p\n\nfunc f() {\n\ta(); // c\n\tb()\n}\n'],
-		['package p\n\nfunc f() { a(); b() }\n', 'package p\n\nfunc f() { a(); // c\n\tb() }\n']
-	])('indents as the file around it asks (%j)', async (source, expected) => {
+	const commented = async (source: string): Promise<string> => {
 		using engine = (await createEngine(go as never, { nodeStorage })) as any;
 		const root = engine.parse(source);
-		[...listOf(engine, root)][1].$trivia.leading('// c');
-		expect(String(root.$render())).toBe(expected);
+		[...listOf(engine, root)][1].$update((draft: any) => {
+			draft.$trivia.with({ leading: ['// c'] });
+		});
+		return String(root.$render());
+	};
+
+	const sources = [
+		['package p\n\nfunc f() {\n\ta(); b()\n}\n', 'package p\n\nfunc f() {\n\ta(); // c\n\tb()\n}\n'],
+		['package p\n\nfunc f() { a(); b() }\n', 'package p\n\nfunc f() { a(); // c\n\tb() }\n']
+	] as const;
+
+	it.each(sources)('keeps the text of the file around it (%j)', async (source, expected) => {
+		expect(await commented(source)).toBe(expected);
 	});
 
 	it('starts at the margin when the list is rendered alone', async () => {
 		using engine = (await createEngine(go as never, { nodeStorage })) as any;
 		const list = listOf(engine, engine.parse('package p\n\nfunc f() {\n\ta(); b()\n}\n'));
 		const [first, second] = [...list];
-		expect(String(list.$with.items(first, second.$trivia.leading('// c')).$render())).toBe('a(); // c\nb();');
+		expect(String(list.$with.items(first, second.$trivia.with({ leading: ['// c'] })).$render())).toBe('a(); // c\nb()\n');
 	});
 });
 

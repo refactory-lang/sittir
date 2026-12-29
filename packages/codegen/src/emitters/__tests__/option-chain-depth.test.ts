@@ -3,7 +3,7 @@ import { beforeAll, describe as suite, expect, it } from 'vitest';
 import { stripTypes } from '../../__tests__/helpers/strip-types.ts';
 import { emitted, typeProbe, type EmittedPackage } from '../../__tests__/helpers/emitted-package.ts';
 import { runLoose, type LooseBuilders } from '../../__tests__/helpers/loose-module.ts';
-import { isNodeValue, SOURCE } from '@sittir/common/utils';
+import { isNodeValue, leafLiteral } from '@sittir/common/utils';
 
 const describe = suite.skipIf(!isBootstrapped(bootstrapDir()));
 
@@ -275,7 +275,7 @@ describe('a loose input that forwards options to an optional child', () => {
 	});
 
 	it('refuses options given with a built child, whether passed directly or inside a config', () => {
-		const child = { $type: 2, [SOURCE]: 1 };
+		const child = leafLiteral(2, 'x');
 		expect(() => loose.coerceToOuter!(child, { innerComma: ',' })).toThrow('carries its own options');
 		expect(() => loose.coerceToOuter!({ inner: child }, { innerComma: ',' })).toThrow('carries its own options');
 	});
@@ -284,7 +284,8 @@ describe('a loose input that forwards options to an optional child', () => {
 describe('a required child whose default is not built by forwarding is filled with it when omitted', () => {
 	it('builds with no value, and the emitted factory fills the child with its default', async () => {
 		const { pkg, factories } = await emitted(emptyRequired);
-		expect(emittedFunction(factories, 'buildOuter')).toContain('orDefault(');
+		expect(emittedFunction(factories, 'buildOuter')).toContain('D.buildOuter$data(value, buildInner)');
+		expect(emittedFunction(pkg.factoriesData, 'buildOuter$data')).toMatch(/orDefault\([^;]*buildInner\(\)/);
 		const diagnostics = await typeProbe(
 			pkg,
 			["import { buildInner, buildOuter } from './factories.ts';", 'export const built = buildOuter(buildInner());', 'export const bare = buildOuter();'].join('\n')

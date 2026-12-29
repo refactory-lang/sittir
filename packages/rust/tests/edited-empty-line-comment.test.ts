@@ -11,9 +11,9 @@ const engines = {
 
 describe.each(Object.keys(engines) as (keyof typeof engines)[])('an empty line comment, whose zero-width content writes no seam, keeps its row when the code around it is edited (%s storage)', (storage) => {
 	it.each([
-		['fn f() {} //\nfn g() {}\n', 'f', 'fn f() {} //\n\nfn g() {}\n'],
+		['fn f() {} //\nfn g() {}\n', 'f', 'fn f() {} //\nfn g() {}\n'],
 		['fn f() {\n    a(); //\n    b();\n}\n', 'a', 'fn f() {\n    a(); //\n    b();\n}\n']
-	])('%j, edited at %j, renders %j, the gap between items as the options write it', (source, text, expected) => {
+	])('%j, edited at %j, renders %j, the gap between items as the source writes it', (source, text, expected) => {
 		expect(editedRender(engines[storage], source, text)).toBe(expected);
 	});
 });

@@ -8,7 +8,7 @@ import { stableGrammars } from '@sittir/codegen/grammars';
 import { load } from '../codegen-surface.ts';
 import { SAMPLE_SOURCE } from '../sample-source.ts';
 import { harnessScript, type NodeStorage } from './paired-gate.ts';
-import { arenaClassValues } from './paired-memory.ts';
+import { arenaValues } from './paired-memory.ts';
 import { namedKinds } from './paired-inputs.ts';
 import { KINDS, fixedRowKindOf, kindOrder, stepKindOf, type HeldMode, type RebuiltShape, type WorkerKind } from './paired-kinds.ts';
 import { collectGarbage } from './storage-common.ts';
@@ -269,9 +269,9 @@ async function builtWorkload(request: WorkloadRequest, engine: Engine): Promise<
 	const sources = corpusEntries(request.grammar).map((entry) => entry.source);
 	const nonAscii = batches.nonAsciiSources(request.grammar, sources);
 	const { checkedBuiltText } = await scriptModule<{
-		checkedBuiltText(root: string, grammar: string, engine: Engine, storage: NodeStorage, sources: readonly string[], nonAscii: readonly string[]): Promise<{ built: unknown }>;
+		checkedBuiltText(root: string, grammar: string, engine: Engine, sources: readonly string[], nonAscii: readonly string[]): Promise<{ built: unknown }>;
 	}>('scripts/ci/paired-refs/built-text.mjs');
-	const { built } = await checkedBuiltText(request.tree, request.grammar, engine, request.storage, sources, nonAscii);
+	const { built } = await checkedBuiltText(request.tree, request.grammar, engine, sources, nonAscii);
 	return {
 		calibrated: true,
 		sample: () => {
@@ -382,7 +382,7 @@ async function heldWorkload(request: WorkloadRequest, engine: Engine, mode: Held
 		measure: async () => {
 			const held = await heldTrees(engine, corpusEntries(request.grammar), mode);
 			const facts = { entries: String(held.entries), nodes: String(held.nodes), leaves: String(held.leaves), sourceBytes: String(held.sourceBytes) };
-			return { values: { ...memoryValues(held.delta), ...arenaClassValues(held.arena) }, identity: facts, facts, release: () => held.release() };
+			return { values: { ...memoryValues(held.delta), ...arenaValues(held.arena) }, identity: facts, facts, release: () => held.release() };
 		}
 	};
 }
@@ -429,7 +429,12 @@ interface EngineHandle {
 interface RecordAddon {
 	readonly SittirEngine: new () => EngineHandle;
 	parseRecords(handle: unknown, source: string): string;
-	arenaRenderAt(handle: unknown, root: number, leading: boolean, trailing: boolean): string;
+	arenaRenderAt(handle: unknown, root: number, leading: boolean, trailing: boolean, options: undefined, templates: undefined, read: readonly [number, number]): string;
+}
+
+interface ParsedRootRecord {
+	readonly root: number;
+	readonly read: readonly [number, number];
 }
 
 async function hydrationWorkload(request: WorkloadRequest): Promise<Workload> {
@@ -443,16 +448,17 @@ async function hydrationWorkload(request: WorkloadRequest): Promise<Workload> {
 			engine.dispose();
 		}
 	};
-	const rootOf = (engine: EngineHandle, source: string): number => {
-		const { root } = JSON.parse(addon.parseRecords(engine.handle, source)) as { readonly root: number | null };
+	const rootOf = (engine: EngineHandle, source: string): ParsedRootRecord => {
+		const { root, read, allocation } = JSON.parse(addon.parseRecords(engine.handle, source)) as { readonly root: number | null; readonly read: number; readonly allocation: number };
 		if (root === null) throw new Error('its root has no arena record');
-		return root;
+		return { root, read: [read, allocation] };
 	};
+	const renderRoot = (engine: EngineHandle, { root, read }: ParsedRootRecord): string => addon.arenaRenderAt(engine.handle, root, false, false, undefined, undefined, read);
 	const refused: string[] = [];
 	const entries = withEngine((engine) =>
 		corpusEntries(request.grammar).filter((entry) => {
 			try {
-				addon.arenaRenderAt(engine.handle, rootOf(engine, entry.source), false, false);
+				renderRoot(engine, rootOf(engine, entry.source));
 				return true;
 			} catch {
 				refused.push(entry.name);
@@ -467,7 +473,7 @@ async function hydrationWorkload(request: WorkloadRequest): Promise<Workload> {
 				const start = performance.now();
 				const roots = entries.map((entry) => rootOf(engine, entry.source));
 				const parsed = performance.now();
-				const texts = roots.map((root) => addon.arenaRenderAt(engine.handle, root, false, false));
+				const texts = roots.map((root) => renderRoot(engine, root));
 				const finished = performance.now();
 				const rendered = batches.hash(texts);
 				return {

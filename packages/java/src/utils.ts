@@ -32,7 +32,6 @@ export const triviaFacts = Object.freeze({
 		134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 300, 301, 302, 303, 323, 324, 325, 326, 328, 329, 330,
 		331, 332, 333, 334, 335, 336, 337, 338, 339, 348
 	]),
-	listKinds: new Set<number>([300, 301, 302, 303]),
 	layout: new Set<number>([148, 149, 150, 151, 152, 153, 154, 155]),
 	innerRegions: new Map<number, readonly string[]>([
 		[156, ['_package', '_statements']],
@@ -4107,11 +4106,7 @@ export const structure: StructureTable = Object.freeze({
 			'thrown',
 			'body'
 		],
-		lists: [['attributes', false, 'key']],
-		arms: [
-			[[['_body', 'body']], ['_body']],
-			[[], []]
-		]
+		lists: [['attributes', false, 'key']]
 	},
 	297: {
 		kind: 'compact_constructor_declaration',

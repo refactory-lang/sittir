@@ -30,6 +30,14 @@ export function wrapperWithAReceiverFormKeepsTheForm(): void {
 	expectTrue<Equals<ReturnType<T.FunctionItem['parameters']>, T.ParametersElements | T.ParametersElementsReceiver | readonly never[] | undefined>>();
 }
 
+export function aDraftReadsALeftOutListAsItsNodeDoes(fn: T.FunctionItem.Bound): void {
+	fn.$withEdits((draft) => {
+		expectTrue<undefined extends typeof draft.typeParameters ? false : true>();
+		draft.typeParameters.push('T');
+		draft.typeParameters = undefined;
+	});
+}
+
 type ArgumentAttributeItems = NonNullable<T.Argument.Config>['attributeItems'];
 
 export function aListOfWrapperSlotsAdmitsItsItemsAndTheirWrappersPerItem(): void {

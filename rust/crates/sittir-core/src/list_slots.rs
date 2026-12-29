@@ -47,7 +47,7 @@ pub fn slot_gaps(routed: &Routed) -> Vec<SlotGaps> {
         .into_iter()
         .filter(|(_, at)| at.len() >= 2)
         .filter_map(|(slot, at)| {
-            let key = *routed.keys.get(slot.index())?;
+            let key = *routed.slots.keys.get(slot.index())?;
             Some(SlotGaps { key, gaps: gaps_between(&routed.children, &routed.routes, slot, &at) })
         })
         .collect()
@@ -192,7 +192,7 @@ pub fn majority<T: Copy + PartialEq>(values: &[T], preferred: Option<T>) -> Opti
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::read::Kid;
+    use crate::read::{Kid, KindSlots};
     use crate::types::{KindId, NodeIndex};
 
     fn child(index: u32, start: u32, end: u32) -> Kid {
@@ -211,9 +211,7 @@ mod tests {
                 Route::Separator { slot: crate::types::SlotId(0), tagged: false },
                 Route::Slot { slot: crate::types::SlotId(0), scalar: false },
             ],
-            keys: &["_item"],
-            elided: &[false],
-            presences: &[None],
+            slots: &KindSlots { keys: &["_item"], lists: &[true], elided: &[false], presences: &[None] },
         };
         let [slot] = slot_gaps(&routed).try_into().unwrap();
         assert_eq!(slot.key, "_item");
@@ -226,9 +224,7 @@ mod tests {
         let routed = Routed {
             children: vec![child(1, 0, 1), child(2, 2, 3)],
             routes: vec![Route::Slot { slot: crate::types::SlotId(0), scalar: false }, Route::Slot { slot: crate::types::SlotId(0), scalar: false }],
-            keys: &["_statements"],
-            elided: &[false],
-            presences: &[None],
+            slots: &KindSlots { keys: &["_statements"], lists: &[true], elided: &[false], presences: &[None] },
         };
         let [slot] = slot_gaps(&routed).try_into().unwrap();
         assert!(slot.gaps.is_empty(), "{:?}", slot.gaps);
@@ -247,9 +243,7 @@ mod tests {
                 Route::Separator { slot: crate::types::SlotId(0), tagged: false },
                 Route::Slot { slot: crate::types::SlotId(0), scalar: false },
             ],
-            keys: &["_item"],
-            elided: &[false],
-            presences: &[None],
+            slots: &KindSlots { keys: &["_item"], lists: &[true], elided: &[false], presences: &[None] },
         };
         let [slot] = slot_gaps(&routed).try_into().unwrap();
         assert_eq!(slot.gaps.len(), 2, "{:?}", slot.gaps);
@@ -268,9 +262,7 @@ mod tests {
                 Route::Slot { slot: crate::types::SlotId(1), scalar: false },
                 Route::Slot { slot: crate::types::SlotId(0), scalar: false },
             ],
-            keys: &["_item", "_other"],
-            elided: &[false, false],
-            presences: &[None, None],
+            slots: &KindSlots { keys: &["_item", "_other"], lists: &[true, true], elided: &[false, false], presences: &[None, None] },
         };
         let [slot] = slot_gaps(&routed).try_into().unwrap();
         assert!(slot.gaps.is_empty(), "{:?}", slot.gaps);

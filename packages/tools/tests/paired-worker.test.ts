@@ -96,11 +96,13 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 		const retained = run({ kind: 'memory', grammar: 'rust', storage: 'object', warmupMs: 0, count: 1 });
 		expect(retained.rows['memory.heapUsedBytes']![0]).toBeGreaterThan(0);
 		const held = run({ kind: 'held-unread', grammar: 'regex', storage: 'arena', warmupMs: 0, count: 1 });
-		expect(Object.keys(held.rows).sort()).toEqual(['held-unread.arenaCountTableBytes', 'held-unread.externalBytes', 'held-unread.heapUsedBytes', 'held-unread.rssBytes']);
+		expect(Object.keys(held.rows).sort()).toEqual(['held-unread.arenaChunkBytes', 'held-unread.arenaCountTableBytes', 'held-unread.externalBytes', 'held-unread.heapUsedBytes', 'held-unread.rssBytes']);
 		for (const bytes of Object.values(held.rows)) expect(bytes).toHaveLength(1);
-		const read = arenaReadings([{ kind: 'held-unread', grammar: 'regex', version: 'feature', rows: held.rows, sourceBytes: Number(held.facts['sourceBytes']) }]);
-		expect(read).toMatchObject([{ row: 'arenaCountTableBytes', bytes: held.rows['held-unread.arenaCountTableBytes']![0] }]);
-		expect(read[0]!.sourceBytes).toBeGreaterThan(0);
+		const read = arenaReadings([{ kind: 'held-unread', grammar: 'regex', version: 'feature', storage: 'arena', rows: held.rows }]);
+		expect(read).toMatchObject([
+			{ figure: 'arenaChunkBytes', bytes: held.rows['held-unread.arenaChunkBytes']![0], overCeiling: false },
+			{ figure: 'arenaCountTableBytes', bytes: held.rows['held-unread.arenaCountTableBytes']![0], overCeiling: false }
+		]);
 	});
 
 	it('writes a CPU profile of its timed window alone when asked', () => {
@@ -180,9 +182,18 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 
 	// `tool paired-refs` needs Node. Bun applies this repository's tsconfig paths to built files too, so the worker
 	// would load the engine once from `dist` and once from `src`.
-	it.skipIf(process.versions.bun !== undefined)('times the built side in its own kind', () => {
-		const result = run({ kind: 'built', grammar: 'regex', storage: 'object', warmupMs: 0, count: 2 });
-		expect(Object.keys(result.rows).every((row) => row.startsWith('built.'))).toBe(true);
-		expect(result.count).toBe(2);
+	describe.skipIf(process.versions.bun !== undefined)('on the built side', () => {
+		it('times it in its own kind', () => {
+			const result = run({ kind: 'built', grammar: 'regex', storage: 'object', warmupMs: 0, count: 2 });
+			expect(Object.keys(result.rows).every((row) => row.startsWith('built.'))).toBe(true);
+			expect(result.count).toBe(2);
+		});
+
+		it('gives the same identity in both node storages', () => {
+			const object = run({ kind: 'built', grammar: 'typescript', storage: 'object', warmupMs: 0, count: 1 });
+			const arena = run({ kind: 'built', grammar: 'typescript', storage: 'arena', warmupMs: 0, count: 1 });
+			expect(arena.signature).toBe(object.signature);
+			expect(Number(object.facts['leaves'])).toBeGreaterThan(0);
+		});
 	});
 });

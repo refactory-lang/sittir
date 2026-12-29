@@ -1,8 +1,7 @@
 import { setFlagsFromString } from 'node:v8';
 import { describe, expect, it } from 'vitest';
 import { keepExemplar, keepLayout, layoutShell } from '../src/exemplars.ts';
-import { Source } from '../src/source.ts';
-import { SOURCE } from '../src/source-stamp.ts';
+import { NODE_BRAND } from '../src/node-brand.ts';
 import { TREE } from '../src/tree-token.ts';
 
 const onV8 = process.versions.bun === undefined;
@@ -22,7 +21,7 @@ function listOf(items: readonly object[], text: string) {
 		length: items.length,
 		$render: () => node._text,
 		$trivia: { leading: () => node },
-		[SOURCE]: Source.Factory
+		[NODE_BRAND]: true
 	};
 	const held = node as unknown as Record<number, object>;
 	for (let index = 0; index < items.length; index++) held[index] = items[index]!;
@@ -30,12 +29,12 @@ function listOf(items: readonly object[], text: string) {
 }
 
 function leafOf(kind: number, text: string) {
-	const node = { $type: kind, $_layout: undefined, $text: () => text, $render: () => text, [SOURCE]: Source.Factory };
+	const node = { $type: kind, $_layout: undefined, $text: () => text, $render: () => text, [NODE_BRAND]: true };
 	return node;
 }
 
 function parsedOf(kind: number) {
-	return { $type: kind, $render: () => '', [TREE]: { treeId: 1 }, [SOURCE]: Source.Ts };
+	return { $type: kind, $render: () => '', [TREE]: { treeId: 1 } };
 }
 
 const itemsOf = (count: number) => Array.from({ length: count }, (_, index) => leafOf(3, `x${index}`));
@@ -60,7 +59,7 @@ describe('a layout shell', () => {
 		expect(shell._text).toBe('');
 		expect(shell.$type).toBe(7);
 		expect(shell.length).toBe(500);
-		expect(shell[SOURCE]).toBe(Source.Factory);
+		expect(shell[NODE_BRAND]).toBe(true);
 	});
 });
 

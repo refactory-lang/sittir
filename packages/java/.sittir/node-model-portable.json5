@@ -310,7 +310,7 @@
           ]
         },
         {
-          "vocab": "declaration.type.interface.annotation.protected",
+          "vocab": "declaration.type.interface.annotation.protected.internal",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -2480,7 +2480,7 @@
           ]
         },
         {
-          "vocab": "declaration.type.class.protected",
+          "vocab": "declaration.type.class.protected.internal",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -2868,7 +2868,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.constructor.compact.protected",
+          "vocab": "declaration.member.constructor.compact.protected.internal",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -3205,7 +3205,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.constructor.protected",
+          "vocab": "declaration.member.constructor.protected.internal",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -4324,7 +4324,7 @@
           ]
         },
         {
-          "vocab": "declaration.type.enum.protected",
+          "vocab": "declaration.type.enum.protected.internal",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -4858,7 +4858,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.field.protected",
+          "vocab": "declaration.member.field.protected.internal",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -5795,7 +5795,7 @@
           ]
         },
         {
-          "vocab": "declaration.type.interface.protected",
+          "vocab": "declaration.type.interface.protected.internal",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -6459,7 +6459,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.method.static.protected",
+          "vocab": "declaration.member.method.static.protected.internal",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -6677,7 +6677,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.method.signature.static.extern.protected",
+          "vocab": "declaration.member.method.signature.static.extern.protected.internal",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -6943,7 +6943,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.method.protected",
+          "vocab": "declaration.member.method.protected.internal",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -7110,7 +7110,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.method.signature.abstract.protected",
+          "vocab": "declaration.member.method.signature.abstract.protected.internal",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -7240,7 +7240,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.method.signature.static.protected",
+          "vocab": "declaration.member.method.signature.static.protected.internal",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -7500,7 +7500,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.method.signature.extern.protected",
+          "vocab": "declaration.member.method.signature.extern.protected.internal",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -7774,7 +7774,7 @@
           ]
         },
         {
-          "vocab": "declaration.member.method.signature.protected",
+          "vocab": "declaration.member.method.signature.protected.internal",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -7937,17 +7937,6 @@
         }
       ],
       "slots": [
-        {
-          "name": "typeParameters",
-          "route": "slot",
-          "slot": "type_parameters",
-          "path": [
-            {
-              "owner": "method_declaration",
-              "slot": "type_parameters"
-            }
-          ]
-        },
         {
           "name": "typeParameters",
           "route": "slot",
@@ -9129,7 +9118,7 @@
           ]
         },
         {
-          "vocab": "declaration.type.class.record.protected",
+          "vocab": "declaration.type.class.record.protected.internal",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -11971,21 +11960,27 @@
       },
       {
         "depth": 5,
-        "paths": 20,
-        "kinds": 7,
+        "paths": 26,
+        "kinds": 12,
         "refinements": 18
       },
       {
         "depth": 6,
-        "paths": 9,
-        "kinds": 2,
+        "paths": 14,
+        "kinds": 5,
         "refinements": 9
       },
       {
         "depth": 7,
-        "paths": 3,
+        "paths": 6,
         "kinds": 1,
         "refinements": 3
+      },
+      {
+        "depth": 8,
+        "paths": 1,
+        "kinds": 1,
+        "refinements": 0
       }
     ]
   }

@@ -10348,9 +10348,7 @@ type declaration_function$Slots = {
 	readonly parameters: declaration_function$171_parameters$item$Item;
 	readonly returnType: declaration_function$171_returnType$Item;
 	readonly statements: declaration_function$171_statements$Item;
-	readonly typeParameters:
-		| declaration_function$171_typeParameters$Item
-		| declaration_function$171_typeParameters$item$Item;
+	readonly typeParameters: declaration_function$171_typeParameters$item$Item;
 };
 type declaration_function$335$Slots = {
 	readonly attributes: declaration_function$335_attributes$Item;
@@ -10358,9 +10356,7 @@ type declaration_function$335$Slots = {
 	readonly parameters: declaration_function$335_parameters$item$Item;
 	readonly returnType: declaration_function$335_returnType$Item;
 	readonly statements: declaration_function$335_statements$Item;
-	readonly typeParameters:
-		| declaration_function$335_typeParameters$Item
-		| declaration_function$335_typeParameters$item$Item;
+	readonly typeParameters: declaration_function$335_typeParameters$item$Item;
 };
 type declaration_function$335_380$Slots = {
 	readonly attributes: declaration_function$335_attributes$Item | declaration_function$380_attributes$Item;
@@ -10369,9 +10365,7 @@ type declaration_function$335_380$Slots = {
 	readonly returnType: declaration_function$335_returnType$Item | declaration_function$380_returnType$Item;
 	readonly statements: declaration_function$335_statements$Item | declaration_function$380_statements$Item;
 	readonly typeParameters:
-		| declaration_function$335_typeParameters$Item
 		| declaration_function$335_typeParameters$item$Item
-		| declaration_function$380_typeParameters$Item
 		| declaration_function$380_typeParameters$item$Item;
 };
 type declaration_function$380$Slots = {
@@ -10380,9 +10374,7 @@ type declaration_function$380$Slots = {
 	readonly parameters: declaration_function$380_parameters$item$Item;
 	readonly returnType: declaration_function$380_returnType$Item;
 	readonly statements: declaration_function$380_statements$Item;
-	readonly typeParameters:
-		| declaration_function$380_typeParameters$Item
-		| declaration_function$380_typeParameters$item$Item;
+	readonly typeParameters: declaration_function$380_typeParameters$item$Item;
 };
 type declaration_import_namespace$Slots = {
 	readonly module: declaration_import_namespace$311_module$Item;
@@ -10411,9 +10403,7 @@ type declaration_member_constructor$Slots = {
 	readonly parameters: declaration_member_constructor$335_parameters$Item;
 	readonly returnType: declaration_member_constructor$335_returnType$Item;
 	readonly statements: declaration_member_constructor$335_statements$Item;
-	readonly typeParameters:
-		| declaration_member_constructor$335_typeParameters$Item
-		| declaration_member_constructor$335_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_constructor$335_typeParameters$item$Item;
 };
 type declaration_member_method$Slots = {
 	readonly attributes: declaration_member_method$380_attributes$Item;
@@ -10421,9 +10411,7 @@ type declaration_member_method$Slots = {
 	readonly parameters: declaration_member_method$380_parameters$Item;
 	readonly returnType: declaration_member_method$380_returnType$Item;
 	readonly statements: declaration_member_method$380_statements$Item;
-	readonly typeParameters:
-		| declaration_member_method$380_typeParameters$Item
-		| declaration_member_method$380_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method$380_typeParameters$item$Item;
 };
 type declaration_member_method_class$Slots = {
 	readonly attributes: declaration_member_method_class$380_attributes$Item;
@@ -10431,9 +10419,7 @@ type declaration_member_method_class$Slots = {
 	readonly parameters: declaration_member_method_class$380_parameters$Item;
 	readonly returnType: declaration_member_method_class$380_returnType$Item;
 	readonly statements: declaration_member_method_class$380_statements$Item;
-	readonly typeParameters:
-		| declaration_member_method_class$380_typeParameters$Item
-		| declaration_member_method_class$380_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_class$380_typeParameters$item$Item;
 };
 type declaration_member_method_class_private_name$Slots = {
 	readonly attributes: declaration_member_method_class_private_name$380_attributes$Item;
@@ -10441,9 +10427,7 @@ type declaration_member_method_class_private_name$Slots = {
 	readonly parameters: declaration_member_method_class_private_name$380_parameters$Item;
 	readonly returnType: declaration_member_method_class_private_name$380_returnType$Item;
 	readonly statements: declaration_member_method_class_private_name$380_statements$Item;
-	readonly typeParameters:
-		| declaration_member_method_class_private_name$380_typeParameters$Item
-		| declaration_member_method_class_private_name$380_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_class_private_name$380_typeParameters$item$Item;
 };
 type declaration_member_method_private_name$Slots = {
 	readonly attributes: declaration_member_method_private_name$380_attributes$Item;
@@ -10451,9 +10435,7 @@ type declaration_member_method_private_name$Slots = {
 	readonly parameters: declaration_member_method_private_name$380_parameters$Item;
 	readonly returnType: declaration_member_method_private_name$380_returnType$Item;
 	readonly statements: declaration_member_method_private_name$380_statements$Item;
-	readonly typeParameters:
-		| declaration_member_method_private_name$380_typeParameters$Item
-		| declaration_member_method_private_name$380_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_private_name$380_typeParameters$item$Item;
 };
 type declaration_member_method_special$Slots = {
 	readonly attributes:
@@ -10470,9 +10452,7 @@ type declaration_member_method_special$Slots = {
 		| declaration_member_method_special$380$1_statements$Item
 		| declaration_member_method_special$380_statements$Item;
 	readonly typeParameters:
-		| declaration_member_method_special$380$1_typeParameters$Item
 		| declaration_member_method_special$380$1_typeParameters$item$Item
-		| declaration_member_method_special$380_typeParameters$Item
 		| declaration_member_method_special$380_typeParameters$item$Item;
 };
 type declaration_member_method_static$Slots = {
@@ -10481,9 +10461,7 @@ type declaration_member_method_static$Slots = {
 	readonly parameters: declaration_member_method_static$380_parameters$item$Item;
 	readonly returnType: declaration_member_method_static$380_returnType$Item;
 	readonly statements: declaration_member_method_static$380_statements$Item;
-	readonly typeParameters:
-		| declaration_member_method_static$380_typeParameters$Item
-		| declaration_member_method_static$380_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_static$380_typeParameters$item$Item;
 };
 type declaration_member_method_static_private_name$Slots = {
 	readonly attributes: declaration_member_method_static_private_name$380_attributes$Item;
@@ -10491,9 +10469,7 @@ type declaration_member_method_static_private_name$Slots = {
 	readonly parameters: declaration_member_method_static_private_name$380_parameters$item$Item;
 	readonly returnType: declaration_member_method_static_private_name$380_returnType$Item;
 	readonly statements: declaration_member_method_static_private_name$380_statements$Item;
-	readonly typeParameters:
-		| declaration_member_method_static_private_name$380_typeParameters$Item
-		| declaration_member_method_static_private_name$380_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_static_private_name$380_typeParameters$item$Item;
 };
 type declaration_parameter$Slots = {
 	readonly default: declaration_parameter$204_default$Item | declaration_parameter$205_default$Item;
@@ -10508,9 +10484,7 @@ type declaration_type_class$Slots = {
 	readonly bases: declaration_type_class$180_bases$item$Item;
 	readonly doc: declaration_type_class$180_doc$Item;
 	readonly members: declaration_type_class$180_members$Item;
-	readonly typeParameters:
-		| declaration_type_class$180_typeParameters$Item
-		| declaration_type_class$180_typeParameters$item$Item;
+	readonly typeParameters: declaration_type_class$180_typeParameters$item$Item;
 };
 type declaration_type_parameter$Slots = {
 	readonly bounds: declaration_type_parameter$331_bounds$Item;
@@ -10933,11 +10907,14 @@ type pattern_expression_call_construct$Slots = {
 	readonly type: pattern_expression_call_construct$196_type$Item;
 };
 type pattern_expression_collection_list$203$Slots = {
-	readonly elements: pattern_expression_collection_list$203_elements$item$Item;
+	readonly elements:
+		| pattern_expression_collection_list$203_elements$item$Item
+		| pattern_expression_collection_list$203_elements$kind$Item;
 };
 type pattern_expression_collection_list$203_321$Slots = {
 	readonly elements:
 		| pattern_expression_collection_list$203_elements$item$Item
+		| pattern_expression_collection_list$203_elements$kind$Item
 		| pattern_expression_collection_list$321_elements$item$Item;
 };
 type pattern_expression_collection_list$321$Slots = {
@@ -10949,11 +10926,14 @@ type pattern_expression_collection_map$Slots = {
 		| pattern_expression_collection_map$193_elements$last$Item;
 };
 type pattern_expression_collection_tuple$202$Slots = {
-	readonly elements: pattern_expression_collection_tuple$202_elements$item$Item;
+	readonly elements:
+		| pattern_expression_collection_tuple$202_elements$item$Item
+		| pattern_expression_collection_tuple$202_elements$kind$Item;
 };
 type pattern_expression_collection_tuple$202_322$Slots = {
 	readonly elements:
 		| pattern_expression_collection_tuple$202_elements$item$Item
+		| pattern_expression_collection_tuple$202_elements$kind$Item
 		| pattern_expression_collection_tuple$322_elements$item$Item;
 };
 type pattern_expression_collection_tuple$322$Slots = {
@@ -17639,33 +17619,6 @@ const declaration_function$171_statements = (value: declaration_function$Slots['
 			return unbuilt('declaration.function.statements', value);
 	}
 };
-type declaration_function$171_typeParameters$Item = _I16;
-const declaration_function$171_typeParameters = (value: declaration_function$Slots['typeParameters']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.function.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.function.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [274, 331, 332, 333])) return b.typeParams(b.typeParamsItems(value));
-		return unseated('declaration.function.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter$331(value)));
-		case 'parameters':
-		case 'declaration.type_parameter.parameters':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter_parameters$333(value)));
-		case 'variadic':
-		case 'declaration.type_parameter.variadic':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter_variadic$332(value)));
-		default:
-			return unbuilt('declaration.function.typeParameters', value);
-	}
-};
 type declaration_function$171_typeParameters$item$Item = _I16;
 const declaration_function$171_typeParameters$item = (value: declaration_function$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
@@ -18779,33 +18732,6 @@ const declaration_function$335_statements = (value: declaration_function$335_380
 			return statement_try$165(value);
 		default:
 			return unbuilt('declaration.function.statements', value);
-	}
-};
-type declaration_function$335_typeParameters$Item = _I16;
-const declaration_function$335_typeParameters = (value: declaration_function$335_380$Slots['typeParameters']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.function.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.function.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [274, 331, 332, 333])) return b.typeParams(b.typeParamsItems(value));
-		return unseated('declaration.function.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter$331(value)));
-		case 'parameters':
-		case 'declaration.type_parameter.parameters':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter_parameters$333(value)));
-		case 'variadic':
-		case 'declaration.type_parameter.variadic':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter_variadic$332(value)));
-		default:
-			return unbuilt('declaration.function.typeParameters', value);
 	}
 };
 type declaration_function$335_typeParameters$item$Item = _I16;
@@ -19943,33 +19869,6 @@ const declaration_function$380_statements = (value: declaration_function$335_380
 			return statement_try$165(value);
 		default:
 			return unbuilt('declaration.function.statements', value);
-	}
-};
-type declaration_function$380_typeParameters$Item = _I16;
-const declaration_function$380_typeParameters = (value: declaration_function$335_380$Slots['typeParameters']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.function.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.function.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [274, 331, 332, 333])) return b.typeParams(b.typeParamsItems(value));
-		return unseated('declaration.function.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter$331(value)));
-		case 'parameters':
-		case 'declaration.type_parameter.parameters':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter_parameters$333(value)));
-		case 'variadic':
-		case 'declaration.type_parameter.variadic':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter_variadic$332(value)));
-		default:
-			return unbuilt('declaration.function.typeParameters', value);
 	}
 };
 type declaration_function$380_typeParameters$item$Item = _I16;
@@ -23447,39 +23346,6 @@ const declaration_member_constructor$335_statements = (value: declaration_member
 			return unbuilt('declaration.member.constructor.statements', value);
 	}
 };
-type declaration_member_constructor$335_typeParameters$Item = _I16;
-const declaration_member_constructor$335_typeParameters = (
-	value: declaration_member_constructor$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.constructor.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.constructor.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [274, 331, 332, 333])) return b.typeParams(b.typeParamsItems(value));
-		return unseated('declaration.member.constructor.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.constructor.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter$331(value)));
-		case 'parameters':
-		case 'declaration.type_parameter.parameters':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter_parameters$333(value)));
-		case 'variadic':
-		case 'declaration.type_parameter.variadic':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter_variadic$332(value)));
-		default:
-			return unbuilt('declaration.member.constructor.typeParameters', value);
-	}
-};
 type declaration_member_constructor$335_typeParameters$item$Item = _I16;
 const declaration_member_constructor$335_typeParameters$item = (
 	value: declaration_member_constructor$Slots['typeParameters']
@@ -24625,33 +24491,6 @@ const declaration_member_method$380_statements = (value: declaration_member_meth
 			return unbuilt('declaration.member.method.statements', value);
 	}
 };
-type declaration_member_method$380_typeParameters$Item = _I16;
-const declaration_member_method$380_typeParameters = (value: declaration_member_method$Slots['typeParameters']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [274, 331, 332, 333])) return b.typeParams(b.typeParamsItems(value));
-		return unseated('declaration.member.method.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter$331(value)));
-		case 'parameters':
-		case 'declaration.type_parameter.parameters':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter_parameters$333(value)));
-		case 'variadic':
-		case 'declaration.type_parameter.variadic':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter_variadic$332(value)));
-		default:
-			return unbuilt('declaration.member.method.typeParameters', value);
-	}
-};
 type declaration_member_method$380_typeParameters$item$Item = _I16;
 const declaration_member_method$380_typeParameters$item = (
 	value: declaration_member_method$Slots['typeParameters']
@@ -25791,39 +25630,6 @@ const declaration_member_method_class$380_statements = (value: declaration_membe
 			return statement_try$165(value);
 		default:
 			return unbuilt('declaration.member.method.class.statements', value);
-	}
-};
-type declaration_member_method_class$380_typeParameters$Item = _I16;
-const declaration_member_method_class$380_typeParameters = (
-	value: declaration_member_method_class$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.class.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.class.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [274, 331, 332, 333])) return b.typeParams(b.typeParamsItems(value));
-		return unseated('declaration.member.method.class.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.class.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter$331(value)));
-		case 'parameters':
-		case 'declaration.type_parameter.parameters':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter_parameters$333(value)));
-		case 'variadic':
-		case 'declaration.type_parameter.variadic':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter_variadic$332(value)));
-		default:
-			return unbuilt('declaration.member.method.class.typeParameters', value);
 	}
 };
 type declaration_member_method_class$380_typeParameters$item$Item = _I16;
@@ -27001,39 +26807,6 @@ const declaration_member_method_class_private_name$380_statements = (
 			return unbuilt('declaration.member.method.class.private_name.statements', value);
 	}
 };
-type declaration_member_method_class_private_name$380_typeParameters$Item = _I16;
-const declaration_member_method_class_private_name$380_typeParameters = (
-	value: declaration_member_method_class_private_name$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.class.private_name.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.class.private_name.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [274, 331, 332, 333])) return b.typeParams(b.typeParamsItems(value));
-		return unseated('declaration.member.method.class.private_name.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.class.private_name.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter$331(value)));
-		case 'parameters':
-		case 'declaration.type_parameter.parameters':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter_parameters$333(value)));
-		case 'variadic':
-		case 'declaration.type_parameter.variadic':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter_variadic$332(value)));
-		default:
-			return unbuilt('declaration.member.method.class.private_name.typeParameters', value);
-	}
-};
 type declaration_member_method_class_private_name$380_typeParameters$item$Item = _I16;
 const declaration_member_method_class_private_name$380_typeParameters$item = (
 	value: declaration_member_method_class_private_name$Slots['typeParameters']
@@ -28199,39 +27972,6 @@ const declaration_member_method_private_name$380_statements = (
 			return unbuilt('declaration.member.method.private_name.statements', value);
 	}
 };
-type declaration_member_method_private_name$380_typeParameters$Item = _I16;
-const declaration_member_method_private_name$380_typeParameters = (
-	value: declaration_member_method_private_name$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.private_name.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.private_name.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [274, 331, 332, 333])) return b.typeParams(b.typeParamsItems(value));
-		return unseated('declaration.member.method.private_name.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.private_name.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter$331(value)));
-		case 'parameters':
-		case 'declaration.type_parameter.parameters':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter_parameters$333(value)));
-		case 'variadic':
-		case 'declaration.type_parameter.variadic':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter_variadic$332(value)));
-		default:
-			return unbuilt('declaration.member.method.private_name.typeParameters', value);
-	}
-};
 type declaration_member_method_private_name$380_typeParameters$item$Item = _I16;
 const declaration_member_method_private_name$380_typeParameters$item = (
 	value: declaration_member_method_private_name$Slots['typeParameters']
@@ -29393,39 +29133,6 @@ const declaration_member_method_special$380$1_statements = (
 			return statement_try$165(value);
 		default:
 			return unbuilt('declaration.member.method.special.statements', value);
-	}
-};
-type declaration_member_method_special$380$1_typeParameters$Item = _I16;
-const declaration_member_method_special$380$1_typeParameters = (
-	value: declaration_member_method_special$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.special.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.special.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [274, 331, 332, 333])) return b.typeParams(b.typeParamsItems(value));
-		return unseated('declaration.member.method.special.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.special.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter$331(value)));
-		case 'parameters':
-		case 'declaration.type_parameter.parameters':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter_parameters$333(value)));
-		case 'variadic':
-		case 'declaration.type_parameter.variadic':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter_variadic$332(value)));
-		default:
-			return unbuilt('declaration.member.method.special.typeParameters', value);
 	}
 };
 type declaration_member_method_special$380$1_typeParameters$item$Item = _I16;
@@ -30591,39 +30298,6 @@ const declaration_member_method_special$380_statements = (
 			return unbuilt('declaration.member.method.special.statements', value);
 	}
 };
-type declaration_member_method_special$380_typeParameters$Item = _I16;
-const declaration_member_method_special$380_typeParameters = (
-	value: declaration_member_method_special$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.special.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.special.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [274, 331, 332, 333])) return b.typeParams(b.typeParamsItems(value));
-		return unseated('declaration.member.method.special.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.special.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter$331(value)));
-		case 'parameters':
-		case 'declaration.type_parameter.parameters':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter_parameters$333(value)));
-		case 'variadic':
-		case 'declaration.type_parameter.variadic':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter_variadic$332(value)));
-		default:
-			return unbuilt('declaration.member.method.special.typeParameters', value);
-	}
-};
 type declaration_member_method_special$380_typeParameters$item$Item = _I16;
 const declaration_member_method_special$380_typeParameters$item = (
 	value: declaration_member_method_special$Slots['typeParameters']
@@ -31775,39 +31449,6 @@ const declaration_member_method_static$380_statements = (
 			return statement_try$165(value);
 		default:
 			return unbuilt('declaration.member.method.static.statements', value);
-	}
-};
-type declaration_member_method_static$380_typeParameters$Item = _I16;
-const declaration_member_method_static$380_typeParameters = (
-	value: declaration_member_method_static$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [274, 331, 332, 333])) return b.typeParams(b.typeParamsItems(value));
-		return unseated('declaration.member.method.static.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.static.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter$331(value)));
-		case 'parameters':
-		case 'declaration.type_parameter.parameters':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter_parameters$333(value)));
-		case 'variadic':
-		case 'declaration.type_parameter.variadic':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter_variadic$332(value)));
-		default:
-			return unbuilt('declaration.member.method.static.typeParameters', value);
 	}
 };
 type declaration_member_method_static$380_typeParameters$item$Item = _I16;
@@ -32983,39 +32624,6 @@ const declaration_member_method_static_private_name$380_statements = (
 			return statement_try$165(value);
 		default:
 			return unbuilt('declaration.member.method.static.private_name.statements', value);
-	}
-};
-type declaration_member_method_static_private_name$380_typeParameters$Item = _I16;
-const declaration_member_method_static_private_name$380_typeParameters = (
-	value: declaration_member_method_static_private_name$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.private_name.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.private_name.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [274, 331, 332, 333])) return b.typeParams(b.typeParamsItems(value));
-		return unseated('declaration.member.method.static.private_name.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.static.private_name.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter$331(value)));
-		case 'parameters':
-		case 'declaration.type_parameter.parameters':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter_parameters$333(value)));
-		case 'variadic':
-		case 'declaration.type_parameter.variadic':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter_variadic$332(value)));
-		default:
-			return unbuilt('declaration.member.method.static.private_name.typeParameters', value);
 	}
 };
 type declaration_member_method_static_private_name$380_typeParameters$item$Item = _I16;
@@ -35888,33 +35496,6 @@ const declaration_type_class$180_name = (value: declaration_type_class$180_name$
 			return identifier$1(admittedStructure(value, refusedWords0, 'ClassDefinition.name'));
 		default:
 			return unbuilt('declaration.type.class.name', value);
-	}
-};
-type declaration_type_class$180_typeParameters$Item = _I16;
-const declaration_type_class$180_typeParameters = (value: declaration_type_class$Slots['typeParameters']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.type.class.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.type.class.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [274, 331, 332, 333])) return b.typeParams(b.typeParamsItems(value));
-		return unseated('declaration.type.class.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter$331(value)));
-		case 'parameters':
-		case 'declaration.type_parameter.parameters':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter_parameters$333(value)));
-		case 'variadic':
-		case 'declaration.type_parameter.variadic':
-			return b.typeParams(b.typeParamsItems(declaration_type_parameter_variadic$332(value)));
-		default:
-			return unbuilt('declaration.type.class.typeParameters', value);
 	}
 };
 type declaration_type_class$180_typeParameters$item$Item = _I16;
@@ -74601,6 +74182,76 @@ const pattern_expression_collection_list$203_elements$item = (
 			return unbuilt('pattern.expression.collection.list.elements', value);
 	}
 };
+type pattern_expression_collection_list$203_elements$kind$Item =
+	| _I50
+	| PythonMap['narrowings']['pattern.expression.collection.list']['elements']['pattern.element.spread'];
+const pattern_expression_collection_list$203_elements$kind = (
+	value: pattern_expression_collection_list$203_321$Slots['elements']
+): number | undefined => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value).$type;
+		return b.identifier(value).$type;
+	}
+	if (typeof value === 'bigint') {
+		return undefined;
+	}
+	if (typeof value === 'number') {
+		return undefined;
+	}
+	if (typeof value === 'boolean') {
+		return undefined;
+	}
+	if (isNode(value)) return value.$type;
+	if (value === null || typeof value !== 'object') return undefined;
+	switch (value.$path) {
+		case 'member':
+		case 'expression.member':
+			return 224;
+		case 'subscript':
+		case 'expression.subscript':
+			return 225;
+		case 'identifier':
+			return 1;
+		case 'spread':
+		case 'pattern.element.spread':
+			return 206;
+		case 'list':
+		case 'pattern.expression.collection.list':
+			if (
+				(value.elements ?? []).every((item) =>
+					[1, 201, 202, 203, 206, 224, 225, 334].includes(
+						pattern_expression_collection_list$203_elements$kind(item) ?? -1
+					)
+				)
+			)
+				return 203;
+			return undefined;
+		case 'tuple':
+		case 'pattern.expression.collection.tuple':
+			if (
+				(value.elements ?? []).every((item) =>
+					[1, 201, 202, 203, 206, 224, 225, 334].includes(
+						pattern_expression_collection_tuple$202_elements$kind(item) ?? -1
+					)
+				)
+			)
+				return 202;
+			return undefined;
+		case 'parenthesized':
+		case 'pattern.expression.parenthesized':
+			if (
+				(value.pattern === undefined ||
+					[1, 202, 203, 224, 225, 334].includes(
+						pattern_expression_parenthesized$334_pattern$kind(value.pattern) ?? -1
+					)) &&
+				value.pattern !== undefined
+			)
+				return 334;
+			return undefined;
+		default:
+			return undefined;
+	}
+};
 type pattern_expression_collection_list$321_elements$item$Item =
 	| _I51
 	| PythonMap['narrowings']['pattern.expression.collection.list']['elements']['pattern.element.spread'];
@@ -74905,6 +74556,76 @@ const pattern_expression_collection_tuple$202_elements$item = (
 			return unbuilt('pattern.expression.collection.tuple.elements', value);
 	}
 };
+type pattern_expression_collection_tuple$202_elements$kind$Item =
+	| _I50
+	| PythonMap['narrowings']['pattern.expression.collection.tuple']['elements']['pattern.element.spread'];
+const pattern_expression_collection_tuple$202_elements$kind = (
+	value: pattern_expression_collection_tuple$202_322$Slots['elements']
+): number | undefined => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value).$type;
+		return b.identifier(value).$type;
+	}
+	if (typeof value === 'bigint') {
+		return undefined;
+	}
+	if (typeof value === 'number') {
+		return undefined;
+	}
+	if (typeof value === 'boolean') {
+		return undefined;
+	}
+	if (isNode(value)) return value.$type;
+	if (value === null || typeof value !== 'object') return undefined;
+	switch (value.$path) {
+		case 'member':
+		case 'expression.member':
+			return 224;
+		case 'subscript':
+		case 'expression.subscript':
+			return 225;
+		case 'identifier':
+			return 1;
+		case 'spread':
+		case 'pattern.element.spread':
+			return 206;
+		case 'list':
+		case 'pattern.expression.collection.list':
+			if (
+				(value.elements ?? []).every((item) =>
+					[1, 201, 202, 203, 206, 224, 225, 334].includes(
+						pattern_expression_collection_list$203_elements$kind(item) ?? -1
+					)
+				)
+			)
+				return 203;
+			return undefined;
+		case 'tuple':
+		case 'pattern.expression.collection.tuple':
+			if (
+				(value.elements ?? []).every((item) =>
+					[1, 201, 202, 203, 206, 224, 225, 334].includes(
+						pattern_expression_collection_tuple$202_elements$kind(item) ?? -1
+					)
+				)
+			)
+				return 202;
+			return undefined;
+		case 'parenthesized':
+		case 'pattern.expression.parenthesized':
+			if (
+				(value.pattern === undefined ||
+					[1, 202, 203, 224, 225, 334].includes(
+						pattern_expression_parenthesized$334_pattern$kind(value.pattern) ?? -1
+					)) &&
+				value.pattern !== undefined
+			)
+				return 334;
+			return undefined;
+		default:
+			return undefined;
+	}
+};
 type pattern_expression_collection_tuple$322_elements$item$Item =
 	| _I51
 	| PythonMap['narrowings']['pattern.expression.collection.tuple']['elements']['pattern.element.spread'];
@@ -75189,13 +74910,37 @@ const pattern_expression_collection_tuple_bare$221_elements$kind = (
 			return 206;
 		case 'list':
 		case 'pattern.expression.collection.list':
-			return 203;
+			if (
+				(value.elements ?? []).every((item) =>
+					[1, 201, 202, 203, 206, 224, 225, 334].includes(
+						pattern_expression_collection_list$203_elements$kind(item) ?? -1
+					)
+				)
+			)
+				return 203;
+			return undefined;
 		case 'tuple':
 		case 'pattern.expression.collection.tuple':
-			return 202;
+			if (
+				(value.elements ?? []).every((item) =>
+					[1, 201, 202, 203, 206, 224, 225, 334].includes(
+						pattern_expression_collection_tuple$202_elements$kind(item) ?? -1
+					)
+				)
+			)
+				return 202;
+			return undefined;
 		case 'parenthesized':
 		case 'pattern.expression.parenthesized':
-			return 334;
+			if (
+				(value.pattern === undefined ||
+					[1, 202, 203, 224, 225, 334].includes(
+						pattern_expression_parenthesized$334_pattern$kind(value.pattern) ?? -1
+					)) &&
+				value.pattern !== undefined
+			)
+				return 334;
+			return undefined;
 		default:
 			return undefined;
 	}
@@ -75654,13 +75399,37 @@ const pattern_expression_parenthesized$334_pattern$kind = (
 			return 1;
 		case 'list':
 		case 'pattern.expression.collection.list':
-			return 203;
+			if (
+				(value.elements ?? []).every((item) =>
+					[1, 201, 202, 203, 206, 224, 225, 334].includes(
+						pattern_expression_collection_list$203_elements$kind(item) ?? -1
+					)
+				)
+			)
+				return 203;
+			return undefined;
 		case 'tuple':
 		case 'pattern.expression.collection.tuple':
-			return 202;
+			if (
+				(value.elements ?? []).every((item) =>
+					[1, 201, 202, 203, 206, 224, 225, 334].includes(
+						pattern_expression_collection_tuple$202_elements$kind(item) ?? -1
+					)
+				)
+			)
+				return 202;
+			return undefined;
 		case 'parenthesized':
 		case 'pattern.expression.parenthesized':
-			return 334;
+			if (
+				(value.pattern === undefined ||
+					[1, 202, 203, 224, 225, 334].includes(
+						pattern_expression_parenthesized$334_pattern$kind(value.pattern) ?? -1
+					)) &&
+				value.pattern !== undefined
+			)
+				return 334;
+			return undefined;
 		default:
 			return undefined;
 	}
@@ -90203,30 +89972,22 @@ const declaration_function$171 = (
 		['async']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.functionDefinition({
 		name: declaration_function$171_name(input.name),
-		typeParameters: listed(input.typeParameters)
-			? holdsNone(
-					'declaration.function.typeParameters',
-					typeParameters$first,
-					listed(input.typeParameters) ? input.typeParameters : []
-				)
-				? undefined
-				: b.typeParams(
-						b.typeParamsItems(
-							declaration_function$171_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_function$171_typeParameters$item)
-						)
+		typeParameters: holdsNone('declaration.function.typeParameters', typeParameters$first, input.typeParameters ?? [])
+			? undefined
+			: b.typeParams(
+					b.typeParamsItems(
+						declaration_function$171_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_function$171_typeParameters$item)
 					)
-			: input.typeParameters === undefined
-				? undefined
-				: declaration_function$171_typeParameters(input.typeParameters),
+				),
 		parameters: b.parameters(
 			holdsNone('declaration.function.parameters', parameters$first, input.parameters ?? [])
 				? undefined
@@ -90267,8 +90028,8 @@ const declaration_function$335 = (
 		['async']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -90278,22 +90039,14 @@ const declaration_function$335 = (
 			'portable build: declaration.function with the stated parameters does not read as declaration.function'
 		);
 	return b.constructorDeclaration({
-		typeParameters: listed(input.typeParameters)
-			? holdsNone(
-					'declaration.function.typeParameters',
-					typeParameters$first,
-					listed(input.typeParameters) ? input.typeParameters : []
-				)
-				? undefined
-				: b.typeParams(
-						b.typeParamsItems(
-							declaration_function$335_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_function$335_typeParameters$item)
-						)
+		typeParameters: holdsNone('declaration.function.typeParameters', typeParameters$first, input.typeParameters ?? [])
+			? undefined
+			: b.typeParams(
+					b.typeParamsItems(
+						declaration_function$335_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_function$335_typeParameters$item)
 					)
-			: input.typeParameters === undefined
-				? undefined
-				: declaration_function$335_typeParameters(input.typeParameters),
+				),
 		parameters: b.parameters(
 			holdsNone('declaration.function.parameters', parameters$first, input.parameters ?? [])
 				? undefined
@@ -90334,8 +90087,8 @@ const declaration_function$380 = (
 		['async']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -90348,22 +90101,14 @@ const declaration_function$380 = (
 		throw new Error('portable build: declaration.function with the stated name does not read as declaration.function');
 	return b.methodDeclaration({
 		name: declaration_function$380_name(input.name),
-		typeParameters: listed(input.typeParameters)
-			? holdsNone(
-					'declaration.function.typeParameters',
-					typeParameters$first,
-					listed(input.typeParameters) ? input.typeParameters : []
-				)
-				? undefined
-				: b.typeParams(
-						b.typeParamsItems(
-							declaration_function$380_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_function$380_typeParameters$item)
-						)
+		typeParameters: holdsNone('declaration.function.typeParameters', typeParameters$first, input.typeParameters ?? [])
+			? undefined
+			: b.typeParams(
+					b.typeParamsItems(
+						declaration_function$380_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_function$380_typeParameters$item)
 					)
-			: input.typeParameters === undefined
-				? undefined
-				: declaration_function$380_typeParameters(input.typeParameters),
+				),
 		parameters: b.parameters(
 			holdsNone('declaration.function.parameters', parameters$first, input.parameters ?? [])
 				? undefined
@@ -90441,7 +90186,10 @@ const declaration_member_accessor_getter$380 = (
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.methodDeclaration({
-		name: declaration_member_accessor_getter$380_name(input.name),
+		name:
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.name')
+				: declaration_member_accessor_getter$380_name(input.name),
 		typeParameters: holdsNone(
 			'declaration.member.accessor.getter.typeParameters',
 			typeParameters$first,
@@ -90497,7 +90245,10 @@ const declaration_member_accessor_setter$380 = (
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.methodDeclaration({
-		name: declaration_member_accessor_setter$380_name(input.name),
+		name:
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.name')
+				: declaration_member_accessor_setter$380_name(input.name),
 		typeParameters: holdsNone(
 			'declaration.member.accessor.setter.typeParameters',
 			typeParameters$first,
@@ -90556,27 +90307,23 @@ const declaration_member_constructor$335 = (
 		['async']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.constructorDeclaration({
-		typeParameters: listed(input.typeParameters)
-			? holdsNone(
-					'declaration.member.constructor.typeParameters',
-					typeParameters$first,
-					listed(input.typeParameters) ? input.typeParameters : []
-				)
-				? undefined
-				: b.typeParams(
-						b.typeParamsItems(
-							declaration_member_constructor$335_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_constructor$335_typeParameters$item)
-						)
+		typeParameters: holdsNone(
+			'declaration.member.constructor.typeParameters',
+			typeParameters$first,
+			input.typeParameters ?? []
+		)
+			? undefined
+			: b.typeParams(
+					b.typeParamsItems(
+						declaration_member_constructor$335_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_member_constructor$335_typeParameters$item)
 					)
-			: input.typeParameters === undefined
-				? undefined
-				: declaration_member_constructor$335_typeParameters(input.typeParameters),
+				),
 		returnType:
 			input.returnType === undefined ? undefined : declaration_member_constructor$335_returnType(input.returnType),
 		body:
@@ -90619,8 +90366,8 @@ const declaration_member_method$380 = (
 	if (input.parameters === undefined) return missing('declaration.member.method.parameters');
 	if (input.$at?.override !== undefined && !(input.$modifiers ?? []).includes('override'))
 		return unset('declaration.member.method', 'override');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	if (textMatches(input.name, /^__(?<name>.*[^_]_?)$/u))
@@ -90629,22 +90376,18 @@ const declaration_member_method$380 = (
 		);
 	return b.methodDeclaration({
 		name: declaration_member_method$380_name(input.name),
-		typeParameters: listed(input.typeParameters)
-			? holdsNone(
-					'declaration.member.method.typeParameters',
-					typeParameters$first,
-					listed(input.typeParameters) ? input.typeParameters : []
-				)
-				? undefined
-				: b.typeParams(
-						b.typeParamsItems(
-							declaration_member_method$380_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method$380_typeParameters$item)
-						)
+		typeParameters: holdsNone(
+			'declaration.member.method.typeParameters',
+			typeParameters$first,
+			input.typeParameters ?? []
+		)
+			? undefined
+			: b.typeParams(
+					b.typeParamsItems(
+						declaration_member_method$380_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_member_method$380_typeParameters$item)
 					)
-			: input.typeParameters === undefined
-				? undefined
-				: declaration_member_method$380_typeParameters(input.typeParameters),
+				),
 		returnType: input.returnType === undefined ? undefined : declaration_member_method$380_returnType(input.returnType),
 		body:
 			input.doc === undefined
@@ -90689,8 +90432,8 @@ const declaration_member_method_class$380 = (
 	if (input.parameters === undefined) return missing('declaration.member.method.class.parameters');
 	if (input.$at?.override !== undefined && !(input.$modifiers ?? []).includes('override'))
 		return unset('declaration.member.method.class', 'override');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	if (textMatches(input.name, /^__(?<name>.*[^_]_?)$/u))
@@ -90699,22 +90442,18 @@ const declaration_member_method_class$380 = (
 		);
 	return b.methodDeclaration({
 		name: declaration_member_method_class$380_name(input.name),
-		typeParameters: listed(input.typeParameters)
-			? holdsNone(
-					'declaration.member.method.class.typeParameters',
-					typeParameters$first,
-					listed(input.typeParameters) ? input.typeParameters : []
-				)
-				? undefined
-				: b.typeParams(
-						b.typeParamsItems(
-							declaration_member_method_class$380_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method_class$380_typeParameters$item)
-						)
+		typeParameters: holdsNone(
+			'declaration.member.method.class.typeParameters',
+			typeParameters$first,
+			input.typeParameters ?? []
+		)
+			? undefined
+			: b.typeParams(
+					b.typeParamsItems(
+						declaration_member_method_class$380_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_member_method_class$380_typeParameters$item)
 					)
-			: input.typeParameters === undefined
-				? undefined
-				: declaration_member_method_class$380_typeParameters(input.typeParameters),
+				),
 		returnType:
 			input.returnType === undefined ? undefined : declaration_member_method_class$380_returnType(input.returnType),
 		body:
@@ -90766,28 +90505,24 @@ const declaration_member_method_class_private_name$380 = (
 		holes: ['name'],
 		match: '^__(?<name>.*[^_]_?)$'
 	});
-	const typeParameters$first = (listed(spelled.typeParameters) ? spelled.typeParameters : [])[0];
-	const typeParameters$rest = (listed(spelled.typeParameters) ? spelled.typeParameters : []).slice(1);
+	const typeParameters$first = (spelled.typeParameters ?? [])[0];
+	const typeParameters$rest = (spelled.typeParameters ?? []).slice(1);
 	const statements$first = (spelled.statements ?? [])[0];
 	const statements$rest = (spelled.statements ?? []).slice(1);
 	return b.methodDeclaration({
 		name: declaration_member_method_class_private_name$380_name(spelled.name),
-		typeParameters: listed(spelled.typeParameters)
-			? holdsNone(
-					'declaration.member.method.class.private_name.typeParameters',
-					typeParameters$first,
-					listed(spelled.typeParameters) ? spelled.typeParameters : []
-				)
-				? undefined
-				: b.typeParams(
-						b.typeParamsItems(
-							declaration_member_method_class_private_name$380_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method_class_private_name$380_typeParameters$item)
-						)
+		typeParameters: holdsNone(
+			'declaration.member.method.class.private_name.typeParameters',
+			typeParameters$first,
+			spelled.typeParameters ?? []
+		)
+			? undefined
+			: b.typeParams(
+					b.typeParamsItems(
+						declaration_member_method_class_private_name$380_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_member_method_class_private_name$380_typeParameters$item)
 					)
-			: spelled.typeParameters === undefined
-				? undefined
-				: declaration_member_method_class_private_name$380_typeParameters(spelled.typeParameters),
+				),
 		returnType:
 			spelled.returnType === undefined
 				? undefined
@@ -90847,8 +90582,8 @@ const declaration_member_method_private_name$380 = (
 		holes: ['name'],
 		match: '^__(?<name>.*[^_]_?)$'
 	});
-	const typeParameters$first = (listed(spelled.typeParameters) ? spelled.typeParameters : [])[0];
-	const typeParameters$rest = (listed(spelled.typeParameters) ? spelled.typeParameters : []).slice(1);
+	const typeParameters$first = (spelled.typeParameters ?? [])[0];
+	const typeParameters$rest = (spelled.typeParameters ?? []).slice(1);
 	const statements$first = (spelled.statements ?? [])[0];
 	const statements$rest = (spelled.statements ?? []).slice(1);
 	if (textIsOneOf(spelled.name, ['__class_getitem__', '__init_subclass__', '__new__']))
@@ -90861,22 +90596,18 @@ const declaration_member_method_private_name$380 = (
 		);
 	return b.methodDeclaration({
 		name: declaration_member_method_private_name$380_name(spelled.name),
-		typeParameters: listed(spelled.typeParameters)
-			? holdsNone(
-					'declaration.member.method.private_name.typeParameters',
-					typeParameters$first,
-					listed(spelled.typeParameters) ? spelled.typeParameters : []
-				)
-				? undefined
-				: b.typeParams(
-						b.typeParamsItems(
-							declaration_member_method_private_name$380_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method_private_name$380_typeParameters$item)
-						)
+		typeParameters: holdsNone(
+			'declaration.member.method.private_name.typeParameters',
+			typeParameters$first,
+			spelled.typeParameters ?? []
+		)
+			? undefined
+			: b.typeParams(
+					b.typeParamsItems(
+						declaration_member_method_private_name$380_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_member_method_private_name$380_typeParameters$item)
 					)
-			: spelled.typeParameters === undefined
-				? undefined
-				: declaration_member_method_private_name$380_typeParameters(spelled.typeParameters),
+				),
 		returnType:
 			spelled.returnType === undefined
 				? undefined
@@ -90926,30 +90657,26 @@ const declaration_member_method_special$380 = (
 	if (input.parameters === undefined) return missing('declaration.member.method.special.parameters');
 	if (input.$at?.override !== undefined && !(input.$modifiers ?? []).includes('override'))
 		return unset('declaration.member.method.special', 'override');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.methodDeclaration({
 		name: declaration_member_method_special$380_name(input.name),
-		typeParameters: listed(input.typeParameters)
-			? holdsNone(
-					'declaration.member.method.special.typeParameters',
-					typeParameters$first,
-					listed(input.typeParameters) ? input.typeParameters : []
-				)
-				? undefined
-				: b.typeParams(
-						b.typeParamsItems(
-							declaration_member_method_special$380_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method_special$380_typeParameters$item)
-						)
+		typeParameters: holdsNone(
+			'declaration.member.method.special.typeParameters',
+			typeParameters$first,
+			input.typeParameters ?? []
+		)
+			? undefined
+			: b.typeParams(
+					b.typeParamsItems(
+						declaration_member_method_special$380_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_member_method_special$380_typeParameters$item)
 					)
-			: input.typeParameters === undefined
-				? undefined
-				: declaration_member_method_special$380_typeParameters(input.typeParameters),
+				),
 		parameters: b.parameters(
 			holdsNone('declaration.member.method.special.parameters', parameters$first, input.parameters ?? [])
 				? undefined
@@ -90997,8 +90724,8 @@ const declaration_member_method_special$380$1 = (
 	if (input.parameters === undefined) return missing('declaration.member.method.special.parameters');
 	if (input.$at?.override !== undefined && !(input.$modifiers ?? []).includes('override'))
 		return unset('declaration.member.method.special', 'override');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	if (input.name === undefined) return missing('declaration.member.method.special.name');
@@ -91008,22 +90735,18 @@ const declaration_member_method_special$380$1 = (
 		);
 	return b.methodDeclaration({
 		name: declaration_member_method_special$380$1_name(input.name),
-		typeParameters: listed(input.typeParameters)
-			? holdsNone(
-					'declaration.member.method.special.typeParameters',
-					typeParameters$first,
-					listed(input.typeParameters) ? input.typeParameters : []
-				)
-				? undefined
-				: b.typeParams(
-						b.typeParamsItems(
-							declaration_member_method_special$380$1_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method_special$380$1_typeParameters$item)
-						)
+		typeParameters: holdsNone(
+			'declaration.member.method.special.typeParameters',
+			typeParameters$first,
+			input.typeParameters ?? []
+		)
+			? undefined
+			: b.typeParams(
+					b.typeParamsItems(
+						declaration_member_method_special$380$1_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_member_method_special$380$1_typeParameters$item)
 					)
-			: input.typeParameters === undefined
-				? undefined
-				: declaration_member_method_special$380$1_typeParameters(input.typeParameters),
+				),
 		returnType:
 			input.returnType === undefined ? undefined : declaration_member_method_special$380$1_returnType(input.returnType),
 		body:
@@ -91071,8 +90794,8 @@ const declaration_member_method_static$380 = (
 	if (input.parameters === undefined) return missing('declaration.member.method.static.parameters');
 	if (input.$at?.override !== undefined && !(input.$modifiers ?? []).includes('override'))
 		return unset('declaration.member.method.static', 'override');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -91083,22 +90806,18 @@ const declaration_member_method_static$380 = (
 		);
 	return b.methodDeclaration({
 		name: declaration_member_method_static$380_name(input.name),
-		typeParameters: listed(input.typeParameters)
-			? holdsNone(
-					'declaration.member.method.static.typeParameters',
-					typeParameters$first,
-					listed(input.typeParameters) ? input.typeParameters : []
-				)
-				? undefined
-				: b.typeParams(
-						b.typeParamsItems(
-							declaration_member_method_static$380_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method_static$380_typeParameters$item)
-						)
+		typeParameters: holdsNone(
+			'declaration.member.method.static.typeParameters',
+			typeParameters$first,
+			input.typeParameters ?? []
+		)
+			? undefined
+			: b.typeParams(
+					b.typeParamsItems(
+						declaration_member_method_static$380_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_member_method_static$380_typeParameters$item)
 					)
-			: input.typeParameters === undefined
-				? undefined
-				: declaration_member_method_static$380_typeParameters(input.typeParameters),
+				),
 		parameters: b.parameters(
 			holdsNone('declaration.member.method.static.parameters', parameters$first, input.parameters ?? [])
 				? undefined
@@ -91152,30 +90871,26 @@ const declaration_member_method_static_private_name$380 = (
 		holes: ['name'],
 		match: '^__(?<name>.*[^_]_?)$'
 	});
-	const typeParameters$first = (listed(spelled.typeParameters) ? spelled.typeParameters : [])[0];
-	const typeParameters$rest = (listed(spelled.typeParameters) ? spelled.typeParameters : []).slice(1);
+	const typeParameters$first = (spelled.typeParameters ?? [])[0];
+	const typeParameters$rest = (spelled.typeParameters ?? []).slice(1);
 	const parameters$first = (spelled.parameters ?? [])[0];
 	const parameters$rest = (spelled.parameters ?? []).slice(1);
 	const statements$first = (spelled.statements ?? [])[0];
 	const statements$rest = (spelled.statements ?? []).slice(1);
 	return b.methodDeclaration({
 		name: declaration_member_method_static_private_name$380_name(spelled.name),
-		typeParameters: listed(spelled.typeParameters)
-			? holdsNone(
-					'declaration.member.method.static.private_name.typeParameters',
-					typeParameters$first,
-					listed(spelled.typeParameters) ? spelled.typeParameters : []
-				)
-				? undefined
-				: b.typeParams(
-						b.typeParamsItems(
-							declaration_member_method_static_private_name$380_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method_static_private_name$380_typeParameters$item)
-						)
+		typeParameters: holdsNone(
+			'declaration.member.method.static.private_name.typeParameters',
+			typeParameters$first,
+			spelled.typeParameters ?? []
+		)
+			? undefined
+			: b.typeParams(
+					b.typeParamsItems(
+						declaration_member_method_static_private_name$380_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_member_method_static_private_name$380_typeParameters$item)
 					)
-			: spelled.typeParameters === undefined
-				? undefined
-				: declaration_member_method_static_private_name$380_typeParameters(spelled.typeParameters),
+				),
 		parameters: b.parameters(
 			holdsNone('declaration.member.method.static.private_name.parameters', parameters$first, spelled.parameters ?? [])
 				? undefined
@@ -91254,30 +90969,22 @@ const declaration_type_class$180 = (
 ): ReturnType<typeof b.classDefinition> => {
 	refuseUnheld('declaration.type.class', input, ['attributes', 'bases', 'doc', 'members', 'name', 'typeParameters']);
 	if (input.members === undefined) return missing('declaration.type.class.members');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const bases$first = (input.bases ?? [])[0];
 	const bases$rest = (input.bases ?? []).slice(1);
 	const members$first = (input.members ?? [])[0];
 	const members$rest = (input.members ?? []).slice(1);
 	return b.classDefinition({
 		name: declaration_type_class$180_name(input.name),
-		typeParameters: listed(input.typeParameters)
-			? holdsNone(
-					'declaration.type.class.typeParameters',
-					typeParameters$first,
-					listed(input.typeParameters) ? input.typeParameters : []
-				)
-				? undefined
-				: b.typeParams(
-						b.typeParamsItems(
-							declaration_type_class$180_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_type_class$180_typeParameters$item)
-						)
+		typeParameters: holdsNone('declaration.type.class.typeParameters', typeParameters$first, input.typeParameters ?? [])
+			? undefined
+			: b.typeParams(
+					b.typeParamsItems(
+						declaration_type_class$180_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_type_class$180_typeParameters$item)
 					)
-			: input.typeParameters === undefined
-				? undefined
-				: declaration_type_class$180_typeParameters(input.typeParameters),
+				),
 		bases: holdsNone('declaration.type.class.bases', bases$first, input.bases ?? [])
 			? undefined
 			: b.argumentList(

@@ -34,9 +34,9 @@ export const triviaFacts = Object.freeze({
 		130, 131, 132, 133, 134, 250, 251, 253, 254, 255, 256, 257, 258, 259, 270, 271, 272, 273, 274, 275, 276, 277, 278,
 		280, 281, 282, 283, 284, 285, 287, 288, 289, 291, 292, 293, 294, 299, 300, 302
 	]),
-	listKinds: new Set<number>([187, 250, 251, 252, 253, 254, 255, 256, 257, 258, 260, 262, 263, 265, 296]),
 	layout: new Set<number>([136, 137, 138, 139, 140, 141, 142, 143]),
 	innerRegions: new Map<number, readonly string[]>([
+		[145, ['_package', '_statements']],
 		[150, ['_import_specs']],
 		[156, ['_var_specs']],
 		[161, ['_elements']],
@@ -2112,7 +2112,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_name', 'ImportSpec.name', 'buildIdentifier(\u2026)', [1, 7, 149]],
-			['_module', 'ImportSpec.module', 'a built RawStringLiteral / InterpretedStringLiteral', [239, 240]]
+			['_module', 'ImportSpec.module', 'a built InterpretedStringLiteral / RawStringLiteral', [239, 240]]
 		],
 		config: ['name', 'module']
 	},
@@ -2120,7 +2120,14 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'import_spec_list',
 		single: [['_import_specs', 'ImportSpecList.importSpecs']],
 		nodeOnly: [['_import_specs', 'ImportSpecList.importSpecs', 'a built ImportSpecs', [250]]],
-		hoisted: [['importSpecs', 'ImportSpecList.importSpecs', 'a built ImportSpecs', [86, 148, 239, 240, 250]]],
+		hoisted: [
+			[
+				'importSpecs',
+				'ImportSpecList.importSpecs',
+				'a built ImportSpecs',
+				[86, 87, 105, 106, 107, 108, 109, 148, 239, 240, 250]
+			]
+		],
 		config: ['importSpecs']
 	},
 	152: {
@@ -3730,7 +3737,7 @@ export const structure: StructureTable = Object.freeze({
 					183, 185, 238, 274, 275, 276
 				]
 			],
-			['_tag', 'FieldDeclarationNamed.tag', 'a built RawStringLiteral / InterpretedStringLiteral', [239, 240]]
+			['_tag', 'FieldDeclarationNamed.tag', 'a built InterpretedStringLiteral / RawStringLiteral', [239, 240]]
 		],
 		config: ['names', 'type', 'tag'],
 		lists: [['names', false, 'key']]
@@ -3744,7 +3751,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_type', 'FieldDeclarationEmbedded.type', 'buildIdentifier(\u2026)', [1, 170, 172, 238, 269]],
-			['_tag', 'FieldDeclarationEmbedded.tag', 'a built RawStringLiteral / InterpretedStringLiteral', [239, 240]]
+			['_tag', 'FieldDeclarationEmbedded.tag', 'a built InterpretedStringLiteral / RawStringLiteral', [239, 240]]
 		],
 		folds: [
 			[

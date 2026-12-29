@@ -82,8 +82,8 @@ describe.each(Object.entries(engines))("C#'s identifier is the word, a text leaf
 		]);
 	});
 
-	it('a contextual keyword labelling a statement reads as the identifier in its identifier slot', () => {
-		const label = firstOf('class C { void M() { from: return; } }', 'LabeledStatement').identifier!() as Leaf;
+	it('a contextual keyword labelling a statement reads as the identifier in its label slot', () => {
+		const label = firstOf('class C { void M() { from: return; } }', 'LabeledStatement').label!() as Leaf;
 		expect([label.$type, label.$text()]).toEqual([kinds.Identifier, 'from']);
 	});
 
@@ -94,11 +94,11 @@ describe.each(Object.entries(engines))("C#'s identifier is the word, a text leaf
 			const declaration = [...parsed.$query().$descendants.ofType(kinds.ClassDeclaration as never)][0] as unknown as { $trivia: { leading(): Accessors[] } };
 			return declaration.$trivia.leading()[0]!;
 		};
-		const elementsOf = (pragma: Accessors) => ((pragma.content!() as Accessors).elements!() as Leaf[]).map((element) => [element.$type, element.$text()]);
+		const elementsOf = (pragma: Accessors) => ((pragma.content!() as Accessors).elements!() as Leaf[]).map((element) => [element.$type, String(element)]);
 		const pragma = pragmaOf('#pragma warning disable CS0168, 414\nclass C {}');
 		expect(elementsOf(pragma)).toEqual([
 			[kinds.Identifier, 'CS0168'],
-			[kinds.IntegerLiteralArm1, '414']
+			[kinds.IntegerLiteralDecimal, '414']
 		]);
 		const arm = pragma.content!() as Accessors;
 		const { preprocPragma } = engine.build as unknown as { preprocPragma: { arm1(config: Record<string, unknown>): unknown } };

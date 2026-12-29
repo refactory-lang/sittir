@@ -19,34 +19,36 @@ describe("a template line break at a parsed node's seam obeys the options", () =
 		expect(ts.render(ts.parse('if (a) { b; }\n').$snapshot()).toString()).toBe('if (a) {\n  b;\n}\n');
 	});
 
-	it('a rust block on one line breaks as the options do when it renders from its template', () => {
+	it('a rust block on one line keeps it when it is given its own statements, and breaks as the options do in its snapshot', () => {
 		const [item] = rs.parse('fn f() { x; }\n').statements();
 		if (item === undefined || !rs.is.functionItem(item)) throw new Error('expected a function item');
 		const body = item.body();
-		expect(body.$with.statements(...body.statements()).$render()).toBe('{\n    x;\n}');
+		expect(body.$with.statements(...body.statements()).$render()).toBe('{ x; }');
+		expect(rs.render(body.$snapshot()).toString()).toBe('{\n    x;\n}');
 	});
 
-	it('a typescript block on one line breaks as the options do, its read terminator kept, when it renders from its template', () => {
+	it('a typescript block on one line keeps it when it is given its own statements, and breaks as the options do in its snapshot, its read terminator kept', () => {
 		const [statement] = ts.parse('if (a) { b; }\n').statements();
 		if (statement === undefined || typeof statement === 'number' || !ts.is.ifStatement(statement)) throw new Error('expected an if statement');
 		const consequence = statement.consequence();
 		if (!ts.is.statementBlock(consequence)) throw new Error('expected a block');
-		expect(consequence.$with.statements(...consequence.statements()).$render()).toBe('{\n  b;\n}\n');
+		expect(consequence.$with.statements(...consequence.statements()).$render()).toBe('{ b; }');
+		expect(ts.render(consequence.$snapshot()).toString()).toBe('{\n  b;\n}\n');
 	});
 
-	it('items a comment ends the row between take the options\' gap between items when their owner renders from its template', () => {
+	it('items a comment ends the row between keep the gap the source has when their owner is given its own', () => {
 		const root = rs.parse('fn f() {} // c\nfn g() {}\n');
-		expect(root.$with.statements(...root.statements()).$render()).toBe('fn f() {} // c\n\nfn g() {}\n');
+		expect(root.$with.statements(...root.statements()).$render()).toBe('fn f() {} // c\nfn g() {}\n');
 	});
 
-	it('a rust enum whose breaks equal the options renders unchanged from its snapshot and its template', () => {
+	it('a rust enum whose breaks equal the options renders unchanged from its snapshot and when its root is given its own statements', () => {
 		const source = 'enum E {\n    A,\n    B,\n}\n';
 		const root = rs.parse(source);
 		expect(rs.render(root.$snapshot()).toString()).toBe(source);
 		expect(root.$with.statements(...root.statements()).$render()).toBe(source);
 	});
 
-	it('a typescript interface whose breaks equal the options renders unchanged from its snapshot and its template', () => {
+	it('a typescript interface whose breaks equal the options renders unchanged from its snapshot and when its root is given its own statements', () => {
 		const source = 'interface I {\n  a: string;\n  b: number;\n}\n';
 		const root = ts.parse(source);
 		expect(ts.render(root.$snapshot()).toString()).toBe(source);
@@ -75,19 +77,25 @@ describe("a template line break at a parsed node's seam obeys the options", () =
 	});
 
 	it('a tight entry written on a side holds its gap tight', () => {
-		const [item] = rs.parse('fn f() {\n    x;\n}\n').statements();
-		if (item === undefined || !rs.is.functionItem(item)) throw new Error('expected a function item');
-		const body = item.body();
-		const [statement] = body.statements();
+		const root = rs.parse('fn f() {\n    x;\n}\n');
+		const bodyOf = () => {
+			const [item] = root.statements();
+			if (item === undefined || !rs.is.functionItem(item)) throw new Error('expected a function item');
+			return item.body();
+		};
+		const [statement] = bodyOf().statements();
 		if (statement === undefined || !rs.is.expressionStatement(statement)) throw new Error('expected an expression statement');
-		statement.$trivia.leading(rs.kinds.Tight);
+		statement.$update((draft) => {
+			draft.$trivia.with({ leading: [rs.kinds.Tight] });
+		});
+		const body = bodyOf();
 		expect(body.$with.statements(...body.statements()).$render()).toBe('{x;\n}');
 	});
 
-	it.each(['#!\nfn main() {}\n', '#!\n\nfn main() {}\n'])('rust %j, a token that ends its own line, renders with one break after it from its snapshot and its rebuilt root', (source) => {
+	it.each(['#!\nfn main() {}\n', '#!\n\nfn main() {}\n'])('rust %j, a token that ends its own line, renders with one break after it from its snapshot, and as the source has it when its root is given its own statements', (source) => {
 		const root = rs.parse(source);
 		expect(rs.render(root.$snapshot()).toString()).toBe('#!\nfn main() {}\n');
-		expect(root.$with.statements(...root.statements()).$render()).toBe('#!\nfn main() {}\n');
+		expect(root.$with.statements(...root.statements()).$render()).toBe(source);
 	});
 
 	it("a built block keeps the template's line breaks", () => {

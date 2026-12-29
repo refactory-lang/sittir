@@ -1,7 +1,7 @@
 //! The trivia placement: each gap's entries go to a side of the owner's
 //! child beside the gap, held to tree-sitter's trees in four grammars.
 
-use sittir_core::trivia_table::{is_empty, Assigned, TriviaSide};
+use sittir_core::trivia_table::{Assigned, TriviaSide};
 use sittir_core::engine::EngineGrammar;
 use sittir_core::read::goto;
 use sittir_core::types::NodeIndex;
@@ -229,14 +229,4 @@ fn a_zero_width_child_holds_no_side() {
     let case = Case::new(typescript(), "function f() {\n  // c\n}\n");
     case.holds("statement_block", "{\n  // c\n}", Inner, "comment_line", "// c");
     assert_eq!(case.table.unowned(), []);
-}
-
-#[test]
-fn a_node_is_empty_when_no_child_has_width() {
-    for (source, block, empty) in [("function f() {\n}\n", "{\n}", true), ("function f() {\n  ;\n}\n", "{\n  ;\n}", false)] {
-        let case = Case::new(typescript(), source);
-        let work = sittir_core::layout::LayoutWorkCounter::default();
-        let mut nodes = sittir_core::nodes::TreeNodes::new(&case.tree, case.source.as_bytes(), &work);
-        assert_eq!(is_empty(&mut nodes, case.at("statement_block", block), &|_| false), empty, "{source:?}");
-    }
 }

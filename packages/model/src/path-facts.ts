@@ -4,13 +4,20 @@ const kindLength = (namespaces: ReadonlySet<string>, facts: readonly string[]): 
 	return Math.min(end + 1, facts.length);
 };
 
-export function pathHasFacts(namespaces: ReadonlySet<string>, path: string, read: string | undefined): boolean {
+const NONE: ReadonlySet<string> = new Set();
+
+export function pathHasFacts(namespaces: ReadonlySet<string>, path: string, read: string | undefined, nestedValues: ReadonlySet<string> = NONE): boolean {
 	if (read === undefined) return false;
 	const facts = path.split('.');
 	const segments = read.split('.');
 	const kind = kindLength(namespaces, facts);
 	for (let i = 0; i < kind; i++) if (facts[i] !== segments[i]) return false;
 	let at = kind;
-	for (let i = kind; i < segments.length && at < facts.length; i++) if (segments[i] === facts[at]) at++;
+	let named = kind - 1;
+	for (let i = kind; i < segments.length && at < facts.length; i++) {
+		if (segments[i] !== facts[at] || (named !== i - 1 && nestedValues.has(`${segments[i - 1]}.${segments[i]}`))) continue;
+		at++;
+		named = i;
+	}
 	return at === facts.length;
 }

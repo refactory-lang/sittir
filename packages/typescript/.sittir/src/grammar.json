@@ -4972,7 +4972,10 @@
                 "members": [
                   {
                     "type": "SYMBOL",
-                    "name": "type_annotation"
+                    "name": "type_annotation",
+                    "annotations": {
+                      "default": true
+                    }
                   },
                   {
                     "type": "SYMBOL",
@@ -17833,7 +17836,10 @@
                 "members": [
                   {
                     "type": "SYMBOL",
-                    "name": "type_annotation"
+                    "name": "type_annotation",
+                    "annotations": {
+                      "default": true
+                    }
                   },
                   {
                     "type": "SYMBOL",
@@ -19853,7 +19859,10 @@
                 "members": [
                   {
                     "type": "SYMBOL",
-                    "name": "type_annotation"
+                    "name": "type_annotation",
+                    "annotations": {
+                      "default": true
+                    }
                   },
                   {
                     "type": "SYMBOL",

@@ -62,6 +62,9 @@ export interface EmitAllConfig {
 export interface EmitAllResult {
 	factories: string;
 	factoriesRecords: string;
+	factoriesSetters: string;
+	factoriesData: string;
+	factoriesDrafts: string;
 	factoriesDispatch: string;
 	overlayModules: Readonly<Record<OverlayModulePath, TypesEmitInput>>;
 	from: CoerceEmitDraft;
@@ -158,7 +161,8 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 		generatedIdTables,
 		inlineKinds,
 		synthesizedKinds,
-		rootKind
+		rootKind,
+		settersOf: (kind) => factoryEmitter.settersOf(kind)
 	});
 
 	const addressTables = addressTablesFor(nodeMap, kindEntries, sitePreferences, optionsBlock);
@@ -191,6 +195,9 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 
 	const factories = collector.guard(() => factoryEmitter.finalize());
 	const factoriesRecords = collector.guard(() => factoryEmitter.finalizeRecords());
+	const factoriesSetters = collector.guard(() => factoryEmitter.finalizeSetters());
+	const factoriesData = collector.guard(() => factoryEmitter.finalizeData());
+	const factoriesDrafts = collector.guard(() => factoryEmitter.finalizeDrafts());
 	const factoriesDispatch = factories === undefined ? undefined : collector.guard(() => factoryEmitter.finalizeDispatch(factories));
 	const from = collector.guard(() => fromEmitter.finalize());
 	const wrap = collector.guard(() => wrapEmitter.finalize());
@@ -225,6 +232,9 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 	if (
 		factories === undefined ||
 		factoriesRecords === undefined ||
+		factoriesSetters === undefined ||
+		factoriesData === undefined ||
+		factoriesDrafts === undefined ||
 		factoriesDispatch === undefined ||
 		from === undefined ||
 		wrap === undefined ||
@@ -244,6 +254,9 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 	return {
 		factories,
 		factoriesRecords,
+		factoriesSetters,
+		factoriesData,
+		factoriesDrafts,
 		factoriesDispatch,
 		overlayModules: namespaceFiles.modules,
 		from,

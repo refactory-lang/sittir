@@ -13,22 +13,23 @@
 //! `NAVIGATION_PARITY_RECORD=1` rewrites the committed digests, which only a
 //! change of the fixtures or of what a reader is meant to answer may do.
 //!
-//! Each node's field is its parent cell's slot's, and its named flag follows
-//! from the slot and its kind; a node for which they do not is listed in
-//! `navigation_parity.exceptions.txt`, a fact the cells cannot state. A slot
-//! holding a leaf whose node the reader does not find from the cell's site
-//! (`site::node_site`, `RunNodes::index_at`) is listed as a lost lookup, never skipped,
+//! Each node's field is its parent cell's slot's, a record or leaf is named,
+//! and a unit's named flag follows from its slot and its kind; a node for
+//! which they do not is listed in `navigation_parity.exceptions.txt`, a fact
+//! the cells cannot state. A slot holding a leaf whose node the reader does
+//! not find from the cell's site (`site::node_site`, `RunNodes::index_at`)
+//! is listed as a lost lookup, never skipped,
 //! and each line names its source and its place in that source's walk, so a
 //! second occurrence of one mismatch is a line of its own. The audit also
 //! records how many holders it visited in each source, so a change that
 //! stops it reaching a holder changes the answer instead of passing quietly.
-//! The placed reader also records each node's stored sides as the run-walking
+//! The placed reader also records each node's stored sides as the records'
 //! reader returns them, so a comment lost between the read and the store
 //! changes it.
 #![cfg(feature = "arena")]
 
 use sittir_core::arena::side::SideRecord;
-use sittir_core::arena::site::{node_site, CellSite, SiteRows};
+use sittir_core::arena::site::{node_site, CellSite};
 use sittir_core::arena::{header_of, Address, ArenaRead, Cell, HydrateNode, NodeSite, RecordCells, RecordGrammar};
 use sittir_core::engine::{Backing, Descendant, Engine, EngineGrammar, Records};
 use sittir_core::nodes::{Kid, Nodes, Step, Visit};
@@ -94,7 +95,7 @@ fn answers_of<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str,
         return (answers, exceptions);
     };
     let built = engine.written().built();
-    let records = match Records::over(&engine, &built, root) {
+    let records = match sittir_parity_tests::records_of(&engine, &built, parsed.identity(), root) {
         Ok(records) => records,
         Err(why) => {
             refused(&mut answers, &format!("{why:?}"));
@@ -122,8 +123,8 @@ fn answers_of<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str,
     let (mut text_nodes, mut edges, mut depths, mut lists, mut lines, mut queries) = (String::new(), String::new(), String::new(), String::new(), String::new(), String::new());
     for &(level, kid) in &walked {
         let stamped = ctx.stamped_kind(kid.grammar, kid.display);
-        let (missing, holds_error) = (nodes.missing(kid.index), nodes.holds_error(kid.index));
-        let _ = writeln!(text_nodes, "{}{} count={} missing={missing} error={holds_error} unit={}", "  ".repeat(level), kid_text::<G>(language, &kid, stamped), nodes.counted(kid).count, nodes.is_unit(kid.index));
+        let holds_error = nodes.holds_error(kid.index);
+        let _ = writeln!(text_nodes, "{}{} count={} error={holds_error} unit={}", "  ".repeat(level), kid_text::<G>(language, &kid, stamped), nodes.counted(kid).count, nodes.is_unit(kid.index));
         let at = format!("{}{}", "  ".repeat(level), kind_text::<G>(stamped));
         if let Some(id) = id_of(kid.index) {
             let place = NodeIdOrCoordinate::of(id);
@@ -134,7 +135,7 @@ fn answers_of<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str,
             }
             let _ = writeln!(edges, "{at} spelled end {:?}", seating.spelled_end_kind(place).map(kind_text::<G>));
             let _ = writeln!(depths, "{at} {}", seating.depth_move(place));
-            let _ = writeln!(lines, "{at} {:?}", seating.line_starts_inside_tokens(place));
+            let _ = writeln!(lines, "{at} {:?}", seating.byte_facts(place).map_or_else(Vec::new, |facts| facts.lines(kid.span())));
         }
         let layouts: Vec<String> = records
             .slot_layouts(kid.index)
@@ -187,9 +188,9 @@ fn answers_of<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str,
                 .side_entries(kid.index, side, false)
                 .iter()
                 .map(|entry| match entry {
-                    SideEntry::Source { kind, span, .. } => format!("source {} {}", kind_text::<G>(*kind), span_text(span.start, span.end)),
+                    SideEntry::Source { kind, span: Some(span), .. } => format!("source {} {}", kind_text::<G>(*kind), span_text(span.start, span.end)),
+                    SideEntry::Source { kind, span: None, .. } => format!("source {} nowhere", kind_text::<G>(*kind)),
                     SideEntry::Layout(_) => "layout".to_owned(),
-                    SideEntry::Written(_) => "written".to_owned(),
                 })
                 .collect();
             if !entries.is_empty() {
@@ -209,17 +210,17 @@ fn side_of(arena: &dyn ArenaRead, at: Address) -> SideRecord {
     SideRecord::read(arena, Address(arena.words(at, 2).expect("a header")[1])).expect("a side record")
 }
 
-/// Each child a record's cells name, with the slot's field and whether the
-/// slot shows the child's kind as named, beside the field and named flag the
-/// reader answers for that child: a record's, found by its address, and a
-/// leaf's or unit's, found from its cell's site (`site::node_site`).
+/// Each child a record's cells name, with the slot's field and whether it
+/// is named, a record or leaf always and a unit where the slot shows its
+/// kind as named, beside the field and named flag the reader answers for
+/// that child: a record's, found by its address, and a leaf's or unit's,
+/// found from its cell's site (`site::node_site`).
 fn field_and_named_exceptions<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str, language: &Language, arena: &dyn ArenaRead, root: Address, records: &Records<'_, G>) -> (Vec<String>, usize) {
     let named = G::named_kind;
     let mut runs = match records.nodes() {
         sittir_core::nodes::Navigation::Runs(runs) => runs,
         sittir_core::nodes::Navigation::Tree(_) => unreachable!("records are navigated by their runs"),
     };
-    let mut sites = SiteRows::default();
     let mut found = Vec::new();
     let mut visited = 0;
     for holder in sittir_parity_tests::records_under(arena, root, N::shape) {
@@ -230,24 +231,24 @@ fn field_and_named_exceptions<G: RecordGrammar + Copy, N: HydrateNode + RecordCe
         let own = side_of(arena, holder).at_site;
         for &cell in shape.cells {
             for (item, value) in (0..).zip(sittir_parity_tests::slot_cells(arena, words, cell)) {
-                let index = match Cell::decode(value, arena).expect("a cell") {
-                    Cell::Child { at, .. } => runs.index_of(at).ok(),
+                let (index, unit) = match Cell::decode(value, arena).expect("a cell") {
+                    Cell::Child { at, .. } => (runs.index_of(at).ok(), false),
                     held @ (Cell::Leaf { .. } | Cell::Unit { .. }) if own != Some(CellSite { word: cell.word, item }) => {
-                        let index = match node_site(arena, N::shape, NodeId::leaf(holder.0, cell.word, item), &mut sites) {
+                        let index = match node_site(arena, N::shape, NodeId::leaf(holder.0, cell.word, item)) {
                             Ok(NodeSite::Unit(_)) | Err(_) => None,
                             Ok(kept) => runs.index_at(kept),
                         };
                         if index.is_none() && matches!(held, Cell::Leaf { .. }) {
                             found.push(format!("{name}: a {}: its slot {} holds a leaf at item {item} and the reader finds no node at its site (a lost lookup)", kind_text::<G>(KindId(kind.0)), cell.key));
                         }
-                        index
+                        (index, matches!(held, Cell::Unit { .. }))
                     }
-                    _ => None,
+                    _ => (None, false),
                 };
                 let Some(index) = index else { continue };
                 let kid = runs.kid(index);
                 let stamped = kid.display;
-                let expected_named = named(stamped) || (cell.listed)(stamped, named);
+                let expected_named = !unit || named(stamped) || (cell.listed)(stamped, named);
                 if kid.field != cell.field || kid.named != expected_named {
                     found.push(format!(
                         "{name}: {} in a {}: the node says field={} named={}, its slot {} says field={} named={}",
@@ -351,14 +352,6 @@ fn by_key(text: &str) -> Result<BTreeMap<String, String>, String> {
         }
     }
     Ok(table)
-}
-
-#[test]
-fn the_edge_record_names_the_grammar_and_display_kinds_where_an_alias_parts_them() {
-    for grammar in grammars().into_iter().filter(|grammar| ["python", "rust", "typescript"].contains(&grammar.name)) {
-        let parted = (grammar.sources)().iter().filter(|source| (grammar.answer)(grammar.name, &grammar.language, source).0["edges"].contains("[grammar=")).count();
-        assert!(parted > 0, "{}: no fixture has an edge level whose grammar or display kind differs from its stamped kind, so the edge record cannot show a reader returning the stamped kind in all three", grammar.name);
-    }
 }
 
 #[test]

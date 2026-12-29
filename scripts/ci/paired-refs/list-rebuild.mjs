@@ -50,9 +50,9 @@ const SHAPES = {
   }
 };
 
-/** `shape`'s list rebuilt in `engine`: the process and arena memory the rebuilds added, and the last root's render. `release` releases that root. */
-export async function rebuiltList(engine, shape) {
-  const { items, steps, source, names, namesOf, rebuild } = SHAPES[shape];
+/** `shape`'s list rebuilt in `engine`: the process and arena memory the rebuilds added, and the last root's render. `release` releases that root. `size` takes the place of the shape's `items` and `steps`, for a test. */
+export async function rebuiltList(engine, shape, size = {}) {
+  const { items, steps, source, names, namesOf, rebuild } = { ...SHAPES[shape], ...size };
   const expected = Array.from({ length: items }, (_, i) => names(i));
   const next = sequence(1);
   let root = engine.parse(Array.from({ length: items }, (_, i) => source(i)).join(''));

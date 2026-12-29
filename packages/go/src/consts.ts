@@ -13,6 +13,7 @@ export const INNER_SITES: ReadonlySet<string> = new Set<string>([
 	'literal_value',
 	'parameter_list',
 	'select_statement',
+	'source_file',
 	'special_argument_list',
 	'type_spec_list',
 	'var_spec_list'

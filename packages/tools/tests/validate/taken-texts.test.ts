@@ -5,10 +5,6 @@ import { calleeOf, GRAMMARS, isNode, refusals, slotsBeside, slotsOf, typedSlot, 
 
 const PLAIN = ['a', '1', '"a"', "'a'", 'a.b'];
 const ANY_TEXT = 'null as never as string';
-const UNROUTED: Readonly<Record<string, readonly string[]>> = {
-	go: ['fieldDeclarationNamed.tag', 'importDeclaration(text)', 'importDeclaration.names', 'importSpec(text)', 'importSpec.module', 'importSpecList(text)', 'importSpecList.importSpecs', 'importSpecs(text)', 'importSpecs.items'],
-	csharp: ['conditionalAccessExpression.content']
-};
 
 interface Place {
 	readonly call: Call;
@@ -98,6 +94,6 @@ describe.each([...GRAMMARS, 'regex'])('%s: a slot whose type takes any text', (g
 			const any = (candidates: Iterable<string>): boolean => [...candidates].some((text) => ways.some((way) => throws(() => way(text)) === undefined));
 			return any([...PLAIN, ...seen]) || any(texts) || any([...seen].flatMap(partsOf));
 		};
-		expect(taken.filter((place) => !builds(place)).map(({ call }) => call.what).sort()).toEqual(UNROUTED[grammar] ?? []);
+		expect(taken.filter((place) => !builds(place)).map(({ call }) => call.what)).toEqual([]);
 	});
 });

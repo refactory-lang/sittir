@@ -77,12 +77,12 @@ describe('what text builds in the slots of a fold', () => {
 	it("reads a copy's slot at the depth the shared kind reads it: the list node, where the kind may hold another node there", async () => {
 		const { types } = await emitTypes(LISTS, PLAIN_LIST, "edits: { _content: { '0': arm.default } }");
 		expect(types).toMatch(/interface Signature \{.*?readonly held: \(\) => Items \| Led \| /);
-		expect(types).toMatch(/interface Narrow \{ readonly \$type: TSKindId\.Narrow; readonly _signature: \{ readonly \$type: TSKindId\.Signature; readonly held: \(\) => Items \| /);
+		expect(types).toMatch(/interface Narrow \{ readonly \$type: TSKindId\.Narrow; readonly _signature: \{ readonly \$type: TSKindId\.Signature; [^}]*readonly held: \(\) => Items \| /);
 	});
 
 	it("names the copy's wrapper in the loose hint of the slot that holds the copy, in the form the copy holds it", async () => {
 		const { types } = await emitTypes(LISTS, PLAIN_LIST, "edits: { _content: { '0': arm.default } }");
-		expect(types).toMatch(/interface Narrow \{.*?readonly __looseHints__\?: \{ readonly signature: \{ readonly \$type: TSKindId\.Signature; [^}]*\} \| \{ readonly \$type: TSKindId\.Held; readonly items: \(\) => Items \| undefined;? \}/);
+		expect(types).toMatch(/interface Narrow \{.*?readonly __looseHints__\?: \{ readonly signature: \{ readonly \$type: TSKindId\.Signature; [^}]*\} \| \{ readonly \$type: TSKindId\.Held; [^}]*readonly items: \(\) => Items \| undefined;? \}/);
 	});
 
 	it('is not written for a grammar without folds', async () => {
@@ -122,6 +122,6 @@ describe('what a copy that leaves a slot out reads there', () => {
 			'count: () => /[0-9]+/'
 		].join(', ');
 		const { types } = await emitTypes(rules, "bare: { 'param:': ($) => edit(copy('param'), { 0: blank(), 1: blank() }) }");
-		expect(types).toContain('readonly _param: { readonly $type: TSKindId.Param; readonly names: () => readonly []; readonly mark: () => undefined; }');
+		expect(types).toContain('readonly _param: { readonly $type: TSKindId.Param; readonly __slotHints__?: Param["__slotHints__"]; readonly __draftSlots__?: Param["__draftSlots__"]; readonly names: () => readonly []; readonly mark: () => undefined; }');
 	});
 });

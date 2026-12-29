@@ -60,7 +60,7 @@ describe.each(['object', 'arena'] as const)('a parse that adopts its style, in %
 		expect(swappedRoot(engine)).toBe('\n\nuse y;\nuse x;');
 	});
 
-	it('writes an edit in a tree parsed before it, and a snapshot of that tree, in the adopted style', async () => {
+	it('leaves a tree parsed before it its own indentation where a statement is added, and writes a block made of its statements, and a snapshot of it, in the adopted style', async () => {
 		using engine = await openEngine(nodeStorage);
 		const earlier = engine.parse(PLAIN, { depth: Infinity });
 		engine.parse(TWO_SPACE, { adoptStyle: true });
@@ -68,7 +68,8 @@ describe.each(['object', 'arena'] as const)('a parse that adopts its style, in %
 		const body = fn.body();
 		const b = engine.build as any;
 		const call = b.expressionStatement(b.callExpression({ function: b.identifier('c'), arguments: b.arguments() }));
-		expect(fn.$with.body(body.$with.statements(...body.statements(), call)).$render()).toBe('fn g() {\n  x();\n  c();\n}');
+		expect(fn.$with.body(body.$with.statements(...body.statements(), call)).$render()).toBe('fn g() {\n    x();\n    c();\n}');
+		expect(fn.$with.body(b.block({ statements: [...body.statements(), call] })).$render()).toBe('fn g() {\n  x();\n  c();\n}');
 		expect(engine.render(earlier.$snapshot()).toString()).toBe('fn g() {\n  x();\n}\n');
 	});
 

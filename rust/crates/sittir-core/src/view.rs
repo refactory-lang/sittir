@@ -356,7 +356,9 @@ pub struct ListView<'a, L: SlotItems> {
     pub template: &'a str,
     /// The spacing before the separator token.
     pub before: SeparatorSpacing,
-    /// The separator token itself; empty for an unseparated repeat.
+    /// The separator token itself; empty for an unseparated repeat. It is
+    /// written as layout (`RenderSink::layout_text_bytes`): a separator that
+    /// is a line break takes the render's newline.
     pub token: &'a str,
     /// The spacing after the separator token.
     pub after: SeparatorSpacing,
@@ -459,15 +461,15 @@ impl<L: SlotItems> Render for ListView<'_, L> {
             w.flank_at(head);
         }
         if self.leading != Leading::No {
-            w.text(self.token)?;
+            w.layout_text(self.token)?;
             self.after.write(w);
         }
         let no_gap = self.admits_no_gap();
         for (i, item) in (0..self.items.count()).filter_map(|i| Some((i, self.items.item(i)?))) {
             if i > 0 {
-                let blank = if self.leading == Leading::OpensItems { None } else { w.take_blank_seam() };
+                let blank = w.blank_after_item(self.token, self.leading == Leading::OpensItems);
                 self.before.write(w);
-                w.text(self.token)?;
+                w.layout_text(self.token)?;
                 if followed {
                     w.list_gap(ListPlace::AfterSeparator, self.after.site);
                 }
@@ -492,7 +494,7 @@ impl<L: SlotItems> Render for ListView<'_, L> {
         match self.trailing {
             Trailing::Always => {
                 self.before.write(w);
-                w.text(self.token)?;
+                w.layout_text(self.token)?;
             }
             Trailing::IfBroken => w.trailing_if_broken(self.token, self.tail)?,
             Trailing::No => {}
