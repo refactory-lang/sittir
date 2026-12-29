@@ -6,6 +6,20 @@ export type PortableKind<Path extends string = string> = { readonly $path: Path 
 /** A portable namespace: a prefix of vocabulary paths that is no path itself; it names the kinds beneath it, with no `$path` of its own. */
 export type PortableNamespace<Path extends string = string> = { readonly $namespace: Path };
 
+type SegmentsMayMeet<A extends string, B extends string> = [A & B] extends [never]
+	? false
+	: A extends `${infer HeadA}.${infer RestA}`
+		? B extends `${infer HeadB}.${infer RestB}`
+			? string extends HeadA | HeadB
+				? true
+				: [HeadA & HeadB] extends [never]
+					? false
+					: SegmentsMayMeet<RestA, RestB>
+			: true
+		: true;
+
+type PathsMayMeet<A extends string, B extends string> = A extends unknown ? (B extends unknown ? SegmentsMayMeet<A, B> : never) : never;
+
 /**
  * Whether `value` reads as a vocabulary path or one under it, narrowing it to the grammar kinds read there, or to their texts.
  *
@@ -35,9 +49,9 @@ export type PortableGuard<
 		: T extends PortableKind<Path>
 			? T
 			: T extends PortableKind
-				? [Extract<Path, T['$path']>] extends [never]
-					? never
-					: T & PortableKind<Path>
+				? true extends PathsMayMeet<T['$path'], Path>
+					? T & PortableKind<Path>
+					: never
 				: T & { readonly $type: Ids };
 
 /**

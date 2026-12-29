@@ -1520,6 +1520,10 @@ The value the shared kind tree holds at a vocabulary namespace, a prefix of kind
 
 An alias path has the same node: it is no kind, and it names what its target holds in a language that holds the alias.
 
+### `packages/types/src/portable.ts::PathsMayMeet`
+
+Whether some `$path` of one union and some of another might be the same string, which is how a language guard on the portable surface decides to drop a structure from a true branch. TypeScript reduces two different literals to `never` when it intersects them, but not two template types that differ, such as `` `literal.${string}` `` and `` `expression.call.${string}` ``. `SegmentsMayMeet` therefore compares them segment by segment, and answers no only where two literal segments differ. A `${string}` segment can stand for several segments, so it ends the comparison with yes: a member is dropped only where it can't be one the guard holds for, and kept, intersected with the accepted paths, wherever it might.
+
 ### `packages/types/src/query-plan.ts::PortableDecimalParts`
 
 The parts of a decimal number: integer, fraction, exponent, marker and the exponent's sign.

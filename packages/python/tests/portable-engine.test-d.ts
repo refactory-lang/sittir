@@ -74,6 +74,19 @@ describe('the portable surface', async () => {
 		void test;
 	});
 
+	it('keeps in a true branch every member whose $path might be one the guard holds for', () => {
+		const test = (
+			union: { readonly $path: 'expression.call.construct' | 'literal.number.integer'; readonly callee: string },
+			open: { readonly $path: `expression.${string}.construct`; readonly callee: string },
+			apart: { readonly $path: 'expression.call'; readonly callee: string } | { readonly $path: `expression.unary.${string}` }
+		) => {
+			if (engine.is.expression.call(union)) expectTypeOf(union.callee).toEqualTypeOf<string>();
+			if (engine.is.expression.call(open)) expectTypeOf(open.callee).toEqualTypeOf<string>();
+			if (engine.is.expression.call(apart)) expectTypeOf(apart.callee).toEqualTypeOf<string>();
+		};
+		void test;
+	});
+
 	it("is the engine the language's own createEngine makes", async () => {
 		expectTypeOf(await python.createEngine({ api: 'portable' })).toEqualTypeOf<typeof engine>();
 		expectTypeOf(await python.createEngine({ api: 'strict' })).toEqualTypeOf<typeof strict>();
