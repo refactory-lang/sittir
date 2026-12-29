@@ -1,34 +1,45 @@
-// Run in a built workspace with Node 24, or import these functions.
-// These are today's query methods. No proposed recorder roles are used here.
+// @ts-check
+// Run from this directory in a built checkout with the native engines.
+// Importing the functions from recorder-check.mjs never creates an engine.
 import assert from 'node:assert/strict';
 
-export const named = name => node => node.name.eq(name);
+/** @typedef {import('../../../../packages/python/dist/index.js').Engine} Python */
+/** @typedef {import('../../../../packages/typescript/dist/index.js').Engine} TypeScript */
+/** @typedef {ReturnType<Python['parse']>} PyRoot */
+/** @typedef {ReturnType<TypeScript['parse']>} TsRoot */
+/** @typedef {import('../../../../packages/types/src/query.ts').TextRef} TextRef */
 
-// Reuse this callback only where the selected kinds expose a name slot.
-// See the audit for TypeScript's type_query_member_expression exception.
-export function qualifiedNamed(engine, root, name) {
+/** @param {string} name */
+export function named(name) {
+  /** @param {{ readonly name: TextRef }} node */
+  return node => node.name.eq(name);
+}
+
+// The following functions target Python. The recorder matrix deliberately
+// attempts the first three with other grammars to detect incompatible slots.
+/** @param {Python} py @param {PyRoot} root @param {string} name */
+export function qualifiedNamed(py, root, name) {
   return root.$query().$descendants
-    .ofType(engine.kinds.portable.identifier.qualified)
+    .ofType(py.kinds.portable.identifier.qualified)
     .where(named(name));
 }
 
-// In Python this selects attribute expressions, including ones outside calls.
-export function membersNamed(engine, root, name) {
+/** @param {Python} py @param {PyRoot} root @param {string} name */
+export function membersNamed(py, root, name) {
   return root.$query().$descendants
-    .ofType(engine.kinds.portable.expression.member)
+    .ofType(py.kinds.portable.expression.member)
     .where(m => m.property.eq(name));
 }
 
-// Exact callee text. In Python f(x) matches 'f', o.f(x) does not.
-export function exactCalls(engine, root, name) {
+/** @param {Python} py @param {PyRoot} root @param {string} name */
+export function exactCalls(py, root, name) {
   return root.$query().$descendants
-    .ofType(engine.kinds.portable.expression.call)
+    .ofType(py.kinds.portable.expression.call)
     .where(c => c.callee.eq(name));
 }
 
-// The following two examples depend on the Python slot layout.
-// A call's arguments slot can hold an ArgumentList or a generator.
-// Count entries INSIDE the ArgumentList. This deliberately skips generators.
+// Check the entries inside an ArgumentList. A generator has no such list.
+/** @param {Python} py @param {PyRoot} root @param {string} name */
 export function pythonCallsWithOneArgument(py, root, name) {
   return root.$query().$descendants
     .ofType(py.kinds.portable.expression.call)
@@ -36,26 +47,73 @@ export function pythonCallsWithOneArgument(py, root, name) {
       .and(c.arguments.some(list => list.arguments.count().eq(1))));
 }
 
+/** @param {Python} py @param {PyRoot} root @param {string} name @param {string} type */
 export function pythonDefinitions(py, root, name, type) {
   return root.$query().$descendants
     .ofType(py.kinds.FunctionDefinition)
     .where(f => f.parameters.some(p => p.name.eq(name).and(p.type.eq(type))));
 }
 
+/** @param {TypeScript} ts @param {TsRoot} root */
+export function typescriptQueries(ts, root) {
+  const nodes = root.$query().$descendants;
+  const P = ts.kinds.portable;
+  const imports = nodes.ofType(P.declaration.import.specifier);
+  const aliases = nodes.ofType(P.declaration.type.type_alias);
+  const namedC = named('C');
+  const local = imports.where(namedC);
+  const alias = aliases.where(namedC);
+  const renamed = imports.where(s => s.export.eq('B').and(s.name.eq('C')));
+  const boxes = nodes.ofType(P.type.expression.instantiation)
+    .where(t => t.type.eq('Box').and(t.typeArguments.count().eq(1)));
+  return { local, alias, renamed, boxes };
+}
+
+/** @param {Iterable<{ $render(): string }>} view */
+const texts = view => Array.from(view, n => n.$render());
+
 if (import.meta.main) {
   const { default: python } = await import('../../../../packages/python/dist/index.js');
-  const py = await python.createEngine();
-  const root = py.parse([
-    'from pkg.f import x',
-    'f(x)', 'o.f(x)', 'o.f()', 'o.f(x, y)', 'o["f"](x)', 'getFn()()',
-    'def yes(x: T): pass',
-    'def no(x: U, y: T): pass',
-    ''
-  ].join('\n'));
-  assert.equal([...qualifiedNamed(py, root, 'f')].length, 1);
-  assert.equal([...membersNamed(py, root, 'f')].length, 3);
-  assert.equal([...exactCalls(py, root, 'f')].length, 1);
-  assert.equal([...pythonCallsWithOneArgument(py, root, 'f')].length, 2);
-  assert.equal([...pythonDefinitions(py, root, 'x', 'T')].length, 1);
-  console.log('Python query examples passed');
+  const { default: typescript } = await import('../../../../packages/typescript/dist/index.js');
+  for (const nodeStorage of /** @type {const} */ (['arena', 'object'])) {
+    const py = await python.createEngine({ nodeStorage });
+    try {
+      const root = py.parse([
+        'from pkg.f import x',
+        'f(x)', 'o.f(x)', 'o.f()', 'o.f(x, y)', 'o["f"](x)', 'getFn()()',
+        'f(x for x in xs)',
+        'def yes(x: T): pass',
+        'def no(x: U, y: T): pass',
+        ''
+      ].join('\n'));
+      assert.deepEqual(texts(qualifiedNamed(py, root, 'f')), ['pkg.f']);
+      assert.deepEqual(texts(membersNamed(py, root, 'f')), ['o.f', 'o.f', 'o.f']);
+      assert.deepEqual(texts(exactCalls(py, root, 'f')), ['f(x)', 'f(x for x in xs)']);
+      assert.deepEqual(texts(pythonCallsWithOneArgument(py, root, 'f')), ['f(x)', 'o.f(x)']);
+      assert.deepEqual(texts(pythonDefinitions(py, root, 'x', 'T')), ['def yes(x: T): pass']);
+    } finally {
+      py.dispose();
+    }
+
+    const ts = await typescript.createEngine({ nodeStorage });
+    try {
+      const root = ts.parse([
+        'import { B as C, D, E as F } from "m";',
+        'namespace Example {',
+        'type C = Box<T>;',
+        'type D = Box<T, U>;',
+        'type E = ns.Box<T>;',
+        '}',
+        ''
+      ].join('\n'));
+      const { local, alias, renamed, boxes } = typescriptQueries(ts, root);
+      assert.deepEqual(texts(local), ['B as C']);
+      assert.deepEqual(texts(alias), ['type C = Box<T>;']);
+      assert.deepEqual(texts(renamed), ['B as C']);
+      assert.deepEqual(texts(boxes), ['Box<T>']);
+    } finally {
+      ts.dispose();
+    }
+    console.log(`${nodeStorage}: Python and TypeScript source assertions passed`);
+  }
 }
