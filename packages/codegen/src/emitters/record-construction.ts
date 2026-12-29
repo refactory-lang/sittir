@@ -30,7 +30,7 @@ export const RECORD_CONSTRUCTION_IMPORTS = [
 	'SELF'
 ] as const;
 
-export const RECORD_VIEW_TYPES = ['BuiltText', 'BuiltViews', 'ChunkWords', 'LeafSite', 'Link', 'RecordHandle', 'TreeHandle'] as const;
+export const RECORD_VIEW_TYPES = ['BuiltText', 'BuiltViews', 'LeafSite', 'Link', 'RecordHandle', 'TreeHandle'] as const;
 
 export function recordPlacesOf(
 	node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>,
@@ -166,13 +166,13 @@ export function recordRefusalLines(node: { readonly kind: string }): string[] {
 
 function leafMakerLines(name: string, typeExpr: string, trivia: TriviaPositions | undefined): string[] {
 	return [
-		`function ${name}(tree: TreeHandle, textRef: BuiltText, site: LeafSite | undefined, words: ChunkWords | undefined, releaseCount: number, link: Link | null): object {`,
+		`function ${name}(tree: TreeHandle, textRef: BuiltText, site: LeafSite | undefined, allocation: number | undefined, releaseCount: number, link: Link | null): object {`,
 		'  const node = {',
 		`    $type: ${typeExpr},`,
 		'    $tree: tree,',
 		'    $textRef: textRef,',
 		'    $site: site,',
-		'    $words: words,',
+		'    $allocation: allocation,',
 		'    $link: link,',
 		'    [RELEASE_COUNT]: releaseCount,',
 		'    $_layout: undefined,',

@@ -932,7 +932,7 @@ export { nodeEquals };
 export * from './runtime.ts';
 export {
 	opaqueTextOf,
-	positionWords,
+	positionAllocation,
 	recordDelimiter,
 	recordSeparator,
 	recordCount,

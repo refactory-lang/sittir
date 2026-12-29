@@ -5,6 +5,7 @@ import { decodeCell, wordOf } from '@sittir/common/engine';
 import { arenaRefOf } from '../../common/src/built-ref.ts';
 import { decodeListCell, decodeSideRows, headerGapKinds } from '../../common/src/record-cell.ts';
 import rust from '../src/index.ts';
+import { recordWordsOf } from '../../common/src/built-arena.ts';
 
 type Entry = 'newline' | { readonly text: string };
 interface Case {
@@ -28,10 +29,11 @@ describe("a built record's side written in JavaScript, as the shared fixture the
 		const record = rs.build.expressionStatement(rs.build.identifier('a'));
 		const { arena, at } = arenaRefOf(record)! as { arena: any; at: number };
 		const { format } = arena;
+		const reader: any = recordWordsOf(arena);
 		const newline = format.layout.gapKinds[NEWLINE_CODE];
 		const start = wordOf(at, format);
 		const own = entry.own ? arena.push([format.sideSeparatorKind, 7], 1) : 0;
-		if (entry.own) arena.words(at, 2)[start + 1] = own;
+		if (entry.own) reader.words(at, 2)[start + 1] = own;
 		for (const write of entry.writes) {
 			arena.writeSide(
 				at,
@@ -40,23 +42,23 @@ describe("a built record's side written in JavaScript, as the shared fixture the
 				record
 			);
 		}
-		const words = arena.words(at, 2);
+		const words = reader.words(at, 2);
 		const named = (kind: number): Entry => {
 			expect(kind).toBe(newline);
 			return 'newline';
 		};
 		for (const side of ['leading', 'trailing'] as const) expect(headerGapKinds(words[start], format, side).map(named)).toEqual(entry.expect.codes[side]);
-		const rows = decodeSideRows(arena, words[start + 1]);
+		const rows = decodeSideRows(reader, words[start + 1]);
 		for (const [side, row] of Object.entries(entry.expect.rows) as ['leading' | 'trailing' | 'inner', readonly Entry[] | null][]) {
 			const cell = rows?.[side];
 			const kept =
 				cell === undefined
 					? null
 					: (() => {
-							const { run, len } = decodeListCell(arena, cell);
-							const cells = len === 0 ? [] : arena.words(run, len);
+							const { run, len } = decodeListCell(reader, cell);
+							const cells = len === 0 ? [] : reader.words(run, len);
 							return Array.from({ length: len }, (_, n): Entry => {
-								const decoded = decodeCell(arena, cells[wordOf(run, format) + n]);
+								const decoded = decodeCell(reader, cells[wordOf(run, format) + n]);
 								if (decoded.form === 'unit') return named(decoded.kind);
 								if (decoded.form !== 'leaf') throw new Error(`a ${decoded.form} cell is no entry the fixture writes`);
 								return { text: arena.textOf(decoded.text) };

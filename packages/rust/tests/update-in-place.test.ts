@@ -8,6 +8,7 @@ import { decodeSideRows } from '../../common/src/record-cell.ts';
 import { snapshotOf } from '../../common/src/snapshot.ts';
 import { getActiveBackend } from '../src/backend.ts';
 import rust from '../src/index.ts';
+import { recordWordsOf, writtenChunksOf } from '../../common/src/built-arena.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Callback = (draft: any, build: any) => unknown;
@@ -24,7 +25,7 @@ const addressOf = (node: object): number => arenaRefOf(node)!.at!;
 const runOf = (node: any): number => {
 	const { arena, at } = arenaRefOf(node)!;
 	const [word] = arena.placesOf(node.$type).find((place): place is readonly [number, boolean, string] => typeof place[0] === 'number' && place[1] === true)!;
-	return arena.words(at!, word + 1)[wordOf(at!, format) + word]! >>> 2;
+	return recordWordsOf(arena).words(at!, word + 1)[wordOf(at!, format) + word]! >>> 2;
 };
 const censusOf = (node: object) => arenaOf(node).census();
 const EMPTY = { entries: 0, counts: 0, textRefs: 0, poolEntries: 0, holds: 0 };
@@ -437,9 +438,9 @@ const FAILURES: readonly (readonly [title: string, setup: (rs: any) => { readonl
 	]
 ];
 
-const wordsOf = (node: object): readonly number[][] => arenaOf(node).chunks().words.map((chunk) => Array.from(chunk));
+const wordsOf = (node: object): readonly number[][] => writtenChunksOf(arenaOf(node)).words.map((chunk) => Array.from(chunk));
 const wordsLeft = (node: object, before: readonly number[][]): readonly number[][] => {
-	const after = arenaOf(node).chunks().words;
+	const after = writtenChunksOf(arenaOf(node)).words;
 	return before.map((chunk, n) => Array.from(after[n]!.subarray(0, chunk.length)));
 };
 
@@ -704,11 +705,11 @@ describe.each(['built', 'parsed'] as const)('an $update in arena storage of what
 	});
 });
 
-const sideWordAt = (arena: any, at: number): number => arena.words(at, 2)[wordOf(at, format) + 1]!;
+const sideWordAt = (arena: any, at: number): number => recordWordsOf(arena).words(at, 2)[wordOf(at, format) + 1]!;
 const ELEMENTS_WORD = 2;
 const cellAt = (node: any, word: number): number => {
 	const { arena, at } = arenaRefOf(node)!;
-	return arena.words(at!, word + 1)[wordOf(at!, format) + word]! >>> 2;
+	return recordWordsOf(arena).words(at!, word + 1)[wordOf(at!, format) + word]! >>> 2;
 };
 const holding = (run: () => void): number => {
 	const holds = vi.spyOn(Arena.prototype, 'hold');
@@ -720,7 +721,7 @@ const holding = (run: () => void): number => {
 	}
 };
 const rowsAt = (arena: any, at: number): number[] => {
-	const rows = decodeSideRows(arena, sideWordAt(arena, at));
+	const rows = decodeSideRows(recordWordsOf(arena), sideWordAt(arena, at));
 	return rows === undefined ? [] : [rows.leading, rows.trailing, rows.inner, ...rows.sites.map(([, cell]) => cell)].flatMap((cell) => (cell === undefined || cell === 0 ? [] : [cell >>> 2]));
 };
 const commentsOf = (node: any, side: 'leading' | 'trailing' | 'inner' = 'leading'): number[] => node.$trivia[side]().flatMap((entry: unknown) => (typeof entry === 'object' ? [addressOf(entry as object)] : []));
