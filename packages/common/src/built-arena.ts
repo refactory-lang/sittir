@@ -2715,6 +2715,19 @@ export class Arena {
 			if (base === undefined || places === undefined || (span === undefined && frames.has(at))) return undefined;
 			if (span === undefined) plan.joined.push(at);
 			plan.sides.push([at, span, false]);
+			for (const cell of this.#sideEntries(at)) {
+				const held = decodeCell(this.#reader, cell);
+				if (held.form === 'child') {
+					const stood = this.#spanIn(this.#sideUnder(held.at));
+					const own = stood === undefined ? frames.get(held.at) : undefined;
+					if (this.#baseIn(held.at) !== undefined || (stood === undefined && own === undefined)) return undefined;
+					if (own !== undefined) plan.sides.push([held.at, own, true]);
+					else if (stood!.entry === base.entry) plan.records.push(held.at);
+				} else if (held.form === 'leaf' || held.form === 'text') {
+					const { entry, length } = this.textRefFields(held.text);
+					if (entry === base.entry && length !== undefined) plan.leaves.push(held.text);
+				}
+			}
 			const record = this.#reader.words(at, this.#widthOf(kind));
 			const from = wordOf(at, this.format);
 			for (const place of places) {
@@ -2744,6 +2757,13 @@ export class Arena {
 			}
 		}
 		return plan;
+	}
+
+	/** The cell of each entry the sides of the record at `at` hold: its own leading, trailing and inner ones and those at its sites. */
+	#sideEntries(at: number): number[] {
+		const side = this.#sideWordOf(at);
+		const rows = side === 0 ? undefined : decodeSideRows(this.#reader, side);
+		return rows === undefined ? [] : rowCells(rows).flatMap((cell) => Array.from(this.#rowCells(cell)));
 	}
 
 	/** The base slice the changed record at `at` keeps; `undefined` for any other. */
