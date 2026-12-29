@@ -58,7 +58,7 @@ import {
 import { LIST_ROW_TYPES, possiblyEmptyListTypes, bareNodesType, catalogRowOfId, kindIdsType, slotStoredIds, soleWrappedKindOf, optionsTypeOf, shadowedSlotTexts, isRequired, isMultiple, slotListType, finalSeatOf, referencedKinds, fieldTypeComponents, nodeType, typeNamed, namedMemberType, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminantType, needsNonEmptyHoist, spelledReadTypeExpression, kindEnumTextEntries, storedLeafTextEntries, type KindEnumTextEntry } from './shared.ts';
 import { placedIdsAt } from './place.ts';
 import { arrayFormAt, arrayKindAt, bareContentSlot, defaultArrayKind, directSlotOf, heldContentSlot, slotResolverKinds } from '../compiler/model/from.ts';
-import { fromBareInput, bareValueSlot, soleSlotFacts } from '../compiler/model/shared.ts';
+import { bareTextSlot, fromBareInput, bareValueSlot, lexedContentSlot, soleSlotFacts } from '../compiler/model/shared.ts';
 import { isAffixedLeaf, rankedTextChecks, slotTextKinds, stringConstructibleTexts } from '../compiler/model/bare-text.ts';
 import { slotLiteralValues, isSlotBearingCompound, isListStorage, classifyFromEmission } from '../compiler/model/shared.ts';
 import { chainReadsAsList } from '../compiler/model/held-lists.ts';
@@ -133,13 +133,15 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 	}
 	lines.item({ kind: 'typeAlias', name: 'LeafScalarMap', exported: true, type: objectType([...scalarEntries].map(([kind, type]) => ({ name: leafMapKey(kind), type }))) });
 
+	const openTextKinds = rankedTextChecks(nodeMap, kindEntries).flatMap(({ kind, pattern }) => (pattern === undefined || tokenTexts.has(kind) || (leafValueMap.get(kind)?.length ?? 0) > 0 ? [] : [kind]));
 	lines.item({
 		kind: 'typeAlias',
 		name: 'LeafStringMap',
 		exported: true,
 		type: objectType([
 			...[...tokenTexts].map(([kind, text]) => ({ name: leafMapKey(kind), type: literalType(text) })),
-			...[...leafValueMap].filter(([, values]) => values.length > 0).map(([kind, values]) => ({ name: leafMapKey(kind), type: stringUnionType(values) }))
+			...[...leafValueMap].filter(([, values]) => values.length > 0).map(([kind, values]) => ({ name: leafMapKey(kind), type: stringUnionType(values) })),
+			...openTextKinds.map((kind) => ({ name: leafMapKey(kind), type: predefinedType('string') }))
 		])
 	});
 
@@ -1711,7 +1713,7 @@ function namespaceSugarOf(
 	const heldConfig = genericType('LooseConfigFor', nsKey);
 	const looseConfig = facet === undefined ? heldConfig : intersectionType(heldConfig, typeIdentifier('Options'));
 	const widenedLooseConfig = widenSlotInputsType(looseConfig, node, nodeMap, kindEntries);
-	const bareShape = kindNumberShape(kind, node);
+	const bareShape = lexedContentSlot(node) === bareTextSlot(node) ? kindNumberShape(kind, node) : undefined;
 	const bareSlot = fromBareInput(node, nodeMap) === 'value' ? bareValueSlot(node, nodeMap) : undefined;
 	const directSlot = directSlotOf(node, nodeMap);
 	const bareEnvelope = bareSlot === undefined ? undefined : splicedEnvelopeTypeExpression(bareSlot, nodeMap, kindEntries);

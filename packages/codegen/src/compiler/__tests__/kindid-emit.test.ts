@@ -131,7 +131,12 @@ describe('KindId emission', () => {
 		const aliases = types.items.filter((item) => item.kind === 'typeAlias');
 		expect(aliases.slice(0, 3)).toEqual([
 			{ kind: 'typeAlias', name: 'LeafScalarMap', exported: true, type: { kind: 'objectType', members: [] } },
-			{ kind: 'typeAlias', name: 'LeafStringMap', exported: true, type: { kind: 'objectType', members: [] } },
+			{
+				kind: 'typeAlias',
+				name: 'LeafStringMap',
+				exported: true,
+				type: { kind: 'objectType', members: [{ name: { kind: 'computedPropertyName', key: { kind: 'qualifiedIdentifier', qualifier: 'TSKindId', name: 'Identifier' } }, type: { kind: 'predefinedType', name: 'string' } }] }
+			},
 			{
 				kind: 'typeAlias',
 				name: 'Identifier',
