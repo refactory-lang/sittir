@@ -206,12 +206,12 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 		};
 		const args = [never(given), ...(optioned ? [never(options() as Expression)] : [])];
 		return [
-			patternConstant(pattern),
+			...('constant' in pattern ? [] : [patternConstant(pattern)]),
 			declared(
 				item.name,
 				[['text', stringType], ...(optioned ? [['options', kinds.ObjectKeyword as never, true] as const] : [])],
 				anyType,
-				constant('groups', t.memberExpression({ object: call(dot(id(pattern.name), 'exec'), id('text')), operator: '?.', property: 'groups' }) as Expression),
+				constant('groups', t.memberExpression({ object: call(dot('constant' in pattern ? builder(pattern.constant) : id(pattern.name), 'exec'), id('text')), operator: '?.', property: 'groups' }) as Expression),
 				ret(ternary(binary(groups, '===', id('undefined')), id('undefined'), call(builder(item.builder), ...(args as never[]))))
 			)
 		];

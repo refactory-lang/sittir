@@ -195,10 +195,8 @@ function _lexed_integer_literal_binary(text: string): any {
 			} as never);
 }
 
-const _pattern_real_literal_point =
-	/^(?<integer>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))\.(?<fraction>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?:(?<marker>e|E)?(?<exponent_sign>-|\+)?(?<exponent>(?:[0-9][0-9_]*))?)?(?<suffix>f|F|d|D|m|M)?$/su;
 function _lexed_real_literal_point(text: string): any {
-	const groups = _pattern_real_literal_point.exec(text)?.groups;
+	const groups = F._leafRe_buildRealLiteralPoint.exec(text)?.groups;
 	return groups === undefined
 		? undefined
 		: F.buildRealLiteralPoint({
@@ -211,10 +209,8 @@ function _lexed_real_literal_point(text: string): any {
 			} as never);
 }
 
-const _pattern_real_literal_leading_point =
-	/^\.(?<fraction>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?:(?<marker>e|E)?(?<exponent_sign>-|\+)?(?<exponent>(?:[0-9][0-9_]*))?)?(?<suffix>f|F|d|D|m|M)?$/su;
 function _lexed_real_literal_leading_point(text: string): any {
-	const groups = _pattern_real_literal_leading_point.exec(text)?.groups;
+	const groups = F._leafRe_buildRealLiteralLeadingPoint.exec(text)?.groups;
 	return groups === undefined
 		? undefined
 		: F.buildRealLiteralLeadingPoint({

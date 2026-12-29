@@ -147,10 +147,8 @@ function _number(v: number | bigint, where: string): any {
 	return _refuse(v, where, 'a number the language can write');
 }
 
-const _pattern_float_literal_point =
-	/^(?<integer>(?:[0-9](?:_?[0-9])*))\.(?<fraction>(?:[0-9](?:_?[0-9])*))?(?:(?<marker>e|E)?(?<exponent_sign>-|\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))?)?$/su;
 function _lexed_float_literal_point(text: string, options?: object): any {
-	const groups = _pattern_float_literal_point.exec(text)?.groups;
+	const groups = F._leafRe_buildFloatLiteralPoint.exec(text)?.groups;
 	return groups === undefined
 		? undefined
 		: F.buildFloatLiteralPoint(
@@ -164,10 +162,8 @@ function _lexed_float_literal_point(text: string, options?: object): any {
 			);
 }
 
-const _pattern_float_literal_leading_point =
-	/^\.(?<fraction>(?:[0-9](?:_?[0-9])*))(?:(?<marker>e|E)?(?<exponent_sign>-|\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))?)?$/su;
 function _lexed_float_literal_leading_point(text: string, options?: object): any {
-	const groups = _pattern_float_literal_leading_point.exec(text)?.groups;
+	const groups = F._leafRe_buildFloatLiteralLeadingPoint.exec(text)?.groups;
 	return groups === undefined
 		? undefined
 		: F.buildFloatLiteralLeadingPoint(
@@ -188,10 +184,8 @@ function _lexed_float_literal_scientific(text: string, options?: object): any {
 			);
 }
 
-const _pattern_imaginary_literal_float_point =
-	/^(?<integer>(?:[0-9](?:_?[0-9])*))\.(?<fraction>(?:[0-9](?:_?[0-9])*))?(?:(?<marker>e|E)?(?<exponent_sign>-|\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))?)?i$/su;
 function _lexed_imaginary_literal_float_point(text: string, options?: object): any {
-	const groups = _pattern_imaginary_literal_float_point.exec(text)?.groups;
+	const groups = F._leafRe_buildImaginaryLiteralFloatPoint.exec(text)?.groups;
 	return groups === undefined
 		? undefined
 		: F.buildImaginaryLiteralFloatPoint(
@@ -205,10 +199,8 @@ function _lexed_imaginary_literal_float_point(text: string, options?: object): a
 			);
 }
 
-const _pattern_imaginary_literal_float_leading_point =
-	/^\.(?<fraction>(?:[0-9](?:_?[0-9])*))(?:(?<marker>e|E)?(?<exponent_sign>-|\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))?)?i$/su;
 function _lexed_imaginary_literal_float_leading_point(text: string, options?: object): any {
-	const groups = _pattern_imaginary_literal_float_leading_point.exec(text)?.groups;
+	const groups = F._leafRe_buildImaginaryLiteralFloatLeadingPoint.exec(text)?.groups;
 	return groups === undefined
 		? undefined
 		: F.buildImaginaryLiteralFloatLeadingPoint(

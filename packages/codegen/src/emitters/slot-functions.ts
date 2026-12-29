@@ -14,7 +14,7 @@ import { onlyNodeKind } from '../compiler/model/wrapper-chain.ts';
 import { slotKindNames } from '../compiler/model/slot-kinds.ts';
 import { builtFromText, type BuiltFromText } from './built-from-text.ts';
 import { kindIdRef, kindRefOf } from './kind-discriminant.ts';
-import { numericLeafFacts } from './interior.ts';
+import { groupedTextGuard, numericLeafFacts } from './interior.ts';
 import { takenKeywordEntries, wordMakerOf, wordSiteOf } from './factories.ts';
 import { emptyArrayIsAbsent, fixedTextEntryOf, isWrapChildrenKind, kindEnumSpelledEntries, kindEnumTextEntries, scalarLeafKinds, shadowedTextIdPairs, slotStoredIds, storedIdsOf } from './shared.ts';
 import { placerAt } from './place.ts';
@@ -246,10 +246,11 @@ export class SlotFunctions {
 		const registered = new Set(registeredSlots(storageNodeOf(entry.node)).map((slot) => slot.propertyName));
 		const read = entry.interior.slots.map(({ name, propertyName, flag }) => ({ group: name, property: propertyName, flag: flag === true }));
 		const slots = read.filter(({ property }) => !registered.has(property));
+		const shared = groupedTextGuard(entry.node);
 		const input: LexedFunctionInput = {
 			kind: 'lexedFunction',
 			name: this.#name(`_lexed_${inFront(kind)}`),
-			pattern: { name: this.#name(`_pattern_${inFront(kind)}`), source: entry.interior.regex, flags: 'su' },
+			pattern: shared === undefined ? { name: this.#name(`_pattern_${inFront(kind)}`), source: entry.interior.regex, flags: 'su' } : { constant: shared.constName },
 			builder: entry.node.rawFactoryName!,
 			slots,
 			options: read.filter(({ property }) => registered.has(property)),
