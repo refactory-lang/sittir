@@ -70,6 +70,9 @@ export type LeafStringMap = {
 	[TSKindId.Slash]: '/';
 	[TSKindId.Quantifier]: '*' | '+' | '?';
 	[TSKindId.PredicateType]: '?' | '!';
+	[TSKindId.StringContentText]: string;
+	[TSKindId.Identifier]: string;
+	[TSKindId.ImmediateIdentifier]: string;
 };
 
 export const KIND_NAMES: ReadonlyMap<number, string> = new Map([

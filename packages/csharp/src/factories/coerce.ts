@@ -10337,7 +10337,12 @@ export function coerceToGlobalStatement(input: T.GlobalStatement.Loose): ReturnT
 }
 
 export function coerceToExternAliasDirective<const I extends T.ExternAliasDirective.Loose>(
-	input: RefusingInput<I, T.ExternAliasDirective.Loose>
+	input: RefusingInput<
+		I,
+		| T.ExternAliasDirective.Loose
+		| RefusedWordsAt<T.ExternAliasDirective, 'module'>
+		| ShadowedTextsAt<T.ExternAliasDirective, 'module'>
+	>
 ): ReturnType<typeof F.buildExternAliasDirective>;
 
 export function coerceToExternAliasDirective(
@@ -10458,7 +10463,12 @@ export function coerceToNamespaceDeclaration(
 }
 
 export function coerceToFileScopedNamespaceDeclaration<const I extends T.FileScopedNamespaceDeclaration.Loose>(
-	input: RefusingInput<I, T.FileScopedNamespaceDeclaration.Loose>
+	input: RefusingInput<
+		I,
+		| T.FileScopedNamespaceDeclaration.Loose
+		| RefusedWordsAt<T.FileScopedNamespaceDeclaration, 'name'>
+		| ShadowedTextsAt<T.FileScopedNamespaceDeclaration, 'name'>
+	>
 ): ReturnType<typeof F.buildFileScopedNamespaceDeclaration>;
 
 export function coerceToFileScopedNamespaceDeclaration(
@@ -10534,11 +10544,19 @@ export function coerceToStructDeclaration(
 export function coerceToEnumMemberDeclarationList(): T.EmptyEnumMemberDeclarationList;
 
 export function coerceToEnumMemberDeclarationList<const A extends T.EnumMemberDeclarationListElements.LooseArgs>(
-	...args: RefusingInput<A, T.EnumMemberDeclarationListElements.LooseArgs>
+	...args: RefusingInput<
+		A,
+		T.EnumMemberDeclarationListElements.LooseArgs | ShadowedTextsAt<T.EnumMemberDeclarationListElements, 'items'>
+	>
 ): ReturnType<typeof F.buildEnumMemberDeclarationList>;
 
 export function coerceToEnumMemberDeclarationList<const I extends T.EnumMemberDeclarationList.Loose | undefined>(
-	input: RefusingInput<I, T.EnumMemberDeclarationList.Loose>
+	input: RefusingInput<
+		I,
+		| T.EnumMemberDeclarationList.Loose
+		| RefusedWordsAt<T.EnumMemberDeclarationList, 'elements'>
+		| ShadowedTextsAt<T.EnumMemberDeclarationList, 'elements'>
+	>
 ): ReturnType<typeof F.buildEnumMemberDeclarationList>;
 
 export function coerceToEnumMemberDeclarationList(
@@ -10663,7 +10681,7 @@ export function coerceToPrimaryConstructorBaseType(
 }
 
 export function coerceToTypeParameterList<const A extends T.TypeParameterList.LooseArgs>(
-	...args: RefusingInput<A, T.TypeParameterList.LooseArgs>
+	...args: RefusingInput<A, T.TypeParameterList.LooseArgs | ShadowedTextsAt<T.TypeParameterList, 'typeParameters'>>
 ): ReturnType<typeof F.buildTypeParameterList>;
 
 export function coerceToTypeParameterList(
@@ -11049,7 +11067,7 @@ export function coerceToIndexerDeclaration(
 export function coerceToBracketedParameterList(): T.EmptyBracketedParameterList;
 
 export function coerceToBracketedParameterList<const A extends T.BracketedParameterList.LooseArgs>(
-	...args: RefusingInput<A, T.BracketedParameterList.LooseArgs>
+	...args: RefusingInput<A, T.BracketedParameterList.LooseArgs | ShadowedTextsAt<T.BracketedParameterList, 'elements'>>
 ): ReturnType<typeof F.buildBracketedParameterList>;
 
 export function coerceToBracketedParameterList(
@@ -11094,7 +11112,12 @@ export function coerceToPropertyDeclaration(
 }
 
 export function coerceToExplicitInterfaceSpecifier<const I extends T.ExplicitInterfaceSpecifier.Loose>(
-	input: RefusingInput<I, T.ExplicitInterfaceSpecifier.Loose>
+	input: RefusingInput<
+		I,
+		| T.ExplicitInterfaceSpecifier.Loose
+		| RefusedWordsAt<T.ExplicitInterfaceSpecifier, 'name'>
+		| ShadowedTextsAt<T.ExplicitInterfaceSpecifier, 'name'>
+	>
 ): ReturnType<typeof F.buildExplicitInterfaceSpecifier>;
 
 export function coerceToExplicitInterfaceSpecifier(
@@ -11115,7 +11138,7 @@ export function coerceToExplicitInterfaceSpecifier(
 export function coerceToParameterList(): T.EmptyParameterList;
 
 export function coerceToParameterList<const A extends T.ParameterList.LooseArgs>(
-	...args: RefusingInput<A, T.ParameterList.LooseArgs>
+	...args: RefusingInput<A, T.ParameterList.LooseArgs | ShadowedTextsAt<T.ParameterList, 'elements'>>
 ): ReturnType<typeof F.buildParameterList>;
 
 export function coerceToParameterList(...input: T.ParameterList.LooseArgs): ReturnType<typeof F.buildParameterList> {
@@ -11214,7 +11237,7 @@ export function coerceToArgumentList(...input: T.ArgumentList.LooseArgs): Return
 }
 
 export function coerceToTuplePattern<const A extends T.TuplePattern.LooseArgs>(
-	...args: RefusingInput<A, T.TuplePattern.LooseArgs>
+	...args: RefusingInput<A, T.TuplePattern.LooseArgs | ShadowedTextsAt<T.TuplePattern, 'elements'>>
 ): ReturnType<typeof F.buildTuplePattern>;
 
 export function coerceToTuplePattern(...input: T.TuplePattern.LooseArgs): ReturnType<typeof F.buildTuplePattern> {
@@ -11509,7 +11532,10 @@ export function coerceToArrayRankSpecifier(
 }
 
 export function coerceToNullableType<const I extends T.NullableType.Loose>(
-	input: RefusingInput<I, T.NullableType.Loose>
+	input: RefusingInput<
+		I,
+		T.NullableType.Loose | RefusedWordsAt<T.NullableType, 'type'> | ShadowedTextsAt<T.NullableType, 'type'>
+	>
 ): ReturnType<typeof F.buildNullableType>;
 
 export function coerceToNullableType(input: T.NullableType.Loose): ReturnType<typeof F.buildNullableType> {
@@ -11525,7 +11551,10 @@ export function coerceToNullableType(input: T.NullableType.Loose): ReturnType<ty
 }
 
 export function coerceToPointerType<const I extends T.PointerType.Loose>(
-	input: RefusingInput<I, T.PointerType.Loose>
+	input: RefusingInput<
+		I,
+		T.PointerType.Loose | RefusedWordsAt<T.PointerType, 'type'> | ShadowedTextsAt<T.PointerType, 'type'>
+	>
 ): ReturnType<typeof F.buildPointerType>;
 
 export function coerceToPointerType(input: T.PointerType.Loose): ReturnType<typeof F.buildPointerType> {
@@ -11561,7 +11590,12 @@ export function coerceToFunctionPointerType(
 }
 
 export function coerceToCallingConvention<const I extends T.CallingConvention.Loose>(
-	input: RefusingInput<I, T.CallingConvention.Loose>
+	input: RefusingInput<
+		I,
+		| T.CallingConvention.Loose
+		| RefusedWordsAt<T.CallingConvention, 'convention'>
+		| ShadowedTextsAt<T.CallingConvention, 'convention'>
+	>
 ): ReturnType<typeof F.buildCallingConvention>;
 
 export function coerceToCallingConvention(
@@ -11617,7 +11651,10 @@ export function coerceToRefType(input: T.RefType.Loose): ReturnType<typeof F.bui
 }
 
 export function coerceToScopedType<const I extends T.ScopedType.Loose>(
-	input: RefusingInput<I, T.ScopedType.Loose>
+	input: RefusingInput<
+		I,
+		T.ScopedType.Loose | RefusedWordsAt<T.ScopedType, 'type'> | ShadowedTextsAt<T.ScopedType, 'type'>
+	>
 ): ReturnType<typeof F.buildScopedType>;
 
 export function coerceToScopedType(input: T.ScopedType.Loose): ReturnType<typeof F.buildScopedType> {
@@ -12205,7 +12242,12 @@ export function coerceToParenthesizedPattern(
 }
 
 export function coerceToVarPattern<const I extends T.VarPattern.Loose>(
-	input: RefusingInput<I, T.VarPattern.Loose>
+	input: RefusingInput<
+		I,
+		| T.VarPattern.Loose
+		| RefusedWordsAt<T.VarPattern, 'variableDesignation'>
+		| ShadowedTextsAt<T.VarPattern, 'variableDesignation'>
+	>
 ): ReturnType<typeof F.buildVarPattern>;
 
 export function coerceToVarPattern(input: T.VarPattern.Loose): ReturnType<typeof F.buildVarPattern> {
@@ -12463,7 +12505,12 @@ export function coerceToDeclarationPattern(
 }
 
 export function coerceToVariableDesignation<const I extends T.VariableDesignation.Loose>(
-	input: RefusingInput<I, T.VariableDesignation.Loose>
+	input: RefusingInput<
+		I,
+		| T.VariableDesignation.Loose
+		| RefusedWordsAt<T.VariableDesignation, 'content'>
+		| ShadowedTextsAt<T.VariableDesignation, 'content'>
+	>
 ): ReturnType<typeof F.buildVariableDesignation>;
 
 export function coerceToVariableDesignation(
@@ -12484,7 +12531,10 @@ export function coerceToVariableDesignation(
 export function coerceToParenthesizedVariableDesignation(): T.EmptyParenthesizedVariableDesignation;
 
 export function coerceToParenthesizedVariableDesignation<const A extends T.ParenthesizedVariableDesignation.LooseArgs>(
-	...args: RefusingInput<A, T.ParenthesizedVariableDesignation.LooseArgs>
+	...args: RefusingInput<
+		A,
+		T.ParenthesizedVariableDesignation.LooseArgs | ShadowedTextsAt<T.ParenthesizedVariableDesignation, 'elements'>
+	>
 ): ReturnType<typeof F.buildParenthesizedVariableDesignation>;
 
 export function coerceToParenthesizedVariableDesignation(
@@ -12625,7 +12675,12 @@ export function coerceToJoinClause(input: T.JoinClause.Loose): ReturnType<typeof
 }
 
 export function coerceToJoinIntoClause<const I extends T.JoinIntoClause.Loose>(
-	input: RefusingInput<I, T.JoinIntoClause.Loose>
+	input: RefusingInput<
+		I,
+		| T.JoinIntoClause.Loose
+		| RefusedWordsAt<T.JoinIntoClause, 'identifier'>
+		| ShadowedTextsAt<T.JoinIntoClause, 'identifier'>
+	>
 ): ReturnType<typeof F.buildJoinIntoClause>;
 
 export function coerceToJoinIntoClause(input: T.JoinIntoClause.Loose): ReturnType<typeof F.buildJoinIntoClause> {
@@ -13068,7 +13123,12 @@ export function coerceToMemberAccessExpression(
 }
 
 export function coerceToMemberBindingExpression<const I extends T.MemberBindingExpression.Loose>(
-	input: RefusingInput<I, T.MemberBindingExpression.Loose>
+	input: RefusingInput<
+		I,
+		| T.MemberBindingExpression.Loose
+		| RefusedWordsAt<T.MemberBindingExpression, 'name'>
+		| ShadowedTextsAt<T.MemberBindingExpression, 'name'>
+	>
 ): ReturnType<typeof F.buildMemberBindingExpression>;
 
 export function coerceToMemberBindingExpression(
@@ -13130,7 +13190,12 @@ export function coerceToParenthesizedExpression(
 }
 
 export function coerceToParenthesizedLvalueExpression<const I extends T.ParenthesizedLvalueExpression.Loose>(
-	input: RefusingInput<I, T.ParenthesizedLvalueExpression.Loose>
+	input: RefusingInput<
+		I,
+		| T.ParenthesizedLvalueExpression.Loose
+		| RefusedWordsAt<T.ParenthesizedLvalueExpression, 'lvalueExpression'>
+		| ShadowedTextsAt<T.ParenthesizedLvalueExpression, 'lvalueExpression'>
+	>
 ): ReturnType<typeof F.buildParenthesizedLvalueExpression>;
 
 export function coerceToParenthesizedLvalueExpression(
@@ -14117,7 +14182,12 @@ export function coerceToPreprocIfInEnumMemberDeclaration(
 export function coerceToPreprocElseInEnumMemberDeclaration<
 	const I extends T.PreprocElseInEnumMemberDeclaration.Loose | undefined
 >(
-	input: RefusingInput<I, T.PreprocElseInEnumMemberDeclaration.Loose>
+	input: RefusingInput<
+		I,
+		| T.PreprocElseInEnumMemberDeclaration.Loose
+		| RefusedWordsAt<T.PreprocElseInEnumMemberDeclaration, 'enumMemberDeclaration'>
+		| ShadowedTextsAt<T.PreprocElseInEnumMemberDeclaration, 'enumMemberDeclaration'>
+	>
 ): ReturnType<typeof F.buildPreprocElseInEnumMemberDeclaration>;
 
 export function coerceToPreprocElseInEnumMemberDeclaration(
@@ -14247,7 +14317,12 @@ export function coerceToPreprocArg(input: T.PreprocArg.Loose): ReturnType<typeof
 }
 
 export function coerceToPreprocParenthesizedExpression<const I extends T.PreprocParenthesizedExpression.Loose>(
-	input: RefusingInput<I, T.PreprocParenthesizedExpression.Loose>
+	input: RefusingInput<
+		I,
+		| T.PreprocParenthesizedExpression.Loose
+		| RefusedWordsAt<T.PreprocParenthesizedExpression, 'preprocExpression'>
+		| ShadowedTextsAt<T.PreprocParenthesizedExpression, 'preprocExpression'>
+	>
 ): ReturnType<typeof F.buildPreprocParenthesizedExpression>;
 
 export function coerceToPreprocParenthesizedExpression(
@@ -14267,7 +14342,12 @@ export function coerceToPreprocParenthesizedExpression(
 }
 
 export function coerceToUnaryExpression<const I extends T.UnaryExpression.Loose>(
-	input: RefusingInput<I, T.UnaryExpression.Loose>
+	input: RefusingInput<
+		I,
+		| T.UnaryExpression.Loose
+		| RefusedWordsAt<T.UnaryExpression, 'argument'>
+		| ShadowedTextsAt<T.UnaryExpression, 'argument'>
+	>
 ): ReturnType<typeof F.buildUnaryExpression>;
 
 export function coerceToUnaryExpression(input: T.UnaryExpression.Loose): ReturnType<typeof F.buildUnaryExpression> {
@@ -14523,7 +14603,10 @@ export function coerceToCommentArm2(input: T.CommentArm2.Loose): ReturnType<type
 export function coerceToEnumMemberDeclarationListElements<
 	const A extends T.EnumMemberDeclarationListElements.LooseArgs
 >(
-	...args: RefusingInput<A, T.EnumMemberDeclarationListElements.LooseArgs>
+	...args: RefusingInput<
+		A,
+		T.EnumMemberDeclarationListElements.LooseArgs | ShadowedTextsAt<T.EnumMemberDeclarationListElements, 'items'>
+	>
 ): ReturnType<typeof F.buildEnumMemberDeclarationListElements>;
 
 export function coerceToEnumMemberDeclarationListElements(
@@ -15020,7 +15103,7 @@ export function coerceToPropertyDeclarationArm(
 }
 
 export function coerceToCallingConventionArm<const A extends T.CallingConventionArm.LooseArgs>(
-	...args: RefusingInput<A, T.CallingConventionArm.LooseArgs>
+	...args: RefusingInput<A, T.CallingConventionArm.LooseArgs | ShadowedTextsAt<T.CallingConventionArm, 'elements'>>
 ): ReturnType<typeof F.buildCallingConventionArm>;
 
 export function coerceToCallingConventionArm(
@@ -15230,7 +15313,12 @@ export function coerceToUsingDirectiveAlias(
 }
 
 export function coerceToUsingDirectiveNamespace<const I extends T.UsingDirectiveNamespace.Loose>(
-	input: RefusingInput<I, T.UsingDirectiveNamespace.Loose>
+	input: RefusingInput<
+		I,
+		| T.UsingDirectiveNamespace.Loose
+		| RefusedWordsAt<T.UsingDirectiveNamespace, 'path'>
+		| ShadowedTextsAt<T.UsingDirectiveNamespace, 'path'>
+	>
 ): ReturnType<typeof F.buildUsingDirectiveNamespace>;
 
 export function coerceToUsingDirectiveNamespace(
@@ -15426,23 +15514,20 @@ export function coerceToIntegerLiteralHex<const I extends T.IntegerLiteralHex.Lo
 export function coerceToIntegerLiteralHex(
 	input: T.IntegerLiteralHex.Loose
 ): ReturnType<typeof F.buildIntegerLiteralHex> {
-	if (!_isLooseConfig<T.IntegerLiteralHex.LooseConfig | string | NumberBeside<TSKindId> | bigint>(input)) {
+	if (!_isLooseConfig<T.IntegerLiteralHex.LooseConfig>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.IntegerLiteralHex, input);
 		return input as unknown as ReturnType<typeof F.buildIntegerLiteralHex>;
 	}
-	const _cfg = (
-		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint' ? { content: input } : input
-	) as T.IntegerLiteralHex.LooseConfig;
-	currentHandle()?.admit?.(TSKindId.IntegerLiteralHex, [_cfg], undefined, true);
+	currentHandle()?.admit?.(TSKindId.IntegerLiteralHex, [input], undefined, true);
 	return F.buildIntegerLiteralHex({
-		radixPrefix: _resolve59(_cfg.radixPrefix, 'IntegerLiteralHex.radixPrefix') as Admit<
+		radixPrefix: _resolve59(input.radixPrefix, 'IntegerLiteralHex.radixPrefix') as Admit<
 			NonNullable<T.IntegerLiteralHex['_radix_prefix']>
 		>,
 		content:
-			typeof _cfg.content === 'number' || typeof _cfg.content === 'bigint'
-				? numberText(16, '', _cfg.content)
-				: _resolve59(_cfg.content, 'IntegerLiteralHex.content'),
-		suffix: _resolve59(_cfg.suffix, 'IntegerLiteralHex.suffix') as Admit<NonNullable<T.IntegerLiteralHex['_suffix']>>
+			typeof input.content === 'number' || typeof input.content === 'bigint'
+				? numberText(16, '', input.content)
+				: _resolve59(input.content, 'IntegerLiteralHex.content'),
+		suffix: _resolve59(input.suffix, 'IntegerLiteralHex.suffix') as Admit<NonNullable<T.IntegerLiteralHex['_suffix']>>
 	});
 }
 
@@ -15461,23 +15546,20 @@ export function coerceToIntegerLiteralBinary<const I extends T.IntegerLiteralBin
 export function coerceToIntegerLiteralBinary(
 	input: T.IntegerLiteralBinary.Loose
 ): ReturnType<typeof F.buildIntegerLiteralBinary> {
-	if (!_isLooseConfig<T.IntegerLiteralBinary.LooseConfig | string | NumberBeside<TSKindId> | bigint>(input)) {
+	if (!_isLooseConfig<T.IntegerLiteralBinary.LooseConfig>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.IntegerLiteralBinary, input);
 		return input as unknown as ReturnType<typeof F.buildIntegerLiteralBinary>;
 	}
-	const _cfg = (
-		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint' ? { content: input } : input
-	) as T.IntegerLiteralBinary.LooseConfig;
-	currentHandle()?.admit?.(TSKindId.IntegerLiteralBinary, [_cfg], undefined, true);
+	currentHandle()?.admit?.(TSKindId.IntegerLiteralBinary, [input], undefined, true);
 	return F.buildIntegerLiteralBinary({
-		radixPrefix: _resolve59(_cfg.radixPrefix, 'IntegerLiteralBinary.radixPrefix') as Admit<
+		radixPrefix: _resolve59(input.radixPrefix, 'IntegerLiteralBinary.radixPrefix') as Admit<
 			NonNullable<T.IntegerLiteralBinary['_radix_prefix']>
 		>,
 		content:
-			typeof _cfg.content === 'number' || typeof _cfg.content === 'bigint'
-				? numberText(2, '', _cfg.content)
-				: _resolve59(_cfg.content, 'IntegerLiteralBinary.content'),
-		suffix: _resolve59(_cfg.suffix, 'IntegerLiteralBinary.suffix') as Admit<
+			typeof input.content === 'number' || typeof input.content === 'bigint'
+				? numberText(2, '', input.content)
+				: _resolve59(input.content, 'IntegerLiteralBinary.content'),
+		suffix: _resolve59(input.suffix, 'IntegerLiteralBinary.suffix') as Admit<
 			NonNullable<T.IntegerLiteralBinary['_suffix']>
 		>
 	});
@@ -15641,20 +15723,17 @@ export function coerceToRealLiteralSuffixed<const I extends T.RealLiteralSuffixe
 export function coerceToRealLiteralSuffixed(
 	input: T.RealLiteralSuffixed.Loose
 ): ReturnType<typeof F.buildRealLiteralSuffixed> {
-	if (!_isLooseConfig<T.RealLiteralSuffixed.LooseConfig | string | NumberBeside<TSKindId> | bigint>(input)) {
+	if (!_isLooseConfig<T.RealLiteralSuffixed.LooseConfig>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.RealLiteralSuffixed, input);
 		return input as unknown as ReturnType<typeof F.buildRealLiteralSuffixed>;
 	}
-	const _cfg = (
-		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint' ? { content: input } : input
-	) as T.RealLiteralSuffixed.LooseConfig;
-	currentHandle()?.admit?.(TSKindId.RealLiteralSuffixed, [_cfg], undefined, true);
+	currentHandle()?.admit?.(TSKindId.RealLiteralSuffixed, [input], undefined, true);
 	return F.buildRealLiteralSuffixed({
 		content:
-			typeof _cfg.content === 'number' || typeof _cfg.content === 'bigint'
-				? numberText(10, '', _cfg.content)
-				: _resolve59(_cfg.content, 'RealLiteralSuffixed.content'),
-		suffix: _resolve59(_cfg.suffix, 'RealLiteralSuffixed.suffix') as Admit<
+			typeof input.content === 'number' || typeof input.content === 'bigint'
+				? numberText(10, '', input.content)
+				: _resolve59(input.content, 'RealLiteralSuffixed.content'),
+		suffix: _resolve59(input.suffix, 'RealLiteralSuffixed.suffix') as Admit<
 			NonNullable<T.RealLiteralSuffixed['_suffix']>
 		>
 	});
@@ -15855,7 +15934,7 @@ export function coerceToPrefixUnaryExpressionReference(
 }
 
 export function coerceToAttributeListPlain<const A extends T.AttributeListPlain.LooseArgs>(
-	...args: RefusingInput<A, T.AttributeListPlain.LooseArgs>
+	...args: RefusingInput<A, T.AttributeListPlain.LooseArgs | ShadowedTextsAt<T.AttributeListPlain, 'attributes'>>
 ): ReturnType<typeof F.buildAttributeListPlain>;
 
 export function coerceToAttributeListPlain(
@@ -16537,7 +16616,12 @@ export function coerceToSwitchSectionDefault(
 }
 
 export function coerceToGotoStatementLabel<const I extends T.GotoStatementLabel.Loose>(
-	input: RefusingInput<I, T.GotoStatementLabel.Loose>
+	input: RefusingInput<
+		I,
+		| T.GotoStatementLabel.Loose
+		| RefusedWordsAt<T.GotoStatementLabel, 'label'>
+		| ShadowedTextsAt<T.GotoStatementLabel, 'label'>
+	>
 ): ReturnType<typeof F.buildGotoStatementLabel>;
 
 export function coerceToGotoStatementLabel(
