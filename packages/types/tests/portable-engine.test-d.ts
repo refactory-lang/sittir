@@ -1,4 +1,5 @@
-import type { WithFeatures } from '../src/index.ts';
+import type { FeatureContract, WithFeatures } from '../src/index.ts';
+import type * as V from '../src/vocabulary/index.ts';
 
 declare const classes: WithFeatures<{ classes: true }>;
 declare const chaining: WithFeatures<{ 'optional-chaining': true }>;
@@ -86,4 +87,22 @@ export function aTextStaysOnlyWhereAGuardTakesOne(declared: string | { readonly 
 export function aLanguageWithoutTheContractDecidesNothing(imported: string | { readonly $path: 'clause.import' }) {
 	// only python reads a bare text as an import clause, and python has no optional chaining
 	return chaining.is.clause.import(imported) ? imported.$path : undefined;
+}
+
+export function aFailedGuardKeepsWhatItsTypeCannotNameExactly(clause: string | { readonly $path: 'clause.case.match' }, method: string | V.Declaration.Member.Method<FeatureContract<{ classes: true }>>) {
+	if (!classes.is.clause.case.label(clause)) {
+		// @ts-expect-error a `match` clause fails the guard, so it is still there
+		void clause.toUpperCase();
+	}
+	if (!classes.is.declaration.member.method.static(method)) {
+		// @ts-expect-error a method that is not static fails the guard, so it is still there
+		void method.toUpperCase();
+	}
+}
+
+export function aFailedGuardOfAKindPathRulesItOut(source: string) {
+	const [item] = classes.parse(source).statements ?? [];
+	if (classes.is.statement.return(item)) return undefined;
+	const gone: [Extract<typeof item, { readonly $path: 'statement.return' }>] extends [never] ? true : never = true;
+	return gone;
 }

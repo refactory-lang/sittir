@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import type { AnyUntypedNode, Language, PortableLanguageAPI } from '@sittir/types';
-import { readVocabularySource, VOCABULARY_DIR } from '@sittir/codegen/bindings';
+import { aliasTargets, portableKindOfPath, readVocabularySource, VOCABULARY_DIR } from '@sittir/codegen/bindings';
 import { loadCorpusEntries } from '../../src/validate/common.ts';
 import { plan } from '../../src/vocabulary/plan.ts';
 import csharp from '../../../csharp/src/index.ts';
@@ -22,15 +22,22 @@ function guardsUnder(tree: object, at: string): readonly (readonly [path: string
 
 const nodeOf = (value: unknown): value is AnyUntypedNode => typeof value === 'object' && value !== null && typeof (value as { $type?: unknown }).$type === 'number';
 
-async function compared(language: Language<PortableLanguageAPI>): Promise<{ readonly disagreements: readonly string[]; readonly nodes: number }> {
+const under = (path: string, at: string): boolean => path === at || path.startsWith(`${at}.`);
+
+async function compared(language: Language<PortableLanguageAPI>): Promise<{ readonly disagreements: readonly string[]; readonly escapes: readonly string[]; readonly nodes: number }> {
+	const { aliases } = plan(await readVocabularySource(VOCABULARY_DIR));
 	using strict = await createEngine(language, { api: 'strict' });
 	using engine = await createEngine(language, { api: 'portable' });
 	const guards = guardsUnder(engine.is as object, '');
 	const found = new Set<string>();
+	const escaped = new Set<string>();
+	const namedExactly = guards.filter(([path]) => [path, ...aliasTargets(path, aliases)].every((at) => under(portableKindOfPath(at), path)));
 	let nodes = 0;
 	const compare = (node: AnyUntypedNode): void => {
 		const structure = engine.project(node) as unknown;
 		if (typeof structure !== 'object' || structure === null || !('$path' in structure)) return;
+		const { $path } = structure as { readonly $path: string };
+		for (const [path, guard] of namedExactly) if (under($path, path) && !guard(structure)) escaped.add(`${path} refuses ${$path}`);
 		const answers = guards.map(([path, guard]) => [path, guard(node), guard(structure)] as const);
 		if (!answers.some(([, ofNode]) => ofNode)) return;
 		nodes++;
@@ -41,7 +48,7 @@ async function compared(language: Language<PortableLanguageAPI>): Promise<{ read
 		compare(root);
 		for (const node of root.$query().$descendants) if (nodeOf(node)) compare(node);
 	}
-	return { disagreements: [...found].sort(), nodes };
+	return { disagreements: [...found].sort(), escapes: [...escaped].sort(), nodes };
 }
 
 const LANGUAGES = [csharp, go, java, python, rust, typescript] as unknown as Language<PortableLanguageAPI>[];
@@ -70,9 +77,11 @@ describe('a guard answers the same for a node and for its structure', () => {
 	it.each(LANGUAGES)(
 		'$name',
 		async (language) => {
-			const { disagreements, nodes } = await compared(language);
+			const { disagreements, escapes, nodes } = await compared(language);
 			expect(nodes).toBeGreaterThan(500);
 			expect(disagreements).toEqual([]);
+			// A contract's types rule these structures out where the guard fails, so it has to hold for every one.
+			expect(escapes).toEqual([]);
 		},
 		300_000
 	);

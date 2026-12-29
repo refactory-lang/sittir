@@ -41,8 +41,8 @@ type Builder<G extends GrammarMap, P extends keyof Paths<G>> = [Lacking<G, P>] e
 type Build<G extends GrammarMap, P extends keyof Paths<G>> = [Paths<G>[P]] extends [{ readonly $missing: unknown }] ? Paths<G>[P] : Builder<G, P>;
 
 /**
- * Marks the members of a value's type that a guard of {@link FeatureContract} left as they were: a node, a text or a kind id.
- * It exists only in types, so that a guard that fails removes none of them. Nothing has a member of it to read.
+ * Marks a member of a value's type that a failed guard of {@link FeatureContract} does not remove: a node, a text, a kind id,
+ * or a structure under a path `$path` can't name exactly. It exists only in types. Nothing has a member of it to read.
  */
 export declare class Unnarrowed {
 	private readonly unnarrowed: true;
@@ -52,12 +52,14 @@ type TextArm<G extends GrammarMap, P> = P extends keyof TakesText ? (G extends {
 
 type KeptArms<V, Text> = Extract<V, { readonly $type: number } | number | Text> & Unnarrowed;
 
-type StructureArms<V, S> = Extract<V, { readonly $path: string }> & S & { readonly $path: string };
+type NamesOnly<P extends string, Tail extends string> = [Tail] extends [P | `${P}.${string}`] ? true : false;
+
+type StructureArms<V, S, Exact> = Extract<V, { readonly $path: string }> & S & { readonly $path: string } & (Exact extends true ? unknown : Unnarrowed);
 
 /** A guard of a path: whether a value reads as it, narrowing a structure to `S`. */
-export interface PathGuard<S, Text = never> {
+export interface PathGuard<S, Text = never, Exact extends boolean = true> {
 	<T extends { readonly $type: number } | number | string>(value: T): boolean;
-	<V extends { readonly $path: string } | { readonly $type: number } | number | string | null | undefined>(value: V): value is KeptArms<V, Text> | StructureArms<V, S>;
+	<V extends { readonly $path: string } | { readonly $type: number } | number | string | null | undefined>(value: V): value is KeptArms<V, Text> | StructureArms<V, S, Exact>;
 	(value: unknown): boolean;
 }
 
@@ -66,13 +68,13 @@ type Read<G extends GrammarMap, P extends keyof Paths<G>, U extends PropertyKey>
 export type PathAt<G extends GrammarMap, P extends keyof Paths<G>, M extends TreeMode, Tail extends string, U extends PropertyKey = never> = M extends 'build'
 	? Build<G, P>
 	: M extends 'is'
-		? PathGuard<Read<G, P, U> & { readonly $path: Tail }, TextArm<G, P>>
+		? PathGuard<Read<G, P, U> & { readonly $path: Tail }, TextArm<G, P>, NamesOnly<P & string, Tail>>
 		: { readonly $path: P };
 
 export type SpaceAt<G extends GrammarMap, P extends string, M extends TreeMode, Tail extends string> = M extends 'build'
 	? unknown
 	: M extends 'is'
-		? PathGuard<{ readonly $path: Tail }, TextArm<G, P>>
+		? PathGuard<{ readonly $path: Tail }, TextArm<G, P>, NamesOnly<P, Tail>>
 		: { readonly $namespace: P };
 
 export type AliasAt<P extends string, M extends TreeMode, At> = M extends 'build' ? unknown : M extends 'is' ? At : { readonly $namespace: P };

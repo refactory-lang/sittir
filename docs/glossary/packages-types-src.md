@@ -2860,6 +2860,10 @@ Per vocabulary path, the languages whose guard answers true for some bare text t
 
 `string` where a language with the contract's features takes a text at the path, and `never` otherwise: what a guard keeps of a value's text members.
 
+### `packages/types/src/vocabulary/contract.ts::NamesOnly`
+
+Whether every `$path` a guard's type claims lies under the guard's own path. A path with a modifier or refinement segment (`clause.case.label`) is claimed as its kind's whole set, since a `$path` may hold those segments in any order; a failed guard must then remove no structure, so the structure arms are marked too. A path `$path` does name exactly keeps the narrowing of both branches, which rests on its guard holding for every structure under it.
+
 ### `packages/types/src/vocabulary/contract.ts::Holding`
 
 The languages that have every flag of a contract: with `{}`, all of them.
@@ -2882,7 +2886,7 @@ What `build` holds at a path: the `$missing` marker where the contract lacks the
 
 ### `packages/types/src/vocabulary/contract.ts::Unnarrowed`
 
-The mark on the members `KeptArms` keeps: a class with a private member, so no plain type is assignable to a marked one. It is exported from the package so that a consumer's own declarations can name it; a mark that is not exported stops `declaration` emit of any value a guard has narrowed.
+The mark on the members a failed guard must not remove, `KeptArms` and the structures under a path `$path` can't name exactly: a class with a private member, so no plain type is assignable to a marked one. It is exported from the package so that a consumer's own declarations can name it; a mark that is not exported stops `declaration` emit of any value a guard has narrowed.
 
 ### `packages/types/src/vocabulary/contract.ts::KeptArms`
 
