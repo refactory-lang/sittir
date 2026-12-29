@@ -2505,7 +2505,15 @@ A node's slot by accessor: the native read when the tree registered one, else th
 
 ### `packages/common/src/record-view.ts::slotItems`
 
-The items a node's slot holds, read through its accessor: the accessor's value, called when it is a method, as an array (a single item wrapped, an absent one and any slot of an opaque token empty). The query facet's slot views read slots through it, and the portable reads of a slot whose accessor decides its value (`accessedValues`).
+The items a node's slot holds, read through its accessor: the accessor's value, called when it is a method, as an array (a single item wrapped, an absent one and any slot of an opaque token empty). It takes the slot as the tree stores it where a native reader does (`slotReader`), so a wrapper the getter reads through is one item. The portable reads of a slot whose accessor decides its value go through it (`accessedValues`).
+
+### `packages/common/src/record-view.ts::getterItems`
+
+The items a node's slot gives through its getter, as an array like `slotItems`: where the getter reads through a wrapper, the items inside it. The query facet's slot views read slots through it.
+
+### `packages/common/src/record-view.ts::itemsRead`
+
+A slot's value as an array, from its reader or its stored value: a single item wrapped, an absent one empty, and nothing for a slot of an opaque token.
 
 ### `packages/common/src/record-view.ts::recordCount`
 
