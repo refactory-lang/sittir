@@ -77,17 +77,27 @@ export type LastSegment = Check<Same<Read.Identifier.Qualified<Core>['name'], Bo
 
 type Method = V.Declaration.Member.Method<Core>;
 type Form<K extends string, T> = RefinedBy<Method, { readonly $path: K } & T>;
-type Ordinary = Form<'declaration.member.method.named', NameForm.Named<'f'>>;
+type TextKey = { readonly $path: 'literal.string'; readonly elements: readonly ['f'] };
+type NumberKey = { readonly $path: 'literal.number.integer'; readonly $value: 0 };
+type Ordinary = Form<'declaration.member.method', NameForm.Default<'f'>>;
 type Computed = Form<'declaration.member.method.computed', NameForm.Computed<'f'>>;
-type Literal = Form<'declaration.member.method.literal', NameForm.Literal<'f'>>;
+type Quoted = Form<'declaration.member.method.literal.string', NameForm.Literal.String<TextKey>>;
+type Numeric = Form<'declaration.member.method.literal.number', NameForm.Literal.Number<NumberKey>>;
+type BracketText = Form<'declaration.member.method.computed.literal', NameForm.Computed.Literal<TextKey>>;
+type BracketNumber = Form<'declaration.member.method.computed.literal', NameForm.Computed.Literal<NumberKey>>;
+export type FunctionPath = Check<Same<V.Declaration.Function<Core>['$path'], 'declaration.function'>>;
+export type NoFunctionFact = Check<'nameForm' extends keyof V.Declaration.Function<Core> ? false : true>;
+export type DefaultPath = Check<Same<Ordinary['$path'], 'declaration.member.method'>>;
 export type SameData = Check<Same<Ordinary['name'], Computed['name']>>;
-export type WrittenIdentifier = Check<SuppliesName<Ordinary>>;
+export type StaticNames = Check<Same<SuppliesName<Ordinary | Quoted | Numeric | BracketText | BracketNumber>, true>>;
+export type PreservedText = Check<Same<Quoted['name'] | BracketText['name'], TextKey>>;
+export type PreservedNumber = Check<Same<Numeric['name'] | BracketNumber['name'], NumberKey>>;
 export type MixedOwner = Check<Same<SuppliesName<Method>, false>>;
-export type NonIdentifiers = Check<
+export type NonParticipants = Check<
 	Same<
 		SuppliesName<
 			| Computed
-			| Literal
+			| NameForm.Literal<TextKey>
 			| Read.Expression.Member.Indexed<Core>
 			| Read.Expression.MemberReference.Constructor<Core>
 			| NameForm.Blank
@@ -125,3 +135,8 @@ export type MemberSource = Check<Resolves<Member, 'name'>>;
 export type MisspelledSource = Check<Resolves<{ property: string; name: BoundTo<'proprety'> }, 'name'>>;
 // @ts-expect-error no physical child was consumed
 export type LocalCycle = Check<Resolves<{ name: BoundTo<'alias'>; alias: BoundTo<'name'> }, 'name'>>;
+
+// @ts-expect-error a number key cannot be backed by a string literal
+export type WrongKeyKind = NameForm.Literal.Number<TextKey>;
+// @ts-expect-error an identifier expression in brackets requires evaluation
+export type UnresolvedKey = NameForm.Computed.Literal<{ readonly $path: 'identifier'; readonly $value: 'f' }>;

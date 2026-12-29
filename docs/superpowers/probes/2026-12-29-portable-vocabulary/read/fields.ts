@@ -27,12 +27,12 @@ export namespace Name {
 	export type Receiver = typeof receiver;
 }
 
-declare const hasIdentifier: unique symbol;
+declare const hasName: unique symbol;
 
-export type SuppliesName<T> = T extends unknown ? (typeof hasIdentifier extends keyof T ? true : false) : never;
+export type SuppliesName<T> = T extends unknown ? (typeof hasName extends keyof T ? true : false) : never;
 
 export interface Named<T = unknown> {
-	readonly [hasIdentifier]?: true;
+	readonly [hasName]?: true;
 	readonly name?: T;
 }
 
@@ -54,13 +54,24 @@ export interface HasGenericTarget<T> {
 	readonly genericTarget?: Declared<T>;
 }
 
+type TextKey = { readonly $path: 'literal.string' };
+type NumericKey = { readonly $path: 'literal.number' | `literal.number.${string}` };
+
 export namespace NameForm {
+	export interface Default<T> extends Declaration.Named<T> {}
 	export interface Named<T> extends Declaration.Named<T> {}
 	export interface Computed<T> {
 		readonly name: T;
 	}
+	export namespace Computed {
+		export interface Literal<T extends TextKey | NumericKey> extends Declaration.Named<T> {}
+	}
 	export interface Literal<T> {
 		readonly name: T;
+	}
+	export namespace Literal {
+		export interface String<T extends TextKey> extends Declaration.Named<T> {}
+		export interface Number<T extends NumericKey> extends Declaration.Named<T> {}
 	}
 	export interface Destructured<T> {
 		readonly name: T;
@@ -69,6 +80,13 @@ export namespace NameForm {
 		readonly name: '_';
 	}
 }
+
+export type MemberKey<Ordinary, L, E> =
+	| Ordinary
+	| NameForm.Literal.String<Extract<L, TextKey>>
+	| NameForm.Literal.Number<Extract<L, NumericKey>>
+	| NameForm.Computed.Literal<Extract<L, TextKey | NumericKey>>
+	| NameForm.Computed<E>;
 
 export interface HasNameForm<F> {
 	readonly nameForm?: Modifier<F>;

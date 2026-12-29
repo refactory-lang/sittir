@@ -131,7 +131,7 @@ For a Python grammar query on functions, `f.parameters.some(p => p.name.eq('x').
 
 ### The name of an item
 
-**Planned portable fields.** Use the ordinary `name` field of the [shared vocabulary interface](2026-09-13-bindings-and-vocabulary-design.md#shared-interfaces-and-projected-fields). A recorded `some` selects an item and the condition on `name` tests its written identifier. `eq` and `match` always compare the text of the field they receive. There is no name-specific predicate.
+**Planned portable fields.** Use the ordinary `name` field of the [shared vocabulary interface](2026-09-13-bindings-and-vocabulary-design.md#shared-interfaces-and-projected-fields). A recorded `some` selects an item and its `name` condition tests the name supplied by that form. The shared field can have a different text representation from the source token. `eq` and `match` compare the text of the selected field. No name-specific predicate is needed.
 
 For a parsed Python file `root` containing `o.f(2)`, these grammar queries work today. The examples use the current recorder verb `where` until it moves to `filter`.
 
@@ -154,7 +154,7 @@ portableCalls.where(c => c.callee.some(t => t.name.eq('f')).not())
 
 The first two find `f()`, `o.f()` and `get().f()`. They miss `f.g()`, `o["f"]()` and the outer call of `f()()`. The third asks whether **no** callee item has the name `f`. Moving `not()` inside `some` would ask a different question.
 
-**Names without identifier text.** [Receiver and anonymous markers](2026-09-13-bindings-and-vocabulary-design.md#when-a-name-has-no-identifier), a computed key, a tuple binding and a blank import have no shared identifier field. On these arms of a valid mixed selection both `t.name.eq('x')` and `t.name.count().eq(0)` are false. Their negations are true. An eligible optional name with no value has count zero. A query that can reach only unsupported arms fails validation. Negation alone cannot distinguish anonymity, absence and a different identifier.
+**Forms without a shared name.** [Receiver and anonymous markers](2026-09-13-bindings-and-vocabulary-design.md#when-a-name-has-no-identifier), a dynamically computed key, a tuple binding and a blank import have no shared name field. On these arms of a valid mixed selection both `t.name.eq('x')` and `t.name.count().eq(0)` are false. Their negations are true. An eligible optional name with no value has count zero. A query that can reach only unsupported arms fails validation. Negation alone cannot distinguish anonymity, absence and a different identifier.
 
 **Invocations have targets.** A call or macro invocation does not itself implement `Named`. The ordinary grammar slots in Rust are `CallExpression.function` and `MacroInvocation.callee`. Today one can test their exact spelling with the following.
 
@@ -252,18 +252,36 @@ A pattern means what JavaScript means by it with the flag `u`, whether or not th
 
 - On a shift, `p.left.eq('x')` and `p.operand.eq('x')` compile to the same guarded test. On a member, `t.name` follows the active declaration to `property` on the eligible arms. On an instantiation it can traverse several steps. Preserve the terminal occurrence and route. Reaching it by two names adds no child, visit or duplicate hit.
 - Resolve `name` once when recording. A nested shared question follows [explicit participation on the winning path](2026-09-13-bindings-and-vocabulary-design.md#separate-paths-for-different-name-roles) and the identifier terminal. When that contract is available, bind the shared test to it for the entire mixed item recorder. Never fall back to an unrelated physical `name` on a nonparticipant. A concrete selection exposing only a physical field, such as a function expression's local `name`, keeps that field. Require that narrower selector to ask a physical question. Reject competing shared declarations.
-- A broad method selector includes named, computed and literal keys. For its shared identifier, select the named refinement explicitly until top-level narrowing lands. A specific computed path still exposes the original expression as data. In a mixed item test for an identifier it contributes no match. The grammar-only method selection is unchanged.
-
-For a TypeScript root `root`, the **proposed generated path** selects `f() {}` and excludes `[f]() {}` and `"f"() {}` even where two compact values are both `"f"`.
-
-```ts
-const methods = ts.kinds.portable.declaration.member.method
-root.$query().$descendants.ofType(methods.named).where(m => m.name.eq('f'))
-```
-
+- An ordinary `declaration.function` already implements `Declaration.Named`. Use that selector directly. There is no `.named` step. A method selector covers its bare form and every refinement. A name on the default method form cannot confer a name on a computed expression. A narrow grammar-only query continues to see the actual key syntax.
 - Keep grammar-only conditions and returned grammar nodes on their existing accessors. A numeric selection alone never activates portable projections. When a query combines numeric and portable selectors, intersect their occurrence sets and retain the explicit portable contract for later conditions in either order. Recording a later selector never changes an earlier condition. A proven equivalent grammar route may be reused. An incompatible collision must be diagnosed.
 
 The guard and the condition must both hold for the same occurrence. Where one claim refines another, the choice agrees with the portable read even when the chosen form fails the condition. A negated condition still selects only occurrences that pass the guard. Two matching claims do not duplicate a hit. Two occurrences already in the input keep their order and their separate places.
+
+### Declared member keys
+
+These examples use the **planned portable recorder** with today's verb. The function needs no additional selector. The broad method condition requires [#1803](https://github.com/refactory-lang/sittir/issues/1803) when its admitted paths include dynamic keys without the shared field. Until then the top-level shared-field restriction applies. A concrete literal refinement can be selected independently once generated.
+
+```ts
+const members = root.$query().$descendants
+const decl = ts.kinds.portable.declaration
+members.ofType(decl.function).where(d => d.name.eq('f'))
+members.ofType(decl.member.method).where(m => m.name.eq('f'))
+members.ofType(decl.member.method.literal.number).where(m => m.name.eq('0'))
+```
+
+Run each key in its own TypeScript class. These are the expected results of text comparisons on the **shared** name of a method.
+
+| Written key | Name value | `name.eq('f')` | `name.eq('0')` |
+| --- | --- | --- | --- |
+| `f`, `"f"`, `"\u0066"`, `["f"]` | string `"f"` | true | false |
+| `0`, `[0]` | number `0` | false | true |
+| `"0"` | string `"0"` | false | true |
+| `0x10` | number `16` | false | false |
+| `[f]`, `[Symbol.iterator]`, `["f" + ""]` | unsupported | false | false |
+
+Compare string contents after decoding literal escapes. Use the numeric literal's value in the language's property-key text form, so TypeScript `0x10` compares as `'16'`. Patterns use the same text. Quotation marks, the radix prefix and brackets do not take part. The existing text API takes `'0'`. It does not introduce `eq(0)`. Use the literal path or inspect the physical child to distinguish numeric `0` from string `"0"`. The concrete `.computed.literal` selector retains both kinds of bracketed literals.
+
+Only a literal used in the [declared key role](2026-09-13-bindings-and-vocabulary-design.md#separate-paths-for-different-name-roles) has this behavior. A literal in an argument, a string subscript or a tuple index gains no shared name. A dynamic key keeps its physical expression. Its positive shared-name test fails even if the expression contains an identifier spelled `f`. No expression evaluation or Project lookup occurs.
 
 ## 6. In a project
 
@@ -372,6 +390,7 @@ fns.forEach(fn => root.$update(d => { d.statements.push(testFor(fn)); }));
 | a leaf or a word in a slot | its spelling |
 | a word the source doesn't spell out | its kind's own text (the user, 2026-12-25), so parsed and built code answer alike. The automatic semicolon after `foo()` in `foo()⏎bar();` is `\n`, the end of a go file is the NUL character. A word the parser adds to repair broken code counts as one of these (the user, 2026-12-25): `terminator.eq(';')` finds a statement whose `;` is missing, and the root's `$errors` lists every added word. Broken code between the tokens of a word doesn't change its text either. This is about queries only: a portable read hands back what holds such a word as the node ([portable API, section 2](2026-12-25-portable-api-design.md#2-what-a-parse-returns)) |
 | a node with parts in a slot | the code of that node as it was read, with everything between its parts. In python, `n.callee.match(/^self\./)` finds the calls of `self`'s methods |
+| a portable declared member key | [The declared name](#declared-member-keys) on the winning form. The grammar key retains its ordinary source text. |
 | a value nobody read, as in a guard on a built node | what the model knows exactly. If that isn't enough, the test is refused. Nothing is rendered to guess |
 
 ## 10. Two evaluators, one meaning
@@ -380,7 +399,7 @@ Rust tests conditions for code that was read. The portable guards test the same 
 
 On a native walk Rust tests the portable path and its condition together before returning hits. A count returns just the number. The guard, the portable read and the walk agree on which form holds, including the required enclosing node once upward steps are available. The same agreement on built and edited trees depends on queries over those live trees and their incoming paths.
 
-Compile the recorder, JavaScript evaluator and Rust plan from the winning [portable binding](2026-12-25-portable-api-design.md#reading-a-projected-field). Keep the guard, canonical child route and terminal comparison together. Test a complete identifier token directly on the syntax tree. On detached portable data apply the same spelling rule to current canonical inputs. Preserve the distinction between a token and a child inside a wrapper. A private method can store a stem in a physical `name`. Its shared identifier comparison uses the full spelling without replacing that data field. Use ordinary child, whole-text, pattern and presence operations. No name-specific predicate or per-item JavaScript callback is needed.
+Compile the recorder, JavaScript evaluator and Rust plan from the winning [portable binding](2026-12-25-portable-api-design.md#reading-a-projected-field). Keep the guard, canonical child route and terminal comparison together. Test a complete identifier token directly on the syntax tree. On detached portable data apply the same spelling rule to current canonical inputs. Preserve the distinction between a token and a child inside a wrapper. A private method can store a stem in a physical `name`. Its shared identifier comparison uses the full spelling without replacing that data field. For a literal key, lower the bound literal through the same string decoding or numeric conversion in both evaluators before ordinary comparison. Never execute the key or infer a value from arbitrary source text. Use the existing child, whole-text, pattern and presence operations where they already give the declared value. No name-specific predicate or per-item JavaScript callback is needed.
 
 Where the two still differ, each stated in `query-open-differences.test.ts`:
 

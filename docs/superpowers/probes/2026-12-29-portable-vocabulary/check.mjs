@@ -9,7 +9,9 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '../../../..');
 const types = 'packages/types';
-const tsc = createRequire(join(root, types, 'package.json')).resolve('typescript/bin/tsc');
+const requireTypes = createRequire(join(root, types, 'package.json'));
+const tsc = requireTypes.resolve('typescript/bin/tsc');
+const ts = requireTypes('typescript');
 const work = mkdtempSync(join(tmpdir(), 'sittir-vocabulary-'));
 const copy = (source, dest) => {
 	const target = join(work, dest);
@@ -18,7 +20,6 @@ const copy = (source, dest) => {
 };
 
 function inheritedKeys(file) {
-	const ts = createRequire(join(root, types, 'package.json'))('typescript');
 	const src = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true);
 	const paths = Object.create(null);
 	function visit(node) {
@@ -102,7 +103,40 @@ function checkForwarding(links) {
 	assert.equal(shift.left, shift.operand);
 }
 
+function checkMethodKeyExamples() {
+	const cases = [
+		['f', 'f'],
+		['"f"', 'f'],
+		['"\\u0066"', 'f'],
+		['["f"]', 'f'],
+		['0', 0],
+		['"0"', '0'],
+		['[0]', 0],
+		['0x10', 16],
+		['[f]', undefined],
+		['[Symbol.iterator]', undefined],
+		['["f" + ""]', undefined]
+	];
+	const names = cases.map(([key, expected]) => {
+		const src = ts.createSourceFile('key.ts', 'class C { ' + key + '() {} }', ts.ScriptTarget.Latest, true);
+		assert.equal(src.parseDiagnostics.length, 0);
+		const method = src.statements[0].members[0];
+		assert.ok(ts.isMethodDeclaration(method));
+		const keyNode = method.name;
+		const terminal = ts.isComputedPropertyName(keyNode) ? keyNode.expression : keyNode;
+		let value;
+		if (ts.isIdentifier(keyNode)) value = keyNode.text;
+		else if (ts.isStringLiteral(terminal)) value = terminal.text;
+		else if (ts.isNumericLiteral(terminal)) value = Number(terminal.text);
+		assert.equal(value, expected, key);
+		return value;
+	});
+	const text = names.filter((x) => x !== undefined).map(String);
+	assert.deepEqual(text, ['f', 'f', 'f', 'f', '0', '0', '0', '16']);
+}
+
 try {
+	checkMethodKeyExamples();
 	for (const path of [
 		'docs/glossary/packages-types-src.md',
 		'packages/types/package.json',
