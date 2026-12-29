@@ -8,8 +8,8 @@ A query finds nodes in parsed code: in a file, below a node, or in a whole proje
 | --- | --- |
 | [1. At a glance](#1-at-a-glance) | |
 | [2. Where a query starts](#2-where-a-query-starts) | built, except `$query(K)`, the verbs on `$query()` itself, and projects |
-| [3. The views](#3-the-views) | built, except `count()` and `some()` without a condition, and a slot's own view where the getter reads through a wrapper: it still gives the wrapper |
-| [4. Conditions](#4-conditions) | texts of slots, keywords, flags, patterns, `at` and `count` are built, each on what the slot's getter gives; the node's own text and `some` aren't |
+| [3. The views](#3-the-views) | built, except `count()` and `some()` without a condition |
+| [4. Conditions](#4-conditions) | Slot text, keywords, flags, patterns, `at`, `count` and slot `some` are built. They test what the getter gives. The node's own text is pending. The [name condition](#the-name-of-an-item) is proposed |
 | [5. Portable paths](#5-portable-paths) | built, partly in JavaScript |
 | [6. In a project](#6-in-a-project) | not built |
 | [7. Edits at a hit](#7-edits-at-a-hit) | not built |
@@ -101,7 +101,7 @@ A condition is recorded: the function gets a stand-in for the node, calls its te
 | --- | --- |
 | `where('x')`, the same as `where(n => n.$text.eq('x'))` | the node's whole text is `x`. *Not built* |
 | `where(/p/)`, the same as `where(n => n.$text.match(/p/))` | the node's whole text matches. *Not built* |
-| `n.slot.eq('x')`, `n.slot.match(/p/)` | some item of the slot has that text, or matches. See the [proposed portable callee exception](#5-portable-paths) for string equality. |
+| `n.slot.eq('x')`, `n.slot.match(/p/)` | some item of the slot has that text, or matches |
 | `n.slot.eq(true)`, `n.slot.eq(false)` | the keyword is there, or isn't |
 | `n.is('async')`, `n.slot.is('async')` | the node, or some item of the slot, has that modifier |
 | `n.slot.some()`, `n.slot.some(p => …)` | the slot has an item; it has one item for which all of this holds |
@@ -118,6 +118,34 @@ A condition is recorded: the function gets a stand-in for the node, calls its te
 - **Texts are compared as they are written.** Nothing is cut off, decoded or folded.
 - **What the function may return:** a recorded condition, and nothing else. `n => n.name === 'x'` gives a plain `false` and is refused. JavaScript's `&&`, `||` and `? :` can't be recorded: `a && b` quietly returns `b`. Write `a.and(b)`.
 - **A value from outside** is written in as it is: `where(needle)`, `n.name.eq(needle)`.
+
+### The name of an item
+
+**Proposed, to be approved.** The working name is `isNamed`. Neither the condition nor its spelling has shipped.
+
+| proposed test | holds when |
+| --- | --- |
+| `n.slot.isNamed('f')` | Some item has the name `f`. |
+| `n.slot.isNamed(/^get/)` | Some item has a name that matches the [pattern](#patterns). |
+| `n.slot.at(i).isNamed('f')` | The item at that place has the name `f`. This also takes a pattern. |
+
+The item's kind determines its name. The spelling of the slot and the path used to select its owner make no difference. An identifier in a type slot follows the same rule as one in a call. An item with an unrelated slot called `name` gets no name from that alone.
+
+| Item | Name | Example |
+| --- | --- | --- |
+| Identifier | Its text as written | The callee of `f(1)` has name `f`. |
+| Qualified identifier | The name of its `name` item | `a::f` gives `f`. `f::g` gives `g`. |
+| Member expression | The identifier in `property`, including an explicitly applied generic name where the kind allows one | Both `o.f` and `get().f` give `f`. Neither a numeric field nor a computed key gives a name. |
+| Function or type with explicit type arguments | The name of the item to which the arguments apply | Both `f::<T>` and `a::f::<T>` give `f`. A subscript alone does not establish type arguments. |
+| Call, subscript, literal, function expression or other unnamed item | None | The outer callee in `f(8)(9)` and the callee in `o["f"](4)` have no name. |
+
+In Python the getter `callee()` of `o.f(2)` gives the member expression `o.f`. Today, `calls.where(c => c.callee.eq('o.f'))` finds that call. Neither `c.callee.eq('f')` nor `c.callee.match(/^f$/)` does. Under the proposal, `calls.where(c => c.callee.isNamed('f'))` finds it. For Rust's `CallExpression` the corresponding proposed condition is `c.function.isNamed('f')`. The result is still the call, in its original place.
+
+A text compares with the entire name. A pattern tests that same name. The condition fails on an unnamed item, an empty slot or a place past either end. `not()` reverses the finished test. On a list, `isNamed('f').not()` means that no item has that name. If none of the kinds the slot can hold can supply a name, the condition is refused even under negation.
+
+The existing rules for which slots a condition can mention still apply. Today a `where` over several kinds requires a shared slot. Only with narrowing by the condition can a slot on some of those kinds be used and the positive test fail on the other kinds. Today an inner test in `some` skips an item without the slot it reads, even under an inner `not()`. That case differs from a present slot whose item has no name. Changing the former depends on the same narrowing work.
+
+**Open choices.** A macro invocation and a keyword such as `super` provisionally have no name. A direct test of a macro's identifier slot still tests the identifier. Choosing a macro kind changes which items are examined, never what a given item is named.
 
 ### Keywords, and slots a form doesn't have
 
@@ -148,11 +176,11 @@ A pattern means what JavaScript means by it with the flag `u`, whether or not th
 - **Some paths are decided by the kind alone.** Others need a look at the node: `declaration.member.method.public` is a method with the modifier. *Today those run in JavaScript after the kinds are found; they are to run in Rust with the rest.*
 - **A node is judged by itself.** A python method under `@staticmethod` reads as a function, because the decorator stands around the `def`. That stays until the walk can ask the enclosing node (the user, 2026-12-23: "Accept for now"). Then `ofType`, the guard and the portable read have to agree.
 
-**Proposed extension.** [Native portable query predicates](2026-12-28-native-portable-predicates-design.md) defines how the recorded condition uses the selected path. Compile the winning binding guard together with the condition, including required context. Only the surviving occurrences cross the native boundary. Keep the ordinary node and its edit route.
+A portable path selects occurrences. A slot test on a selected node reads exactly what the getter of that name gives. A grammar kind and a portable path can select the same occurrence. Changing their order leaves a valid test on that occurrence unchanged. A window between the selections still acts on its input at that point.
 
-On a portable call, `callee.eq('f')` would match either the exact text or a proven terminal identifier, so it includes `o.f()` and excludes `f.g()`. Negate the complete alternative within the selection. Today this test still compares exact text where it records. Grammar-only equality and regex keep their current meaning.
+A portable claim can give a slot a different name in a portable read. The query does not thereby gain a getter. Today a condition on `callee` is refused for Rust's `call_expression`, which has `function`. It is also refused across TypeScript's portable calls because `import` has no such slot. Making portable slot names available to a condition is a separate decision. The proposed [name test](#the-name-of-an-item) uses the grammar's own slots.
 
-A grammar query can opt in by selecting the portable path too. Retain its roles through compatible numeric narrowing. Record each test in the scope where it was written. A later portable selection cannot broaden an earlier comparison. The [examples and migration](2026-12-28-native-portable-predicates-design.md#choosing-the-comparison) distinguish today's recorded `where` from a future declarative `filter`.
+The guard and the condition must both hold for the same occurrence. Where one claim refines another, the choice agrees with the portable read even when the chosen form fails the condition. A negated condition still selects only occurrences that pass the guard. Two matching claims do not duplicate a hit. Two occurrences already in the input keep their order and their separate places.
 
 ## 6. In a project
 
@@ -267,6 +295,10 @@ fns.forEach(fn => root.$update(d => { d.statements.push(testFor(fn)); }));
 
 Rust tests conditions for code that was read. The portable guards test the same conditions in JavaScript, for any value in hand, as generated code. The generator has an evaluator of its own besides (`plan-holds.ts`), and the tests hold Rust's answers against it. All of them read the slots by the model's numbers, never by the parser's fields. The generated conditions of the portable paths know a few tests more than `where` offers: the first, the last or the only item of a list, or those after the first. **Every operator has to pass the same cases in Rust and in JavaScript, against results written down independently.**
 
+On a native walk Rust tests the portable path and its condition together before returning hits. A count returns just the number. The guard, the portable read and the walk agree on which form holds, including the required enclosing node once upward steps are available. The same agreement on built and edited trees depends on queries over those live trees and their incoming paths.
+
+For the proposed name condition, both evaluators compare the same identifier text. Qualification, member access and explicit type arguments contribute only the steps their kinds declare. On a slot holding an identifier, a test of that item can use its text through the slot. Testing an item's own text without such a slot depends on whole-text conditions. A kind test alone cannot compare text.
+
 Where the two still differ, each stated in `query-open-differences.test.ts`:
 
 - a test for a trailing comma on a node that wraps its list, as in rust's `g(1u8, 2,)`: JavaScript finds it, Rust doesn't;
@@ -293,7 +325,6 @@ In one case both differ from the getter: **a hole in a list,** as in typescript'
 ## 12. What must hold
 
 - `x.slot()` and `[...x.$query().slot]` have the same items. Only for a repeated keyword the accessor gives their number instead.
-- For a portable condition, test the selection, its guards and the comparison together. Preserve the numeric selector's exact text behavior and the written order of intervening windows.
 - A condition selects the same nodes in Rust and in JavaScript.
 - A hit is the same node, at the same place, as one reached by hand, whatever the batch size.
 - A function of the caller sees the items and numbers of the view as written. No step is moved past it.
