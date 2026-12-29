@@ -89,6 +89,7 @@ import { BaseCtx, type BaseCtxInit } from './ctx.ts';
 import { computeFieldStorageInfo } from './model/field-storage.ts';
 import { compareOrdinal } from '../util/ordinal.ts';
 import { foldOf } from '../dsl/annotations.ts';
+import { isZeroWidthRole } from '../dsl/primitives/role.ts';
 
 export class AssembleCtx extends BaseCtx<'simplify'> {
 	readonly kindEntries: readonly GeneratedKindEntry[];
@@ -426,7 +427,7 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 
 function stampExternalRoles(nodeMap: NodeMap, ctx: AssembleCtx): void {
 	for (const [kind, { role }] of ctx.grammar.externalRoles ?? []) {
-		if (role === 'sentinel') continue;
+		if (isZeroWidthRole(role)) continue;
 		const node = nodeMap.nodes.get(kind);
 		if (node === undefined) {
 			throw emitShapeFailure({

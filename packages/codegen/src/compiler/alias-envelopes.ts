@@ -295,12 +295,42 @@ type CopyDecision = { readonly folds: 'narrowed' | 'whole' } | { readonly refuse
 const NARROWED: CopyDecision = { folds: 'narrowed' };
 const WHOLE: CopyDecision = { folds: 'whole' };
 
-function* slotRefsOf(nodes: ReadonlyMap<string, AssembledNode>): Generator<NodeBackedRef> {
+interface Place {
+	readonly at: string;
+	readonly refs: readonly NodeBackedRef[];
+}
+
+function* placesOf(nodes: ReadonlyMap<string, AssembledNode>): Generator<Place> {
 	for (const node of nodes.values()) {
 		if (node.modelType === 'alias') continue;
-		const held = [...node.slots.map((slot) => slot.values), ...(node instanceof AssembledSupertype ? [node.subtypes] : [])];
-		for (const values of held) for (const value of values) if (isNodeRef(value)) yield value;
+		for (const slot of node.slots) yield { at: `${node.kind}.${slot.name}`, refs: slot.values.filter(isNodeRef) };
+		if (node instanceof AssembledSupertype) yield { at: node.kind, refs: node.subtypes.filter(isNodeRef) };
 	}
+}
+
+function* slotRefsOf(nodes: ReadonlyMap<string, AssembledNode>): Generator<NodeBackedRef> {
+	for (const { refs } of placesOf(nodes)) yield* refs;
+}
+
+interface CopyPlaces {
+	readonly beside: ReadonlyMap<string, string>;
+	readonly alone: ReadonlyMap<string, string>;
+}
+
+function copyPlacesOf(shown: ReadonlyMap<string, ShownCopy>, nodes: ReadonlyMap<string, AssembledNode>, storedKindOf: StoredKindOf): CopyPlaces {
+	const beside = new Map<string, string>();
+	const alone = new Map<string, string>();
+	for (const { at, refs } of placesOf(nodes)) {
+		const kinds = refs.map(storedKindOf);
+		const copies = kinds.filter((kind) => shown.has(kind));
+		if (copies.length === 0) continue;
+		const held = new Set(kinds.flatMap((kind) => (shown.has(kind) ? [] : concreteKindsOf(kind, { nodes }))));
+		for (const kind of copies) {
+			const places = held.has(shown.get(kind)!.source.kind) ? beside : alone;
+			if (!places.has(kind)) places.set(kind, at);
+		}
+	}
+	return { beside, alone };
 }
 
 type StoredKindOf = (ref: NodeBackedRef) => string;
@@ -464,15 +494,27 @@ function linkCopyFolds({ nodes, rules, derive }: FoldInput): void {
 	const decisions = decideCopyFolds({ facts: { nodes, rules, derive, heldKindOf: (value) => (isNodeRef(value) ? storedKindOf(value) : (value.resolvedKind ?? (value.value === undefined ? undefined : JSON.stringify(value.value)))) }, shown });
 	const refused = [...decisions].flatMap(([kind, decision]) => ('refused' in decision ? [[shown.get(kind)!, decision.refused] as const] : []));
 	if (refused.length > 0) throw emitShapeFailures(refused.map(([{ copy, source }, reason]) => copyRefusal({ copy, source, reason })));
+	const places = copyPlacesOf(shown, nodes, storedKindOf);
+	const besideInPart = [...shown.values()].filter(({ copy }) => decisions.get(copy.kind) !== WHOLE && places.beside.has(copy.kind) && places.alone.has(copy.kind));
+	if (besideInPart.length > 0)
+		throw emitShapeFailures(
+			besideInPart.map(({ copy, source }) => ({
+				code: 'shown-copy-beside-source-in-part',
+				ownerKind: copy.kind,
+				message: `${copy.kind} is shown as ${surfaceNodeOf(source).kind} and narrows it, and it stands beside ${source.kind} at ${places.beside.get(copy.kind)} but without it at ${places.alone.get(copy.kind)}: where both stand, one text reads as either kind; hold a copy of its own at each of the two places`,
+				details: { copy: copy.kind, source: source.kind, beside: places.beside.get(copy.kind)!, alone: places.alone.get(copy.kind)! }
+			}))
+		);
 	const refsOfCopies = new Map([...slotRefsOf(nodes)].flatMap((ref) => (shown.has(storedKindOf(ref)) ? [[ref, shown.get(storedKindOf(ref))!] as const] : [])));
 	for (const { copy, source } of shown.values()) {
 		const display = storageNodeOf(surfaceNodeOf(source));
 		copy.foldedInto = display;
 		copy.foldedCopyOf = source;
-		copy.foldsWhole = decisions.get(copy.kind) === WHOLE;
+		copy.standsBesideSource = places.beside.has(copy.kind) && !places.alone.has(copy.kind) ? true : undefined;
+		copy.foldsWhole = copy.standsBesideSource === true || decisions.get(copy.kind) === WHOLE;
 		copy.userFacing = false;
 		copy.irKey = undefined;
-		display.foldedKinds = [...(display.foldedKinds ?? [display]), copy];
+		if (copy.standsBesideSource !== true) display.foldedKinds = [...(display.foldedKinds ?? [display]), copy];
 	}
 	for (const [ref, fold] of refsOfCopies) pointRefAt(ref, surfaceNodeOf(fold.source));
 }

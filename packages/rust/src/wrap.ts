@@ -75,7 +75,7 @@ function viewSourceFile$shebang(this: RecordHandle) {
 	return viewSlot<T.Shebang | undefined>(this, 2);
 }
 function viewSourceFile$statements(this: RecordHandle) {
-	return viewSlots<T.Statement>(this, 3, true);
+	return viewSlots<T.Statement | T.ExpressionStatement | T.MacroInvocation>(this, 3, true);
 }
 function viewSourceFile(data: RecordPosition, tree: TreeHandle): T.SourceFile.Parsed {
 	const node = {
@@ -120,8 +120,6 @@ function viewExpressionStatement$content(this: RecordHandle) {
 	return viewSlot<
 		| T.ExpressionStatementTerminated
 		| T.UnsafeBlock
-		| T.AsyncBlock
-		| T.GenBlock
 		| T.TryBlock
 		| T.Block
 		| T.IfExpression
@@ -4057,8 +4055,6 @@ function viewCallExpression$function(this: RecordHandle) {
 		| T.ParenthesizedExpression
 		| T.StructExpression
 		| T.UnsafeBlock
-		| T.AsyncBlock
-		| T.GenBlock
 		| T.TryBlock
 		| T.Block
 		| T.IfExpression
@@ -4068,6 +4064,8 @@ function viewCallExpression$function(this: RecordHandle) {
 		| T.ForExpression
 		| T.ConstBlock
 		| T.LabeledBlock
+		| T.AsyncBlock
+		| T.GenBlock
 	>(this, 2);
 }
 function viewCallExpression$arguments(this: RecordHandle) {
@@ -5542,7 +5540,7 @@ function viewTryBlock(data: RecordPosition, tree: TreeHandle): T.TryBlock.Parsed
 }
 
 function viewBlock$statements(this: RecordHandle) {
-	return viewSlots<T.Statement>(this, 2, true);
+	return viewSlots<T.Statement | T.ExpressionStatement | T.MacroInvocation>(this, 2, true);
 }
 function viewBlock$trailingExpression(this: RecordHandle) {
 	return viewSlot<T.Expression | undefined>(this, 3);
@@ -9769,8 +9767,6 @@ function viewMatchArmBlock$match(this: RecordHandle) {
 function viewMatchArmBlock$body(this: RecordHandle) {
 	return viewSlot<
 		| T.UnsafeBlock
-		| T.AsyncBlock
-		| T.GenBlock
 		| T.TryBlock
 		| T.Block
 		| T.IfExpression
@@ -12796,17 +12792,17 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 			return viewOrPatternPrefix(data, tree);
 		case 446 /* TuplePatternElements */:
 			return viewTuplePatternElements(data, tree);
-		case 450 /* ArrayExpressionRepeat */:
+		case 451 /* ArrayExpressionRepeat */:
 			return viewArrayExpressionRepeat(data, tree);
-		case 451 /* ArrayExpressionList */:
+		case 452 /* ArrayExpressionList */:
 			return viewArrayExpressionList(data, tree);
-		case 452 /* StructItemNamed */:
+		case 453 /* StructItemNamed */:
 			return viewStructItemNamed(data, tree);
-		case 453 /* StructItemTuple */:
+		case 454 /* StructItemTuple */:
 			return viewStructItemTuple(data, tree);
-		case 454 /* StructItemUnit */:
+		case 455 /* StructItemUnit */:
 			return viewStructItemUnit(data, tree);
-		case 455 /* AttributedTypeParameter */:
+		case 456 /* AttributedTypeParameter */:
 			return viewAttributedTypeParameter(data, tree);
 		case 164 /* FloatLiteral */:
 			return viewFloatLiteral(data, tree);
@@ -12814,17 +12810,17 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 			return viewRawStringLiteralStart(data, tree);
 		case 163 /* RawStringLiteralEnd */:
 			return viewRawStringLiteralEnd(data, tree);
-		case 456 /* TraitInterfaceDeclarationBody */:
+		case 457 /* TraitInterfaceDeclarationBody */:
 			return viewTraitInterfaceDeclarationBody(data, tree);
-		case 457 /* ExtensionDeclarationBody */:
+		case 458 /* ExtensionDeclarationBody */:
 			return viewExtensionDeclarationBody(data, tree);
-		case 458 /* ReceiverParameterDeclaration */:
+		case 459 /* ReceiverParameterDeclaration */:
 			return viewReceiverParameterDeclaration(data, tree);
-		case 459 /* AttributedParameterReceiver */:
+		case 460 /* AttributedParameterReceiver */:
 			return viewAttributedParameterReceiver(data, tree);
-		case 460 /* ParametersElementsReceiver */:
+		case 461 /* ParametersElementsReceiver */:
 			return viewParametersElementsReceiver(data, tree);
-		case 461 /* ParametersElementsReceiverGroup */:
+		case 462 /* ParametersElementsReceiverGroup */:
 			return viewParametersElementsReceiverGroup(data, tree);
 		case 414 /* ParenTokenTreeMacro */:
 			return viewParenTokenTreeMacro(data, tree);
@@ -12844,17 +12840,17 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 			return viewQualifiedIdentifier(data, tree);
 		case 264 /* QualifiedIdentifier */:
 			return viewQualifiedIdentifier(data, tree);
-		case 501 /* MacroType */:
+		case 502 /* MacroType */:
 			return viewMacroType(data, tree);
-		case 496 /* ClosureParameter */:
+		case 497 /* ClosureParameter */:
 			return viewClosureParameter(data, tree);
-		case 497 /* ConstPattern */:
+		case 498 /* ConstPattern */:
 			return viewConstPattern(data, tree);
-		case 500 /* MacroPattern */:
+		case 501 /* MacroPattern */:
 			return viewMacroPattern(data, tree);
-		case 502 /* MethodDeclaration */:
+		case 503 /* MethodDeclaration */:
 			return viewMethodDeclaration(data, tree);
-		case 504 /* SignatureMethodDeclaration */:
+		case 505 /* SignatureMethodDeclaration */:
 			return viewSignatureMethodDeclaration(data, tree);
 	}
 	return undefined;

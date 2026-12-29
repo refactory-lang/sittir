@@ -257,7 +257,7 @@ export interface HiddenTerminalSite {
 	readonly target: string;
 }
 
-const LAYOUT_ROLES: ReadonlySet<string> = new Set(['indent', 'dedent', 'sentinel']);
+const LAYOUT_ROLES: ReadonlySet<string> = new Set(['indent', 'dedent', 'sentinel', 'lookahead']);
 
 export function hiddenTerminalNonliteralSites(grammar: Pick<RawGrammar, 'rules' | 'externals' | 'externalRoles'>): HiddenTerminalSite[] {
 	const externals = new Set(ruleListParts(grammar.externals).names);

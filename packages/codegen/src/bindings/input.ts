@@ -172,6 +172,7 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 			interiorPart: 'interiorPart' in n ? (n.interiorPart ?? null) : null,
 			textLeavesThrough: n.textLeavesThrough ?? [],
 			...(foldedInto.has(n.kind) ? { foldedInto: foldedInto.get(n.kind)! } : {}),
+			...(n.standsBesideSource === true ? { standsBesideSource: true as const } : {}),
 			shownAs: [...new Set([...(n.shownAs ?? []), ...(shownByFold.has(n.kind) ? [n.splitFrom!] : [])])],
 			spells: spells(n.kind),
 			...('templateLayout' in n && n.templateLayout !== undefined ? { templateLayout: n.templateLayout } : {}),

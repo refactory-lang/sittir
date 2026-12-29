@@ -1,5 +1,5 @@
 import type { MergeEffect } from '../dsl/verbs/effects.ts';
-import { needsSentinel, sentinelNamesOf } from '../dsl/primitives/role.ts';
+import { isZeroWidthRole, needsSentinel, sentinelNamesOf, zeroWidthNamesOf } from '../dsl/primitives/role.ts';
 import { emitShapeFailure } from './diagnostics/emit-diagnostics.ts';
 import {
 	ALIAS,
@@ -162,8 +162,8 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 	const wordMatcherRegex = evaluated.wordMatcher;
 	const visible = stampParserVisibility(spliced, catalogCtx, wordMatcherRegex);
 	const externalRoles = buildExternalRolesMap(visible.externalRoles);
-	const sentinels = sentinelNamesOf(externalRoles);
-	const raw = withoutReferences(visible, sentinels);
+	const zeroWidth = zeroWidthNamesOf(externalRoles);
+	const raw = withoutReferences(visible, zeroWidth, sentinelNamesOf(externalRoles));
 	const supertypes = new Set(raw.supertypes);
 	const factoryInline = new Set(raw.factoryInline);
 	const references = [...raw.references];
@@ -198,7 +198,7 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 	stripResolvedRoleRules(rules);
 	createSyntheticExternalRules(
 		rules,
-		ruleListParts(raw.externals).names.filter((name) => !sentinels.has(name))
+		ruleListParts(raw.externals).names.filter((name) => !zeroWidth.has(name))
 	);
 	const inlineListCycle = inlineListCycleNames(rules, linkCtx);
 	if (inlineListCycle.length > 0) {
@@ -378,10 +378,10 @@ function stripResolvedRoleRules(rules: Record<string, Rule<'link'>>): void {
 	}
 }
 
-function withoutReferences(raw: RawGrammar, names: ReadonlySet<string>): RawGrammar {
-	if (names.size === 0) return raw;
+function withoutReferences(raw: RawGrammar, zeroWidth: ReadonlySet<string>, sentinels: ReadonlySet<string>): RawGrammar {
+	if (zeroWidth.size === 0) return raw;
 	const pruned = (rule: Rule<'evaluate'>): Rule<'evaluate'> | undefined => {
-		if (needsSentinel(rule, names)) return undefined;
+		if (needsSentinel(rule, sentinels) || (rule.type === SYMBOL && zeroWidth.has(rule.name))) return undefined;
 		const { content, members } = rule as { content?: Rule<'evaluate'>; members?: readonly Rule<'evaluate'>[] };
 		if (content !== undefined) {
 			const kept = pruned(content);
@@ -1880,7 +1880,7 @@ const RULE_TYPE_TO_ROLE = {
 function resolveSymbolRoleOrPass(rule: SymbolRule<'link'>, ctx: LinkCtx): Rule<'link'> {
 	const { rules: allRules, externalRoles } = ctx;
 	const preBound = externalRoles.get(rule.name);
-	if (preBound && preBound.role !== 'sentinel') {
+	if (preBound && !isZeroWidthRole(preBound.role)) {
 		return { type: ROLE_TO_RULE_TYPE[preBound.role], inlinedFrom: rule.name } as Rule<'link'>;
 	}
 	const target = allRules[rule.name];

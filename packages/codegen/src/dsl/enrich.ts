@@ -1,4 +1,4 @@
-import { needsSentinel, sentinelNamesOf } from './primitives/role.ts';
+import { needsSentinel, zeroWidthNamesOf } from './primitives/role.ts';
 import { layerRecordOf } from './layer-record.ts';
 import {
 	withContent,
@@ -183,7 +183,7 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 		rulesBag,
 		supertypeNames,
 		externals,
-		sentinels: authored.sentinels ?? sentinelNamesOf(layerRecordOf(baseInput)?.records.externalRoles),
+		sentinels: authored.sentinels ?? zeroWidthNamesOf(layerRecordOf(baseInput)?.records.externalRoles),
 		inline: inlineNames,
 		extras: ruleListEntries(authoredExtras ?? grammarListOf(base, hasWrapper, 'extras'), 'extras'),
 		word: wordName,

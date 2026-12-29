@@ -8216,7 +8216,7 @@ Whether a kind writes nothing but what it holds: a compound with one content slo
 
 ### `packages/codegen/src/compiler/model/from.ts::kindsTakenByDefault`
 
-What a kind takes when it is a slot's declared default and nothing else decides: everything it takes bare, with or without text of its own. It is empty for a kind that holds a list, because such a default says which kind an array builds. A lone node goes there as the array's one item, by the step after this one (`kindsTakenAsItem`).
+What a kind takes when it is a slot's declared default and nothing else decides: everything it takes bare, with or without text of its own, and what the one kind it holds takes in turn: the text of a name goes through rust's `attribute_item` into its attribute's path. It is empty for a kind that holds a list, because such a default says which kind an array builds. A lone node goes there as the array's one item, by the step after this one (`kindsTakenAsItem`).
 
 ### `packages/codegen/src/compiler/model/from.ts::kindsTakenBare`
 
@@ -8960,7 +8960,11 @@ The member texts a bare string at this slot reaches a wrapper kind with, each ma
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::foldsWhole`
 
-Whether this copy, folded into its source, admits just the kinds its source does, so only its words may be fewer. `compiler/alias-envelopes.ts::linkCopyFolds` stamps it from `wholeCopiesOf`. A place that holds such a copy holds the whole source (`foldedKindOf`), so the copy has no narrowing: no type, structure row or placement is written for it.
+Whether this copy, folded into its source, admits just the kinds its source does, so only its words may be fewer. `compiler/alias-envelopes.ts::linkCopyFolds` stamps it from `wholeCopiesOf`, and on every copy that stands beside its source (`standsBesideSource`), whatever that copy admits. A place that holds such a copy holds the whole source (`foldedKindOf`), so the copy has no narrowing: no type, structure row or placement is written for it.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::standsBesideSource`
+
+Whether this copy, shown as its source, stands beside that source in every place that holds it: each slot, list or supertype listing that admits the copy admits the source too, directly or through a supertype. `compiler/alias-envelopes.ts::linkCopyFolds` stamps it. Such a copy exists for the parser alone, as rust's brace macro that ends a statement does (`m! { a } *c;` is a macro call and then `*c`). A node read as it is a node of its source: the copy folds whole and is no kind under its source. The fact is written into the node model, and the bindings model carries it (`bindings/facts.ts::ModelNode`), so that the copy is no form of its source and no kind a claim on its source matches (`bindings/routes.ts::formOfItsSource`, `shownKinds`): no path gets a guard, form or builder for it. The grammar bindings still write its fields' names as its source's, since the parser's rule has fields of its own.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::foldPlace`
 

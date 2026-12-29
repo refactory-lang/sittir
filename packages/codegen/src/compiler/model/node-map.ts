@@ -1498,6 +1498,8 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> extends 
 
 	foldsWhole?: boolean;
 
+	standsBesideSource?: boolean;
+
 	foldPlace?: string;
 
 	foldedKinds?: readonly AssembledNode[];
@@ -3394,6 +3396,7 @@ export class AssembledAlias<T extends StorageNode = StorageNode> extends Surface
 	readonly foldedInto: undefined = undefined;
 	readonly foldedCopyOf: undefined = undefined;
 	readonly foldsWhole: undefined = undefined;
+	readonly standsBesideSource: undefined = undefined;
 	readonly foldPlace: undefined = undefined;
 	readonly foldedKinds: undefined = undefined;
 	readonly storageTypeId: number;
