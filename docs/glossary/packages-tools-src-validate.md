@@ -1914,7 +1914,7 @@ The round-trip result for a grammar: the totals, the carried entries, and the er
 
 ### `packages/tools/src/validate/portable-round-trip.ts::PortableRoundTripResult::total`
 
-The number of entries.
+The number of entries, without the excluded ones.
 
 ### `packages/tools/src/validate/portable-round-trip.ts::PortableRoundTripResult::pass`
 
@@ -1926,19 +1926,23 @@ The number of entries whose syntax tree matched.
 
 ### `packages/tools/src/validate/portable-round-trip.ts::PortableRoundTripResult::carried`
 
-The entries that carried something past the structure.
+The entries that carried something past the structure. The validation report has one row of code `portable-round-trip-carried`, at severity `info`, for each node an entry keeps, with its kind and, as the message, the reason. It holds the nodes a parse error keeps too, with the reason `error`.
+
+### `packages/tools/src/validate/portable-round-trip.ts::PortableRoundTripResult::excluded`
+
+The entries whose source doesn't parse cleanly, with the reason `parse-error`. They are read, so `erred` names the nodes kept for the error, but not built back: a broken source has no clean tree to compare. They aren't in `total`, and the report has them as one `portable-round-trip-excluded` row at severity `info`.
 
 ### `packages/tools/src/validate/portable-round-trip.ts::PortableRoundTripResult::errors`
 
-The failures that stopped an entry.
+The failures that stopped an entry. Each is a `portable-round-trip-error` row of the validation report, labelled with the entry and the step it stopped at.
 
 ### `packages/tools/src/validate/portable-round-trip.ts::PortableRoundTripResult::astMismatches`
 
-The entries whose syntax tree did not match.
+The entries whose syntax tree did not match. Each is a `portable-round-trip-ast-mismatch` row of the validation report.
 
 ### `packages/tools/src/validate/portable-round-trip.ts::runPortableRoundTrip`
 
-Runs the round trip over a grammar's corpus entries and returns the result.
+Runs the round trip over a grammar's corpus entries and returns the result. The portable engine parses what it builds back: under arena storage a built record holds only nodes of its own engine, and a structure can keep a node. A strict engine parses each entry too, for the source's errors and to hear why a node is kept, which a portable parse doesn't say.
 
 ### `packages/tools/src/validate/portable-round-trip.ts::PortableRoundTripArmless`
 
