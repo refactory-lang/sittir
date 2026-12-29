@@ -22,8 +22,9 @@ export interface PathTree<G extends GrammarMap, M extends TreeMode> extends Reco
 type Build<G extends GrammarMap, P extends keyof Paths<G>> = [Paths<G>[P]] extends [{ readonly $missing: unknown }] ? Paths<G>[P] : (input: PathInput<G, P>) => Unmapped;
 
 export interface PathGuard<S> {
-	<T extends { readonly $type: number } | number | string>(value: T): value is T;
-	(value: unknown): value is S;
+	<T extends { readonly $type: number } | number | string>(value: T): boolean;
+	(value: { readonly $path: string } | { readonly $type: number } | number | string | null | undefined): value is S & { readonly $path: string };
+	(value: unknown): boolean;
 }
 
 type Read<G extends GrammarMap, P extends keyof Paths<G>, U extends PropertyKey> = Structure<G, P> extends infer S ? (S extends unknown ? Omit<S, '$path' | U> : never) : never;

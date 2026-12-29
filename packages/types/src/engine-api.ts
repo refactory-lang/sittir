@@ -9,7 +9,7 @@ import type { PortableCarried, PortableModules, PortableTypes } from './portable
 import type { ReadOf } from './vocabulary/input.ts';
 import type { Read } from './vocabulary/index.ts';
 import type { FeatureContract, Offered, PathTree } from './vocabulary/contract.ts';
-import type { GrammarMap, Paths, Unmapped } from './vocabulary/map.ts';
+import type { AnyOutside, GrammarMap, Paths, Unmapped } from './vocabulary/map.ts';
 
 export interface TriviaFacts<Kind extends number = number> {
 	kindName(type: Kind): string | undefined;
@@ -751,7 +751,7 @@ export interface WithFeatures<C extends object = {}> extends EngineIdentity, Dis
 	 *
 	 * @typeParam P - The paths the caller expects the structure to be of. It is taken at its word: nothing checks the node against it.
 	 */
-	readonly project: <P extends keyof Paths<FeatureContract<C>> = keyof Paths<FeatureContract<C>>>(node: Unmapped, carried?: PortableCarried) => Exclude<Read<FeatureContract<C>, P>, Missing<unknown>> | Unmapped;
+	readonly project: <P extends keyof Paths<FeatureContract<C>> = keyof Paths<FeatureContract<C>>>(node: Unmapped, carried?: PortableCarried) => Exclude<Read<FeatureContract<C>, P>, Missing<unknown>> | AnyOutside | Unmapped;
 	/** Renders a node of this engine's language as source text. */
 	readonly render: (node: Unmapped, options?: CommonRenderOptions) => Rendered;
 	/** Whether `value` is a node of this engine's language. */

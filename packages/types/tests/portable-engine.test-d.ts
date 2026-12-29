@@ -29,3 +29,20 @@ export function read(source: string) {
 export function methodsComeWithClasses(engine: WithFeatures<{ classes: true }>) {
 	return engine.build.declaration.member.method({ name: x, parameters: [] });
 }
+
+export function aGuardSaysNothingItCannot(kind: number, other: unknown) {
+	if (!classes.is.statement.return(kind)) {
+		const stillANumber: [typeof kind] extends [never] ? never : true = true;
+		return stillANumber;
+	}
+	if (classes.is.statement.return(other)) {
+		// @ts-expect-error an unknown value may be a kind id or a node, which has no `$path`
+		return other.$path;
+	}
+	return undefined;
+}
+
+export function aProjectionKeepsAPathTheContractLacks(node: { readonly $type: number }) {
+	const value = classes.project(node);
+	return typeof value === 'object' && '$path' in value && value.$path === 'declaration.type.struct';
+}

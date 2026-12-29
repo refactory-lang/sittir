@@ -2854,7 +2854,7 @@ The vocabulary's paths nested by segment, augmented by the generated `augment.ts
 
 ### `packages/types/src/vocabulary/contract.ts::PathGuard`
 
-A guard over a contract. A node, kind id or text passes through as its own type, since a guard can say nothing about its members; anything else narrows to the path's structure. A comparison of `$path` cannot narrow such a value, because the open type of a value outside the contract may hold the same path.
+A guard over a contract. A node, kind id or text on its own, and an `unknown` value, get a plain `boolean`: a guard can say nothing about the members of a node or an id, and narrowing one would also rule it out where the guard fails. A value that may be a structure narrows to the path's structure. A comparison of `$path` cannot narrow such a value, because the open type of a value outside the contract may hold the same path.
 
 ### `packages/types/src/vocabulary/contract.ts::PathAt`
 
@@ -2879,6 +2879,10 @@ The type of a path's slot in a grammar: what the grammar's map states for it, or
 ### `packages/types/src/vocabulary/map.ts::Held`
 
 What a slot holds of the vocabulary's types `D`, per member: under a contract, a kind the contract lacks becomes `Outside` of its namespace; under a grammar's map with nodes, a path the map has no node for is dropped; and a kind read as text adds that text's input. It is one conditional per member because a second pass over `D` costs types in every slot of the vocabulary.
+
+### `packages/types/src/vocabulary/map.ts::AnyOutside`
+
+The values a contract can't name, as `Outside` of every namespace. A contract surface's projection gives them, since a node read through it keeps its true path whatever the contract has. It names every namespace and not only those holding a lacked path: finding those means reading every path, which costs a tenth of the vocabulary's types, and a contract that lacks nothing in a namespace is rare.
 
 ### `packages/types/src/vocabulary/map.ts::Outsides`
 

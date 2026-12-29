@@ -115,6 +115,8 @@ type HeldAt<G extends GrammarMap, P, D> =
 
 type Outsides = { readonly [N in NamespaceOf<keyof Paths<GrammarMap>>]: Outside<N> };
 
+export type AnyOutside = Outsides[keyof Outsides];
+
 export type Slot<G extends GrammarMap, P extends string, M extends string, D> =
 	OverrideAt<G, P, M> extends [infer O] ? O : NamedModifiers<G, Held<G, D>> | NodeArm<G, P, M, D>;
 
