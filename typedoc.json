@@ -1,15 +1,22 @@
 {
 	"entryPointStrategy": "packages",
-	"entryPoints": ["packages/*"],
-	"tsconfig": "tsconfig.typedoc.json",
+	"entryPoints": [
+		"packages/common",
+		"packages/model",
+		"packages/types"
+	],
+	"packageOptions": {
+		"skipErrorChecking": true,
+		"excludePrivate": true,
+		"excludeInternal": true
+	},
 	"out": "docs/api",
-	"plugin": ["typedoc-plugin-markdown", "typedoc-plugin-to-skills"],
-	"skipErrorChecking": true,
+	"plugin": [
+		"typedoc-plugin-markdown"
+	],
 	"includeVersion": true,
 	"readme": "none",
 	"githubPages": false,
 	"treatWarningsAsErrors": false,
-	"excludePrivate": true,
-	"excludeInternal": true,
 	"hideGenerator": true
 }

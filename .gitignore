@@ -129,3 +129,4 @@ packages/*/.vitest-report.json
 packages/*/tests/__guard__/
 tests/acceptance/.readme-snippets/
 __pycache__/
+docs/api/

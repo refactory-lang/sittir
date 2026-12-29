@@ -1,3 +1,5 @@
+/** @module index */
+
 export { withMetrics, dumpMetrics } from './metrics.ts';
 export type { MetricsFile, PerKindMetrics, FfiMetrics } from './metrics.ts';
 export { detachCoordinates, detachCoordinate, treeHandleOf } from './node-data.ts';

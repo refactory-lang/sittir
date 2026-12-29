@@ -1,6 +1,8 @@
 /**
  * Language-agnostic types for sittir nodes, their namespaces and the
  * language engine. Pure type-level module — zero runtime code.
+ *
+ * @module index
  */
 
 import type { Uncovered, UnlessRestated } from './argument-lists.ts';
