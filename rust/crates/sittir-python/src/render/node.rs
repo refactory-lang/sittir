@@ -25725,7 +25725,7 @@ fn prepare_integer_decimal_plain<N: IntegerDecimalPlainPrepare + ?Sized>(node: &
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::FLOAT_POINT, interior = "^(?<integer>[0-9](?:_?[0-9])*_?)\\.(?<fraction>[0-9](?:_?[0-9])*_?)?(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>[0-9](?:_?[0-9])*_?)?)?(?<imaginary>j|J)?$", words = 8, fields = FloatPointFields, prepare = FloatPointPrepare, view = FloatPointNodeRecord, prepare_fn = prepare_float_point)]
+#[node(kind = kind::FLOAT_POINT, interior = "^(?<integer>[0-9](?:_?[0-9])*_?)\\.(?<fraction>[0-9](?:_?[0-9])*_?)?(?:(?<marker>e|E)(?<exponent_sign>-|\\+)?(?<exponent>[0-9](?:_?[0-9])*_?))?(?<imaginary>j|J)?$", words = 8, fields = FloatPointFields, prepare = FloatPointPrepare, view = FloatPointNodeRecord, prepare_fn = prepare_float_point)]
 pub struct FloatPointNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -25822,7 +25822,7 @@ fn prepare_float_point<N: FloatPointPrepare + ?Sized>(node: &mut N, overlay: &mu
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::FLOAT_LEADING_POINT, interior = "^(?<integer>[0-9](?:_?[0-9])*_?)?\\.(?<fraction>[0-9](?:_?[0-9])*_?)(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>[0-9](?:_?[0-9])*_?)?)?(?<imaginary>j|J)?$", words = 8, fields = FloatLeadingPointFields, prepare = FloatLeadingPointPrepare, view = FloatLeadingPointNodeRecord, prepare_fn = prepare_float_leading_point)]
+#[node(kind = kind::FLOAT_LEADING_POINT, interior = "^(?<integer>[0-9](?:_?[0-9])*_?)?\\.(?<fraction>[0-9](?:_?[0-9])*_?)(?:(?<marker>e|E)(?<exponent_sign>-|\\+)?(?<exponent>[0-9](?:_?[0-9])*_?))?(?<imaginary>j|J)?$", words = 8, fields = FloatLeadingPointFields, prepare = FloatLeadingPointPrepare, view = FloatLeadingPointNodeRecord, prepare_fn = prepare_float_leading_point)]
 pub struct FloatLeadingPointNode {
     #[wire(key = "$_layout")]
     #[layout]

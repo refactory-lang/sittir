@@ -1222,7 +1222,7 @@ export function seatDeclaration(ctx: InnerSideCtx, kind: string, name: string, t
 }
 
 export function resolvesLooseInput(slot: AssembledNonterminal, nodeMap: NodeMap): boolean {
-	if (slotLiteralValues(slot).length === 0) return true;
+	if (isMultiple(slot) || slotLiteralValues(slot).length === 0) return true;
 	const { leafKinds, branchKinds } = classifyKindsForResolver(
 		expandAndDedupeContentTypes(slotKindNames(slot), nodeMap, storageKindIdByNameOf(slot)),
 		nodeMap

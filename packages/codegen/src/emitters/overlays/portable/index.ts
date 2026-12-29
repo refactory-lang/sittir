@@ -130,7 +130,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 		emit: {
 			grammar: input.grammar,
 			map: grammarMapName(input.grammar),
-			node: grammarNodeTypeName(nodeMap.name),
+			node: grammarNodeTypeName(input.grammar),
 			imports: { vocabulary: VOCABULARY_MODULE, builders: moduleSpecifier(PORTABLE_BUILD_FILE, 'ir-strict.ts'), map: moduleSpecifier(PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE), utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: moduleSpecifier(PORTABLE_BUILD_FILE, 'types.ts'), internal: moduleSpecifier(PORTABLE_BUILD_FILE, 'types-internal.ts'), surface: '@sittir/types', words: moduleSpecifier(PORTABLE_BUILD_FILE, REFUSED_WORDS_FILE) },
 			table: withHeldSlots(build.table, map.slots),
 			slots: emitSlotsOf(map, build.table, (path, slot) => input.vocabulary.slots(path).get(slot)),
@@ -182,7 +182,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 		],
 		nodeModel: emitPortableNodeModel(routes, readTest, coverage),
 		surface: emitPortableSurface({
-			nodeType: grammarNodeTypeName(nodeMap.name),
+			nodeType: grammarNodeTypeName(input.grammar),
 			namespaces: input.vocabulary.namespaces,
 			aliases: input.vocabulary.aliases,
 			root,

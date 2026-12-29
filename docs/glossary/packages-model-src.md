@@ -146,7 +146,7 @@ carried from link through normalize to the node map.
 
 ### `packages/model/src/node-model-members.ts::FieldStorageKind`
 
-How a slot's values are stored on the built node: `verbatim` (values as given), `boolean`/`count`/`bitflag` (keyword presence collapsed: whether the keyword is there, how many times it occurs, which of several occur), `kindEnum` (every value is a literal arm — the slot stores kind ids), and `mixedEnum` (literal arms store their kind ids beside whole-node arms). Classified once in `emitters/shared.ts::classifyFieldStorageInfo` and cached on the slot; every storage-aware emitter reads the cached classification.
+How a slot's values are stored on the built node: `verbatim` (values as given), `boolean`/`count` (keyword presence collapsed: whether the keyword is there, how many times it occurs), `kindEnum` (every value is a literal arm — the slot stores kind ids), and `mixedEnum` (literal arms store their kind ids beside whole-node arms). Classified once in `emitters/shared.ts::classifyFieldStorageInfo` and cached on the slot; every storage-aware emitter reads the cached classification.
 
 ### `packages/model/src/node-model-members.ts::UnresolvedRef`
 
@@ -234,7 +234,7 @@ The opening text of the delimiter.
 
 ### `packages/model/src/node-model-members.ts::DelimiterFacets::run`
 
-The repeated-character text a delimiter run is made of, when the delimiter is a run.
+The repeated-character text a delimiter run is made of, when the delimiter is a run counted from the content. Absent for a run around content whose text can't hold the closer (`compiler/model/delimited.ts::textCanClose`): that one is written at its shortest.
 
 ### `packages/model/src/node-model-members.ts::Seat`
 
@@ -2487,7 +2487,7 @@ A shortest string that leads from `start` to an accepting state, found breadth f
 
 ### `packages/model/src/path-facts.ts::pathHasFacts`
 
-Whether a read path names every fact in a guard path, given the vocabulary's namespaces: the guard's kind matches, that is its root segment, any namespaces after the root and the segment that names the kind, and each remaining whole segment occurs in order, allowing other refinement facts between them. So `declaration.member.signature` does not read `declaration.member.method.signature`, a namespace guard such as `declaration.member` reads every kind beneath it, and a path with several modifiers has the facts of each path holding some of them in order. An absent read path matches nothing. Common's run time asks it over the generated `vocabularyNamespaces` (`portablePathHasFacts`); codegen's bindings ask it over `Vocabulary.namespaces` for a kind's read entries' `refines` stamp (`stampRefinements`) and a claim's base (`basePathOf`). It imports nothing, so the pinned reader and the pinned type program read it from the checkout.
+Whether a read path names every fact in a guard path, given the vocabulary's namespaces: the guard's kind matches, that is its root segment, any namespaces after the root and the segment that names the kind, and each remaining whole segment occurs in order, allowing other refinement facts between them. So `declaration.member.signature` does not read `declaration.member.method.signature`, a namespace guard such as `declaration.member` reads every kind beneath it, and a path with several modifiers has the facts of each path holding some of them in order. A fact that is the second half of one of `nestedValues` counts only when the guard names the first half too: `.protected` doesn't read `.private.protected`, which is one access level. A claim's `refines` stamp leaves `nestedValues` out, since the claim of `private protected` tests everything the claim of `protected` tests. An absent read path matches nothing. Common's run time asks it over the generated `vocabularyNamespaces` (`portablePathHasFacts`); codegen's bindings ask it over `Vocabulary.namespaces` for a kind's read entries' `refines` stamp (`stampRefinements`) and a claim's base (`basePathOf`). It imports nothing, so the pinned reader and the pinned type program read it from the checkout.
 
 ### `packages/model/src/portable-table.ts::textBuilt`
 
@@ -3031,7 +3031,7 @@ The delimiter's content facet: its facet name, and the kind of the content leaf 
 
 ### `packages/model/src/portable-table.ts::PortableDelimiterToken::meaning`
 
-The facets of the delimiter token that carry meaning.
+The facets of the delimiter token that carry meaning. One whose pattern admits only the grammar's whitespace carries none: C#'s `interpolation_close_brace` holds the blanks before its `}`, so `$"{ a }"` reads as `$"{a}"` does.
 
 ### `packages/model/src/portable-table.ts::PortableDelimiterToken::readOnly`
 

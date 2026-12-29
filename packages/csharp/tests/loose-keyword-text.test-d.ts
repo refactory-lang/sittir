@@ -1,6 +1,6 @@
 /**
- * Type-level pins: a slot whose arms are enum members admits each member's
- * kind id and refuses its spelling.
+ * Type-level pins: a slot that holds a list of keywords admits each keyword's
+ * kind id and its word, and refuses any other word.
  *
  * Compile-time only: `pnpm --filter @sittir/csharp type-check`.
  */
@@ -11,10 +11,11 @@ import { createEngine } from '@sittir/common';
 const cs = await createEngine(csharp);
 
 export function memberKindIdsAdmitted(): string {
-	return cs.build.classDeclaration({ modifiers: [csharp.kinds.PublicKeyword, csharp.kinds.StaticKeyword], name: 'C', declarationListBody: cs.build.declarationList([]) }).$render();
+	return cs.build.classDeclaration({ modifiers: [csharp.kinds.PublicKeyword, csharp.kinds.StaticKeyword], name: 'C', members: cs.build.declarationList([]) }).$render();
 }
 
-export function memberSpellingsRefused(): void {
-	// @ts-expect-error a modifier is given by its kind id, not its spelling
-	cs.build.classDeclaration({ modifiers: ['public', 'static'], name: 'C', declarationListBody: cs.build.declarationList([]) });
+export function wordsAdmitted(): void {
+	cs.build.classDeclaration({ modifiers: ['public', 'static'], name: 'C', members: cs.build.declarationList([]) });
+	// @ts-expect-error `class` is no modifier
+	cs.build.classDeclaration({ modifiers: ['public', 'class'], name: 'C', members: cs.build.declarationList([]) });
 }

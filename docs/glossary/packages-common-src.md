@@ -402,7 +402,7 @@ What a `where` callback receives: a Proxy whose members are the accessors of a k
 
 ### `packages/common/src/query.ts::itemsMeeting`
 
-What `some` of a slot records. Without a callback it is a `present` over the values the accessor returns. With one, the callback runs once for each kind the slot can hold (`querySlotKinds`), a kind the condition is not about is left out, the other plans are merged into as few arms as they allow (`mergedArms`), and one `child` step asks for an item one arm holds on. A single arm over every kind needs no kind test, since a slot number is keyed by its kind; otherwise each arm is guarded by the kinds it was recorded for, or a `not` would hold on a kind left out. A slot that holds only texts is refused, because a text has no slots, and so is a condition about no kind at all, which asks one item for slots no one kind has together and could never match.
+What `some` of a slot records. Without a callback it is a `present` over the values the accessor returns. With one, the callback runs once for each kind the slot can hold (`querySlotKinds`), a kind the condition is not about is left out, the other plans are merged into as few arms as they allow (`mergedArms`), and one `child` step asks for an item one arm holds on. A single arm over every kind needs no kind test, since a slot number is keyed by its kind; otherwise each arm is guarded by the kinds it was recorded for, or a `not` would hold on a kind left out. A slot that holds only texts is refused, because a text has no slots, and so is a condition about no kind at all, which asks one item for slots no one kind has together and could never match. Inside another `some`, `among` are the kinds the outer item can be. A name or flag that only the items of another of them have, or a slot that holds items only there, leaves this kind out (`SKIPS`), so the outer condition is refused only when it is about none of them.
 
 ### `packages/common/src/query.ts::shapeSome`
 
@@ -450,7 +450,7 @@ A recorder's `is`: for a known kind, the plan `queryModifiers` gives the flag; a
 
 ### `packages/common/src/query.ts::slotFlagRef`
 
-A text slot's `is`: the test `querySlotModifiers` gives for the kind, the slot's accessor and the flag. The test's `types` record an `is` leaf over the slot, which holds when a value the slot holds is of a kind that always carries the flag: a membership test the native walk runs on the id the read stores for each value, kind-id leaves included, with no text compared at run time. Its `kinds` record a `child` step over the slot whose condition holds on a node that is one of those kinds and passes that kind's own plan for the flag (`carriedBy`). The two combine by `or` (`anyOf`), and are asked of the slot the accessor's value is held in (`heldAt`). A flag with no test is refused naming the slot, and one whose answer is a refusal is refused naming the kind whose context decides it.
+A text slot's `is`: the test `querySlotModifiers` gives for the kind, the slot's accessor and the flag. The test's `types` record an `is` leaf over the slot, which holds when a value the slot holds is of a kind that always carries the flag: a membership test the native walk runs on the id the read stores for each value, kind-id leaves included, with no text compared at run time. Its `kinds` record a `child` step over the slot whose condition holds on a node that is one of those kinds and passes that kind's own plan for the flag (`carriedBy`). The two combine by `or` (`anyOf`), and are asked of the slot the accessor's value is held in (`heldAt`). A flag with no test is refused naming the slot, unless the same slot of another kind the item can be (`among`) has one: then the condition is not about this kind (`SKIPS`). One whose answer is a refusal is refused naming the kind whose context decides it.
 
 ### `packages/common/src/query.ts::anyOf`
 
@@ -974,10 +974,6 @@ How the native query names a node it found that has a record of its own: the rec
 ### `packages/common/src/language.ts::kindOf`
 
 A value's kind, as the kind test and a query's slot entries read it: a node's numeric `$type`, or a bare kind id itself, since a keyword leaf reads as its kind id and the guards read it that way; anything else has none. A walk yields a node its read stores as a unit as that bare id, as a slot read stores it (`batches`), so its entry's kind is the id on every route; a coordinate's `$type` stays the shared stamp.
-
-### `packages/common/src/runtime.ts::coerceBitflagStorage`
-
-A bitflag slot's loose input as the number the slot stores: a number as it is (0 as absent), an array as the union of its items' bits, and a node or text as the bit of its text's position in `texts`. Absent, `false`, an unknown text or no bits at all store as `undefined`. The factories call it.
 
 ### `packages/common/src/runtime.ts::coerceBooleanKeywordStorage`
 
@@ -2053,6 +2049,14 @@ Runs a callback of `render` or `create` through the `attempt` of the engine's st
 
 A render handle whose text and save are the wrapped render's, written through `writeText`. It calls `release` once the text was made, because the text is kept and answers `toString`, `print` and `save` from then on. A handle that is disposed first disposes the wrapped render, then calls `release`, also when that first step throws. One that was only saved holds on to the node: each save is written from it anew.
 
+### `packages/common/src/create-engine.ts::textAdmitterOf`
+
+The handle's `admitText`, chosen once at assembly: `undefined` in the default mode, and in `'runtime'` mode a check that throws when the text a builder's parts make is not the text of its kind.
+
+### `packages/common/src/create-engine.ts::groupAdmitterOf`
+
+The handle's `admitGroup`, chosen once at assembly: `undefined` in the default mode, and in `'runtime'` mode a check that throws when a part of an optional group is given without one the group needs, naming both.
+
 ### `packages/common/src/verify-structure.ts::checkRow`
 
 One kind's structure row checked against one node's stored values: its required slots, its single-valued and non-empty lists, its `final` list rule (`checkFinal`), the texts in slots that take none (`checkTexts`), its node-only slots (`rejectNonNode` and `rejectForeignKind`), its boolean, kind id and text slots (`requireScalar`, which holds each item of a list to the slot and names the index of one that fails; every single-valued one, a registered option such as a terminator included, has a `single` row too, so a list there is refused as a list), each node of a fold it stores at a narrowed position (`placementMisfit`, against the fold's own row in `table`, thrown after the slot's label), and its choice of arms (`checkArms`). `verifyStructure` runs it on each object node it walks; a record builder runs it on the values it is about to write (`storedVerifierOf`).
@@ -2497,7 +2501,15 @@ A node's slot by accessor: the native read when the tree registered one, else th
 
 ### `packages/common/src/record-view.ts::slotItems`
 
-The items a node's slot holds, read through its accessor: the accessor's value, called when it is a method, as an array (a single item wrapped, an absent one and any slot of an opaque token empty). The query facet's slot views read slots through it, and the portable reads of a slot whose accessor decides its value (`accessedValues`).
+The items a node's slot holds, read through its accessor: the accessor's value, called when it is a method, as an array (a single item wrapped, an absent one and any slot of an opaque token empty). It takes the slot as the tree stores it where a native reader does (`slotReader`), so a wrapper the getter reads through is one item. The portable reads of a slot whose accessor decides its value go through it (`accessedValues`).
+
+### `packages/common/src/record-view.ts::getterItems`
+
+The items a node's slot gives through its getter, as an array like `slotItems`: where the getter reads through a wrapper, the items inside it. The query facet's slot views read slots through it.
+
+### `packages/common/src/record-view.ts::itemsRead`
+
+A slot's value as an array, from its reader or its stored value: a single item wrapped, an absent one empty, and nothing for a slot of an opaque token.
 
 ### `packages/common/src/record-view.ts::recordCount`
 
@@ -3231,7 +3243,7 @@ The refusal of a part of a draft that reaches anything but the builders of its o
 
 ### `packages/common/src/draft.ts::DraftSession`
 
-The constructions of one callback. It keeps each draft node's data in a `WeakMap`, made on the first construction, and the handle its builders run under. The handle is the callback's own: its `records` are the language's draft builders, so the dispatch of `factories/raw.ts` sends every nested build to them, and it carries none of the engine's middleware, admission or `settle`, which take finished nodes. It reads the engine through the engine's own handle, so disposal reaches it.
+The constructions of one callback. It keeps each draft node's data in a `WeakMap`, made on the first construction, and the handle its builders run under. The handle is the callback's own: its `records` are the language's draft builders, so the dispatch of `factories/raw.ts` sends every nested build to them, and it carries none of the engine's middleware or `settle`, which take finished nodes, nor its `admit`, since a draft checks what it is given when it stages a node. It does carry the engine's `admitText` and `admitGroup`: the parts of an optional group are only complete in the builder that derives them, so a draft's builders check them as any other builder does. It reads the engine through the engine's own handle, so disposal reaches it.
 
 It also knows the parts of the draft the callback has been shown, and the item behind each (`show`, `partOf`). Its builders take such a part as a node.
 

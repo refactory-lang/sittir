@@ -41,13 +41,14 @@ describe('holds', () => {
 		expect([undefined, 0, 1].map((held) => holds({ op: 'present', ...NAME }, counting(held)))).toEqual([false, false, true]);
 	});
 
-	it('keeps the place of a hole among the children of a child step, on which no condition holds', () => {
+	it('holds no condition on a hole among the children of a child step, and anchors past it', () => {
 		const child: PlanSubjects = { texts };
 		const always: QueryPlan<QuerySubject> = { op: 'and', of: [] };
 		const holding = (children: readonly (PlanSubjects | undefined)[], anchor?: 'first' | 'last'): boolean =>
 			holds({ op: 'child', ...NAME, ...(anchor === undefined ? {} : { anchor }), of: always }, { texts, children: () => children });
-		expect([holding([undefined, child]), holding([undefined, child], 'first'), holding([undefined, child], 'last')]).toEqual([true, false, true]);
-		expect(holding([undefined])).toBe(false);
+		expect([holding([undefined, child]), holding([undefined, child], 'first'), holding([undefined, child], 'last')]).toEqual([true, true, true]);
+		expect(holding([child, undefined], 'last')).toBe(true);
+		expect([holding([undefined]), holding([undefined], 'first')]).toEqual([false, false]);
 	});
 
 	it('holds an absence leaf when a reached node has the slot and it holds nothing', () => {

@@ -37,20 +37,21 @@ describe("C#'s recursive_pattern: every occurrence of a slot is among its source
 	});
 });
 
-describe("C#'s query clause slot keeps the name of the hidden rule it was inlined from", () => {
+describe("a slot TypeScript names nowhere keeps the name of the hidden rule it was inlined from", () => {
 	let nodeMap: Awaited<ReturnType<typeof compileGrammar>>['nodeMap'];
 
 	beforeAll(async () => {
-		({ nodeMap } = await compileGrammar({ package: grammarPackage('csharp') }));
+		({ nodeMap } = await compileGrammar({ package: grammarPackage('typescript') }));
 	}, FULL_PIPELINE_TIMEOUT);
 
-	for (const kind of ['query_expression', 'query_body_group']) {
-		it(`${kind} holds select_or_group_clause, not content`, () => {
-			const names = (nodeMap.nodes.get(kind) as unknown as { slots: readonly { storageName: string }[] }).slots.map((slot) => slot.storageName);
-			expect(names).toContain('select_or_group_clause');
-			expect(names).not.toContain('content');
-		});
-	}
+	it.each([
+		['rest_pattern', 'lhs_expression'],
+		['namespace_export', 'module_export_name']
+	])('%s holds %s, not content', (kind, name) => {
+		const names = (nodeMap.nodes.get(kind) as unknown as { slots: readonly { storageName: string }[] }).slots.map((slot) => slot.storageName);
+		expect(names).toContain(name);
+		expect(names).not.toContain('content');
+	});
 });
 
 describe('a rule id resolves to the slot of the kind that owns it, through each alias of that kind too', () => {

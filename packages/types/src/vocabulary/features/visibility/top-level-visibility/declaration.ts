@@ -6,9 +6,6 @@ export namespace Declaration {
 		readonly accessLevel?: Modifier<V.AccessLevel.Any<G>>;
 	}
 	export namespace Type {
-		export interface Struct<G extends GrammarMap> {
-			readonly accessLevel?: Modifier<V.AccessLevel.Any<G>>;
-		}
 		export interface TypeAlias<G extends GrammarMap> {
 			readonly accessLevel?: Modifier<V.AccessLevel.Any<G>>;
 		}

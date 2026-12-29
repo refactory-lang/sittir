@@ -23,7 +23,7 @@ interface Covering {
 	readonly overlapping: readonly string[];
 }
 
-const CASE_LIMIT = 4096;
+const CASE_LIMIT = 16_384;
 
 class Undecided extends Error {}
 

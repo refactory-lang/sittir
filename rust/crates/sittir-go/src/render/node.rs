@@ -3689,29 +3689,29 @@ impl ::sittir_core::render::Render for ImportSpecNameNodeSlotRecord<'_> {
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ImportSpecModuleNodeSlotRecord)]
 pub enum ImportSpecModuleNodeSlot {
-    #[kind(kind::RAW_STRING_LITERAL)]
-    RawStringLiteral(RawStringLiteralNode),
     #[kind(kind::INTERPRETED_STRING_LITERAL)]
     InterpretedStringLiteral(InterpretedStringLiteralNode),
+    #[kind(kind::RAW_STRING_LITERAL)]
+    RawStringLiteral(RawStringLiteralNode),
 }
 
 impl ::sittir_core::prepare::Prepare for ImportSpecModuleNodeSlot {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
-            ImportSpecModuleNodeSlot::RawStringLiteral(t) => t.prepare(ctx),
             ImportSpecModuleNodeSlot::InterpretedStringLiteral(t) => t.prepare(ctx),
+            ImportSpecModuleNodeSlot::RawStringLiteral(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
-            ImportSpecModuleNodeSlot::RawStringLiteral(t) => t.gap_edges(),
             ImportSpecModuleNodeSlot::InterpretedStringLiteral(t) => t.gap_edges(),
+            ImportSpecModuleNodeSlot::RawStringLiteral(t) => t.gap_edges(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
-            ImportSpecModuleNodeSlot::RawStringLiteral(t) => t.source_coordinate(),
             ImportSpecModuleNodeSlot::InterpretedStringLiteral(t) => t.source_coordinate(),
+            ImportSpecModuleNodeSlot::RawStringLiteral(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -3725,8 +3725,8 @@ impl ::sittir_core::prepare::Prepare for ImportSpecModuleNodeSlot {
 impl ::sittir_core::view::KindOf for ImportSpecModuleNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::RawStringLiteral(inner) => inner.kind_in(kinds),
             Self::InterpretedStringLiteral(inner) => inner.kind_in(kinds),
+            Self::RawStringLiteral(inner) => inner.kind_in(kinds),
         }
     }
 }
@@ -3734,8 +3734,8 @@ impl ::sittir_core::view::KindOf for ImportSpecModuleNodeSlot {
 impl ::sittir_core::render::Render for ImportSpecModuleNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            ImportSpecModuleNodeSlot::RawStringLiteral(inner) => inner.render(w),
             ImportSpecModuleNodeSlot::InterpretedStringLiteral(inner) => inner.render(w),
+            ImportSpecModuleNodeSlot::RawStringLiteral(inner) => inner.render(w),
         }
     }
 }
@@ -3744,8 +3744,8 @@ impl ::sittir_core::render::Render for ImportSpecModuleNodeSlot {
 impl ::sittir_core::view::KindOf for ImportSpecModuleNodeSlotRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::RawStringLiteral(inner) => inner.kind_in(kinds),
             Self::InterpretedStringLiteral(inner) => inner.kind_in(kinds),
+            Self::RawStringLiteral(inner) => inner.kind_in(kinds),
         }
     }
 }
@@ -3753,8 +3753,8 @@ impl ::sittir_core::view::KindOf for ImportSpecModuleNodeSlotRecord<'_> {
 impl ::sittir_core::render::Render for ImportSpecModuleNodeSlotRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            ImportSpecModuleNodeSlotRecord::RawStringLiteral(inner) => inner.render(w),
             ImportSpecModuleNodeSlotRecord::InterpretedStringLiteral(inner) => inner.render(w),
+            ImportSpecModuleNodeSlotRecord::RawStringLiteral(inner) => inner.render(w),
         }
     }
 }
@@ -18247,7 +18247,7 @@ fn prepare_field_declaration_embedded<N: FieldDeclarationEmbeddedPrepare + ?Size
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::FLOAT_LITERAL_POINT, interior = "^(?<integer>(?:[0-9](?:_?[0-9])*))\\.(?<fraction>(?:[0-9](?:_?[0-9])*))?(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))?)?$", words = 7, fields = FloatLiteralPointFields, prepare = FloatLiteralPointPrepare, view = FloatLiteralPointNodeRecord, prepare_fn = prepare_float_literal_point)]
+#[node(kind = kind::FLOAT_LITERAL_POINT, interior = "^(?<integer>(?:[0-9](?:_?[0-9])*))\\.(?<fraction>(?:[0-9](?:_?[0-9])*))?(?:(?<marker>e|E)(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*)))?$", words = 7, fields = FloatLiteralPointFields, prepare = FloatLiteralPointPrepare, view = FloatLiteralPointNodeRecord, prepare_fn = prepare_float_literal_point)]
 pub struct FloatLiteralPointNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -18341,7 +18341,7 @@ fn prepare_float_literal_point<N: FloatLiteralPointPrepare + ?Sized>(node: &mut 
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::FLOAT_LITERAL_LEADING_POINT, interior = "^\\.(?<fraction>(?:[0-9](?:_?[0-9])*))(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))?)?$", words = 6, fields = FloatLiteralLeadingPointFields, prepare = FloatLiteralLeadingPointPrepare, view = FloatLiteralLeadingPointNodeRecord, prepare_fn = prepare_float_literal_leading_point)]
+#[node(kind = kind::FLOAT_LITERAL_LEADING_POINT, interior = "^\\.(?<fraction>(?:[0-9](?:_?[0-9])*))(?:(?<marker>e|E)(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*)))?$", words = 6, fields = FloatLiteralLeadingPointFields, prepare = FloatLiteralLeadingPointPrepare, view = FloatLiteralLeadingPointNodeRecord, prepare_fn = prepare_float_literal_leading_point)]
 pub struct FloatLiteralLeadingPointNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -19253,7 +19253,7 @@ fn prepare_imaginary_literal_hex<N: ImaginaryLiteralHexPrepare + ?Sized>(node: &
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::IMAGINARY_LITERAL_FLOAT_POINT, interior = "^(?<integer>(?:[0-9](?:_?[0-9])*))\\.(?<fraction>(?:[0-9](?:_?[0-9])*))?(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))?)?i$", words = 7, fields = ImaginaryLiteralFloatPointFields, prepare = ImaginaryLiteralFloatPointPrepare, view = ImaginaryLiteralFloatPointNodeRecord, prepare_fn = prepare_imaginary_literal_float_point)]
+#[node(kind = kind::IMAGINARY_LITERAL_FLOAT_POINT, interior = "^(?<integer>(?:[0-9](?:_?[0-9])*))\\.(?<fraction>(?:[0-9](?:_?[0-9])*))?(?:(?<marker>e|E)(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*)))?i$", words = 7, fields = ImaginaryLiteralFloatPointFields, prepare = ImaginaryLiteralFloatPointPrepare, view = ImaginaryLiteralFloatPointNodeRecord, prepare_fn = prepare_imaginary_literal_float_point)]
 pub struct ImaginaryLiteralFloatPointNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -19347,7 +19347,7 @@ fn prepare_imaginary_literal_float_point<N: ImaginaryLiteralFloatPointPrepare + 
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::IMAGINARY_LITERAL_FLOAT_LEADING_POINT, interior = "^\\.(?<fraction>(?:[0-9](?:_?[0-9])*))(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))?)?i$", words = 6, fields = ImaginaryLiteralFloatLeadingPointFields, prepare = ImaginaryLiteralFloatLeadingPointPrepare, view = ImaginaryLiteralFloatLeadingPointNodeRecord, prepare_fn = prepare_imaginary_literal_float_leading_point)]
+#[node(kind = kind::IMAGINARY_LITERAL_FLOAT_LEADING_POINT, interior = "^\\.(?<fraction>(?:[0-9](?:_?[0-9])*))(?:(?<marker>e|E)(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*)))?i$", words = 6, fields = ImaginaryLiteralFloatLeadingPointFields, prepare = ImaginaryLiteralFloatLeadingPointPrepare, view = ImaginaryLiteralFloatLeadingPointNodeRecord, prepare_fn = prepare_imaginary_literal_float_leading_point)]
 pub struct ImaginaryLiteralFloatLeadingPointNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -25728,8 +25728,8 @@ impl ::sittir_core::prepare::SeatTarget for ImportDeclarationNamesNodeSlot {
 impl ::sittir_core::prepare::SeatTarget for ImportSpecModuleNodeSlot {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
-            Self::RawStringLiteral(t) => t.seat_target(table, ctx),
             Self::InterpretedStringLiteral(t) => t.seat_target(table, ctx),
+            Self::RawStringLiteral(t) => t.seat_target(table, ctx),
         }
     }
 }

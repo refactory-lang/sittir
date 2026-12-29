@@ -367,8 +367,8 @@ impl Plan {
     /// leaf when the read stamps one of its delimiters on the node, an `is`
     /// leaf when a node or unit the slot holds (or the node itself) has one of
     /// the types, and a child step when its condition holds on one of the
-    /// slot's nodes and units its place and anchor keep, which count a hole of
-    /// a list as one of them, on which no condition holds. The kind of a node its
+    /// slot's nodes and units its place and anchor keep. A hole of a list keeps
+    /// its place among them, on which no condition holds; an anchor skips it. The kind of a node its
     /// holder's read stores as a unit is that unit's id, which its coordinate
     /// doesn't carry.
     pub fn holds(&self, nodes: &mut dyn Nodes<'_>, at: &Kid, kind: crate::types::KindId, ctx: &QueryCtx<'_>) -> bool {
@@ -387,7 +387,7 @@ impl Plan {
             Plan::Child { slots, anchor, at: place, of } => {
                 let mut held = Vec::new();
                 let mut take = |hit: Hit<'_>| {
-                    if hit.node.is_some() || hit.text.is_none() {
+                    if hit.node.is_some() || (hit.text.is_none() && anchor.is_none()) {
                         held.push(hit.node);
                     }
                 };

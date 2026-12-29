@@ -5,7 +5,7 @@ import { AssembledLexedPattern, AssembledPattern } from '../../compiler/model/no
 import { CHOICE, FIELD, OPTIONAL, PATTERN, SEQ, STRING } from '@sittir/model/rule-types'; // @rule-type-consts
 import { flatten } from '../../compiler/flatten.ts';
 import { collidesWithEarlier, interiorTextForm, numberSlotsSpellValue, textFormsCollide } from '../interior.ts';
-import { assertUnambiguous, interiorEntryPattern, kindNumberShape, numberSlotsOf, type InteriorEntry } from '../../compiler/model/interior.ts';
+import { assertUnambiguous, interiorEntryPattern, interiorOf, kindNumberShape, numberSlotsOf, type InteriorEntry } from '../../compiler/model/interior.ts';
 
 describe('interiorEntryPattern', () => {
 	it('escapes literals and names slots, flags and enums', () => {
@@ -55,6 +55,25 @@ describe('interiorOf', () => {
 
 	it('fails closed, naming the kind, when a lexed kind is not a sequence', () => {
 		expect(() => withGeneratedIdTablesNode((kindEntries) => lexed({ type: CHOICE, members: [{ type: STRING, value: 'a' }, { type: STRING, value: 'b' }] }, kindEntries))).toThrow(/'shape' is a lexed kind but its render rule is a CHOICE/);
+	});
+
+	it('takes the parts of an optional group together or not at all', () => {
+		const field = (name: string, content: object) => ({ type: FIELD, name, content });
+		const oneOf = (...values: string[]) => ({ type: CHOICE, members: values.map((value) => ({ type: STRING, value })) });
+		const node = withGeneratedIdTablesNode((kindEntries) => lexed({
+			type: SEQ,
+			members: [
+				field('integer', { type: PATTERN, value: '[0-9]+' }),
+				{ type: OPTIONAL, content: { type: SEQ, members: [
+					field('marker', oneOf('e', 'E')),
+					{ type: OPTIONAL, content: field('sign', oneOf('-', '+')) },
+					field('exponent', { type: PATTERN, value: '[0-9]+' })
+				] } }
+			]
+		}, kindEntries));
+		const whole = new RegExp(interiorOf(node)!.regex, 'su');
+		expect(['1', '1e5', '1E+5'].filter((text) => whole.test(text))).toEqual(['1', '1e5', '1E+5']);
+		expect(['1e', '1e+', '1+', '1+5', '15'].filter((text) => whole.test(text))).toEqual(['15']);
 	});
 
 	it('fails closed, naming the kind and the member, when a member is neither template text nor a slot', () => {

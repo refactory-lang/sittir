@@ -46,6 +46,17 @@ describe('some item of a slot', () => {
 		expect(found[0]!.$equals(calls.find()!)).toBe(true);
 	});
 
+	it('asks an item of an item for what only some of the kinds in between can hold', () => {
+		const returns = (values: string) => py.parse(`def f():\n    return ${values}\n`).$query().$descendants.ofType(K.ReturnStatement);
+		const found = (condition: Parameters<ReturnType<typeof returns>['where']>[0]) => ['[1.0j]', '(1.0j, 2)', '{1.0j}', '[1.0]', '{}', '{1: 2}', '[]'].filter((values) => returns(values).where(condition).find() !== undefined);
+		const holding = ['[1.0j]', '(1.0j, 2)', '{1.0j}'];
+		expect(found((r) => r.expressions.some((e) => e.elements.is('imaginary')))).toEqual(holding);
+		expect(found((r) => r.expressions.some((e) => e.elements.some((i) => i.is('imaginary'))))).toEqual(holding);
+		expect(found((r) => r.expressions.some((e) => e.elements.some((i) => i.key.eq('1'))))).toEqual(['{1: 2}']);
+		expect(() => found((r) => r.expressions.some((e: any) => e.elements.some((i: any) => i.nothing.eq('1'))))).toThrow(/nothing is not a slot/);
+		expect(() => found((r) => r.expressions.some((e: any) => e.elements.is('nothing')))).toThrow(/declares the modifier nothing/);
+	});
+
 	it('is only about the items that have the slots its tests read, under `not` too', () => {
 		const some = (condition: Parameters<Parameters<Parameters<ReturnType<typeof functions>['where']>[0]>[0]['parameters']['some']>[0]) => namesOf(functions().where((f) => f.parameters.some(condition)));
 		expect(some((p) => p.name.eq('x').not())).toEqual(['typed', 'other']);

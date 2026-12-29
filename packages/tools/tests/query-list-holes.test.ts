@@ -25,8 +25,8 @@ const LISTS: readonly (readonly [grammar: GrammarName, kind: string, slot: strin
 	['typescript', 'Array', 'elements', '[a, b]\n', ['a', 'b']],
 	['typescript', 'Array', 'elements', '[]\n', []],
 	['typescript', 'Array', 'elements', '[,]\n', [null, null]],
-	['csharp', 'ArrayRankSpecifier', 'expressions', 'byte[,] x;\n', [null, null]],
-	['csharp', 'ArrayRankSpecifier', 'expressions', 'var x = new byte[1, 2];\n', ['1', '2']],
+	['csharp', 'ArrayRankSpecifier', 'lengths', 'byte[,] x;\n', [null, null]],
+	['csharp', 'ArrayRankSpecifier', 'lengths', 'var x = new byte[1, 2];\n', ['1', '2']],
 	['csharp', 'ArrayType', 'rank', 'byte[,] x;\n', [null, null]],
 	['regex', 'Alternation', 'terms', 'a||b', ['a', null, 'b']],
 	['regex', 'Alternation', 'terms', '|b', [null, 'b']]
@@ -71,7 +71,7 @@ describe.each(['arena', 'object'] as const)('a hole in a list is an item, in %s 
 			rust: treeOf(node)!.query!.planHolds([nodeAddressOf(node as never)!], plan, routeReadOf(node))[0],
 			javascript: conditionReads(rows, node, { up: 0, via: [], plan })
 		});
-		const [middle, ends] = [ofSource('[a, , b]\n'), ofSource('[,]\n')];
+		const [middle, ends, starts] = [ofSource('[a, , b]\n'), ofSource('[,]\n'), ofSource('[, a]\n')];
 		const isIdentifier: QueryPlan = { op: 'is', self: true, types: [kinds.Identifier!] };
 		const child = (more: object, of: QueryPlan = isIdentifier): QueryPlan => ({ op: 'child', ...elements, ...more, of });
 		const expected: readonly (readonly [node: { readonly $type: number }, plan: QueryPlan, holds: boolean])[] = [
@@ -85,6 +85,9 @@ describe.each(['arena', 'object'] as const)('a hole in a list is an item, in %s 
 			[middle, child({ at: 1 }, { op: 'not', of: isIdentifier }), false],
 			[middle, child({ at: -1 }), true],
 			[ends, child({ anchor: 'first' }), false],
+			[starts, child({ anchor: 'first' }), true],
+			[starts, child({ anchor: 'only' }), true],
+			[starts, child({ at: 0 }), false],
 			[ends, { op: 'present', ...elements }, true],
 			[ends, { op: 'absent', ...elements }, false],
 			[ends, { op: 'is', ...elements, types: [kinds.Identifier!] }, false]

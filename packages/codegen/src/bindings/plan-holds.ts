@@ -46,7 +46,7 @@ export function holds(plan: QueryPlan<QuerySubject>, subjects: PlanSubjects): bo
 		case 'is':
 			return types(plan).some((type) => plan.types.includes(type));
 		case 'child':
-			return anchoredValues(children(plan), plan.anchor).some((child) => child !== undefined && holds(plan.of, child));
+			return anchoredValues(plan.anchor === undefined ? children(plan) : children(plan).filter((child) => child !== undefined), plan.anchor).some((child) => child !== undefined && holds(plan.of, child));
 		case 'not':
 			return !holds(plan.of, subjects);
 		case 'and':

@@ -8,7 +8,8 @@
 // its code equals master's, master, feature and the candidates) as a version
 // of <trees-dir>/<tree>, in object storage and, with ARENA, as <tree>-arena in
 // arena storage too (with ARENA_ONLY, in arena storage alone); the comparisons
-// the paired-refs summary reports (--versus); the identity tree, base meaning
+// the paired-refs summary reports (--versus); the versions held to the arena
+// memory ceilings, feature and the candidates (--ceilings); the identity tree, base meaning
 // master when master stands for the merge base, read in object storage when
 // that is measured; the cargo profile; the rows, or with none the named
 // kinds (--kinds) or else every kind a run takes unnamed, and the
@@ -54,6 +55,7 @@ export function pairedArgs({ refs, trees, arena, arenaOnly, identity, rows, kind
 		...versus,
 		'--identity',
 		measured.has(named) ? named : `${named}-arena`,
+		...(arena ? ['--ceilings', ...['feature', ...candidates].map((tree) => `${tree}-arena`)] : []),
 		'--profile',
 		refs.profile,
 		...(rows.length ? ['--rows', ...rows] : [...(kinds.length ? ['--kinds', ...kinds] : []), '--gc']),

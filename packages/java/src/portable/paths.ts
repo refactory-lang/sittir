@@ -506,7 +506,7 @@ export const pathOf246 = (node: any): any => {
 	const held3 = holds4(node_modifiers_items);
 	if (!held1 && !held2 && !held3) return 'declaration.type.enum';
 	if (held1) return 'declaration.type.enum.public';
-	if (held2) return 'declaration.type.enum.protected';
+	if (held2) return 'declaration.type.enum.protected.internal';
 	return 'declaration.type.enum.private';
 };
 
@@ -518,7 +518,7 @@ export const pathOf250 = (node: any): any => {
 	const held3 = holds4(node_modifiers_items);
 	if (!held1 && !held2 && !held3) return 'declaration.type.class';
 	if (held1) return 'declaration.type.class.public';
-	if (held2) return 'declaration.type.class.protected';
+	if (held2) return 'declaration.type.class.protected.internal';
 	return 'declaration.type.class.private';
 };
 
@@ -530,7 +530,7 @@ export const pathOf261 = (node: any): any => {
 	const held3 = holds4(node_modifiers_items);
 	if (!held1 && !held2 && !held3) return 'declaration.member.constructor';
 	if (held1) return 'declaration.member.constructor.public';
-	if (held2) return 'declaration.member.constructor.protected';
+	if (held2) return 'declaration.member.constructor.protected.internal';
 	return 'declaration.member.constructor.private';
 };
 
@@ -542,7 +542,7 @@ export const pathOf266 = (node: any): any => {
 	const held3 = holds4(node_modifiers_items);
 	if (!held1 && !held2 && !held3) return 'declaration.member.field';
 	if (held1) return 'declaration.member.field.public';
-	if (held2) return 'declaration.member.field.protected';
+	if (held2) return 'declaration.member.field.protected.internal';
 	return 'declaration.member.field.private';
 };
 
@@ -552,7 +552,7 @@ export const pathOf267 = (node: any): any => {
 	const held0 = holds2(node_modifiers_items);
 	if (held0) return 'declaration.type.class.record.public';
 	const held1 = holds3(node_modifiers_items);
-	if (held1) return 'declaration.type.class.record.protected';
+	if (held1) return 'declaration.type.class.record.protected.internal';
 	const held2 = holds4(node_modifiers_items);
 	if (held2) return 'declaration.type.class.record.private';
 	return 'declaration.type.class.record';
@@ -564,7 +564,7 @@ export const pathOf268 = (node: any): any => {
 	const held0 = holds2(node_modifiers_items);
 	if (held0) return 'declaration.type.interface.annotation.public';
 	const held1 = holds3(node_modifiers_items);
-	if (held1) return 'declaration.type.interface.annotation.protected';
+	if (held1) return 'declaration.type.interface.annotation.protected.internal';
 	const held2 = holds4(node_modifiers_items);
 	if (held2) return 'declaration.type.interface.annotation.private';
 	return 'declaration.type.interface.annotation';
@@ -590,7 +590,7 @@ export const pathOf272 = (node: any): any => {
 	const held3 = holds4(node_modifiers_items);
 	if (!held1 && !held2 && !held3) return 'declaration.type.interface';
 	if (held1) return 'declaration.type.interface.public';
-	if (held2) return 'declaration.type.interface.protected';
+	if (held2) return 'declaration.type.interface.protected.internal';
 	return 'declaration.type.interface.private';
 };
 
@@ -767,28 +767,28 @@ export const pathOf296 = (node: any): any => {
 	)
 		return 'declaration.member.method';
 	if (held1 && !held4 && !held13) return 'declaration.member.method.static.public';
-	if (held2 && !held5 && !held14) return 'declaration.member.method.static.protected';
+	if (held2 && !held5 && !held14) return 'declaration.member.method.static.protected.internal';
 	if (held3 && !held6 && !held15) return 'declaration.member.method.static.private';
 	if (held4) return 'declaration.member.method.signature.static.extern.public';
-	if (held5) return 'declaration.member.method.signature.static.extern.protected';
+	if (held5) return 'declaration.member.method.signature.static.extern.protected.internal';
 	if (held6) return 'declaration.member.method.signature.static.extern.private';
 	if (held7 && !held13 && !held14 && !held15 && !held16 && !held21) return 'declaration.member.method.static';
 	if (held8 && !held11 && !held13 && !held17 && !held22) return 'declaration.member.method.public';
-	if (held9 && !held12 && !held14 && !held18 && !held23) return 'declaration.member.method.protected';
+	if (held9 && !held12 && !held14 && !held18 && !held23) return 'declaration.member.method.protected.internal';
 	if (held10 && !held15 && !held19 && !held24) return 'declaration.member.method.private';
 	if (held11) return 'declaration.member.method.signature.abstract.public';
-	if (held12) return 'declaration.member.method.signature.abstract.protected';
+	if (held12) return 'declaration.member.method.signature.abstract.protected.internal';
 	if (held13) return 'declaration.member.method.signature.static.public';
-	if (held14) return 'declaration.member.method.signature.static.protected';
+	if (held14) return 'declaration.member.method.signature.static.protected.internal';
 	if (held15) return 'declaration.member.method.signature.static.private';
 	if (held16) return 'declaration.member.method.signature.static.extern';
 	if (held17) return 'declaration.member.method.signature.extern.public';
-	if (held18) return 'declaration.member.method.signature.extern.protected';
+	if (held18) return 'declaration.member.method.signature.extern.protected.internal';
 	if (held19) return 'declaration.member.method.signature.extern.private';
 	if (held20) return 'declaration.member.method.signature.abstract';
 	if (held21) return 'declaration.member.method.signature.static';
 	if (held22) return 'declaration.member.method.signature.public';
-	if (held23) return 'declaration.member.method.signature.protected';
+	if (held23) return 'declaration.member.method.signature.protected.internal';
 	if (held24) return 'declaration.member.method.signature.private';
 	if (held25) return 'declaration.member.method.signature.extern';
 	return 'declaration.member.method.signature';
@@ -802,7 +802,7 @@ export const pathOf297 = (node: any): any => {
 	const held3 = holds4(node_modifiers_items);
 	if (!held1 && !held2 && !held3) return 'declaration.member.constructor.compact';
 	if (held1) return 'declaration.member.constructor.compact.public';
-	if (held2) return 'declaration.member.constructor.compact.protected';
+	if (held2) return 'declaration.member.constructor.compact.protected.internal';
 	return 'declaration.member.constructor.compact.private';
 };
 

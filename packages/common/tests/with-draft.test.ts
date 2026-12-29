@@ -1000,7 +1000,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 				return shown;
 			};
 			expect(modifiersIn(jv, (root) => root.statements()[0].body()[0].modifiers(), 'elements')).toEqual([[java.kinds.PublicKeyword], [java.kinds.StaticKeyword]]);
-			expect(modifiersIn(cs, (root) => root.topLevelItems()[0].declarationListBody().body()[0], 'modifiers')).toEqual([csharp.kinds.PublicKeyword, csharp.kinds.StaticKeyword]);
+			expect(modifiersIn(cs, (root) => root.statements()[0].members().body()[0].modifiers(), 'elements')).toEqual([csharp.kinds.PublicKeyword, csharp.kinds.StaticKeyword]);
 		});
 
 		it('are objects in the wrapper a list makes for one it is given', () => {
@@ -1100,7 +1100,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			const comments = (part: any): string[] => part.$trivia.leading().flatMap((entry: unknown) => (typeof entry === 'number' ? [] : [String(entry)]));
 			const root = cs.parse('b = x is [1, /* t */ _]; b = y is [2];') as any;
 			const edited = edit(placed(() => root), (draft, build) => {
-				const [first, second] = draft.topLevelItems.map((item: any) => item.statement.expressionStatementExpression.right.pattern);
+				const [first, second] = draft.statements.map((item: any) => item.statement.expressionStatementExpression.right.right);
 				first.elements.$trivia.with({ leading: ['/* l */'] });
 				second.elements = build.listPatternElements({ delimiter: Delimiter.Trailing }, first.elements);
 				expect([second.elements, second.elements[1]].map(comments)).toEqual([['/* l */'], ['/* t */']]);

@@ -8,7 +8,7 @@ A query finds nodes in parsed code: in a file, below a node, or in a whole proje
 | --- | --- |
 | [1. At a glance](#1-at-a-glance) | |
 | [2. Where a query starts](#2-where-a-query-starts) | built, except `$query(K)`, the verbs on `$query()` itself, and projects |
-| [3. The views](#3-the-views) | built, except `count()` and `some()` without a condition, and a slot's own view where the getter reads through a wrapper: it still gives the wrapper |
+| [3. The views](#3-the-views) | built, except `count()` and `some()` without a condition |
 | [4. Conditions](#4-conditions) | texts of slots, keywords, flags, patterns, `at` and `count` are built, each on what the slot's getter gives; the node's own text and `some` aren't |
 | [5. Portable paths](#5-portable-paths) | built, partly in JavaScript |
 | [6. In a project](#6-in-a-project) | not built |
@@ -130,7 +130,7 @@ A condition is recorded: the function gets a stand-in for the node, calls its te
 Four things are kept apart everywhere:
 
 - **Nothing in the slot:** a missing value, an empty list, a keyword that isn't there. It has no items, and `count().eq(0)` holds. An empty string is one item.
-- **A hole in a list,** as in typescript's `[a, , b]`: the getter gives `null` for it, so it is an item. `count()` and `some()` include it, and places count past it: `b` is at 2. It has no text and is no node, so `eq` and `match` fail on it, and so does every condition inside `some`, `not` included.
+- **A hole in a list,** as in typescript's `[a, , b]`: the getter gives `null` for it, so it is an item. `count()` and `some()` include it, and places count past it: `b` is at 2. It has no text and is no node, so `eq` and `match` fail on it, and so does every condition inside `some`, `not` included. A binding's anchored step, a leading or trailing `.` in its pattern, names a node, as in tree-sitter, so it skips holes.
 - **No such slot on this form.** Every test on it fails, `count().eq(0)` too. Only `not` around it holds.
 - **An error:** an unknown slot, a wrong value, a read that is over. It is reported, and no `not` turns it into a hit.
 

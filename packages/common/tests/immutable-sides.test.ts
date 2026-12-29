@@ -146,13 +146,13 @@ describe.each(['object', 'arena'] as const)('what a parse could not read between
 	const unread = (node: any): string[] => node.$trivia.inner().filter((entry: unknown) => typeof entry === 'object').map(String);
 
 	it.each([
-		['a setter', (node: any, value: any) => node.$with.expression(value)],
-		['a draft', (node: any, value: any) => node.$withEdits((draft: any) => (draft.expression = value))]
+		['a setter', (node: any) => node.$with.cases(...node.cases().slice(1))],
+		['a draft', (node: any) => node.$withEdits((draft: any) => void draft.cases.shift())]
 	] as const)('stays in the node through %s, and through a second one', async (_, edit) => {
-		using engine: any = await csharp.createEngine({ nodeStorage });
-		const once = edit(nodeOf(engine, 'class A { IEnumerable<int> M() { yield $$$ return x; } }', csharp.kinds.YieldStatement), engine.build.identifier('y'));
-		const twice = edit(once, engine.build.identifier('z'));
-		expect([once, twice].map((made) => [String(made), unread(made)])).toEqual([['yield $$$ return y;', ['$$$']], ['yield $$$ return z;', ['$$$']]]);
+		using engine: any = await go.createEngine({ nodeStorage });
+		const once = edit(nodeOf(engine, 'package p\n\nfunc f() {\n\tselect $$$ {\n\tcase <-a:\n\tcase <-b:\n\tcase <-c:\n\t}\n}\n', go.kinds.SelectStatement));
+		const twice = edit(once);
+		expect([once, twice].map((made) => [String(made), unread(made)])).toEqual([['select $$$ {\ncase <-b:\ncase <-c:\n}', ['$$$']], ['select $$$ {\ncase <-c:\n}', ['$$$']]]);
 	});
 
 	it('goes inside the brackets of a list set with items', async () => {
@@ -297,7 +297,7 @@ describe('a comment of a read that is placed on another node or carried by an ed
 describe.each(['object', 'arena'] as const)('a directive of a C# file, whose spaces and own comment are in none of its slots, in %s storage', (nodeStorage) => {
 	const directives = '#pragma  warning disable 414,3021 // why\n#line (1, 1) - (1, 3) 1 "a.cs"\n#region  a';
 	const file = (inside: string): string => `class A {\n  void M() {\n${inside}\n  }\n}\n`;
-	const bodyOf = (root: any): any => root.topLevelItems()[0].declarationListBody().body()[0].body();
+	const bodyOf = (root: any): any => root.statements()[0].members().body()[0].body();
 	const read = (node: any): unknown => node.$trivia.inner().filter((entry: unknown) => typeof entry === 'object').map((entry: any) => [entry.$type, String(entry), String(entry.content())]);
 
 	it('reads and prints as it did through an edit, an edit of that and on another node, after its read is released', async () => {
@@ -393,7 +393,7 @@ describe('the records an edit writes in arena storage', () => {
 		using engine: any = await csharp.createEngine({ nodeStorage: 'arena' });
 		const source = 'unsafe class A { delegate* unmanaged[Cdecl, Stdcall] /* 1 */ <int> f; }';
 		const node = engine.parse(source).$query().$descendants.ofType(csharp.kinds.CallingConvention).at(0);
-		const edit = (): any => node.$with.callingConventionArm(...node.callingConventionArm().elements());
+		const edit = (): any => node.$with.convention(...node.convention().elements());
 		expect([String(edit()), leftBy(engine, edit)]).toEqual(['unmanaged[Cdecl, Stdcall] /* 1 */', 0]);
 	});
 });

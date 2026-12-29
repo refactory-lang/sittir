@@ -7698,28 +7698,6 @@
           ]
         },
         {
-          "name": "type",
-          "route": "slot",
-          "slot": "return_type",
-          "path": [
-            {
-              "owner": "method_declaration",
-              "slot": "return_type"
-            }
-          ]
-        },
-        {
-          "name": "typeParameters",
-          "route": "slot",
-          "slot": "type_parameters",
-          "path": [
-            {
-              "owner": "method_declaration",
-              "slot": "type_parameters"
-            }
-          ]
-        },
-        {
           "name": "parameters",
           "route": "slot",
           "slot": "parameters",
@@ -7727,6 +7705,17 @@
             {
               "owner": "method_declaration",
               "slot": "parameters"
+            }
+          ]
+        },
+        {
+          "name": "type",
+          "route": "slot",
+          "slot": "return_type",
+          "path": [
+            {
+              "owner": "method_declaration",
+              "slot": "return_type"
             }
           ]
         },

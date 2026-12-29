@@ -10,9 +10,6 @@ export namespace Declaration {
 			readonly split?: number;
 		}
 	}
-	export interface Constant<G extends GrammarMap, K extends Under<'declaration.constant'> = 'declaration.constant'> {
-		readonly attributes?: Slot<G, K, 'attributes', V.Attribute.Any<G>>[];
-	}
 	export interface Module<G extends GrammarMap, K extends Under<'declaration.module'> = 'declaration.module'> {
 		readonly attributes?: Slot<G, K, 'attributes', V.Attribute.Any<G>>[];
 	}
@@ -53,8 +50,12 @@ export namespace Declaration {
 			readonly nonSealed?: Modifier;
 			readonly permitting?: Slot<G, K, 'permitting', V.Type.Any<G>>[];
 			readonly sealed?: Modifier;
-			readonly static?: Modifier;
 			readonly strictfp?: Modifier;
+		}
+		export namespace Class {
+			export interface Record<G extends GrammarMap, K extends Under<'declaration.type.class.record'> = 'declaration.type.class.record'> {
+				readonly parameters: Slot<G, K, 'parameters', V.Declaration.Parameter.Any<G>>[];
+			}
 		}
 		export interface Enum<G extends GrammarMap, K extends Under<'declaration.type.enum'> = 'declaration.type.enum'> {
 			readonly strictfp?: Modifier;
