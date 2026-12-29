@@ -1414,6 +1414,19 @@ macro_rules! napi_engine {
                 $crate::napi_engine::check_external_buffers(&env)
             }
 
+            /// One turn of the engine's cleanup, which the binding runs
+            /// from the event loop once chunks were freed: the memory of
+            /// freed chunks no chunk took since is given up, at most
+            /// `budget` buffers, each detached and then left to its
+            /// finalizer. Answers whether another turn has work.
+            #[cfg(feature = "arena")]
+            #[::napi_derive::napi]
+            pub fn arena_drain(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env, budget: f64) -> ::napi::Result<bool> {
+                let budget = $crate::napi_engine::checked_whole(budget, "budget")?;
+                let mut engine = engine.enter("arenaDrain")?;
+                $crate::napi_engine::drain(&env, engine.arena_mut(), budget)
+            }
+
             /// `[made, pinned, viewed, detached, freed]`: this thread's
             /// counts of buffers made over arena chunk memory, of pins
             /// taken on them, of arrays made over them, of buffers
@@ -2290,6 +2303,22 @@ fn settle_buffers(env: napi::Env, chunks: &mut crate::arena::ArenaChunks, buffer
     let retired = buffers.retire_given(&env, chunks.settle_spares());
     buffers.report(&env, chunks.allocated_bytes())?;
     retired
+}
+
+/// One turn of `arena`'s cleanup: gives up spare memory no chunk took, at
+/// most `budget` buffers, each detached and then let go of, and tries again
+/// those an earlier call could not detach. Answers whether work is left
+/// for another turn.
+///
+/// # Errors
+///
+/// A status napi refuses with; the buffers that failed wait for the next
+/// turn.
+#[cfg(feature = "arena")]
+pub fn drain(env: &napi::Env, arena: &mut crate::engine::BuiltArena, budget: usize) -> napi::Result<bool> {
+    let given = arena.chunks.drain_spares(budget);
+    arena.buffers.retire_given(env, given)?;
+    Ok(arena.chunks.spares_wait() || !arena.buffers.retiring.is_empty())
 }
 
 /// Without the arena no chunk is freed.

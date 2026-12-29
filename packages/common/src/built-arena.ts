@@ -110,6 +110,7 @@ export interface ArenaRecords extends Required<Pick<TreeHandle, 'snapshotLayouts
 	cross(): void;
 	crossKeepingFailure(): void;
 	onFreed(freed: (chunks: readonly number[]) => void): void;
+	drainLater(): void;
 	read(chunk: number): ParsedChunk | undefined;
 	entryText(entry: number, start?: number, end?: number, limit?: number): string;
 	parse(source: string | object, options?: ParseOptions): ParsedRecords;
@@ -637,10 +638,12 @@ export class Arena {
 	readonly #leftAt: number[] = [];
 	readonly #unshared: (readonly [words: WritableWords, at: number, value: number])[] = [];
 	#prepared: Prepared | undefined;
+	readonly #drainLater: () => void;
 	readonly #follows = (view: object): void => this.#follow(view as RecordHandle);
 
 	constructor(records: ArenaRecords, wrap: Wrap, handle: TreeEngineHandle, views: BuiltViews) {
-		const { format, owner, kinds, words, textRefs, bump, copy, copiedChanged, standing, release, reserve, cross, crossKeepingFailure, onFreed, read, entryText, parse, query, snapshotLayouts, slotLayouts, slotSeparator } = records;
+		const { format, owner, kinds, words, textRefs, bump, copy, copiedChanged, standing, release, reserve, cross, crossKeepingFailure, onFreed, drainLater, read, entryText, parse, query, snapshotLayouts, slotLayouts, slotSeparator } = records;
+		this.#drainLater = drainLater;
 		const bytes = builderBytes.get(records);
 		if (bytes === undefined) throw new Error("an arena's records carry no grant of its builder chunks");
 		this.format = format;
@@ -735,6 +738,7 @@ export class Arena {
 	}
 
 	#sweep(chunks: readonly number[]): void {
+		if (chunks.length > 0) this.#drainLater();
 		for (const chunk of chunks) {
 			for (const text of this.#poolTexts[chunk] ?? []) {
 				const at = this.#pool.get(text);

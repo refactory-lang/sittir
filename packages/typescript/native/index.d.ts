@@ -155,6 +155,15 @@ export declare function arenaCopy(engine: object, batch: Uint32Array): number
 export declare function arenaDescendants(engine: object, from: string, kinds: Array<import('../src/types.ts').TSKindId> | undefined | null, resume: Array<ChildPosition> | undefined | null, limit: number, plan: string | undefined | null, depth: number | undefined | null, read: readonly [number, number] | undefined): string
 
 /**
+ * r" One turn of the engine's cleanup, which the binding runs
+ * r" from the event loop once chunks were freed: the memory of
+ * r" freed chunks no chunk took since is given up, at most
+ * r" `budget` buffers, each detached and then left to its
+ * r" finalizer. Answers whether another turn has work.
+ */
+export declare function arenaDrain(engine: object, budget: number): boolean
+
+/**
  * r" The bytes the built arena's chunks take, of them the bytes
  * r" their counts take, and the entries not yet released in the
  * r" words chunks `builders` names, pairs of a chunk's number and

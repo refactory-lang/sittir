@@ -125,6 +125,7 @@ const arenaOf = (
 			cross: () => undefined,
 			crossKeepingFailure: () => undefined,
 			onFreed: () => undefined,
+			drainLater: () => {},
 			...NO_READS,
 			read,
 			...calls
@@ -209,6 +210,7 @@ describe('a built arena', () => {
 				cross: () => undefined,
 				crossKeepingFailure: () => undefined,
 				onFreed: () => undefined,
+				drainLater: () => {},
 				...NO_READS,
 				read: (chunk: number) => (made === 2 && chunk === 1 ? read : undefined)
 			}),
@@ -251,6 +253,7 @@ describe('a built arena', () => {
 				cross: () => undefined,
 				crossKeepingFailure: () => undefined,
 				onFreed: () => undefined,
+				drainLater: () => {},
 				...NO_READS
 			}),
 			(data) => ({ ...data, $allocation: positionAllocation(data as never), [Symbol.dispose]: handleDispose }),
@@ -332,6 +335,7 @@ describe('a built arena', () => {
 				cross: () => void steps.push('cross'),
 				crossKeepingFailure: () => undefined,
 				onFreed: () => undefined,
+				drainLater: () => {},
 				...NO_READS
 			}),
 			(data) => data,
@@ -449,6 +453,7 @@ describe('a built arena', () => {
 				},
 				crossKeepingFailure: () => undefined,
 				onFreed: () => undefined,
+				drainLater: () => {},
 				...NO_READS
 			}),
 			(data) => data,

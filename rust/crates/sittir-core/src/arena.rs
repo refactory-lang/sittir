@@ -1021,9 +1021,26 @@ impl ArenaChunks {
     /// over it, which are to be detached and let go of.
     pub fn settle_spares(&mut self) -> Vec<BufferId> {
         let mut given = Vec::new();
-        self.spare.words.give_up(memory::SPARE_BYTES, &mut given);
-        self.spare.bytes.give_up(memory::SPARE_BYTES, &mut given);
+        self.spare.words.give_up(memory::SPARE_BYTES, usize::MAX, &mut given);
+        self.spare.bytes.give_up(memory::SPARE_BYTES, usize::MAX, &mut given);
         given
+    }
+
+    /// Gives up spare memory whatever its size, what waited longest first
+    /// and at most `most` buffers: a turn of the engine's cleanup, in which
+    /// no chunk is about to take it. Answers the buffers over it, which are
+    /// to be detached and let go of.
+    pub fn drain_spares(&mut self, most: usize) -> Vec<BufferId> {
+        let mut given = Vec::new();
+        self.spare.words.give_up(0, most, &mut given);
+        self.spare.bytes.give_up(0, most, &mut given);
+        given
+    }
+
+    /// Whether spare memory waits for a chunk or a cleanup turn.
+    #[must_use]
+    pub fn spares_wait(&self) -> bool {
+        self.spare.words.waits() || self.spare.bytes.waits()
     }
 
     /// The memory of chunk `chunk` that holds words, a words chunk's or a

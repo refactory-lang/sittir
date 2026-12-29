@@ -703,6 +703,7 @@ module.exports.arenaBytes = nativeBinding.arenaBytes
 module.exports.arenaCopiedChanged = nativeBinding.arenaCopiedChanged
 module.exports.arenaCopy = nativeBinding.arenaCopy
 module.exports.arenaDescendants = nativeBinding.arenaDescendants
+module.exports.arenaDrain = nativeBinding.arenaDrain
 module.exports.arenaMemory = nativeBinding.arenaMemory
 module.exports.arenaPlanHolds = nativeBinding.arenaPlanHolds
 module.exports.arenaRelease = nativeBinding.arenaRelease

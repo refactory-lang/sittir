@@ -427,9 +427,10 @@ impl<T: ChunkUnit> SpareMem<T> {
     }
 
     /// Gives up the memory that waited longest until at most `keep` bytes
-    /// wait: the buffers over it, which are to be detached and let go of.
-    pub(super) fn give_up(&mut self, keep: usize, into: &mut Vec<BufferId>) {
-        while self.bytes > keep {
+    /// wait or `into` holds `most` buffers: the buffers over it, which are
+    /// to be detached and let go of.
+    pub(super) fn give_up(&mut self, keep: usize, most: usize, into: &mut Vec<BufferId>) {
+        while self.bytes > keep && into.len() < most {
             let Some((&len, _)) = self.waiting.iter().filter(|(_, spares)| !spares.is_empty()).min_by_key(|(_, spares)| spares[0].put) else { return };
             let Some(spares) = self.waiting.get_mut(&len) else { return };
             let oldest = spares.remove(0);
@@ -439,6 +440,11 @@ impl<T: ChunkUnit> SpareMem<T> {
             self.bytes -= oldest.mem.at.byte_len();
             into.push(oldest.mem.buffer);
         }
+    }
+
+    /// Whether any memory waits.
+    pub(super) fn waits(&self) -> bool {
+        self.waiting.values().any(|spares| !spares.is_empty())
     }
 }
 
@@ -507,13 +513,17 @@ mod tests {
         let mut spares = SpareMem::default();
         let _owners = [freed(&mut spares, 16, 1), freed(&mut spares, 32, 2), freed(&mut spares, 16, 3)];
         let mut given = Vec::new();
-        spares.give_up(64 * 4, &mut given);
+        spares.give_up(64 * 4, usize::MAX, &mut given);
         assert!(given.is_empty(), "all of it fits");
-        spares.give_up(48 * 4, &mut given);
+        spares.give_up(48 * 4, usize::MAX, &mut given);
         assert_eq!(given, [BufferId(1)]);
         assert_eq!(spares.zeroed(16).buffer(), Some(BufferId(3)), "the one put later is kept");
-        spares.give_up(0, &mut given);
+        assert!(spares.waits());
+        spares.give_up(0, 2, &mut given);
+        assert_eq!(given, [BufferId(1), BufferId(2)], "no more than asked for");
+        spares.give_up(0, usize::MAX, &mut given);
         assert_eq!(given, [BufferId(1), BufferId(2)]);
+        assert!(!spares.waits());
         assert_eq!(spares.bytes, 0);
     }
 

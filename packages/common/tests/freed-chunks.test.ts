@@ -89,6 +89,22 @@ describe('the memory of a chunk an arena freed', () => {
 		expect(next.data.every((word) => word === 0)).toBe(true);
 	});
 
+	it('is given up at the next turn when no chunk took it: its views read as empty, and its finalizer frees it', async () => {
+		const counts = (): number[] => addon().arenaBufferCounts() as number[];
+		const list = copied();
+		const { data, chunk } = opened()[0]!;
+		const { length } = data;
+		release(list);
+		expect([freed().includes(chunk), data.length]).toEqual([true, length]);
+		const [, , , detached, finalizersRun] = counts();
+		await new Promise((resolve) => setImmediate(resolve));
+		expect(data.length).toBe(0);
+		expect(counts()[3]!).toBeGreaterThan(detached!);
+		await finalized();
+		expect(counts()[4]!).toBeGreaterThan(finalizersRun!);
+		expect(String(copied())).toBe(source);
+	});
+
 	it('is read by no other view over it either, though the arrays the arena gave are gone', async () => {
 		engine.release(copied());
 		const views = (({ data, meta }) => [new Uint32Array(data.buffer), new Uint8Array(meta.buffer)])(open(1024));
