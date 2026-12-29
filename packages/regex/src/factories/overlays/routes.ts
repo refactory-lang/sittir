@@ -789,8 +789,8 @@ export const namedCapturingGroup$lparenQmarkLt = <PF extends (...args: never[]) 
 	pins: Readonly<Record<string, unknown>>
 ) =>
 	function (config: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('named_capturing_group', arguments, 1);
-		return _fwd<ReturnType<PF>>(parent, { ...formConfig(config, kind, pins), operator: pins.operator }, options);
+		currentHandle()?.admitArguments?.('named_capturing_group.lparenQmarkLt', arguments, 1);
+		return _s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 	};
 
 export const namedCapturingGroup$lparenQmarkPLt = <PF extends (...args: never[]) => unknown>(
@@ -799,8 +799,8 @@ export const namedCapturingGroup$lparenQmarkPLt = <PF extends (...args: never[])
 	pins: Readonly<Record<string, unknown>>
 ) =>
 	function (config: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('named_capturing_group', arguments, 1);
-		return _fwd<ReturnType<PF>>(parent, { ...formConfig(config, kind, pins), operator: pins.operator }, options);
+		currentHandle()?.admitArguments?.('named_capturing_group.lparenQmarkPLt', arguments, 1);
+		return _s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 	};
 
 export const termGroup$startAssertion = <PF extends (...args: never[]) => unknown>(
@@ -810,9 +810,8 @@ export const termGroup$startAssertion = <PF extends (...args: never[]) => unknow
 	loose: boolean
 ) =>
 	function (value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
-		return _fwd<ReturnType<PF>>(
-			parent,
+		currentHandle()?.admitArguments?.('term_group.startAssertion', arguments, 1);
+		return _s<ReturnType<PF>>(parent)(
 			loose && isFormConfig(value, 'quantifier', kind, pins)
 				? { ...formConfig(value, kind, pins), content: pins.content }
 				: { quantifier: value, content: pins.content },
@@ -827,9 +826,8 @@ export const termGroup$endAssertion = <PF extends (...args: never[]) => unknown>
 	loose: boolean
 ) =>
 	function (value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
-		return _fwd<ReturnType<PF>>(
-			parent,
+		currentHandle()?.admitArguments?.('term_group.endAssertion', arguments, 1);
+		return _s<ReturnType<PF>>(parent)(
 			loose && isFormConfig(value, 'quantifier', kind, pins)
 				? { ...formConfig(value, kind, pins), content: pins.content }
 				: { quantifier: value, content: pins.content },
@@ -844,9 +842,8 @@ export const termGroup$boundaryAssertion = <PF extends (...args: never[]) => unk
 	loose: boolean
 ) =>
 	function (value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
-		return _fwd<ReturnType<PF>>(
-			parent,
+		currentHandle()?.admitArguments?.('term_group.boundaryAssertion', arguments, 1);
+		return _s<ReturnType<PF>>(parent)(
 			loose && isFormConfig(value, 'quantifier', kind, pins)
 				? { ...formConfig(value, kind, pins), content: pins.content }
 				: { quantifier: value, content: pins.content },
@@ -861,9 +858,8 @@ export const termGroup$nonBoundaryAssertion = <PF extends (...args: never[]) => 
 	loose: boolean
 ) =>
 	function (value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
-		return _fwd<ReturnType<PF>>(
-			parent,
+		currentHandle()?.admitArguments?.('term_group.nonBoundaryAssertion', arguments, 1);
+		return _s<ReturnType<PF>>(parent)(
 			loose && isFormConfig(value, 'quantifier', kind, pins)
 				? { ...formConfig(value, kind, pins), content: pins.content }
 				: { quantifier: value, content: pins.content },
@@ -882,9 +878,9 @@ export const termGroup$lookaroundAssertion = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
+		currentHandle()?.admitArguments?.('term_group.lookaroundAssertion', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
 	};
 
 export const termGroup$patternCharacter = <
@@ -898,9 +894,9 @@ export const termGroup$patternCharacter = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
+		currentHandle()?.admitArguments?.('term_group.patternCharacter', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
 
 export const termGroup$characterClass = <
@@ -914,14 +910,14 @@ export const termGroup$characterClass = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
+		currentHandle()?.admitArguments?.('term_group.characterClass', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'negation' || key === 'leading' || key === 'classAtoms' || key === 'trailing') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 	};
 
 export const termGroup$posixCharacterClass = <
@@ -935,9 +931,9 @@ export const termGroup$posixCharacterClass = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
+		currentHandle()?.admitArguments?.('term_group.posixCharacterClass', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
 	};
 
 export const termGroup$anyCharacter = <PF extends (...args: never[]) => unknown>(
@@ -947,9 +943,8 @@ export const termGroup$anyCharacter = <PF extends (...args: never[]) => unknown>
 	loose: boolean
 ) =>
 	function (value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
-		return _fwd<ReturnType<PF>>(
-			parent,
+		currentHandle()?.admitArguments?.('term_group.anyCharacter', arguments, 1);
+		return _s<ReturnType<PF>>(parent)(
 			loose && isFormConfig(value, 'quantifier', kind, pins)
 				? { ...formConfig(value, kind, pins), content: pins.content }
 				: { quantifier: value, content: pins.content },
@@ -968,9 +963,9 @@ export const termGroup$decimalEscape = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
+		currentHandle()?.admitArguments?.('term_group.decimalEscape', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
 
 export const termGroup$characterClassEscape = <
@@ -984,9 +979,9 @@ export const termGroup$characterClassEscape = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
+		currentHandle()?.admitArguments?.('term_group.characterClassEscape', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
 	};
 
 export const termGroup$controlEscape = <
@@ -1000,9 +995,9 @@ export const termGroup$controlEscape = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
+		currentHandle()?.admitArguments?.('term_group.controlEscape', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
 
 export const termGroup$controlLetterEscape = <
@@ -1016,9 +1011,9 @@ export const termGroup$controlLetterEscape = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
+		currentHandle()?.admitArguments?.('term_group.controlLetterEscape', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
 
 export const termGroup$identityEscape = <
@@ -1032,9 +1027,9 @@ export const termGroup$identityEscape = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
+		currentHandle()?.admitArguments?.('term_group.identityEscape', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
 	};
 
 export const termGroup$backreferenceEscape = <
@@ -1048,9 +1043,9 @@ export const termGroup$backreferenceEscape = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
+		currentHandle()?.admitArguments?.('term_group.backreferenceEscape', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
 	};
 
 export const termGroup$namedGroupBackreference = <
@@ -1064,9 +1059,9 @@ export const termGroup$namedGroupBackreference = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
+		currentHandle()?.admitArguments?.('term_group.namedGroupBackreference', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
 	};
 
 export const termGroup$anonymousCapturingGroup = <
@@ -1080,9 +1075,9 @@ export const termGroup$anonymousCapturingGroup = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
+		currentHandle()?.admitArguments?.('term_group.anonymousCapturingGroup', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
 	};
 
 export const termGroup$namedCapturingGroup = <
@@ -1096,14 +1091,14 @@ export const termGroup$namedCapturingGroup = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
+		currentHandle()?.admitArguments?.('term_group.namedCapturingGroup', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'operator' || key === 'groupName' || key === 'pattern') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 	};
 
 export const termGroup$nonCapturingGroup = <
@@ -1117,9 +1112,9 @@ export const termGroup$nonCapturingGroup = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
+		currentHandle()?.admitArguments?.('term_group.nonCapturingGroup', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
 	};
 
 export const termGroup$enable = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -1130,14 +1125,14 @@ export const termGroup$enable = <PF extends (config: never) => unknown, CF exten
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
+		currentHandle()?.admitArguments?.('term_group.enable', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'enabled' || key === 'pattern') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 	};
 
 export const termGroup$toggle = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -1148,14 +1143,14 @@ export const termGroup$toggle = <PF extends (config: never) => unknown, CF exten
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
+		currentHandle()?.admitArguments?.('term_group.toggle', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'enabled' || key === 'disabled' || key === 'pattern') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 	};
 
 export const termGroup$disable = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -1166,14 +1161,14 @@ export const termGroup$disable = <PF extends (config: never) => unknown, CF exte
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
+		currentHandle()?.admitArguments?.('term_group.disable', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'disabled' || key === 'pattern') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 	};
 
 export const termGroup$lookaroundAssertion$lookaheadAssertion = <
@@ -1187,9 +1182,9 @@ export const termGroup$lookaroundAssertion$lookaheadAssertion = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
+		currentHandle()?.admitArguments?.('term_group.lookaroundAssertion.lookaheadAssertion', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
 
 export const termGroup$lookaroundAssertion$lookbehindAssertion = <
@@ -1203,9 +1198,9 @@ export const termGroup$lookaroundAssertion$lookbehindAssertion = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
+		currentHandle()?.admitArguments?.('term_group.lookaroundAssertion.lookbehindAssertion', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
 
 export const termGroup$lookaroundAssertion$lookaheadAssertion$eq = <
@@ -1219,9 +1214,9 @@ export const termGroup$lookaroundAssertion$lookaheadAssertion$eq = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
+		currentHandle()?.admitArguments?.('term_group.lookaroundAssertion.lookaheadAssertion.eq', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
 
 export const termGroup$lookaroundAssertion$lookaheadAssertion$bang = <
@@ -1235,9 +1230,9 @@ export const termGroup$lookaroundAssertion$lookaheadAssertion$bang = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
+		currentHandle()?.admitArguments?.('term_group.lookaroundAssertion.lookaheadAssertion.bang', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
 
 export const termGroup$lookaroundAssertion$lookbehindAssertion$eq = <
@@ -1251,9 +1246,9 @@ export const termGroup$lookaroundAssertion$lookbehindAssertion$eq = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
+		currentHandle()?.admitArguments?.('term_group.lookaroundAssertion.lookbehindAssertion.eq', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
 
 export const termGroup$lookaroundAssertion$lookbehindAssertion$bang = <
@@ -1267,9 +1262,9 @@ export const termGroup$lookaroundAssertion$lookbehindAssertion$bang = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
+		currentHandle()?.admitArguments?.('term_group.lookaroundAssertion.lookbehindAssertion.bang', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
 
 export const termGroup$characterClassEscape$arm = <
@@ -1283,9 +1278,9 @@ export const termGroup$characterClassEscape$arm = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
+		currentHandle()?.admitArguments?.('term_group.characterClassEscape.arm', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
 
 export const termGroup$characterClassEscape$unicodeCharacterEscape = <
@@ -1299,9 +1294,9 @@ export const termGroup$characterClassEscape$unicodeCharacterEscape = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
+		currentHandle()?.admitArguments?.('term_group.characterClassEscape.unicodeCharacterEscape', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
 
 export const termGroup$namedCapturingGroup$lparenQmarkLt = <
@@ -1315,9 +1310,9 @@ export const termGroup$namedCapturingGroup$lparenQmarkLt = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
+		currentHandle()?.admitArguments?.('term_group.namedCapturingGroup.lparenQmarkLt', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
 
 export const termGroup$namedCapturingGroup$lparenQmarkPLt = <
@@ -1331,9 +1326,9 @@ export const termGroup$namedCapturingGroup$lparenQmarkPLt = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('term_group', arguments, 1);
+		currentHandle()?.admitArguments?.('term_group.namedCapturingGroup.lparenQmarkPLt', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
 
 export const term$termGroups = <PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
@@ -1366,9 +1361,9 @@ export const countQuantifierArm$countQuantifierGroup = <
 		config: OmitEach<ArgsOf<PF>[0], 'countQuantifierGroup'> & { countQuantifierGroup: ArgsOf<CF>[0] },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('count_quantifier_arm', arguments, 1);
+		currentHandle()?.admitArguments?.('count_quantifier_arm.countQuantifierGroup', arguments, 1);
 		const { countQuantifierGroup: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, countQuantifierGroup: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, countQuantifierGroup: _c(child)(seated) } as never, options as never);
 	};
 
 export const countQuantifier$arm = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -1379,14 +1374,14 @@ export const countQuantifier$arm = <PF extends (config: never) => unknown, CF ex
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('count_quantifier', arguments, 1);
+		currentHandle()?.admitArguments?.('count_quantifier.arm', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'decimalDigits' || key === 'countQuantifierGroup') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 	};
 
 export const countQuantifier$arm$countQuantifierGroup = <
@@ -1400,9 +1395,9 @@ export const countQuantifier$arm$countQuantifierGroup = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('count_quantifier', arguments, 1);
+		currentHandle()?.admitArguments?.('count_quantifier.arm.countQuantifierGroup', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
 
 export const unicodePropertyValueExpression$unicodePropertyValueExpressionGroup = <
@@ -1418,7 +1413,14 @@ export const unicodePropertyValueExpression$unicodePropertyValueExpressionGroup 
 		},
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('unicode_property_value_expression', arguments, 1);
+		currentHandle()?.admitArguments?.(
+			'unicode_property_value_expression.unicodePropertyValueExpressionGroup',
+			arguments,
+			1
+		);
 		const { unicodePropertyValueExpressionGroup: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, unicodePropertyValueExpressionGroup: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)(
+			{ ...rest, unicodePropertyValueExpressionGroup: _c(child)(seated) } as never,
+			options as never
+		);
 	};

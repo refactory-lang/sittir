@@ -658,14 +658,14 @@ export const methodInvocation$member = <
 		config: OmitEach<ArgsOf<PF>[0], 'callee'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('method_invocation', arguments, 1);
+		currentHandle()?.admitArguments?.('method_invocation.member', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'object' || key === 'typeArguments' || key === 'property') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, callee: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, callee: _c(child)(inner) } as never, options as never);
 	};
 
 export const typePattern$identifier = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -673,9 +673,9 @@ export const typePattern$identifier = <PF extends (config: never) => unknown, CF
 	child: CF
 ) =>
 	function (config: OmitEach<ArgsOf<PF>[0], 'name'> & { name: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('type_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('type_pattern.identifier', arguments, 1);
 		const { name: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, name: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, name: _c(child)(...seated) } as never, options as never);
 	};
 
 export const pattern$typePattern =
@@ -698,8 +698,8 @@ export const recordPatternComponent$underscorePattern = <PF extends (value: neve
 	value: ArgsOf<PF>[0]
 ) =>
 	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('record_pattern_component', arguments, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
+		currentHandle()?.admitArguments?.('record_pattern_component.underscorePattern', arguments, 0);
+		return _s<ReturnType<PF>>(parent)(value as never, options as never);
 	};
 
 export const recordPatternComponent$typePattern =
@@ -738,9 +738,9 @@ export const forStatement$expressions = <
 		config: OmitEach<ArgsOf<PF>[0], 'initializers'> & { initializers: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('for_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('for_statement.expressions', arguments, 1);
 		const { initializers: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, initializers: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, initializers: _c(child)(...seated) } as never, options as never);
 	};
 
 export const enumBody$enumConstants = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -802,14 +802,14 @@ export const methodReference$annotated = <
 		config: OmitEach<ArgsOf<PF>[0], 'object'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('method_reference', arguments, 1);
+		currentHandle()?.admitArguments?.('method_reference.annotated', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'attributes' || key === 'type') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, object: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(inner) } as never, options as never);
 	};
 
 export const methodReference$class = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -820,9 +820,9 @@ export const methodReference$class = <PF extends (config: never) => unknown, CF 
 		config: OmitEach<ArgsOf<PF>[0], 'object'> & { object: ArgsOf<CF>[0] },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('method_reference', arguments, 1);
+		currentHandle()?.admitArguments?.('method_reference.class', arguments, 1);
 		const { object: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, object: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(seated) } as never, options as never);
 	};
 
 export const methodReference$this = <PF extends (...args: never[]) => unknown>(
@@ -831,8 +831,8 @@ export const methodReference$this = <PF extends (...args: never[]) => unknown>(
 	pins: Readonly<Record<string, unknown>>
 ) =>
 	function (config: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('method_reference', arguments, 1);
-		return _fwd<ReturnType<PF>>(parent, { ...formConfig(config, kind, pins), object: pins.object }, options);
+		currentHandle()?.admitArguments?.('method_reference.this', arguments, 1);
+		return _s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), object: pins.object }, options);
 	};
 
 export const methodReference$qualifiedThis = <
@@ -846,9 +846,9 @@ export const methodReference$qualifiedThis = <
 		config: OmitEach<ArgsOf<PF>[0], 'object'> & { object: ArgsOf<CF>[0] },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('method_reference', arguments, 1);
+		currentHandle()?.admitArguments?.('method_reference.qualifiedThis', arguments, 1);
 		const { object: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, object: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(seated) } as never, options as never);
 	};
 
 export const methodReference$identifier = <
@@ -862,9 +862,9 @@ export const methodReference$identifier = <
 		config: OmitEach<ArgsOf<PF>[0], 'object'> & { object: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('method_reference', arguments, 1);
+		currentHandle()?.admitArguments?.('method_reference.identifier', arguments, 1);
 		const { object: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, object: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(...seated) } as never, options as never);
 	};
 
 export const methodReference$parenthesized = <
@@ -878,9 +878,9 @@ export const methodReference$parenthesized = <
 		config: OmitEach<ArgsOf<PF>[0], 'object'> & { object: ArgsOf<CF>[0] },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('method_reference', arguments, 1);
+		currentHandle()?.admitArguments?.('method_reference.parenthesized', arguments, 1);
 		const { object: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, object: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(seated) } as never, options as never);
 	};
 
 export const methodReference$objectCreation = <
@@ -894,9 +894,9 @@ export const methodReference$objectCreation = <
 		config: OmitEach<ArgsOf<PF>[0], 'object'> & { object: ArgsOf<CF>[0] },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('method_reference', arguments, 1);
+		currentHandle()?.admitArguments?.('method_reference.objectCreation', arguments, 1);
 		const { object: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, object: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(seated) } as never, options as never);
 	};
 
 export const methodReference$fieldAccess = <
@@ -910,14 +910,14 @@ export const methodReference$fieldAccess = <
 		config: OmitEach<ArgsOf<PF>[0], 'object'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('method_reference', arguments, 1);
+		currentHandle()?.admitArguments?.('method_reference.fieldAccess', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'object' || key === 'property') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, object: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(inner) } as never, options as never);
 	};
 
 export const methodReference$arrayAccess = <
@@ -931,14 +931,14 @@ export const methodReference$arrayAccess = <
 		config: OmitEach<ArgsOf<PF>[0], 'object'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('method_reference', arguments, 1);
+		currentHandle()?.admitArguments?.('method_reference.arrayAccess', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'object' || key === 'index') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, object: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(inner) } as never, options as never);
 	};
 
 export const methodReference$methodInvocation = <
@@ -952,14 +952,14 @@ export const methodReference$methodInvocation = <
 		config: OmitEach<ArgsOf<PF>[0], 'object'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('method_reference', arguments, 1);
+		currentHandle()?.admitArguments?.('method_reference.methodInvocation', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'callee' || key === 'arguments') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, object: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(inner) } as never, options as never);
 	};
 
 export const methodReference$methodReference = <
@@ -973,9 +973,9 @@ export const methodReference$methodReference = <
 		config: OmitEach<ArgsOf<PF>[0], 'object'> & { object: ArgsOf<CF>[0] },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('method_reference', arguments, 1);
+		currentHandle()?.admitArguments?.('method_reference.methodReference', arguments, 1);
 		const { object: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, object: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(seated) } as never, options as never);
 	};
 
 export const methodReference$template = <
@@ -989,14 +989,14 @@ export const methodReference$template = <
 		config: OmitEach<ArgsOf<PF>[0], 'object'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('method_reference', arguments, 1);
+		currentHandle()?.admitArguments?.('method_reference.template', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'callee' || key === 'arguments') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, object: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(inner) } as never, options as never);
 	};
 
 export const methodReference$super = <PF extends (...args: never[]) => unknown>(
@@ -1005,8 +1005,8 @@ export const methodReference$super = <PF extends (...args: never[]) => unknown>(
 	pins: Readonly<Record<string, unknown>>
 ) =>
 	function (config: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('method_reference', arguments, 1);
-		return _fwd<ReturnType<PF>>(parent, { ...formConfig(config, kind, pins), object: pins.object }, options);
+		currentHandle()?.admitArguments?.('method_reference.super', arguments, 1);
+		return _s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), object: pins.object }, options);
 	};
 
 export const methodReference$literal$decimalInteger = <
@@ -1020,9 +1020,9 @@ export const methodReference$literal$decimalInteger = <
 		config: OmitEach<ArgsOf<PF>[0], 'object'> & { object: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('method_reference', arguments, 1);
+		currentHandle()?.admitArguments?.('method_reference.literal.decimalInteger', arguments, 1);
 		const { object: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, object: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(...seated) } as never, options as never);
 	};
 
 export const methodReference$literal$hexInteger = <
@@ -1036,9 +1036,9 @@ export const methodReference$literal$hexInteger = <
 		config: OmitEach<ArgsOf<PF>[0], 'object'> & { object: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('method_reference', arguments, 1);
+		currentHandle()?.admitArguments?.('method_reference.literal.hexInteger', arguments, 1);
 		const { object: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, object: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(...seated) } as never, options as never);
 	};
 
 export const methodReference$literal$octalInteger = <
@@ -1052,9 +1052,9 @@ export const methodReference$literal$octalInteger = <
 		config: OmitEach<ArgsOf<PF>[0], 'object'> & { object: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('method_reference', arguments, 1);
+		currentHandle()?.admitArguments?.('method_reference.literal.octalInteger', arguments, 1);
 		const { object: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, object: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(...seated) } as never, options as never);
 	};
 
 export const methodReference$literal$binaryInteger = <
@@ -1068,9 +1068,9 @@ export const methodReference$literal$binaryInteger = <
 		config: OmitEach<ArgsOf<PF>[0], 'object'> & { object: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('method_reference', arguments, 1);
+		currentHandle()?.admitArguments?.('method_reference.literal.binaryInteger', arguments, 1);
 		const { object: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, object: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(...seated) } as never, options as never);
 	};
 
 export const methodReference$literal$decimalFloatingPoint = <
@@ -1084,9 +1084,9 @@ export const methodReference$literal$decimalFloatingPoint = <
 		config: OmitEach<ArgsOf<PF>[0], 'object'> & { object: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('method_reference', arguments, 1);
+		currentHandle()?.admitArguments?.('method_reference.literal.decimalFloatingPoint', arguments, 1);
 		const { object: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, object: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(...seated) } as never, options as never);
 	};
 
 export const methodReference$literal$hexFloatingPoint = <
@@ -1100,9 +1100,9 @@ export const methodReference$literal$hexFloatingPoint = <
 		config: OmitEach<ArgsOf<PF>[0], 'object'> & { object: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('method_reference', arguments, 1);
+		currentHandle()?.admitArguments?.('method_reference.literal.hexFloatingPoint', arguments, 1);
 		const { object: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, object: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(...seated) } as never, options as never);
 	};
 
 export const methodReference$literal$character = <
@@ -1116,9 +1116,9 @@ export const methodReference$literal$character = <
 		config: OmitEach<ArgsOf<PF>[0], 'object'> & { object: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('method_reference', arguments, 1);
+		currentHandle()?.admitArguments?.('method_reference.literal.character', arguments, 1);
 		const { object: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, object: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(...seated) } as never, options as never);
 	};
 
 export const methodReference$literal$string = <
@@ -1132,9 +1132,9 @@ export const methodReference$literal$string = <
 		config: OmitEach<ArgsOf<PF>[0], 'object'> & { object: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('method_reference', arguments, 1);
+		currentHandle()?.admitArguments?.('method_reference.literal.string', arguments, 1);
 		const { object: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, object: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(...seated) } as never, options as never);
 	};
 
 export const methodReference$objectCreation$unqualifiedObjectCreationExpression = <
@@ -1148,9 +1148,13 @@ export const methodReference$objectCreation$unqualifiedObjectCreationExpression 
 		config: OmitEach<ArgsOf<PF>[0], 'object'> & { object: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('method_reference', arguments, 1);
+		currentHandle()?.admitArguments?.(
+			'method_reference.objectCreation.unqualifiedObjectCreationExpression',
+			arguments,
+			1
+		);
 		const { object: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, object: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(...seated) } as never, options as never);
 	};
 
 export const methodReference$objectCreation$qualified = <
@@ -1164,9 +1168,9 @@ export const methodReference$objectCreation$qualified = <
 		config: OmitEach<ArgsOf<PF>[0], 'object'> & { object: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('method_reference', arguments, 1);
+		currentHandle()?.admitArguments?.('method_reference.objectCreation.qualified', arguments, 1);
 		const { object: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, object: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(...seated) } as never, options as never);
 	};
 
 export const methodReference$methodInvocation$member = <
@@ -1180,9 +1184,9 @@ export const methodReference$methodInvocation$member = <
 		config: OmitEach<ArgsOf<PF>[0], 'object'> & { object: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('method_reference', arguments, 1);
+		currentHandle()?.admitArguments?.('method_reference.methodInvocation.member', arguments, 1);
 		const { object: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, object: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(...seated) } as never, options as never);
 	};
 
 export const methodReference$arrayCreation$sized = <
@@ -1196,9 +1200,9 @@ export const methodReference$arrayCreation$sized = <
 		config: OmitEach<ArgsOf<PF>[0], 'object'> & { object: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('method_reference', arguments, 1);
+		currentHandle()?.admitArguments?.('method_reference.arrayCreation.sized', arguments, 1);
 		const { object: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, object: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(...seated) } as never, options as never);
 	};
 
 export const methodReference$arrayCreation$initialized = <
@@ -1212,7 +1216,7 @@ export const methodReference$arrayCreation$initialized = <
 		config: OmitEach<ArgsOf<PF>[0], 'object'> & { object: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('method_reference', arguments, 1);
+		currentHandle()?.admitArguments?.('method_reference.arrayCreation.initialized', arguments, 1);
 		const { object: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, object: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(...seated) } as never, options as never);
 	};

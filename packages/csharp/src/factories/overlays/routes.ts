@@ -1792,8 +1792,8 @@ export const conversionOperatorDeclaration$implicit = <PF extends (...args: neve
 	pins: Readonly<Record<string, unknown>>
 ) =>
 	function (config: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('conversion_operator_declaration', arguments, 1);
-		return _fwd<ReturnType<PF>>(parent, { ...formConfig(config, kind, pins), operator: pins.operator }, options);
+		currentHandle()?.admitArguments?.('conversion_operator_declaration.implicit', arguments, 1);
+		return _s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 	};
 
 export const conversionOperatorDeclaration$explicit = <PF extends (...args: never[]) => unknown>(
@@ -1802,8 +1802,8 @@ export const conversionOperatorDeclaration$explicit = <PF extends (...args: neve
 	pins: Readonly<Record<string, unknown>>
 ) =>
 	function (config: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('conversion_operator_declaration', arguments, 1);
-		return _fwd<ReturnType<PF>>(parent, { ...formConfig(config, kind, pins), operator: pins.operator }, options);
+		currentHandle()?.admitArguments?.('conversion_operator_declaration.explicit', arguments, 1);
+		return _s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 	};
 
 export const indexerDeclaration$branch =
@@ -1822,14 +1822,14 @@ export const propertyDeclaration$arm = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('property_declaration', arguments, 1);
+		currentHandle()?.admitArguments?.('property_declaration.arm', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'accessors' || key === 'value') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 	};
 
 export const constructorInitializer$base =
@@ -1875,15 +1875,15 @@ export const variableDeclarator$tuplePattern = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('variable_declarator', arguments, 1);
+		currentHandle()?.admitArguments?.('variable_declarator.tuplePattern', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
 
 export const callingConvention$managed = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('calling_convention', arguments, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
+		currentHandle()?.admitArguments?.('calling_convention.managed', arguments, 0);
+		return _s<ReturnType<PF>>(parent)(value as never, options as never);
 	};
 
 export const callingConvention$arm =
@@ -1898,9 +1898,8 @@ export const functionPointerParameter$ref = <PF extends (...args: never[]) => un
 	loose: boolean
 ) =>
 	function (value: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('function_pointer_parameter', arguments, 1);
-		return _fwd<ReturnType<PF>>(
-			parent,
+		currentHandle()?.admitArguments?.('function_pointer_parameter.ref', arguments, 1);
+		return _s<ReturnType<PF>>(parent)(
 			loose && isFormConfig(value, 'type', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { type: value, operator: pins.operator },
@@ -1915,9 +1914,8 @@ export const functionPointerParameter$out = <PF extends (...args: never[]) => un
 	loose: boolean
 ) =>
 	function (value: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('function_pointer_parameter', arguments, 1);
-		return _fwd<ReturnType<PF>>(
-			parent,
+		currentHandle()?.admitArguments?.('function_pointer_parameter.out', arguments, 1);
+		return _s<ReturnType<PF>>(parent)(
 			loose && isFormConfig(value, 'type', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { type: value, operator: pins.operator },
@@ -1932,9 +1930,8 @@ export const functionPointerParameter$in = <PF extends (...args: never[]) => unk
 	loose: boolean
 ) =>
 	function (value: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('function_pointer_parameter', arguments, 1);
-		return _fwd<ReturnType<PF>>(
-			parent,
+		currentHandle()?.admitArguments?.('function_pointer_parameter.in', arguments, 1);
+		return _s<ReturnType<PF>>(parent)(
 			loose && isFormConfig(value, 'type', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { type: value, operator: pins.operator },
@@ -1949,9 +1946,8 @@ export const parenthesizedPatternWithDesignation$discard = <PF extends (...args:
 	loose: boolean
 ) =>
 	function (value: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('parenthesized_pattern_with_designation', arguments, 1);
-		return _fwd<ReturnType<PF>>(
-			parent,
+		currentHandle()?.admitArguments?.('parenthesized_pattern_with_designation.discard', arguments, 1);
+		return _s<ReturnType<PF>>(parent)(
 			loose && isFormConfig(value, 'pattern', kind, pins)
 				? { ...formConfig(value, kind, pins), variableDesignation: pins.variableDesignation }
 				: { pattern: value, variableDesignation: pins.variableDesignation },
@@ -1970,9 +1966,16 @@ export const parenthesizedPatternWithDesignation$parenthesizedVariableDesignatio
 		config: OmitEach<ArgsOf<PF>[0], 'variableDesignation'> & { variableDesignation: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('parenthesized_pattern_with_designation', arguments, 1);
+		currentHandle()?.admitArguments?.(
+			'parenthesized_pattern_with_designation.parenthesizedVariableDesignation',
+			arguments,
+			1
+		);
 		const { variableDesignation: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, variableDesignation: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)(
+			{ ...rest, variableDesignation: _c(child)(...seated) } as never,
+			options as never
+		);
 	};
 
 export const parenthesizedPatternWithDesignation$identifier = <
@@ -1986,15 +1989,18 @@ export const parenthesizedPatternWithDesignation$identifier = <
 		config: OmitEach<ArgsOf<PF>[0], 'variableDesignation'> & { variableDesignation: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('parenthesized_pattern_with_designation', arguments, 1);
+		currentHandle()?.admitArguments?.('parenthesized_pattern_with_designation.identifier', arguments, 1);
 		const { variableDesignation: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, variableDesignation: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)(
+			{ ...rest, variableDesignation: _c(child)(...seated) } as never,
+			options as never
+		);
 	};
 
 export const varPattern$discard = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('var_pattern', arguments, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
+		currentHandle()?.admitArguments?.('var_pattern.discard', arguments, 0);
+		return _s<ReturnType<PF>>(parent)(value as never, options as never);
 	};
 
 export const varPattern$parenthesizedVariableDesignation =
@@ -2031,9 +2037,8 @@ export const recursivePattern$discard = <PF extends (...args: never[]) => unknow
 	pins: Readonly<Record<string, unknown>>
 ) =>
 	function (config?: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('recursive_pattern', arguments, 1);
-		return _fwd<ReturnType<PF>>(
-			parent,
+		currentHandle()?.admitArguments?.('recursive_pattern.discard', arguments, 1);
+		return _s<ReturnType<PF>>(parent)(
 			{ ...formConfig(config, kind, pins), variableDesignation: pins.variableDesignation },
 			options
 		);
@@ -2050,9 +2055,12 @@ export const recursivePattern$parenthesizedVariableDesignation = <
 		config: OmitEach<ArgsOf<PF>[0], 'variableDesignation'> & { variableDesignation: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('recursive_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('recursive_pattern.parenthesizedVariableDesignation', arguments, 1);
 		const { variableDesignation: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, variableDesignation: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)(
+			{ ...rest, variableDesignation: _c(child)(...seated) } as never,
+			options as never
+		);
 	};
 
 export const recursivePattern$identifier = <
@@ -2066,9 +2074,12 @@ export const recursivePattern$identifier = <
 		config: OmitEach<ArgsOf<PF>[0], 'variableDesignation'> & { variableDesignation: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('recursive_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('recursive_pattern.identifier', arguments, 1);
 		const { variableDesignation: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, variableDesignation: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)(
+			{ ...rest, variableDesignation: _c(child)(...seated) } as never,
+			options as never
+		);
 	};
 
 export const declarationPattern$discard = <PF extends (...args: never[]) => unknown>(
@@ -2078,9 +2089,8 @@ export const declarationPattern$discard = <PF extends (...args: never[]) => unkn
 	loose: boolean
 ) =>
 	function (value: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('declaration_pattern', arguments, 1);
-		return _fwd<ReturnType<PF>>(
-			parent,
+		currentHandle()?.admitArguments?.('declaration_pattern.discard', arguments, 1);
+		return _s<ReturnType<PF>>(parent)(
 			loose && isFormConfig(value, 'type', kind, pins)
 				? { ...formConfig(value, kind, pins), variableDesignation: pins.variableDesignation }
 				: { type: value, variableDesignation: pins.variableDesignation },
@@ -2099,9 +2109,12 @@ export const declarationPattern$parenthesizedVariableDesignation = <
 		config: OmitEach<ArgsOf<PF>[0], 'variableDesignation'> & { variableDesignation: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('declaration_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('declaration_pattern.parenthesizedVariableDesignation', arguments, 1);
 		const { variableDesignation: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, variableDesignation: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)(
+			{ ...rest, variableDesignation: _c(child)(...seated) } as never,
+			options as never
+		);
 	};
 
 export const declarationPattern$identifier = <
@@ -2115,15 +2128,18 @@ export const declarationPattern$identifier = <
 		config: OmitEach<ArgsOf<PF>[0], 'variableDesignation'> & { variableDesignation: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('declaration_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('declaration_pattern.identifier', arguments, 1);
 		const { variableDesignation: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, variableDesignation: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)(
+			{ ...rest, variableDesignation: _c(child)(...seated) } as never,
+			options as never
+		);
 	};
 
 export const variableDesignation$discard = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('_variable_designation', arguments, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
+		currentHandle()?.admitArguments?.('_variable_designation.discard', arguments, 0);
+		return _s<ReturnType<PF>>(parent)(value as never, options as never);
 	};
 
 export const variableDesignation$parenthesizedVariableDesignation =
@@ -2141,8 +2157,8 @@ export const pointerIndirectionExpression$base = <PF extends (value: never) => u
 	value: ArgsOf<PF>[0]
 ) =>
 	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('pointer_indirection_expression', arguments, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
+		currentHandle()?.admitArguments?.('pointer_indirection_expression.base', arguments, 0);
+		return _s<ReturnType<PF>>(parent)(value as never, options as never);
 	};
 
 export const pointerIndirectionExpression$this = <PF extends (value: never) => unknown>(
@@ -2150,8 +2166,8 @@ export const pointerIndirectionExpression$this = <PF extends (value: never) => u
 	value: ArgsOf<PF>[0]
 ) =>
 	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('pointer_indirection_expression', arguments, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
+		currentHandle()?.admitArguments?.('pointer_indirection_expression.this', arguments, 0);
+		return _s<ReturnType<PF>>(parent)(value as never, options as never);
 	};
 
 export const checkedExpression$checked = <PF extends (...args: never[]) => unknown>(
@@ -2161,9 +2177,8 @@ export const checkedExpression$checked = <PF extends (...args: never[]) => unkno
 	loose: boolean
 ) =>
 	function (value: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('checked_expression', arguments, 1);
-		return _fwd<ReturnType<PF>>(
-			parent,
+		currentHandle()?.admitArguments?.('checked_expression.checked', arguments, 1);
+		return _s<ReturnType<PF>>(parent)(
 			loose && isFormConfig(value, 'expression', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { expression: value, operator: pins.operator },
@@ -2178,9 +2193,8 @@ export const checkedExpression$unchecked = <PF extends (...args: never[]) => unk
 	loose: boolean
 ) =>
 	function (value: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('checked_expression', arguments, 1);
-		return _fwd<ReturnType<PF>>(
-			parent,
+		currentHandle()?.admitArguments?.('checked_expression.unchecked', arguments, 1);
+		return _s<ReturnType<PF>>(parent)(
 			loose && isFormConfig(value, 'expression', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { expression: value, operator: pins.operator },
@@ -2195,9 +2209,8 @@ export const invocationExpression$base = <PF extends (...args: never[]) => unkno
 	loose: boolean
 ) =>
 	function (value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('invocation_expression', arguments, 1);
-		return _fwd<ReturnType<PF>>(
-			parent,
+		currentHandle()?.admitArguments?.('invocation_expression.base', arguments, 1);
+		return _s<ReturnType<PF>>(parent)(
 			loose && isFormConfig(value, 'arguments', kind, pins)
 				? { ...formConfig(value, kind, pins), function: pins.function }
 				: { arguments: value, function: pins.function },
@@ -2212,9 +2225,8 @@ export const invocationExpression$this = <PF extends (...args: never[]) => unkno
 	loose: boolean
 ) =>
 	function (value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('invocation_expression', arguments, 1);
-		return _fwd<ReturnType<PF>>(
-			parent,
+		currentHandle()?.admitArguments?.('invocation_expression.this', arguments, 1);
+		return _s<ReturnType<PF>>(parent)(
 			loose && isFormConfig(value, 'arguments', kind, pins)
 				? { ...formConfig(value, kind, pins), function: pins.function }
 				: { arguments: value, function: pins.function },
@@ -2328,8 +2340,8 @@ export const memberAccessExpression$base = <PF extends (...args: never[]) => unk
 	pins: Readonly<Record<string, unknown>>
 ) =>
 	function (config: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('member_access_expression', arguments, 1);
-		return _fwd<ReturnType<PF>>(parent, { ...formConfig(config, kind, pins), object: pins.object }, options);
+		currentHandle()?.admitArguments?.('member_access_expression.base', arguments, 1);
+		return _s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), object: pins.object }, options);
 	};
 
 export const memberAccessExpression$this = <PF extends (...args: never[]) => unknown>(
@@ -2338,8 +2350,8 @@ export const memberAccessExpression$this = <PF extends (...args: never[]) => unk
 	pins: Readonly<Record<string, unknown>>
 ) =>
 	function (config: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('member_access_expression', arguments, 1);
-		return _fwd<ReturnType<PF>>(parent, { ...formConfig(config, kind, pins), object: pins.object }, options);
+		currentHandle()?.admitArguments?.('member_access_expression.this', arguments, 1);
+		return _s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), object: pins.object }, options);
 	};
 
 export const memberAccessExpression$dot = <PF extends (...args: never[]) => unknown>(
@@ -2348,8 +2360,8 @@ export const memberAccessExpression$dot = <PF extends (...args: never[]) => unkn
 	pins: Readonly<Record<string, unknown>>
 ) =>
 	function (config: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('member_access_expression', arguments, 1);
-		return _fwd<ReturnType<PF>>(parent, { ...formConfig(config, kind, pins), operator: pins.operator }, options);
+		currentHandle()?.admitArguments?.('member_access_expression.dot', arguments, 1);
+		return _s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 	};
 
 export const memberAccessExpression$dashGt = <PF extends (...args: never[]) => unknown>(
@@ -2358,8 +2370,8 @@ export const memberAccessExpression$dashGt = <PF extends (...args: never[]) => u
 	pins: Readonly<Record<string, unknown>>
 ) =>
 	function (config: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('member_access_expression', arguments, 1);
-		return _fwd<ReturnType<PF>>(parent, { ...formConfig(config, kind, pins), operator: pins.operator }, options);
+		currentHandle()?.admitArguments?.('member_access_expression.dashGt', arguments, 1);
+		return _s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 	};
 
 export const memberAccessExpression$basedot = <PF extends (...args: never[]) => unknown>(
@@ -2368,8 +2380,8 @@ export const memberAccessExpression$basedot = <PF extends (...args: never[]) => 
 	pins: Readonly<Record<string, unknown>>
 ) =>
 	function (config: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('member_access_expression', arguments, 1);
-		return _fwd<ReturnType<PF>>(parent, { ...formConfig(config, kind, pins), operator: pins.operator }, options);
+		currentHandle()?.admitArguments?.('member_access_expression.basedot', arguments, 1);
+		return _s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 	};
 
 export const memberAccessExpression$basedashGt = <PF extends (...args: never[]) => unknown>(
@@ -2378,8 +2390,8 @@ export const memberAccessExpression$basedashGt = <PF extends (...args: never[]) 
 	pins: Readonly<Record<string, unknown>>
 ) =>
 	function (config: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('member_access_expression', arguments, 1);
-		return _fwd<ReturnType<PF>>(parent, { ...formConfig(config, kind, pins), operator: pins.operator }, options);
+		currentHandle()?.admitArguments?.('member_access_expression.basedashGt', arguments, 1);
+		return _s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 	};
 
 export const memberAccessExpression$thisdot = <PF extends (...args: never[]) => unknown>(
@@ -2388,8 +2400,8 @@ export const memberAccessExpression$thisdot = <PF extends (...args: never[]) => 
 	pins: Readonly<Record<string, unknown>>
 ) =>
 	function (config: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('member_access_expression', arguments, 1);
-		return _fwd<ReturnType<PF>>(parent, { ...formConfig(config, kind, pins), operator: pins.operator }, options);
+		currentHandle()?.admitArguments?.('member_access_expression.thisdot', arguments, 1);
+		return _s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 	};
 
 export const memberAccessExpression$thisdashGt = <PF extends (...args: never[]) => unknown>(
@@ -2398,8 +2410,8 @@ export const memberAccessExpression$thisdashGt = <PF extends (...args: never[]) 
 	pins: Readonly<Record<string, unknown>>
 ) =>
 	function (config: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('member_access_expression', arguments, 1);
-		return _fwd<ReturnType<PF>>(parent, { ...formConfig(config, kind, pins), operator: pins.operator }, options);
+		currentHandle()?.admitArguments?.('member_access_expression.thisdashGt', arguments, 1);
+		return _s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 	};
 
 export const anonymousObjectMemberDeclarators$items = <
@@ -2459,9 +2471,8 @@ export const rangeExpression$base = <PF extends (...args: never[]) => unknown>(
 	loose: boolean
 ) =>
 	function (value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('range_expression', arguments, 1);
-		return _fwd<ReturnType<PF>>(
-			parent,
+		currentHandle()?.admitArguments?.('range_expression.base', arguments, 1);
+		return _s<ReturnType<PF>>(parent)(
 			loose && isFormConfig(value, 'start', kind, pins)
 				? { ...formConfig(value, kind, pins), end: pins.end }
 				: { start: value, end: pins.end },
@@ -2476,9 +2487,8 @@ export const rangeExpression$this = <PF extends (...args: never[]) => unknown>(
 	loose: boolean
 ) =>
 	function (value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('range_expression', arguments, 1);
-		return _fwd<ReturnType<PF>>(
-			parent,
+		currentHandle()?.admitArguments?.('range_expression.this', arguments, 1);
+		return _s<ReturnType<PF>>(parent)(
 			loose && isFormConfig(value, 'start', kind, pins)
 				? { ...formConfig(value, kind, pins), end: pins.end }
 				: { start: value, end: pins.end },
@@ -2549,14 +2559,14 @@ export const preprocLineArm1$decimal = <
 		config: OmitEach<ArgsOf<PF>[0], 'integerLiteral'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('preproc_line_arm1', arguments, 1);
+		currentHandle()?.admitArguments?.('preproc_line_arm1.decimal', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'content' || key === 'suffix') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, integerLiteral: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, integerLiteral: _c(child)(inner) } as never, options as never);
 	};
 
 export const preprocLineArm1$hex = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -2567,14 +2577,14 @@ export const preprocLineArm1$hex = <PF extends (config: never) => unknown, CF ex
 		config: OmitEach<ArgsOf<PF>[0], 'integerLiteral'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('preproc_line_arm1', arguments, 1);
+		currentHandle()?.admitArguments?.('preproc_line_arm1.hex', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'radixPrefix' || key === 'content' || key === 'suffix') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, integerLiteral: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, integerLiteral: _c(child)(inner) } as never, options as never);
 	};
 
 export const preprocLineArm1$binary = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -2585,14 +2595,14 @@ export const preprocLineArm1$binary = <PF extends (config: never) => unknown, CF
 		config: OmitEach<ArgsOf<PF>[0], 'integerLiteral'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('preproc_line_arm1', arguments, 1);
+		currentHandle()?.admitArguments?.('preproc_line_arm1.binary', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'radixPrefix' || key === 'content' || key === 'suffix') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, integerLiteral: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, integerLiteral: _c(child)(inner) } as never, options as never);
 	};
 
 export const preprocLine$default = <PF extends (...args: never[]) => unknown>(
@@ -2602,9 +2612,8 @@ export const preprocLine$default = <PF extends (...args: never[]) => unknown>(
 	loose: boolean
 ) =>
 	function (value: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('preproc_line', arguments, 1);
-		return _fwd<ReturnType<PF>>(
-			parent,
+		currentHandle()?.admitArguments?.('preproc_line.default', arguments, 1);
+		return _s<ReturnType<PF>>(parent)(
 			loose && isFormConfig(value, 'preprocIfText2', kind, pins)
 				? { ...formConfig(value, kind, pins), content: pins.content }
 				: { preprocIfText2: value, content: pins.content },
@@ -2619,9 +2628,8 @@ export const preprocLine$hidden = <PF extends (...args: never[]) => unknown>(
 	loose: boolean
 ) =>
 	function (value: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('preproc_line', arguments, 1);
-		return _fwd<ReturnType<PF>>(
-			parent,
+		currentHandle()?.admitArguments?.('preproc_line.hidden', arguments, 1);
+		return _s<ReturnType<PF>>(parent)(
 			loose && isFormConfig(value, 'preprocIfText2', kind, pins)
 				? { ...formConfig(value, kind, pins), content: pins.content }
 				: { preprocIfText2: value, content: pins.content },
@@ -2637,14 +2645,14 @@ export const preprocLine$arm1 = <PF extends (config: never) => unknown, CF exten
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('preproc_line', arguments, 1);
+		currentHandle()?.admitArguments?.('preproc_line.arm1', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'integerLiteral' || key === 'stringLiteral') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 	};
 
 export const preprocLine$arm2 = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -2655,7 +2663,7 @@ export const preprocLine$arm2 = <PF extends (config: never) => unknown, CF exten
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('preproc_line', arguments, 1);
+		currentHandle()?.admitArguments?.('preproc_line.arm2', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
@@ -2670,7 +2678,7 @@ export const preprocLine$arm2 = <PF extends (config: never) => unknown, CF exten
 				inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 	};
 
 export const preprocLine$arm1$decimal = <
@@ -2684,9 +2692,9 @@ export const preprocLine$arm1$decimal = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('preproc_line', arguments, 1);
+		currentHandle()?.admitArguments?.('preproc_line.arm1.decimal', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
 
 export const preprocLine$arm1$hex = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -2697,9 +2705,9 @@ export const preprocLine$arm1$hex = <PF extends (config: never) => unknown, CF e
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('preproc_line', arguments, 1);
+		currentHandle()?.admitArguments?.('preproc_line.arm1.hex', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
 
 export const preprocLine$arm1$binary = <
@@ -2713,9 +2721,9 @@ export const preprocLine$arm1$binary = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('preproc_line', arguments, 1);
+		currentHandle()?.admitArguments?.('preproc_line.arm1.binary', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
 
 export const preprocPragmaArm1$disable =
@@ -2754,14 +2762,14 @@ export const preprocPragma$arm1 = <PF extends (config: never) => unknown, CF ext
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('preproc_pragma', arguments, 1);
+		currentHandle()?.admitArguments?.('preproc_pragma.arm1', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'operator' || key === 'elements') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 	};
 
 export const preprocPragma$arm2 = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -2772,14 +2780,14 @@ export const preprocPragma$arm2 = <PF extends (config: never) => unknown, CF ext
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('preproc_pragma', arguments, 1);
+		currentHandle()?.admitArguments?.('preproc_pragma.arm2', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'fileName' || key === 'guid' || key === 'checksum') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 	};
 
 export const preprocPragma$arm1$disable = <
@@ -2793,9 +2801,9 @@ export const preprocPragma$arm1$disable = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('preproc_pragma', arguments, 1);
+		currentHandle()?.admitArguments?.('preproc_pragma.arm1.disable', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
 
 export const preprocPragma$arm1$restore = <
@@ -2809,9 +2817,9 @@ export const preprocPragma$arm1$restore = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('preproc_pragma', arguments, 1);
+		currentHandle()?.admitArguments?.('preproc_pragma.arm1.restore', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
 
 export const ordering$ascending = <PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
@@ -2821,9 +2829,8 @@ export const ordering$ascending = <PF extends (...args: never[]) => unknown, R =
 	loose: boolean
 ) =>
 	function (value: unknown, options?: OptionsArg<PF>): R {
-		currentHandle()?.admitArguments?.('ordering', arguments, 1);
-		return _fwd<R>(
-			parent,
+		currentHandle()?.admitArguments?.('ordering.ascending', arguments, 1);
+		return _s<R>(parent)(
 			loose && isFormConfig(value, 'expression', kind, pins)
 				? { ...formConfig(value, kind, pins), direction: pins.direction }
 				: { expression: value, direction: pins.direction },
@@ -2838,9 +2845,8 @@ export const ordering$descending = <PF extends (...args: never[]) => unknown, R 
 	loose: boolean
 ) =>
 	function (value: unknown, options?: OptionsArg<PF>): R {
-		currentHandle()?.admitArguments?.('ordering', arguments, 1);
-		return _fwd<R>(
-			parent,
+		currentHandle()?.admitArguments?.('ordering.descending', arguments, 1);
+		return _s<R>(parent)(
 			loose && isFormConfig(value, 'expression', kind, pins)
 				? { ...formConfig(value, kind, pins), direction: pins.direction }
 				: { expression: value, direction: pins.direction },
@@ -2853,8 +2859,8 @@ export const typeParameterConstraintDefault$constructorConstraint = <PF extends 
 	value: ArgsOf<PF>[0]
 ) =>
 	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('type_parameter_constraint_default', arguments, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
+		currentHandle()?.admitArguments?.('type_parameter_constraint_default.constructorConstraint', arguments, 0);
+		return _s<ReturnType<PF>>(parent)(value as never, options as never);
 	};
 
 export const realLiteralPoint$branch =
@@ -2926,9 +2932,8 @@ export const postfixUnaryExpressionUpdate$plusPlus = <PF extends (...args: never
 	loose: boolean
 ) =>
 	function (value: unknown, options?: OptionsArg<PF>): R {
-		currentHandle()?.admitArguments?.('postfix_unary_expression_update', arguments, 1);
-		return _fwd<R>(
-			parent,
+		currentHandle()?.admitArguments?.('postfix_unary_expression_update.plusPlus', arguments, 1);
+		return _s<R>(parent)(
 			loose && isFormConfig(value, 'argument', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { argument: value, operator: pins.operator },
@@ -2943,9 +2948,8 @@ export const postfixUnaryExpressionUpdate$dashDash = <PF extends (...args: never
 	loose: boolean
 ) =>
 	function (value: unknown, options?: OptionsArg<PF>): R {
-		currentHandle()?.admitArguments?.('postfix_unary_expression_update', arguments, 1);
-		return _fwd<R>(
-			parent,
+		currentHandle()?.admitArguments?.('postfix_unary_expression_update.dashDash', arguments, 1);
+		return _s<R>(parent)(
 			loose && isFormConfig(value, 'argument', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { argument: value, operator: pins.operator },
@@ -2960,9 +2964,8 @@ export const postfixUnaryExpressionUpdate$base = <PF extends (...args: never[]) 
 	loose: boolean
 ) =>
 	function (value: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('postfix_unary_expression_update', arguments, 1);
-		return _fwd<ReturnType<PF>>(
-			parent,
+		currentHandle()?.admitArguments?.('postfix_unary_expression_update.base', arguments, 1);
+		return _s<ReturnType<PF>>(parent)(
 			loose && isFormConfig(value, 'operator', kind, pins)
 				? { ...formConfig(value, kind, pins), argument: pins.argument }
 				: { operator: value, argument: pins.argument },
@@ -2977,9 +2980,8 @@ export const postfixUnaryExpressionUpdate$this = <PF extends (...args: never[]) 
 	loose: boolean
 ) =>
 	function (value: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('postfix_unary_expression_update', arguments, 1);
-		return _fwd<ReturnType<PF>>(
-			parent,
+		currentHandle()?.admitArguments?.('postfix_unary_expression_update.this', arguments, 1);
+		return _s<ReturnType<PF>>(parent)(
 			loose && isFormConfig(value, 'operator', kind, pins)
 				? { ...formConfig(value, kind, pins), argument: pins.argument }
 				: { operator: value, argument: pins.argument },
@@ -2992,8 +2994,8 @@ export const postfixUnaryExpressionNonNull$base = <PF extends (value: never) => 
 	value: ArgsOf<PF>[0]
 ) =>
 	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('postfix_unary_expression_non_null', arguments, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
+		currentHandle()?.admitArguments?.('postfix_unary_expression_non_null.base', arguments, 0);
+		return _s<ReturnType<PF>>(parent)(value as never, options as never);
 	};
 
 export const postfixUnaryExpressionNonNull$this = <PF extends (value: never) => unknown>(
@@ -3001,8 +3003,8 @@ export const postfixUnaryExpressionNonNull$this = <PF extends (value: never) => 
 	value: ArgsOf<PF>[0]
 ) =>
 	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('postfix_unary_expression_non_null', arguments, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
+		currentHandle()?.admitArguments?.('postfix_unary_expression_non_null.this', arguments, 0);
+		return _s<ReturnType<PF>>(parent)(value as never, options as never);
 	};
 
 export const prefixUnaryExpressionOperator$plus = <PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
@@ -3012,9 +3014,8 @@ export const prefixUnaryExpressionOperator$plus = <PF extends (...args: never[])
 	loose: boolean
 ) =>
 	function (value: unknown, options?: OptionsArg<PF>): R {
-		currentHandle()?.admitArguments?.('prefix_unary_expression_operator', arguments, 1);
-		return _fwd<R>(
-			parent,
+		currentHandle()?.admitArguments?.('prefix_unary_expression_operator.plus', arguments, 1);
+		return _s<R>(parent)(
 			loose && isFormConfig(value, 'argument', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { argument: value, operator: pins.operator },
@@ -3029,9 +3030,8 @@ export const prefixUnaryExpressionOperator$dash = <PF extends (...args: never[])
 	loose: boolean
 ) =>
 	function (value: unknown, options?: OptionsArg<PF>): R {
-		currentHandle()?.admitArguments?.('prefix_unary_expression_operator', arguments, 1);
-		return _fwd<R>(
-			parent,
+		currentHandle()?.admitArguments?.('prefix_unary_expression_operator.dash', arguments, 1);
+		return _s<R>(parent)(
 			loose && isFormConfig(value, 'argument', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { argument: value, operator: pins.operator },
@@ -3046,9 +3046,8 @@ export const prefixUnaryExpressionOperator$bang = <PF extends (...args: never[])
 	loose: boolean
 ) =>
 	function (value: unknown, options?: OptionsArg<PF>): R {
-		currentHandle()?.admitArguments?.('prefix_unary_expression_operator', arguments, 1);
-		return _fwd<R>(
-			parent,
+		currentHandle()?.admitArguments?.('prefix_unary_expression_operator.bang', arguments, 1);
+		return _s<R>(parent)(
 			loose && isFormConfig(value, 'argument', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { argument: value, operator: pins.operator },
@@ -3063,9 +3062,8 @@ export const prefixUnaryExpressionOperator$tilde = <PF extends (...args: never[]
 	loose: boolean
 ) =>
 	function (value: unknown, options?: OptionsArg<PF>): R {
-		currentHandle()?.admitArguments?.('prefix_unary_expression_operator', arguments, 1);
-		return _fwd<R>(
-			parent,
+		currentHandle()?.admitArguments?.('prefix_unary_expression_operator.tilde', arguments, 1);
+		return _s<R>(parent)(
 			loose && isFormConfig(value, 'argument', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { argument: value, operator: pins.operator },
@@ -3080,9 +3078,8 @@ export const prefixUnaryExpressionOperator$caret = <PF extends (...args: never[]
 	loose: boolean
 ) =>
 	function (value: unknown, options?: OptionsArg<PF>): R {
-		currentHandle()?.admitArguments?.('prefix_unary_expression_operator', arguments, 1);
-		return _fwd<R>(
-			parent,
+		currentHandle()?.admitArguments?.('prefix_unary_expression_operator.caret', arguments, 1);
+		return _s<R>(parent)(
 			loose && isFormConfig(value, 'argument', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { argument: value, operator: pins.operator },
@@ -3097,9 +3094,8 @@ export const prefixUnaryExpressionUpdate$plusPlus = <PF extends (...args: never[
 	loose: boolean
 ) =>
 	function (value: unknown, options?: OptionsArg<PF>): R {
-		currentHandle()?.admitArguments?.('prefix_unary_expression_update', arguments, 1);
-		return _fwd<R>(
-			parent,
+		currentHandle()?.admitArguments?.('prefix_unary_expression_update.plusPlus', arguments, 1);
+		return _s<R>(parent)(
 			loose && isFormConfig(value, 'argument', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { argument: value, operator: pins.operator },
@@ -3114,9 +3110,8 @@ export const prefixUnaryExpressionUpdate$dashDash = <PF extends (...args: never[
 	loose: boolean
 ) =>
 	function (value: unknown, options?: OptionsArg<PF>): R {
-		currentHandle()?.admitArguments?.('prefix_unary_expression_update', arguments, 1);
-		return _fwd<R>(
-			parent,
+		currentHandle()?.admitArguments?.('prefix_unary_expression_update.dashDash', arguments, 1);
+		return _s<R>(parent)(
 			loose && isFormConfig(value, 'argument', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { argument: value, operator: pins.operator },
@@ -3199,9 +3194,9 @@ export const switchSectionCase$constant = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF>[0] },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('switch_section_case', arguments, 1);
+		currentHandle()?.admitArguments?.('switch_section_case.constant', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 	};
 
 export const switchSectionCase$declaration = <
@@ -3215,14 +3210,14 @@ export const switchSectionCase$declaration = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('switch_section_case', arguments, 1);
+		currentHandle()?.admitArguments?.('switch_section_case.declaration', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'type' || key === 'variableDesignation') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 	};
 
 export const switchSectionCase$discard = <PF extends (...args: never[]) => unknown>(
@@ -3231,8 +3226,8 @@ export const switchSectionCase$discard = <PF extends (...args: never[]) => unkno
 	pins: Readonly<Record<string, unknown>>
 ) =>
 	function (config?: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('switch_section_case', arguments, 1);
-		return _fwd<ReturnType<PF>>(parent, { ...formConfig(config, kind, pins), pattern: pins.pattern }, options);
+		currentHandle()?.admitArguments?.('switch_section_case.discard', arguments, 1);
+		return _s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), pattern: pins.pattern }, options);
 	};
 
 export const switchSectionCase$recursive = <
@@ -3246,7 +3241,7 @@ export const switchSectionCase$recursive = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('switch_section_case', arguments, 1);
+		currentHandle()?.admitArguments?.('switch_section_case.recursive', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
@@ -3259,7 +3254,7 @@ export const switchSectionCase$recursive = <
 				inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 	};
 
 export const switchSectionCase$var = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -3270,9 +3265,9 @@ export const switchSectionCase$var = <PF extends (config: never) => unknown, CF 
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF>[0] },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('switch_section_case', arguments, 1);
+		currentHandle()?.admitArguments?.('switch_section_case.var', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 	};
 
 export const switchSectionCase$negated = <
@@ -3286,9 +3281,9 @@ export const switchSectionCase$negated = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF>[0] },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('switch_section_case', arguments, 1);
+		currentHandle()?.admitArguments?.('switch_section_case.negated', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 	};
 
 export const switchSectionCase$parenthesizedWithDesignation = <
@@ -3302,14 +3297,14 @@ export const switchSectionCase$parenthesizedWithDesignation = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('switch_section_case', arguments, 1);
+		currentHandle()?.admitArguments?.('switch_section_case.parenthesizedWithDesignation', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'pattern' || key === 'variableDesignation') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 	};
 
 export const switchSectionCase$parenthesized = <
@@ -3323,9 +3318,9 @@ export const switchSectionCase$parenthesized = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF>[0] },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('switch_section_case', arguments, 1);
+		currentHandle()?.admitArguments?.('switch_section_case.parenthesized', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 	};
 
 export const switchSectionCase$relational = <
@@ -3339,14 +3334,14 @@ export const switchSectionCase$relational = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('switch_section_case', arguments, 1);
+		currentHandle()?.admitArguments?.('switch_section_case.relational', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'operator' || key === 'right') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 	};
 
 export const switchSectionCase$or = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -3357,9 +3352,9 @@ export const switchSectionCase$or = <PF extends (config: never) => unknown, CF e
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('switch_section_case', arguments, 1);
+		currentHandle()?.admitArguments?.('switch_section_case.or', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const switchSectionCase$and = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -3370,9 +3365,9 @@ export const switchSectionCase$and = <PF extends (config: never) => unknown, CF 
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('switch_section_case', arguments, 1);
+		currentHandle()?.admitArguments?.('switch_section_case.and', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const switchSectionCase$list = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -3383,14 +3378,14 @@ export const switchSectionCase$list = <PF extends (config: never) => unknown, CF
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('switch_section_case', arguments, 1);
+		currentHandle()?.admitArguments?.('switch_section_case.list', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'elements' || key === 'name') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 	};
 
 export const switchSectionCase$type = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -3401,9 +3396,9 @@ export const switchSectionCase$type = <PF extends (config: never) => unknown, CF
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF>[0] },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('switch_section_case', arguments, 1);
+		currentHandle()?.admitArguments?.('switch_section_case.type', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 	};
 
 export const switchSectionCase$declaration$discard = <
@@ -3417,9 +3412,9 @@ export const switchSectionCase$declaration$discard = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('switch_section_case', arguments, 1);
+		currentHandle()?.admitArguments?.('switch_section_case.declaration.discard', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const switchSectionCase$declaration$parenthesizedVariableDesignation = <
@@ -3433,9 +3428,9 @@ export const switchSectionCase$declaration$parenthesizedVariableDesignation = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('switch_section_case', arguments, 1);
+		currentHandle()?.admitArguments?.('switch_section_case.declaration.parenthesizedVariableDesignation', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const switchSectionCase$declaration$identifier = <
@@ -3449,9 +3444,9 @@ export const switchSectionCase$declaration$identifier = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('switch_section_case', arguments, 1);
+		currentHandle()?.admitArguments?.('switch_section_case.declaration.identifier', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const switchSectionCase$recursive$discard = <
@@ -3465,9 +3460,9 @@ export const switchSectionCase$recursive$discard = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('switch_section_case', arguments, 1);
+		currentHandle()?.admitArguments?.('switch_section_case.recursive.discard', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const switchSectionCase$recursive$parenthesizedVariableDesignation = <
@@ -3481,9 +3476,9 @@ export const switchSectionCase$recursive$parenthesizedVariableDesignation = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('switch_section_case', arguments, 1);
+		currentHandle()?.admitArguments?.('switch_section_case.recursive.parenthesizedVariableDesignation', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const switchSectionCase$recursive$identifier = <
@@ -3497,9 +3492,9 @@ export const switchSectionCase$recursive$identifier = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('switch_section_case', arguments, 1);
+		currentHandle()?.admitArguments?.('switch_section_case.recursive.identifier', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const switchSectionCase$var$discard = <
@@ -3513,9 +3508,9 @@ export const switchSectionCase$var$discard = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('switch_section_case', arguments, 1);
+		currentHandle()?.admitArguments?.('switch_section_case.var.discard', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const switchSectionCase$var$parenthesizedVariableDesignation = <
@@ -3529,9 +3524,9 @@ export const switchSectionCase$var$parenthesizedVariableDesignation = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('switch_section_case', arguments, 1);
+		currentHandle()?.admitArguments?.('switch_section_case.var.parenthesizedVariableDesignation', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const switchSectionCase$var$identifier = <
@@ -3545,9 +3540,9 @@ export const switchSectionCase$var$identifier = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('switch_section_case', arguments, 1);
+		currentHandle()?.admitArguments?.('switch_section_case.var.identifier', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const switchSectionCase$parenthesizedWithDesignation$discard = <
@@ -3561,9 +3556,9 @@ export const switchSectionCase$parenthesizedWithDesignation$discard = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('switch_section_case', arguments, 1);
+		currentHandle()?.admitArguments?.('switch_section_case.parenthesizedWithDesignation.discard', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const switchSectionCase$parenthesizedWithDesignation$parenthesizedVariableDesignation = <
@@ -3577,9 +3572,13 @@ export const switchSectionCase$parenthesizedWithDesignation$parenthesizedVariabl
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('switch_section_case', arguments, 1);
+		currentHandle()?.admitArguments?.(
+			'switch_section_case.parenthesizedWithDesignation.parenthesizedVariableDesignation',
+			arguments,
+			1
+		);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const switchSectionCase$parenthesizedWithDesignation$identifier = <
@@ -3593,9 +3592,9 @@ export const switchSectionCase$parenthesizedWithDesignation$identifier = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('switch_section_case', arguments, 1);
+		currentHandle()?.admitArguments?.('switch_section_case.parenthesizedWithDesignation.identifier', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const globalStatement$block =
@@ -3605,8 +3604,8 @@ export const globalStatement$block =
 
 export const globalStatement$break = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('global_statement', arguments, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
+		currentHandle()?.admitArguments?.('global_statement.break', arguments, 0);
+		return _s<ReturnType<PF>>(parent)(value as never, options as never);
 	};
 
 export const globalStatement$checked =
@@ -3616,8 +3615,8 @@ export const globalStatement$checked =
 
 export const globalStatement$continue = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('global_statement', arguments, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
+		currentHandle()?.admitArguments?.('global_statement.continue', arguments, 0);
+		return _s<ReturnType<PF>>(parent)(value as never, options as never);
 	};
 
 export const globalStatement$do =
@@ -3627,8 +3626,8 @@ export const globalStatement$do =
 
 export const globalStatement$empty = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('global_statement', arguments, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
+		currentHandle()?.admitArguments?.('global_statement.empty', arguments, 0);
+		return _s<ReturnType<PF>>(parent)(value as never, options as never);
 	};
 
 export const globalStatement$expression =

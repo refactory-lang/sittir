@@ -251,7 +251,7 @@ function composeAcrossSlots(
 	if (bySlot.size < 2) return;
 	for (const host of walkArms(armEntries)) {
 		const outer = host.sub;
-		const applied = emitSub(wireSet.node, wireSet.parentKey, outer, wires, nodeMap, paths, seated);
+		const applied = emitSub(wireSet.node, wireSet.parentKey, outer, wires, nodeMap, paths, [outer.name], seated);
 		if (applied === undefined || !applied.coercible) continue;
 		const appliedName = `${methodName(wireSet.parentKey, outer.name)}$applied`;
 		const appliedRef = localRef(appliedName);
@@ -265,6 +265,7 @@ function composeAcrossSlots(
 				wires,
 				nodeMap,
 				paths,
+				[outer.name, inner.name],
 				{ strict: appliedRef, coerce: appliedRef },
 				`${outer.name}${inner.name}`
 			);
@@ -529,18 +530,21 @@ export const ERASED_HELPERS = [
 
 interface RouteParent {
 	readonly kind: string;
+	readonly label: string;
 	readonly options: 0 | 1;
 }
 
-function routeParentOf(parent: AssembledNode, { nodeMap, kindEntries }: PolymorphWires): RouteParent {
-	return { kind: parent.kind, options: builderArityOf(parent, nodeMap, kindEntries) === 1 ? 0 : 1 };
+function routeParentOf(parent: AssembledNode, wires: PolymorphWires, route: readonly string[] = []): RouteParent {
+	const { nodeMap, kindEntries } = wires;
+	const path = route.length === 0 ? [] : emittedArmPath(parent.kind, route, wires);
+	return { kind: parent.kind, label: [parent.kind, ...path].join('.'), options: builderArityOf(parent, nodeMap, kindEntries) === 1 ? 0 : 1 };
 }
 
-const countLine = ({ kind, options }: RouteParent, required: number): string => `		${argumentsStatement('currentHandle()', asciiJson(kind), required + options).trimStart()}`;
+const countLine = ({ label, options }: RouteParent, required: number): string => `		${argumentsStatement('currentHandle()', asciiJson(label), required + options).trimStart()}`;
 
 const countedRoute = (parent: RouteParent, required: number, params: string, type: string, body: readonly string[]): string[] => [`	function (${params}): ${type} {`, countLine(parent, required), ...body, '	};'];
 
-const forwardCall = (type: string, config: string, options = 'options'): string => `_fwd<${type}>(parent, ${config}, ${options})`;
+const forwardCall = (type: string, config: string): string => `_s<${type}>(parent)(${config} as never, options as never)`;
 
 const optionsOf = (parentRef: string): Parameter => ({ label: 'options', optional: true, type: `OptionsArg<${parentRef}>` });
 
@@ -967,6 +971,7 @@ function emitSub(
 	wires: PolymorphWires,
 	nodeMap: NodeMap,
 	paths: PathRefs,
+	route: readonly string[],
 	parentOverride?: FlavorRefs,
 	methodKey?: string
 ): SubEmission | undefined {
@@ -990,7 +995,7 @@ function emitSub(
 		const slotInfo = resolveFieldStorageInfo(sub.slot, nodeMap);
 		const val = valueStorageExpr(sub.arm.storage, slotInfo, wires.kindEntries);
 		const built = builtTypeHolding(valueKindIdExpr(sub.arm.storage, slotInfo, wires.kindEntries));
-		const s = shape(sub, k, positional, leading, undefined, m, mountCallOf(sub, nodeMap), looseRefusal(nodeMap), childShadow(sub, nodeMap, wires.kindEntries), returnOf(built), routeParentOf(parent, wires));
+		const s = shape(sub, k, positional, leading, undefined, m, mountCallOf(sub, nodeMap), looseRefusal(nodeMap), childShadow(sub, nodeMap, wires.kindEntries), returnOf(built), routeParentOf(parent, wires, route));
 		const parentRef = p.coerce ?? p.strict;
 		const type = verbatimType(functionTypeOf(s.paramFor(printTypeExpression(parentRef.type), undefined), built ?? returnTypeText(parentRef.type)));
 		return { name: m, method: s.method, apply: combinatorCall(m, parentRef.value, verbatimValue(val)), type, refs: parentRef.refs, coercible: p.coerce !== undefined };
@@ -1007,7 +1012,7 @@ function emitSub(
 	const parentRef = coercible ? wrap.coerce! : wrap.strict;
 	const childRef = coercible ? c.coerce! : c.strict;
 	const built = builtTypeHolding(returnTypeText(childRef.type));
-	const s = shape(sub, k, positional, leading, mergeKeys, m, mountCallOf(sub, nodeMap), looseRefusal(nodeMap), childShadow(sub, nodeMap, wires.kindEntries), returnOf(built), routeParentOf(parent, wires));
+	const s = shape(sub, k, positional, leading, mergeKeys, m, mountCallOf(sub, nodeMap), looseRefusal(nodeMap), childShadow(sub, nodeMap, wires.kindEntries), returnOf(built), routeParentOf(parent, wires, route));
 	const type = verbatimType(functionTypeOf(s.paramFor(printTypeExpression(parentRef.type), printTypeExpression(childRef.type)), built ?? returnTypeText(parentRef.type)));
 	return { name: m, set: c.set, method: s.method, apply: combinatorCall(m, parentRef.value, childRef.value), type, refs: refsOf(parentRef.refs, childRef.refs), coercible };
 }
@@ -1070,12 +1075,12 @@ function formMethod(owner: RouteParent, name: string, { given, pins, options: pr
 	const mount = `kind: number, pins: Readonly<Record<string, unknown>>${preset.length === 0 ? '' : ', preset: Record<string, unknown>'}`;
 	const record = (...fields: readonly string[]): string => (fields.length === 0 ? '{}' : `{ ${fields.join(', ')} }`);
 	const merged = (config: string): string => (pinned.length === 0 ? config : record(`...formConfig(${config}, kind, pins)`, ...pinned));
-	const build = (config: string): string => `_s<${type}>(parent)(${config})`;
-	const optioned = (config: string): string => (preset.length === 0 ? forwardCall(type, config) : `_s<${type}>(parent)(${config}, _m(options, preset))`);
+	const build = (config: string, rest: string): string => `_s<${type}>(parent)(${config}${rest})`;
+	const options = preset.length === 0 ? 'options' : '_m(options, preset)';
 	if (given.shape === 'config') {
 		return [
 			`export const ${name} = <${PFS}${generic}>(parent: PF, ${mount}) =>`,
-			...countedRoute(owner, 1, `config${optional ? '?' : ''}: unknown, options?: OptionsArg<PF>`, type, [`		return ${optioned(merged('config'))};`])
+			...countedRoute(owner, 1, `config${optional ? '?' : ''}: unknown, options?: OptionsArg<PF>`, type, [`		return ${build(merged('config'), `, ${options}`)};`])
 		];
 	}
 	const key = given.slot.propertyName;
@@ -1091,17 +1096,17 @@ function formMethod(owner: RouteParent, name: string, { given, pins, options: pr
 		case 'direct':
 			return [
 				`export const ${name} = <${PFS}${generic}>(parent: PF, ${mounted}) =>`,
-				...countedRoute(owner, 1, `value${optional ? '?' : ''}: unknown, options?: OptionsArg<PF>`, type, [`		return ${optioned(taken('value', 'value'))};`])
+				...countedRoute(owner, 1, `value${optional ? '?' : ''}: unknown, options?: OptionsArg<PF>`, type, [`		return ${build(taken('value', 'value'), `, ${options}`)};`])
 			];
 		case 'spread':
 			return [
 				`export const ${name} = <${PFS}${generic}>(parent: PF, ${mounted}) =>`,
-				`	(...args: readonly unknown[]): ${type} => ${build(`args.length === 1 && ${taken('args[0]', 'restItems(args)')}`)};`
+				`	(...args: readonly unknown[]): ${type} => ${build(`args.length === 1 && ${taken('args[0]', 'restItems(args)')}`, '')};`
 			];
 		case 'forwarded':
 			return [
 				`export const ${name} = <${PFS}, ${CF}${generic}>(parent: PF, child: CF, held: number, ${mounted}) =>`,
-				`	(...args: readonly unknown[]): ${type} => ${build(`args.length === 1 && ${taken('args[0]', `formArgument(args, held, ${CALL_C})`)}`)};`
+				`	(...args: readonly unknown[]): ${type} => ${build(`args.length === 1 && ${taken('args[0]', `formArgument(args, held, ${CALL_C})`)}`, '')};`
 			];
 	}
 }
@@ -1147,7 +1152,7 @@ function emitForm(parent: AssembledNode, parentKey: string, form: BuilderForm, w
 	return {
 		name,
 		...(child?.set === undefined ? {} : { set: child.set }),
-		method: formMethod(routeParentOf(parent, wires), name, read, false, built === undefined ? PARENT_RETURN : DECLARED_RETURN),
+		method: formMethod(routeParentOf(parent, wires, [form.name]), name, read, false, built === undefined ? PARENT_RETURN : DECLARED_RETURN),
 		apply: combinatorCall(name, on.value, ...formMount(parent, read, from?.value, wires), ...asks),
 		type: verbatimType(functionTypeOf(formParams(read, printTypeExpression(on.type), childType, looseRefusal(nodeMap), words), built ?? returnTypeText(on.type))),
 		refs: refsOf(on.refs, from?.refs ?? []),
@@ -1276,7 +1281,7 @@ export function emitPolymorphsOverlay(
 				continue;
 			}
 			if (isConstantLeafArm(sub, wires)) continue;
-			const emission = emitSub(wireSet.node, wireSet.parentKey, sub, wires, nodeMap, paths, presetOn);
+			const emission = emitSub(wireSet.node, wireSet.parentKey, sub, wires, nodeMap, paths, [sub.name], presetOn);
 			if (emission === undefined) continue;
 			out.combinators.push(...emission.method);
 			if (emission.set !== undefined) uses.add(emission.set);
@@ -1294,7 +1299,7 @@ export function emitPolymorphsOverlay(
 				if (sub.arm.via !== 'node') break;
 				const chainedName = `${sub.name}$${chain}`;
 				const chainedSub: SubFactory = { ...sub, name: chainedName, arm: { ...sub.arm, path: [...sub.arm.path, chain] } };
-				const emission = emitSub(wireSet.node, wireSet.parentKey, chainedSub, wires, nodeMap, paths, presetOn, chainedName);
+				const emission = emitSub(wireSet.node, wireSet.parentKey, chainedSub, wires, nodeMap, paths, chainedName.split('$'), presetOn, chainedName);
 				if (emission === undefined || !emission.coercible) continue;
 				out.combinators.push(...emission.method);
 				if (emission.set !== undefined) uses.add(emission.set);

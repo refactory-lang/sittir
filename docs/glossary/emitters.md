@@ -13198,6 +13198,8 @@ What a route needs of the kind it builds: the kind's name, for a refusal, and wh
 
 `parent` as a `RouteParent`. Only a builder that takes exactly one argument has no options place; one that takes any number keeps it.
 
+`label` is what a refusal calls the route: the parent's kind and, for a sub-builder or a named form, the path it is mounted at (`global_statement.break`), taken from `emittedArmPath`, which also decides the mount, so the two cannot disagree. A seat or a default form is reached by calling the parent itself, so its label is the kind alone.
+
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::countLine`
 
 The line of a route function that refuses more arguments than the route takes: `required` places of its own, plus the parent's options place.
@@ -13208,7 +13210,7 @@ A route with fixed places, written as a function expression rather than an arrow
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::forwardCall`
 
-A call of the route's parent that passes `options` only when it was given. A parent that takes no options counts what it is given, so an absent `options` must not reach it as `undefined`.
+A route's direct call of its parent with the config it built and the trailing `options` as given. An absent `options` reaches a parent that takes none as `undefined`, which its count leaves out, so the call needs no branch and no helper.
 
 ### `packages/codegen/src/emitters/factories.ts::foldPlacementsOf`
 

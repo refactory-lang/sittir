@@ -4319,8 +4319,8 @@ export const importFromStatement$wildcardImport = <PF extends (...args: never[])
 	pins: Readonly<Record<string, unknown>>
 ) =>
 	function (config: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('import_from_statement', arguments, 1);
-		return _fwd<ReturnType<PF>>(parent, { ...formConfig(config, kind, pins), content: pins.content }, options);
+		currentHandle()?.admitArguments?.('import_from_statement.wildcardImport', arguments, 1);
+		return _s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), content: pins.content }, options);
 	};
 
 export const importFromStatement$importList = <
@@ -4334,9 +4334,9 @@ export const importFromStatement$importList = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('import_from_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('import_from_statement.importList', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
 
 export const importFromStatement$parenthesizedImportList = <
@@ -4350,9 +4350,9 @@ export const importFromStatement$parenthesizedImportList = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('import_from_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('import_from_statement.parenthesizedImportList', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
 	};
 
 export const printStatement$chevron =
@@ -4468,9 +4468,9 @@ export const namedExpression$identifier = <
 	child: CF
 ) =>
 	function (config: OmitEach<ArgsOf<PF>[0], 'left'> & { left: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('named_expression', arguments, 1);
+		currentHandle()?.admitArguments?.('named_expression.identifier', arguments, 1);
 		const { left: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, left: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, left: _c(child)(...seated) } as never, options as never);
 	};
 
 export const exceptClauseException$named =
@@ -4491,9 +4491,9 @@ export const exceptClause$exception = <PF extends (config: never) => unknown, CF
 		config: OmitEach<ArgsOf<PF>[0], 'exception'> & { exception: ArgsOf<CF>[0] },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('except_clause', arguments, 1);
+		currentHandle()?.admitArguments?.('except_clause.exception', arguments, 1);
 		const { exception: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, exception: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, exception: _c(child)(seated) } as never, options as never);
 	};
 
 export const exceptClause$exception$named = <
@@ -4507,9 +4507,9 @@ export const exceptClause$exception$named = <
 		config: OmitEach<ArgsOf<PF>[0], 'exception'> & { exception: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('except_clause', arguments, 1);
+		currentHandle()?.admitArguments?.('except_clause.exception.named', arguments, 1);
 		const { exception: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, exception: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, exception: _c(child)(...seated) } as never, options as never);
 	};
 
 export const exceptClause$exception$list = <
@@ -4523,9 +4523,9 @@ export const exceptClause$exception$list = <
 		config: OmitEach<ArgsOf<PF>[0], 'exception'> & { exception: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('except_clause', arguments, 1);
+		currentHandle()?.admitArguments?.('except_clause.exception.list', arguments, 1);
 		const { exception: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, exception: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, exception: _c(child)(...seated) } as never, options as never);
 	};
 
 export const execStatement$branch =
@@ -4574,14 +4574,14 @@ export const keywordPattern$classPattern = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.classPattern', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'type' || key === 'arguments') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 	};
 
 export const keywordPattern$unionPattern = <
@@ -4595,9 +4595,9 @@ export const keywordPattern$unionPattern = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.unionPattern', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keywordPattern$caseListPattern = <
@@ -4611,9 +4611,9 @@ export const keywordPattern$caseListPattern = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF>[0] },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.caseListPattern', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 	};
 
 export const keywordPattern$caseTuplePattern = <
@@ -4627,9 +4627,9 @@ export const keywordPattern$caseTuplePattern = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF>[0] },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.caseTuplePattern', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 	};
 
 export const keywordPattern$dictPattern = <
@@ -4643,9 +4643,9 @@ export const keywordPattern$dictPattern = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF>[0] },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.dictPattern', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 	};
 
 export const keywordPattern$string = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -4656,14 +4656,14 @@ export const keywordPattern$string = <PF extends (config: never) => unknown, CF 
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.string', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'stringStart' || key === 'contents' || key === 'stringEnd') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 	};
 
 export const keywordPattern$concatenatedString = <
@@ -4677,9 +4677,9 @@ export const keywordPattern$concatenatedString = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.concatenatedString', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keywordPattern$true = <PF extends (...args: never[]) => unknown>(
@@ -4689,9 +4689,8 @@ export const keywordPattern$true = <PF extends (...args: never[]) => unknown>(
 	loose: boolean
 ) =>
 	function (value: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
-		return _fwd<ReturnType<PF>>(
-			parent,
+		currentHandle()?.admitArguments?.('keyword_pattern.true', arguments, 1);
+		return _s<ReturnType<PF>>(parent)(
 			loose && isFormConfig(value, 'member', kind, pins)
 				? { ...formConfig(value, kind, pins), pattern: pins.pattern }
 				: { member: value, pattern: pins.pattern },
@@ -4706,9 +4705,8 @@ export const keywordPattern$false = <PF extends (...args: never[]) => unknown>(
 	loose: boolean
 ) =>
 	function (value: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
-		return _fwd<ReturnType<PF>>(
-			parent,
+		currentHandle()?.admitArguments?.('keyword_pattern.false', arguments, 1);
+		return _s<ReturnType<PF>>(parent)(
 			loose && isFormConfig(value, 'member', kind, pins)
 				? { ...formConfig(value, kind, pins), pattern: pins.pattern }
 				: { member: value, pattern: pins.pattern },
@@ -4723,9 +4721,8 @@ export const keywordPattern$none = <PF extends (...args: never[]) => unknown>(
 	loose: boolean
 ) =>
 	function (value: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
-		return _fwd<ReturnType<PF>>(
-			parent,
+		currentHandle()?.admitArguments?.('keyword_pattern.none', arguments, 1);
+		return _s<ReturnType<PF>>(parent)(
 			loose && isFormConfig(value, 'member', kind, pins)
 				? { ...formConfig(value, kind, pins), pattern: pins.pattern }
 				: { member: value, pattern: pins.pattern },
@@ -4741,9 +4738,9 @@ export const keywordPattern$hex = <PF extends (config: never) => unknown, CF ext
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.hex', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keywordPattern$octal = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -4754,9 +4751,9 @@ export const keywordPattern$octal = <PF extends (config: never) => unknown, CF e
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.octal', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keywordPattern$binary = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -4767,9 +4764,9 @@ export const keywordPattern$binary = <PF extends (config: never) => unknown, CF 
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.binary', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keywordPattern$legacyOctal = <
@@ -4783,9 +4780,9 @@ export const keywordPattern$legacyOctal = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.legacyOctal', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keywordPattern$decimal = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -4796,9 +4793,9 @@ export const keywordPattern$decimal = <PF extends (config: never) => unknown, CF
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.decimal', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keywordPattern$point = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -4809,7 +4806,7 @@ export const keywordPattern$point = <PF extends (config: never) => unknown, CF e
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.point', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
@@ -4824,7 +4821,7 @@ export const keywordPattern$point = <PF extends (config: never) => unknown, CF e
 				inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 	};
 
 export const keywordPattern$leadingPoint = <
@@ -4838,7 +4835,7 @@ export const keywordPattern$leadingPoint = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.leadingPoint', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
@@ -4853,7 +4850,7 @@ export const keywordPattern$leadingPoint = <
 				inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 	};
 
 export const keywordPattern$scientific = <
@@ -4867,7 +4864,7 @@ export const keywordPattern$scientific = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.scientific', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
@@ -4875,7 +4872,7 @@ export const keywordPattern$scientific = <
 				inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 	};
 
 export const keywordPattern$negative = <
@@ -4889,9 +4886,9 @@ export const keywordPattern$negative = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF>[0] },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.negative', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 	};
 
 export const keywordPattern$complexPattern = <
@@ -4905,14 +4902,14 @@ export const keywordPattern$complexPattern = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.complexPattern', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'negative' || key === 'left' || key === 'operator' || key === 'right') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 	};
 
 export const keywordPattern$dottedName = <
@@ -4926,14 +4923,14 @@ export const keywordPattern$dottedName = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.dottedName', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'qualifier' || key === 'name') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 	};
 
 export const keywordPattern$wildcardPattern = <PF extends (...args: never[]) => unknown>(
@@ -4943,9 +4940,8 @@ export const keywordPattern$wildcardPattern = <PF extends (...args: never[]) => 
 	loose: boolean
 ) =>
 	function (value: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
-		return _fwd<ReturnType<PF>>(
-			parent,
+		currentHandle()?.admitArguments?.('keyword_pattern.wildcardPattern', arguments, 1);
+		return _s<ReturnType<PF>>(parent)(
 			loose && isFormConfig(value, 'member', kind, pins)
 				? { ...formConfig(value, kind, pins), pattern: pins.pattern }
 				: { member: value, pattern: pins.pattern },
@@ -4964,9 +4960,9 @@ export const keywordPattern$caseParenthesizedPattern = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF>[0] },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.caseParenthesizedPattern', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 	};
 
 export const keywordPattern$hex$long = <
@@ -4980,9 +4976,9 @@ export const keywordPattern$hex$long = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.hex.long', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keywordPattern$hex$plain = <
@@ -4996,9 +4992,9 @@ export const keywordPattern$hex$plain = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.hex.plain', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keywordPattern$octal$long = <
@@ -5012,9 +5008,9 @@ export const keywordPattern$octal$long = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.octal.long', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keywordPattern$octal$plain = <
@@ -5028,9 +5024,9 @@ export const keywordPattern$octal$plain = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.octal.plain', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keywordPattern$binary$long = <
@@ -5044,9 +5040,9 @@ export const keywordPattern$binary$long = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.binary.long', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keywordPattern$binary$plain = <
@@ -5060,9 +5056,9 @@ export const keywordPattern$binary$plain = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.binary.plain', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keywordPattern$legacyOctal$long = <
@@ -5076,9 +5072,9 @@ export const keywordPattern$legacyOctal$long = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.legacyOctal.long', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keywordPattern$legacyOctal$plain = <
@@ -5092,9 +5088,9 @@ export const keywordPattern$legacyOctal$plain = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.legacyOctal.plain', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keywordPattern$decimal$long = <
@@ -5108,9 +5104,9 @@ export const keywordPattern$decimal$long = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.decimal.long', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keywordPattern$decimal$imaginary = <
@@ -5124,9 +5120,9 @@ export const keywordPattern$decimal$imaginary = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.decimal.imaginary', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keywordPattern$decimal$plain = <
@@ -5140,9 +5136,9 @@ export const keywordPattern$decimal$plain = <
 		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('keyword_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('keyword_pattern.decimal.plain', arguments, 1);
 		const { pattern: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, pattern: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const simplePattern$classPattern =
@@ -5206,8 +5202,8 @@ export const simplePattern$true = <PF extends (value: never) => unknown, R = Ret
 	value: ArgsOf<PF>[0]
 ) =>
 	function (options?: OptionsArg<PF>): R {
-		currentHandle()?.admitArguments?.('_simple_pattern', arguments, 0);
-		return _fwd<R>(parent, value, options);
+		currentHandle()?.admitArguments?.('_simple_pattern.true', arguments, 0);
+		return _s<R>(parent)(value as never, options as never);
 	};
 
 export const simplePattern$false = <PF extends (value: never) => unknown, R = ReturnType<PF>>(
@@ -5215,8 +5211,8 @@ export const simplePattern$false = <PF extends (value: never) => unknown, R = Re
 	value: ArgsOf<PF>[0]
 ) =>
 	function (options?: OptionsArg<PF>): R {
-		currentHandle()?.admitArguments?.('_simple_pattern', arguments, 0);
-		return _fwd<R>(parent, value, options);
+		currentHandle()?.admitArguments?.('_simple_pattern.false', arguments, 0);
+		return _s<R>(parent)(value as never, options as never);
 	};
 
 export const simplePattern$none = <PF extends (value: never) => unknown, R = ReturnType<PF>>(
@@ -5224,8 +5220,8 @@ export const simplePattern$none = <PF extends (value: never) => unknown, R = Ret
 	value: ArgsOf<PF>[0]
 ) =>
 	function (options?: OptionsArg<PF>): R {
-		currentHandle()?.admitArguments?.('_simple_pattern', arguments, 0);
-		return _fwd<R>(parent, value, options);
+		currentHandle()?.admitArguments?.('_simple_pattern.none', arguments, 0);
+		return _s<R>(parent)(value as never, options as never);
 	};
 
 export const simplePattern$hex =
@@ -5321,8 +5317,8 @@ export const simplePattern$wildcardPattern = <PF extends (value: never) => unkno
 	value: ArgsOf<PF>[0]
 ) =>
 	function (options?: OptionsArg<PF>): R {
-		currentHandle()?.admitArguments?.('_simple_pattern', arguments, 0);
-		return _fwd<R>(parent, value, options);
+		currentHandle()?.admitArguments?.('_simple_pattern.wildcardPattern', arguments, 0);
+		return _s<R>(parent)(value as never, options as never);
 	};
 
 export const simplePattern$caseParenthesizedPattern =
@@ -5784,14 +5780,14 @@ export const keyValuePattern$string = <PF extends (config: never) => unknown, CF
 		config: OmitEach<ArgsOf<PF>[0], 'key'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('key_value_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('key_value_pattern.string', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'stringStart' || key === 'contents' || key === 'stringEnd') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, key: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(inner) } as never, options as never);
 	};
 
 export const keyValuePattern$concatenatedString = <
@@ -5802,9 +5798,9 @@ export const keyValuePattern$concatenatedString = <
 	child: CF
 ) =>
 	function (config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('key_value_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('key_value_pattern.concatenatedString', arguments, 1);
 		const { key: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, key: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keyValuePattern$true =
@@ -5860,9 +5856,9 @@ export const keyValuePattern$hex = <PF extends (config: never) => unknown, CF ex
 	child: CF
 ) =>
 	function (config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('key_value_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('key_value_pattern.hex', arguments, 1);
 		const { key: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, key: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keyValuePattern$octal = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -5870,9 +5866,9 @@ export const keyValuePattern$octal = <PF extends (config: never) => unknown, CF 
 	child: CF
 ) =>
 	function (config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('key_value_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('key_value_pattern.octal', arguments, 1);
 		const { key: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, key: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keyValuePattern$binary = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -5880,9 +5876,9 @@ export const keyValuePattern$binary = <PF extends (config: never) => unknown, CF
 	child: CF
 ) =>
 	function (config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('key_value_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('key_value_pattern.binary', arguments, 1);
 		const { key: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, key: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keyValuePattern$legacyOctal = <
@@ -5893,9 +5889,9 @@ export const keyValuePattern$legacyOctal = <
 	child: CF
 ) =>
 	function (config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('key_value_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('key_value_pattern.legacyOctal', arguments, 1);
 		const { key: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, key: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keyValuePattern$decimal = <
@@ -5906,9 +5902,9 @@ export const keyValuePattern$decimal = <
 	child: CF
 ) =>
 	function (config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('key_value_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('key_value_pattern.decimal', arguments, 1);
 		const { key: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, key: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keyValuePattern$point = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -5919,7 +5915,7 @@ export const keyValuePattern$point = <PF extends (config: never) => unknown, CF 
 		config: OmitEach<ArgsOf<PF>[0], 'key'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('key_value_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('key_value_pattern.point', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
@@ -5934,7 +5930,7 @@ export const keyValuePattern$point = <PF extends (config: never) => unknown, CF 
 				inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, key: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(inner) } as never, options as never);
 	};
 
 export const keyValuePattern$leadingPoint = <
@@ -5948,7 +5944,7 @@ export const keyValuePattern$leadingPoint = <
 		config: OmitEach<ArgsOf<PF>[0], 'key'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('key_value_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('key_value_pattern.leadingPoint', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
@@ -5963,7 +5959,7 @@ export const keyValuePattern$leadingPoint = <
 				inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, key: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(inner) } as never, options as never);
 	};
 
 export const keyValuePattern$scientific = <
@@ -5977,7 +5973,7 @@ export const keyValuePattern$scientific = <
 		config: OmitEach<ArgsOf<PF>[0], 'key'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('key_value_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('key_value_pattern.scientific', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
@@ -5985,7 +5981,7 @@ export const keyValuePattern$scientific = <
 				inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, key: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(inner) } as never, options as never);
 	};
 
 export const keyValuePattern$negative = <
@@ -5996,9 +5992,9 @@ export const keyValuePattern$negative = <
 	child: CF
 ) =>
 	function (config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF>[0] }, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('key_value_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('key_value_pattern.negative', arguments, 1);
 		const { key: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, key: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(seated) } as never, options as never);
 	};
 
 export const keyValuePattern$complexPattern = <
@@ -6012,14 +6008,14 @@ export const keyValuePattern$complexPattern = <
 		config: OmitEach<ArgsOf<PF>[0], 'key'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('key_value_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('key_value_pattern.complexPattern', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'negative' || key === 'left' || key === 'operator' || key === 'right') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, key: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(inner) } as never, options as never);
 	};
 
 export const keyValuePattern$dottedName = <
@@ -6033,14 +6029,14 @@ export const keyValuePattern$dottedName = <
 		config: OmitEach<ArgsOf<PF>[0], 'key'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('key_value_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('key_value_pattern.dottedName', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'qualifier' || key === 'name') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, key: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(inner) } as never, options as never);
 	};
 
 export const keyValuePattern$hex$long = <
@@ -6051,9 +6047,9 @@ export const keyValuePattern$hex$long = <
 	child: CF
 ) =>
 	function (config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('key_value_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('key_value_pattern.hex.long', arguments, 1);
 		const { key: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, key: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keyValuePattern$hex$plain = <
@@ -6064,9 +6060,9 @@ export const keyValuePattern$hex$plain = <
 	child: CF
 ) =>
 	function (config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('key_value_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('key_value_pattern.hex.plain', arguments, 1);
 		const { key: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, key: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keyValuePattern$octal$long = <
@@ -6077,9 +6073,9 @@ export const keyValuePattern$octal$long = <
 	child: CF
 ) =>
 	function (config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('key_value_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('key_value_pattern.octal.long', arguments, 1);
 		const { key: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, key: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keyValuePattern$octal$plain = <
@@ -6090,9 +6086,9 @@ export const keyValuePattern$octal$plain = <
 	child: CF
 ) =>
 	function (config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('key_value_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('key_value_pattern.octal.plain', arguments, 1);
 		const { key: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, key: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keyValuePattern$binary$long = <
@@ -6103,9 +6099,9 @@ export const keyValuePattern$binary$long = <
 	child: CF
 ) =>
 	function (config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('key_value_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('key_value_pattern.binary.long', arguments, 1);
 		const { key: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, key: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keyValuePattern$binary$plain = <
@@ -6116,9 +6112,9 @@ export const keyValuePattern$binary$plain = <
 	child: CF
 ) =>
 	function (config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('key_value_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('key_value_pattern.binary.plain', arguments, 1);
 		const { key: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, key: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keyValuePattern$legacyOctal$long = <
@@ -6129,9 +6125,9 @@ export const keyValuePattern$legacyOctal$long = <
 	child: CF
 ) =>
 	function (config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('key_value_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('key_value_pattern.legacyOctal.long', arguments, 1);
 		const { key: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, key: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keyValuePattern$legacyOctal$plain = <
@@ -6142,9 +6138,9 @@ export const keyValuePattern$legacyOctal$plain = <
 	child: CF
 ) =>
 	function (config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('key_value_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('key_value_pattern.legacyOctal.plain', arguments, 1);
 		const { key: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, key: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keyValuePattern$decimal$long = <
@@ -6155,9 +6151,9 @@ export const keyValuePattern$decimal$long = <
 	child: CF
 ) =>
 	function (config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('key_value_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('key_value_pattern.decimal.long', arguments, 1);
 		const { key: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, key: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keyValuePattern$decimal$imaginary = <
@@ -6168,9 +6164,9 @@ export const keyValuePattern$decimal$imaginary = <
 	child: CF
 ) =>
 	function (config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('key_value_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('key_value_pattern.decimal.imaginary', arguments, 1);
 		const { key: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, key: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
 
 export const keyValuePattern$decimal$plain = <
@@ -6181,9 +6177,9 @@ export const keyValuePattern$decimal$plain = <
 	child: CF
 ) =>
 	function (config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('key_value_pattern', arguments, 1);
+		currentHandle()?.admitArguments?.('key_value_pattern.decimal.plain', arguments, 1);
 		const { key: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, key: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
 
 export const yieldFromClause$comparison =
@@ -7337,14 +7333,14 @@ export const raiseStatement$comparison = <
 		config: OmitEach<ArgsOf<PF>[0], 'expressions'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raise_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('raise_statement.comparison', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'left' || key === 'comparators') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, expressions: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(inner) } as never, options as never);
 	};
 
 export const raiseStatement$not = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -7355,9 +7351,9 @@ export const raiseStatement$not = <PF extends (config: never) => unknown, CF ext
 		config: OmitEach<ArgsOf<PF>[0], 'expressions'> & { expressions: ArgsOf<CF>[0] },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raise_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('raise_statement.not', arguments, 1);
 		const { expressions: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, expressions: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(seated) } as never, options as never);
 	};
 
 export const raiseStatement$boolean = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -7368,14 +7364,14 @@ export const raiseStatement$boolean = <PF extends (config: never) => unknown, CF
 		config: OmitEach<ArgsOf<PF>[0], 'expressions'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raise_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('raise_statement.boolean', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'left' || key === 'operator' || key === 'right') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, expressions: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(inner) } as never, options as never);
 	};
 
 export const raiseStatement$lambda = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -7386,14 +7382,14 @@ export const raiseStatement$lambda = <PF extends (config: never) => unknown, CF 
 		config: OmitEach<ArgsOf<PF>[0], 'expressions'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raise_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('raise_statement.lambda', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'parameters' || key === 'body') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, expressions: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(inner) } as never, options as never);
 	};
 
 export const raiseStatement$conditional = <
@@ -7407,14 +7403,14 @@ export const raiseStatement$conditional = <
 		config: OmitEach<ArgsOf<PF>[0], 'expressions'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raise_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('raise_statement.conditional', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'consequence' || key === 'condition' || key === 'alternative') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, expressions: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(inner) } as never, options as never);
 	};
 
 export const raiseStatement$named = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -7425,14 +7421,14 @@ export const raiseStatement$named = <PF extends (config: never) => unknown, CF e
 		config: OmitEach<ArgsOf<PF>[0], 'expressions'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raise_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('raise_statement.named', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'left' || key === 'right') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, expressions: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(inner) } as never, options as never);
 	};
 
 export const raiseStatement$expressionList = <
@@ -7446,9 +7442,9 @@ export const raiseStatement$expressionList = <
 		config: OmitEach<ArgsOf<PF>[0], 'expressions'> & { expressions: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raise_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('raise_statement.expressionList', arguments, 1);
 		const { expressions: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, expressions: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
 
 export const raiseStatement$primary$await = <
@@ -7462,9 +7458,9 @@ export const raiseStatement$primary$await = <
 		config: OmitEach<ArgsOf<PF>[0], 'expressions'> & { expressions: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raise_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('raise_statement.primary.await', arguments, 1);
 		const { expressions: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, expressions: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
 
 export const raiseStatement$primary$binary = <
@@ -7478,9 +7474,9 @@ export const raiseStatement$primary$binary = <
 		config: OmitEach<ArgsOf<PF>[0], 'expressions'> & { expressions: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raise_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('raise_statement.primary.binary', arguments, 1);
 		const { expressions: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, expressions: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
 
 export const raiseStatement$primary$identifier = <
@@ -7494,9 +7490,9 @@ export const raiseStatement$primary$identifier = <
 		config: OmitEach<ArgsOf<PF>[0], 'expressions'> & { expressions: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raise_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('raise_statement.primary.identifier', arguments, 1);
 		const { expressions: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, expressions: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
 
 export const raiseStatement$primary$string = <
@@ -7510,9 +7506,9 @@ export const raiseStatement$primary$string = <
 		config: OmitEach<ArgsOf<PF>[0], 'expressions'> & { expressions: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raise_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('raise_statement.primary.string', arguments, 1);
 		const { expressions: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, expressions: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
 
 export const raiseStatement$primary$concatenatedString = <
@@ -7526,9 +7522,9 @@ export const raiseStatement$primary$concatenatedString = <
 		config: OmitEach<ArgsOf<PF>[0], 'expressions'> & { expressions: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raise_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('raise_statement.primary.concatenatedString', arguments, 1);
 		const { expressions: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, expressions: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
 
 export const raiseStatement$primary$integer = <
@@ -7542,9 +7538,9 @@ export const raiseStatement$primary$integer = <
 		config: OmitEach<ArgsOf<PF>[0], 'expressions'> & { expressions: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raise_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('raise_statement.primary.integer', arguments, 1);
 		const { expressions: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, expressions: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
 
 export const raiseStatement$primary$float = <
@@ -7558,9 +7554,9 @@ export const raiseStatement$primary$float = <
 		config: OmitEach<ArgsOf<PF>[0], 'expressions'> & { expressions: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raise_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('raise_statement.primary.float', arguments, 1);
 		const { expressions: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, expressions: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
 
 export const raiseStatement$primary$unary = <
@@ -7574,9 +7570,9 @@ export const raiseStatement$primary$unary = <
 		config: OmitEach<ArgsOf<PF>[0], 'expressions'> & { expressions: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raise_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('raise_statement.primary.unary', arguments, 1);
 		const { expressions: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, expressions: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
 
 export const raiseStatement$primary$attribute = <
@@ -7590,9 +7586,9 @@ export const raiseStatement$primary$attribute = <
 		config: OmitEach<ArgsOf<PF>[0], 'expressions'> & { expressions: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raise_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('raise_statement.primary.attribute', arguments, 1);
 		const { expressions: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, expressions: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
 
 export const raiseStatement$primary$subscript = <
@@ -7606,9 +7602,9 @@ export const raiseStatement$primary$subscript = <
 		config: OmitEach<ArgsOf<PF>[0], 'expressions'> & { expressions: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raise_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('raise_statement.primary.subscript', arguments, 1);
 		const { expressions: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, expressions: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
 
 export const raiseStatement$primary$call = <
@@ -7622,9 +7618,9 @@ export const raiseStatement$primary$call = <
 		config: OmitEach<ArgsOf<PF>[0], 'expressions'> & { expressions: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raise_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('raise_statement.primary.call', arguments, 1);
 		const { expressions: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, expressions: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
 
 export const raiseStatement$primary$list = <
@@ -7638,9 +7634,9 @@ export const raiseStatement$primary$list = <
 		config: OmitEach<ArgsOf<PF>[0], 'expressions'> & { expressions: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raise_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('raise_statement.primary.list', arguments, 1);
 		const { expressions: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, expressions: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
 
 export const raiseStatement$primary$listComprehension = <
@@ -7654,9 +7650,9 @@ export const raiseStatement$primary$listComprehension = <
 		config: OmitEach<ArgsOf<PF>[0], 'expressions'> & { expressions: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raise_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('raise_statement.primary.listComprehension', arguments, 1);
 		const { expressions: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, expressions: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
 
 export const raiseStatement$primary$dictionary = <
@@ -7670,9 +7666,9 @@ export const raiseStatement$primary$dictionary = <
 		config: OmitEach<ArgsOf<PF>[0], 'expressions'> & { expressions: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raise_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('raise_statement.primary.dictionary', arguments, 1);
 		const { expressions: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, expressions: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
 
 export const raiseStatement$primary$dictionaryComprehension = <
@@ -7686,9 +7682,9 @@ export const raiseStatement$primary$dictionaryComprehension = <
 		config: OmitEach<ArgsOf<PF>[0], 'expressions'> & { expressions: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raise_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('raise_statement.primary.dictionaryComprehension', arguments, 1);
 		const { expressions: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, expressions: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
 
 export const raiseStatement$primary$set = <
@@ -7702,9 +7698,9 @@ export const raiseStatement$primary$set = <
 		config: OmitEach<ArgsOf<PF>[0], 'expressions'> & { expressions: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raise_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('raise_statement.primary.set', arguments, 1);
 		const { expressions: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, expressions: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
 
 export const raiseStatement$primary$setComprehension = <
@@ -7718,9 +7714,9 @@ export const raiseStatement$primary$setComprehension = <
 		config: OmitEach<ArgsOf<PF>[0], 'expressions'> & { expressions: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raise_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('raise_statement.primary.setComprehension', arguments, 1);
 		const { expressions: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, expressions: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
 
 export const raiseStatement$primary$tuple = <
@@ -7734,9 +7730,9 @@ export const raiseStatement$primary$tuple = <
 		config: OmitEach<ArgsOf<PF>[0], 'expressions'> & { expressions: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raise_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('raise_statement.primary.tuple', arguments, 1);
 		const { expressions: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, expressions: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
 
 export const raiseStatement$primary$parenthesized = <
@@ -7750,9 +7746,9 @@ export const raiseStatement$primary$parenthesized = <
 		config: OmitEach<ArgsOf<PF>[0], 'expressions'> & { expressions: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raise_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('raise_statement.primary.parenthesized', arguments, 1);
 		const { expressions: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, expressions: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
 
 export const raiseStatement$primary$generator = <
@@ -7766,9 +7762,9 @@ export const raiseStatement$primary$generator = <
 		config: OmitEach<ArgsOf<PF>[0], 'expressions'> & { expressions: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raise_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('raise_statement.primary.generator', arguments, 1);
 		const { expressions: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, expressions: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
 
 export const raiseStatement$named$identifier = <
@@ -7782,9 +7778,9 @@ export const raiseStatement$named$identifier = <
 		config: OmitEach<ArgsOf<PF>[0], 'expressions'> & { expressions: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('raise_statement', arguments, 1);
+		currentHandle()?.admitArguments?.('raise_statement.named.identifier', arguments, 1);
 		const { expressions: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, expressions: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 	};
 
 export const type$comparison =

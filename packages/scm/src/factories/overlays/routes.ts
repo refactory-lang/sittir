@@ -227,8 +227,8 @@ export const namedNodePlain$underscore = <PF extends (...args: never[]) => unkno
 	pins: Readonly<Record<string, unknown>>
 ) =>
 	function (config?: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('named_node_plain', arguments, 1);
-		return _fwd<ReturnType<PF>>(parent, { ...formConfig(config, kind, pins), name: pins.name }, options);
+		currentHandle()?.admitArguments?.('named_node_plain.underscore', arguments, 1);
+		return _s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), name: pins.name }, options);
 	};
 
 export const namedNodePlain$children = <
@@ -242,14 +242,14 @@ export const namedNodePlain$children = <
 		config: OmitEach<ArgsOf<PF>[0], 'namedNodeGroup'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('named_node_plain', arguments, 1);
+		currentHandle()?.admitArguments?.('named_node_plain.children', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'anchor' || key === 'namedNodeExpressions') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, namedNodeGroup: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, namedNodeGroup: _c(child)(inner) } as never, options as never);
 	};
 
 export const namedNodePlain$anchoredLast = <
@@ -263,14 +263,14 @@ export const namedNodePlain$anchoredLast = <
 		config: OmitEach<ArgsOf<PF>[0], 'namedNodeGroup'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('named_node_plain', arguments, 1);
+		currentHandle()?.admitArguments?.('named_node_plain.anchoredLast', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'anchor' || key === 'namedNodeExpressions' || key === 'last') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, namedNodeGroup: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, namedNodeGroup: _c(child)(inner) } as never, options as never);
 	};
 
 export const namedNodePlain$underscorechildren = <
@@ -284,14 +284,14 @@ export const namedNodePlain$underscorechildren = <
 		config: OmitEach<ArgsOf<PF>[0], 'namedNodeGroup'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('named_node_plain', arguments, 1);
+		currentHandle()?.admitArguments?.('named_node_plain.underscore.children', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'anchor' || key === 'namedNodeExpressions') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, namedNodeGroup: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, namedNodeGroup: _c(child)(inner) } as never, options as never);
 	};
 
 export const namedNodePlain$underscoreanchoredLast = <
@@ -305,14 +305,14 @@ export const namedNodePlain$underscoreanchoredLast = <
 		config: OmitEach<ArgsOf<PF>[0], 'namedNodeGroup'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('named_node_plain', arguments, 1);
+		currentHandle()?.admitArguments?.('named_node_plain.underscore.anchoredLast', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'anchor' || key === 'namedNodeExpressions' || key === 'last') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, namedNodeGroup: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, namedNodeGroup: _c(child)(inner) } as never, options as never);
 	};
 
 export const namedNodeSupertyped$children = <
@@ -326,14 +326,14 @@ export const namedNodeSupertyped$children = <
 		config: OmitEach<ArgsOf<PF>[0], 'namedNodeGroup'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('named_node_supertyped', arguments, 1);
+		currentHandle()?.admitArguments?.('named_node_supertyped.children', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'anchor' || key === 'namedNodeExpressions') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, namedNodeGroup: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, namedNodeGroup: _c(child)(inner) } as never, options as never);
 	};
 
 export const namedNodeSupertyped$anchoredLast = <
@@ -347,12 +347,12 @@ export const namedNodeSupertyped$anchoredLast = <
 		config: OmitEach<ArgsOf<PF>[0], 'namedNodeGroup'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('named_node_supertyped', arguments, 1);
+		currentHandle()?.admitArguments?.('named_node_supertyped.anchoredLast', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'anchor' || key === 'namedNodeExpressions' || key === 'last') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, namedNodeGroup: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, namedNodeGroup: _c(child)(inner) } as never, options as never);
 	};

@@ -1101,8 +1101,8 @@ const _fwd = <R>(f: unknown, arg: unknown, options: unknown): R =>
 
 export const namespaceExport$default = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('namespace_export', arguments, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
+		currentHandle()?.admitArguments?.('namespace_export.default', arguments, 0);
+		return _s<ReturnType<PF>>(parent)(value as never, options as never);
 	};
 
 export const importStatement$clause = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -1113,14 +1113,14 @@ export const importStatement$clause = <PF extends (config: never) => unknown, CF
 		config: OmitEach<ArgsOf<PF>[0], 'moduleSpecifier'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('import_statement', arguments, 2);
+		currentHandle()?.admitArguments?.('import_statement.clause', arguments, 2);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'importClause' || key === 'source') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, moduleSpecifier: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, moduleSpecifier: _c(child)(inner) } as never, options as never);
 	};
 
 export const importClauseGroup$namespaceImport =
@@ -1144,9 +1144,9 @@ export const importClauseDefaultImport$importClauseGroup = <
 		config: OmitEach<ArgsOf<PF>[0], 'importClauseGroup'> & { importClauseGroup: ArgsOf<CF>[0] },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('import_clause_default_import', arguments, 1);
+		currentHandle()?.admitArguments?.('import_clause_default_import.importClauseGroup', arguments, 1);
 		const { importClauseGroup: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, importClauseGroup: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, importClauseGroup: _c(child)(seated) } as never, options as never);
 	};
 
 export const importClauseDefaultImport$importClauseGroup$namespaceImport = <
@@ -1160,9 +1160,9 @@ export const importClauseDefaultImport$importClauseGroup$namespaceImport = <
 		config: OmitEach<ArgsOf<PF>[0], 'importClauseGroup'> & { importClauseGroup: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('import_clause_default_import', arguments, 1);
+		currentHandle()?.admitArguments?.('import_clause_default_import.importClauseGroup.namespaceImport', arguments, 1);
 		const { importClauseGroup: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, importClauseGroup: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, importClauseGroup: _c(child)(...seated) } as never, options as never);
 	};
 
 export const importClauseDefaultImport$importClauseGroup$namedImports = <
@@ -1176,9 +1176,9 @@ export const importClauseDefaultImport$importClauseGroup$namedImports = <
 		config: OmitEach<ArgsOf<PF>[0], 'importClauseGroup'> & { importClauseGroup: ArgsOf<CF> },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('import_clause_default_import', arguments, 1);
+		currentHandle()?.admitArguments?.('import_clause_default_import.importClauseGroup.namedImports', arguments, 1);
 		const { importClauseGroup: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, importClauseGroup: _c(child)(...seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, importClauseGroup: _c(child)(...seated) } as never, options as never);
 	};
 
 export const importClause$namespaceImport =
@@ -1217,8 +1217,8 @@ export const importSpecifier$default = <PF extends (...args: never[]) => unknown
 	pins: Readonly<Record<string, unknown>>
 ) =>
 	function (config: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('import_specifier', arguments, 1);
-		return _fwd<ReturnType<PF>>(parent, { ...formConfig(config, kind, pins), export: pins.export }, options);
+		currentHandle()?.admitArguments?.('import_specifier.default', arguments, 1);
+		return _s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), export: pins.export }, options);
 	};
 
 export const importAttribute$with =
@@ -1287,9 +1287,9 @@ export const arrowFunction$parameter = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('arrow_function', arguments, 1);
+		currentHandle()?.admitArguments?.('arrow_function.parameter', arguments, 1);
 		const { content: seated, ...rest } = config;
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(seated) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
 	};
 
 export const arrowFunction$callSignature = <
@@ -1303,14 +1303,14 @@ export const arrowFunction$callSignature = <
 		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('arrow_function', arguments, 1);
+		currentHandle()?.admitArguments?.('arrow_function.callSignature', arguments, 1);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
 			if (key === 'typeParameters' || key === 'parameters' || key === 'returnType') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, content: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 	};
 
 export const classHeritage$extendsClause =
@@ -1329,8 +1329,8 @@ export const memberExpression$dot = <PF extends (...args: never[]) => unknown, R
 	pins: Readonly<Record<string, unknown>>
 ) =>
 	function (config: unknown, options?: OptionsArg<PF>): R {
-		currentHandle()?.admitArguments?.('member_expression', arguments, 1);
-		return _fwd<R>(parent, { ...formConfig(config, kind, pins), operator: pins.operator }, options);
+		currentHandle()?.admitArguments?.('member_expression.dot', arguments, 1);
+		return _s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 	};
 
 export const memberExpression$optional = <PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
@@ -1339,8 +1339,8 @@ export const memberExpression$optional = <PF extends (...args: never[]) => unkno
 	pins: Readonly<Record<string, unknown>>
 ) =>
 	function (config: unknown, options?: OptionsArg<PF>): R {
-		currentHandle()?.admitArguments?.('member_expression', arguments, 1);
-		return _fwd<R>(parent, { ...formConfig(config, kind, pins), operator: pins.operator }, options);
+		currentHandle()?.admitArguments?.('member_expression.optional', arguments, 1);
+		return _s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 	};
 
 export const lhsExpression$memberExpression =
@@ -1355,8 +1355,8 @@ export const lhsExpression$subscriptExpression =
 
 export const lhsExpression$undefined = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('_lhs_expression', arguments, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
+		currentHandle()?.admitArguments?.('_lhs_expression.undefined', arguments, 0);
+		return _s<ReturnType<PF>>(parent)(value as never, options as never);
 	};
 
 export const lhsExpression$identifier =
@@ -1381,8 +1381,8 @@ export const restPattern$subscriptExpression =
 
 export const restPattern$undefined = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('rest_pattern', arguments, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
+		currentHandle()?.admitArguments?.('rest_pattern.undefined', arguments, 0);
+		return _s<ReturnType<PF>>(parent)(value as never, options as never);
 	};
 
 export const restPattern$identifier =
@@ -1407,8 +1407,8 @@ export const asserts$identifier =
 
 export const asserts$this = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('asserts', arguments, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
+		currentHandle()?.admitArguments?.('asserts.this', arguments, 0);
+		return _s<ReturnType<PF>>(parent)(value as never, options as never);
 	};
 
 export const typeQueryMemberExpression$dot = <PF extends (...args: never[]) => unknown>(
@@ -1417,8 +1417,8 @@ export const typeQueryMemberExpression$dot = <PF extends (...args: never[]) => u
 	pins: Readonly<Record<string, unknown>>
 ) =>
 	function (config: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('type_query_member_expression', arguments, 1);
-		return _fwd<ReturnType<PF>>(parent, { ...formConfig(config, kind, pins), operator: pins.operator }, options);
+		currentHandle()?.admitArguments?.('type_query_member_expression.dot', arguments, 1);
+		return _s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 	};
 
 export const typeQueryMemberExpression$qmarkDot = <PF extends (...args: never[]) => unknown>(
@@ -1427,8 +1427,8 @@ export const typeQueryMemberExpression$qmarkDot = <PF extends (...args: never[])
 	pins: Readonly<Record<string, unknown>>
 ) =>
 	function (config: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('type_query_member_expression', arguments, 1);
-		return _fwd<ReturnType<PF>>(parent, { ...formConfig(config, kind, pins), operator: pins.operator }, options);
+		currentHandle()?.admitArguments?.('type_query_member_expression.qmarkDot', arguments, 1);
+		return _s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 	};
 
 export const numberFloatPoint$branch =
@@ -1443,13 +1443,13 @@ export const numberFloatLeadingPoint$branch =
 
 export const constraint$extends = <PF extends (value: never) => unknown>(parent: PF, value: unknown) =>
 	function (arg: ArgsOf<PF>[0], options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('constraint', arguments, 2);
+		currentHandle()?.admitArguments?.('constraint.extends', arguments, 2);
 		return _s<ReturnType<PF>>(parent)(arg as never, _m(options, { operator: value }) as never);
 	};
 
 export const constraint$colon = <PF extends (value: never) => unknown>(parent: PF, value: unknown) =>
 	function (arg: ArgsOf<PF>[0], options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('constraint', arguments, 2);
+		currentHandle()?.admitArguments?.('constraint.colon', arguments, 2);
 		return _s<ReturnType<PF>>(parent)(arg as never, _m(options, { operator: value }) as never);
 	};
 
@@ -1464,7 +1464,7 @@ export const classBodyMemberMethod$plain = <
 		config: OmitEach<ArgsOf<PF>[0], 'methodDefinition'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('class_body_member_method', arguments, 2);
+		currentHandle()?.admitArguments?.('class_body_member_method.plain', arguments, 2);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
@@ -1485,7 +1485,7 @@ export const classBodyMemberMethod$plain = <
 				inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, methodDefinition: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, methodDefinition: _c(child)(inner) } as never, options as never);
 	};
 
 export const classBodyMemberMethod$getter = <
@@ -1499,7 +1499,7 @@ export const classBodyMemberMethod$getter = <
 		config: OmitEach<ArgsOf<PF>[0], 'methodDefinition'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('class_body_member_method', arguments, 2);
+		currentHandle()?.admitArguments?.('class_body_member_method.getter', arguments, 2);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
@@ -1514,7 +1514,7 @@ export const classBodyMemberMethod$getter = <
 				inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, methodDefinition: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, methodDefinition: _c(child)(inner) } as never, options as never);
 	};
 
 export const classBodyMemberMethod$setter = <
@@ -1528,7 +1528,7 @@ export const classBodyMemberMethod$setter = <
 		config: OmitEach<ArgsOf<PF>[0], 'methodDefinition'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('class_body_member_method', arguments, 2);
+		currentHandle()?.admitArguments?.('class_body_member_method.setter', arguments, 2);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
@@ -1543,7 +1543,7 @@ export const classBodyMemberMethod$setter = <
 				inner[key] = value;
 			else rest[key] = value;
 		}
-		return _fwd<ReturnType<PF>>(parent, { ...rest, methodDefinition: _c(child)(inner) }, options);
+		return _s<ReturnType<PF>>(parent)({ ...rest, methodDefinition: _c(child)(inner) } as never, options as never);
 	};
 
 export const classBodyMemberMethodSig$plain =
@@ -1567,8 +1567,8 @@ export const publicFieldDefinitionPlain$qmark = <PF extends (...args: never[]) =
 	pins: Readonly<Record<string, unknown>>
 ) =>
 	function (config: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('public_field_definition_plain', arguments, 1);
-		return _fwd<ReturnType<PF>>(parent, { ...formConfig(config, kind, pins), operator: pins.operator }, options);
+		currentHandle()?.admitArguments?.('public_field_definition_plain.qmark', arguments, 1);
+		return _s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 	};
 
 export const publicFieldDefinitionPlain$bang = <PF extends (...args: never[]) => unknown>(
@@ -1577,8 +1577,8 @@ export const publicFieldDefinitionPlain$bang = <PF extends (...args: never[]) =>
 	pins: Readonly<Record<string, unknown>>
 ) =>
 	function (config: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('public_field_definition_plain', arguments, 1);
-		return _fwd<ReturnType<PF>>(parent, { ...formConfig(config, kind, pins), operator: pins.operator }, options);
+		currentHandle()?.admitArguments?.('public_field_definition_plain.bang', arguments, 1);
+		return _s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 	};
 
 export const formalParametersElementsReceiver$formalParametersElementsReceiverGroup = <
@@ -1933,26 +1933,26 @@ export const literalType$single =
 
 export const literalType$true = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('literal_type', arguments, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
+		currentHandle()?.admitArguments?.('literal_type.true', arguments, 0);
+		return _s<ReturnType<PF>>(parent)(value as never, options as never);
 	};
 
 export const literalType$false = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('literal_type', arguments, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
+		currentHandle()?.admitArguments?.('literal_type.false', arguments, 0);
+		return _s<ReturnType<PF>>(parent)(value as never, options as never);
 	};
 
 export const literalType$null = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('literal_type', arguments, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
+		currentHandle()?.admitArguments?.('literal_type.null', arguments, 0);
+		return _s<ReturnType<PF>>(parent)(value as never, options as never);
 	};
 
 export const literalType$undefined = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('literal_type', arguments, 0);
-		return _fwd<ReturnType<PF>>(parent, value, options);
+		currentHandle()?.admitArguments?.('literal_type.undefined', arguments, 0);
+		return _s<ReturnType<PF>>(parent)(value as never, options as never);
 	};
 
 export const literalType$bigint$hex =
