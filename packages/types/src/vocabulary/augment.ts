@@ -30841,6 +30841,75 @@ declare module './contract.ts' {
 		readonly 'type.primitive.floating': 'csharp' | 'go' | 'python' | 'rust' | 'typescript';
 		readonly 'type.primitive.integral': 'csharp' | 'rust';
 	}
+	interface TakesText {
+		readonly clause: 'csharp' | 'go' | 'java' | 'python' | 'typescript';
+		readonly 'clause.bounds': 'csharp';
+		readonly 'clause.bounds.constructor': 'csharp';
+		readonly 'clause.bounds.non_null': 'csharp';
+		readonly 'clause.bounds.unmanaged': 'csharp';
+		readonly 'clause.bounds.value_type': 'csharp';
+		readonly 'clause.case': 'csharp' | 'go' | 'java' | 'typescript';
+		readonly 'clause.case.label': 'csharp' | 'go' | 'java' | 'typescript';
+		readonly 'clause.case.label.default': 'csharp' | 'go' | 'java' | 'typescript';
+		readonly 'clause.import': 'python';
+		readonly 'clause.import.wildcard': 'python';
+		readonly expression: 'csharp' | 'go' | 'java' | 'rust' | 'typescript';
+		readonly 'expression.call': 'typescript';
+		readonly 'expression.call.import': 'typescript';
+		readonly 'expression.identifier': 'csharp' | 'go' | 'java' | 'rust' | 'typescript';
+		readonly 'expression.meta': 'typescript';
+		readonly 'expression.unit': 'rust';
+		readonly identifier: 'csharp' | 'go' | 'java' | 'rust' | 'typescript';
+		readonly 'identifier.receiver': 'csharp' | 'java' | 'rust' | 'typescript';
+		readonly 'identifier.super': 'csharp' | 'java' | 'typescript';
+		readonly pattern: 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
+		readonly 'pattern.constant': 'csharp';
+		readonly 'pattern.element': 'rust';
+		readonly 'pattern.element.struct': 'rust';
+		readonly 'pattern.element.struct.base': 'rust';
+		readonly 'pattern.identifier': 'csharp' | 'go' | 'java' | 'rust' | 'typescript';
+		readonly 'pattern.wildcard': 'csharp' | 'go' | 'java' | 'python' | 'rust';
+		readonly statement: 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
+		readonly 'statement.break': 'csharp' | 'python';
+		readonly 'statement.continue': 'csharp' | 'python';
+		readonly 'statement.empty': 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
+		readonly 'statement.expression': 'csharp' | 'go' | 'java' | 'rust' | 'typescript';
+		readonly 'statement.fallthrough': 'go';
+		readonly 'statement.goto': 'csharp';
+		readonly 'statement.goto.default': 'csharp';
+		readonly 'statement.return': 'csharp';
+		readonly 'statement.return.generator': 'csharp';
+		readonly type: 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
+		readonly 'type.expression': 'rust' | 'typescript';
+		readonly 'type.expression.unary': 'typescript';
+		readonly 'type.expression.unary.unique': 'typescript';
+		readonly 'type.expression.unit': 'rust';
+		readonly 'type.identifier': 'csharp' | 'go' | 'java' | 'rust' | 'typescript';
+		readonly 'type.inferred': 'csharp';
+		readonly 'type.primitive': 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
+		readonly 'type.primitive.boolean': 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
+		readonly 'type.primitive.character': 'csharp' | 'go' | 'java' | 'rust';
+		readonly 'type.primitive.decimal': 'csharp';
+		readonly 'type.primitive.floating': 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
+		readonly 'type.primitive.floating.float32': 'csharp' | 'go' | 'java' | 'rust';
+		readonly 'type.primitive.floating.float64': 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
+		readonly 'type.primitive.integral': 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
+		readonly 'type.primitive.integral.big': 'typescript';
+		readonly 'type.primitive.integral.int128': 'rust';
+		readonly 'type.primitive.integral.int16': 'csharp' | 'go' | 'java' | 'rust';
+		readonly 'type.primitive.integral.int32': 'csharp' | 'go' | 'java' | 'rust';
+		readonly 'type.primitive.integral.int64': 'csharp' | 'go' | 'java' | 'rust';
+		readonly 'type.primitive.integral.int8': 'csharp' | 'go' | 'java' | 'rust';
+		readonly 'type.primitive.integral.size': 'csharp' | 'go' | 'rust';
+		readonly 'type.primitive.never': 'rust' | 'typescript';
+		readonly 'type.primitive.object': 'csharp' | 'typescript';
+		readonly 'type.primitive.string': 'csharp' | 'go' | 'python' | 'rust' | 'typescript';
+		readonly 'type.primitive.symbol': 'typescript';
+		readonly 'type.primitive.unchecked': 'typescript';
+		readonly 'type.primitive.unknown': 'typescript';
+		readonly 'type.primitive.void': 'csharp' | 'java' | 'typescript';
+		readonly 'type.receiver': 'typescript';
+	}
 	interface PathTree<G extends GrammarMap, M extends TreeMode> {
 		readonly argument: PathAt<G, 'argument', M, 'argument' | `argument.${string}`> & {
 			readonly input: PathAt<G, 'argument.input', M, 'argument.input' | `argument.input.${string}`>;
@@ -30869,7 +30938,7 @@ declare module './contract.ts' {
 				readonly value_type: PathAt<G, 'clause.bounds.value_type', M, `clause.bounds.${string}`>;
 			};
 			readonly case: PathAt<G, 'clause.case', M, 'clause.case' | `clause.case.${string}`> & {
-				readonly label: SpaceAt<'clause.case.label', M, `clause.case.${string}`> & {
+				readonly label: SpaceAt<G, 'clause.case.label', M, `clause.case.${string}`> & {
 					readonly default: PathAt<G, 'clause.case.label.default', M, `clause.case.${string}`>;
 				};
 				readonly match: PathAt<G, 'clause.case.match', M, `clause.case.${string}`>;
@@ -30910,7 +30979,7 @@ declare module './contract.ts' {
 			readonly let: PathAt<G, 'clause.let', M, 'clause.let' | `clause.let.${string}`> & {
 				readonly chain: PathAt<G, 'clause.let.chain', M, `clause.let.${string}`>;
 			};
-			readonly module: SpaceAt<'clause.module', M, `clause.module.${string}`> & {
+			readonly module: SpaceAt<G, 'clause.module', M, `clause.module.${string}`> & {
 				readonly exports: PathAt<
 					G,
 					'clause.module.exports',
@@ -31131,6 +31200,7 @@ declare module './contract.ts' {
 				readonly paren: PathAt<G, 'declaration.macro.paren', M, `declaration.macro.${string}`>;
 			};
 			readonly member: SpaceAt<
+				G,
 				'declaration.member',
 				M,
 				| `declaration.member.${string}`
@@ -31144,7 +31214,7 @@ declare module './contract.ts' {
 				| `declaration.type.type_alias.${string}`
 				| `expression.call.${string}`
 			> & {
-				readonly accessor: SpaceAt<'declaration.member.accessor', M, `declaration.member.accessor.${string}`> & {
+				readonly accessor: SpaceAt<G, 'declaration.member.accessor', M, `declaration.member.accessor.${string}`> & {
 					readonly adder: PathAt<
 						G,
 						'declaration.member.accessor.adder',
@@ -32362,7 +32432,12 @@ declare module './contract.ts' {
 							`declaration.member.event.${string}`
 						>;
 					};
-					readonly signature: SpaceAt<'declaration.member.event.signature', M, `declaration.member.event.${string}`> & {
+					readonly signature: SpaceAt<
+						G,
+						'declaration.member.event.signature',
+						M,
+						`declaration.member.event.${string}`
+					> & {
 						readonly abstract: PathAt<
 							G,
 							'declaration.member.event.signature.abstract',
@@ -32880,7 +32955,12 @@ declare module './contract.ts' {
 							`declaration.member.index.${string}`
 						>;
 					};
-					readonly signature: SpaceAt<'declaration.member.index.signature', M, `declaration.member.index.${string}`> & {
+					readonly signature: SpaceAt<
+						G,
+						'declaration.member.index.signature',
+						M,
+						`declaration.member.index.${string}`
+					> & {
 						readonly abstract: PathAt<
 							G,
 							'declaration.member.index.signature.abstract',
@@ -33553,6 +33633,7 @@ declare module './contract.ts' {
 					'declaration.member.operator' | `declaration.member.operator.${string}`
 				> & {
 					readonly arithmetic: SpaceAt<
+						G,
 						'declaration.member.operator.arithmetic',
 						M,
 						`declaration.member.operator.${string}`
@@ -33719,6 +33800,7 @@ declare module './contract.ts' {
 						};
 					};
 					readonly bitwise: SpaceAt<
+						G,
 						'declaration.member.operator.bitwise',
 						M,
 						`declaration.member.operator.${string}`
@@ -33821,6 +33903,7 @@ declare module './contract.ts' {
 						};
 					};
 					readonly boolean: SpaceAt<
+						G,
 						'declaration.member.operator.boolean',
 						M,
 						`declaration.member.operator.${string}`
@@ -33891,6 +33974,7 @@ declare module './contract.ts' {
 						};
 					};
 					readonly comparison: SpaceAt<
+						G,
 						'declaration.member.operator.comparison',
 						M,
 						`declaration.member.operator.${string}`
@@ -34209,7 +34293,12 @@ declare module './contract.ts' {
 							`declaration.member.operator.${string}`
 						>;
 					};
-					readonly shift: SpaceAt<'declaration.member.operator.shift', M, `declaration.member.operator.${string}`> & {
+					readonly shift: SpaceAt<
+						G,
+						'declaration.member.operator.shift',
+						M,
+						`declaration.member.operator.${string}`
+					> & {
 						readonly left: PathAt<
 							G,
 							'declaration.member.operator.shift.left',
@@ -34307,7 +34396,12 @@ declare module './contract.ts' {
 							};
 						};
 					};
-					readonly unary: SpaceAt<'declaration.member.operator.unary', M, `declaration.member.operator.${string}`> & {
+					readonly unary: SpaceAt<
+						G,
+						'declaration.member.operator.unary',
+						M,
+						`declaration.member.operator.${string}`
+					> & {
 						readonly bitwise_not: PathAt<
 							G,
 							'declaration.member.operator.unary.bitwise_not',
@@ -34373,7 +34467,12 @@ declare module './contract.ts' {
 							};
 						};
 					};
-					readonly update: SpaceAt<'declaration.member.operator.update', M, `declaration.member.operator.${string}`> & {
+					readonly update: SpaceAt<
+						G,
+						'declaration.member.operator.update',
+						M,
+						`declaration.member.operator.${string}`
+					> & {
 						readonly decrement: PathAt<
 							G,
 							'declaration.member.operator.update.decrement',
@@ -34920,6 +35019,7 @@ declare module './contract.ts' {
 						'declaration.member.type',
 						M,
 						SpaceAt<
+							G,
 							'declaration.member.type',
 							M,
 							`declaration.member.type.${string}` | 'declaration.type' | `declaration.type.${string}`
@@ -35211,7 +35311,7 @@ declare module './contract.ts' {
 					readonly constant: PathAt<G, 'declaration.parameter.variadic.constant', M, `declaration.parameter.${string}`>;
 				};
 			};
-			readonly type: SpaceAt<'declaration.type', M, `declaration.type.${string}`> & {
+			readonly type: SpaceAt<G, 'declaration.type', M, `declaration.type.${string}`> & {
 				readonly class: PathAt<
 					G,
 					'declaration.type.class',
@@ -35895,7 +35995,7 @@ declare module './contract.ts' {
 		readonly element: PathAt<G, 'element', M, 'element' | `element.${string}`> & {
 			readonly attributed: PathAt<G, 'element.attributed', M, 'element.attributed' | `element.attributed.${string}`>;
 			readonly comparator: PathAt<G, 'element.comparator', M, 'element.comparator' | `element.comparator.${string}`> & {
-				readonly comparison: SpaceAt<'element.comparator.comparison', M, `element.comparator.${string}`> & {
+				readonly comparison: SpaceAt<G, 'element.comparator.comparison', M, `element.comparator.${string}`> & {
 					readonly equal: PathAt<G, 'element.comparator.comparison.equal', M, `element.comparator.${string}`>;
 					readonly greater: PathAt<G, 'element.comparator.comparison.greater', M, `element.comparator.${string}`>;
 					readonly greater_equal: PathAt<
@@ -35920,11 +36020,11 @@ declare module './contract.ts' {
 						>;
 					};
 				};
-				readonly identity: SpaceAt<'element.comparator.identity', M, `element.comparator.${string}`> & {
+				readonly identity: SpaceAt<G, 'element.comparator.identity', M, `element.comparator.${string}`> & {
 					readonly is: PathAt<G, 'element.comparator.identity.is', M, `element.comparator.${string}`>;
 					readonly is_not: PathAt<G, 'element.comparator.identity.is_not', M, `element.comparator.${string}`>;
 				};
-				readonly membership: SpaceAt<'element.comparator.membership', M, `element.comparator.${string}`> & {
+				readonly membership: SpaceAt<G, 'element.comparator.membership', M, `element.comparator.${string}`> & {
 					readonly in: PathAt<G, 'element.comparator.membership.in', M, `element.comparator.${string}`>;
 					readonly not_in: PathAt<G, 'element.comparator.membership.not_in', M, `element.comparator.${string}`>;
 				};
@@ -36069,7 +36169,7 @@ declare module './contract.ts' {
 				'expression.binary' | `expression.binary.${string}`,
 				'operator'
 			> & {
-				readonly arithmetic: SpaceAt<'expression.binary.arithmetic', M, `expression.binary.${string}`> & {
+				readonly arithmetic: SpaceAt<G, 'expression.binary.arithmetic', M, `expression.binary.${string}`> & {
 					readonly add: PathAt<G, 'expression.binary.arithmetic.add', M, `expression.binary.${string}`>;
 					readonly divide: PathAt<G, 'expression.binary.arithmetic.divide', M, `expression.binary.${string}`>;
 					readonly exponent: PathAt<G, 'expression.binary.arithmetic.exponent', M, `expression.binary.${string}`>;
@@ -36083,14 +36183,14 @@ declare module './contract.ts' {
 					readonly multiply: PathAt<G, 'expression.binary.arithmetic.multiply', M, `expression.binary.${string}`>;
 					readonly subtract: PathAt<G, 'expression.binary.arithmetic.subtract', M, `expression.binary.${string}`>;
 				};
-				readonly bitwise: SpaceAt<'expression.binary.bitwise', M, `expression.binary.${string}`> & {
+				readonly bitwise: SpaceAt<G, 'expression.binary.bitwise', M, `expression.binary.${string}`> & {
 					readonly and: PathAt<G, 'expression.binary.bitwise.and', M, `expression.binary.${string}`>;
 					readonly and_not: PathAt<G, 'expression.binary.bitwise.and_not', M, `expression.binary.${string}`>;
 					readonly or: PathAt<G, 'expression.binary.bitwise.or', M, `expression.binary.${string}`>;
 					readonly xor: PathAt<G, 'expression.binary.bitwise.xor', M, `expression.binary.${string}`>;
 				};
 				readonly coalesce: PathAt<G, 'expression.binary.coalesce', M, `expression.binary.${string}`>;
-				readonly comparison: SpaceAt<'expression.binary.comparison', M, `expression.binary.${string}`> & {
+				readonly comparison: SpaceAt<G, 'expression.binary.comparison', M, `expression.binary.${string}`> & {
 					readonly chain: PathAt<G, 'expression.binary.comparison.chain', M, `expression.binary.${string}`>;
 					readonly equal: PathAt<G, 'expression.binary.comparison.equal', M, `expression.binary.${string}`>;
 					readonly greater: PathAt<G, 'expression.binary.comparison.greater', M, `expression.binary.${string}`>;
@@ -36132,7 +36232,7 @@ declare module './contract.ts' {
 					readonly instanceof: PathAt<G, 'expression.binary.membership.instanceof', M, `expression.binary.${string}`>;
 					readonly not_in: PathAt<G, 'expression.binary.membership.not_in', M, `expression.binary.${string}`>;
 				};
-				readonly shift: SpaceAt<'expression.binary.shift', M, `expression.binary.${string}`> & {
+				readonly shift: SpaceAt<G, 'expression.binary.shift', M, `expression.binary.${string}`> & {
 					readonly left: PathAt<G, 'expression.binary.shift.left', M, `expression.binary.${string}`>;
 					readonly right: PathAt<G, 'expression.binary.shift.right', M, `expression.binary.${string}`>;
 					readonly right_unsigned: PathAt<
@@ -36193,7 +36293,7 @@ declare module './contract.ts' {
 			};
 			readonly checked: PathAt<G, 'expression.checked', M, 'expression.checked' | `expression.checked.${string}`>;
 			readonly class: PathAt<G, 'expression.class', M, 'expression.class' | `expression.class.${string}`>;
-			readonly collection: SpaceAt<'expression.collection', M, `expression.collection.${string}`> & {
+			readonly collection: SpaceAt<G, 'expression.collection', M, `expression.collection.${string}`> & {
 				readonly elided: PathAt<
 					G,
 					'expression.collection.elided',
@@ -36572,8 +36672,8 @@ declare module './contract.ts' {
 			};
 		};
 		readonly macro: PathAt<G, 'macro', M, 'macro' | `macro.${string}`, '$value'> & {
-			readonly clause: SpaceAt<'macro.clause', M, `macro.clause.${string}`> & {
-				readonly case: SpaceAt<'macro.clause.case', M, `macro.clause.case.${string}`> & {
+			readonly clause: SpaceAt<G, 'macro.clause', M, `macro.clause.${string}`> & {
+				readonly case: SpaceAt<G, 'macro.clause.case', M, `macro.clause.case.${string}`> & {
 					readonly match: PathAt<
 						G,
 						'macro.clause.case.match',
@@ -36587,7 +36687,7 @@ declare module './contract.ts' {
 				readonly bracket: PathAt<G, 'macro.group.bracket', M, `macro.group.${string}`>;
 				readonly paren: PathAt<G, 'macro.group.paren', M, `macro.group.${string}`>;
 			};
-			readonly identifier: SpaceAt<'macro.identifier', M, `macro.identifier.${string}`> & {
+			readonly identifier: SpaceAt<G, 'macro.identifier', M, `macro.identifier.${string}`> & {
 				readonly metavariable: PathAt<
 					G,
 					'macro.identifier.metavariable',
@@ -36780,7 +36880,7 @@ declare module './contract.ts' {
 					>
 				>
 			>;
-			readonly declaration: SpaceAt<'pattern.declaration', M, `pattern.declaration.${string}`> & {
+			readonly declaration: SpaceAt<G, 'pattern.declaration', M, `pattern.declaration.${string}`> & {
 				readonly variable: PathAt<
 					G,
 					'pattern.declaration.variable',
@@ -36795,7 +36895,7 @@ declare module './contract.ts' {
 					>;
 				};
 			};
-			readonly element: SpaceAt<'pattern.element', M, `pattern.element.${string}`> & {
+			readonly element: SpaceAt<G, 'pattern.element', M, `pattern.element.${string}`> & {
 				readonly pair: PathAt<G, 'pattern.element.pair', M, 'pattern.element.pair' | `pattern.element.pair.${string}`>;
 				readonly spread: PathAt<
 					G,
@@ -36813,14 +36913,14 @@ declare module './contract.ts' {
 					readonly field: PathAt<G, 'pattern.element.struct.field', M, `pattern.element.struct.${string}`>;
 				};
 			};
-			readonly expression: SpaceAt<'pattern.expression', M, `pattern.expression.${string}`> & {
+			readonly expression: SpaceAt<G, 'pattern.expression', M, `pattern.expression.${string}`> & {
 				readonly assignment: PathAt<
 					G,
 					'pattern.expression.assignment',
 					M,
 					'pattern.expression.assignment' | `pattern.expression.assignment.${string}`
 				>;
-				readonly binary: SpaceAt<'pattern.expression.binary', M, `pattern.expression.binary.${string}`> & {
+				readonly binary: SpaceAt<G, 'pattern.expression.binary', M, `pattern.expression.binary.${string}`> & {
 					readonly arithmetic: PathAt<
 						G,
 						'pattern.expression.binary.arithmetic',
@@ -36841,6 +36941,7 @@ declare module './contract.ts' {
 						>;
 					};
 					readonly comparison: SpaceAt<
+						G,
 						'pattern.expression.binary.comparison',
 						M,
 						`pattern.expression.binary.comparison.${string}`
@@ -36873,6 +36974,7 @@ declare module './contract.ts' {
 						>;
 					};
 					readonly logical: SpaceAt<
+						G,
 						'pattern.expression.binary.logical',
 						M,
 						`pattern.expression.binary.logical.${string}`
@@ -36891,7 +36993,7 @@ declare module './contract.ts' {
 						>;
 					};
 				};
-				readonly call: SpaceAt<'pattern.expression.call', M, `pattern.expression.call.${string}`> & {
+				readonly call: SpaceAt<G, 'pattern.expression.call', M, `pattern.expression.call.${string}`> & {
 					readonly construct: PathAt<
 						G,
 						'pattern.expression.call.construct',
@@ -36905,7 +37007,12 @@ declare module './contract.ts' {
 						'pattern.expression.call.macro' | `pattern.expression.call.macro.${string}`
 					>;
 				};
-				readonly collection: SpaceAt<'pattern.expression.collection', M, `pattern.expression.collection.${string}`> & {
+				readonly collection: SpaceAt<
+					G,
+					'pattern.expression.collection',
+					M,
+					`pattern.expression.collection.${string}`
+				> & {
 					readonly list: PathAt<
 						G,
 						'pattern.expression.collection.list',
@@ -36977,7 +37084,7 @@ declare module './contract.ts' {
 					M,
 					'pattern.expression.reference' | `pattern.expression.reference.${string}`
 				>;
-				readonly unary: SpaceAt<'pattern.expression.unary', M, `pattern.expression.unary.${string}`> & {
+				readonly unary: SpaceAt<G, 'pattern.expression.unary', M, `pattern.expression.unary.${string}`> & {
 					readonly not: PathAt<
 						G,
 						'pattern.expression.unary.not',
@@ -37019,8 +37126,8 @@ declare module './contract.ts' {
 					>
 				>
 			>;
-			readonly statement: SpaceAt<'pattern.statement', M, `pattern.statement.${string}`> & {
-				readonly block: SpaceAt<'pattern.statement.block', M, `pattern.statement.block.${string}`> & {
+			readonly statement: SpaceAt<G, 'pattern.statement', M, `pattern.statement.${string}`> & {
+				readonly block: SpaceAt<G, 'pattern.statement.block', M, `pattern.statement.block.${string}`> & {
 					readonly const: PathAt<
 						G,
 						'pattern.statement.block.const',
@@ -37241,7 +37348,7 @@ declare module './contract.ts' {
 				readonly send_only: PathAt<G, 'type.channel.send_only', M, `type.channel.${string}`>;
 			};
 			readonly constrained: PathAt<G, 'type.constrained', M, 'type.constrained' | `type.constrained.${string}`>;
-			readonly declaration: SpaceAt<'type.declaration', M, `type.declaration.${string}`> & {
+			readonly declaration: SpaceAt<G, 'type.declaration', M, `type.declaration.${string}`> & {
 				readonly interface: PathAt<
 					G,
 					'type.declaration.interface',
@@ -37258,7 +37365,7 @@ declare module './contract.ts' {
 			readonly dynamic: PathAt<G, 'type.dynamic', M, 'type.dynamic' | `type.dynamic.${string}`> & {
 				readonly bare: PathAt<G, 'type.dynamic.bare', M, `type.dynamic.${string}`>;
 			};
-			readonly element: SpaceAt<'type.element', M, `type.element.${string}`> & {
+			readonly element: SpaceAt<G, 'type.element', M, `type.element.${string}`> & {
 				readonly attributed: PathAt<
 					G,
 					'type.element.attributed',
@@ -37279,17 +37386,17 @@ declare module './contract.ts' {
 				};
 			};
 			readonly expression: PathAt<G, 'type.expression', M, 'type.expression' | `type.expression.${string}`> & {
-				readonly binary: SpaceAt<'type.expression.binary', M, `type.expression.${string}`> & {
-					readonly logical: SpaceAt<'type.expression.binary.logical', M, `type.expression.${string}`> & {
+				readonly binary: SpaceAt<G, 'type.expression.binary', M, `type.expression.${string}`> & {
+					readonly logical: SpaceAt<G, 'type.expression.binary.logical', M, `type.expression.${string}`> & {
 						readonly and: PathAt<G, 'type.expression.binary.logical.and', M, `type.expression.${string}`>;
 						readonly or: PathAt<G, 'type.expression.binary.logical.or', M, `type.expression.${string}`>;
 					};
 				};
-				readonly call: SpaceAt<'type.expression.call', M, `type.expression.${string}`> & {
+				readonly call: SpaceAt<G, 'type.expression.call', M, `type.expression.${string}`> & {
 					readonly import: PathAt<G, 'type.expression.call.import', M, `type.expression.${string}`>;
 					readonly macro: PathAt<G, 'type.expression.call.macro', M, `type.expression.${string}`>;
 				};
-				readonly collection: SpaceAt<'type.expression.collection', M, `type.expression.${string}`> & {
+				readonly collection: SpaceAt<G, 'type.expression.collection', M, `type.expression.${string}`> & {
 					readonly list: PathAt<G, 'type.expression.collection.list', M, `type.expression.${string}`> & {
 						readonly sized: PathAt<G, 'type.expression.collection.list.sized', M, `type.expression.${string}`>;
 					};

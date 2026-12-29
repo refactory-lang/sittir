@@ -27,7 +27,7 @@ import {
 	type UnfitRestated,
 	WITHHELD_BUILDS
 } from './write.ts';
-import { languageBuilds, withheldBuilds, withheldReport } from './builds.ts';
+import { languagePaths, withheldBuilds, withheldReport } from './builds.ts';
 
 export interface VocabularyFeaturesOptions {
 	readonly write?: boolean;
@@ -45,7 +45,7 @@ export async function generate(dir: string = VOCABULARY_DIR): Promise<Generated>
 	const p = plan(source);
 	const files = new Map<string, string>();
 	if (p.issues.length > 0) return { plan: p, files };
-	const languages = await languageBuilds(source);
+	const languages = await languagePaths(source);
 	files.set(AUGMENTATION, await formatSource(join(dir, AUGMENTATION), augmentation(source, p, unfitRestated(dir), languages)));
 	if (languages.length > 0) files.set(WITHHELD_BUILDS, `${JSON.stringify(withheldReport(withheldBuilds(p, languages), languages), null, '\t')}\n`);
 	files.set(FEATURES_INDEX, await formatSource(join(dir, FEATURES_INDEX), featuresIndex(p)));

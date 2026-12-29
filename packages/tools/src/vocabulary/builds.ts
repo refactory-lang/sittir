@@ -1,15 +1,18 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { bindingsPath, compositionOf, composedFeatures, type VocabularySource, byCodepoint } from '@sittir/codegen/bindings';
-import { allGrammars, grammarPackageDir } from '@sittir/codegen/grammars';
-import type { GrammarName } from '@sittir/model/grammars';
+import { allGrammars, grammarPackageDir, sittirDirOf } from '@sittir/codegen/grammars';
+import { type GrammarName, PORTABLE_READ_TABLE_FILE, PORTABLE_TABLE_FILE } from '@sittir/model/grammars';
+import type { PortableReadTable } from '@sittir/model/portable-read-table';
+import type { PortableBuildTable } from '@sittir/model/portable-table';
 import { composes, type Plan } from './plan.ts';
 
-export interface LanguageBuilds {
+export interface LanguagePaths {
 	readonly grammar: GrammarName;
 	readonly features: ReadonlySet<string>;
-	readonly paths: ReadonlySet<string>;
+	readonly built: ReadonlySet<string>;
+	readonly takingText: ReadonlySet<string>;
 }
 
 export interface WithheldBuild {
@@ -28,36 +31,49 @@ export interface WithheldReport {
 	readonly builtByOthers: Readonly<Record<string, UnbuiltPaths>>;
 }
 
-function pathsBuilt(tree: object, at: string): string[] {
+function functionsUnder(tree: object, at: string): (readonly [path: string, held: (value: unknown) => unknown])[] {
 	return Object.entries(tree).flatMap(([segment, held]) => {
 		const path = at === '' ? segment : `${at}.${segment}`;
-		return [...(typeof held === 'function' ? [path] : []), ...pathsBuilt(held as object, path)];
+		return [...(typeof held === 'function' ? [[path, held] as const] : []), ...functionsUnder(held as object, path)];
 	});
 }
 
-export async function languageBuilds(source: VocabularySource): Promise<readonly LanguageBuilds[]> {
+function fixedTexts(grammar: GrammarName): readonly string[] {
+	const table = <T>(file: string): T => JSON.parse(readFileSync(join(sittirDirOf({ dir: grammarPackageDir(grammar) }), file), 'utf8')) as T;
+	const claimed = Object.values(table<PortableBuildTable>(PORTABLE_TABLE_FILE).paths).flatMap(({ arms }) => arms.flatMap(({ text }) => (text === undefined ? [] : [text])));
+	return [...new Set([...Object.values(table<PortableReadTable>(PORTABLE_READ_TABLE_FILE).fixedText), ...claimed])];
+}
+
+async function generated<T>(grammar: GrammarName, module: string): Promise<T> {
+	return (await import(pathToFileURL(join(grammarPackageDir(grammar), 'src', 'portable', module)).href)) as T;
+}
+
+export async function languagePaths(source: VocabularySource): Promise<readonly LanguagePaths[]> {
 	const featuresOf = composedFeatures(source);
 	const bound = allGrammars().filter((grammar) => existsSync(bindingsPath(grammar)) && source.compositions.has(compositionOf(grammar)));
 	return Promise.all(
 		bound.map(async (grammar) => {
-			const module = (await import(pathToFileURL(join(grammarPackageDir(grammar), 'src', 'portable', 'build.ts')).href)) as { readonly portableBuild: object };
-			return { grammar, features: featuresOf(compositionOf(grammar)), paths: new Set(pathsBuilt(module.portableBuild, '')) };
+			const { portableBuild } = await generated<{ readonly portableBuild: object }>(grammar, 'build.ts');
+			const { portableGuards } = await generated<{ readonly portableGuards: (language: object) => object }>(grammar, 'is.ts');
+			const texts = fixedTexts(grammar);
+			const takingText = functionsUnder(portableGuards({}), '').flatMap(([path, guard]) => (texts.some((text) => guard(text) === true) ? [path] : []));
+			return { grammar, features: featuresOf(compositionOf(grammar)), built: new Set(functionsUnder(portableBuild, '').map(([path]) => path)), takingText: new Set(takingText) };
 		})
 	);
 }
 
-export function withheldBuilds(p: Plan, languages: readonly LanguageBuilds[]): readonly WithheldBuild[] {
+export function withheldBuilds(p: Plan, languages: readonly LanguagePaths[]): readonly WithheldBuild[] {
 	return [...p.kinds.values()]
 		.sort((a, b) => byCodepoint(a.path, b.path))
 		.flatMap((kind) => {
 			const holding = languages.filter((language) => composes(language.features, kind));
-			const lacking = holding.filter((language) => !language.paths.has(kind.path)).map((language) => language.grammar);
+			const lacking = holding.filter((language) => !language.built.has(kind.path)).map((language) => language.grammar);
 			return lacking.length === 0 ? [] : [{ path: kind.path, lacking, builtByAny: lacking.length < holding.length }];
 		});
 }
 
-export function withheldReport(withheld: readonly WithheldBuild[], languages: readonly LanguageBuilds[]): WithheldReport {
-	const builds = (language: LanguageBuilds, path: string): boolean => [...language.paths].some((built) => built.startsWith(`${path}.`));
+export function withheldReport(withheld: readonly WithheldBuild[], languages: readonly LanguagePaths[]): WithheldReport {
+	const builds = (language: LanguagePaths, path: string): boolean => [...language.built].some((built) => built.startsWith(`${path}.`));
 	const split = (paths: readonly string[], refined: (path: string) => boolean): UnbuiltPaths => ({
 		refinedOnly: paths.filter(refined),
 		unbuilt: paths.filter((path) => !refined(path))

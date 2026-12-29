@@ -1,4 +1,4 @@
-import { type LanguageBuilds, withheldBuilds } from './builds.ts';
+import { type LanguagePaths, withheldBuilds } from './builds.ts';
 import { composes, type Owned, type Plan, stubAlias, under } from './plan.ts';
 import { AUGMENTATION, FEATURES, REFINED_BY, SUB_KIND_OF, aliasTargets, type FactValue, type Feature, type VocabularySource, byCodepoint, portableKindOfPath, portableRowHasFacts } from '@sittir/codegen/bindings';
 
@@ -152,15 +152,20 @@ function tailOf(path: string, targets: readonly string[], isKind: boolean): stri
 	return [...new Set(tails)].join(' | ');
 }
 
-function languageTables(p: Plan, languages: readonly LanguageBuilds[]): string[] {
+function languageTables(p: Plan, languages: readonly LanguagePaths[]): string[] {
 	if (languages.length === 0) return [];
 	const union = (names: readonly string[]): string => (names.length === 0 ? 'never' : names.map((name) => `'${name}'`).join(' | '));
 	const features = languages.map(({ grammar, features }) => `\t\treadonly ${grammar}: ${union([...features].map((name) => p.features.get(name)!.key).sort(byCodepoint))};`);
 	const notBuilt = withheldBuilds(p, languages).map(({ path, lacking }) => `\t\treadonly '${path}': ${union(lacking)};`);
-	return ['\tinterface LanguageFeatures {', ...features, '\t}', '\tinterface NotBuilt {', ...notBuilt, '\t}'];
+	const takers = Map.groupBy(
+		languages.flatMap(({ grammar, takingText }) => [...takingText].map((path) => ({ grammar, path }))),
+		({ path }) => path
+	);
+	const takesText = [...takers].sort(([a], [b]) => byCodepoint(a, b)).map(([path, held]) => `\t\treadonly '${path}': ${union(held.map(({ grammar }) => grammar))};`);
+	return ['\tinterface LanguageFeatures {', ...features, '\t}', '\tinterface NotBuilt {', ...notBuilt, '\t}', '\tinterface TakesText {', ...takesText, '\t}'];
 }
 
-function contractTree(p: Plan, unfit: UnfitRestated, languages: readonly LanguageBuilds[]): string[] {
+function contractTree(p: Plan, unfit: UnfitRestated, languages: readonly LanguagePaths[]): string[] {
 	const aliases = new Map(p.aliases.filter((alias) => !p.kinds.has(alias.path)).map((alias) => [alias.path, alias]));
 	const entryOf = (path: string): string => {
 		const alias = aliases.get(path);
@@ -171,7 +176,7 @@ function contractTree(p: Plan, unfit: UnfitRestated, languages: readonly Languag
 			.filter(([held]) => portableRowHasFacts(path, targets, held))
 			.flatMap(([, members]) => Object.keys(members));
 		const drop = omitted.length === 0 ? '' : `, ${[...new Set(omitted)].sort(byCodepoint).map((name) => `'${name}'`).join(' | ')}`;
-		const own = p.kinds.has(at) ? `PathAt<G, '${at}', M, ${tail}${drop}>` : `SpaceAt<'${path}', M, ${tail}>`;
+		const own = p.kinds.has(at) ? `PathAt<G, '${at}', M, ${tail}${drop}>` : `SpaceAt<G, '${path}', M, ${tail}>`;
 		if (alias === undefined) return own;
 		const aliased = `AliasAt<'${path}', M, ${own}>`;
 		return alias.feature === undefined ? aliased : `gate.In<G, features.${alias.feature}, ${aliased}>`;
@@ -210,7 +215,7 @@ function contractTree(p: Plan, unfit: UnfitRestated, languages: readonly Languag
 	];
 }
 
-export function augmentation(source: VocabularySource, p: Plan, unfit: UnfitRestated = {}, languages: readonly LanguageBuilds[] = []): string {
+export function augmentation(source: VocabularySource, p: Plan, unfit: UnfitRestated = {}, languages: readonly LanguagePaths[] = []): string {
 	const byModule = new Map<string, Entry[]>();
 	const add = (qname: string, lines: readonly string[]): void => {
 		const top = qname.replace(/\..*$/, '');

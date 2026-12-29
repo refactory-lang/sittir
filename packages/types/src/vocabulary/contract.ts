@@ -22,6 +22,8 @@ export interface NotBuiltBy<L> {
 	readonly notBuiltBy: L;
 }
 
+export interface TakesText {}
+
 export type Holding<C> = { [L in keyof LanguageFeatures]: keyof C & keyof FeatureOf extends LanguageFeatures[L] ? L : never }[keyof LanguageFeatures];
 
 /** The vocabulary's map for every language that has the features the flags `C` stand for. */
@@ -46,14 +48,16 @@ export declare class Unnarrowed {
 	private readonly unnarrowed: true;
 }
 
-type KeptArms<V> = Extract<V, { readonly $type: number } | number | string> & Unnarrowed;
+type TextArm<G extends GrammarMap, P> = P extends keyof TakesText ? (G extends { readonly holders: infer H } ? ([TakesText[P] & H] extends [never] ? never : string) : never) : never;
+
+type KeptArms<V, Text> = Extract<V, { readonly $type: number } | number | Text> & Unnarrowed;
 
 type StructureArms<V, S> = Extract<V, { readonly $path: string }> & S & { readonly $path: string };
 
 /** A guard of a path: whether a value reads as it, narrowing a structure to `S`. */
-export interface PathGuard<S> {
+export interface PathGuard<S, Text = never> {
 	<T extends { readonly $type: number } | number | string>(value: T): boolean;
-	<V extends { readonly $path: string } | { readonly $type: number } | number | string | null | undefined>(value: V): value is KeptArms<V> | StructureArms<V, S>;
+	<V extends { readonly $path: string } | { readonly $type: number } | number | string | null | undefined>(value: V): value is KeptArms<V, Text> | StructureArms<V, S>;
 	(value: unknown): boolean;
 }
 
@@ -62,9 +66,13 @@ type Read<G extends GrammarMap, P extends keyof Paths<G>, U extends PropertyKey>
 export type PathAt<G extends GrammarMap, P extends keyof Paths<G>, M extends TreeMode, Tail extends string, U extends PropertyKey = never> = M extends 'build'
 	? Build<G, P>
 	: M extends 'is'
-		? PathGuard<Read<G, P, U> & { readonly $path: Tail }>
+		? PathGuard<Read<G, P, U> & { readonly $path: Tail }, TextArm<G, P>>
 		: { readonly $path: P };
 
-export type SpaceAt<P extends string, M extends TreeMode, Tail extends string> = M extends 'build' ? unknown : M extends 'is' ? PathGuard<{ readonly $path: Tail }> : { readonly $namespace: P };
+export type SpaceAt<G extends GrammarMap, P extends string, M extends TreeMode, Tail extends string> = M extends 'build'
+	? unknown
+	: M extends 'is'
+		? PathGuard<{ readonly $path: Tail }, TextArm<G, P>>
+		: { readonly $namespace: P };
 
 export type AliasAt<P extends string, M extends TreeMode, At> = M extends 'build' ? unknown : M extends 'is' ? At : { readonly $namespace: P };

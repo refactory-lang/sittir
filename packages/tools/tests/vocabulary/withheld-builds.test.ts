@@ -7,13 +7,13 @@ import { WITHHELD_BUILDS } from '../../src/vocabulary/write.ts';
 
 const CEILING: Readonly<Record<string, number>> = { csharp: 26, go: 12, java: 36, python: 9, rust: 11, typescript: 6 };
 
-const BUILT_BY_NONE_CEILING = 182;
+const UNBUILT_BY_ANY_CEILING = 135;
 
 const { builtByNone, builtByOthers } = JSON.parse(readFileSync(join(VOCABULARY_DIR, WITHHELD_BUILDS), 'utf8')) as WithheldReport;
 
-describe('the paths no language with the feature builds', () => {
+describe('the paths nothing is built at or beneath in any language', () => {
 	it('number no more than they did, so a path cannot lose its only builder unnoticed', () => {
-		expect(builtByNone.refinedOnly.length + builtByNone.unbuilt.length).toBeLessThanOrEqual(BUILT_BY_NONE_CEILING);
+		expect(builtByNone.unbuilt.length).toBeLessThanOrEqual(UNBUILT_BY_ANY_CEILING);
 	});
 });
 

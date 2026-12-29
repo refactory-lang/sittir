@@ -225,9 +225,9 @@ The members a kind restates, which become its `Kind::restated`: those declared a
 
 Lists what crosses a sub-grammar boundary in the vocabulary plan: an alias whose target lies at another level than its own path, and a slot whose type spells kinds of two levels outside an `AnyWith` type. Declaration, expression and statement make up the host level; macro, pattern and type are each a level of their own. The plan carries the list as `crossings`, which `vocabulary-features --check` prints without failing, since a crossing is a finding to weigh rather than a drift.
 
-### `packages/tools/src/vocabulary/builds.ts::LanguageBuilds`
+### `packages/tools/src/vocabulary/builds.ts::LanguagePaths`
 
-What one language with a portable surface offers: the features it composes and the paths its `portableBuild` has a function at.
+What one language with a portable surface does at the vocabulary's paths: the features it composes, the paths its `portableBuild` has a function at (`built`), and the paths whose guard answers true for some bare text (`takingText`).
 
 ### `packages/tools/src/vocabulary/builds.ts::WithheldBuild`
 
@@ -241,9 +241,9 @@ Withheld paths split in two: `refinedOnly`, a grouping built through a path bene
 
 The generated list of withheld builds. `builtByNone` holds the paths no language with the feature builds. `builtByOthers` holds, per language, the paths it does not build and another does; a language that has a feature has all of it, so each of those is a gap, and their number only falls.
 
-### `packages/tools/src/vocabulary/builds.ts::languageBuilds`
+### `packages/tools/src/vocabulary/builds.ts::languagePaths`
 
-Reads each language's built paths from its generated `portable/build.ts`, so what a language builds is decided in one place. Every grammar with bindings and a composition counts, stable or not, because each has a portable surface that `withFeatures` can widen. The generated files must be current: regenerate the grammars before the vocabulary.
+Reads each language's built paths from its generated `portable/build.ts`, and asks its generated guards (`portable/is.ts`) which paths take a text, so both are decided in one place. The candidate texts are the fixed and claimed texts of the language's committed portable tables, which are every text a guard can answer. Every grammar with bindings and a composition counts, stable or not, because each has a portable surface that `withFeatures` can widen. The generated files must be current: regenerate the grammars before the vocabulary.
 
 ### `packages/tools/src/vocabulary/builds.ts::withheldBuilds`
 
@@ -259,4 +259,4 @@ The generated file that lists the withheld builds.
 
 ### `packages/tools/src/vocabulary/write.ts::languageTables`
 
-The `LanguageFeatures` and `NotBuilt` augmentations, from which a contract's type works out the builds it offers. A vocabulary that no language composes gets neither.
+The `LanguageFeatures`, `NotBuilt` and `TakesText` augmentations, from which a contract's type works out the builds it offers and the members its guards keep. A vocabulary that no language composes gets neither.

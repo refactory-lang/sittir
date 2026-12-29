@@ -2852,6 +2852,14 @@ Per vocabulary path that a language composes and does not build, the languages t
 
 What `build` holds at a path some language with the contract's features does not build. It has no call signature, so the refusal names the languages.
 
+### `packages/types/src/vocabulary/contract.ts::TakesText`
+
+Per vocabulary path, the languages whose guard answers true for some bare text there; augmented by the generated `augment.ts`.
+
+### `packages/types/src/vocabulary/contract.ts::TextArm`
+
+`string` where a language with the contract's features takes a text at the path, and `never` otherwise: what a guard keeps of a value's text members.
+
 ### `packages/types/src/vocabulary/contract.ts::Holding`
 
 The languages that have every flag of a contract: with `{}`, all of them.
@@ -2878,7 +2886,7 @@ The mark on the members `KeptArms` keeps: a class with a private member, so no p
 
 ### `packages/types/src/vocabulary/contract.ts::KeptArms`
 
-The node, text and kind id members of a value's type, each marked `Unnarrowed`. A guard that holds keeps them, since any of them may answer true without being the path's structure, so a value that can be one is checked, with `isNode` or `typeof`, before a member is read. The mark keeps a failed guard from removing them: a type predicate removes from the other branch whatever is assignable to the asserted type, a plain type is not assignable to a marked one, and a value that fails the guard may still be any of them.
+The node and kind id members of a value's type, and its text members where the path takes a text (`TextArm`), each marked `Unnarrowed`. A guard that holds keeps them, since any of them may answer true without being the path's structure, so a value that can be one is checked, with `isNode` or `typeof`, before a member is read. The mark keeps a failed guard from removing them: a type predicate removes from the other branch whatever is assignable to the asserted type, a plain type is not assignable to a marked one, and a value that fails the guard may still be any of them.
 
 ### `packages/types/src/vocabulary/contract.ts::TreeMode`
 
@@ -2890,7 +2898,7 @@ The vocabulary's paths nested by segment, augmented by the generated `augment.ts
 
 ### `packages/types/src/vocabulary/contract.ts::PathGuard`
 
-A guard over a contract. A node, kind id or text on its own, and an `unknown` value, get a plain `boolean`: a guard can say nothing about the members of a node or an id, and narrowing one would also rule it out where the guard fails. A value that may be a structure narrows to the path's structure, beside whatever nodes, texts and kind ids its type holds (`KeptArms`). A comparison of `$path` cannot narrow such a value, because the open type of a value outside the contract may hold the same path.
+A guard over a contract. A node, kind id or text on its own, and an `unknown` value, get a plain `boolean`: a guard can say nothing about the members of a node or an id, and narrowing one would also rule it out where the guard fails. A value that may be a structure narrows to the path's structure, beside whatever nodes and kind ids its type holds, and its texts where the path takes one (`KeptArms`). A comparison of `$path` cannot narrow such a value, because the open type of a value outside the contract may hold the same path.
 
 ### `packages/types/src/vocabulary/contract.ts::PathAt`
 

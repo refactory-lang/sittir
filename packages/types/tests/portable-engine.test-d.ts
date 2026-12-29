@@ -67,9 +67,23 @@ export function aFailedGuardRulesOutNoNode(mixed: { readonly $type: number } | {
 	return [stillMayBeANode, gone];
 }
 
-export function aTextOrKindIdStaysInTheNarrowedType(value: string | number | { readonly $path: `expression.${string}` }) {
+export function aKindIdStaysInTheNarrowedType(value: number | { readonly $path: `expression.${string}` }) {
 	if (!classes.is.expression.call(value)) return undefined;
-	// @ts-expect-error a text or a kind id may answer true, and neither has a `$path`
+	// @ts-expect-error a kind id may answer true, and it has no `$path`
 	void value.$path;
 	return typeof value === 'object' ? value.callee : value;
+}
+
+export function aTextStaysOnlyWhereAGuardTakesOne(declared: string | { readonly $path: 'declaration.function' }, jump: string | { readonly $path: 'statement.break' }) {
+	// no language with classes reads a bare text as a function declaration
+	const path = classes.is.declaration.function(declared) ? declared.$path : undefined;
+	if (!classes.is.statement.break(jump)) return path;
+	// @ts-expect-error python reads `break` as its statement, so a text may answer true
+	void jump.$path;
+	return typeof jump === 'string' ? jump : jump.$path;
+}
+
+export function aLanguageWithoutTheContractDecidesNothing(imported: string | { readonly $path: 'clause.import' }) {
+	// only python reads a bare text as an import clause, and python has no optional chaining
+	return chaining.is.clause.import(imported) ? imported.$path : undefined;
 }
