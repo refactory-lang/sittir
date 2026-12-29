@@ -39,6 +39,22 @@ describe('the portable round trip', () => {
 		expect(result).toMatchObject({ total: 2, pass: 2, astMatchPass: 2, carried: [], errors: [], astMismatches: [] });
 	});
 
+	it('matches a tree that differs only by a separator or a quote: the two read as one structure and no other token changes', async () => {
+		const result = await runPortableRoundTrip('python', [
+			{ name: 'trailing comma', source: 'x = [1, 2,]\n' },
+			{ name: 'quote', source: "x = f'a{b}'\n" },
+			{ name: 'written semicolon', source: 'x = 1;\n' }
+		]);
+		expect(result).toMatchObject({ total: 3, pass: 3, astMatchPass: 3, errors: [], astMismatches: [] });
+	});
+
+	it('counts a differing tree that loses a token or gains one, though the two read as one structure', async () => {
+		const python = await runPortableRoundTrip('python', [{ name: 'comment', source: 'x = 1  # one\n' }]);
+		expect(python).toMatchObject({ total: 1, pass: 1, astMatchPass: 0, astMismatches: [{ entry: 'comment', stage: 'ast' }] });
+		const rust = await runPortableRoundTrip('rust', [{ name: 'crate visibility', source: 'crate mod foo;\n' }]);
+		expect(rust).toMatchObject({ total: 1, pass: 1, astMatchPass: 0, astMismatches: [{ entry: 'crate visibility', stage: 'ast' }] });
+	});
+
 	it('builds a form with no content back through its nullary builder', async () => {
 		const result = await runPortableRoundTrip('rust', [{ name: 'bare range', source: 'fn f() { ..; }' }]);
 		expect(result).toMatchObject({ total: 1, pass: 1, astMatchPass: 1, carried: [], errors: [], astMismatches: [] });

@@ -1,5 +1,6 @@
+import { isDeepStrictEqual } from 'node:util';
 import type { AnyUntypedNode, PortableCarry } from '@sittir/types';
-import { createPortableNativeEngine, createStrictNativeEngine, loadCorpusEntries, loadDelimiterSpellings, loadFlagTokens, loadLanguageForGrammar, loadNodeModel, loadPathReader, treeParser, type CorpusEntry, type ValidatorSkip } from './common.ts';
+import { createPortableNativeEngine, createStrictNativeEngine, loadCorpusEntries, loadDelimiterSpellings, loadFlagTokens, loadLanguageForGrammar, loadNodeModel, loadPathReader, treeParser, type CorpusEntry, type TSNode, type ValidatorSkip } from './common.ts';
 import { loadRenderReparseContext, renderReparse } from './read-render-parse.ts';
 
 export type PortableRoundTripStage = 'read' | 'build' | 'render' | 'reparse' | 'ast';
@@ -40,6 +41,31 @@ export interface PortableRoundTripResult {
 
 const messageOf = (error: unknown): string => (error instanceof Error ? error.message : String(error));
 
+const SEPARATOR_TOKENS = new Set([',', ';']);
+const DELIMITER_TOKEN = /^[\p{L}#]*['"`]+#*$/u;
+
+function tokenCounts(node: TSNode, atEdge = false, counts = new Map<string, number>()): ReadonlyMap<string, number> {
+	if (node.childCount === 0) {
+		if (!node.isNamed && SEPARATOR_TOKENS.has(node.text)) return counts;
+		const text = node.text.trim();
+		const token = atEdge && DELIMITER_TOKEN.test(text) ? text.replaceAll(/['"`]/g, '') : text;
+		if (token !== '') counts.set(token, (counts.get(token) ?? 0) + 1);
+		return counts;
+	}
+	for (let at = 0; at < node.childCount; at++) tokenCounts(node.child(at)!, at === 0 || at === node.childCount - 1, counts);
+	return counts;
+}
+
+function comparable(value: unknown): unknown {
+	if (Array.isArray(value)) return value.map(comparable);
+	if (typeof value !== 'object' || value === null) return value;
+	if (!('$path' in value) && '$type' in value) {
+		const carried = value as { readonly $type: unknown; $render(): unknown };
+		return { $type: carried.$type, text: String(carried.$render()).trim() };
+	}
+	return Object.fromEntries(Object.entries(value).flatMap(([key, held]) => (typeof held === 'function' ? [] : [[key, comparable(held)]])));
+}
+
 export async function runPortableRoundTrip(grammar: string, entries: readonly CorpusEntry[] = loadCorpusEntries(grammar)): Promise<PortableRoundTripResult | undefined> {
 	const pathOf = await loadPathReader(grammar);
 	if (pathOf === undefined) return undefined;
@@ -62,6 +88,10 @@ export async function runPortableRoundTrip(grammar: string, entries: readonly Co
 	const erred: PortableRoundTripCarried[] = [];
 	const armless: PortableRoundTripArmless[] = [];
 	const excluded: ValidatorSkip[] = [];
+	const readsAlike = (structure: object, source: TSNode, rendered: string): boolean => {
+		using again = parser.parse(rendered);
+		return isDeepStrictEqual(tokenCounts(source), tokenCounts(again.root)) && isDeepStrictEqual(comparable(structure), comparable(portable.parse(rendered)));
+	};
 	for (const { name, source } of entries) {
 		const carries: PortableRoundTripCarry[] = [];
 		const faults: PortableRoundTripCarry[] = [];
@@ -101,10 +131,11 @@ export async function runPortableRoundTrip(grammar: string, entries: readonly Co
 			if (outcome.status === 'excluded') errors.push({ entry: name, stage: 'reparse', message: outcome.reason, rendered: outcome.rendered });
 			else if (outcome.status === 'failed') errors.push({ entry: name, stage: 'reparse', message: outcome.message, rendered: outcome.rendered });
 			else {
+				const respelled = outcome.astDiff !== null && readsAlike(structure, tree.root, outcome.rendered);
 				pass++;
-				if (outcome.astDiff === null) {
+				if (outcome.astDiff === null || respelled) {
 					astMatchPass++;
-					if (tolerance.normalized.length > 0) spellingNormalized++;
+					if (respelled || tolerance.normalized.length > 0) spellingNormalized++;
 					if (tolerance.reordered.length > 0) flagReordered++;
 				}
 				else astMismatches.push({ entry: name, stage: 'ast', message: outcome.astDiff, rendered: outcome.rendered });
