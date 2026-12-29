@@ -1,6 +1,7 @@
 import type { GrammarMap, Slot } from '../../map.ts';
 import type { Modifier, SubKindOf, Under } from '../../utils.ts';
 import type * as V from '../../index.ts';
+import type * as Fields from '../../read/fields.ts';
 export namespace Declaration {
 	export namespace Type {
 		export interface Class<G extends GrammarMap, K extends Under<'declaration.type.class'> = 'declaration.type.class'> {
@@ -66,7 +67,7 @@ export namespace Declaration {
 		export interface Signature<G extends GrammarMap, K extends Under<'declaration.function.signature'> = 'declaration.function.signature'> {
 		}
 	}
-	export interface TypeParameter<G extends GrammarMap, K extends Under<'declaration.type_parameter'> = 'declaration.type_parameter'> extends SubKindOf<V.Declaration<G, K>> {
+	export interface TypeParameter<G extends GrammarMap, K extends Under<'declaration.type_parameter'> = 'declaration.type_parameter'> extends SubKindOf<V.Declaration<G, K>>, Fields.Named {
 		// claimed by prt
 		readonly $path: K;
 		readonly const?: Modifier;

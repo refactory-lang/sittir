@@ -3,6 +3,7 @@ import type { SubKindOf, Under } from '../../utils.ts';
 import type * as gate from '../../utils.ts';
 import type * as features from '../index.ts';
 import type * as V from '../../index.ts';
+import type * as Fields from '../../read/fields.ts';
 export namespace Declaration {
 	export interface Function<G extends GrammarMap, K extends Under<'declaration.function'> = 'declaration.function'> {
 		readonly attributes?: Slot<G, K, 'attributes', V.Attribute.Any<G>>[];
@@ -19,7 +20,7 @@ export namespace Declaration {
 			readonly doc?: Slot<G, K, 'doc', V.Literal.String.Any<G>>;
 		}
 		export namespace Method {
-			export interface Class<G extends GrammarMap, K extends Under<'declaration.member.method.class'> = 'declaration.member.method.class'> extends SubKindOf<V.Declaration.Member.Method<G, K>, 'name'> {
+			export interface Class<G extends GrammarMap, K extends Under<'declaration.member.method.class'> = 'declaration.member.method.class'> extends SubKindOf<V.Declaration.Member.Method<G, K>, 'name'>, Fields.Declaration.Named {
 				readonly $path: K;
 				readonly name: Slot<G, K, 'name', V.Expression.Any<G> | string>;
 			}

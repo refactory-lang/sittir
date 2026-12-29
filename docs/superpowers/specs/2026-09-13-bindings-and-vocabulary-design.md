@@ -358,7 +358,7 @@ An import declares names in its file. An export declares names among its module'
 5. **An export mirrors the import it satisfies:**
    - a re-export specifier is `{export, name}`, as an import specifier is;
    - `export * as ns from 'm'` is `declaration.export.namespace{name}`, as `import * as ns` is `declaration.import.namespace{name}`.
-6. **A statement holds its bindings in `names`,** python's `ast` word, on both sides: python's list, go's specs, rust's use tree, java's one path, typescript's import clause and its export's specifiers. A clause that holds only the list is no level of its own, so typescript's `export { a, b as c }` holds its specifiers in `names` (the user, 2026-12-26: "Shouldn't we hoist the slots?", then "Hoist exports"). An export's `names` is always a list: a namespace is its one item and stands beside no other, `export {}` has an empty list, and `export *` has no `names`. The import clause stays, since it holds the default name beside the list.
+6. **Name the slot by what the statement holds.** Python and Go use `names` for lists of bindings. Rust and Java use `argument` for a single use tree or import path. TypeScript holds a default binding and specifiers together under `importClause`. A clause that holds only the list is no level of its own, so typescript's `export { a, b as c }` holds its specifiers in `names` (the user, 2026-12-26: "Shouldn't we hoist the slots?", then "Hoist exports"). An export's `names` is always a list: a namespace is its one item and stands beside no other, `export {}` has an empty list, and `export *` has no `names`. The import clause stays, since it holds the default name beside the list.
 7. **Exports take tsc's shape** (the user, 2026-12-10: "Reshape to tsc"):
    - An exported declaration has the visibility level `public`, as rust's `pub` item has (the user, 2026-12-10: "public, as rust's pub"): `export function f() {}` reads `declaration.function.public`, as `pub fn f() {}` does, and a declaration that isn't exported has no level (§4.3). Typescript's bindings claim `export` as `public`, as rust's claim `pub`, and `export` is no synonym of `public` ("No, the claim suffices"). Not checked: how a claim reads the level from `export_statement`, the parent that spells it.
    - A default export also has the modifier `default`, owned by `javascript-modules`, the feature that declares exports ("Namespaced by owner", §4.2). tsc's `ModifierFlags` hold both. Rust's specialization `default` is read only where rustc admits it, on impl items, which rust reads as methods (`declaration.member.method`, or `.static` without a receiver), so `default` on `declaration.function` is the export's alone (the user, 2026-12-10: "Not read on a free fn"). Rustc refuses `default` on a free function only after parsing ("`default` is only allowed on items in trait impls"), a place rule that stays out of the parser, so the parse still accepts a top-level `default fn f() {}`. It reads `declaration.function` with the token dropped: its bytes stay while the node is untouched, and a rebuild writes `fn f() {}`. No rust build writes `default` on a free function or a function signature. Not checked: that the bindings can drop a modifier token, and that rust's method claims capture `default` today.
@@ -388,7 +388,7 @@ The segment a bare binding declares is a fact of its holder's path, which the re
 A statement that is itself one binding is a declaration by the same rule:
 - `declaration.import` is itself a kind, which each form refines, so `is.declaration.import` holds for every binding an import declares (the user, 2026-12-22). A wildcard declares no name, so it stays outside, at `clause.import.wildcard`. `declaration.export` becomes one the same way when the exports move. Each form's bound name keeps its `import` or `export` (`specifier_import_declaration`), approved with it;
 - `declaration.import.package` is rust's `extern crate` (an item in rustc; `crate` is rust's synonym of `package`), with `{module, name?}`;
-- `declaration.import.alias` is typescript's `import x = …` (tsc's `ImportEqualsDeclaration`). It holds `{name, module}` for `require('m')` and `{name, path}` for `A.B`, two forms of one kind in the grammar as in tsc, so either may be exported. Only the first may be type-only (TS1392).
+- The [path audit](#when-a-path-looks-like-a-slot) proposes `declaration.import.assignment` for a coordinated migration. The current `declaration.import.alias` is typescript's `import x = …` (tsc's `ImportEqualsDeclaration`). It holds `{name, module}` for `require('m')` and `{name, path}` for `A.B`, two forms of one kind in the grammar as in tsc, so either may be exported. Only the first may be type-only (TS1392).
 
 `statement.import` and `statement.import.from` stay statements, as tsc's `ImportDeclaration` and python's `Import` and `ImportFrom` are. These hold no binding of their own and stay clauses:
 - `clause.import.wildcard`;
@@ -397,14 +397,15 @@ A statement that is itself one binding is a declaration by the same rule:
 - `.attribute`.
 
 Two more points:
-- Typescript's `import('m')` stays a call, as tsc's `ImportCall` is. An import type is one node, as tsc's `ImportTypeNode` is: `type.expression.call.import`, its specifier in `source`, the name after it, dotted or not, in `qualifier`, and its import attributes in `attributes`, the node and the slot name an import statement has for them (tsc holds one `ImportAttributes` kind in both). That node is `clause.import.attributes{elements}`, tsc's name and not the parser's `import_attribute`, and its `assert` form is `clause.import.attributes.legacy`. The singular would also give it the short name `attribute`, which is a decorator's path. So `import('m').x` reads `type.expression.call.import{source: 'm', qualifier: 'x'}`, and `typeof import('m').x` wraps it in `type.expression.unary.typeof` (the user, 2026-12-11). A qualified name's `qualifier` then holds identifiers only.
+- Typescript's `import('m')` stays a call, as tsc's `ImportCall` is. An import type is one node, as tsc's `ImportTypeNode` is: `type.expression.call.import`, its specifier in `module`, the name after it, dotted or not, in `qualifier`, and its import attributes in `attributes`, the node and the slot name an import statement has for them (tsc holds one `ImportAttributes` kind in both). That node is `clause.import.attributes{elements}`, tsc's name and not the parser's `import_attribute`, and its `assert` form is `clause.import.attributes.legacy`. The singular would also give it the short name `attribute`, which is a decorator's path. So `import('m').x` reads `type.expression.call.import{module: 'm', qualifier: 'x'}`, and `typeof import('m').x` wraps it in `type.expression.unary.typeof` (the user, 2026-12-11). A qualified name's `qualifier` then holds identifiers only.
+  - **Portable slot decision, 2026-12-29.** The spelling `module` supersedes the 2026-12-11 choice of `source` for this portable slot. The existing grammar field `source` binds to `module` just as it does on a re-export. Keep the expression domain and the separate `qualifier` and `attributes` slots. The change leaves the dynamic import expression and the `typeOnly` modifier on ordinary imports alone.
 - `typeOnly` is a modifier on every form, as tsc's `isTypeOnly` is a flag.
 
-**Imports, by language.**
+**Imports, by language.** These examples use shorthand for literal and identifier nodes, omit unrelated fields and sometimes show just the binding. For instance the literal written `"m"` in a TypeScript import type reads as `{ $path: 'literal.string', elements: ['m'] }` under `module`.
 
 | language | source | reading |
 |---|---|---|
-| typescript | `import { a } from 'm'` | `statement.import{module: 'm', names: clause{specifiers: [specifier{name: a}]}}` |
+| typescript | `import { a } from 'm'` | `statement.import{module: 'm', importClause: clause{specifiers: [specifier{name: a}]}}` |
 | typescript | `import { a as b } from 'm'` | `specifier{export: a, name: b}` |
 | typescript | `import * as ns from 'm'` | `namespace{name: ns}` |
 | typescript | `import x from 'm'` | `clause{name: x}` |
@@ -417,23 +418,23 @@ Two more points:
 | python | `from m import x as y` | `specifier{export: x, name: y}` |
 | python | `from . import x` | `relative{level: 1}` |
 | python | `from m import *` | `wildcard` |
-| rust | `use a::b;` | `statement.use{names: a::b}`, which declares `b` |
+| rust | `use a::b;` | `statement.import{argument: a::b}`, which declares `b` |
 | rust | `use a::b as c;` | `specifier{path: a::b, name: c}` |
-| rust | `use a::{b, c};` | `names: list.scoped{path: a, list: {items}}` |
+| rust | `use a::{b, c};` | `argument: list.scoped{path: a, list: {items}}` |
 | rust | `use a::*;` | `wildcard{path: a}` |
 | rust | `extern crate serde as s;` | `declaration.import.package{module: serde, name: s}` |
 | go | `import "fmt"` | `namespace{module: "fmt"}`, which declares the package's own name |
 | go | `import f "fmt"` | `namespace{module: "fmt", name: f}` |
 | go | `import . "fmt"` | `wildcard{module: "fmt"}` |
 | go | `import _ "fmt"` | `namespace{module: "fmt", name: _}`, which declares nothing |
-| java | `import a.b.C;` | `statement.import{names: a.b.C}`, which declares `C` |
-| java | `import a.b.*;` | `statement.import{names: wildcard{path: a.b}}` |
-| java | `import static a.B.m;` | `names: a.B.m`, with `static` |
+| java | `import a.b.C;` | `statement.import{argument: a.b.C}`, which declares `C` |
+| java | `import a.b.*;` | `statement.import{argument: wildcard{path: a.b}}` |
+| java | `import static a.B.m;` | `argument: a.B.m`, with `static` |
 | C# | `using System.Text;` | `wildcard{path: System.Text}`, every type of the namespace (not checked) |
 | C# | `using A = X.Y;` | `specifier{path: X.Y, name: A}` (not checked) |
 | C# | `using static System.Math;` | `wildcard{path}`, with `static`, as java's (not checked) |
 
-**Exports, by language.**
+**Exports, by language.** The public visibility forms in this table are the design target in point 7. In the audited TypeScript build an inline export still has a `statement.export` or `statement.export.default` wrapper. For example, `export import x = A.B` holds a `declaration.import.alias` in `declaration`. Normalizing the module slot does not change that representation.
 
 | language | source | reading |
 |---|---|---|
@@ -446,7 +447,7 @@ Two more points:
 | typescript | `export default x;`, `export = x;` | `statement.export.assignment{value: x}`; the second with `equals` |
 | typescript | `export import x = A.B;` | `declaration.import.alias.public{name: x, path: A.B}` |
 | typescript | `export type { T };` | `statement.export`, with `typeOnly` |
-| rust | `pub use a::b as c;` | `statement.use.public`, whose bindings are import forms, as rustc holds a re-export |
+| rust | `pub use a::b as c;` | `statement.import.public`, whose bindings are import forms, as rustc holds a re-export |
 | java | `requires m;`, `exports a.b to m;`, `opens a.b;` | `{module}`; `{package, modules}` |
 | python, go, C# | none | python's `__all__` is an assignment; go's capital letter and C#'s `public` are visibility |
 
@@ -829,29 +830,32 @@ The audit compared compiled base and feature declarations, including restatement
 | Receiver parameters, inferred construction, implicit subscripts and bare calls | A missing `name`, `callee`, `object` or `arguments` supplies no alias. Macro groups and template arguments also change what is held. |
 | Qualified identifiers, labels, lifetimes, metavariables, negative numbers, raw strings and regex parts | Replacing leaf text with structure or vice versa changes the value. The portable `name` to `segment` migration is a change on the same interface. Its parent has no `name` slot to inherit. A local projection supplies `name` after migration. |
 | `Type.Expression.Function.Constructor` | It adds `type` while retaining `returnType` from its parent. These slots cannot be collapsed on the strength of that addition. |
-| Generic targets, module sources and result annotations across unrelated owners | Use [shared interfaces](#other-shared-interfaces) with local `BoundTo` paths. A getter can expose `resultAnnotation` through `type` without acquiring a `returnType` slot. |
+| Shared fields across unrelated owners | [Use a common slot](#other-shared-interfaces) when it denotes the same fact on every owner, as with `module`. A getter keeps its specialized `type` slot and exposes `result` through a local binding. |
 
 #### Shared interfaces and projected fields
 
 **Planned · 2026-12-29.** Express a shared question as an ordinary interface with a field. Concrete forms extend their kind parent and any shared interfaces they implement. Bind each field to the portable slot or path that answers it. The [query recorder](2026-12-25-queries-design.md#the-name-of-an-item) can then use ordinary `some`, `eq` and `match`. No project is required to read a written name. The separate [reference target](#declarations-and-reference-bearing-slots) describes what a use could denote.
 
-These are proposed authoring declarations. The examples extend the existing vocabulary so the physical slots and their grammar overrides remain visible. In the handwritten vocabulary add the shared interface to each existing owner's heritage list. The example extensions introduce no new kind or path.
+The [field contracts](../../../packages/types/src/vocabulary/read/fields.ts) and [handwritten read declarations](../../../packages/types/src/vocabulary/read/index.ts) are TypeScript. The base and feature owners of existing data opt into `Fields.Named`, `Fields.Declaration.Named` and `Fields.HasModule` directly. The type-import rename is physical and changes the portable input and output together. There is no second `source` key.
+
+**Staging.** The current vocabulary reader treats every property it finds on a kind as stored data. Until it can distinguish projections, the `read` directory holds the additional declarations separately. Each extends its actual owner, identified by the same namespace and name. These are type-checked authoring inputs only. The ordinary path registry, generated maps, `Read`, `BuildInput` and grammar accessors do not advertise unimplemented fields. When the reader consumes these declarations, compose by owner before applying form restrictions. Preserve that owner's feature gates. A changed source invalidates its dependents even on a child with no read declaration of its own. Do not register these extensions as new kinds or copy their slots into builder inputs.
+
+The following excerpts shorten the qualified names. The shared `Named` contract can take the eligible value domain as its type argument. Its source is always the field declaration.
 
 ```ts
 import type * as V from '@sittir/types/vocabulary'
 
 type IdentifierValue = V.Identifier<V.GrammarMap> | string
-interface Named {
-  readonly name?: Declared<IdentifierValue>
-}
+interface Named<T = unknown> { readonly name?: T }
+type WrittenName = Named<Declared<IdentifierValue>>
 
 interface MemberWithName<G extends V.GrammarMap>
-  extends V.Expression.Member<G>, Named {
+  extends V.Expression.Member<G>, WrittenName {
   readonly name?: BoundTo<'property'>
 }
 
 interface ApplicationWithName<G extends V.GrammarMap>
-  extends V.Expression.Instantiation<G>, Named {
+  extends V.Expression.Instantiation<G>, WrittenName {
   readonly name?: BoundTo<'function.name'>
 }
 ```
@@ -919,12 +923,16 @@ interface ApplicationWithName<G extends V.GrammarMap>
 
 ##### Other shared interfaces
 
-These three candidates use the same declaration and read rules. Only `Named` is required for the first query change. Use the others as compiler fixtures before deciding which to ship. The type parameter here is the permissible value domain. The source slot is always declared on the implementing member.
+**Normalize the slot first.** When several owners store the same fact, give them one canonical slot. A shared interface can declare it directly. Use a local projection when each owner needs its own specialized spelling or a nested path. The type parameter below describes the permissible value domain. The examples specify vocabulary contracts. Generating their read fields and recording conditions over them are separate implementation steps.
+
+- `HasModule.module` is the written module specifier on its owner, including a relative module or a literal. It is ordinary portable data. A file root, a module declaration and a file found by project resolution are separate things.
+- `HasResult.result` is the single result type written on a callable. The field is absent when the annotation is omitted. It never evaluates a return expression, infers a type or turns a parameter list into one type.
+- `HasGenericTarget.genericTarget` keeps the whole target of an instantiation. The owner's `name` can independently project the final identifier.
 
 ```ts
 interface HasGenericTarget<T> { readonly genericTarget?: Declared<T> }
-interface HasModuleSource<T> { readonly moduleSource?: Declared<T> }
-interface HasResultAnnotation<T> { readonly resultAnnotation?: Declared<T> }
+interface HasModule<T = unknown> { readonly module?: T }
+interface HasResult<T> { readonly result?: Declared<T> }
 
 interface Applied<G extends V.GrammarMap>
   extends ApplicationWithName<G>,
@@ -932,27 +940,42 @@ interface Applied<G extends V.GrammarMap>
   readonly genericTarget: BoundTo<'function'>
 }
 
+type ImportModule<G extends V.GrammarMap> =
+  V.Slot<G, 'type.expression.call.import', 'module', V.Expression.Any<G>>
+
 interface TypeImport<G extends V.GrammarMap>
-  extends V.Type.Expression.Call.Import<G>,
-    HasModuleSource<V.Type.Expression.Call.Import<G>['source']> {
-  readonly moduleSource: BoundTo<'source'>
+  extends HasModule<ImportModule<G>> {
+  readonly module: ImportModule<G>
 }
 
-interface AnnotatedGetter<G extends V.GrammarMap>
+interface FunctionWithResult<G extends V.GrammarMap>
+  extends V.Declaration.Function<G>,
+    HasResult<NonNullable<V.Declaration.Function<G>['returnType']>> {
+  readonly result?: BoundTo<'returnType'>
+}
+
+interface GetterWithResult<G extends V.GrammarMap>
   extends V.Declaration.Member.Accessor.Getter<G>,
-    HasResultAnnotation<NonNullable<V.Declaration.Member.Accessor.Getter<G>['type']>> {
-  readonly resultAnnotation?: BoundTo<'type'>
+    HasResult<NonNullable<V.Declaration.Member.Accessor.Getter<G>['type']>> {
+  readonly result?: BoundTo<'type'>
 }
 ```
 
-| Shared field | Owner and local binding | What the read preserves |
+The `TypeImport` excerpt shows just the required slot on the concrete type import. Retain its kind parent, path parameter, qualifier, attributes and type arguments. The `HasModule` contract permits optionality on other owners.
+
+| Shared field | Owner and source | What the read preserves |
 | --- | --- | --- |
 | `genericTarget` | `Expression.Instantiation` → `BoundTo<'function'>` | For Rust `let g = a::f::<T>` the whole `a::f` is the target. For TypeScript `const p = o.f<T>` it is `o.f`. On both forms `name` follows `function.name` to `f`. |
 | `genericTarget` | `Type.Expression.Instantiation` and `Pattern.Expression.Instantiation` → `BoundTo<'type'>` | In TypeScript `type A = Ns.Box<T>`, the instantiation preserves `Ns.Box`. Rust's `a::None::<T>` pattern preserves `a::None`. `name` follows `type.name`. Inherit through `Turbofish`. Exclude `Nullable`, subscripts and ordinary calls. Rust `a::f::<T>()` can project as a qualified call with separate type arguments. Do not invent an instantiation node. |
-| `moduleSource` | `Statement.Import`, `Statement.Import.From`, `Statement.Export`, `Declaration.Import.{Alias,Namespace,Package}` and `Clause.Import.Wildcard` → `BoundTo<'module'>` on forms with that slot | Keep the full relative module in `from .pkg import a`, the written source of a re-export and the individual module of a Go import. A list of imports has no single source. In `extern crate my_crate as c`, `my_crate` is the source and `c` is the name. |
-| `moduleSource` | `Type.Expression.Call.Import` → `BoundTo<'source'>` | In `type T = import("m").Foo`, retain the literal source. `Foo` is the qualifier. No file resolution or fallback to a binding, argument, qualifier or path. |
-| `resultAnnotation` | `Declaration.Function`, `Declaration.Member.Method`, their signatures and `Declaration.Member.Signature.Call` → `BoundTo<'returnType'>` | A single written result in `function f(): T` or `(): T` gives `T`. An omitted annotation stays absent. |
-| `resultAnnotation` | `Declaration.Member.Accessor.Getter` and its signature → `BoundTo<'type'>` | `get x(): T` gives `T`. Leave the getter slot named `type`. No inference from a body or cast. Go's `results` remains a list even for `func f() int`. |
+| `module` | Existing `module` on `Statement.Import`, `Statement.Import.From`, `Statement.Export`, `Declaration.Import.{Alias,Namespace,Package}`, `Clause.Import.Wildcard` and `Clause.Module.Requires` where present | Keep the full relative module in `from .pkg import a`, the source of a re-export, each Go import's module and the dependency in Java's `requires`. A group has no single module. In `extern crate my_crate as c`, `my_crate` is the module and `c` is the name. |
+| `module` | `Type.Expression.Call.Import` uses the canonical `module` slot directly | In `type T = import("m").Foo`, retain the literal `"m"`. `Foo` is the qualifier. The grammar's `source` feeds that slot once. No fallback to a binding, argument, qualifier or resolved file. |
+| `result` | `Declaration.Function`, `Declaration.Member.Method`, their signatures and `Declaration.Member.Signature.Call` → `BoundTo<'returnType'>` | A single written result in `function f(): T` or `(): T` gives `T`. An omitted annotation stays absent. |
+| `result` | `Expression.Function`, `Expression.Lambda`, `Type.Expression.Function` and its `Pointer` refinement → `BoundTo<'returnType'>` when enabled | Only the written result type participates. A separate `type` on a constructor function type has its own meaning. |
+| `result` | `Declaration.Member.Constructor`, `Declaration.Member.Accessor.Setter`, and the expanded vocabulary's `Declaration.Member.Operator` and `Declaration.Type.Delegate` → `BoundTo<'returnType'>` when enabled | Use only an explicit `returnType`. A constructor's name or a setter's value parameter cannot supply it. |
+| `result` | `Declaration.Member.Accessor.Getter` and its signature → `BoundTo<'type'>` | `get x(): T` gives `T`. Leave the getter slot named `type`. No inference from a body or cast. |
+| `result` | `Declaration.Member.Signature.Construct` and `Type.Expression.Function.Constructor` → `BoundTo<'type'>` | TypeScript `new (x: X): Y` and `new () => Y` both yield `Y`. The constructor type uses its own `type` even though it inherits a `returnType` slot. An index signature's `type` describes an indexed value, so it has no such projection. |
+
+Go stores a list of result parameters in `results` on `Declaration.Function`, `Declaration.Member.Method`, `Expression.Function` and `Type.Expression.Function`. These arms retain the list even in `func f() int`. They gain no scalar `result` from it. Preserve the difference between a missing result annotation on an eligible form and a form without the field.
 
 **Check the owner before comparing targets.** Parsing the same type spelling in two grammars gives different structures. The following examples use the proposed `segment` spelling for the current qualified identifier's data slot.
 
@@ -964,7 +987,40 @@ interface AnnotatedGetter<G extends V.GrammarMap>
 
 A portable `name` comparison reaches `Box` in both generic examples. A direct `genericTarget` binding preserves its owner's actual slot. It cannot climb to reconstruct a qualifier or make `genericTarget` a field on the enclosing qualified identifier.
 
-For these examples use `?` when the source or its feature can be absent. A shared field can be required on a more specific form. Add each binding in the feature that owns the source. A physical slot with unrelated meaning, such as `Clause.Import.Relative.module` inside the relative module, does not opt in. Keep existing common fields such as `parameters` and `object` as ordinary inherited fields. A single path cannot pick between `local`, `export` and `name` by context, expand grouped names, perform resolution or count arguments across wrappers. The [binary shifts](#inheritance-audit) already have a real parent with `left` and `right` and use the parent form of `BoundTo`.
+For these examples use `?` when the source or its feature can be absent. A shared field can be required on a more specific form. Require the feature that owns the source for each binding. A physical slot with unrelated meaning, such as `Clause.Import.Relative.module` inside the relative module, does not opt in. Keep existing common fields such as `parameters` and `object` as ordinary inherited fields. A single path cannot pick between `local`, `export` and `name` by context, expand grouped names, perform resolution or count arguments across wrappers. The [binary shifts](#inheritance-audit) already have a real parent with `left` and `right` and use the parent form of `BoundTo`.
+
+##### Slot normalization audit
+
+The [baseline vocabulary](https://github.com/refactory-lang/sittir/actions/runs/52430358626) has **657 distinct owner and slot pairs** across 286 owners and 132 spellings. Count properties containing `Slot` in the base and feature declarations. Exclude generated augmentations, options, modifiers and blockers. Of the 659 declarations, `Declaration.Constant.type` and `Declaration.Member.Field.type` each occur in two features. All 667 `Slot` references use their property's key, including eight properties with both scalar and list arms. Of the 132 spellings, 74 occur on multiple owners and 58 on just one. Count physical slots before any proposed changes. The C# bindings provide additional examples outside this baseline.
+
+Normalize a slot in the vocabulary and bindings when a single spelling preserves the syntax on every participating form. Use a projected field when the original spelling carries information a shared read would lose. Two slots admitting the same types can still have different meanings.
+
+| Candidate | Decision and witness |
+| --- | --- |
+| `module`, `source`, `file` | Nine owners declare `module`. Only `Type.Expression.Call.Import` declares `source`. The rename to `module` preserves the expression domain and leaves 131 distinct spellings in this baseline. The six grammars all use `file` for the root. C# binds a join's `source` to `iterable`. Neither is an import source. |
+| `module`, `export`, `path`, `name` | In Python `from .pkg import a as b`, the statement owns the whole relative module, the specifier references `a` and introduces `b`. In Rust `use a as b`, the specifier's `path` is `a`. No additional module is present. Keep these roles distinct. |
+| `returnType`, `type`, `results` | Eleven owners declare `returnType`. A Python setter's explicit `-> None` is present. A getter's annotation uses `type`. Project `result` on eligible forms only. Go has four owners of `results`, all parameter lists, even for `func f() int`. |
+| `function`, `type`, `callee` | An instantiation has an applied target. A call has a callee. In Rust `let g = a::f::<T>` the target is `a::f`. In `a::f::<T>()` the call already owns the type arguments. |
+| `default`, `defaultValue` | Java's `default int f() { return 1; }` has a method modifier. In `@interface A { int f() default 0; }` the signature has a value. Combining the fields would collide. |
+| `name`, `member`, `property` | In Rust `let S { x: a } = S { x: b };`, the pattern's `member` and the initializer's `name` both identify field `x`. The initializer also accepts integer keys. Keep the two established spellings pending a coordinated builder change. Neither makes the field wrapper a named declaration. A member access `s.x` exposes its identifier through `property`. |
+| `statements`, `body`, `trailingExpression` | Preserve a statement list, an expression body and a final value expression separately. A list containing one statement remains a list. The same applies to singular and grouped bindings, arguments and parameters. |
+
+##### When a path looks like a slot
+
+Read a path as a kind of syntax and a slot as something that occurrence holds. Prefer a qualifier for a refinement of the same construct. Keep a noun when it names a construct in its own right. Use `With…` only if the presence of that child actually distinguishes the form.
+
+The compiled vocabulary snapshot contains 493 path-bearing interfaces and 479 kind-parent links. Comparing each final path component with its parent's effective slots after ignoring case and underscores gives six overlaps. The check includes feature contributions before language selection, excludes generated refinements and does not imply a runtime collision. The most misleading example, `Declaration.Import.Alias`, is outside that set. Its fields include `name`, `path` and `module`, with no `alias` slot.
+
+| Path today | Recommendation | Evidence |
+| --- | --- | --- |
+| `Declaration.Import.Alias` | Prefer `Declaration.Import.Assignment` for the TypeScript form. | Both `import C = A.B` and `import C = require("m")` declare `C` with an equals sign. The first has `path`, the second `module`. The name parallels `Statement.Export.Assignment`. Both `Aliased` and `WithAlias` suggest a broader test that would also include ordinary `as` imports. |
+| `Declaration.Import.Specifier`, `.Namespace`, `.Package` | Keep these distinct binding forms. | Python `import a as b` produces a namespace binding. Python `from a import x as y` and TypeScript `import { x as y } from "a"` produce specifiers. Rust `use_as_clause` and C# `using_directive_alias` also claim specifiers. C# `extern_alias_directive` claims a package. Renaming only the TypeScript assignment cannot make it a cross-language test for aliasing. |
+| `Statement.Import.Module` | Consider `Statement.Import.OfModule` for the Java form. | In `import module java.base`, the portable payload is `argument`. An ordinary TypeScript import may have a `module` slot. `WithModule` would confuse those cases. |
+| `Statement.Import.From`, `.Future` | Keep the syntax-specific paths. | Python `from .pkg import x` stores the whole relative module, including its level, in `module`. The separate `from __future__ import annotations` form has `names` and no module slot. `From` identifies the form, not general module presence. |
+| `Expression.Binary.Shift.Left`, `.Right` | Keep the directions. | The final word identifies the operator. In both directions the inherited slots `left` and `right` refer to `operand` and `count`. |
+| `Literal.Regex.Pattern`, `.Flags`, `Expression.Interpolation.Conversion` | Keep the nouns. | Each names the actual child kind accepted by the corresponding parent slot. TypeScript `/a/gi` stores pattern `a` and flags `gi`. Python `f"{x!r}"` stores conversion `!r`. These are components, not refinements selected by presence. |
+
+TypeScript, Python and Java examples were checked on portable parses. The C# and Rust mappings were checked against bindings. Treat the rename candidates as public API changes and migrate vocabulary paths, feature contributions, grammar claims, selectors, builders and fixtures together.
 
 #### Declarations and reference-bearing slots
 
@@ -1073,8 +1129,8 @@ Names converge before kinds. The rules govern the names the vocabulary uses and 
      - python's comprehension clauses are the `for` and `if` clauses (`clauses: [for, if]`).
    - **A slot a capture names for what it holds.** A generic name (`value`, `elements`, `content`) fits only a kind's one slot (the user, 2026-11-15: "if there are multiple slots, calling one content or even value is probably not a good idea"). Beside other slots a slot takes a real name, from the languages' own references where they agree. Where a real name would repeat the path, the path is renamed instead (the user, 2026-11-15):
      - `names` for an import's imported names (python's `from` and `__future__` imports);
-     - `specifiers` for typescript's import clause, beside its `default`;
-     - `rename` for an import alias (`import a as b`, `use a as b`: `{ name: 'a', rename: 'b' }`);
+     - `specifiers` for typescript's import clause, beside its default binding `name`;
+     - `name` for the introduced binding. Python `import a as b` has `{ module: 'a', name: 'b' }` on the namespace. In `from m import a as b` the specifier has `{ export: 'a', name: 'b' }`. Rust `use a as b` has `{ path: 'a', name: 'b' }`;
      - `name` for a struct field initializer's field, beside its `value`;
      - `argument` for a rust type argument, beside its `bounds` (`Iterator<Item: Copy>`: `{ argument: 'Item', bounds: ['Copy'] }`);
      - `operand` and `count` for a shift (`a << b`), while other binaries keep `left` and `right`. These are the canonical slots. The [inherited read names](#inherited-slots-with-boundto) preserve this choice. Both are optional, as a binary's `left` and `right` are (the user, 2026-11-16: "Approve all listed");
@@ -1082,7 +1138,7 @@ Names converge before kinds. The rules govern the names the vocabulary uses and 
      - `value` for a typescript literal type, its one slot, which stays a kind of its own;
      - python's `def f(x=1)` takes the path `declaration.parameter.defaulted`, so its slot stays `default`, as `declaration.parameter.typed_default` and every typescript parameter read it.
 
-     The grammar bindings give the grammar slot the vocabulary slot's name in the grammar the parser sees, so the low-level factories take it too: an import alias's `rename:` in python and rust, a rust field initializer's `name:`, and a rust attribute item's `attribute:` (the user, 2026-11-16: "Approve all listed").
+     The grammar bindings give the grammar slot the vocabulary slot's name in the grammar the parser sees, so the low-level factories take it too: the local binding's `name:` in python and rust, a rust field initializer's `name:`, and a rust attribute item's `attribute:` (the user, 2026-11-16: "Approve all listed").
    - **Text:** where the slot holds text, the kind's `$value` (§9).
 
    `content` is allowed only where the value's arity is ambiguous and the preferred name would repeat the kind (the user, 2026-11-15). No slot qualifies today. The radix integers keep `content` until their numbers read as `$value`. A `literal.character` keeps `content` too, holding one part of a string: its text, or a `literal.string.escape` where the character is an escape, wrapped by the parse's own kind (the user, 2026-12-13: "Rust + Go now"). An escaped character's content is its text after the backslash, natively as portably, as an escape's `$value` and the native `escapeSequence('n')` are: rust's `charLiteral.escaped.simple('n')` builds `'\n'` and go's `runeLiteral.escaped.hexByte('x41')` builds `'\x41'`, and the old `'\\n'` spelling is refused (the user, 2026-12-13: "After the backslash"). Java's character reads as text until a grammar refinement splits its `character_literal` into a plain character and an escape, which also refuses `'ab'`. The check lists these by name.

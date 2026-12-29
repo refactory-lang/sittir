@@ -94,8 +94,8 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['Y29', 'type A = new () => B extends C ? D : E;\n', 'type.expression.function.constructor', { type: { $path: 'type.expression.conditional' } }, []],
 	['Y30', 'type A = keyof readonly B[];\n', 'type.expression.unary.keyof', { type: { $path: 'type.expression.unary.readonly' } }, []],
 	['Y30', 'type A<T> = T extends keyof infer U ? U : never;\n', 'type.expression.unary.keyof', { type: { $path: 'type.declaration.type_parameter', name: 'U' } }, []],
-	['Y12', 'let a: import("m").x;\n', 'type.expression.call.import', { source: { $path: 'literal.string', elements: ['m'] }, qualifier: 'x' }, ['$flags']],
-	['Y12', 'let a: import("m").x.y;\n', 'type.expression.call.import', { source: { $path: 'literal.string', elements: ['m'] }, qualifier: { $path: 'identifier.qualified', qualifier: 'x', name: 'y' } }, []],
+	['Y12', 'let a: import("m").x;\n', 'type.expression.call.import', { module: { $path: 'literal.string', elements: ['m'] }, qualifier: 'x' }, ['$flags', 'source']],
+	['Y12', 'let a: import("m").x.y;\n', 'type.expression.call.import', { module: { $path: 'literal.string', elements: ['m'] }, qualifier: { $path: 'identifier.qualified', qualifier: 'x', name: 'y' } }, ['source']],
 	['Y12', 'let a: import("m").X<string>;\n', 'type.expression.call.import', { qualifier: 'X', typeArguments: ['string'] }, []],
 	['Y12', 'let a: import("m").x[];\n', 'type.expression.collection.list', { element: { $path: 'type.expression.call.import', qualifier: 'x' } }, []],
 	['Y12', 'let a: import("m").default;\n', 'type.expression.call.import', { qualifier: 'default' }, []],
@@ -310,9 +310,9 @@ describe.each(Object.entries(engines))('typescript reads take the compiler names
 		[{ $path: 'attribute', path: 'f', arguments: [] }, '@f()'],
 		[{ $path: 'attribute', path: { $path: 'identifier.qualified', qualifier: 'a', name: 'b' }, typeArguments: ['T'], arguments: ['x'] }, '@a.b<T>(x)'],
 		[{ $path: 'attribute', expression: 'g' }, '@(g)'],
-		[{ $path: 'type.expression.call.import', source: { $path: 'literal.string', elements: ['m'] } }, 'import("m")'],
-		[{ $path: 'type.expression.call.import', source: { $path: 'literal.string', elements: ['m'] }, qualifier: 'x' }, 'import("m").x'],
-		[{ $path: 'type.expression.call.import', source: { $path: 'literal.string', elements: ['m'] }, qualifier: { $path: 'identifier.qualified', qualifier: 'x', name: 'y' }, typeArguments: ['string'] }, 'import("m").x.y<string>']
+		[{ $path: 'type.expression.call.import', module: { $path: 'literal.string', elements: ['m'] } }, 'import("m")'],
+		[{ $path: 'type.expression.call.import', module: { $path: 'literal.string', elements: ['m'] }, qualifier: 'x' }, 'import("m").x'],
+		[{ $path: 'type.expression.call.import', module: { $path: 'literal.string', elements: ['m'] }, qualifier: { $path: 'identifier.qualified', qualifier: 'x', name: 'y' }, typeArguments: ['string'] }, 'import("m").x.y<string>']
 	])('%j builds %s', async (structure, text) => {
 		const { build } = await runtime;
 		expect(String(engine.render(build(structure as never) as never))).toBe(text);

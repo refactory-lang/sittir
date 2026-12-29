@@ -1,9 +1,10 @@
 import type { GrammarMap, Slot } from '../../../map.ts';
 import type { Modifier, SubKindOf, Under } from '../../../utils.ts';
 import type * as V from '../../../index.ts';
+import type * as Fields from '../../../read/fields.ts';
 export namespace Clause {
 	export namespace Module {
-		export interface Requires<G extends GrammarMap, K extends Under<'clause.module.requires'> = 'clause.module.requires'> extends SubKindOf<V.Clause<G, K>> {
+		export interface Requires<G extends GrammarMap, K extends Under<'clause.module.requires'> = 'clause.module.requires'> extends SubKindOf<V.Clause<G, K>>, Fields.HasModule {
 			readonly $path: K;
 			readonly module: Slot<G, K, 'module', V.Identifier.Any<G>>;
 			readonly static?: Modifier;

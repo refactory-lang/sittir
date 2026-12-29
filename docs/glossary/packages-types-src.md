@@ -4285,3 +4285,187 @@ Unsigned shift: a right shift that fills with zeros, and its assignment. It adds
 ### `packages/types/src/vocabulary/features/variadic-parameters/index.ts::VariadicParameters`
 
 Variadic parameters: a function's last parameter takes any number of arguments. It adds `declaration.parameter.variadic`.
+
+### `packages/types/src/vocabulary/read/fields.ts::BoundTo`
+
+The authoring type for a read of a local slot path, or a child slot that retains an inherited spelling. A supplied third argument must fit the value of the parent member when present. Neither marker is runtime data.
+
+### `packages/types/src/vocabulary/read/fields.ts::Declared`
+
+The value domain that a shared field accepts together with the local path marker the author can put in its place. The marker is resolved before a public read type is produced.
+
+### `packages/types/src/vocabulary/read/fields.ts::Named`
+
+A written name on an eligible form. Its owner supplies the precise type and may require the field.
+
+### `packages/types/src/vocabulary/read/fields.ts::Declaration`
+
+The stronger name contract for declarations that must carry their own identity.
+
+### `packages/types/src/vocabulary/read/fields.ts::Declaration::Named`
+
+Requires the name of the individual declaration on the active form. A grouped declaration with no single binding cannot make this promise.
+
+### `packages/types/src/vocabulary/read/fields.ts::HasModule`
+
+The complete module specifier or dependency written on this form. The concrete owner controls the requiredness and domain. A relative suffix alone cannot implement this contract.
+
+### `packages/types/src/vocabulary/read/fields.ts::HasResult`
+
+The one result annotation written on a callable, if present. A list of result parameters belongs to a separate slot.
+
+### `packages/types/src/vocabulary/read/fields.ts::HasGenericTarget`
+
+The full syntax that receives type arguments, with its qualifier intact when the application owns that qualifier.
+
+### `packages/types/src/vocabulary/read/index.ts::Identifier`
+
+Groups the read declarations for Identifier without adding a portable kind or a stored member.
+
+### `packages/types/src/vocabulary/read/index.ts::Identifier::Qualified`
+
+Keeps the final component as segment and reads its terminal name. The original grammar accessor remains available.
+
+### `packages/types/src/vocabulary/read/index.ts::Expression`
+
+Groups the read declarations for Expression without adding a portable kind or a stored member.
+
+### `packages/types/src/vocabulary/read/index.ts::Expression::Member`
+
+Exposes the property when it is an identifier. A numeric field keeps its number without supplying a written name.
+
+### `packages/types/src/vocabulary/read/index.ts::Expression::MemberReference`
+
+Reads an identifier through the method. A constructor keyword supplies none.
+
+### `packages/types/src/vocabulary/read/index.ts::Expression::Instantiation`
+
+Preserves the whole applied function as the generic target and follows its name separately.
+
+### `packages/types/src/vocabulary/read/index.ts::Expression::Function`
+
+An explicit return type on Expression.Function supplies its result when that feature and arm are present. The spelling and edit location come from returnType.
+
+### `packages/types/src/vocabulary/read/index.ts::Expression::Lambda`
+
+An explicit return type on Expression.Lambda supplies its result when that feature and arm are present. The spelling and edit location come from returnType.
+
+### `packages/types/src/vocabulary/read/index.ts::Expression::Binary`
+
+Groups the read declarations for Expression.Binary without adding a portable kind or a stored member.
+
+### `packages/types/src/vocabulary/read/index.ts::Expression::Binary::Shift`
+
+Groups the read declarations for Expression.Binary.Shift without adding a portable kind or a stored member.
+
+### `packages/types/src/vocabulary/read/index.ts::Expression::Binary::Shift::Left`
+
+The Left shift retains operand and count as data keys. The inherited left and right bindings take their restricted domains from those keys.
+
+### `packages/types/src/vocabulary/read/index.ts::Expression::Binary::Shift::Right`
+
+The Right shift retains operand and count as data keys. The inherited left and right bindings take their restricted domains from those keys.
+
+### `packages/types/src/vocabulary/read/index.ts::Expression::Binary::Shift::RightUnsigned`
+
+The RightUnsigned shift retains operand and count as data keys. The inherited left and right bindings take their restricted domains from those keys.
+
+### `packages/types/src/vocabulary/read/index.ts::Type`
+
+Groups the read declarations for Type without adding a portable kind or a stored member.
+
+### `packages/types/src/vocabulary/read/index.ts::Type::Element`
+
+Groups the read declarations for Type.Element without adding a portable kind or a stored member.
+
+### `packages/types/src/vocabulary/read/index.ts::Type::Element::Attributed`
+
+Selects the annotated type’s name without searching attribute arguments.
+
+### `packages/types/src/vocabulary/read/index.ts::Type::Expression`
+
+Groups the read declarations for Type.Expression without adding a portable kind or a stored member.
+
+### `packages/types/src/vocabulary/read/index.ts::Type::Expression::Instantiation`
+
+Reads the applied type and its name. Replacing the type with a nullable wrapper’s payload breaks both inherited projections.
+
+### `packages/types/src/vocabulary/read/index.ts::Type::Expression::Instantiation::Turbofish`
+
+Restricts the inherited applied type to an identifier while preserving each grammar’s slot override.
+
+### `packages/types/src/vocabulary/read/index.ts::Type::Expression::Function`
+
+An explicit return type on Type.Expression.Function supplies its result when that feature and arm are present. The spelling and edit location come from returnType.
+
+### `packages/types/src/vocabulary/read/index.ts::Type::Expression::Function::Constructor`
+
+Uses the explicit constructed type for the result, keeping the inherited return type separate.
+
+### `packages/types/src/vocabulary/read/index.ts::Pattern`
+
+Groups the read declarations for Pattern without adding a portable kind or a stored member.
+
+### `packages/types/src/vocabulary/read/index.ts::Pattern::Expression`
+
+Groups the read declarations for Pattern.Expression without adding a portable kind or a stored member.
+
+### `packages/types/src/vocabulary/read/index.ts::Pattern::Expression::Instantiation`
+
+Holds the type that receives the pattern arguments and follows its written name.
+
+### `packages/types/src/vocabulary/read/index.ts::Declaration`
+
+Groups the read declarations for Declaration without adding a portable kind or a stored member.
+
+### `packages/types/src/vocabulary/read/index.ts::Declaration::Function`
+
+An explicit return type on Declaration.Function supplies its result when that feature and arm are present. The spelling and edit location come from returnType.
+
+### `packages/types/src/vocabulary/read/index.ts::Declaration::Function::Signature`
+
+An explicit return type on Declaration.Function.Signature supplies its result when that feature and arm are present. The spelling and edit location come from returnType.
+
+### `packages/types/src/vocabulary/read/index.ts::Declaration::Member`
+
+Groups the read declarations for Declaration.Member without adding a portable kind or a stored member.
+
+### `packages/types/src/vocabulary/read/index.ts::Declaration::Member::Constructor`
+
+An explicit return type on Declaration.Member.Constructor supplies its result when that feature and arm are present. The spelling and edit location come from returnType.
+
+### `packages/types/src/vocabulary/read/index.ts::Declaration::Member::Method`
+
+An explicit return type on Declaration.Member.Method supplies its result when that feature and arm are present. The spelling and edit location come from returnType.
+
+### `packages/types/src/vocabulary/read/index.ts::Declaration::Member::Method::Signature`
+
+An explicit return type on Declaration.Member.Method.Signature supplies its result when that feature and arm are present. The spelling and edit location come from returnType.
+
+### `packages/types/src/vocabulary/read/index.ts::Declaration::Member::Method::Signature::Abstract`
+
+An explicit return type on Declaration.Member.Method.Signature.Abstract supplies its result when that feature and arm are present. The spelling and edit location come from returnType.
+
+### `packages/types/src/vocabulary/read/index.ts::Declaration::Member::Signature`
+
+Groups the read declarations for Declaration.Member.Signature without adding a portable kind or a stored member.
+
+### `packages/types/src/vocabulary/read/index.ts::Declaration::Member::Signature::Call`
+
+An explicit return type on Declaration.Member.Signature.Call supplies its result when that feature and arm are present. The spelling and edit location come from returnType.
+
+### `packages/types/src/vocabulary/read/index.ts::Declaration::Member::Signature::Construct`
+
+Uses the optional constructed type written on this signature. An index signature is a distinct construct.
+
+### `packages/types/src/vocabulary/read/index.ts::Declaration::Member::Accessor`
+
+Groups the read declarations for Declaration.Member.Accessor without adding a portable kind or a stored member.
+
+### `packages/types/src/vocabulary/read/index.ts::Declaration::Member::Accessor::Getter`
+
+Reads the annotated property type as the result of the getter.
+
+### `packages/types/src/vocabulary/read/index.ts::Declaration::Member::Accessor::Setter`
+
+An explicit return type on Declaration.Member.Accessor.Setter supplies its result when that feature and arm are present. The spelling and edit location come from returnType.

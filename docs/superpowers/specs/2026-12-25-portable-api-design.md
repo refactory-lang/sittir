@@ -116,7 +116,7 @@ An `else` that holds one `if` is written as the language writes it, `else if (d)
 
 ### Reading an inherited slot
 
-**Planned.** The parent form of a [`BoundTo` declaration](2026-09-13-bindings-and-vocabulary-design.md#inherited-slots-with-boundto) allows two names for one slot on a portable read. For `x << n`, the complete data still has three keys.
+**Declared in the vocabulary, pending on reads.** The parent form of a [`BoundTo` declaration](2026-09-13-bindings-and-vocabulary-design.md#inherited-slots-with-boundto) allows two names for one slot on a portable read. For `x << n`, the complete data still has three keys.
 
 ```json
 {"$path":"expression.binary.shift.left","operand":"x","count":"n"}
@@ -130,7 +130,9 @@ On that read, `shift.left === shift.operand` and `shift.right === shift.count`. 
 
 ### Reading a projected field
 
-**Planned.** The [one-argument form](2026-09-13-bindings-and-vocabulary-design.md#shared-interfaces-and-projected-fields) adds an ordinary read-only field to the portable structure. Its path starts on that structure. A direct binding returns the source value unchanged on each eligible arm. A nested binding returns the value at the end of the declared path. Both use the same non-enumerable forwarding properties and canonical input rules as inherited spellings.
+**Declared in the vocabulary, pending on reads.** The handwritten contracts in `packages/types/src/vocabulary/read/fields.ts` and their applications in `read/index.ts` describe which fields a portable read will expose. Physical owners already opt into `Fields.Named`, `Fields.Declaration.Named` or `Fields.HasModule` through interface inheritance. These interfaces add no kind or child. The `BoundTo` declarations for projected fields, including `HasResult.result` and `HasGenericTarget.genericTarget`, are separate from the physical inputs. Portable read generation and query recording still need to consume them.
+
+The [one-argument form](2026-09-13-bindings-and-vocabulary-design.md#shared-interfaces-and-projected-fields) adds an ordinary read-only field to the portable structure. Its path starts on that structure. A direct binding returns the source value unchanged on each eligible arm. A nested binding returns the value at the end of the declared path. Both use the same non-enumerable forwarding properties and canonical input rules as inherited spellings.
 
 For Rust `let g = a::f::<T>`, the following is the relevant part of the proposed portable **data** after migrating the last component of a qualified identifier to `segment`.
 
@@ -151,8 +153,12 @@ On a projected read of this value called `app`, the following hold when the [exa
 | `app.function.name` | `BoundTo<'segment.name'>` on the general qualified form | `"f"`, here the simple `segment` itself |
 | `member.name` on `o.f` | `BoundTo<'property'>` | The same `"f"` as `member.property` |
 | `member.name` on Rust `o.0` | The same optional binding, on an ineligible arm | `undefined`. The number remains in `property`. |
-| `typeImport.moduleSource` on `import("m").Foo` | `BoundTo<'source'>` | The original module literal |
-| `getter.resultAnnotation` on `get x(): T` | `BoundTo<'type'>` | The same annotation as `getter.type`, absent when omitted |
+| `fn.result` on `function f(): T` | `BoundTo<'returnType'>` | The same annotation as `fn.returnType`, absent when omitted |
+| `getter.result` on `get x(): T` | `BoundTo<'type'>` | The same annotation as `getter.type`, absent when omitted |
+| `signature.result` on `new (): T` | `BoundTo<'type'>` | The construct signature's written type when present |
+| `ctor.result` on `new () => T` | `BoundTo<'type'>` | The constructor function type's required output `T` |
+
+**Canonical module.** The vocabulary declares `Type.Expression.Call.Import.module` and the TypeScript binding captures the grammar's `source` as `@module`. For `type T = import("m").Foo`, a regenerated portable read uses `typeImport.module` as ordinary data in enumeration, JSON, builder input and editing. Migrate portable inputs from `source` to `module`. There is no forwarding alias. `qualifier` remains `Foo`. The root path `file` and the result of resolving a module are independent of this field.
 
 A simple identifier represented as `"f"` stays a string. The generated path step can terminate on the token itself. It never reads `"f".name`. Preserve the active form's proof of the identifier arm when projecting compact data. Do not guess from text. On a mutable structure, read the current canonical value and recheck eligibility where needed. A missing intermediate component gives `undefined`. No path can read unrelated siblings to recover a missing name.
 
@@ -259,7 +265,7 @@ A tie that remains stops the generation. Nothing is guessed at run time, and the
 
 **A claim's slot name is the grammar's name too.** Where a claim names a slot that is a field of the grammar, the field takes the name in the parser, in the ordinary builders and here (the user, 2026-11-20 and 2026-12-25).
 
-**Planned scope of the naming rule.** `BoundTo` follows existing binding routes. It never renames the grammar field. The [qualified identifier migration](2026-09-13-bindings-and-vocabulary-design.md#which-forms-supply-a-name) has a different purpose. For that migration only, keep the existing grammar name and project the final component as the portable data slot `segment`. Its projected `name` gives the final identifier on eligible forms. This exception to the shared spelling above preserves `QualifiedIdentifier.name` and existing grammar builders.
+**Scope of the naming rule.** `BoundTo` follows existing binding routes. It never renames the grammar field. The [qualified identifier migration](2026-09-13-bindings-and-vocabulary-design.md#which-forms-supply-a-name) has a different purpose. Keep the existing grammar name and project the final component as the portable data slot `segment`. Its projected `name` gives the final identifier on eligible forms. The [import type](2026-09-13-bindings-and-vocabulary-design.md#36-imports-and-exports) already declares the portable data slot `module` for the grammar field `source`. These two local exceptions preserve existing grammar getters and builders. A C# join clause's `source` still supplies `iterable`.
 
 ## 8. Several grammar kinds under one name
 

@@ -179,27 +179,29 @@ Resolve the fields before applying the usual shared-slot and narrowing rules. If
 
 ### Other shared fields
 
-These examples use the [candidate interfaces](2026-09-13-bindings-and-vocabulary-design.md#other-shared-interfaces) as fixtures for the same planned field lookup. They require no new comparison operators.
+The [shared interfaces](2026-09-13-bindings-and-vocabulary-design.md#other-shared-interfaces) cover both physical and projected fields. The vocabulary and TypeScript binding already agree on the canonical `module` slot. `HasResult` and `HasGenericTarget` are declared in `packages/types/src/vocabulary/read/fields.ts`, with owner-specific bindings in `read/index.ts`. The examples below use existing condition operators and require the planned portable recorder. The declarations alone do not extend the runtime query API.
 
 ```ts
 // Rust: let g = a::f::<T>
 const apps = rustNodes.ofType(paths.expression.instantiation)
 apps.where(a => a.genericTarget.eq('a::f').and(a.name.eq('f')))
 
-// TypeScript: type T = import("m").Foo
+// TypeScript: import { B } from "m" and type T = import("m").Foo
 const tsNodes = tsRoot.$query().$descendants
 const tsPaths = ts.kinds.portable
 tsNodes.ofType(tsPaths.type.expression.call.import)
-  .where(i => i.moduleSource.some())
+  .where(i => i.module.some())
+tsNodes.ofType(tsPaths.statement.import)
+  .where(i => i.module.some())
 
 // TypeScript: function f(): T and get x(): T
 tsNodes.ofType(tsPaths.declaration.function)
-  .where(f => f.resultAnnotation.eq('T'))
+  .where(f => f.result.eq('T'))
 tsNodes.ofType(tsPaths.declaration.member.accessor.getter)
-  .where(g => g.resultAnnotation.eq('T'))
+  .where(g => g.result.eq('T'))
 ```
 
-`genericTarget` reads the entire applied expression while `name` reaches its final identifier. `moduleSource` can read `source` or `module` according to the declared owner. `resultAnnotation` can read `returnType` or a getter's `type`. No expression search or inferred type is involved.
+`genericTarget` reads the entire applied expression while `name` reaches its final identifier. Both import conditions inspect the ordinary `module` slot. The type import keeps its own `qualifier`. A dynamic import remains a call. The `result` comparisons read the written `returnType` or a getter's `type`. A construct signature (`new (): T`) and a constructor function type (`new () => T`) also supply `T` through `type`. An index signature (`[k: string]: T`) describes a property lookup and supplies no callable result. An absent annotation fails the positive test. A Go `results` list never supplies a scalar `result`, even when it has one item.
 
 ### Keywords, and slots a form doesn't have
 

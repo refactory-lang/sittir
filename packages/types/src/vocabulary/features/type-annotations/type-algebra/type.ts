@@ -1,9 +1,10 @@
 import type { GrammarMap, Slot, Text } from '../../../map.ts';
 import type { Modifier, SubKindOf, Under } from '../../../utils.ts';
 import type * as V from '../../../index.ts';
+import type * as Fields from '../../../read/fields.ts';
 export namespace Type {
 	export namespace Declaration {
-		export interface TypeParameter<G extends GrammarMap, K extends Under<'type.declaration.type_parameter'> = 'type.declaration.type_parameter'> extends SubKindOf<V.Type<G, K>> {
+		export interface TypeParameter<G extends GrammarMap, K extends Under<'type.declaration.type_parameter'> = 'type.declaration.type_parameter'> extends SubKindOf<V.Type<G, K>>, Fields.Declaration.Named {
 			// claimed by t
 			readonly $path: K;
 			readonly bounds?: Slot<G, K, 'bounds', V.Identifier.Any<G> | V.Type.Any<G>>;
