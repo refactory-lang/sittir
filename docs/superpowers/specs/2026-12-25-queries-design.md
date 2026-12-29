@@ -9,7 +9,7 @@ A query finds nodes in parsed code: in a file, below a node, or in a whole proje
 | [1. At a glance](#1-at-a-glance) | |
 | [2. Where a query starts](#2-where-a-query-starts) | built, except `$query(K)`, the verbs on `$query()` itself, and projects |
 | [3. The views](#3-the-views) | built, except `count()` and `some()` without a condition |
-| [4. Conditions](#4-conditions) | Slot text, keywords, flags, patterns, `at`, `count` and slot `some` are built. They test what the getter gives. The node's own text is pending. The [name condition](#the-name-of-an-item) is planned |
+| [4. Conditions](#4-conditions) | Slot text, keywords, flags, patterns, `at`, `count` and slot `some` are built. They test what the getter gives. The node's own text is pending. [Projected portable fields](#the-name-of-an-item) and nested conditions at an index are planned |
 | [5. Portable paths](#5-portable-paths) | built, partly in JavaScript |
 | [6. In a project](#6-in-a-project) | not built |
 | [7. Edits at a hit](#7-edits-at-a-hit) | not built |
@@ -110,8 +110,8 @@ A condition is recorded: the function gets a stand-in for the node, calls its te
 | `a.and(b)`, `a.or(b)`, `a.not()` | both, one, or not |
 
 - **Two tests can be met by two items.** `n.ps.some(a).and(n.ps.some(b))` holds when one parameter meets `a` and another `b`. `n.ps.some(p => a(p).and(b(p)))` asks for one that meets both. `not` turns the finished condition round.
-- **Inside `some`, `p` can be any kind the slot holds.** `p.name` is allowed when at least one of those kinds has a `name`, and an item of another kind doesn't match (the user, 2026-12-27: "Test fails on those kinds"). A python parameter can be nine kinds, and three have a `name`; without the rule the example above would be refused. A name none of them has is still an error, and so is asking one item for slots that no one kind has together, as in `some(p => p.name.eq('x').and(p.pattern.eq('x')))`. `where` over several kinds still takes only the slots they all have. `p.is('async')` follows the same rule, as `n.slot.is('async')` does.
-- **A condition inside `some` is about the kinds that have the slots it reads** (the user, 2026-12-27: "Skip it"). `p.name.eq('x')` is about the kinds with a `name`, `a.and(b)` about those of both sides, `a.or(b)` about those of either, and `a.not()` about the same ones as `a`. So `some(p => p.name.eq('x').not())` asks for a parameter that has a name other than `x`, and `def f(y)`, whose plain `y` has no `name`, doesn't match.
+- **Inside `some`, `p` can be any kind the slot holds.** `p.name` is allowed when at least one of those kinds has a `name`, and an item of another kind doesn't match (the user, 2026-12-27: "Test fails on those kinds"). On the grammar recorder a python parameter can be nine kinds, and three have a `name`; without the rule the example above would be refused. A name none of them has is still an error, and so is asking one item for slots that no one kind has together, as in `some(p => p.name.eq('x').and(p.pattern.eq('x')))`. `where` over several kinds still takes only the slots they all have. `p.is('async')` follows the same rule, as `n.slot.is('async')` does.
+- **A condition inside `some` is about the kinds that have the slots it reads** (the user, 2026-12-27: "Skip it"). `p.name.eq('x')` is about the kinds with a `name`, `a.and(b)` about those of both sides, `a.or(b)` about those of either, and `a.not()` about the same ones as `a`. So on the grammar recorder `some(p => p.name.eq('x').not())` asks for a parameter that has a name other than `x`, and `def f(y)`, whose plain `y` has no `name`, doesn't match.
 - **`where` differs on purpose.** There a missing slot fails every test and `not` around it holds, as [below](#keywords-and-slots-a-form-doesnt-have). A `where` callback can only name slots that all its kinds have, so the difference shows only on a form without the slot. Letting `where` narrow its nodes the same way is a step of its own, because it would also narrow their type.
 - **A place and a count are whole numbers,** and a count is never negative. Anything else is refused when the view is made.
 - **The whole text** can be asked of a kind that has `$text()`. A text made of parts is asked by its parts, and the refusal names them: typescript's `#p` by `n.content.eq('p')`, rust's `'a` by `n.name.eq('a')`.
@@ -121,48 +121,85 @@ A condition is recorded: the function gets a stand-in for the node, calls its te
 
 ### The name of an item
 
-**Planned.** `isNamed` is the chosen spelling for a test of a slot item's written name. `eq` and `match` continue to compare the whole getter item. The name test is available on the same slot in grammar and portable selections. It makes no change to the item, its getter or its edit route.
+**Planned portable fields.** Use the ordinary `name` field of the [shared vocabulary interface](2026-09-13-bindings-and-vocabulary-design.md#shared-interfaces-and-projected-fields). A recorded `some` selects an item and the condition on `name` tests its written identifier. `eq` and `match` always compare the text of the field they receive. There is no name-specific predicate.
 
-| Test | Holds when |
-| --- | --- |
-| `n.slot.isNamed('f')` | Some item has the name `f`. |
-| `n.slot.isNamed(/^get/)` | Some item has a name that matches the [pattern](#patterns). |
-| `n.slot.at(i).isNamed('f')` | The item at that place has the name `f`. This also takes a pattern. |
-
-The [handwritten vocabulary](2026-09-13-bindings-and-vocabulary-design.md#written-names-and-other-slot-roles) owns the answer. A simple identifier supplies its spelling. For any other item the active form's `NameFrom<S>` says which single child to follow. Stop at an eligible identifier. A missing source or an unnamed child gives no name. The [complete set of uses](2026-09-13-bindings-and-vocabulary-design.md#where-namefrom-applies) includes the inherited declaration cases and the forms that stop inheritance. The selector, the slot holding the item and project resolution have no say in this test.
-
-For a Python call `o.f(2)`, `callee()` gives `o.f`. These examples use today's recorded-condition verb `where` until it moves to `filter`. The last line needs the planned name test.
-
-```ts
-const calls = root.$query().$descendants.ofType(py.kinds.Call)
-calls.where(c => c.callee.eq('o.f'))    // matches today
-calls.where(c => c.callee.match(/^f$/)) // misses today
-calls.where(c => c.callee.isNamed('f')) // planned, matches the call
-```
-
-**Invocations have targets.** Neither an ordinary call nor a macro invocation takes its own name from its callee. This replaces the earlier macro exception in expression, pattern and type positions. A macro definition still has its declared name. The following planned conditions use Rust's existing grammar slots.
+For a parsed Python file `root` containing `o.f(2)`, these grammar queries work today. The examples use the current recorder verb `where` until it moves to `filter`.
 
 ```ts
 const nodes = root.$query().$descendants
-const calls = nodes.ofType(rs.kinds.CallExpression)
-const macros = nodes.ofType(rs.kinds.MacroInvocation)
-calls.where(c => c.function.isNamed('f'))
-macros.where(m => m.callee.isNamed('f'))
+const calls = nodes.ofType(py.kinds.Call)
+calls.where(c => c.callee.eq('o.f'))                         // hit
+calls.where(c => c.callee.match(/^f$/))                      // miss
+calls.where(c => c.callee.some(t => t.property.eq('f')))     // hit
 ```
 
-| Rust input | Calls selected | Macro invocations selected |
+The next conditions require the planned [portable recorder](#5-portable-paths). The selector and the condition methods already exist. The new part is the field available on each eligible form.
+
+```ts
+const portableCalls = nodes.ofType(py.kinds.portable.expression.call)
+portableCalls.where(c => c.callee.some(t => t.name.eq('f')))
+portableCalls.where(c => c.callee.some(t => t.name.match(/^f$/)))
+portableCalls.where(c => c.callee.some(t => t.name.eq('f')).not())
+```
+
+The first two find `f()`, `o.f()` and `get().f()`. They miss `f.g()`, `o["f"]()` and the outer call of `f()()`. The third asks whether **no** callee item has the name `f`. Moving `not()` inside `some` would ask a different question.
+
+**Invocations have targets.** A call or macro invocation does not itself implement `Named`. The ordinary grammar slots in Rust are `CallExpression.function` and `MacroInvocation.callee`. Today one can test their exact spelling with the following.
+
+```ts
+const rustNodes = rustRoot.$query().$descendants
+rustNodes.ofType(rs.kinds.CallExpression).where(c => c.function.eq('f'))
+rustNodes.ofType(rs.kinds.MacroInvocation).where(m => m.callee.eq('f'))
+```
+
+On the planned portable recorder, both use `callee`. The broad call selector includes macro invocations. Narrow to the macro path for the second query.
+
+```ts
+const paths = rs.kinds.portable
+rustNodes.ofType(paths.expression.call)
+  .where(c => c.callee.some(t => t.name.eq('f')))
+rustNodes.ofType(paths.expression.call.macro)
+  .where(m => m.callee.some(t => t.name.match(/^f$/)))
+```
+
+| Rust input | Broad call selection | Macro-only selection |
 | --- | --- | --- |
 | `f()()` | Inner `f()` only | None |
-| `f!()()` | None | Inner `f!()` only |
-| `super::f!(g)` | None | `super::f!(g)` |
+| `f!()()` | Inner `f!()` only | Inner `f!()` only |
+| `super::f!(g)` | `super::f!(g)` | `super::f!(g)` |
 | `f::g!(f)` | None | None |
 | `a::f::<T>()` | `a::f::<T>()` | None |
+| `o.0()` | None | None |
 
-The walk visits the inner invocation independently. No name test searches arguments, type arguments, qualifiers, token groups or expansions. The final identifier in `super::f` is eligible even though `super` is a keyword. A keyword alone gives no name. A raw identifier such as `r#type` keeps its spelling.
+The walk visits inner occurrences independently. Never search qualifiers, arguments, type arguments, token groups or expansions. A macro definition supplies its own declared name. A simple identifier is a terminal value even when stored as a string. The final identifier in `super::f` qualifies despite the keyword qualifier. A keyword alone supplies no name. A raw identifier such as `r#type` keeps its spelling.
 
-A string tests the whole name. A pattern tests that same spelling. An empty slot, a hole, an unnamed item or a place past either end fails the positive test. Index before testing names. On a list `isNamed('f').not()` means that no item has that name. If none of the kinds the slot can hold can supply a name, refuse the condition even under negation.
+**Position and absence.** Today `slot.at(i)` returns a text reference with `eq` and `match`. To test any field of the indexed item, extend that reference with the same nested `some` as the slot. The proposed `n.slot.at(i).some(t => t.name.eq('f'))` selects the original position first, including holes and negative indexing. A hole, an out-of-range position, an empty slot or an unnamed item fails the positive comparison. Never compact a list to its named items before indexing.
 
-The existing rules for which slots a condition can mention still apply. Today a `where` over several kinds requires a shared slot. Only with narrowing by the condition can a slot on some of those kinds be used and the positive test fail on the other kinds. Today an inner test in `some` skips an item without the slot it reads, even under an inner `not()`. That case differs from a present slot whose item has no name. Changing the former depends on the same narrowing work.
+Resolve the fields before applying the usual shared-slot and narrowing rules. If no possible arm supports the field, reject it even under negation. Keep an unsupported arm distinct from a present optional field with no value. The existing inner `some` rules above still govern negation until the general narrowing change.
+
+### Other shared fields
+
+These examples use the [candidate interfaces](2026-09-13-bindings-and-vocabulary-design.md#other-shared-interfaces) as fixtures for the same planned field lookup. They require no new comparison operators.
+
+```ts
+// Rust: let g = a::f::<T>
+const apps = rustNodes.ofType(paths.expression.instantiation)
+apps.where(a => a.genericTarget.eq('a::f').and(a.name.eq('f')))
+
+// TypeScript: type T = import("m").Foo
+const tsNodes = tsRoot.$query().$descendants
+const tsPaths = ts.kinds.portable
+tsNodes.ofType(tsPaths.type.expression.call.import)
+  .where(i => i.moduleSource.some())
+
+// TypeScript: function f(): T and get x(): T
+tsNodes.ofType(tsPaths.declaration.function)
+  .where(f => f.resultAnnotation.eq('T'))
+tsNodes.ofType(tsPaths.declaration.member.accessor.getter)
+  .where(g => g.resultAnnotation.eq('T'))
+```
+
+`genericTarget` reads the entire applied expression while `name` reaches its final identifier. `moduleSource` can read `source` or `module` according to the declared owner. `resultAnnotation` can read `returnType` or a getter's `type`. No expression search or inferred type is involved.
 
 ### Keywords, and slots a form doesn't have
 
@@ -193,11 +230,13 @@ A pattern means what JavaScript means by it with the flag `u`, whether or not th
 - **Some paths are decided by the kind alone.** Others need a look at the node: `declaration.member.method.public` is a method with the modifier. *Today those run in JavaScript after the kinds are found; they are to run in Rust with the rest.*
 - **A node is judged by itself.** A python method under `@staticmethod` reads as a function, because the decorator stands around the `def`. That stays until the walk can ask the enclosing node (the user, 2026-12-23: "Accept for now"). Then `ofType`, the guard and the portable read have to agree.
 
-A portable path selects occurrences. A slot test on a selected node reads exactly what the getter of that name gives. A grammar kind and a portable path can select the same occurrence. Changing their order leaves a valid test on that occurrence unchanged. A window between the selections still acts on its input at that point.
+**Today** a portable path selects occurrences. Conditions still read grammar getters. Rust's `call_expression` has `function`, so `callee` is refused there. Across TypeScript calls the `import` arm lacks `callee`. A window between two selections always acts on its input at that point.
 
-A portable claim can give a slot a different name in a portable read. The query does not thereby gain a grammar getter. Today a condition on `callee` is refused for Rust's `call_expression`, which has `function`. It is also refused across TypeScript's portable calls because `import` has no such slot. Making portable slot names available to a condition is a separate decision. The planned [name test](#the-name-of-an-item) uses the grammar's own slots.
+**Planned portable fields.** A portable selection also carries its vocabulary contract into the recorder and nested item recorders. Resolve the winning form's canonical slots, [inherited spellings and local projections](2026-09-13-bindings-and-vocabulary-design.md#inherited-slots-with-boundto) before checking availability and recording the condition. A required shared slot must still be available across the selected forms. A missing slot on an import arm is never invented. Testing a field present only on some arms of a top-level union requires the separate narrowing work. `some` already admits fields supported by some item kinds.
 
-**Planned inherited slot names.** On a portable shift read, [`BoundTo`](2026-09-13-bindings-and-vocabulary-design.md#inherited-slots-with-boundto) makes `left` and `operand` two spellings of one occurrence, and likewise for `right` and `count`. A recorded portable condition on that form resolves `p.left.eq('x')` and `p.operand.eq('x')` to the same guarded slot test. A predicate over binary expressions can use `left` on an ordinary binary and a shift where both expose it. Resolve names per active form before checking shared slots, narrowing or recording a plan. Both spellings preserve the same item positions and edit route. Reaching an item by both names adds no child or duplicate hit. This rule is confined to declared inherited names. It does not make arbitrary portable captures available as grammar getters.
+- On a shift, `p.left.eq('x')` and `p.operand.eq('x')` compile to the same guarded test. On a member, `t.name` follows the active declaration to `property` on the eligible arms. On an instantiation it can traverse several steps. Preserve the terminal occurrence and route. Reaching it by two names adds no child, visit or duplicate hit.
+- Resolve a shared field by the interface that declares it. Within a mixed portable item condition on `Named.name`, only the [participating forms](2026-09-13-bindings-and-vocabulary-design.md#which-forms-supply-a-name) and the terminal identifier qualify. An unrelated field with the same spelling cannot join that contract. For example, `function local() {}` as an expression can expose its physical `name` on its concrete interface without supplying the name of a callee. Reject ambiguous shared declarations. Do not silently shadow a different physical field.
+- Keep grammar-only conditions and returned grammar nodes on their existing accessors. A numeric selection alone never activates portable projections. When a query combines numeric and portable selectors, intersect their occurrence sets and retain the explicit portable contract for later conditions in either order. Recording a later selector never changes an earlier condition. A proven equivalent grammar route may be reused. An incompatible collision must be diagnosed.
 
 The guard and the condition must both hold for the same occurrence. Where one claim refines another, the choice agrees with the portable read even when the chosen form fails the condition. A negated condition still selects only occurrences that pass the guard. Two matching claims do not duplicate a hit. Two occurrences already in the input keep their order and their separate places.
 
@@ -316,7 +355,7 @@ Rust tests conditions for code that was read. The portable guards test the same 
 
 On a native walk Rust tests the portable path and its condition together before returning hits. A count returns just the number. The guard, the portable read and the walk agree on which form holds, including the required enclosing node once upward steps are available. The same agreement on built and edited trees depends on queries over those live trees and their incoming paths.
 
-For `isNamed`, compile the vocabulary's declared sources through the same winning bindings as the portable read. Generate the recorder's alternatives, the JavaScript checks and the Rust plan from that one result. Keep each item's kind, guard and spelling together. Test the original token even if a capture projects only part of it. Reject a keyword by grammar kind even when claimed as an identifier. A compact value needs the same proof. Neither evaluator consults a runtime name table. A slot can supply its identifier's text directly. Testing the current item's own text still needs the whole-text operation.
+Compile every projected field through the same winning bindings as the [portable read](2026-12-25-portable-api-design.md#reading-a-projected-field). Generate the recorder's available fields, JavaScript checks and Rust plans from that one result. Keep the item's kind, guard, child steps and terminal comparison together. For an identifier terminal compare the original token even if a capture keeps only part of it. Check the actual grammar kind, including compact text and keyword exclusions. Testing the current token requires the whole-text operation. Ordinary child, text, pattern and presence tests handle the other cases. Neither evaluator needs a name-specific operator, runtime role table or JavaScript callback per item.
 
 Where the two still differ, each stated in `query-open-differences.test.ts`:
 

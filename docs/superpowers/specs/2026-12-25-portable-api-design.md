@@ -63,7 +63,7 @@ The same `getter({ … })` on a typescript engine writes `get x() {⏎  return 1
 		  statements: [{ $path: 'statement.return', expression: { $path: 'literal.number.integer', $value: 1 } }] }] }] }
 ```
 
-**The whole file, at once, as plain data.** Every slot is materialized by the time the read returns. The [planned inherited spellings](#reading-an-inherited-slot) can forward to data already present on the structure.
+**The whole file, at once, as plain data.** Every slot is materialized by the time the read returns. The [planned inherited and projected fields](#reading-an-inherited-slot) can forward to data already present on the structure.
 
 - **Every root reads as `file`,** whatever its grammar calls it. A grammar whose root has no such path isn't generated.
 - **What the vocabulary can't express stays in its slot as the node itself:** a kind no path claims, a node a syntax error sits on, a modifier no form builds. A build passes it through. In python's `x = = 1` the `1` stays a node. So does whatever holds a token that the parser only made up, such as a missing `)`: it is never read as if it stood there (the user, 2026-11-08).
@@ -116,7 +116,7 @@ An `else` that holds one `if` is written as the language writes it, `else if (d)
 
 ### Reading an inherited slot
 
-**Planned.** A [`BoundTo` declaration](2026-09-13-bindings-and-vocabulary-design.md#inherited-slots-with-boundto) allows two names for one slot on a portable read. For `x << n`, the complete data still has three keys.
+**Planned.** The parent form of a [`BoundTo` declaration](2026-09-13-bindings-and-vocabulary-design.md#inherited-slots-with-boundto) allows two names for one slot on a portable read. For `x << n`, the complete data still has three keys.
 
 ```json
 {"$path":"expression.binary.shift.left","operand":"x","count":"n"}
@@ -127,6 +127,36 @@ On that read, `shift.left === shift.operand` and `shift.right === shift.count`. 
 - Only `operand` and `count` are data slots. On portable structures returned by parsing or projection, provide `left` and `right` as read-only, non-enumerable forwarding properties. Both see the current value. This is a narrow exception to the plain-data rule in §2. It needs no deferred tree reads, proxy, second storage location or live engine. Projecting equivalent parsed and built nodes must give the same result.
 - `Object.keys`, JSON, spreads, child walks and comparisons of the data see each canonical slot once. Property descriptor inspection can see the aliases too. A plain copy or a JSON round trip keeps the canonical data only. A fresh portable read restores the aliases. Type copied data as canonical input wherever the distinction matters.
 - Accept the read itself as a build input. Builders and edits use the canonical names. Never consume the forwarding properties as additional input. Reject an explicitly supplied alias as a data slot, alone or alongside its canonical key. Preserve both the optionality and any narrower value type on both reads. Keep aliases out of the set of keys from which the builder derives inputs. No ordinary grammar accessor changes.
+
+### Reading a projected field
+
+**Planned.** The [one-argument form](2026-09-13-bindings-and-vocabulary-design.md#shared-interfaces-and-projected-fields) adds an ordinary read-only field to the portable structure. Its path starts on that structure. A direct binding returns the source value unchanged on each eligible arm. A nested binding returns the value at the end of the declared path. Both use the same non-enumerable forwarding properties and canonical input rules as inherited spellings.
+
+For Rust `let g = a::f::<T>`, the following is the relevant part of the proposed portable **data** after migrating the last component of a qualified identifier to `segment`.
+
+```json
+{
+  "$path": "expression.instantiation",
+  "function": { "$path": "identifier.qualified", "qualifier": "a", "segment": "f" },
+  "typeArguments": [{ "$path": "element.type_argument", "argument": "T", "bounds": [] }]
+}
+```
+
+On a projected read of this value called `app`, the following hold when the [example contracts](2026-09-13-bindings-and-vocabulary-design.md#other-shared-interfaces) are enabled.
+
+| Read | Binding | Result |
+| --- | --- | --- |
+| `app.genericTarget` | `BoundTo<'function'>` | The very same object as `app.function` |
+| `app.name` | `BoundTo<'function.name'>` | `"f"`, the identifier supplied by the target |
+| `app.function.name` | `BoundTo<'segment.name'>` on the general qualified form | `"f"`, here the simple `segment` itself |
+| `member.name` on `o.f` | `BoundTo<'property'>` | The same `"f"` as `member.property` |
+| `member.name` on Rust `o.0` | The same optional binding, on an ineligible arm | `undefined`. The number remains in `property`. |
+| `typeImport.moduleSource` on `import("m").Foo` | `BoundTo<'source'>` | The original module literal |
+| `getter.resultAnnotation` on `get x(): T` | `BoundTo<'type'>` | The same annotation as `getter.type`, absent when omitted |
+
+A simple identifier represented as `"f"` stays a string. The generated path step can terminate on the token itself. It never reads `"f".name`. Preserve the active form's proof of the identifier arm when projecting compact data. Do not guess from text. On a mutable structure, read the current canonical value and recheck eligibility where needed. A missing intermediate component gives `undefined`. No path can read unrelated siblings to recover a missing name.
+
+The portable type helpers must separate the canonical members used by `FormsRead` and the input mappings from the validated fields added to the public `Structure` and `Read`. Apply this throughout nested structures. An existing physical `name` (for example a function declaration's) stays enumerable and buildable. A derived `name` is never an independent input or edit location. An existing unrelated field such as a function expression's local `name` remains physical. It does not implement `Named`. [Portable conditions](2026-12-25-queries-design.md#the-name-of-an-item) use the same declarations without constructing these objects.
 
 ## 4. What a build takes
 
@@ -229,7 +259,7 @@ A tie that remains stops the generation. Nothing is guessed at run time, and the
 
 **A claim's slot name is the grammar's name too.** Where a claim names a slot that is a field of the grammar, the field takes the name in the parser, in the ordinary builders and here (the user, 2026-11-20 and 2026-12-25).
 
-**Planned scope of the naming rule.** `BoundTo` reuses the existing child key in the binding. It never renames the grammar field. The [qualified identifier migration](2026-09-13-bindings-and-vocabulary-design.md#where-namefrom-applies) has a different purpose. For that migration only, keep the existing grammar name and project the final component as `segment` on the portable side. This exception to the shared spelling above preserves `QualifiedIdentifier.name` and existing grammar builders.
+**Planned scope of the naming rule.** `BoundTo` follows existing binding routes. It never renames the grammar field. The [qualified identifier migration](2026-09-13-bindings-and-vocabulary-design.md#which-forms-supply-a-name) has a different purpose. For that migration only, keep the existing grammar name and project the final component as the portable data slot `segment`. Its projected `name` gives the final identifier on eligible forms. This exception to the shared spelling above preserves `QualifiedIdentifier.name` and existing grammar builders.
 
 ## 8. Several grammar kinds under one name
 
