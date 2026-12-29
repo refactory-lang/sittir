@@ -16,7 +16,7 @@ describe('the object builders of a grammar', () => {
 	const source = emitFactories(synth());
 
 	it('return a text leaf as its literal, and write no view of its kind: every leaf is shown by one shared view', () => {
-		expect(functionBody(source, 'buildIdentifier')).toContain('return leafLiteral(TSKindId.Identifier as const, D.buildIdentifier$text(text))');
+		expect(functionBody(source, 'buildIdentifier')).toContain('return leafLiteral(TSKindId.Identifier as const, D.buildIdentifier$text(text), handle)');
 		expect(source).not.toContain('objectIdentifier');
 		expect(functionBody(source, 'viewNode')).toMatch(/case \d+ \/\* Identifier \*\/:\s+return leafView\(data, handle, route\);/);
 	});

@@ -32,7 +32,8 @@ function callWrapper(text: string, name: string, args: readonly unknown[]): Reco
 		return { $type: builder, args: callArgs };
 	});
 	const kinds = new Proxy({}, { get: (_target, key) => String(key) });
-	const wrapper = new Function(...referenced, 'TSKindId', `${body}\nreturn ${name};`)(...stubs, kinds) as (...a: unknown[]) => unknown;
+	const noEngine = () => undefined;
+	const wrapper = new Function(...referenced, 'TSKindId', 'currentHandle', `${body}\nreturn ${name};`)(...stubs, kinds, noEngine) as (...a: unknown[]) => unknown;
 	wrapper(...args);
 	return recorded;
 }

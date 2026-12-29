@@ -1075,6 +1075,25 @@ function tupleMember(member: Parameter): TypeExpression {
 	return tupleParameter(member.label, signatureParameter(withoutInitializer(member)).type, member);
 }
 
+function placesOf(params: readonly Parameter[]): number | undefined {
+	let places = 0;
+	for (const parameter of params) {
+		const held = parameter.rest !== true ? 1 : isParameterTuple(parameter.type) ? placesOf(parameter.type) : undefined;
+		if (held === undefined) return undefined;
+		places += held;
+	}
+	return places;
+}
+
+export function arityOf(signatures: readonly { readonly params: readonly Parameter[] }[]): number | undefined {
+	const places = signatures.map(({ params }) => placesOf(params));
+	return places.every((held) => held !== undefined) ? Math.max(...places) : undefined;
+}
+
+export function argumentsStatement(handle: string, kind: string, takes: number, given = 'arguments', setter?: string): string {
+	return `  ${handle}?.admitArguments?.(${kind}, ${given}, ${takes}${setter === undefined ? '' : `, ${setter}`});`;
+}
+
 export function parameterListText(parameters: readonly Parameter[]): string {
 	return parameters
 		.map((parameter) => `${printParameter(signatureParameter(parameter))}${parameter.initializer === undefined ? '' : ` = ${parameter.initializer}`}`)

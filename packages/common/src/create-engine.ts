@@ -254,6 +254,17 @@ function admitterOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], table: 
 	};
 }
 
+function argumentAdmitterOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], table: StructureTable, trivia: LanguageHooks<LanguageAPI>['trivia']): EngineHandle['admitArguments'] {
+	if (mode !== 'runtime') return undefined;
+	return (kind, args, takes, setter) => {
+		let given = args.length;
+		while (given > takes && args[given - 1] === undefined) given--;
+		if (given <= takes) return;
+		const name = typeof kind === 'string' ? kind : (table[kind]?.kind ?? trivia.kindName(kind) ?? kind);
+		throw new TypeError(`${name}${setter === undefined ? '' : `.$with.${setter}`}: takes ${takes} argument${takes === 1 ? '' : 's'}, not ${given}`);
+	};
+}
+
 function textAdmitterOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], table: StructureTable): EngineHandle['admitText'] {
 	if (mode !== 'runtime') return undefined;
 	return (kind, pattern, text) => {
@@ -331,6 +342,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		admit: admitterOf(options?.verifyStructure, hooks.structure, named),
 		admitOwn: ownAdmitterOf(options?.verifyStructure, hooks.structure, named),
 		admitText: textAdmitterOf(options?.verifyStructure, hooks.structure),
+		admitArguments: argumentAdmitterOf(options?.verifyStructure, hooks.structure, hooks.trivia),
 		admitGroup: groupAdmitterOf(options?.verifyStructure, hooks.structure),
 		admitHoisted: hoistedAdmitterOf(options?.verifyStructure, hooks.structure, named)
 	};

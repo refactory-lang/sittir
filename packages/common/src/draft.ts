@@ -109,6 +109,7 @@ export class DraftSession {
 			records: builders,
 			settle: (node) => node,
 			admitText: engine.admitText,
+			admitArguments: engine.admitArguments,
 			admitGroup: engine.admitGroup,
 			get current() {
 				return live().current;

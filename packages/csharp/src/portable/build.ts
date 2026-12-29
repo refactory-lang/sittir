@@ -9,6 +9,7 @@ import {
 	admittedStructure,
 	admittedWord,
 	atLeast,
+	currentHandle,
 	decimalSpelling,
 	holdsNone,
 	noFormBuildsError,
@@ -350200,39 +350201,50 @@ const type_scoped$344 = (
 	refuseUnheld('type.scoped', input, ['type']);
 	return b.scopedType(type_scoped$344_type(input.type));
 };
-const argument_input = (
+function argument_input(
 	input: ArmInput<PathInput<CsharpMap, 'argument.input'>, argument_input$Slots>
-): ReturnType<typeof b.referenceArgument> => {
+): ReturnType<typeof b.referenceArgument> {
+	currentHandle()?.admitArguments?.('argument.input', arguments, 1);
 	refuseOtherPath('argument.input', input);
 	return argument_input$540(input);
-};
-const argument_input_output = (
+}
+
+function argument_input_output(
 	input: ArmInput<PathInput<CsharpMap, 'argument.input_output'>, argument_input_output$Slots>
-): ReturnType<typeof b.referenceArgument> => {
+): ReturnType<typeof b.referenceArgument> {
+	currentHandle()?.admitArguments?.('argument.input_output', arguments, 1);
 	refuseOtherPath('argument.input_output', input);
 	return argument_input_output$540(input);
-};
-const argument_output = (
+}
+
+function argument_output(
 	input: ArmInput<PathInput<CsharpMap, 'argument.output'>, argument_output$Slots>
-): ReturnType<typeof b.referenceArgument> => {
+): ReturnType<typeof b.referenceArgument> {
+	currentHandle()?.admitArguments?.('argument.output', arguments, 1);
 	refuseOtherPath('argument.output', input);
 	return argument_output$540(input);
-};
-const argument_positional = (
+}
+
+function argument_positional(
 	input: ArmInput<PathInput<CsharpMap, 'argument.positional'>, argument_positional$Slots>
-): ReturnType<typeof b.positionalAttributeArgument> => {
+): ReturnType<typeof b.positionalAttributeArgument> {
+	currentHandle()?.admitArguments?.('argument.positional', arguments, 1);
 	refuseOtherPath('argument.positional', input);
 	return argument_positional$542(input);
-};
-const attribute = (
+}
+
+function attribute(
 	input: ArmInput<PathInput<CsharpMap, 'attribute'>, attribute$Slots>
-): ReturnType<typeof b.attribute> => {
+): ReturnType<typeof b.attribute> {
+	currentHandle()?.admitArguments?.('attribute', arguments, 1);
 	refuseOtherPath('attribute', input);
 	return attribute$262(input);
-};
-const attribute_list = (
+}
+
+function attribute_list(
 	input: ArmInput<PathInput<CsharpMap, 'attribute.list'>, attribute_list$Slots>
-): SupertypeSurface<GlobalAttribute, BoundByKindId> | SupertypeSurface<AttributeListTargeted, BoundByKindId> => {
+): SupertypeSurface<GlobalAttribute, BoundByKindId> | SupertypeSurface<AttributeListTargeted, BoundByKindId> {
+	currentHandle()?.admitArguments?.('attribute.list', arguments, 1);
 	refuseOtherPath('attribute.list', input);
 	if (
 		(input.target === undefined || [7, 8].includes(attribute_list$261_target$kind(input.target) ?? -1)) &&
@@ -350240,3398 +350252,4236 @@ const attribute_list = (
 	)
 		return attribute_list$261(input);
 	return attribute_list$567(input);
-};
-const clause_bounds_constructor = (input: PathInput<CsharpMap, 'clause.bounds.constructor'>) => {
+}
+
+function clause_bounds_constructor(input: PathInput<CsharpMap, 'clause.bounds.constructor'>) {
+	currentHandle()?.admitArguments?.('clause.bounds.constructor', arguments, 1);
 	refuseOtherPath('clause.bounds.constructor', input, ['new()']);
 	return clause_bounds_constructor$291(input);
-};
-const clause_bounds_non_null = (input: PathInput<CsharpMap, 'clause.bounds.non_null'>) => {
+}
+
+function clause_bounds_non_null(input: PathInput<CsharpMap, 'clause.bounds.non_null'>) {
+	currentHandle()?.admitArguments?.('clause.bounds.non_null', arguments, 1);
 	refuseOtherPath('clause.bounds.non_null', input, ['notnull']);
 	return clause_bounds_non_null$555(input);
-};
-const clause_bounds_reference_type = (
+}
+
+function clause_bounds_reference_type(
 	input: PathInput<CsharpMap, 'clause.bounds.reference_type'>
-): ReturnType<typeof b.typeParameterConstraintClass> => {
+): ReturnType<typeof b.typeParameterConstraintClass> {
+	currentHandle()?.admitArguments?.('clause.bounds.reference_type', arguments, 1);
 	refuseOtherPath('clause.bounds.reference_type', input);
 	return clause_bounds_reference_type$553(input);
-};
-const clause_bounds_unmanaged = (input: PathInput<CsharpMap, 'clause.bounds.unmanaged'>) => {
+}
+
+function clause_bounds_unmanaged(input: PathInput<CsharpMap, 'clause.bounds.unmanaged'>) {
+	currentHandle()?.admitArguments?.('clause.bounds.unmanaged', arguments, 1);
 	refuseOtherPath('clause.bounds.unmanaged', input, ['unmanaged']);
 	return clause_bounds_unmanaged$556(input);
-};
-const clause_bounds_value_type = (input: PathInput<CsharpMap, 'clause.bounds.value_type'>) => {
+}
+
+function clause_bounds_value_type(input: PathInput<CsharpMap, 'clause.bounds.value_type'>) {
+	currentHandle()?.admitArguments?.('clause.bounds.value_type', arguments, 1);
 	refuseOtherPath('clause.bounds.value_type', input, ['struct']);
 	return clause_bounds_value_type$554(input);
-};
-const clause_case_label_default = (input: PathInput<CsharpMap, 'clause.case.label.default'>) => {
+}
+
+function clause_case_label_default(input: PathInput<CsharpMap, 'clause.case.label.default'>) {
+	currentHandle()?.admitArguments?.('clause.case.label.default', arguments, 1);
 	refuseOtherPath('clause.case.label.default', input, ['default']);
 	return clause_case_label_default$532(input);
-};
-const clause_case_match = (
+}
+
+function clause_case_match(
 	input: ArmInput<PathInput<CsharpMap, 'clause.case.match'>, clause_case_match$Slots>
-): ReturnType<typeof b.switchExpressionArm> => {
+): ReturnType<typeof b.switchExpressionArm> {
+	currentHandle()?.admitArguments?.('clause.case.match', arguments, 1);
 	refuseOtherPath('clause.case.match', input);
 	return clause_case_match$430(input);
-};
-const clause_case_switch = (
+}
+
+function clause_case_switch(
 	input: ArmInput<PathInput<CsharpMap, 'clause.case.switch'>, clause_case_switch$Slots>
-): ReturnType<typeof b.switchSectionDefault> | ReturnType<typeof b.switchSectionCase> => {
+): ReturnType<typeof b.switchSectionDefault> | ReturnType<typeof b.switchSectionCase> {
+	currentHandle()?.admitArguments?.('clause.case.switch', arguments, 1);
 	refuseOtherPath('clause.case.switch', input);
 	if (spelledValueIs(input.labels, 'default', true) && input.guard === undefined) return clause_case_switch$580(input);
 	return clause_case_switch$579(input);
-};
-const clause_catch = (
+}
+
+function clause_catch(
 	input: ArmInput<PathInput<CsharpMap, 'clause.catch'>, clause_catch$Slots>
-): ReturnType<typeof b.catchClause> => {
+): ReturnType<typeof b.catchClause> {
+	currentHandle()?.admitArguments?.('clause.catch', arguments, 1);
 	refuseOtherPath('clause.catch', input);
 	return clause_catch$366(input);
-};
-const clause_comprehension_for = (
+}
+
+function clause_comprehension_for(
 	input: ArmInput<PathInput<CsharpMap, 'clause.comprehension.for'>, clause_comprehension_for$Slots>
-): ReturnType<typeof b.fromClause> => {
+): ReturnType<typeof b.fromClause> {
+	currentHandle()?.admitArguments?.('clause.comprehension.for', arguments, 1);
 	refuseOtherPath('clause.comprehension.for', input);
 	return clause_comprehension_for$409(input);
-};
-const clause_comprehension_group = (
+}
+
+function clause_comprehension_group(
 	input: ArmInput<PathInput<CsharpMap, 'clause.comprehension.group'>, clause_comprehension_group$Slots>
-): ReturnType<typeof b.groupClause> => {
+): ReturnType<typeof b.groupClause> {
+	currentHandle()?.admitArguments?.('clause.comprehension.group', arguments, 1);
 	refuseOtherPath('clause.comprehension.group', input);
 	return clause_comprehension_group$419(input);
-};
-const clause_comprehension_if = (
+}
+
+function clause_comprehension_if(
 	input: ArmInput<PathInput<CsharpMap, 'clause.comprehension.if'>, clause_comprehension_if$Slots>
-): ReturnType<typeof b.whereClause> => {
+): ReturnType<typeof b.whereClause> {
+	currentHandle()?.admitArguments?.('clause.comprehension.if', arguments, 1);
 	refuseOtherPath('clause.comprehension.if', input);
 	return clause_comprehension_if$417(input);
-};
-const clause_comprehension_into = (
+}
+
+function clause_comprehension_into(
 	input: ArmInput<PathInput<CsharpMap, 'clause.comprehension.into'>, clause_comprehension_into$Slots>
-): ReturnType<typeof b.queryContinuation> => {
+): ReturnType<typeof b.queryContinuation> {
+	currentHandle()?.admitArguments?.('clause.comprehension.into', arguments, 1);
 	refuseOtherPath('clause.comprehension.into', input);
 	return clause_comprehension_into$545(input);
-};
-const clause_comprehension_join = (
+}
+
+function clause_comprehension_join(
 	input: ArmInput<PathInput<CsharpMap, 'clause.comprehension.join'>, clause_comprehension_join$Slots>
-): ReturnType<typeof b.joinClause> => {
+): ReturnType<typeof b.joinClause> {
+	currentHandle()?.admitArguments?.('clause.comprehension.join', arguments, 1);
 	refuseOtherPath('clause.comprehension.join', input);
 	return clause_comprehension_join$411(input);
-};
-const clause_comprehension_let = (
+}
+
+function clause_comprehension_let(
 	input: ArmInput<PathInput<CsharpMap, 'clause.comprehension.let'>, clause_comprehension_let$Slots>
-): ReturnType<typeof b.letClause> => {
+): ReturnType<typeof b.letClause> {
+	currentHandle()?.admitArguments?.('clause.comprehension.let', arguments, 1);
 	refuseOtherPath('clause.comprehension.let', input);
 	return clause_comprehension_let$415(input);
-};
-const clause_comprehension_sort = (
+}
+
+function clause_comprehension_sort(
 	input: ArmInput<PathInput<CsharpMap, 'clause.comprehension.sort'>, clause_comprehension_sort$Slots>
-): ReturnType<typeof b.orderByClause> => {
+): ReturnType<typeof b.orderByClause> {
+	currentHandle()?.admitArguments?.('clause.comprehension.sort', arguments, 1);
 	refuseOtherPath('clause.comprehension.sort', input);
 	return clause_comprehension_sort$416(input);
-};
-const clause_import_wildcard = (
+}
+
+function clause_import_wildcard(
 	input: ArmInput<PathInput<CsharpMap, 'clause.import.wildcard'>, clause_import_wildcard$Slots>
-): ReturnType<typeof b.usingDirectiveNamespace> => {
+): ReturnType<typeof b.usingDirectiveNamespace> {
+	currentHandle()?.admitArguments?.('clause.import.wildcard', arguments, 1);
 	refuseOtherPath('clause.import.wildcard', input);
 	return clause_import_wildcard$548(input);
-};
-const comment_block = (input: PathInput<CsharpMap, 'comment.block'>): ReturnType<typeof b.commentArm2> => {
+}
+
+function comment_block(input: PathInput<CsharpMap, 'comment.block'>): ReturnType<typeof b.commentArm2> {
+	currentHandle()?.admitArguments?.('comment.block', arguments, 1);
 	refuseOtherPath('comment.block', input);
 	return comment_block$168(input);
-};
-const comment_block_doc = (input: PathInput<CsharpMap, 'comment.block.doc'>): ReturnType<typeof b.commentArm2> => {
+}
+
+function comment_block_doc(input: PathInput<CsharpMap, 'comment.block.doc'>): ReturnType<typeof b.commentArm2> {
+	currentHandle()?.admitArguments?.('comment.block.doc', arguments, 1);
 	refuseOtherPath('comment.block.doc', input);
 	return comment_block_doc$168(input);
-};
-const comment_line = (input: PathInput<CsharpMap, 'comment.line'>): ReturnType<typeof b.commentArm1> => {
+}
+
+function comment_line(input: PathInput<CsharpMap, 'comment.line'>): ReturnType<typeof b.commentArm1> {
+	currentHandle()?.admitArguments?.('comment.line', arguments, 1);
 	refuseOtherPath('comment.line', input);
 	return comment_line$167(input);
-};
-const comment_line_doc = (input: PathInput<CsharpMap, 'comment.line.doc'>): ReturnType<typeof b.commentArm1> => {
+}
+
+function comment_line_doc(input: PathInput<CsharpMap, 'comment.line.doc'>): ReturnType<typeof b.commentArm1> {
+	currentHandle()?.admitArguments?.('comment.line.doc', arguments, 1);
 	refuseOtherPath('comment.line.doc', input);
 	return comment_line_doc$167(input);
-};
-const declaration_constant = (
+}
+
+function declaration_constant(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.constant'>, declaration_constant$Slots>
-): ReturnType<typeof b.fieldDeclaration> => {
+): ReturnType<typeof b.fieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.constant', arguments, 1);
 	refuseOtherPath('declaration.constant', input);
 	return declaration_constant$296(input);
-};
-const declaration_constant_private = (
+}
+
+function declaration_constant_private(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.constant.private'>, declaration_constant_private$Slots>
-): ReturnType<typeof b.fieldDeclaration> => {
+): ReturnType<typeof b.fieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.constant.private', arguments, 1);
 	refuseOtherPath('declaration.constant.private', input);
 	return declaration_constant_private$296(input);
-};
-const declaration_constant_private_protected = (
+}
+
+function declaration_constant_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.constant.private.protected'>,
 		declaration_constant_private_protected$Slots
 	>
-): ReturnType<typeof b.fieldDeclaration> => {
+): ReturnType<typeof b.fieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.constant.private.protected', arguments, 1);
 	refuseOtherPath('declaration.constant.private.protected', input);
 	return declaration_constant_private_protected$296(input);
-};
-const declaration_constant_protected = (
+}
+
+function declaration_constant_protected(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.constant.protected'>, declaration_constant_protected$Slots>
-): ReturnType<typeof b.fieldDeclaration> => {
+): ReturnType<typeof b.fieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.constant.protected', arguments, 1);
 	refuseOtherPath('declaration.constant.protected', input);
 	return declaration_constant_protected$296(input);
-};
-const declaration_constant_protected_internal = (
+}
+
+function declaration_constant_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.constant.protected.internal'>,
 		declaration_constant_protected_internal$Slots
 	>
-): ReturnType<typeof b.fieldDeclaration> => {
+): ReturnType<typeof b.fieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.constant.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.constant.protected.internal', input);
 	return declaration_constant_protected_internal$296(input);
-};
-const declaration_constant_public = (
+}
+
+function declaration_constant_public(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.constant.public'>, declaration_constant_public$Slots>
-): ReturnType<typeof b.fieldDeclaration> => {
+): ReturnType<typeof b.fieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.constant.public', arguments, 1);
 	refuseOtherPath('declaration.constant.public', input);
 	return declaration_constant_public$296(input);
-};
-const declaration_constant_public_internal = (
+}
+
+function declaration_constant_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.constant.public.internal'>,
 		declaration_constant_public_internal$Slots
 	>
-): ReturnType<typeof b.fieldDeclaration> => {
+): ReturnType<typeof b.fieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.constant.public.internal', arguments, 1);
 	refuseOtherPath('declaration.constant.public.internal', input);
 	return declaration_constant_public_internal$296(input);
-};
-const declaration_function = (
+}
+
+function declaration_function(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.function'>, declaration_function$Slots>
-): ReturnType<typeof b.localFunctionStatement> => {
+): ReturnType<typeof b.localFunctionStatement> {
+	currentHandle()?.admitArguments?.('declaration.function', arguments, 1);
 	refuseOtherPath('declaration.function', input);
 	return declaration_function$379(input);
-};
-const declaration_function_signature = (
+}
+
+function declaration_function_signature(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.function.signature'>, declaration_function_signature$Slots>
-): ReturnType<typeof b.localFunctionStatement> => {
+): ReturnType<typeof b.localFunctionStatement> {
+	currentHandle()?.admitArguments?.('declaration.function.signature', arguments, 1);
 	refuseOtherPath('declaration.function.signature', input);
 	return declaration_function_signature$379(input);
-};
-const declaration_function_signature_extern = (
+}
+
+function declaration_function_signature_extern(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.function.signature.extern'>,
 		declaration_function_signature_extern$Slots
 	>
-): ReturnType<typeof b.localFunctionStatement> => {
+): ReturnType<typeof b.localFunctionStatement> {
+	currentHandle()?.admitArguments?.('declaration.function.signature.extern', arguments, 1);
 	refuseOtherPath('declaration.function.signature.extern', input);
 	return declaration_function_signature_extern$379(input);
-};
-const declaration_import_package = (
+}
+
+function declaration_import_package(
 	input: PathInput<CsharpMap, 'declaration.import.package'>
-): ReturnType<typeof b.externAliasDirective> => {
+): ReturnType<typeof b.externAliasDirective> {
+	currentHandle()?.admitArguments?.('declaration.import.package', arguments, 1);
 	refuseOtherPath('declaration.import.package', input);
 	return declaration_import_package$259(input);
-};
-const declaration_import_specifier = (
+}
+
+function declaration_import_specifier(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.import.specifier'>, declaration_import_specifier$Slots>
-): ReturnType<typeof b.usingDirectiveAlias> => {
+): ReturnType<typeof b.usingDirectiveAlias> {
+	currentHandle()?.admitArguments?.('declaration.import.specifier', arguments, 1);
 	refuseOtherPath('declaration.import.specifier', input);
 	return declaration_import_specifier$547(input);
-};
-const declaration_member_accessor_adder = (
+}
+
+function declaration_member_accessor_adder(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.accessor.adder'>, declaration_member_accessor_adder$Slots>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.adder', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.adder', input);
 	return declaration_member_accessor_adder$304(input);
-};
-const declaration_member_accessor_adder_private = (
+}
+
+function declaration_member_accessor_adder_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.private'>,
 		declaration_member_accessor_adder_private$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.adder.private', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.adder.private', input);
 	return declaration_member_accessor_adder_private$304(input);
-};
-const declaration_member_accessor_adder_private_protected = (
+}
+
+function declaration_member_accessor_adder_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.private.protected'>,
 		declaration_member_accessor_adder_private_protected$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.adder.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.adder.private.protected', input);
 	return declaration_member_accessor_adder_private_protected$304(input);
-};
-const declaration_member_accessor_adder_protected = (
+}
+
+function declaration_member_accessor_adder_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.protected'>,
 		declaration_member_accessor_adder_protected$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.adder.protected', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.adder.protected', input);
 	return declaration_member_accessor_adder_protected$304(input);
-};
-const declaration_member_accessor_adder_protected_internal = (
+}
+
+function declaration_member_accessor_adder_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.protected.internal'>,
 		declaration_member_accessor_adder_protected_internal$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.adder.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.adder.protected.internal', input);
 	return declaration_member_accessor_adder_protected_internal$304(input);
-};
-const declaration_member_accessor_adder_public_internal = (
+}
+
+function declaration_member_accessor_adder_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.public.internal'>,
 		declaration_member_accessor_adder_public_internal$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.adder.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.adder.public.internal', input);
 	return declaration_member_accessor_adder_public_internal$304(input);
-};
-const declaration_member_accessor_adder_signature = (
+}
+
+function declaration_member_accessor_adder_signature(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.signature'>,
 		declaration_member_accessor_adder_signature$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.adder.signature', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.adder.signature', input);
 	return declaration_member_accessor_adder_signature$304(input);
-};
-const declaration_member_accessor_adder_signature_private = (
+}
+
+function declaration_member_accessor_adder_signature_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.signature.private'>,
 		declaration_member_accessor_adder_signature_private$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.adder.signature.private', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.adder.signature.private', input);
 	return declaration_member_accessor_adder_signature_private$304(input);
-};
-const declaration_member_accessor_adder_signature_private_protected = (
+}
+
+function declaration_member_accessor_adder_signature_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.signature.private.protected'>,
 		declaration_member_accessor_adder_signature_private_protected$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.adder.signature.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.adder.signature.private.protected', input);
 	return declaration_member_accessor_adder_signature_private_protected$304(input);
-};
-const declaration_member_accessor_adder_signature_protected = (
+}
+
+function declaration_member_accessor_adder_signature_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.signature.protected'>,
 		declaration_member_accessor_adder_signature_protected$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.adder.signature.protected', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.adder.signature.protected', input);
 	return declaration_member_accessor_adder_signature_protected$304(input);
-};
-const declaration_member_accessor_adder_signature_protected_internal = (
+}
+
+function declaration_member_accessor_adder_signature_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.signature.protected.internal'>,
 		declaration_member_accessor_adder_signature_protected_internal$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.adder.signature.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.adder.signature.protected.internal', input);
 	return declaration_member_accessor_adder_signature_protected_internal$304(input);
-};
-const declaration_member_accessor_adder_signature_public_internal = (
+}
+
+function declaration_member_accessor_adder_signature_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.signature.public.internal'>,
 		declaration_member_accessor_adder_signature_public_internal$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.adder.signature.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.adder.signature.public.internal', input);
 	return declaration_member_accessor_adder_signature_public_internal$304(input);
-};
-const declaration_member_accessor_getter = (
+}
+
+function declaration_member_accessor_getter(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.accessor.getter'>, declaration_member_accessor_getter$Slots>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.getter', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.getter', input);
 	return declaration_member_accessor_getter$304(input);
-};
-const declaration_member_accessor_getter_private = (
+}
+
+function declaration_member_accessor_getter_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.private'>,
 		declaration_member_accessor_getter_private$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.getter.private', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.getter.private', input);
 	return declaration_member_accessor_getter_private$304(input);
-};
-const declaration_member_accessor_getter_private_protected = (
+}
+
+function declaration_member_accessor_getter_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.private.protected'>,
 		declaration_member_accessor_getter_private_protected$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.getter.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.getter.private.protected', input);
 	return declaration_member_accessor_getter_private_protected$304(input);
-};
-const declaration_member_accessor_getter_protected = (
+}
+
+function declaration_member_accessor_getter_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.protected'>,
 		declaration_member_accessor_getter_protected$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.getter.protected', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.getter.protected', input);
 	return declaration_member_accessor_getter_protected$304(input);
-};
-const declaration_member_accessor_getter_protected_internal = (
+}
+
+function declaration_member_accessor_getter_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.protected.internal'>,
 		declaration_member_accessor_getter_protected_internal$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.getter.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.getter.protected.internal', input);
 	return declaration_member_accessor_getter_protected_internal$304(input);
-};
-const declaration_member_accessor_getter_public_internal = (
+}
+
+function declaration_member_accessor_getter_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.public.internal'>,
 		declaration_member_accessor_getter_public_internal$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.getter.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.getter.public.internal', input);
 	return declaration_member_accessor_getter_public_internal$304(input);
-};
-const declaration_member_accessor_getter_signature = (
+}
+
+function declaration_member_accessor_getter_signature(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.signature'>,
 		declaration_member_accessor_getter_signature$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.getter.signature', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.getter.signature', input);
 	return declaration_member_accessor_getter_signature$304(input);
-};
-const declaration_member_accessor_getter_signature_private = (
+}
+
+function declaration_member_accessor_getter_signature_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.signature.private'>,
 		declaration_member_accessor_getter_signature_private$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.getter.signature.private', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.getter.signature.private', input);
 	return declaration_member_accessor_getter_signature_private$304(input);
-};
-const declaration_member_accessor_getter_signature_private_protected = (
+}
+
+function declaration_member_accessor_getter_signature_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.signature.private.protected'>,
 		declaration_member_accessor_getter_signature_private_protected$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.getter.signature.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.getter.signature.private.protected', input);
 	return declaration_member_accessor_getter_signature_private_protected$304(input);
-};
-const declaration_member_accessor_getter_signature_protected = (
+}
+
+function declaration_member_accessor_getter_signature_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.signature.protected'>,
 		declaration_member_accessor_getter_signature_protected$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.getter.signature.protected', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.getter.signature.protected', input);
 	return declaration_member_accessor_getter_signature_protected$304(input);
-};
-const declaration_member_accessor_getter_signature_protected_internal = (
+}
+
+function declaration_member_accessor_getter_signature_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.signature.protected.internal'>,
 		declaration_member_accessor_getter_signature_protected_internal$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.getter.signature.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.getter.signature.protected.internal', input);
 	return declaration_member_accessor_getter_signature_protected_internal$304(input);
-};
-const declaration_member_accessor_getter_signature_public_internal = (
+}
+
+function declaration_member_accessor_getter_signature_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.signature.public.internal'>,
 		declaration_member_accessor_getter_signature_public_internal$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.getter.signature.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.getter.signature.public.internal', input);
 	return declaration_member_accessor_getter_signature_public_internal$304(input);
-};
-const declaration_member_accessor_remover = (
+}
+
+function declaration_member_accessor_remover(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover'>,
 		declaration_member_accessor_remover$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.remover', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.remover', input);
 	return declaration_member_accessor_remover$304(input);
-};
-const declaration_member_accessor_remover_private = (
+}
+
+function declaration_member_accessor_remover_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.private'>,
 		declaration_member_accessor_remover_private$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.remover.private', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.remover.private', input);
 	return declaration_member_accessor_remover_private$304(input);
-};
-const declaration_member_accessor_remover_private_protected = (
+}
+
+function declaration_member_accessor_remover_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.private.protected'>,
 		declaration_member_accessor_remover_private_protected$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.remover.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.remover.private.protected', input);
 	return declaration_member_accessor_remover_private_protected$304(input);
-};
-const declaration_member_accessor_remover_protected = (
+}
+
+function declaration_member_accessor_remover_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.protected'>,
 		declaration_member_accessor_remover_protected$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.remover.protected', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.remover.protected', input);
 	return declaration_member_accessor_remover_protected$304(input);
-};
-const declaration_member_accessor_remover_protected_internal = (
+}
+
+function declaration_member_accessor_remover_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.protected.internal'>,
 		declaration_member_accessor_remover_protected_internal$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.remover.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.remover.protected.internal', input);
 	return declaration_member_accessor_remover_protected_internal$304(input);
-};
-const declaration_member_accessor_remover_public_internal = (
+}
+
+function declaration_member_accessor_remover_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.public.internal'>,
 		declaration_member_accessor_remover_public_internal$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.remover.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.remover.public.internal', input);
 	return declaration_member_accessor_remover_public_internal$304(input);
-};
-const declaration_member_accessor_remover_signature = (
+}
+
+function declaration_member_accessor_remover_signature(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.signature'>,
 		declaration_member_accessor_remover_signature$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.remover.signature', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.remover.signature', input);
 	return declaration_member_accessor_remover_signature$304(input);
-};
-const declaration_member_accessor_remover_signature_private = (
+}
+
+function declaration_member_accessor_remover_signature_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.signature.private'>,
 		declaration_member_accessor_remover_signature_private$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.remover.signature.private', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.remover.signature.private', input);
 	return declaration_member_accessor_remover_signature_private$304(input);
-};
-const declaration_member_accessor_remover_signature_private_protected = (
+}
+
+function declaration_member_accessor_remover_signature_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.signature.private.protected'>,
 		declaration_member_accessor_remover_signature_private_protected$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.remover.signature.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.remover.signature.private.protected', input);
 	return declaration_member_accessor_remover_signature_private_protected$304(input);
-};
-const declaration_member_accessor_remover_signature_protected = (
+}
+
+function declaration_member_accessor_remover_signature_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.signature.protected'>,
 		declaration_member_accessor_remover_signature_protected$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.remover.signature.protected', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.remover.signature.protected', input);
 	return declaration_member_accessor_remover_signature_protected$304(input);
-};
-const declaration_member_accessor_remover_signature_protected_internal = (
+}
+
+function declaration_member_accessor_remover_signature_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.signature.protected.internal'>,
 		declaration_member_accessor_remover_signature_protected_internal$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.remover.signature.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.remover.signature.protected.internal', input);
 	return declaration_member_accessor_remover_signature_protected_internal$304(input);
-};
-const declaration_member_accessor_remover_signature_public_internal = (
+}
+
+function declaration_member_accessor_remover_signature_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.signature.public.internal'>,
 		declaration_member_accessor_remover_signature_public_internal$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.remover.signature.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.remover.signature.public.internal', input);
 	return declaration_member_accessor_remover_signature_public_internal$304(input);
-};
-const declaration_member_accessor_setter = (
+}
+
+function declaration_member_accessor_setter(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.accessor.setter'>, declaration_member_accessor_setter$Slots>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.setter', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.setter', input);
 	return declaration_member_accessor_setter$304(input);
-};
-const declaration_member_accessor_setter_init = (
+}
+
+function declaration_member_accessor_setter_init(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init'>,
 		declaration_member_accessor_setter_init$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.init', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.setter.init', input);
 	return declaration_member_accessor_setter_init$304(input);
-};
-const declaration_member_accessor_setter_init_private = (
+}
+
+function declaration_member_accessor_setter_init_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.private'>,
 		declaration_member_accessor_setter_init_private$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.init.private', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.setter.init.private', input);
 	return declaration_member_accessor_setter_init_private$304(input);
-};
-const declaration_member_accessor_setter_init_private_protected = (
+}
+
+function declaration_member_accessor_setter_init_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.private.protected'>,
 		declaration_member_accessor_setter_init_private_protected$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.init.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.setter.init.private.protected', input);
 	return declaration_member_accessor_setter_init_private_protected$304(input);
-};
-const declaration_member_accessor_setter_init_protected = (
+}
+
+function declaration_member_accessor_setter_init_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.protected'>,
 		declaration_member_accessor_setter_init_protected$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.init.protected', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.setter.init.protected', input);
 	return declaration_member_accessor_setter_init_protected$304(input);
-};
-const declaration_member_accessor_setter_init_protected_internal = (
+}
+
+function declaration_member_accessor_setter_init_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.protected.internal'>,
 		declaration_member_accessor_setter_init_protected_internal$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.init.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.setter.init.protected.internal', input);
 	return declaration_member_accessor_setter_init_protected_internal$304(input);
-};
-const declaration_member_accessor_setter_init_public_internal = (
+}
+
+function declaration_member_accessor_setter_init_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.public.internal'>,
 		declaration_member_accessor_setter_init_public_internal$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.init.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.setter.init.public.internal', input);
 	return declaration_member_accessor_setter_init_public_internal$304(input);
-};
-const declaration_member_accessor_setter_init_signature = (
+}
+
+function declaration_member_accessor_setter_init_signature(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.signature'>,
 		declaration_member_accessor_setter_init_signature$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.init.signature', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.setter.init.signature', input);
 	return declaration_member_accessor_setter_init_signature$304(input);
-};
-const declaration_member_accessor_setter_init_signature_private = (
+}
+
+function declaration_member_accessor_setter_init_signature_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.signature.private'>,
 		declaration_member_accessor_setter_init_signature_private$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.init.signature.private', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.setter.init.signature.private', input);
 	return declaration_member_accessor_setter_init_signature_private$304(input);
-};
-const declaration_member_accessor_setter_init_signature_private_protected = (
+}
+
+function declaration_member_accessor_setter_init_signature_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.signature.private.protected'>,
 		declaration_member_accessor_setter_init_signature_private_protected$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.(
+		'declaration.member.accessor.setter.init.signature.private.protected',
+		arguments,
+		1
+	);
 	refuseOtherPath('declaration.member.accessor.setter.init.signature.private.protected', input);
 	return declaration_member_accessor_setter_init_signature_private_protected$304(input);
-};
-const declaration_member_accessor_setter_init_signature_protected = (
+}
+
+function declaration_member_accessor_setter_init_signature_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.signature.protected'>,
 		declaration_member_accessor_setter_init_signature_protected$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.init.signature.protected', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.setter.init.signature.protected', input);
 	return declaration_member_accessor_setter_init_signature_protected$304(input);
-};
-const declaration_member_accessor_setter_init_signature_protected_internal = (
+}
+
+function declaration_member_accessor_setter_init_signature_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.signature.protected.internal'>,
 		declaration_member_accessor_setter_init_signature_protected_internal$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.(
+		'declaration.member.accessor.setter.init.signature.protected.internal',
+		arguments,
+		1
+	);
 	refuseOtherPath('declaration.member.accessor.setter.init.signature.protected.internal', input);
 	return declaration_member_accessor_setter_init_signature_protected_internal$304(input);
-};
-const declaration_member_accessor_setter_init_signature_public_internal = (
+}
+
+function declaration_member_accessor_setter_init_signature_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.signature.public.internal'>,
 		declaration_member_accessor_setter_init_signature_public_internal$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.init.signature.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.setter.init.signature.public.internal', input);
 	return declaration_member_accessor_setter_init_signature_public_internal$304(input);
-};
-const declaration_member_accessor_setter_private = (
+}
+
+function declaration_member_accessor_setter_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.private'>,
 		declaration_member_accessor_setter_private$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.private', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.setter.private', input);
 	return declaration_member_accessor_setter_private$304(input);
-};
-const declaration_member_accessor_setter_private_protected = (
+}
+
+function declaration_member_accessor_setter_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.private.protected'>,
 		declaration_member_accessor_setter_private_protected$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.setter.private.protected', input);
 	return declaration_member_accessor_setter_private_protected$304(input);
-};
-const declaration_member_accessor_setter_protected = (
+}
+
+function declaration_member_accessor_setter_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.protected'>,
 		declaration_member_accessor_setter_protected$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.protected', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.setter.protected', input);
 	return declaration_member_accessor_setter_protected$304(input);
-};
-const declaration_member_accessor_setter_protected_internal = (
+}
+
+function declaration_member_accessor_setter_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.protected.internal'>,
 		declaration_member_accessor_setter_protected_internal$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.setter.protected.internal', input);
 	return declaration_member_accessor_setter_protected_internal$304(input);
-};
-const declaration_member_accessor_setter_public_internal = (
+}
+
+function declaration_member_accessor_setter_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.public.internal'>,
 		declaration_member_accessor_setter_public_internal$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.setter.public.internal', input);
 	return declaration_member_accessor_setter_public_internal$304(input);
-};
-const declaration_member_accessor_setter_signature = (
+}
+
+function declaration_member_accessor_setter_signature(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.signature'>,
 		declaration_member_accessor_setter_signature$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.signature', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.setter.signature', input);
 	return declaration_member_accessor_setter_signature$304(input);
-};
-const declaration_member_accessor_setter_signature_private = (
+}
+
+function declaration_member_accessor_setter_signature_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.signature.private'>,
 		declaration_member_accessor_setter_signature_private$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.signature.private', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.setter.signature.private', input);
 	return declaration_member_accessor_setter_signature_private$304(input);
-};
-const declaration_member_accessor_setter_signature_private_protected = (
+}
+
+function declaration_member_accessor_setter_signature_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.signature.private.protected'>,
 		declaration_member_accessor_setter_signature_private_protected$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.signature.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.setter.signature.private.protected', input);
 	return declaration_member_accessor_setter_signature_private_protected$304(input);
-};
-const declaration_member_accessor_setter_signature_protected = (
+}
+
+function declaration_member_accessor_setter_signature_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.signature.protected'>,
 		declaration_member_accessor_setter_signature_protected$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.signature.protected', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.setter.signature.protected', input);
 	return declaration_member_accessor_setter_signature_protected$304(input);
-};
-const declaration_member_accessor_setter_signature_protected_internal = (
+}
+
+function declaration_member_accessor_setter_signature_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.signature.protected.internal'>,
 		declaration_member_accessor_setter_signature_protected_internal$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.signature.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.setter.signature.protected.internal', input);
 	return declaration_member_accessor_setter_signature_protected_internal$304(input);
-};
-const declaration_member_accessor_setter_signature_public_internal = (
+}
+
+function declaration_member_accessor_setter_signature_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.signature.public.internal'>,
 		declaration_member_accessor_setter_signature_public_internal$Slots
 	>
-): ReturnType<typeof b.accessorDeclaration> => {
+): ReturnType<typeof b.accessorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.setter.signature.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.setter.signature.public.internal', input);
 	return declaration_member_accessor_setter_signature_public_internal$304(input);
-};
-const declaration_member_constructor = (
+}
+
+function declaration_member_constructor(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.constructor'>, declaration_member_constructor$Slots>
-): ReturnType<typeof b.constructorDeclaration> => {
+): ReturnType<typeof b.constructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.constructor', arguments, 1);
 	refuseOtherPath('declaration.member.constructor', input);
 	return declaration_member_constructor$297(input);
-};
-const declaration_member_constructor_private = (
+}
+
+function declaration_member_constructor_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.private'>,
 		declaration_member_constructor_private$Slots
 	>
-): ReturnType<typeof b.constructorDeclaration> => {
+): ReturnType<typeof b.constructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.constructor.private', arguments, 1);
 	refuseOtherPath('declaration.member.constructor.private', input);
 	return declaration_member_constructor_private$297(input);
-};
-const declaration_member_constructor_private_protected = (
+}
+
+function declaration_member_constructor_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.private.protected'>,
 		declaration_member_constructor_private_protected$Slots
 	>
-): ReturnType<typeof b.constructorDeclaration> => {
+): ReturnType<typeof b.constructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.constructor.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.constructor.private.protected', input);
 	return declaration_member_constructor_private_protected$297(input);
-};
-const declaration_member_constructor_protected = (
+}
+
+function declaration_member_constructor_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.protected'>,
 		declaration_member_constructor_protected$Slots
 	>
-): ReturnType<typeof b.constructorDeclaration> => {
+): ReturnType<typeof b.constructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.constructor.protected', arguments, 1);
 	refuseOtherPath('declaration.member.constructor.protected', input);
 	return declaration_member_constructor_protected$297(input);
-};
-const declaration_member_constructor_protected_internal = (
+}
+
+function declaration_member_constructor_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.protected.internal'>,
 		declaration_member_constructor_protected_internal$Slots
 	>
-): ReturnType<typeof b.constructorDeclaration> => {
+): ReturnType<typeof b.constructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.constructor.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.constructor.protected.internal', input);
 	return declaration_member_constructor_protected_internal$297(input);
-};
-const declaration_member_constructor_public = (
+}
+
+function declaration_member_constructor_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.public'>,
 		declaration_member_constructor_public$Slots
 	>
-): ReturnType<typeof b.constructorDeclaration> => {
+): ReturnType<typeof b.constructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.constructor.public', arguments, 1);
 	refuseOtherPath('declaration.member.constructor.public', input);
 	return declaration_member_constructor_public$297(input);
-};
-const declaration_member_constructor_public_internal = (
+}
+
+function declaration_member_constructor_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.public.internal'>,
 		declaration_member_constructor_public_internal$Slots
 	>
-): ReturnType<typeof b.constructorDeclaration> => {
+): ReturnType<typeof b.constructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.constructor.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.constructor.public.internal', input);
 	return declaration_member_constructor_public_internal$297(input);
-};
-const declaration_member_constructor_signature = (
+}
+
+function declaration_member_constructor_signature(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature'>,
 		declaration_member_constructor_signature$Slots
 	>
-): ReturnType<typeof b.constructorDeclaration> => {
+): ReturnType<typeof b.constructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.constructor.signature', arguments, 1);
 	refuseOtherPath('declaration.member.constructor.signature', input);
 	return declaration_member_constructor_signature$297(input);
-};
-const declaration_member_constructor_signature_extern = (
+}
+
+function declaration_member_constructor_signature_extern(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.extern'>,
 		declaration_member_constructor_signature_extern$Slots
 	>
-): ReturnType<typeof b.constructorDeclaration> => {
+): ReturnType<typeof b.constructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.constructor.signature.extern', arguments, 1);
 	refuseOtherPath('declaration.member.constructor.signature.extern', input);
 	return declaration_member_constructor_signature_extern$297(input);
-};
-const declaration_member_constructor_signature_extern_private = (
+}
+
+function declaration_member_constructor_signature_extern_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.extern.private'>,
 		declaration_member_constructor_signature_extern_private$Slots
 	>
-): ReturnType<typeof b.constructorDeclaration> => {
+): ReturnType<typeof b.constructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.constructor.signature.extern.private', arguments, 1);
 	refuseOtherPath('declaration.member.constructor.signature.extern.private', input);
 	return declaration_member_constructor_signature_extern_private$297(input);
-};
-const declaration_member_constructor_signature_extern_private_protected = (
+}
+
+function declaration_member_constructor_signature_extern_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.extern.private.protected'>,
 		declaration_member_constructor_signature_extern_private_protected$Slots
 	>
-): ReturnType<typeof b.constructorDeclaration> => {
+): ReturnType<typeof b.constructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.constructor.signature.extern.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.constructor.signature.extern.private.protected', input);
 	return declaration_member_constructor_signature_extern_private_protected$297(input);
-};
-const declaration_member_constructor_signature_extern_protected = (
+}
+
+function declaration_member_constructor_signature_extern_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.extern.protected'>,
 		declaration_member_constructor_signature_extern_protected$Slots
 	>
-): ReturnType<typeof b.constructorDeclaration> => {
+): ReturnType<typeof b.constructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.constructor.signature.extern.protected', arguments, 1);
 	refuseOtherPath('declaration.member.constructor.signature.extern.protected', input);
 	return declaration_member_constructor_signature_extern_protected$297(input);
-};
-const declaration_member_constructor_signature_extern_protected_internal = (
+}
+
+function declaration_member_constructor_signature_extern_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.extern.protected.internal'>,
 		declaration_member_constructor_signature_extern_protected_internal$Slots
 	>
-): ReturnType<typeof b.constructorDeclaration> => {
+): ReturnType<typeof b.constructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.constructor.signature.extern.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.constructor.signature.extern.protected.internal', input);
 	return declaration_member_constructor_signature_extern_protected_internal$297(input);
-};
-const declaration_member_constructor_signature_extern_public = (
+}
+
+function declaration_member_constructor_signature_extern_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.extern.public'>,
 		declaration_member_constructor_signature_extern_public$Slots
 	>
-): ReturnType<typeof b.constructorDeclaration> => {
+): ReturnType<typeof b.constructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.constructor.signature.extern.public', arguments, 1);
 	refuseOtherPath('declaration.member.constructor.signature.extern.public', input);
 	return declaration_member_constructor_signature_extern_public$297(input);
-};
-const declaration_member_constructor_signature_extern_public_internal = (
+}
+
+function declaration_member_constructor_signature_extern_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.extern.public.internal'>,
 		declaration_member_constructor_signature_extern_public_internal$Slots
 	>
-): ReturnType<typeof b.constructorDeclaration> => {
+): ReturnType<typeof b.constructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.constructor.signature.extern.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.constructor.signature.extern.public.internal', input);
 	return declaration_member_constructor_signature_extern_public_internal$297(input);
-};
-const declaration_member_constructor_signature_private = (
+}
+
+function declaration_member_constructor_signature_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.private'>,
 		declaration_member_constructor_signature_private$Slots
 	>
-): ReturnType<typeof b.constructorDeclaration> => {
+): ReturnType<typeof b.constructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.constructor.signature.private', arguments, 1);
 	refuseOtherPath('declaration.member.constructor.signature.private', input);
 	return declaration_member_constructor_signature_private$297(input);
-};
-const declaration_member_constructor_signature_private_protected = (
+}
+
+function declaration_member_constructor_signature_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.private.protected'>,
 		declaration_member_constructor_signature_private_protected$Slots
 	>
-): ReturnType<typeof b.constructorDeclaration> => {
+): ReturnType<typeof b.constructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.constructor.signature.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.constructor.signature.private.protected', input);
 	return declaration_member_constructor_signature_private_protected$297(input);
-};
-const declaration_member_constructor_signature_protected = (
+}
+
+function declaration_member_constructor_signature_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.protected'>,
 		declaration_member_constructor_signature_protected$Slots
 	>
-): ReturnType<typeof b.constructorDeclaration> => {
+): ReturnType<typeof b.constructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.constructor.signature.protected', arguments, 1);
 	refuseOtherPath('declaration.member.constructor.signature.protected', input);
 	return declaration_member_constructor_signature_protected$297(input);
-};
-const declaration_member_constructor_signature_protected_internal = (
+}
+
+function declaration_member_constructor_signature_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.protected.internal'>,
 		declaration_member_constructor_signature_protected_internal$Slots
 	>
-): ReturnType<typeof b.constructorDeclaration> => {
+): ReturnType<typeof b.constructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.constructor.signature.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.constructor.signature.protected.internal', input);
 	return declaration_member_constructor_signature_protected_internal$297(input);
-};
-const declaration_member_constructor_signature_public = (
+}
+
+function declaration_member_constructor_signature_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.public'>,
 		declaration_member_constructor_signature_public$Slots
 	>
-): ReturnType<typeof b.constructorDeclaration> => {
+): ReturnType<typeof b.constructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.constructor.signature.public', arguments, 1);
 	refuseOtherPath('declaration.member.constructor.signature.public', input);
 	return declaration_member_constructor_signature_public$297(input);
-};
-const declaration_member_constructor_signature_public_internal = (
+}
+
+function declaration_member_constructor_signature_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.public.internal'>,
 		declaration_member_constructor_signature_public_internal$Slots
 	>
-): ReturnType<typeof b.constructorDeclaration> => {
+): ReturnType<typeof b.constructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.constructor.signature.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.constructor.signature.public.internal', input);
 	return declaration_member_constructor_signature_public_internal$297(input);
-};
-const declaration_member_destructor = (
+}
+
+function declaration_member_destructor(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.destructor'>, declaration_member_destructor$Slots>
-): ReturnType<typeof b.destructorDeclaration> => {
+): ReturnType<typeof b.destructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.destructor', arguments, 1);
 	refuseOtherPath('declaration.member.destructor', input);
 	return declaration_member_destructor$299(input);
-};
-const declaration_member_destructor_extern = (
+}
+
+function declaration_member_destructor_extern(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.destructor.extern'>,
 		declaration_member_destructor_extern$Slots
 	>
-): ReturnType<typeof b.destructorDeclaration> => {
+): ReturnType<typeof b.destructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.destructor.extern', arguments, 1);
 	refuseOtherPath('declaration.member.destructor.extern', input);
 	return declaration_member_destructor_extern$299(input);
-};
-const declaration_member_enum_member = (
+}
+
+function declaration_member_enum_member(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.enum_member'>, declaration_member_enum_member$Slots>
-): ReturnType<typeof b.enumMemberDeclaration> => {
+): ReturnType<typeof b.enumMemberDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.enum_member', arguments, 1);
 	refuseOtherPath('declaration.member.enum_member', input);
 	return declaration_member_enum_member$277(input);
-};
-const declaration_member_event = (
+}
+
+function declaration_member_event(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.event'>, declaration_member_event$Slots>
-): ReturnType<typeof b.eventDeclaration> => {
+): ReturnType<typeof b.eventDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.event', arguments, 1);
 	refuseOtherPath('declaration.member.event', input);
 	return declaration_member_event$301(input);
-};
-const declaration_member_event_extern = (
+}
+
+function declaration_member_event_extern(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.event.extern'>, declaration_member_event_extern$Slots>
-): ReturnType<typeof b.eventDeclaration> => {
+): ReturnType<typeof b.eventDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.event.extern', arguments, 1);
 	refuseOtherPath('declaration.member.event.extern', input);
 	return declaration_member_event_extern$301(input);
-};
-const declaration_member_event_extern_private = (
+}
+
+function declaration_member_event_extern_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.extern.private'>,
 		declaration_member_event_extern_private$Slots
 	>
-): ReturnType<typeof b.eventDeclaration> => {
+): ReturnType<typeof b.eventDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.event.extern.private', arguments, 1);
 	refuseOtherPath('declaration.member.event.extern.private', input);
 	return declaration_member_event_extern_private$301(input);
-};
-const declaration_member_event_extern_private_protected = (
+}
+
+function declaration_member_event_extern_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.extern.private.protected'>,
 		declaration_member_event_extern_private_protected$Slots
 	>
-): ReturnType<typeof b.eventDeclaration> => {
+): ReturnType<typeof b.eventDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.event.extern.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.event.extern.private.protected', input);
 	return declaration_member_event_extern_private_protected$301(input);
-};
-const declaration_member_event_extern_protected = (
+}
+
+function declaration_member_event_extern_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.extern.protected'>,
 		declaration_member_event_extern_protected$Slots
 	>
-): ReturnType<typeof b.eventDeclaration> => {
+): ReturnType<typeof b.eventDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.event.extern.protected', arguments, 1);
 	refuseOtherPath('declaration.member.event.extern.protected', input);
 	return declaration_member_event_extern_protected$301(input);
-};
-const declaration_member_event_extern_protected_internal = (
+}
+
+function declaration_member_event_extern_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.extern.protected.internal'>,
 		declaration_member_event_extern_protected_internal$Slots
 	>
-): ReturnType<typeof b.eventDeclaration> => {
+): ReturnType<typeof b.eventDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.event.extern.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.event.extern.protected.internal', input);
 	return declaration_member_event_extern_protected_internal$301(input);
-};
-const declaration_member_event_extern_public = (
+}
+
+function declaration_member_event_extern_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.extern.public'>,
 		declaration_member_event_extern_public$Slots
 	>
-): ReturnType<typeof b.eventDeclaration> => {
+): ReturnType<typeof b.eventDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.event.extern.public', arguments, 1);
 	refuseOtherPath('declaration.member.event.extern.public', input);
 	return declaration_member_event_extern_public$301(input);
-};
-const declaration_member_event_extern_public_internal = (
+}
+
+function declaration_member_event_extern_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.extern.public.internal'>,
 		declaration_member_event_extern_public_internal$Slots
 	>
-): ReturnType<typeof b.eventDeclaration> => {
+): ReturnType<typeof b.eventDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.event.extern.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.event.extern.public.internal', input);
 	return declaration_member_event_extern_public_internal$301(input);
-};
-const declaration_member_event_private = (
+}
+
+function declaration_member_event_private(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.event.private'>, declaration_member_event_private$Slots>
-): ReturnType<typeof b.eventDeclaration> => {
+): ReturnType<typeof b.eventDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.event.private', arguments, 1);
 	refuseOtherPath('declaration.member.event.private', input);
 	return declaration_member_event_private$301(input);
-};
-const declaration_member_event_private_protected = (
+}
+
+function declaration_member_event_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.private.protected'>,
 		declaration_member_event_private_protected$Slots
 	>
-): ReturnType<typeof b.eventDeclaration> => {
+): ReturnType<typeof b.eventDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.event.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.event.private.protected', input);
 	return declaration_member_event_private_protected$301(input);
-};
-const declaration_member_event_protected = (
+}
+
+function declaration_member_event_protected(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.event.protected'>, declaration_member_event_protected$Slots>
-): ReturnType<typeof b.eventDeclaration> => {
+): ReturnType<typeof b.eventDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.event.protected', arguments, 1);
 	refuseOtherPath('declaration.member.event.protected', input);
 	return declaration_member_event_protected$301(input);
-};
-const declaration_member_event_protected_internal = (
+}
+
+function declaration_member_event_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.protected.internal'>,
 		declaration_member_event_protected_internal$Slots
 	>
-): ReturnType<typeof b.eventDeclaration> => {
+): ReturnType<typeof b.eventDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.event.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.event.protected.internal', input);
 	return declaration_member_event_protected_internal$301(input);
-};
-const declaration_member_event_public = (
+}
+
+function declaration_member_event_public(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.event.public'>, declaration_member_event_public$Slots>
-): ReturnType<typeof b.eventDeclaration> => {
+): ReturnType<typeof b.eventDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.event.public', arguments, 1);
 	refuseOtherPath('declaration.member.event.public', input);
 	return declaration_member_event_public$301(input);
-};
-const declaration_member_event_public_internal = (
+}
+
+function declaration_member_event_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.public.internal'>,
 		declaration_member_event_public_internal$Slots
 	>
-): ReturnType<typeof b.eventDeclaration> => {
+): ReturnType<typeof b.eventDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.event.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.event.public.internal', input);
 	return declaration_member_event_public_internal$301(input);
-};
-const declaration_member_event_signature_abstract = (
+}
+
+function declaration_member_event_signature_abstract(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.signature.abstract'>,
 		declaration_member_event_signature_abstract$Slots
 	>
-): ReturnType<typeof b.eventDeclaration> => {
+): ReturnType<typeof b.eventDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.event.signature.abstract', arguments, 1);
 	refuseOtherPath('declaration.member.event.signature.abstract', input);
 	return declaration_member_event_signature_abstract$301(input);
-};
-const declaration_member_event_signature_abstract_private = (
+}
+
+function declaration_member_event_signature_abstract_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.signature.abstract.private'>,
 		declaration_member_event_signature_abstract_private$Slots
 	>
-): ReturnType<typeof b.eventDeclaration> => {
+): ReturnType<typeof b.eventDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.event.signature.abstract.private', arguments, 1);
 	refuseOtherPath('declaration.member.event.signature.abstract.private', input);
 	return declaration_member_event_signature_abstract_private$301(input);
-};
-const declaration_member_event_signature_abstract_private_protected = (
+}
+
+function declaration_member_event_signature_abstract_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.signature.abstract.private.protected'>,
 		declaration_member_event_signature_abstract_private_protected$Slots
 	>
-): ReturnType<typeof b.eventDeclaration> => {
+): ReturnType<typeof b.eventDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.event.signature.abstract.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.event.signature.abstract.private.protected', input);
 	return declaration_member_event_signature_abstract_private_protected$301(input);
-};
-const declaration_member_event_signature_abstract_protected = (
+}
+
+function declaration_member_event_signature_abstract_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.signature.abstract.protected'>,
 		declaration_member_event_signature_abstract_protected$Slots
 	>
-): ReturnType<typeof b.eventDeclaration> => {
+): ReturnType<typeof b.eventDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.event.signature.abstract.protected', arguments, 1);
 	refuseOtherPath('declaration.member.event.signature.abstract.protected', input);
 	return declaration_member_event_signature_abstract_protected$301(input);
-};
-const declaration_member_event_signature_abstract_protected_internal = (
+}
+
+function declaration_member_event_signature_abstract_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.signature.abstract.protected.internal'>,
 		declaration_member_event_signature_abstract_protected_internal$Slots
 	>
-): ReturnType<typeof b.eventDeclaration> => {
+): ReturnType<typeof b.eventDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.event.signature.abstract.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.event.signature.abstract.protected.internal', input);
 	return declaration_member_event_signature_abstract_protected_internal$301(input);
-};
-const declaration_member_event_signature_abstract_public = (
+}
+
+function declaration_member_event_signature_abstract_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.signature.abstract.public'>,
 		declaration_member_event_signature_abstract_public$Slots
 	>
-): ReturnType<typeof b.eventDeclaration> => {
+): ReturnType<typeof b.eventDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.event.signature.abstract.public', arguments, 1);
 	refuseOtherPath('declaration.member.event.signature.abstract.public', input);
 	return declaration_member_event_signature_abstract_public$301(input);
-};
-const declaration_member_event_signature_abstract_public_internal = (
+}
+
+function declaration_member_event_signature_abstract_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.signature.abstract.public.internal'>,
 		declaration_member_event_signature_abstract_public_internal$Slots
 	>
-): ReturnType<typeof b.eventDeclaration> => {
+): ReturnType<typeof b.eventDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.event.signature.abstract.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.event.signature.abstract.public.internal', input);
 	return declaration_member_event_signature_abstract_public_internal$301(input);
-};
-const declaration_member_field = (
+}
+
+function declaration_member_field(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.field'>, declaration_member_field$Slots>
-): ReturnType<typeof b.fieldDeclaration> => {
+): ReturnType<typeof b.fieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.field', arguments, 1);
 	refuseOtherPath('declaration.member.field', input);
 	return declaration_member_field$296(input);
-};
-const declaration_member_field_event = (
+}
+
+function declaration_member_field_event(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.field.event'>, declaration_member_field_event$Slots>
-): ReturnType<typeof b.eventFieldDeclaration> => {
+): ReturnType<typeof b.eventFieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.field.event', arguments, 1);
 	refuseOtherPath('declaration.member.field.event', input);
 	return declaration_member_field_event$302(input);
-};
-const declaration_member_field_event_extern = (
+}
+
+function declaration_member_field_event_extern(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.extern'>,
 		declaration_member_field_event_extern$Slots
 	>
-): ReturnType<typeof b.eventFieldDeclaration> => {
+): ReturnType<typeof b.eventFieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.field.event.extern', arguments, 1);
 	refuseOtherPath('declaration.member.field.event.extern', input);
 	return declaration_member_field_event_extern$302(input);
-};
-const declaration_member_field_event_extern_private = (
+}
+
+function declaration_member_field_event_extern_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.extern.private'>,
 		declaration_member_field_event_extern_private$Slots
 	>
-): ReturnType<typeof b.eventFieldDeclaration> => {
+): ReturnType<typeof b.eventFieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.field.event.extern.private', arguments, 1);
 	refuseOtherPath('declaration.member.field.event.extern.private', input);
 	return declaration_member_field_event_extern_private$302(input);
-};
-const declaration_member_field_event_extern_private_protected = (
+}
+
+function declaration_member_field_event_extern_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.extern.private.protected'>,
 		declaration_member_field_event_extern_private_protected$Slots
 	>
-): ReturnType<typeof b.eventFieldDeclaration> => {
+): ReturnType<typeof b.eventFieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.field.event.extern.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.field.event.extern.private.protected', input);
 	return declaration_member_field_event_extern_private_protected$302(input);
-};
-const declaration_member_field_event_extern_protected = (
+}
+
+function declaration_member_field_event_extern_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.extern.protected'>,
 		declaration_member_field_event_extern_protected$Slots
 	>
-): ReturnType<typeof b.eventFieldDeclaration> => {
+): ReturnType<typeof b.eventFieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.field.event.extern.protected', arguments, 1);
 	refuseOtherPath('declaration.member.field.event.extern.protected', input);
 	return declaration_member_field_event_extern_protected$302(input);
-};
-const declaration_member_field_event_extern_protected_internal = (
+}
+
+function declaration_member_field_event_extern_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.extern.protected.internal'>,
 		declaration_member_field_event_extern_protected_internal$Slots
 	>
-): ReturnType<typeof b.eventFieldDeclaration> => {
+): ReturnType<typeof b.eventFieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.field.event.extern.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.field.event.extern.protected.internal', input);
 	return declaration_member_field_event_extern_protected_internal$302(input);
-};
-const declaration_member_field_event_extern_public = (
+}
+
+function declaration_member_field_event_extern_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.extern.public'>,
 		declaration_member_field_event_extern_public$Slots
 	>
-): ReturnType<typeof b.eventFieldDeclaration> => {
+): ReturnType<typeof b.eventFieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.field.event.extern.public', arguments, 1);
 	refuseOtherPath('declaration.member.field.event.extern.public', input);
 	return declaration_member_field_event_extern_public$302(input);
-};
-const declaration_member_field_event_extern_public_internal = (
+}
+
+function declaration_member_field_event_extern_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.extern.public.internal'>,
 		declaration_member_field_event_extern_public_internal$Slots
 	>
-): ReturnType<typeof b.eventFieldDeclaration> => {
+): ReturnType<typeof b.eventFieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.field.event.extern.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.field.event.extern.public.internal', input);
 	return declaration_member_field_event_extern_public_internal$302(input);
-};
-const declaration_member_field_event_private = (
+}
+
+function declaration_member_field_event_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.private'>,
 		declaration_member_field_event_private$Slots
 	>
-): ReturnType<typeof b.eventFieldDeclaration> => {
+): ReturnType<typeof b.eventFieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.field.event.private', arguments, 1);
 	refuseOtherPath('declaration.member.field.event.private', input);
 	return declaration_member_field_event_private$302(input);
-};
-const declaration_member_field_event_private_protected = (
+}
+
+function declaration_member_field_event_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.private.protected'>,
 		declaration_member_field_event_private_protected$Slots
 	>
-): ReturnType<typeof b.eventFieldDeclaration> => {
+): ReturnType<typeof b.eventFieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.field.event.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.field.event.private.protected', input);
 	return declaration_member_field_event_private_protected$302(input);
-};
-const declaration_member_field_event_protected = (
+}
+
+function declaration_member_field_event_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.protected'>,
 		declaration_member_field_event_protected$Slots
 	>
-): ReturnType<typeof b.eventFieldDeclaration> => {
+): ReturnType<typeof b.eventFieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.field.event.protected', arguments, 1);
 	refuseOtherPath('declaration.member.field.event.protected', input);
 	return declaration_member_field_event_protected$302(input);
-};
-const declaration_member_field_event_protected_internal = (
+}
+
+function declaration_member_field_event_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.protected.internal'>,
 		declaration_member_field_event_protected_internal$Slots
 	>
-): ReturnType<typeof b.eventFieldDeclaration> => {
+): ReturnType<typeof b.eventFieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.field.event.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.field.event.protected.internal', input);
 	return declaration_member_field_event_protected_internal$302(input);
-};
-const declaration_member_field_event_public = (
+}
+
+function declaration_member_field_event_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.public'>,
 		declaration_member_field_event_public$Slots
 	>
-): ReturnType<typeof b.eventFieldDeclaration> => {
+): ReturnType<typeof b.eventFieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.field.event.public', arguments, 1);
 	refuseOtherPath('declaration.member.field.event.public', input);
 	return declaration_member_field_event_public$302(input);
-};
-const declaration_member_field_event_public_internal = (
+}
+
+function declaration_member_field_event_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.public.internal'>,
 		declaration_member_field_event_public_internal$Slots
 	>
-): ReturnType<typeof b.eventFieldDeclaration> => {
+): ReturnType<typeof b.eventFieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.field.event.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.field.event.public.internal', input);
 	return declaration_member_field_event_public_internal$302(input);
-};
-const declaration_member_field_private = (
+}
+
+function declaration_member_field_private(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.field.private'>, declaration_member_field_private$Slots>
-): ReturnType<typeof b.fieldDeclaration> => {
+): ReturnType<typeof b.fieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.field.private', arguments, 1);
 	refuseOtherPath('declaration.member.field.private', input);
 	return declaration_member_field_private$296(input);
-};
-const declaration_member_field_private_protected = (
+}
+
+function declaration_member_field_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.private.protected'>,
 		declaration_member_field_private_protected$Slots
 	>
-): ReturnType<typeof b.fieldDeclaration> => {
+): ReturnType<typeof b.fieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.field.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.field.private.protected', input);
 	return declaration_member_field_private_protected$296(input);
-};
-const declaration_member_field_protected = (
+}
+
+function declaration_member_field_protected(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.field.protected'>, declaration_member_field_protected$Slots>
-): ReturnType<typeof b.fieldDeclaration> => {
+): ReturnType<typeof b.fieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.field.protected', arguments, 1);
 	refuseOtherPath('declaration.member.field.protected', input);
 	return declaration_member_field_protected$296(input);
-};
-const declaration_member_field_protected_internal = (
+}
+
+function declaration_member_field_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.protected.internal'>,
 		declaration_member_field_protected_internal$Slots
 	>
-): ReturnType<typeof b.fieldDeclaration> => {
+): ReturnType<typeof b.fieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.field.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.field.protected.internal', input);
 	return declaration_member_field_protected_internal$296(input);
-};
-const declaration_member_field_public = (
+}
+
+function declaration_member_field_public(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.field.public'>, declaration_member_field_public$Slots>
-): ReturnType<typeof b.fieldDeclaration> => {
+): ReturnType<typeof b.fieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.field.public', arguments, 1);
 	refuseOtherPath('declaration.member.field.public', input);
 	return declaration_member_field_public$296(input);
-};
-const declaration_member_field_public_internal = (
+}
+
+function declaration_member_field_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.public.internal'>,
 		declaration_member_field_public_internal$Slots
 	>
-): ReturnType<typeof b.fieldDeclaration> => {
+): ReturnType<typeof b.fieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.field.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.field.public.internal', input);
 	return declaration_member_field_public_internal$296(input);
-};
-const declaration_member_index = (
+}
+
+function declaration_member_index(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.index'>, declaration_member_index$Slots>
-): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> => {
+): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.index', arguments, 1);
 	refuseOtherPath('declaration.member.index', input);
 	if (input.type !== undefined && input.body === undefined) return declaration_member_index$305(input);
 	return declaration_member_index$305$1(input);
-};
-const declaration_member_index_extern = (
+}
+
+function declaration_member_index_extern(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.index.extern'>, declaration_member_index_extern$Slots>
-): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> => {
+): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.index.extern', arguments, 1);
 	refuseOtherPath('declaration.member.index.extern', input);
 	if (input.type !== undefined && input.body === undefined) return declaration_member_index_extern$305(input);
 	return declaration_member_index_extern$305$1(input);
-};
-const declaration_member_index_extern_private = (
+}
+
+function declaration_member_index_extern_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.extern.private'>,
 		declaration_member_index_extern_private$Slots
 	>
-): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> => {
+): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.index.extern.private', arguments, 1);
 	refuseOtherPath('declaration.member.index.extern.private', input);
 	if (input.type !== undefined && input.body === undefined) return declaration_member_index_extern_private$305(input);
 	return declaration_member_index_extern_private$305$1(input);
-};
-const declaration_member_index_extern_private_protected = (
+}
+
+function declaration_member_index_extern_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.extern.private.protected'>,
 		declaration_member_index_extern_private_protected$Slots
 	>
-): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> => {
+): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.index.extern.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.index.extern.private.protected', input);
 	if (input.type !== undefined && input.body === undefined)
 		return declaration_member_index_extern_private_protected$305(input);
 	return declaration_member_index_extern_private_protected$305$1(input);
-};
-const declaration_member_index_extern_protected = (
+}
+
+function declaration_member_index_extern_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.extern.protected'>,
 		declaration_member_index_extern_protected$Slots
 	>
-): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> => {
+): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.index.extern.protected', arguments, 1);
 	refuseOtherPath('declaration.member.index.extern.protected', input);
 	if (input.type !== undefined && input.body === undefined) return declaration_member_index_extern_protected$305(input);
 	return declaration_member_index_extern_protected$305$1(input);
-};
-const declaration_member_index_extern_protected_internal = (
+}
+
+function declaration_member_index_extern_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.extern.protected.internal'>,
 		declaration_member_index_extern_protected_internal$Slots
 	>
-): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> => {
+): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.index.extern.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.index.extern.protected.internal', input);
 	if (input.type !== undefined && input.body === undefined)
 		return declaration_member_index_extern_protected_internal$305(input);
 	return declaration_member_index_extern_protected_internal$305$1(input);
-};
-const declaration_member_index_extern_public = (
+}
+
+function declaration_member_index_extern_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.extern.public'>,
 		declaration_member_index_extern_public$Slots
 	>
-): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> => {
+): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.index.extern.public', arguments, 1);
 	refuseOtherPath('declaration.member.index.extern.public', input);
 	if (input.type !== undefined && input.body === undefined) return declaration_member_index_extern_public$305(input);
 	return declaration_member_index_extern_public$305$1(input);
-};
-const declaration_member_index_extern_public_internal = (
+}
+
+function declaration_member_index_extern_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.extern.public.internal'>,
 		declaration_member_index_extern_public_internal$Slots
 	>
-): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> => {
+): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.index.extern.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.index.extern.public.internal', input);
 	if (input.type !== undefined && input.body === undefined)
 		return declaration_member_index_extern_public_internal$305(input);
 	return declaration_member_index_extern_public_internal$305$1(input);
-};
-const declaration_member_index_private = (
+}
+
+function declaration_member_index_private(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.index.private'>, declaration_member_index_private$Slots>
-): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> => {
+): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.index.private', arguments, 1);
 	refuseOtherPath('declaration.member.index.private', input);
 	if (input.type !== undefined && input.body === undefined) return declaration_member_index_private$305(input);
 	return declaration_member_index_private$305$1(input);
-};
-const declaration_member_index_private_protected = (
+}
+
+function declaration_member_index_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.private.protected'>,
 		declaration_member_index_private_protected$Slots
 	>
-): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> => {
+): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.index.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.index.private.protected', input);
 	if (input.type !== undefined && input.body === undefined)
 		return declaration_member_index_private_protected$305(input);
 	return declaration_member_index_private_protected$305$1(input);
-};
-const declaration_member_index_protected = (
+}
+
+function declaration_member_index_protected(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.index.protected'>, declaration_member_index_protected$Slots>
-): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> => {
+): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.index.protected', arguments, 1);
 	refuseOtherPath('declaration.member.index.protected', input);
 	if (input.type !== undefined && input.body === undefined) return declaration_member_index_protected$305(input);
 	return declaration_member_index_protected$305$1(input);
-};
-const declaration_member_index_protected_internal = (
+}
+
+function declaration_member_index_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.protected.internal'>,
 		declaration_member_index_protected_internal$Slots
 	>
-): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> => {
+): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.index.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.index.protected.internal', input);
 	if (input.type !== undefined && input.body === undefined)
 		return declaration_member_index_protected_internal$305(input);
 	return declaration_member_index_protected_internal$305$1(input);
-};
-const declaration_member_index_public = (
+}
+
+function declaration_member_index_public(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.index.public'>, declaration_member_index_public$Slots>
-): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> => {
+): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.index.public', arguments, 1);
 	refuseOtherPath('declaration.member.index.public', input);
 	if (input.type !== undefined && input.body === undefined) return declaration_member_index_public$305(input);
 	return declaration_member_index_public$305$1(input);
-};
-const declaration_member_index_public_internal = (
+}
+
+function declaration_member_index_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.public.internal'>,
 		declaration_member_index_public_internal$Slots
 	>
-): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> => {
+): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.index.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.index.public.internal', input);
 	if (input.type !== undefined && input.body === undefined) return declaration_member_index_public_internal$305(input);
 	return declaration_member_index_public_internal$305$1(input);
-};
-const declaration_member_index_signature_abstract = (
+}
+
+function declaration_member_index_signature_abstract(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.signature.abstract'>,
 		declaration_member_index_signature_abstract$Slots
 	>
-): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> => {
+): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.index.signature.abstract', arguments, 1);
 	refuseOtherPath('declaration.member.index.signature.abstract', input);
 	if (input.type !== undefined && input.body === undefined)
 		return declaration_member_index_signature_abstract$305(input);
 	return declaration_member_index_signature_abstract$305$1(input);
-};
-const declaration_member_index_signature_abstract_private = (
+}
+
+function declaration_member_index_signature_abstract_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.signature.abstract.private'>,
 		declaration_member_index_signature_abstract_private$Slots
 	>
-): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> => {
+): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.index.signature.abstract.private', arguments, 1);
 	refuseOtherPath('declaration.member.index.signature.abstract.private', input);
 	if (input.type !== undefined && input.body === undefined)
 		return declaration_member_index_signature_abstract_private$305(input);
 	return declaration_member_index_signature_abstract_private$305$1(input);
-};
-const declaration_member_index_signature_abstract_private_protected = (
+}
+
+function declaration_member_index_signature_abstract_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.signature.abstract.private.protected'>,
 		declaration_member_index_signature_abstract_private_protected$Slots
 	>
-): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> => {
+): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.index.signature.abstract.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.index.signature.abstract.private.protected', input);
 	if (input.type !== undefined && input.body === undefined)
 		return declaration_member_index_signature_abstract_private_protected$305(input);
 	return declaration_member_index_signature_abstract_private_protected$305$1(input);
-};
-const declaration_member_index_signature_abstract_protected = (
+}
+
+function declaration_member_index_signature_abstract_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.signature.abstract.protected'>,
 		declaration_member_index_signature_abstract_protected$Slots
 	>
-): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> => {
+): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.index.signature.abstract.protected', arguments, 1);
 	refuseOtherPath('declaration.member.index.signature.abstract.protected', input);
 	if (input.type !== undefined && input.body === undefined)
 		return declaration_member_index_signature_abstract_protected$305(input);
 	return declaration_member_index_signature_abstract_protected$305$1(input);
-};
-const declaration_member_index_signature_abstract_protected_internal = (
+}
+
+function declaration_member_index_signature_abstract_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.signature.abstract.protected.internal'>,
 		declaration_member_index_signature_abstract_protected_internal$Slots
 	>
-): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> => {
+): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.index.signature.abstract.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.index.signature.abstract.protected.internal', input);
 	if (input.type !== undefined && input.body === undefined)
 		return declaration_member_index_signature_abstract_protected_internal$305(input);
 	return declaration_member_index_signature_abstract_protected_internal$305$1(input);
-};
-const declaration_member_index_signature_abstract_public = (
+}
+
+function declaration_member_index_signature_abstract_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.signature.abstract.public'>,
 		declaration_member_index_signature_abstract_public$Slots
 	>
-): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> => {
+): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.index.signature.abstract.public', arguments, 1);
 	refuseOtherPath('declaration.member.index.signature.abstract.public', input);
 	if (input.type !== undefined && input.body === undefined)
 		return declaration_member_index_signature_abstract_public$305(input);
 	return declaration_member_index_signature_abstract_public$305$1(input);
-};
-const declaration_member_index_signature_abstract_public_internal = (
+}
+
+function declaration_member_index_signature_abstract_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.signature.abstract.public.internal'>,
 		declaration_member_index_signature_abstract_public_internal$Slots
 	>
-): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> => {
+): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.index.signature.abstract.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.index.signature.abstract.public.internal', input);
 	if (input.type !== undefined && input.body === undefined)
 		return declaration_member_index_signature_abstract_public_internal$305(input);
 	return declaration_member_index_signature_abstract_public_internal$305$1(input);
-};
-const declaration_member_method = (
+}
+
+function declaration_member_method(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.method'>, declaration_member_method$Slots>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method', arguments, 1);
 	refuseOtherPath('declaration.member.method', input);
 	return declaration_member_method$300(input);
-};
-const declaration_member_method_private = (
+}
+
+function declaration_member_method_private(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.method.private'>, declaration_member_method_private$Slots>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.private', arguments, 1);
 	refuseOtherPath('declaration.member.method.private', input);
 	return declaration_member_method_private$300(input);
-};
-const declaration_member_method_private_protected = (
+}
+
+function declaration_member_method_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.private.protected'>,
 		declaration_member_method_private_protected$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.method.private.protected', input);
 	return declaration_member_method_private_protected$300(input);
-};
-const declaration_member_method_protected = (
+}
+
+function declaration_member_method_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.protected'>,
 		declaration_member_method_protected$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.protected', arguments, 1);
 	refuseOtherPath('declaration.member.method.protected', input);
 	return declaration_member_method_protected$300(input);
-};
-const declaration_member_method_protected_internal = (
+}
+
+function declaration_member_method_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.protected.internal'>,
 		declaration_member_method_protected_internal$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.method.protected.internal', input);
 	return declaration_member_method_protected_internal$300(input);
-};
-const declaration_member_method_public = (
+}
+
+function declaration_member_method_public(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.public', arguments, 1);
 	refuseOtherPath('declaration.member.method.public', input);
 	return declaration_member_method_public$300(input);
-};
-const declaration_member_method_public_internal = (
+}
+
+function declaration_member_method_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.public.internal'>,
 		declaration_member_method_public_internal$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.method.public.internal', input);
 	return declaration_member_method_public_internal$300(input);
-};
-const declaration_member_method_signature = (
+}
+
+function declaration_member_method_signature(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature'>,
 		declaration_member_method_signature$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature', input);
 	return declaration_member_method_signature$300(input);
-};
-const declaration_member_method_signature_abstract = (
+}
+
+function declaration_member_method_signature_abstract(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.abstract'>,
 		declaration_member_method_signature_abstract$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.abstract', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.abstract', input);
 	return declaration_member_method_signature_abstract$300(input);
-};
-const declaration_member_method_signature_abstract_private = (
+}
+
+function declaration_member_method_signature_abstract_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.abstract.private'>,
 		declaration_member_method_signature_abstract_private$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.abstract.private', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.abstract.private', input);
 	return declaration_member_method_signature_abstract_private$300(input);
-};
-const declaration_member_method_signature_abstract_private_protected = (
+}
+
+function declaration_member_method_signature_abstract_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.abstract.private.protected'>,
 		declaration_member_method_signature_abstract_private_protected$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.abstract.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.abstract.private.protected', input);
 	return declaration_member_method_signature_abstract_private_protected$300(input);
-};
-const declaration_member_method_signature_abstract_protected = (
+}
+
+function declaration_member_method_signature_abstract_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.abstract.protected'>,
 		declaration_member_method_signature_abstract_protected$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.abstract.protected', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.abstract.protected', input);
 	return declaration_member_method_signature_abstract_protected$300(input);
-};
-const declaration_member_method_signature_abstract_protected_internal = (
+}
+
+function declaration_member_method_signature_abstract_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.abstract.protected.internal'>,
 		declaration_member_method_signature_abstract_protected_internal$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.abstract.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.abstract.protected.internal', input);
 	return declaration_member_method_signature_abstract_protected_internal$300(input);
-};
-const declaration_member_method_signature_abstract_public = (
+}
+
+function declaration_member_method_signature_abstract_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.abstract.public'>,
 		declaration_member_method_signature_abstract_public$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.abstract.public', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.abstract.public', input);
 	return declaration_member_method_signature_abstract_public$300(input);
-};
-const declaration_member_method_signature_abstract_public_internal = (
+}
+
+function declaration_member_method_signature_abstract_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.abstract.public.internal'>,
 		declaration_member_method_signature_abstract_public_internal$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.abstract.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.abstract.public.internal', input);
 	return declaration_member_method_signature_abstract_public_internal$300(input);
-};
-const declaration_member_method_signature_extern = (
+}
+
+function declaration_member_method_signature_extern(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.extern'>,
 		declaration_member_method_signature_extern$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.extern', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.extern', input);
 	return declaration_member_method_signature_extern$300(input);
-};
-const declaration_member_method_signature_extern_private = (
+}
+
+function declaration_member_method_signature_extern_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.extern.private'>,
 		declaration_member_method_signature_extern_private$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.extern.private', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.extern.private', input);
 	return declaration_member_method_signature_extern_private$300(input);
-};
-const declaration_member_method_signature_extern_private_protected = (
+}
+
+function declaration_member_method_signature_extern_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.extern.private.protected'>,
 		declaration_member_method_signature_extern_private_protected$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.extern.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.extern.private.protected', input);
 	return declaration_member_method_signature_extern_private_protected$300(input);
-};
-const declaration_member_method_signature_extern_protected = (
+}
+
+function declaration_member_method_signature_extern_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.extern.protected'>,
 		declaration_member_method_signature_extern_protected$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.extern.protected', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.extern.protected', input);
 	return declaration_member_method_signature_extern_protected$300(input);
-};
-const declaration_member_method_signature_extern_protected_internal = (
+}
+
+function declaration_member_method_signature_extern_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.extern.protected.internal'>,
 		declaration_member_method_signature_extern_protected_internal$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.extern.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.extern.protected.internal', input);
 	return declaration_member_method_signature_extern_protected_internal$300(input);
-};
-const declaration_member_method_signature_extern_public = (
+}
+
+function declaration_member_method_signature_extern_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.extern.public'>,
 		declaration_member_method_signature_extern_public$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.extern.public', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.extern.public', input);
 	return declaration_member_method_signature_extern_public$300(input);
-};
-const declaration_member_method_signature_extern_public_internal = (
+}
+
+function declaration_member_method_signature_extern_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.extern.public.internal'>,
 		declaration_member_method_signature_extern_public_internal$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.extern.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.extern.public.internal', input);
 	return declaration_member_method_signature_extern_public_internal$300(input);
-};
-const declaration_member_method_signature_private = (
+}
+
+function declaration_member_method_signature_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.private'>,
 		declaration_member_method_signature_private$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.private', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.private', input);
 	return declaration_member_method_signature_private$300(input);
-};
-const declaration_member_method_signature_private_protected = (
+}
+
+function declaration_member_method_signature_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.private.protected'>,
 		declaration_member_method_signature_private_protected$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.private.protected', input);
 	return declaration_member_method_signature_private_protected$300(input);
-};
-const declaration_member_method_signature_protected = (
+}
+
+function declaration_member_method_signature_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.protected'>,
 		declaration_member_method_signature_protected$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.protected', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.protected', input);
 	return declaration_member_method_signature_protected$300(input);
-};
-const declaration_member_method_signature_protected_internal = (
+}
+
+function declaration_member_method_signature_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.protected.internal'>,
 		declaration_member_method_signature_protected_internal$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.protected.internal', input);
 	return declaration_member_method_signature_protected_internal$300(input);
-};
-const declaration_member_method_signature_public = (
+}
+
+function declaration_member_method_signature_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.public'>,
 		declaration_member_method_signature_public$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.public', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.public', input);
 	return declaration_member_method_signature_public$300(input);
-};
-const declaration_member_method_signature_public_internal = (
+}
+
+function declaration_member_method_signature_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.public.internal'>,
 		declaration_member_method_signature_public_internal$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.public.internal', input);
 	return declaration_member_method_signature_public_internal$300(input);
-};
-const declaration_member_method_signature_static = (
+}
+
+function declaration_member_method_signature_static(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static'>,
 		declaration_member_method_signature_static$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.static', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.static', input);
 	return declaration_member_method_signature_static$300(input);
-};
-const declaration_member_method_signature_static_extern = (
+}
+
+function declaration_member_method_signature_static_extern(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.extern'>,
 		declaration_member_method_signature_static_extern$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.static.extern', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.static.extern', input);
 	return declaration_member_method_signature_static_extern$300(input);
-};
-const declaration_member_method_signature_static_extern_private = (
+}
+
+function declaration_member_method_signature_static_extern_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.extern.private'>,
 		declaration_member_method_signature_static_extern_private$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.static.extern.private', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.static.extern.private', input);
 	return declaration_member_method_signature_static_extern_private$300(input);
-};
-const declaration_member_method_signature_static_extern_private_protected = (
+}
+
+function declaration_member_method_signature_static_extern_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.extern.private.protected'>,
 		declaration_member_method_signature_static_extern_private_protected$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.(
+		'declaration.member.method.signature.static.extern.private.protected',
+		arguments,
+		1
+	);
 	refuseOtherPath('declaration.member.method.signature.static.extern.private.protected', input);
 	return declaration_member_method_signature_static_extern_private_protected$300(input);
-};
-const declaration_member_method_signature_static_extern_protected = (
+}
+
+function declaration_member_method_signature_static_extern_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.extern.protected'>,
 		declaration_member_method_signature_static_extern_protected$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.static.extern.protected', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.static.extern.protected', input);
 	return declaration_member_method_signature_static_extern_protected$300(input);
-};
-const declaration_member_method_signature_static_extern_protected_internal = (
+}
+
+function declaration_member_method_signature_static_extern_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.extern.protected.internal'>,
 		declaration_member_method_signature_static_extern_protected_internal$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.(
+		'declaration.member.method.signature.static.extern.protected.internal',
+		arguments,
+		1
+	);
 	refuseOtherPath('declaration.member.method.signature.static.extern.protected.internal', input);
 	return declaration_member_method_signature_static_extern_protected_internal$300(input);
-};
-const declaration_member_method_signature_static_extern_public = (
+}
+
+function declaration_member_method_signature_static_extern_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.extern.public'>,
 		declaration_member_method_signature_static_extern_public$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.static.extern.public', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.static.extern.public', input);
 	return declaration_member_method_signature_static_extern_public$300(input);
-};
-const declaration_member_method_signature_static_extern_public_internal = (
+}
+
+function declaration_member_method_signature_static_extern_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.extern.public.internal'>,
 		declaration_member_method_signature_static_extern_public_internal$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.static.extern.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.static.extern.public.internal', input);
 	return declaration_member_method_signature_static_extern_public_internal$300(input);
-};
-const declaration_member_method_signature_static_private = (
+}
+
+function declaration_member_method_signature_static_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.private'>,
 		declaration_member_method_signature_static_private$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.static.private', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.static.private', input);
 	return declaration_member_method_signature_static_private$300(input);
-};
-const declaration_member_method_signature_static_private_protected = (
+}
+
+function declaration_member_method_signature_static_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.private.protected'>,
 		declaration_member_method_signature_static_private_protected$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.static.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.static.private.protected', input);
 	return declaration_member_method_signature_static_private_protected$300(input);
-};
-const declaration_member_method_signature_static_protected = (
+}
+
+function declaration_member_method_signature_static_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.protected'>,
 		declaration_member_method_signature_static_protected$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.static.protected', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.static.protected', input);
 	return declaration_member_method_signature_static_protected$300(input);
-};
-const declaration_member_method_signature_static_protected_internal = (
+}
+
+function declaration_member_method_signature_static_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.protected.internal'>,
 		declaration_member_method_signature_static_protected_internal$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.static.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.static.protected.internal', input);
 	return declaration_member_method_signature_static_protected_internal$300(input);
-};
-const declaration_member_method_signature_static_public = (
+}
+
+function declaration_member_method_signature_static_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.public'>,
 		declaration_member_method_signature_static_public$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.static.public', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.static.public', input);
 	return declaration_member_method_signature_static_public$300(input);
-};
-const declaration_member_method_signature_static_public_internal = (
+}
+
+function declaration_member_method_signature_static_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.public.internal'>,
 		declaration_member_method_signature_static_public_internal$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.static.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.static.public.internal', input);
 	return declaration_member_method_signature_static_public_internal$300(input);
-};
-const declaration_member_method_static = (
+}
+
+function declaration_member_method_static(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.static', arguments, 1);
 	refuseOtherPath('declaration.member.method.static', input);
 	return declaration_member_method_static$300(input);
-};
-const declaration_member_method_static_private = (
+}
+
+function declaration_member_method_static_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.static.private'>,
 		declaration_member_method_static_private$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.static.private', arguments, 1);
 	refuseOtherPath('declaration.member.method.static.private', input);
 	return declaration_member_method_static_private$300(input);
-};
-const declaration_member_method_static_private_protected = (
+}
+
+function declaration_member_method_static_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.static.private.protected'>,
 		declaration_member_method_static_private_protected$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.static.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.method.static.private.protected', input);
 	return declaration_member_method_static_private_protected$300(input);
-};
-const declaration_member_method_static_protected = (
+}
+
+function declaration_member_method_static_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.static.protected'>,
 		declaration_member_method_static_protected$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.static.protected', arguments, 1);
 	refuseOtherPath('declaration.member.method.static.protected', input);
 	return declaration_member_method_static_protected$300(input);
-};
-const declaration_member_method_static_protected_internal = (
+}
+
+function declaration_member_method_static_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.static.protected.internal'>,
 		declaration_member_method_static_protected_internal$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.static.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.method.static.protected.internal', input);
 	return declaration_member_method_static_protected_internal$300(input);
-};
-const declaration_member_method_static_public = (
+}
+
+function declaration_member_method_static_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.static.public'>,
 		declaration_member_method_static_public$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.static.public', arguments, 1);
 	refuseOtherPath('declaration.member.method.static.public', input);
 	return declaration_member_method_static_public$300(input);
-};
-const declaration_member_method_static_public_internal = (
+}
+
+function declaration_member_method_static_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.static.public.internal'>,
 		declaration_member_method_static_public_internal$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.static.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.method.static.public.internal', input);
 	return declaration_member_method_static_public_internal$300(input);
-};
-const declaration_member_operator_arithmetic_add = (
+}
+
+function declaration_member_operator_arithmetic_add(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.add'>,
 		declaration_member_operator_arithmetic_add$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.arithmetic.add', arguments, 1);
 	refuseOtherPath('declaration.member.operator.arithmetic.add', input);
 	return declaration_member_operator_arithmetic_add$292(input);
-};
-const declaration_member_operator_arithmetic_add_public = (
+}
+
+function declaration_member_operator_arithmetic_add_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.add.public'>,
 		declaration_member_operator_arithmetic_add_public$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.arithmetic.add.public', arguments, 1);
 	refuseOtherPath('declaration.member.operator.arithmetic.add.public', input);
 	return declaration_member_operator_arithmetic_add_public$292(input);
-};
-const declaration_member_operator_arithmetic_divide = (
+}
+
+function declaration_member_operator_arithmetic_divide(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.divide'>,
 		declaration_member_operator_arithmetic_divide$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.arithmetic.divide', arguments, 1);
 	refuseOtherPath('declaration.member.operator.arithmetic.divide', input);
 	return declaration_member_operator_arithmetic_divide$292(input);
-};
-const declaration_member_operator_arithmetic_divide_public = (
+}
+
+function declaration_member_operator_arithmetic_divide_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.divide.public'>,
 		declaration_member_operator_arithmetic_divide_public$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.arithmetic.divide.public', arguments, 1);
 	refuseOtherPath('declaration.member.operator.arithmetic.divide.public', input);
 	return declaration_member_operator_arithmetic_divide_public$292(input);
-};
-const declaration_member_operator_arithmetic_modulo = (
+}
+
+function declaration_member_operator_arithmetic_modulo(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.modulo'>,
 		declaration_member_operator_arithmetic_modulo$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.arithmetic.modulo', arguments, 1);
 	refuseOtherPath('declaration.member.operator.arithmetic.modulo', input);
 	return declaration_member_operator_arithmetic_modulo$292(input);
-};
-const declaration_member_operator_arithmetic_modulo_public = (
+}
+
+function declaration_member_operator_arithmetic_modulo_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.modulo.public'>,
 		declaration_member_operator_arithmetic_modulo_public$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.arithmetic.modulo.public', arguments, 1);
 	refuseOtherPath('declaration.member.operator.arithmetic.modulo.public', input);
 	return declaration_member_operator_arithmetic_modulo_public$292(input);
-};
-const declaration_member_operator_arithmetic_multiply = (
+}
+
+function declaration_member_operator_arithmetic_multiply(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.multiply'>,
 		declaration_member_operator_arithmetic_multiply$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.arithmetic.multiply', arguments, 1);
 	refuseOtherPath('declaration.member.operator.arithmetic.multiply', input);
 	return declaration_member_operator_arithmetic_multiply$292(input);
-};
-const declaration_member_operator_arithmetic_multiply_public = (
+}
+
+function declaration_member_operator_arithmetic_multiply_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.multiply.public'>,
 		declaration_member_operator_arithmetic_multiply_public$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.arithmetic.multiply.public', arguments, 1);
 	refuseOtherPath('declaration.member.operator.arithmetic.multiply.public', input);
 	return declaration_member_operator_arithmetic_multiply_public$292(input);
-};
-const declaration_member_operator_arithmetic_subtract = (
+}
+
+function declaration_member_operator_arithmetic_subtract(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.subtract'>,
 		declaration_member_operator_arithmetic_subtract$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.arithmetic.subtract', arguments, 1);
 	refuseOtherPath('declaration.member.operator.arithmetic.subtract', input);
 	return declaration_member_operator_arithmetic_subtract$292(input);
-};
-const declaration_member_operator_arithmetic_subtract_public = (
+}
+
+function declaration_member_operator_arithmetic_subtract_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.subtract.public'>,
 		declaration_member_operator_arithmetic_subtract_public$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.arithmetic.subtract.public', arguments, 1);
 	refuseOtherPath('declaration.member.operator.arithmetic.subtract.public', input);
 	return declaration_member_operator_arithmetic_subtract_public$292(input);
-};
-const declaration_member_operator_bitwise_and = (
+}
+
+function declaration_member_operator_bitwise_and(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.bitwise.and'>,
 		declaration_member_operator_bitwise_and$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.bitwise.and', arguments, 1);
 	refuseOtherPath('declaration.member.operator.bitwise.and', input);
 	return declaration_member_operator_bitwise_and$292(input);
-};
-const declaration_member_operator_bitwise_and_public = (
+}
+
+function declaration_member_operator_bitwise_and_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.bitwise.and.public'>,
 		declaration_member_operator_bitwise_and_public$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.bitwise.and.public', arguments, 1);
 	refuseOtherPath('declaration.member.operator.bitwise.and.public', input);
 	return declaration_member_operator_bitwise_and_public$292(input);
-};
-const declaration_member_operator_bitwise_or = (
+}
+
+function declaration_member_operator_bitwise_or(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.bitwise.or'>,
 		declaration_member_operator_bitwise_or$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.bitwise.or', arguments, 1);
 	refuseOtherPath('declaration.member.operator.bitwise.or', input);
 	return declaration_member_operator_bitwise_or$292(input);
-};
-const declaration_member_operator_bitwise_or_public = (
+}
+
+function declaration_member_operator_bitwise_or_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.bitwise.or.public'>,
 		declaration_member_operator_bitwise_or_public$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.bitwise.or.public', arguments, 1);
 	refuseOtherPath('declaration.member.operator.bitwise.or.public', input);
 	return declaration_member_operator_bitwise_or_public$292(input);
-};
-const declaration_member_operator_bitwise_xor = (
+}
+
+function declaration_member_operator_bitwise_xor(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.bitwise.xor'>,
 		declaration_member_operator_bitwise_xor$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.bitwise.xor', arguments, 1);
 	refuseOtherPath('declaration.member.operator.bitwise.xor', input);
 	return declaration_member_operator_bitwise_xor$292(input);
-};
-const declaration_member_operator_bitwise_xor_public = (
+}
+
+function declaration_member_operator_bitwise_xor_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.bitwise.xor.public'>,
 		declaration_member_operator_bitwise_xor_public$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.bitwise.xor.public', arguments, 1);
 	refuseOtherPath('declaration.member.operator.bitwise.xor.public', input);
 	return declaration_member_operator_bitwise_xor_public$292(input);
-};
-const declaration_member_operator_boolean_false = (
+}
+
+function declaration_member_operator_boolean_false(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.boolean.false'>,
 		declaration_member_operator_boolean_false$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.boolean.false', arguments, 1);
 	refuseOtherPath('declaration.member.operator.boolean.false', input);
 	return declaration_member_operator_boolean_false$292(input);
-};
-const declaration_member_operator_boolean_false_public = (
+}
+
+function declaration_member_operator_boolean_false_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.boolean.false.public'>,
 		declaration_member_operator_boolean_false_public$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.boolean.false.public', arguments, 1);
 	refuseOtherPath('declaration.member.operator.boolean.false.public', input);
 	return declaration_member_operator_boolean_false_public$292(input);
-};
-const declaration_member_operator_boolean_true = (
+}
+
+function declaration_member_operator_boolean_true(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.boolean.true'>,
 		declaration_member_operator_boolean_true$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.boolean.true', arguments, 1);
 	refuseOtherPath('declaration.member.operator.boolean.true', input);
 	return declaration_member_operator_boolean_true$292(input);
-};
-const declaration_member_operator_boolean_true_public = (
+}
+
+function declaration_member_operator_boolean_true_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.boolean.true.public'>,
 		declaration_member_operator_boolean_true_public$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.boolean.true.public', arguments, 1);
 	refuseOtherPath('declaration.member.operator.boolean.true.public', input);
 	return declaration_member_operator_boolean_true_public$292(input);
-};
-const declaration_member_operator_comparison_equal = (
+}
+
+function declaration_member_operator_comparison_equal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.equal'>,
 		declaration_member_operator_comparison_equal$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.comparison.equal', arguments, 1);
 	refuseOtherPath('declaration.member.operator.comparison.equal', input);
 	return declaration_member_operator_comparison_equal$292(input);
-};
-const declaration_member_operator_comparison_equal_public = (
+}
+
+function declaration_member_operator_comparison_equal_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.equal.public'>,
 		declaration_member_operator_comparison_equal_public$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.comparison.equal.public', arguments, 1);
 	refuseOtherPath('declaration.member.operator.comparison.equal.public', input);
 	return declaration_member_operator_comparison_equal_public$292(input);
-};
-const declaration_member_operator_comparison_greater = (
+}
+
+function declaration_member_operator_comparison_greater(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.greater'>,
 		declaration_member_operator_comparison_greater$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.comparison.greater', arguments, 1);
 	refuseOtherPath('declaration.member.operator.comparison.greater', input);
 	return declaration_member_operator_comparison_greater$292(input);
-};
-const declaration_member_operator_comparison_greater_public = (
+}
+
+function declaration_member_operator_comparison_greater_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.greater.public'>,
 		declaration_member_operator_comparison_greater_public$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.comparison.greater.public', arguments, 1);
 	refuseOtherPath('declaration.member.operator.comparison.greater.public', input);
 	return declaration_member_operator_comparison_greater_public$292(input);
-};
-const declaration_member_operator_comparison_greater_equal = (
+}
+
+function declaration_member_operator_comparison_greater_equal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.greater_equal'>,
 		declaration_member_operator_comparison_greater_equal$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.comparison.greater_equal', arguments, 1);
 	refuseOtherPath('declaration.member.operator.comparison.greater_equal', input);
 	return declaration_member_operator_comparison_greater_equal$292(input);
-};
-const declaration_member_operator_comparison_greater_equal_public = (
+}
+
+function declaration_member_operator_comparison_greater_equal_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.greater_equal.public'>,
 		declaration_member_operator_comparison_greater_equal_public$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.comparison.greater_equal.public', arguments, 1);
 	refuseOtherPath('declaration.member.operator.comparison.greater_equal.public', input);
 	return declaration_member_operator_comparison_greater_equal_public$292(input);
-};
-const declaration_member_operator_comparison_less = (
+}
+
+function declaration_member_operator_comparison_less(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.less'>,
 		declaration_member_operator_comparison_less$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.comparison.less', arguments, 1);
 	refuseOtherPath('declaration.member.operator.comparison.less', input);
 	return declaration_member_operator_comparison_less$292(input);
-};
-const declaration_member_operator_comparison_less_public = (
+}
+
+function declaration_member_operator_comparison_less_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.less.public'>,
 		declaration_member_operator_comparison_less_public$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.comparison.less.public', arguments, 1);
 	refuseOtherPath('declaration.member.operator.comparison.less.public', input);
 	return declaration_member_operator_comparison_less_public$292(input);
-};
-const declaration_member_operator_comparison_less_equal = (
+}
+
+function declaration_member_operator_comparison_less_equal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.less_equal'>,
 		declaration_member_operator_comparison_less_equal$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.comparison.less_equal', arguments, 1);
 	refuseOtherPath('declaration.member.operator.comparison.less_equal', input);
 	return declaration_member_operator_comparison_less_equal$292(input);
-};
-const declaration_member_operator_comparison_less_equal_public = (
+}
+
+function declaration_member_operator_comparison_less_equal_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.less_equal.public'>,
 		declaration_member_operator_comparison_less_equal_public$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.comparison.less_equal.public', arguments, 1);
 	refuseOtherPath('declaration.member.operator.comparison.less_equal.public', input);
 	return declaration_member_operator_comparison_less_equal_public$292(input);
-};
-const declaration_member_operator_comparison_not_equal = (
+}
+
+function declaration_member_operator_comparison_not_equal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.not_equal'>,
 		declaration_member_operator_comparison_not_equal$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.comparison.not_equal', arguments, 1);
 	refuseOtherPath('declaration.member.operator.comparison.not_equal', input);
 	return declaration_member_operator_comparison_not_equal$292(input);
-};
-const declaration_member_operator_comparison_not_equal_public = (
+}
+
+function declaration_member_operator_comparison_not_equal_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.not_equal.public'>,
 		declaration_member_operator_comparison_not_equal_public$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.comparison.not_equal.public', arguments, 1);
 	refuseOtherPath('declaration.member.operator.comparison.not_equal.public', input);
 	return declaration_member_operator_comparison_not_equal_public$292(input);
-};
-const declaration_member_operator_conversion_explicit = (
+}
+
+function declaration_member_operator_conversion_explicit(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.conversion.explicit'>,
 		declaration_member_operator_conversion_explicit$Slots
 	>
-): ReturnType<typeof b.conversionOperatorDeclaration> => {
+): ReturnType<typeof b.conversionOperatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.conversion.explicit', arguments, 1);
 	refuseOtherPath('declaration.member.operator.conversion.explicit', input);
 	return declaration_member_operator_conversion_explicit$293(input);
-};
-const declaration_member_operator_conversion_explicit_public = (
+}
+
+function declaration_member_operator_conversion_explicit_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.conversion.explicit.public'>,
 		declaration_member_operator_conversion_explicit_public$Slots
 	>
-): ReturnType<typeof b.conversionOperatorDeclaration> => {
+): ReturnType<typeof b.conversionOperatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.conversion.explicit.public', arguments, 1);
 	refuseOtherPath('declaration.member.operator.conversion.explicit.public', input);
 	return declaration_member_operator_conversion_explicit_public$293(input);
-};
-const declaration_member_operator_conversion_implicit = (
+}
+
+function declaration_member_operator_conversion_implicit(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.conversion.implicit'>,
 		declaration_member_operator_conversion_implicit$Slots
 	>
-): ReturnType<typeof b.conversionOperatorDeclaration> => {
+): ReturnType<typeof b.conversionOperatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.conversion.implicit', arguments, 1);
 	refuseOtherPath('declaration.member.operator.conversion.implicit', input);
 	return declaration_member_operator_conversion_implicit$293(input);
-};
-const declaration_member_operator_conversion_implicit_public = (
+}
+
+function declaration_member_operator_conversion_implicit_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.conversion.implicit.public'>,
 		declaration_member_operator_conversion_implicit_public$Slots
 	>
-): ReturnType<typeof b.conversionOperatorDeclaration> => {
+): ReturnType<typeof b.conversionOperatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.conversion.implicit.public', arguments, 1);
 	refuseOtherPath('declaration.member.operator.conversion.implicit.public', input);
 	return declaration_member_operator_conversion_implicit_public$293(input);
-};
-const declaration_member_operator_shift_left = (
+}
+
+function declaration_member_operator_shift_left(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.shift.left'>,
 		declaration_member_operator_shift_left$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.shift.left', arguments, 1);
 	refuseOtherPath('declaration.member.operator.shift.left', input);
 	return declaration_member_operator_shift_left$292(input);
-};
-const declaration_member_operator_shift_left_public = (
+}
+
+function declaration_member_operator_shift_left_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.shift.left.public'>,
 		declaration_member_operator_shift_left_public$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.shift.left.public', arguments, 1);
 	refuseOtherPath('declaration.member.operator.shift.left.public', input);
 	return declaration_member_operator_shift_left_public$292(input);
-};
-const declaration_member_operator_shift_right = (
+}
+
+function declaration_member_operator_shift_right(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.shift.right'>,
 		declaration_member_operator_shift_right$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.shift.right', arguments, 1);
 	refuseOtherPath('declaration.member.operator.shift.right', input);
 	return declaration_member_operator_shift_right$292(input);
-};
-const declaration_member_operator_shift_right_public = (
+}
+
+function declaration_member_operator_shift_right_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.shift.right.public'>,
 		declaration_member_operator_shift_right_public$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.shift.right.public', arguments, 1);
 	refuseOtherPath('declaration.member.operator.shift.right.public', input);
 	return declaration_member_operator_shift_right_public$292(input);
-};
-const declaration_member_operator_shift_right_unsigned = (
+}
+
+function declaration_member_operator_shift_right_unsigned(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.shift.right_unsigned'>,
 		declaration_member_operator_shift_right_unsigned$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.shift.right_unsigned', arguments, 1);
 	refuseOtherPath('declaration.member.operator.shift.right_unsigned', input);
 	return declaration_member_operator_shift_right_unsigned$292(input);
-};
-const declaration_member_operator_shift_right_unsigned_public = (
+}
+
+function declaration_member_operator_shift_right_unsigned_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.shift.right_unsigned.public'>,
 		declaration_member_operator_shift_right_unsigned_public$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.shift.right_unsigned.public', arguments, 1);
 	refuseOtherPath('declaration.member.operator.shift.right_unsigned.public', input);
 	return declaration_member_operator_shift_right_unsigned_public$292(input);
-};
-const declaration_member_operator_unary_bitwise_not = (
+}
+
+function declaration_member_operator_unary_bitwise_not(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.unary.bitwise_not'>,
 		declaration_member_operator_unary_bitwise_not$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.unary.bitwise_not', arguments, 1);
 	refuseOtherPath('declaration.member.operator.unary.bitwise_not', input);
 	return declaration_member_operator_unary_bitwise_not$292(input);
-};
-const declaration_member_operator_unary_bitwise_not_public = (
+}
+
+function declaration_member_operator_unary_bitwise_not_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.unary.bitwise_not.public'>,
 		declaration_member_operator_unary_bitwise_not_public$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.unary.bitwise_not.public', arguments, 1);
 	refuseOtherPath('declaration.member.operator.unary.bitwise_not.public', input);
 	return declaration_member_operator_unary_bitwise_not_public$292(input);
-};
-const declaration_member_operator_unary_not = (
+}
+
+function declaration_member_operator_unary_not(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.unary.not'>,
 		declaration_member_operator_unary_not$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.unary.not', arguments, 1);
 	refuseOtherPath('declaration.member.operator.unary.not', input);
 	return declaration_member_operator_unary_not$292(input);
-};
-const declaration_member_operator_unary_not_public = (
+}
+
+function declaration_member_operator_unary_not_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.unary.not.public'>,
 		declaration_member_operator_unary_not_public$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.unary.not.public', arguments, 1);
 	refuseOtherPath('declaration.member.operator.unary.not.public', input);
 	return declaration_member_operator_unary_not_public$292(input);
-};
-const declaration_member_operator_update_decrement = (
+}
+
+function declaration_member_operator_update_decrement(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.update.decrement'>,
 		declaration_member_operator_update_decrement$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.update.decrement', arguments, 1);
 	refuseOtherPath('declaration.member.operator.update.decrement', input);
 	return declaration_member_operator_update_decrement$292(input);
-};
-const declaration_member_operator_update_decrement_public = (
+}
+
+function declaration_member_operator_update_decrement_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.update.decrement.public'>,
 		declaration_member_operator_update_decrement_public$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.update.decrement.public', arguments, 1);
 	refuseOtherPath('declaration.member.operator.update.decrement.public', input);
 	return declaration_member_operator_update_decrement_public$292(input);
-};
-const declaration_member_operator_update_increment = (
+}
+
+function declaration_member_operator_update_increment(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.update.increment'>,
 		declaration_member_operator_update_increment$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.update.increment', arguments, 1);
 	refuseOtherPath('declaration.member.operator.update.increment', input);
 	return declaration_member_operator_update_increment$292(input);
-};
-const declaration_member_operator_update_increment_public = (
+}
+
+function declaration_member_operator_update_increment_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.update.increment.public'>,
 		declaration_member_operator_update_increment_public$Slots
 	>
-): ReturnType<typeof b.operatorDeclaration> => {
+): ReturnType<typeof b.operatorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.operator.update.increment.public', arguments, 1);
 	refuseOtherPath('declaration.member.operator.update.increment.public', input);
 	return declaration_member_operator_update_increment_public$292(input);
-};
-const declaration_member_property = (
+}
+
+function declaration_member_property(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.property'>, declaration_member_property$Slots>
-): ReturnType<typeof b.propertyDeclaration> => {
+): ReturnType<typeof b.propertyDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.property', arguments, 1);
 	refuseOtherPath('declaration.member.property', input);
 	return declaration_member_property$307(input);
-};
-const declaration_member_property_extern = (
+}
+
+function declaration_member_property_extern(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.property.extern'>, declaration_member_property_extern$Slots>
-): ReturnType<typeof b.propertyDeclaration> => {
+): ReturnType<typeof b.propertyDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.property.extern', arguments, 1);
 	refuseOtherPath('declaration.member.property.extern', input);
 	return declaration_member_property_extern$307(input);
-};
-const declaration_member_property_extern_private = (
+}
+
+function declaration_member_property_extern_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.extern.private'>,
 		declaration_member_property_extern_private$Slots
 	>
-): ReturnType<typeof b.propertyDeclaration> => {
+): ReturnType<typeof b.propertyDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.property.extern.private', arguments, 1);
 	refuseOtherPath('declaration.member.property.extern.private', input);
 	return declaration_member_property_extern_private$307(input);
-};
-const declaration_member_property_extern_private_protected = (
+}
+
+function declaration_member_property_extern_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.extern.private.protected'>,
 		declaration_member_property_extern_private_protected$Slots
 	>
-): ReturnType<typeof b.propertyDeclaration> => {
+): ReturnType<typeof b.propertyDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.property.extern.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.property.extern.private.protected', input);
 	return declaration_member_property_extern_private_protected$307(input);
-};
-const declaration_member_property_extern_protected = (
+}
+
+function declaration_member_property_extern_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.extern.protected'>,
 		declaration_member_property_extern_protected$Slots
 	>
-): ReturnType<typeof b.propertyDeclaration> => {
+): ReturnType<typeof b.propertyDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.property.extern.protected', arguments, 1);
 	refuseOtherPath('declaration.member.property.extern.protected', input);
 	return declaration_member_property_extern_protected$307(input);
-};
-const declaration_member_property_extern_protected_internal = (
+}
+
+function declaration_member_property_extern_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.extern.protected.internal'>,
 		declaration_member_property_extern_protected_internal$Slots
 	>
-): ReturnType<typeof b.propertyDeclaration> => {
+): ReturnType<typeof b.propertyDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.property.extern.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.property.extern.protected.internal', input);
 	return declaration_member_property_extern_protected_internal$307(input);
-};
-const declaration_member_property_extern_public = (
+}
+
+function declaration_member_property_extern_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.extern.public'>,
 		declaration_member_property_extern_public$Slots
 	>
-): ReturnType<typeof b.propertyDeclaration> => {
+): ReturnType<typeof b.propertyDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.property.extern.public', arguments, 1);
 	refuseOtherPath('declaration.member.property.extern.public', input);
 	return declaration_member_property_extern_public$307(input);
-};
-const declaration_member_property_extern_public_internal = (
+}
+
+function declaration_member_property_extern_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.extern.public.internal'>,
 		declaration_member_property_extern_public_internal$Slots
 	>
-): ReturnType<typeof b.propertyDeclaration> => {
+): ReturnType<typeof b.propertyDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.property.extern.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.property.extern.public.internal', input);
 	return declaration_member_property_extern_public_internal$307(input);
-};
-const declaration_member_property_private = (
+}
+
+function declaration_member_property_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.private'>,
 		declaration_member_property_private$Slots
 	>
-): ReturnType<typeof b.propertyDeclaration> => {
+): ReturnType<typeof b.propertyDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.property.private', arguments, 1);
 	refuseOtherPath('declaration.member.property.private', input);
 	return declaration_member_property_private$307(input);
-};
-const declaration_member_property_private_protected = (
+}
+
+function declaration_member_property_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.private.protected'>,
 		declaration_member_property_private_protected$Slots
 	>
-): ReturnType<typeof b.propertyDeclaration> => {
+): ReturnType<typeof b.propertyDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.property.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.property.private.protected', input);
 	return declaration_member_property_private_protected$307(input);
-};
-const declaration_member_property_protected = (
+}
+
+function declaration_member_property_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.protected'>,
 		declaration_member_property_protected$Slots
 	>
-): ReturnType<typeof b.propertyDeclaration> => {
+): ReturnType<typeof b.propertyDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.property.protected', arguments, 1);
 	refuseOtherPath('declaration.member.property.protected', input);
 	return declaration_member_property_protected$307(input);
-};
-const declaration_member_property_protected_internal = (
+}
+
+function declaration_member_property_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.protected.internal'>,
 		declaration_member_property_protected_internal$Slots
 	>
-): ReturnType<typeof b.propertyDeclaration> => {
+): ReturnType<typeof b.propertyDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.property.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.property.protected.internal', input);
 	return declaration_member_property_protected_internal$307(input);
-};
-const declaration_member_property_public = (
+}
+
+function declaration_member_property_public(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.property.public'>, declaration_member_property_public$Slots>
-): ReturnType<typeof b.propertyDeclaration> => {
+): ReturnType<typeof b.propertyDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.property.public', arguments, 1);
 	refuseOtherPath('declaration.member.property.public', input);
 	return declaration_member_property_public$307(input);
-};
-const declaration_member_property_public_internal = (
+}
+
+function declaration_member_property_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.public.internal'>,
 		declaration_member_property_public_internal$Slots
 	>
-): ReturnType<typeof b.propertyDeclaration> => {
+): ReturnType<typeof b.propertyDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.property.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.property.public.internal', input);
 	return declaration_member_property_public_internal$307(input);
-};
-const declaration_member_property_signature_abstract = (
+}
+
+function declaration_member_property_signature_abstract(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.signature.abstract'>,
 		declaration_member_property_signature_abstract$Slots
 	>
-): ReturnType<typeof b.propertyDeclaration> => {
+): ReturnType<typeof b.propertyDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.property.signature.abstract', arguments, 1);
 	refuseOtherPath('declaration.member.property.signature.abstract', input);
 	return declaration_member_property_signature_abstract$307(input);
-};
-const declaration_member_property_signature_abstract_private = (
+}
+
+function declaration_member_property_signature_abstract_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.signature.abstract.private'>,
 		declaration_member_property_signature_abstract_private$Slots
 	>
-): ReturnType<typeof b.propertyDeclaration> => {
+): ReturnType<typeof b.propertyDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.property.signature.abstract.private', arguments, 1);
 	refuseOtherPath('declaration.member.property.signature.abstract.private', input);
 	return declaration_member_property_signature_abstract_private$307(input);
-};
-const declaration_member_property_signature_abstract_private_protected = (
+}
+
+function declaration_member_property_signature_abstract_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.signature.abstract.private.protected'>,
 		declaration_member_property_signature_abstract_private_protected$Slots
 	>
-): ReturnType<typeof b.propertyDeclaration> => {
+): ReturnType<typeof b.propertyDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.property.signature.abstract.private.protected', arguments, 1);
 	refuseOtherPath('declaration.member.property.signature.abstract.private.protected', input);
 	return declaration_member_property_signature_abstract_private_protected$307(input);
-};
-const declaration_member_property_signature_abstract_protected = (
+}
+
+function declaration_member_property_signature_abstract_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.signature.abstract.protected'>,
 		declaration_member_property_signature_abstract_protected$Slots
 	>
-): ReturnType<typeof b.propertyDeclaration> => {
+): ReturnType<typeof b.propertyDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.property.signature.abstract.protected', arguments, 1);
 	refuseOtherPath('declaration.member.property.signature.abstract.protected', input);
 	return declaration_member_property_signature_abstract_protected$307(input);
-};
-const declaration_member_property_signature_abstract_protected_internal = (
+}
+
+function declaration_member_property_signature_abstract_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.signature.abstract.protected.internal'>,
 		declaration_member_property_signature_abstract_protected_internal$Slots
 	>
-): ReturnType<typeof b.propertyDeclaration> => {
+): ReturnType<typeof b.propertyDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.property.signature.abstract.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.property.signature.abstract.protected.internal', input);
 	return declaration_member_property_signature_abstract_protected_internal$307(input);
-};
-const declaration_member_property_signature_abstract_public = (
+}
+
+function declaration_member_property_signature_abstract_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.signature.abstract.public'>,
 		declaration_member_property_signature_abstract_public$Slots
 	>
-): ReturnType<typeof b.propertyDeclaration> => {
+): ReturnType<typeof b.propertyDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.property.signature.abstract.public', arguments, 1);
 	refuseOtherPath('declaration.member.property.signature.abstract.public', input);
 	return declaration_member_property_signature_abstract_public$307(input);
-};
-const declaration_member_property_signature_abstract_public_internal = (
+}
+
+function declaration_member_property_signature_abstract_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.signature.abstract.public.internal'>,
 		declaration_member_property_signature_abstract_public_internal$Slots
 	>
-): ReturnType<typeof b.propertyDeclaration> => {
+): ReturnType<typeof b.propertyDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.property.signature.abstract.public.internal', arguments, 1);
 	refuseOtherPath('declaration.member.property.signature.abstract.public.internal', input);
 	return declaration_member_property_signature_abstract_public_internal$307(input);
-};
-const declaration_module = (
+}
+
+function declaration_module(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.module'>, declaration_module$Slots>
-): ReturnType<typeof b.namespaceDeclaration> => {
+): ReturnType<typeof b.namespaceDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.module', arguments, 1);
 	refuseOtherPath('declaration.module', input);
 	return declaration_module$267(input);
-};
-const declaration_module_file_scoped = (
+}
+
+function declaration_module_file_scoped(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.module.file_scoped'>, declaration_module_file_scoped$Slots>
-): ReturnType<typeof b.fileScopedNamespaceDeclaration> => {
+): ReturnType<typeof b.fileScopedNamespaceDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.module.file_scoped', arguments, 1);
 	refuseOtherPath('declaration.module.file_scoped', input);
 	return declaration_module_file_scoped$268(input);
-};
-const declaration_parameter_input_variable = (
+}
+
+function declaration_parameter_input_variable(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.parameter.input.variable'>,
 		declaration_parameter_input_variable$Slots
 	>
-): ReturnType<typeof b.parameter> => {
+): ReturnType<typeof b.parameter> {
+	currentHandle()?.admitArguments?.('declaration.parameter.input.variable', arguments, 1);
 	refuseOtherPath('declaration.parameter.input.variable', input);
 	return declaration_parameter_input_variable$310(input);
-};
-const declaration_parameter_variadic = (
+}
+
+function declaration_parameter_variadic(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.parameter.variadic'>, declaration_parameter_variadic$Slots>
-): ReturnType<typeof b.parameterArray> => {
+): ReturnType<typeof b.parameterArray> {
+	currentHandle()?.admitArguments?.('declaration.parameter.variadic', arguments, 1);
 	refuseOtherPath('declaration.parameter.variadic', input);
 	return declaration_parameter_variadic$311(input);
-};
-const declaration_type_class = (
+}
+
+function declaration_type_class(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.class'>, declaration_type_class$Slots>
-): ReturnType<typeof b.classDeclaration> => {
+): ReturnType<typeof b.classDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.class', arguments, 1);
 	refuseOtherPath('declaration.type.class', input);
 	return declaration_type_class$270(input);
-};
-const declaration_type_class_private = (
+}
+
+function declaration_type_class_private(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.class.private'>, declaration_type_class_private$Slots>
-): ReturnType<typeof b.classDeclaration> => {
+): ReturnType<typeof b.classDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.class.private', arguments, 1);
 	refuseOtherPath('declaration.type.class.private', input);
 	return declaration_type_class_private$270(input);
-};
-const declaration_type_class_private_file = (
+}
+
+function declaration_type_class_private_file(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.private.file'>,
 		declaration_type_class_private_file$Slots
 	>
-): ReturnType<typeof b.classDeclaration> => {
+): ReturnType<typeof b.classDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.class.private.file', arguments, 1);
 	refuseOtherPath('declaration.type.class.private.file', input);
 	return declaration_type_class_private_file$270(input);
-};
-const declaration_type_class_private_protected = (
+}
+
+function declaration_type_class_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.private.protected'>,
 		declaration_type_class_private_protected$Slots
 	>
-): ReturnType<typeof b.classDeclaration> => {
+): ReturnType<typeof b.classDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.class.private.protected', arguments, 1);
 	refuseOtherPath('declaration.type.class.private.protected', input);
 	return declaration_type_class_private_protected$270(input);
-};
-const declaration_type_class_protected = (
+}
+
+function declaration_type_class_protected(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.class.protected'>, declaration_type_class_protected$Slots>
-): ReturnType<typeof b.classDeclaration> => {
+): ReturnType<typeof b.classDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.class.protected', arguments, 1);
 	refuseOtherPath('declaration.type.class.protected', input);
 	return declaration_type_class_protected$270(input);
-};
-const declaration_type_class_protected_internal = (
+}
+
+function declaration_type_class_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.protected.internal'>,
 		declaration_type_class_protected_internal$Slots
 	>
-): ReturnType<typeof b.classDeclaration> => {
+): ReturnType<typeof b.classDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.class.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.type.class.protected.internal', input);
 	return declaration_type_class_protected_internal$270(input);
-};
-const declaration_type_class_public = (
+}
+
+function declaration_type_class_public(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.class.public'>, declaration_type_class_public$Slots>
-): ReturnType<typeof b.classDeclaration> => {
+): ReturnType<typeof b.classDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.class.public', arguments, 1);
 	refuseOtherPath('declaration.type.class.public', input);
 	return declaration_type_class_public$270(input);
-};
-const declaration_type_class_public_internal = (
+}
+
+function declaration_type_class_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.public.internal'>,
 		declaration_type_class_public_internal$Slots
 	>
-): ReturnType<typeof b.classDeclaration> => {
+): ReturnType<typeof b.classDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.class.public.internal', arguments, 1);
 	refuseOtherPath('declaration.type.class.public.internal', input);
 	return declaration_type_class_public_internal$270(input);
-};
-const declaration_type_class_record = (
+}
+
+function declaration_type_class_record(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.class.record'>, declaration_type_class_record$Slots>
-): ReturnType<typeof b.recordDeclarationClass> => {
+): ReturnType<typeof b.recordDeclarationClass> {
+	currentHandle()?.admitArguments?.('declaration.type.class.record', arguments, 1);
 	refuseOtherPath('declaration.type.class.record', input);
 	return declaration_type_class_record$575(input);
-};
-const declaration_type_class_record_private = (
+}
+
+function declaration_type_class_record_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.record.private'>,
 		declaration_type_class_record_private$Slots
 	>
-): ReturnType<typeof b.recordDeclarationClass> => {
+): ReturnType<typeof b.recordDeclarationClass> {
+	currentHandle()?.admitArguments?.('declaration.type.class.record.private', arguments, 1);
 	refuseOtherPath('declaration.type.class.record.private', input);
 	return declaration_type_class_record_private$575(input);
-};
-const declaration_type_class_record_private_file = (
+}
+
+function declaration_type_class_record_private_file(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.record.private.file'>,
 		declaration_type_class_record_private_file$Slots
 	>
-): ReturnType<typeof b.recordDeclarationClass> => {
+): ReturnType<typeof b.recordDeclarationClass> {
+	currentHandle()?.admitArguments?.('declaration.type.class.record.private.file', arguments, 1);
 	refuseOtherPath('declaration.type.class.record.private.file', input);
 	return declaration_type_class_record_private_file$575(input);
-};
-const declaration_type_class_record_private_protected = (
+}
+
+function declaration_type_class_record_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.record.private.protected'>,
 		declaration_type_class_record_private_protected$Slots
 	>
-): ReturnType<typeof b.recordDeclarationClass> => {
+): ReturnType<typeof b.recordDeclarationClass> {
+	currentHandle()?.admitArguments?.('declaration.type.class.record.private.protected', arguments, 1);
 	refuseOtherPath('declaration.type.class.record.private.protected', input);
 	return declaration_type_class_record_private_protected$575(input);
-};
-const declaration_type_class_record_protected = (
+}
+
+function declaration_type_class_record_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.record.protected'>,
 		declaration_type_class_record_protected$Slots
 	>
-): ReturnType<typeof b.recordDeclarationClass> => {
+): ReturnType<typeof b.recordDeclarationClass> {
+	currentHandle()?.admitArguments?.('declaration.type.class.record.protected', arguments, 1);
 	refuseOtherPath('declaration.type.class.record.protected', input);
 	return declaration_type_class_record_protected$575(input);
-};
-const declaration_type_class_record_protected_internal = (
+}
+
+function declaration_type_class_record_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.record.protected.internal'>,
 		declaration_type_class_record_protected_internal$Slots
 	>
-): ReturnType<typeof b.recordDeclarationClass> => {
+): ReturnType<typeof b.recordDeclarationClass> {
+	currentHandle()?.admitArguments?.('declaration.type.class.record.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.type.class.record.protected.internal', input);
 	return declaration_type_class_record_protected_internal$575(input);
-};
-const declaration_type_class_record_public = (
+}
+
+function declaration_type_class_record_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.record.public'>,
 		declaration_type_class_record_public$Slots
 	>
-): ReturnType<typeof b.recordDeclarationClass> => {
+): ReturnType<typeof b.recordDeclarationClass> {
+	currentHandle()?.admitArguments?.('declaration.type.class.record.public', arguments, 1);
 	refuseOtherPath('declaration.type.class.record.public', input);
 	return declaration_type_class_record_public$575(input);
-};
-const declaration_type_class_record_public_internal = (
+}
+
+function declaration_type_class_record_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.record.public.internal'>,
 		declaration_type_class_record_public_internal$Slots
 	>
-): ReturnType<typeof b.recordDeclarationClass> => {
+): ReturnType<typeof b.recordDeclarationClass> {
+	currentHandle()?.admitArguments?.('declaration.type.class.record.public.internal', arguments, 1);
 	refuseOtherPath('declaration.type.class.record.public.internal', input);
 	return declaration_type_class_record_public_internal$575(input);
-};
-const declaration_type_delegate = (
+}
+
+function declaration_type_delegate(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.delegate'>, declaration_type_delegate$Slots>
-): ReturnType<typeof b.delegateDeclaration> => {
+): ReturnType<typeof b.delegateDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.delegate', arguments, 1);
 	refuseOtherPath('declaration.type.delegate', input);
 	return declaration_type_delegate$280(input);
-};
-const declaration_type_delegate_private = (
+}
+
+function declaration_type_delegate_private(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.delegate.private'>, declaration_type_delegate_private$Slots>
-): ReturnType<typeof b.delegateDeclaration> => {
+): ReturnType<typeof b.delegateDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.delegate.private', arguments, 1);
 	refuseOtherPath('declaration.type.delegate.private', input);
 	return declaration_type_delegate_private$280(input);
-};
-const declaration_type_delegate_private_file = (
+}
+
+function declaration_type_delegate_private_file(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.delegate.private.file'>,
 		declaration_type_delegate_private_file$Slots
 	>
-): ReturnType<typeof b.delegateDeclaration> => {
+): ReturnType<typeof b.delegateDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.delegate.private.file', arguments, 1);
 	refuseOtherPath('declaration.type.delegate.private.file', input);
 	return declaration_type_delegate_private_file$280(input);
-};
-const declaration_type_delegate_private_protected = (
+}
+
+function declaration_type_delegate_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.delegate.private.protected'>,
 		declaration_type_delegate_private_protected$Slots
 	>
-): ReturnType<typeof b.delegateDeclaration> => {
+): ReturnType<typeof b.delegateDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.delegate.private.protected', arguments, 1);
 	refuseOtherPath('declaration.type.delegate.private.protected', input);
 	return declaration_type_delegate_private_protected$280(input);
-};
-const declaration_type_delegate_protected = (
+}
+
+function declaration_type_delegate_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.delegate.protected'>,
 		declaration_type_delegate_protected$Slots
 	>
-): ReturnType<typeof b.delegateDeclaration> => {
+): ReturnType<typeof b.delegateDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.delegate.protected', arguments, 1);
 	refuseOtherPath('declaration.type.delegate.protected', input);
 	return declaration_type_delegate_protected$280(input);
-};
-const declaration_type_delegate_protected_internal = (
+}
+
+function declaration_type_delegate_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.delegate.protected.internal'>,
 		declaration_type_delegate_protected_internal$Slots
 	>
-): ReturnType<typeof b.delegateDeclaration> => {
+): ReturnType<typeof b.delegateDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.delegate.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.type.delegate.protected.internal', input);
 	return declaration_type_delegate_protected_internal$280(input);
-};
-const declaration_type_delegate_public = (
+}
+
+function declaration_type_delegate_public(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.delegate.public'>, declaration_type_delegate_public$Slots>
-): ReturnType<typeof b.delegateDeclaration> => {
+): ReturnType<typeof b.delegateDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.delegate.public', arguments, 1);
 	refuseOtherPath('declaration.type.delegate.public', input);
 	return declaration_type_delegate_public$280(input);
-};
-const declaration_type_delegate_public_internal = (
+}
+
+function declaration_type_delegate_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.delegate.public.internal'>,
 		declaration_type_delegate_public_internal$Slots
 	>
-): ReturnType<typeof b.delegateDeclaration> => {
+): ReturnType<typeof b.delegateDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.delegate.public.internal', arguments, 1);
 	refuseOtherPath('declaration.type.delegate.public.internal', input);
 	return declaration_type_delegate_public_internal$280(input);
-};
-const declaration_type_enum = (
+}
+
+function declaration_type_enum(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
-): ReturnType<typeof b.enumDeclarationWithoutBody> | ReturnType<typeof b.enumDeclarationWithBody> => {
+): ReturnType<typeof b.enumDeclarationWithoutBody> | ReturnType<typeof b.enumDeclarationWithBody> {
+	currentHandle()?.admitArguments?.('declaration.type.enum', arguments, 1);
 	refuseOtherPath('declaration.type.enum', input);
 	if ((input.members ?? []).length === 0 && input.name !== undefined) return declaration_type_enum$572(input);
 	return declaration_type_enum$571(input);
-};
-const declaration_type_enum_private = (
+}
+
+function declaration_type_enum_private(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.enum.private'>, declaration_type_enum_private$Slots>
-): ReturnType<typeof b.enumDeclarationWithoutBody> | ReturnType<typeof b.enumDeclarationWithBody> => {
+): ReturnType<typeof b.enumDeclarationWithoutBody> | ReturnType<typeof b.enumDeclarationWithBody> {
+	currentHandle()?.admitArguments?.('declaration.type.enum.private', arguments, 1);
 	refuseOtherPath('declaration.type.enum.private', input);
 	if ((input.members ?? []).length === 0 && input.name !== undefined) return declaration_type_enum_private$572(input);
 	return declaration_type_enum_private$571(input);
-};
-const declaration_type_enum_private_file = (
+}
+
+function declaration_type_enum_private_file(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.enum.private.file'>, declaration_type_enum_private_file$Slots>
-): ReturnType<typeof b.enumDeclarationWithoutBody> | ReturnType<typeof b.enumDeclarationWithBody> => {
+): ReturnType<typeof b.enumDeclarationWithoutBody> | ReturnType<typeof b.enumDeclarationWithBody> {
+	currentHandle()?.admitArguments?.('declaration.type.enum.private.file', arguments, 1);
 	refuseOtherPath('declaration.type.enum.private.file', input);
 	if ((input.members ?? []).length === 0 && input.name !== undefined)
 		return declaration_type_enum_private_file$572(input);
 	return declaration_type_enum_private_file$571(input);
-};
-const declaration_type_enum_private_protected = (
+}
+
+function declaration_type_enum_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.enum.private.protected'>,
 		declaration_type_enum_private_protected$Slots
 	>
-): ReturnType<typeof b.enumDeclarationWithoutBody> | ReturnType<typeof b.enumDeclarationWithBody> => {
+): ReturnType<typeof b.enumDeclarationWithoutBody> | ReturnType<typeof b.enumDeclarationWithBody> {
+	currentHandle()?.admitArguments?.('declaration.type.enum.private.protected', arguments, 1);
 	refuseOtherPath('declaration.type.enum.private.protected', input);
 	if ((input.members ?? []).length === 0 && input.name !== undefined)
 		return declaration_type_enum_private_protected$572(input);
 	return declaration_type_enum_private_protected$571(input);
-};
-const declaration_type_enum_protected = (
+}
+
+function declaration_type_enum_protected(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.enum.protected'>, declaration_type_enum_protected$Slots>
-): ReturnType<typeof b.enumDeclarationWithoutBody> | ReturnType<typeof b.enumDeclarationWithBody> => {
+): ReturnType<typeof b.enumDeclarationWithoutBody> | ReturnType<typeof b.enumDeclarationWithBody> {
+	currentHandle()?.admitArguments?.('declaration.type.enum.protected', arguments, 1);
 	refuseOtherPath('declaration.type.enum.protected', input);
 	if ((input.members ?? []).length === 0 && input.name !== undefined) return declaration_type_enum_protected$572(input);
 	return declaration_type_enum_protected$571(input);
-};
-const declaration_type_enum_protected_internal = (
+}
+
+function declaration_type_enum_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.enum.protected.internal'>,
 		declaration_type_enum_protected_internal$Slots
 	>
-): ReturnType<typeof b.enumDeclarationWithoutBody> | ReturnType<typeof b.enumDeclarationWithBody> => {
+): ReturnType<typeof b.enumDeclarationWithoutBody> | ReturnType<typeof b.enumDeclarationWithBody> {
+	currentHandle()?.admitArguments?.('declaration.type.enum.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.type.enum.protected.internal', input);
 	if ((input.members ?? []).length === 0 && input.name !== undefined)
 		return declaration_type_enum_protected_internal$572(input);
 	return declaration_type_enum_protected_internal$571(input);
-};
-const declaration_type_enum_public = (
+}
+
+function declaration_type_enum_public(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.enum.public'>, declaration_type_enum_public$Slots>
-): ReturnType<typeof b.enumDeclarationWithoutBody> | ReturnType<typeof b.enumDeclarationWithBody> => {
+): ReturnType<typeof b.enumDeclarationWithoutBody> | ReturnType<typeof b.enumDeclarationWithBody> {
+	currentHandle()?.admitArguments?.('declaration.type.enum.public', arguments, 1);
 	refuseOtherPath('declaration.type.enum.public', input);
 	if ((input.members ?? []).length === 0 && input.name !== undefined) return declaration_type_enum_public$572(input);
 	return declaration_type_enum_public$571(input);
-};
-const declaration_type_enum_public_internal = (
+}
+
+function declaration_type_enum_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.enum.public.internal'>,
 		declaration_type_enum_public_internal$Slots
 	>
-): ReturnType<typeof b.enumDeclarationWithoutBody> | ReturnType<typeof b.enumDeclarationWithBody> => {
+): ReturnType<typeof b.enumDeclarationWithoutBody> | ReturnType<typeof b.enumDeclarationWithBody> {
+	currentHandle()?.admitArguments?.('declaration.type.enum.public.internal', arguments, 1);
 	refuseOtherPath('declaration.type.enum.public.internal', input);
 	if ((input.members ?? []).length === 0 && input.name !== undefined)
 		return declaration_type_enum_public_internal$572(input);
 	return declaration_type_enum_public_internal$571(input);
-};
-const declaration_type_interface = (
+}
+
+function declaration_type_interface(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
-): ReturnType<typeof b.interfaceDeclaration> => {
+): ReturnType<typeof b.interfaceDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.interface', arguments, 1);
 	refuseOtherPath('declaration.type.interface', input);
 	return declaration_type_interface$278(input);
-};
-const declaration_type_interface_private = (
+}
+
+function declaration_type_interface_private(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.interface.private'>, declaration_type_interface_private$Slots>
-): ReturnType<typeof b.interfaceDeclaration> => {
+): ReturnType<typeof b.interfaceDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.interface.private', arguments, 1);
 	refuseOtherPath('declaration.type.interface.private', input);
 	return declaration_type_interface_private$278(input);
-};
-const declaration_type_interface_private_file = (
+}
+
+function declaration_type_interface_private_file(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.interface.private.file'>,
 		declaration_type_interface_private_file$Slots
 	>
-): ReturnType<typeof b.interfaceDeclaration> => {
+): ReturnType<typeof b.interfaceDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.interface.private.file', arguments, 1);
 	refuseOtherPath('declaration.type.interface.private.file', input);
 	return declaration_type_interface_private_file$278(input);
-};
-const declaration_type_interface_private_protected = (
+}
+
+function declaration_type_interface_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.interface.private.protected'>,
 		declaration_type_interface_private_protected$Slots
 	>
-): ReturnType<typeof b.interfaceDeclaration> => {
+): ReturnType<typeof b.interfaceDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.interface.private.protected', arguments, 1);
 	refuseOtherPath('declaration.type.interface.private.protected', input);
 	return declaration_type_interface_private_protected$278(input);
-};
-const declaration_type_interface_protected = (
+}
+
+function declaration_type_interface_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.interface.protected'>,
 		declaration_type_interface_protected$Slots
 	>
-): ReturnType<typeof b.interfaceDeclaration> => {
+): ReturnType<typeof b.interfaceDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.interface.protected', arguments, 1);
 	refuseOtherPath('declaration.type.interface.protected', input);
 	return declaration_type_interface_protected$278(input);
-};
-const declaration_type_interface_protected_internal = (
+}
+
+function declaration_type_interface_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.interface.protected.internal'>,
 		declaration_type_interface_protected_internal$Slots
 	>
-): ReturnType<typeof b.interfaceDeclaration> => {
+): ReturnType<typeof b.interfaceDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.interface.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.type.interface.protected.internal', input);
 	return declaration_type_interface_protected_internal$278(input);
-};
-const declaration_type_interface_public = (
+}
+
+function declaration_type_interface_public(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.interface.public'>, declaration_type_interface_public$Slots>
-): ReturnType<typeof b.interfaceDeclaration> => {
+): ReturnType<typeof b.interfaceDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.interface.public', arguments, 1);
 	refuseOtherPath('declaration.type.interface.public', input);
 	return declaration_type_interface_public$278(input);
-};
-const declaration_type_interface_public_internal = (
+}
+
+function declaration_type_interface_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.interface.public.internal'>,
 		declaration_type_interface_public_internal$Slots
 	>
-): ReturnType<typeof b.interfaceDeclaration> => {
+): ReturnType<typeof b.interfaceDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.interface.public.internal', arguments, 1);
 	refuseOtherPath('declaration.type.interface.public.internal', input);
 	return declaration_type_interface_public_internal$278(input);
-};
-const declaration_type_struct = (
+}
+
+function declaration_type_struct(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.struct'>, declaration_type_struct$Slots>
-): ReturnType<typeof b.structDeclaration> => {
+): ReturnType<typeof b.structDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.struct', arguments, 1);
 	refuseOtherPath('declaration.type.struct', input);
 	return declaration_type_struct$272(input);
-};
-const declaration_type_struct_private = (
+}
+
+function declaration_type_struct_private(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.struct.private'>, declaration_type_struct_private$Slots>
-): ReturnType<typeof b.structDeclaration> => {
+): ReturnType<typeof b.structDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.struct.private', arguments, 1);
 	refuseOtherPath('declaration.type.struct.private', input);
 	return declaration_type_struct_private$272(input);
-};
-const declaration_type_struct_private_file = (
+}
+
+function declaration_type_struct_private_file(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.private.file'>,
 		declaration_type_struct_private_file$Slots
 	>
-): ReturnType<typeof b.structDeclaration> => {
+): ReturnType<typeof b.structDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.struct.private.file', arguments, 1);
 	refuseOtherPath('declaration.type.struct.private.file', input);
 	return declaration_type_struct_private_file$272(input);
-};
-const declaration_type_struct_private_protected = (
+}
+
+function declaration_type_struct_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.private.protected'>,
 		declaration_type_struct_private_protected$Slots
 	>
-): ReturnType<typeof b.structDeclaration> => {
+): ReturnType<typeof b.structDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.struct.private.protected', arguments, 1);
 	refuseOtherPath('declaration.type.struct.private.protected', input);
 	return declaration_type_struct_private_protected$272(input);
-};
-const declaration_type_struct_protected = (
+}
+
+function declaration_type_struct_protected(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.struct.protected'>, declaration_type_struct_protected$Slots>
-): ReturnType<typeof b.structDeclaration> => {
+): ReturnType<typeof b.structDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.struct.protected', arguments, 1);
 	refuseOtherPath('declaration.type.struct.protected', input);
 	return declaration_type_struct_protected$272(input);
-};
-const declaration_type_struct_protected_internal = (
+}
+
+function declaration_type_struct_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.protected.internal'>,
 		declaration_type_struct_protected_internal$Slots
 	>
-): ReturnType<typeof b.structDeclaration> => {
+): ReturnType<typeof b.structDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.struct.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.type.struct.protected.internal', input);
 	return declaration_type_struct_protected_internal$272(input);
-};
-const declaration_type_struct_public = (
+}
+
+function declaration_type_struct_public(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.struct.public'>, declaration_type_struct_public$Slots>
-): ReturnType<typeof b.structDeclaration> => {
+): ReturnType<typeof b.structDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.struct.public', arguments, 1);
 	refuseOtherPath('declaration.type.struct.public', input);
 	return declaration_type_struct_public$272(input);
-};
-const declaration_type_struct_public_internal = (
+}
+
+function declaration_type_struct_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.public.internal'>,
 		declaration_type_struct_public_internal$Slots
 	>
-): ReturnType<typeof b.structDeclaration> => {
+): ReturnType<typeof b.structDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.struct.public.internal', arguments, 1);
 	refuseOtherPath('declaration.type.struct.public.internal', input);
 	return declaration_type_struct_public_internal$272(input);
-};
-const declaration_type_struct_record = (
+}
+
+function declaration_type_struct_record(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.struct.record'>, declaration_type_struct_record$Slots>
-): ReturnType<typeof b.recordDeclarationStruct> => {
+): ReturnType<typeof b.recordDeclarationStruct> {
+	currentHandle()?.admitArguments?.('declaration.type.struct.record', arguments, 1);
 	refuseOtherPath('declaration.type.struct.record', input);
 	return declaration_type_struct_record$576(input);
-};
-const declaration_type_struct_record_private = (
+}
+
+function declaration_type_struct_record_private(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.record.private'>,
 		declaration_type_struct_record_private$Slots
 	>
-): ReturnType<typeof b.recordDeclarationStruct> => {
+): ReturnType<typeof b.recordDeclarationStruct> {
+	currentHandle()?.admitArguments?.('declaration.type.struct.record.private', arguments, 1);
 	refuseOtherPath('declaration.type.struct.record.private', input);
 	return declaration_type_struct_record_private$576(input);
-};
-const declaration_type_struct_record_private_file = (
+}
+
+function declaration_type_struct_record_private_file(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.record.private.file'>,
 		declaration_type_struct_record_private_file$Slots
 	>
-): ReturnType<typeof b.recordDeclarationStruct> => {
+): ReturnType<typeof b.recordDeclarationStruct> {
+	currentHandle()?.admitArguments?.('declaration.type.struct.record.private.file', arguments, 1);
 	refuseOtherPath('declaration.type.struct.record.private.file', input);
 	return declaration_type_struct_record_private_file$576(input);
-};
-const declaration_type_struct_record_private_protected = (
+}
+
+function declaration_type_struct_record_private_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.record.private.protected'>,
 		declaration_type_struct_record_private_protected$Slots
 	>
-): ReturnType<typeof b.recordDeclarationStruct> => {
+): ReturnType<typeof b.recordDeclarationStruct> {
+	currentHandle()?.admitArguments?.('declaration.type.struct.record.private.protected', arguments, 1);
 	refuseOtherPath('declaration.type.struct.record.private.protected', input);
 	return declaration_type_struct_record_private_protected$576(input);
-};
-const declaration_type_struct_record_protected = (
+}
+
+function declaration_type_struct_record_protected(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.record.protected'>,
 		declaration_type_struct_record_protected$Slots
 	>
-): ReturnType<typeof b.recordDeclarationStruct> => {
+): ReturnType<typeof b.recordDeclarationStruct> {
+	currentHandle()?.admitArguments?.('declaration.type.struct.record.protected', arguments, 1);
 	refuseOtherPath('declaration.type.struct.record.protected', input);
 	return declaration_type_struct_record_protected$576(input);
-};
-const declaration_type_struct_record_protected_internal = (
+}
+
+function declaration_type_struct_record_protected_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.record.protected.internal'>,
 		declaration_type_struct_record_protected_internal$Slots
 	>
-): ReturnType<typeof b.recordDeclarationStruct> => {
+): ReturnType<typeof b.recordDeclarationStruct> {
+	currentHandle()?.admitArguments?.('declaration.type.struct.record.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.type.struct.record.protected.internal', input);
 	return declaration_type_struct_record_protected_internal$576(input);
-};
-const declaration_type_struct_record_public = (
+}
+
+function declaration_type_struct_record_public(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.record.public'>,
 		declaration_type_struct_record_public$Slots
 	>
-): ReturnType<typeof b.recordDeclarationStruct> => {
+): ReturnType<typeof b.recordDeclarationStruct> {
+	currentHandle()?.admitArguments?.('declaration.type.struct.record.public', arguments, 1);
 	refuseOtherPath('declaration.type.struct.record.public', input);
 	return declaration_type_struct_record_public$576(input);
-};
-const declaration_type_struct_record_public_internal = (
+}
+
+function declaration_type_struct_record_public_internal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.record.public.internal'>,
 		declaration_type_struct_record_public_internal$Slots
 	>
-): ReturnType<typeof b.recordDeclarationStruct> => {
+): ReturnType<typeof b.recordDeclarationStruct> {
+	currentHandle()?.admitArguments?.('declaration.type.struct.record.public.internal', arguments, 1);
 	refuseOtherPath('declaration.type.struct.record.public.internal', input);
 	return declaration_type_struct_record_public_internal$576(input);
-};
-const declaration_type_parameter = (
+}
+
+function declaration_type_parameter(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
-): ReturnType<typeof b.typeParameter> => {
+): ReturnType<typeof b.typeParameter> {
+	currentHandle()?.admitArguments?.('declaration.type_parameter', arguments, 1);
 	refuseOtherPath('declaration.type_parameter', input);
 	return declaration_type_parameter$287(input);
-};
-const declaration_variable_constant = (
+}
+
+function declaration_variable_constant(
 	input: ArmInput<PathInput<CsharpMap, 'declaration.variable.constant'>, declaration_variable_constant$Slots>
-): ReturnType<typeof b.localDeclarationStatement> => {
+): ReturnType<typeof b.localDeclarationStatement> {
+	currentHandle()?.admitArguments?.('declaration.variable.constant', arguments, 1);
 	refuseOtherPath('declaration.variable.constant', input);
 	return declaration_variable_constant$378(input);
-};
-const element_ordering = (
+}
+
+function element_ordering(
 	input: ArmInput<PathInput<CsharpMap, 'element.ordering'>, element_ordering$Slots>
-): ReturnType<typeof b.ordering> => {
+): ReturnType<typeof b.ordering> {
+	currentHandle()?.admitArguments?.('element.ordering', arguments, 1);
 	refuseOtherPath('element.ordering', input);
 	return element_ordering$550(input);
-};
-const element_ordering_ascending = (
+}
+
+function element_ordering_ascending(
 	input: ArmInput<PathInput<CsharpMap, 'element.ordering.ascending'>, element_ordering_ascending$Slots>
-): ReturnType<typeof b.ordering> => {
+): ReturnType<typeof b.ordering> {
+	currentHandle()?.admitArguments?.('element.ordering.ascending', arguments, 1);
 	refuseOtherPath('element.ordering.ascending', input);
 	return element_ordering_ascending$550(input);
-};
-const element_ordering_descending = (
+}
+
+function element_ordering_descending(
 	input: ArmInput<PathInput<CsharpMap, 'element.ordering.descending'>, element_ordering_descending$Slots>
-): ReturnType<typeof b.ordering> => {
+): ReturnType<typeof b.ordering> {
+	currentHandle()?.admitArguments?.('element.ordering.descending', arguments, 1);
 	refuseOtherPath('element.ordering.descending', input);
 	return element_ordering_descending$550(input);
-};
-const element_pair = (
+}
+
+function element_pair(
 	input: ArmInput<PathInput<CsharpMap, 'element.pair'>, element_pair$Slots>
-): ReturnType<typeof b.anonymousObjectMemberDeclaratorArm> => {
+): ReturnType<typeof b.anonymousObjectMemberDeclaratorArm> {
+	currentHandle()?.admitArguments?.('element.pair', arguments, 1);
 	refuseOtherPath('element.pair', input);
 	return element_pair$529(input);
-};
-const element_predicate = (
+}
+
+function element_predicate(
 	input: ArmInput<PathInput<CsharpMap, 'element.predicate'>, element_predicate$Slots>
-): ReturnType<typeof b.typeParameterConstraintsClause> => {
+): ReturnType<typeof b.typeParameterConstraintsClause> {
+	currentHandle()?.admitArguments?.('element.predicate', arguments, 1);
 	refuseOtherPath('element.predicate', input);
 	return element_predicate$289(input);
-};
-const element_spread = (
+}
+
+function element_spread(
 	input: ArmInput<PathInput<CsharpMap, 'element.spread'>, element_spread$Slots>
-): ReturnType<typeof b.spreadElement> => {
+): ReturnType<typeof b.spreadElement> {
+	currentHandle()?.admitArguments?.('element.spread', arguments, 1);
 	refuseOtherPath('element.spread', input);
 	return element_spread$460(input);
-};
-const element_struct_field = (
+}
+
+function element_struct_field(
 	input: ArmInput<PathInput<CsharpMap, 'element.struct.field'>, element_struct_field$Slots>
-): ReturnType<typeof b.withInitializer> => {
+): ReturnType<typeof b.withInitializer> {
+	currentHandle()?.admitArguments?.('element.struct.field', arguments, 1);
 	refuseOtherPath('element.struct.field', input);
 	return element_struct_field$466(input);
-};
-const expression_assignment = (
+}
+
+function expression_assignment(
 	input: ArmInput<PathInput<CsharpMap, 'expression.assignment'>, expression_assignment$Slots>
-): ReturnType<typeof b.assignmentExpression> => {
+): ReturnType<typeof b.assignmentExpression> {
+	currentHandle()?.admitArguments?.('expression.assignment', arguments, 1);
 	refuseOtherPath('expression.assignment', input);
 	return expression_assignment$403(input);
-};
-const expression_assignment_compound_add = (
+}
+
+function expression_assignment_compound_add(
 	input: ArmInput<PathInput<CsharpMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
-): ReturnType<typeof b.assignmentExpression> => {
+): ReturnType<typeof b.assignmentExpression> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.add', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.add', input);
 	return expression_assignment_compound_add$403(input);
-};
-const expression_assignment_compound_bitwise_and = (
+}
+
+function expression_assignment_compound_bitwise_and(
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.bitwise_and'>,
 		expression_assignment_compound_bitwise_and$Slots
 	>
-): ReturnType<typeof b.assignmentExpression> => {
+): ReturnType<typeof b.assignmentExpression> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.bitwise_and', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.bitwise_and', input);
 	return expression_assignment_compound_bitwise_and$403(input);
-};
-const expression_assignment_compound_bitwise_or = (
+}
+
+function expression_assignment_compound_bitwise_or(
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.bitwise_or'>,
 		expression_assignment_compound_bitwise_or$Slots
 	>
-): ReturnType<typeof b.assignmentExpression> => {
+): ReturnType<typeof b.assignmentExpression> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.bitwise_or', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.bitwise_or', input);
 	return expression_assignment_compound_bitwise_or$403(input);
-};
-const expression_assignment_compound_bitwise_xor = (
+}
+
+function expression_assignment_compound_bitwise_xor(
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.bitwise_xor'>,
 		expression_assignment_compound_bitwise_xor$Slots
 	>
-): ReturnType<typeof b.assignmentExpression> => {
+): ReturnType<typeof b.assignmentExpression> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.bitwise_xor', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.bitwise_xor', input);
 	return expression_assignment_compound_bitwise_xor$403(input);
-};
-const expression_assignment_compound_coalesce = (
+}
+
+function expression_assignment_compound_coalesce(
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.coalesce'>,
 		expression_assignment_compound_coalesce$Slots
 	>
-): ReturnType<typeof b.assignmentExpression> => {
+): ReturnType<typeof b.assignmentExpression> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.coalesce', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.coalesce', input);
 	return expression_assignment_compound_coalesce$403(input);
-};
-const expression_assignment_compound_divide = (
+}
+
+function expression_assignment_compound_divide(
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.divide'>,
 		expression_assignment_compound_divide$Slots
 	>
-): ReturnType<typeof b.assignmentExpression> => {
+): ReturnType<typeof b.assignmentExpression> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.divide', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.divide', input);
 	return expression_assignment_compound_divide$403(input);
-};
-const expression_assignment_compound_modulo = (
+}
+
+function expression_assignment_compound_modulo(
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.modulo'>,
 		expression_assignment_compound_modulo$Slots
 	>
-): ReturnType<typeof b.assignmentExpression> => {
+): ReturnType<typeof b.assignmentExpression> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.modulo', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.modulo', input);
 	return expression_assignment_compound_modulo$403(input);
-};
-const expression_assignment_compound_multiply = (
+}
+
+function expression_assignment_compound_multiply(
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.multiply'>,
 		expression_assignment_compound_multiply$Slots
 	>
-): ReturnType<typeof b.assignmentExpression> => {
+): ReturnType<typeof b.assignmentExpression> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.multiply', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.multiply', input);
 	return expression_assignment_compound_multiply$403(input);
-};
-const expression_assignment_compound_shift_left = (
+}
+
+function expression_assignment_compound_shift_left(
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.shift_left'>,
 		expression_assignment_compound_shift_left$Slots
 	>
-): ReturnType<typeof b.assignmentExpression> => {
+): ReturnType<typeof b.assignmentExpression> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.shift_left', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.shift_left', input);
 	return expression_assignment_compound_shift_left$403(input);
-};
-const expression_assignment_compound_shift_right = (
+}
+
+function expression_assignment_compound_shift_right(
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.shift_right'>,
 		expression_assignment_compound_shift_right$Slots
 	>
-): ReturnType<typeof b.assignmentExpression> => {
+): ReturnType<typeof b.assignmentExpression> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.shift_right', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.shift_right', input);
 	return expression_assignment_compound_shift_right$403(input);
-};
-const expression_assignment_compound_shift_right_unsigned = (
+}
+
+function expression_assignment_compound_shift_right_unsigned(
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.shift_right_unsigned'>,
 		expression_assignment_compound_shift_right_unsigned$Slots
 	>
-): ReturnType<typeof b.assignmentExpression> => {
+): ReturnType<typeof b.assignmentExpression> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.shift_right_unsigned', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.shift_right_unsigned', input);
 	return expression_assignment_compound_shift_right_unsigned$403(input);
-};
-const expression_assignment_compound_subtract = (
+}
+
+function expression_assignment_compound_subtract(
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.subtract'>,
 		expression_assignment_compound_subtract$Slots
 	>
-): ReturnType<typeof b.assignmentExpression> => {
+): ReturnType<typeof b.assignmentExpression> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.subtract', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.subtract', input);
 	return expression_assignment_compound_subtract$403(input);
-};
-const expression_await = (
+}
+
+function expression_await(
 	input: ArmInput<PathInput<CsharpMap, 'expression.await'>, expression_await$Slots>
-): ReturnType<typeof b.awaitExpression> => {
+): ReturnType<typeof b.awaitExpression> {
+	currentHandle()?.admitArguments?.('expression.await', arguments, 1);
 	refuseOtherPath('expression.await', input);
 	return expression_await$432(input);
-};
-const expression_binary_arithmetic_add = (
+}
+
+function expression_binary_arithmetic_add(
 	input: ArmInput<PathInput<CsharpMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.arithmetic.add', arguments, 1);
 	refuseOtherPath('expression.binary.arithmetic.add', input);
 	return expression_binary_arithmetic_add$404(input);
-};
-const expression_binary_arithmetic_divide = (
+}
+
+function expression_binary_arithmetic_divide(
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.arithmetic.divide'>,
 		expression_binary_arithmetic_divide$Slots
 	>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.arithmetic.divide', arguments, 1);
 	refuseOtherPath('expression.binary.arithmetic.divide', input);
 	return expression_binary_arithmetic_divide$404(input);
-};
-const expression_binary_arithmetic_modulo = (
+}
+
+function expression_binary_arithmetic_modulo(
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.arithmetic.modulo'>,
 		expression_binary_arithmetic_modulo$Slots
 	>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.arithmetic.modulo', arguments, 1);
 	refuseOtherPath('expression.binary.arithmetic.modulo', input);
 	return expression_binary_arithmetic_modulo$404(input);
-};
-const expression_binary_arithmetic_multiply = (
+}
+
+function expression_binary_arithmetic_multiply(
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.arithmetic.multiply'>,
 		expression_binary_arithmetic_multiply$Slots
 	>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.arithmetic.multiply', arguments, 1);
 	refuseOtherPath('expression.binary.arithmetic.multiply', input);
 	return expression_binary_arithmetic_multiply$404(input);
-};
-const expression_binary_arithmetic_subtract = (
+}
+
+function expression_binary_arithmetic_subtract(
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.arithmetic.subtract'>,
 		expression_binary_arithmetic_subtract$Slots
 	>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.arithmetic.subtract', arguments, 1);
 	refuseOtherPath('expression.binary.arithmetic.subtract', input);
 	return expression_binary_arithmetic_subtract$404(input);
-};
-const expression_binary_bitwise_and = (
+}
+
+function expression_binary_bitwise_and(
 	input: ArmInput<PathInput<CsharpMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.bitwise.and', arguments, 1);
 	refuseOtherPath('expression.binary.bitwise.and', input);
 	return expression_binary_bitwise_and$404(input);
-};
-const expression_binary_bitwise_or = (
+}
+
+function expression_binary_bitwise_or(
 	input: ArmInput<PathInput<CsharpMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.bitwise.or', arguments, 1);
 	refuseOtherPath('expression.binary.bitwise.or', input);
 	return expression_binary_bitwise_or$404(input);
-};
-const expression_binary_bitwise_xor = (
+}
+
+function expression_binary_bitwise_xor(
 	input: ArmInput<PathInput<CsharpMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.bitwise.xor', arguments, 1);
 	refuseOtherPath('expression.binary.bitwise.xor', input);
 	return expression_binary_bitwise_xor$404(input);
-};
-const expression_binary_coalesce = (
+}
+
+function expression_binary_coalesce(
 	input: ArmInput<PathInput<CsharpMap, 'expression.binary.coalesce'>, expression_binary_coalesce$Slots>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.coalesce', arguments, 1);
 	refuseOtherPath('expression.binary.coalesce', input);
 	return expression_binary_coalesce$404(input);
-};
-const expression_binary_comparison_equal = (
+}
+
+function expression_binary_comparison_equal(
 	input: ArmInput<PathInput<CsharpMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.comparison.equal', arguments, 1);
 	refuseOtherPath('expression.binary.comparison.equal', input);
 	return expression_binary_comparison_equal$404(input);
-};
-const expression_binary_comparison_greater = (
+}
+
+function expression_binary_comparison_greater(
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.comparison.greater'>,
 		expression_binary_comparison_greater$Slots
 	>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.comparison.greater', arguments, 1);
 	refuseOtherPath('expression.binary.comparison.greater', input);
 	return expression_binary_comparison_greater$404(input);
-};
-const expression_binary_comparison_greater_equal = (
+}
+
+function expression_binary_comparison_greater_equal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.comparison.greater_equal'>,
 		expression_binary_comparison_greater_equal$Slots
 	>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.comparison.greater_equal', arguments, 1);
 	refuseOtherPath('expression.binary.comparison.greater_equal', input);
 	return expression_binary_comparison_greater_equal$404(input);
-};
-const expression_binary_comparison_less = (
+}
+
+function expression_binary_comparison_less(
 	input: ArmInput<PathInput<CsharpMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.comparison.less', arguments, 1);
 	refuseOtherPath('expression.binary.comparison.less', input);
 	return expression_binary_comparison_less$404(input);
-};
-const expression_binary_comparison_less_equal = (
+}
+
+function expression_binary_comparison_less_equal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.comparison.less_equal'>,
 		expression_binary_comparison_less_equal$Slots
 	>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.comparison.less_equal', arguments, 1);
 	refuseOtherPath('expression.binary.comparison.less_equal', input);
 	return expression_binary_comparison_less_equal$404(input);
-};
-const expression_binary_comparison_not_equal = (
+}
+
+function expression_binary_comparison_not_equal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.comparison.not_equal'>,
 		expression_binary_comparison_not_equal$Slots
 	>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.comparison.not_equal', arguments, 1);
 	refuseOtherPath('expression.binary.comparison.not_equal', input);
 	return expression_binary_comparison_not_equal$404(input);
-};
-const expression_binary_logical_and = (
+}
+
+function expression_binary_logical_and(
 	input: ArmInput<PathInput<CsharpMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.logical.and', arguments, 1);
 	refuseOtherPath('expression.binary.logical.and', input);
 	return expression_binary_logical_and$404(input);
-};
-const expression_binary_logical_or = (
+}
+
+function expression_binary_logical_or(
 	input: ArmInput<PathInput<CsharpMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.logical.or', arguments, 1);
 	refuseOtherPath('expression.binary.logical.or', input);
 	return expression_binary_logical_or$404(input);
-};
-const expression_binary_membership_instanceof = (
+}
+
+function expression_binary_membership_instanceof(
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.membership.instanceof'>,
 		expression_binary_membership_instanceof$Slots
 	>
-): ReturnType<typeof b.isExpression> => {
+): ReturnType<typeof b.isExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.membership.instanceof', arguments, 1);
 	refuseOtherPath('expression.binary.membership.instanceof', input);
 	return expression_binary_membership_instanceof$424(input);
-};
-const expression_binary_shift_left = (
+}
+
+function expression_binary_shift_left(
 	input: ArmInput<PathInput<CsharpMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.shift.left', arguments, 1);
 	refuseOtherPath('expression.binary.shift.left', input);
 	return expression_binary_shift_left$404(input);
-};
-const expression_binary_shift_right = (
+}
+
+function expression_binary_shift_right(
 	input: ArmInput<PathInput<CsharpMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.shift.right', arguments, 1);
 	refuseOtherPath('expression.binary.shift.right', input);
 	return expression_binary_shift_right$404(input);
-};
-const expression_binary_shift_right_unsigned = (
+}
+
+function expression_binary_shift_right_unsigned(
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.shift.right_unsigned'>,
 		expression_binary_shift_right_unsigned$Slots
 	>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.shift.right_unsigned', arguments, 1);
 	refuseOtherPath('expression.binary.shift.right_unsigned', input);
 	return expression_binary_shift_right_unsigned$404(input);
-};
-const expression_call_construct_inferred = (
+}
+
+function expression_call_construct_inferred(
 	input: ArmInput<PathInput<CsharpMap, 'expression.call.construct.inferred'>, expression_call_construct_inferred$Slots>
-): ReturnType<typeof b.implicitObjectCreationExpression> => {
+): ReturnType<typeof b.implicitObjectCreationExpression> {
+	currentHandle()?.admitArguments?.('expression.call.construct.inferred', arguments, 1);
 	refuseOtherPath('expression.call.construct.inferred', input);
 	return expression_call_construct_inferred$455(input);
-};
-const expression_call_member = (
+}
+
+function expression_call_member(
 	input: ArmInput<PathInput<CsharpMap, 'expression.call.member'>, expression_call_member$Slots>
-): ReturnType<typeof b.invocationExpression> => {
+): ReturnType<typeof b.invocationExpression> {
+	currentHandle()?.admitArguments?.('expression.call.member', arguments, 1);
 	refuseOtherPath('expression.call.member', input);
 	return expression_call_member$427(input);
-};
-const expression_cast = (
+}
+
+function expression_cast(
 	input: ArmInput<PathInput<CsharpMap, 'expression.cast'>, expression_cast$Slots>
-): ReturnType<typeof b.castExpression> => {
+): ReturnType<typeof b.castExpression> {
+	currentHandle()?.admitArguments?.('expression.cast', arguments, 1);
 	refuseOtherPath('expression.cast', input);
 	return expression_cast$425(input);
-};
-const expression_cast_conditional = (
+}
+
+function expression_cast_conditional(
 	input: ArmInput<PathInput<CsharpMap, 'expression.cast.conditional'>, expression_cast_conditional$Slots>
-): ReturnType<typeof b.asExpression> => {
+): ReturnType<typeof b.asExpression> {
+	currentHandle()?.admitArguments?.('expression.cast.conditional', arguments, 1);
 	refuseOtherPath('expression.cast.conditional', input);
 	return expression_cast_conditional$423(input);
-};
-const expression_cast_non_null = (
+}
+
+function expression_cast_non_null(
 	input: ArmInput<PathInput<CsharpMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
-): ReturnType<typeof b.postfixUnaryExpressionNonNull> => {
+): ReturnType<typeof b.postfixUnaryExpressionNonNull> {
+	currentHandle()?.admitArguments?.('expression.cast.non_null', arguments, 1);
 	refuseOtherPath('expression.cast.non_null', input);
 	return expression_cast_non_null$562(input);
-};
-const expression_checked = (
+}
+
+function expression_checked(
 	input: ArmInput<PathInput<CsharpMap, 'expression.checked'>, expression_checked$Slots>
-): ReturnType<typeof b.checkedExpression> => {
+): ReturnType<typeof b.checkedExpression> {
+	currentHandle()?.admitArguments?.('expression.checked', arguments, 1);
 	refuseOtherPath('expression.checked', input);
 	return expression_checked$426(input);
-};
-const expression_collection_list = (
+}
+
+function expression_collection_list(
 	input: ArmInput<PathInput<CsharpMap, 'expression.collection.list'>, expression_collection_list$Slots>
-): ReturnType<typeof b.collectionExpression> | ReturnType<typeof b.arrayCreationExpression> => {
+): ReturnType<typeof b.collectionExpression> | ReturnType<typeof b.arrayCreationExpression> {
+	currentHandle()?.admitArguments?.('expression.collection.list', arguments, 1);
 	refuseOtherPath('expression.collection.list', input);
 	if (input.dimensions === undefined && input.lengths === undefined && input.type === undefined)
 		return expression_collection_list$457(input);
@@ -353641,28 +354491,34 @@ const expression_collection_list = (
 		{ absent: ['dimensions', 'lengths', 'type'], required: [] },
 		{ absent: [], required: ['dimensions', 'lengths', 'type'] }
 	]);
-};
-const expression_collection_list_bare = (
+}
+
+function expression_collection_list_bare(
 	input: ArmInput<PathInput<CsharpMap, 'expression.collection.list.bare'>, expression_collection_list_bare$Slots>
-): ReturnType<typeof b.initializerExpression> => {
+): ReturnType<typeof b.initializerExpression> {
+	currentHandle()?.admitArguments?.('expression.collection.list.bare', arguments, 1);
 	refuseOtherPath('expression.collection.list.bare', input);
 	return expression_collection_list_bare$461(input);
-};
-const expression_collection_list_inferred = (
+}
+
+function expression_collection_list_inferred(
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.collection.list.inferred'>,
 		expression_collection_list_inferred$Slots
 	>
-): ReturnType<typeof b.implicitArrayCreationExpression> => {
+): ReturnType<typeof b.implicitArrayCreationExpression> {
+	currentHandle()?.admitArguments?.('expression.collection.list.inferred', arguments, 1);
 	refuseOtherPath('expression.collection.list.inferred', input);
 	return expression_collection_list_inferred$454(input);
-};
-const expression_collection_list_stack_allocated = (
+}
+
+function expression_collection_list_stack_allocated(
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.collection.list.stack_allocated'>,
 		expression_collection_list_stack_allocated$Slots
 	>
-): ReturnType<typeof b.implicitStackallocExpression> | ReturnType<typeof b.stackallocExpression> => {
+): ReturnType<typeof b.implicitStackallocExpression> | ReturnType<typeof b.stackallocExpression> {
+	currentHandle()?.admitArguments?.('expression.collection.list.stack_allocated', arguments, 1);
 	refuseOtherPath('expression.collection.list.stack_allocated', input);
 	if (input.dimensions === undefined && input.lengths === undefined && input.type === undefined)
 		return expression_collection_list_stack_allocated$456(input);
@@ -353672,85 +354528,111 @@ const expression_collection_list_stack_allocated = (
 		{ absent: ['dimensions', 'lengths', 'type'], required: [] },
 		{ absent: [], required: ['dimensions', 'lengths', 'type'] }
 	]);
-};
-const expression_collection_object = (
+}
+
+function expression_collection_object(
 	input: ArmInput<PathInput<CsharpMap, 'expression.collection.object'>, expression_collection_object$Slots>
-): ReturnType<typeof b.anonymousObjectCreationExpression> => {
+): ReturnType<typeof b.anonymousObjectCreationExpression> {
+	currentHandle()?.admitArguments?.('expression.collection.object', arguments, 1);
 	refuseOtherPath('expression.collection.object', input);
 	return expression_collection_object$452(input);
-};
-const expression_collection_tuple = (
+}
+
+function expression_collection_tuple(
 	input: ArmInput<PathInput<CsharpMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
-): ReturnType<typeof b.tupleExpression> => {
+): ReturnType<typeof b.tupleExpression> {
+	currentHandle()?.admitArguments?.('expression.collection.tuple', arguments, 1);
 	refuseOtherPath('expression.collection.tuple', input);
 	return expression_collection_tuple$475(input);
-};
-const expression_comprehension_query = (
+}
+
+function expression_comprehension_query(
 	input: ArmInput<PathInput<CsharpMap, 'expression.comprehension.query'>, expression_comprehension_query$Slots>
-): ReturnType<typeof b.queryExpression> => {
+): ReturnType<typeof b.queryExpression> {
+	currentHandle()?.admitArguments?.('expression.comprehension.query', arguments, 1);
 	refuseOtherPath('expression.comprehension.query', input);
 	return expression_comprehension_query$408(input);
-};
-const expression_conditional = (
+}
+
+function expression_conditional(
 	input: ArmInput<PathInput<CsharpMap, 'expression.conditional'>, expression_conditional$Slots>
-): ReturnType<typeof b.conditionalExpression> => {
+): ReturnType<typeof b.conditionalExpression> {
+	currentHandle()?.admitArguments?.('expression.conditional', arguments, 1);
 	refuseOtherPath('expression.conditional', input);
 	return expression_conditional$421(input);
-};
-const expression_declaration = (
+}
+
+function expression_declaration(
 	input: ArmInput<PathInput<CsharpMap, 'expression.declaration'>, expression_declaration$Slots>
-): ReturnType<typeof b.declarationExpression> => {
+): ReturnType<typeof b.declarationExpression> {
+	currentHandle()?.admitArguments?.('expression.declaration', arguments, 1);
 	refuseOtherPath('expression.declaration', input);
 	return expression_declaration$462(input);
-};
-const expression_function = (
+}
+
+function expression_function(
 	input: ArmInput<PathInput<CsharpMap, 'expression.function'>, expression_function$Slots>
-): ReturnType<typeof b.anonymousMethodExpression> => {
+): ReturnType<typeof b.anonymousMethodExpression> {
+	currentHandle()?.admitArguments?.('expression.function', arguments, 1);
 	refuseOtherPath('expression.function', input);
 	return expression_function$451(input);
-};
-const expression_interpolation = (
+}
+
+function expression_interpolation(
 	input: ArmInput<PathInput<CsharpMap, 'expression.interpolation'>, expression_interpolation$Slots>
-): ReturnType<typeof b.interpolation> => {
+): ReturnType<typeof b.interpolation> {
+	currentHandle()?.admitArguments?.('expression.interpolation', arguments, 1);
 	refuseOtherPath('expression.interpolation', input);
 	return expression_interpolation$439(input);
-};
-const expression_interpolation_format = (
+}
+
+function expression_interpolation_format(
 	input: PathInput<CsharpMap, 'expression.interpolation.format'>
-): ReturnType<typeof b.interpolationFormatClause> => {
+): ReturnType<typeof b.interpolationFormatClause> {
+	currentHandle()?.admitArguments?.('expression.interpolation.format', arguments, 1);
 	refuseOtherPath('expression.interpolation.format', input);
 	return expression_interpolation_format$441(input);
-};
-const expression_lambda = (
+}
+
+function expression_lambda(
 	input: ArmInput<PathInput<CsharpMap, 'expression.lambda'>, expression_lambda$Slots>
-): ReturnType<typeof b.lambdaExpression> => {
+): ReturnType<typeof b.lambdaExpression> {
+	currentHandle()?.admitArguments?.('expression.lambda', arguments, 1);
 	refuseOtherPath('expression.lambda', input);
 	if (input.parameters !== undefined) return expression_lambda$447(input);
 	throw noFormBuildsError('csharp', 'expression.lambda', input, [{ absent: [], required: ['parameters'] }]);
-};
-const expression_makeref = (
+}
+
+function expression_makeref(
 	input: ArmInput<PathInput<CsharpMap, 'expression.makeref'>, expression_makeref$Slots>
-): ReturnType<typeof b.makerefExpression> => {
+): ReturnType<typeof b.makerefExpression> {
+	currentHandle()?.admitArguments?.('expression.makeref', arguments, 1);
 	refuseOtherPath('expression.makeref', input);
 	return expression_makeref$469(input);
-};
-const expression_member = (
+}
+
+function expression_member(
 	input: ArmInput<PathInput<CsharpMap, 'expression.member'>, expression_member$Slots>
-): ReturnType<typeof b.conditionalAccessExpressionMember> | ReturnType<typeof b.memberAccessExpression> => {
+): ReturnType<typeof b.conditionalAccessExpressionMember> | ReturnType<typeof b.memberAccessExpression> {
+	currentHandle()?.admitArguments?.('expression.member', arguments, 1);
 	refuseOtherPath('expression.member', input);
 	if ((input.$modifiers ?? []).includes('optionalChain') && input.object !== undefined && input.property !== undefined)
 		return expression_member$577(input);
 	return expression_member$442(input);
-};
-const expression_member_pointer = (
+}
+
+function expression_member_pointer(
 	input: ArmInput<PathInput<CsharpMap, 'expression.member.pointer'>, expression_member_pointer$Slots>
-): ReturnType<typeof b.memberAccessExpression> => {
+): ReturnType<typeof b.memberAccessExpression> {
+	currentHandle()?.admitArguments?.('expression.member.pointer', arguments, 1);
 	refuseOtherPath('expression.member.pointer', input);
 	return expression_member_pointer$442(input);
-};
-const expression_parenthesized = (
+}
+
+function expression_parenthesized(
 	input: ArmInput<PathInput<CsharpMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
-): ReturnType<typeof b.parenthesizedLvalueExpression> | ReturnType<typeof b.parenthesizedExpression> => {
+): ReturnType<typeof b.parenthesizedLvalueExpression> | ReturnType<typeof b.parenthesizedExpression> {
+	currentHandle()?.admitArguments?.('expression.parenthesized', arguments, 1);
 	refuseOtherPath('expression.parenthesized', input);
 	if (
 		(input.expression === undefined ||
@@ -353761,178 +354643,236 @@ const expression_parenthesized = (
 	)
 		return expression_parenthesized$446(input);
 	return expression_parenthesized$445(input);
-};
-const expression_range_exclusive = (
+}
+
+function expression_range_exclusive(
 	input: ArmInput<PathInput<CsharpMap, 'expression.range.exclusive'>, expression_range_exclusive$Slots>
-): ReturnType<typeof b.rangeExpression> => {
+): ReturnType<typeof b.rangeExpression> {
+	currentHandle()?.admitArguments?.('expression.range.exclusive', arguments, 1);
 	refuseOtherPath('expression.range.exclusive', input);
 	return expression_range_exclusive$474(input);
-};
-const expression_reference = (
+}
+
+function expression_reference(
 	input: ArmInput<PathInput<CsharpMap, 'expression.reference'>, expression_reference$Slots>
-): ReturnType<typeof b.prefixUnaryExpressionReference> | ReturnType<typeof b.refExpression> => {
+): ReturnType<typeof b.prefixUnaryExpressionReference> | ReturnType<typeof b.refExpression> {
+	currentHandle()?.admitArguments?.('expression.reference', arguments, 1);
 	refuseOtherPath('expression.reference', input);
 	if ((input.$modifiers ?? []).includes('raw') && input.argument !== undefined) return expression_reference$565(input);
 	return expression_reference$470(input);
-};
-const expression_reftype = (
+}
+
+function expression_reftype(
 	input: ArmInput<PathInput<CsharpMap, 'expression.reftype'>, expression_reftype$Slots>
-): ReturnType<typeof b.reftypeExpression> => {
+): ReturnType<typeof b.reftypeExpression> {
+	currentHandle()?.admitArguments?.('expression.reftype', arguments, 1);
 	refuseOtherPath('expression.reftype', input);
 	return expression_reftype$471(input);
-};
-const expression_refvalue = (
+}
+
+function expression_refvalue(
 	input: ArmInput<PathInput<CsharpMap, 'expression.refvalue'>, expression_refvalue$Slots>
-): ReturnType<typeof b.refvalueExpression> => {
+): ReturnType<typeof b.refvalueExpression> {
+	currentHandle()?.admitArguments?.('expression.refvalue', arguments, 1);
 	refuseOtherPath('expression.refvalue', input);
 	return expression_refvalue$472(input);
-};
-const expression_subscript = (
+}
+
+function expression_subscript(
 	input: ArmInput<PathInput<CsharpMap, 'expression.subscript'>, expression_subscript$Slots>
-): ReturnType<typeof b.conditionalAccessExpressionSubscript> | ReturnType<typeof b.elementAccessExpression> => {
+): ReturnType<typeof b.conditionalAccessExpressionSubscript> | ReturnType<typeof b.elementAccessExpression> {
+	currentHandle()?.admitArguments?.('expression.subscript', arguments, 1);
 	refuseOtherPath('expression.subscript', input);
 	if ((input.$modifiers ?? []).includes('optionalChain') && input.index !== undefined && input.object !== undefined)
 		return expression_subscript$578(input);
 	return expression_subscript$434(input);
-};
-const expression_subscript_implicit = (
+}
+
+function expression_subscript_implicit(
 	input: ArmInput<PathInput<CsharpMap, 'expression.subscript.implicit'>, expression_subscript_implicit$Slots>
-): ReturnType<typeof b.elementBindingExpression> => {
+): ReturnType<typeof b.elementBindingExpression> {
+	currentHandle()?.admitArguments?.('expression.subscript.implicit', arguments, 1);
 	refuseOtherPath('expression.subscript.implicit', input);
 	return expression_subscript_implicit$633(input);
-};
-const expression_switch = (
+}
+
+function expression_switch(
 	input: ArmInput<PathInput<CsharpMap, 'expression.switch'>, expression_switch$Slots>
-): ReturnType<typeof b.switchExpression> => {
+): ReturnType<typeof b.switchExpression> {
+	currentHandle()?.admitArguments?.('expression.switch', arguments, 1);
 	refuseOtherPath('expression.switch', input);
 	return expression_switch$428(input);
-};
-const expression_throw = (
+}
+
+function expression_throw(
 	input: ArmInput<PathInput<CsharpMap, 'expression.throw'>, expression_throw$Slots>
-): ReturnType<typeof b.throwExpression> => {
+): ReturnType<typeof b.throwExpression> {
+	currentHandle()?.admitArguments?.('expression.throw', arguments, 1);
 	refuseOtherPath('expression.throw', input);
 	return expression_throw$433(input);
-};
-const expression_unary_bitwise_not = (
+}
+
+function expression_unary_bitwise_not(
 	input: ArmInput<PathInput<CsharpMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
-): ReturnType<typeof b.prefixUnaryExpressionOperator> => {
+): ReturnType<typeof b.prefixUnaryExpressionOperator> {
+	currentHandle()?.admitArguments?.('expression.unary.bitwise_not', arguments, 1);
 	refuseOtherPath('expression.unary.bitwise_not', input);
 	return expression_unary_bitwise_not$563(input);
-};
-const expression_unary_deref = (
+}
+
+function expression_unary_deref(
 	input: ArmInput<PathInput<CsharpMap, 'expression.unary.deref'>, expression_unary_deref$Slots>
-): ReturnType<typeof b.pointerIndirectionExpression> => {
+): ReturnType<typeof b.pointerIndirectionExpression> {
+	currentHandle()?.admitArguments?.('expression.unary.deref', arguments, 1);
 	refuseOtherPath('expression.unary.deref', input);
 	return expression_unary_deref$407(input);
-};
-const expression_unary_from_end = (
+}
+
+function expression_unary_from_end(
 	input: ArmInput<PathInput<CsharpMap, 'expression.unary.from_end'>, expression_unary_from_end$Slots>
-): ReturnType<typeof b.prefixUnaryExpressionOperator> => {
+): ReturnType<typeof b.prefixUnaryExpressionOperator> {
+	currentHandle()?.admitArguments?.('expression.unary.from_end', arguments, 1);
 	refuseOtherPath('expression.unary.from_end', input);
 	return expression_unary_from_end$563(input);
-};
-const expression_unary_negation = (
+}
+
+function expression_unary_negation(
 	input: ArmInput<PathInput<CsharpMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
-): ReturnType<typeof b.prefixUnaryExpressionOperator> => {
+): ReturnType<typeof b.prefixUnaryExpressionOperator> {
+	currentHandle()?.admitArguments?.('expression.unary.negation', arguments, 1);
 	refuseOtherPath('expression.unary.negation', input);
 	return expression_unary_negation$563(input);
-};
-const expression_unary_not = (
+}
+
+function expression_unary_not(
 	input: ArmInput<PathInput<CsharpMap, 'expression.unary.not'>, expression_unary_not$Slots>
-): ReturnType<typeof b.prefixUnaryExpressionOperator> => {
+): ReturnType<typeof b.prefixUnaryExpressionOperator> {
+	currentHandle()?.admitArguments?.('expression.unary.not', arguments, 1);
 	refuseOtherPath('expression.unary.not', input);
 	return expression_unary_not$563(input);
-};
-const expression_unary_plus = (
+}
+
+function expression_unary_plus(
 	input: ArmInput<PathInput<CsharpMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
-): ReturnType<typeof b.prefixUnaryExpressionOperator> => {
+): ReturnType<typeof b.prefixUnaryExpressionOperator> {
+	currentHandle()?.admitArguments?.('expression.unary.plus', arguments, 1);
 	refuseOtherPath('expression.unary.plus', input);
 	return expression_unary_plus$563(input);
-};
-const expression_unary_sizeof = (
+}
+
+function expression_unary_sizeof(
 	input: ArmInput<PathInput<CsharpMap, 'expression.unary.sizeof'>, expression_unary_sizeof$Slots>
-): ReturnType<typeof b.sizeofExpression> => {
+): ReturnType<typeof b.sizeofExpression> {
+	currentHandle()?.admitArguments?.('expression.unary.sizeof', arguments, 1);
 	refuseOtherPath('expression.unary.sizeof', input);
 	return expression_unary_sizeof$467(input);
-};
-const expression_unchecked = (
+}
+
+function expression_unchecked(
 	input: ArmInput<PathInput<CsharpMap, 'expression.unchecked'>, expression_unchecked$Slots>
-): ReturnType<typeof b.checkedExpression> => {
+): ReturnType<typeof b.checkedExpression> {
+	currentHandle()?.admitArguments?.('expression.unchecked', arguments, 1);
 	refuseOtherPath('expression.unchecked', input);
 	return expression_unchecked$426(input);
-};
-const expression_update_decrement = (
+}
+
+function expression_update_decrement(
 	input: ArmInput<PathInput<CsharpMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
-): ReturnType<typeof b.prefixUnaryExpressionUpdate> | ReturnType<typeof b.postfixUnaryExpressionUpdate> => {
+): ReturnType<typeof b.prefixUnaryExpressionUpdate> | ReturnType<typeof b.postfixUnaryExpressionUpdate> {
+	currentHandle()?.admitArguments?.('expression.update.decrement', arguments, 1);
 	refuseOtherPath('expression.update.decrement', input);
 	if ((input.$modifiers ?? []).includes('prefix') && input.argument !== undefined)
 		return expression_update_decrement$564(input);
 	return expression_update_decrement$561(input);
-};
-const expression_update_increment = (
+}
+
+function expression_update_increment(
 	input: ArmInput<PathInput<CsharpMap, 'expression.update.increment'>, expression_update_increment$Slots>
-): ReturnType<typeof b.prefixUnaryExpressionUpdate> | ReturnType<typeof b.postfixUnaryExpressionUpdate> => {
+): ReturnType<typeof b.prefixUnaryExpressionUpdate> | ReturnType<typeof b.postfixUnaryExpressionUpdate> {
+	currentHandle()?.admitArguments?.('expression.update.increment', arguments, 1);
 	refuseOtherPath('expression.update.increment', input);
 	if ((input.$modifiers ?? []).includes('prefix') && input.argument !== undefined)
 		return expression_update_increment$564(input);
 	return expression_update_increment$561(input);
-};
-const expression_with = (
+}
+
+function expression_with(
 	input: ArmInput<PathInput<CsharpMap, 'expression.with'>, expression_with$Slots>
-): ReturnType<typeof b.withExpression> => {
+): ReturnType<typeof b.withExpression> {
+	currentHandle()?.admitArguments?.('expression.with', arguments, 1);
 	refuseOtherPath('expression.with', input);
 	return expression_with$464(input);
-};
-const expression_yield = (
+}
+
+function expression_yield(
 	input: ArmInput<PathInput<CsharpMap, 'expression.yield'>, expression_yield$Slots>
-): ReturnType<typeof b.yieldStatementReturn> => {
+): ReturnType<typeof b.yieldStatementReturn> {
+	currentHandle()?.admitArguments?.('expression.yield', arguments, 1);
 	refuseOtherPath('expression.yield', input);
 	return expression_yield$568(input);
-};
-const file = (input: ArmInput<PathInput<CsharpMap, 'file'>, file$Slots>): ReturnType<typeof b.compilationUnit> => {
+}
+
+function file(input: ArmInput<PathInput<CsharpMap, 'file'>, file$Slots>): ReturnType<typeof b.compilationUnit> {
+	currentHandle()?.admitArguments?.('file', arguments, 1);
 	refuseOtherPath('file', input);
 	return file$256(input);
-};
-const identifier = (input: PathInput<CsharpMap, 'identifier'>): ReturnType<typeof b.identifier> => {
+}
+
+function identifier(input: PathInput<CsharpMap, 'identifier'>): ReturnType<typeof b.identifier> {
+	currentHandle()?.admitArguments?.('identifier', arguments, 1);
 	refuseOtherPath('identifier', input, true);
 	return identifier$1(input);
-};
-const identifier_qualified = (
+}
+
+function identifier_qualified(
 	input: ArmInput<PathInput<CsharpMap, 'identifier.qualified'>, identifier_qualified$Slots>
-): ReturnType<typeof b.qualifiedName> => {
+): ReturnType<typeof b.qualifiedName> {
+	currentHandle()?.admitArguments?.('identifier.qualified', arguments, 1);
 	refuseOtherPath('identifier.qualified', input);
 	return identifier_qualified$327(input);
-};
-const identifier_qualified_alias = (
+}
+
+function identifier_qualified_alias(
 	input: ArmInput<PathInput<CsharpMap, 'identifier.qualified.alias'>, identifier_qualified_alias$Slots>
-): ReturnType<typeof b.aliasQualifiedName> => {
+): ReturnType<typeof b.aliasQualifiedName> {
+	currentHandle()?.admitArguments?.('identifier.qualified.alias', arguments, 1);
 	refuseOtherPath('identifier.qualified.alias', input);
 	return identifier_qualified_alias$325(input);
-};
-const identifier_receiver = (input: PathInput<CsharpMap, 'identifier.receiver'>) => {
+}
+
+function identifier_receiver(input: PathInput<CsharpMap, 'identifier.receiver'>) {
+	currentHandle()?.admitArguments?.('identifier.receiver', arguments, 1);
 	refuseOtherPath('identifier.receiver', input, ['this']);
 	return identifier_receiver$37(input);
-};
-const identifier_super = (input: PathInput<CsharpMap, 'identifier.super'>) => {
+}
+
+function identifier_super(input: PathInput<CsharpMap, 'identifier.super'>) {
+	currentHandle()?.admitArguments?.('identifier.super', arguments, 1);
 	refuseOtherPath('identifier.super', input, ['base']);
 	return identifier_super$44(input);
-};
-const literal_boolean_false = (input: PathInput<CsharpMap, 'literal.boolean.false'>) => {
+}
+
+function literal_boolean_false(input: PathInput<CsharpMap, 'literal.boolean.false'>) {
+	currentHandle()?.admitArguments?.('literal.boolean.false', arguments, 1);
 	refuseOtherPath('literal.boolean.false', input);
 	return literal_boolean_false$141(input);
-};
-const literal_boolean_true = (input: PathInput<CsharpMap, 'literal.boolean.true'>) => {
+}
+
+function literal_boolean_true(input: PathInput<CsharpMap, 'literal.boolean.true'>) {
+	currentHandle()?.admitArguments?.('literal.boolean.true', arguments, 1);
 	refuseOtherPath('literal.boolean.true', input);
 	return literal_boolean_true$140(input);
-};
-const literal_character = (
+}
+
+function literal_character(
 	input: PathInput<CsharpMap, 'literal.character'>
 ):
 	| ReturnType<typeof b.characterLiteralPlain>
 	| ReturnType<typeof b.characterLiteralEscapedHex>
 	| ReturnType<typeof b.characterLiteralEscapedSimple>
 	| ReturnType<typeof b.characterLiteralEscapedUnicodeFixed>
-	| ReturnType<typeof b.characterLiteralEscapedUnicodeWide> => {
+	| ReturnType<typeof b.characterLiteralEscapedUnicodeWide> {
+	currentHandle()?.admitArguments?.('literal.character', arguments, 1);
 	refuseOtherPath('literal.character', input);
 	if (
 		(typeof input.content !== 'string'
@@ -353960,89 +354900,115 @@ const literal_character = (
 	)
 		return literal_character$226(input);
 	return literal_character$227(input);
-};
-const literal_class = (
+}
+
+function literal_class(
 	input: ArmInput<PathInput<CsharpMap, 'literal.class'>, literal_class$Slots>
-): ReturnType<typeof b.typeofExpression> => {
+): ReturnType<typeof b.typeofExpression> {
+	currentHandle()?.admitArguments?.('literal.class', arguments, 1);
 	refuseOtherPath('literal.class', input);
 	return literal_class$468(input);
-};
-const literal_default = (
+}
+
+function literal_default(
 	input: ArmInput<PathInput<CsharpMap, 'literal.default'>, literal_default$Slots>
-): ReturnType<typeof b.defaultExpression> => {
+): ReturnType<typeof b.defaultExpression> {
+	currentHandle()?.admitArguments?.('literal.default', arguments, 1);
 	refuseOtherPath('literal.default', input);
 	return literal_default$463(input);
-};
-const literal_null = (input: PathInput<CsharpMap, 'literal.null'>) => {
+}
+
+function literal_null(input: PathInput<CsharpMap, 'literal.null'>) {
+	currentHandle()?.admitArguments?.('literal.null', arguments, 1);
 	refuseOtherPath('literal.null', input);
 	return literal_null$135(input);
-};
-const literal_number_float = (
+}
+
+function literal_number_float(
 	input: PathInput<CsharpMap, 'literal.number.float'>
-): ReturnType<typeof b.realLiteralPoint> | ReturnType<typeof b.realLiteralSuffixed> => {
+): ReturnType<typeof b.realLiteralPoint> | ReturnType<typeof b.realLiteralSuffixed> {
+	currentHandle()?.admitArguments?.('literal.number.float', arguments, 1);
 	refuseOtherPath('literal.number.float', input);
 	if (Number.isSafeInteger(input.$value) && input.suffix !== undefined) return literal_number_float$216(input);
 	return literal_number_float$213(input);
-};
-const literal_number_float_leading_point = (
+}
+
+function literal_number_float_leading_point(
 	input: PathInput<CsharpMap, 'literal.number.float.leading_point'>
-): ReturnType<typeof b.realLiteralLeadingPoint> => {
+): ReturnType<typeof b.realLiteralLeadingPoint> {
+	currentHandle()?.admitArguments?.('literal.number.float.leading_point', arguments, 1);
 	refuseOtherPath('literal.number.float.leading_point', input);
 	return literal_number_float_leading_point$214(input);
-};
-const literal_number_float_scientific = (
+}
+
+function literal_number_float_scientific(
 	input: PathInput<CsharpMap, 'literal.number.float.scientific'>
-): ReturnType<typeof b.realLiteralScientific> => {
+): ReturnType<typeof b.realLiteralScientific> {
+	currentHandle()?.admitArguments?.('literal.number.float.scientific', arguments, 1);
 	refuseOtherPath('literal.number.float.scientific', input);
 	return literal_number_float_scientific$215(input);
-};
-const literal_number_integer = (
+}
+
+function literal_number_integer(
 	input: PathInput<CsharpMap, 'literal.number.integer'>
-): ReturnType<typeof b.integerLiteralDecimal> => {
+): ReturnType<typeof b.integerLiteralDecimal> {
+	currentHandle()?.admitArguments?.('literal.number.integer', arguments, 1);
 	refuseOtherPath('literal.number.integer', input);
 	return literal_number_integer$210(input);
-};
-const literal_number_integer_binary = (
+}
+
+function literal_number_integer_binary(
 	input: PathInput<CsharpMap, 'literal.number.integer.binary'>
-): ReturnType<typeof b.integerLiteralBinary> => {
+): ReturnType<typeof b.integerLiteralBinary> {
+	currentHandle()?.admitArguments?.('literal.number.integer.binary', arguments, 1);
 	refuseOtherPath('literal.number.integer.binary', input);
 	return literal_number_integer_binary$212(input);
-};
-const literal_number_integer_hex = (
+}
+
+function literal_number_integer_hex(
 	input: PathInput<CsharpMap, 'literal.number.integer.hex'>
-): ReturnType<typeof b.integerLiteralHex> => {
+): ReturnType<typeof b.integerLiteralHex> {
+	currentHandle()?.admitArguments?.('literal.number.integer.hex', arguments, 1);
 	refuseOtherPath('literal.number.integer.hex', input);
 	return literal_number_integer_hex$211(input);
-};
-const literal_string = (input: PathInput<CsharpMap, 'literal.string'>): ReturnType<typeof b.stringLiteral> => {
+}
+
+function literal_string(input: PathInput<CsharpMap, 'literal.string'>): ReturnType<typeof b.stringLiteral> {
+	currentHandle()?.admitArguments?.('literal.string', arguments, 1);
 	refuseOtherPath('literal.string', input);
 	return literal_string$480(input);
-};
-const literal_string_bytes = (
-	input: PathInput<CsharpMap, 'literal.string.bytes'>
-): ReturnType<typeof b.stringLiteral> => {
+}
+
+function literal_string_bytes(input: PathInput<CsharpMap, 'literal.string.bytes'>): ReturnType<typeof b.stringLiteral> {
+	currentHandle()?.admitArguments?.('literal.string.bytes', arguments, 1);
 	refuseOtherPath('literal.string.bytes', input);
 	return literal_string_bytes$480(input);
-};
-const literal_string_bytes_raw = (
+}
+
+function literal_string_bytes_raw(
 	input: PathInput<CsharpMap, 'literal.string.bytes.raw'>
-): ReturnType<typeof b.rawStringLiteral> => {
+): ReturnType<typeof b.rawStringLiteral> {
+	currentHandle()?.admitArguments?.('literal.string.bytes.raw', arguments, 1);
 	refuseOtherPath('literal.string.bytes.raw', input);
 	return literal_string_bytes_raw$483(input);
-};
-const literal_string_bytes_verbatim = (
+}
+
+function literal_string_bytes_verbatim(
 	input: PathInput<CsharpMap, 'literal.string.bytes.verbatim'>
-): ReturnType<typeof b.verbatimStringLiteralBytes> => {
+): ReturnType<typeof b.verbatimStringLiteralBytes> {
+	currentHandle()?.admitArguments?.('literal.string.bytes.verbatim', arguments, 1);
 	refuseOtherPath('literal.string.bytes.verbatim', input);
 	return literal_string_bytes_verbatim$233(input);
-};
-const literal_string_escape = (
+}
+
+function literal_string_escape(
 	input: PathInput<CsharpMap, 'literal.string.escape'>
 ):
 	| ReturnType<typeof b.escapeSequenceSimple>
 	| ReturnType<typeof b.escapeSequenceHex>
 	| ReturnType<typeof b.escapeSequenceUnicodeFixed>
-	| ReturnType<typeof b.escapeSequenceUnicodeWide> => {
+	| ReturnType<typeof b.escapeSequenceUnicodeWide> {
+	currentHandle()?.admitArguments?.('literal.string.escape', arguments, 1);
 	refuseOtherPath('literal.string.escape', input);
 	if (
 		(typeof input.$value !== 'string' || /^(?:(?:[abefnrtv'"\\?0]))$/u.test(input.$value)) &&
@@ -354060,125 +355026,153 @@ const literal_string_escape = (
 	)
 		return literal_string_escape$230(input);
 	return literal_string_escape$231(input);
-};
-const literal_string_interpolated = (
+}
+
+function literal_string_interpolated(
 	input: ArmInput<PathInput<CsharpMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
-): ReturnType<typeof b.interpolatedStringExpressionRegular> => {
+): ReturnType<typeof b.interpolatedStringExpressionRegular> {
+	currentHandle()?.admitArguments?.('literal.string.interpolated', arguments, 1);
 	refuseOtherPath('literal.string.interpolated', input);
 	return literal_string_interpolated$558(input);
-};
-const literal_string_interpolated_raw = (
+}
+
+function literal_string_interpolated_raw(
 	input: ArmInput<PathInput<CsharpMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
-): ReturnType<typeof b.interpolatedStringExpressionRaw> => {
+): ReturnType<typeof b.interpolatedStringExpressionRaw> {
+	currentHandle()?.admitArguments?.('literal.string.interpolated.raw', arguments, 1);
 	refuseOtherPath('literal.string.interpolated.raw', input);
 	return literal_string_interpolated_raw$560(input);
-};
-const literal_string_interpolated_verbatim = (
+}
+
+function literal_string_interpolated_verbatim(
 	input: ArmInput<
 		PathInput<CsharpMap, 'literal.string.interpolated.verbatim'>,
 		literal_string_interpolated_verbatim$Slots
 	>
-): ReturnType<typeof b.interpolatedStringExpressionVerbatim> => {
+): ReturnType<typeof b.interpolatedStringExpressionVerbatim> {
+	currentHandle()?.admitArguments?.('literal.string.interpolated.verbatim', arguments, 1);
 	refuseOtherPath('literal.string.interpolated.verbatim', input);
 	return literal_string_interpolated_verbatim$559(input);
-};
-const literal_string_raw = (
-	input: PathInput<CsharpMap, 'literal.string.raw'>
-): ReturnType<typeof b.rawStringLiteral> => {
+}
+
+function literal_string_raw(input: PathInput<CsharpMap, 'literal.string.raw'>): ReturnType<typeof b.rawStringLiteral> {
+	currentHandle()?.admitArguments?.('literal.string.raw', arguments, 1);
 	refuseOtherPath('literal.string.raw', input);
 	return literal_string_raw$483(input);
-};
-const literal_string_text = (
-	input: PathInput<CsharpMap, 'literal.string.text'>
-): ReturnType<typeof b.stringContent> => {
+}
+
+function literal_string_text(input: PathInput<CsharpMap, 'literal.string.text'>): ReturnType<typeof b.stringContent> {
+	currentHandle()?.admitArguments?.('literal.string.text', arguments, 1);
 	refuseOtherPath('literal.string.text', input, true);
 	return literal_string_text$244(input);
-};
-const literal_string_verbatim = (
+}
+
+function literal_string_verbatim(
 	input: PathInput<CsharpMap, 'literal.string.verbatim'>
-): ReturnType<typeof b.verbatimStringLiteralText> => {
+): ReturnType<typeof b.verbatimStringLiteralText> {
+	currentHandle()?.admitArguments?.('literal.string.verbatim', arguments, 1);
 	refuseOtherPath('literal.string.verbatim', input);
 	return literal_string_verbatim$232(input);
-};
-const pattern_declaration_variable = (
+}
+
+function pattern_declaration_variable(
 	input: ArmInput<PathInput<CsharpMap, 'pattern.declaration.variable'>, pattern_declaration_variable$Slots>
-): ReturnType<typeof b.varPattern> | ReturnType<typeof b.declarationPattern> => {
+): ReturnType<typeof b.varPattern> | ReturnType<typeof b.declarationPattern> {
+	currentHandle()?.admitArguments?.('pattern.declaration.variable', arguments, 1);
 	refuseOtherPath('pattern.declaration.variable', input);
 	if (input.name !== undefined && input.type === undefined) return pattern_declaration_variable$385(input);
 	return pattern_declaration_variable$396(input);
-};
-const pattern_element_spread = (
+}
+
+function pattern_element_spread(
 	input: ArmInput<PathInput<CsharpMap, 'pattern.element.spread'>, pattern_element_spread$Slots>
-): ReturnType<typeof b.slicePattern> => {
+): ReturnType<typeof b.slicePattern> {
+	currentHandle()?.admitArguments?.('pattern.element.spread', arguments, 1);
 	refuseOtherPath('pattern.element.spread', input);
 	return pattern_element_spread$536(input);
-};
-const pattern_element_struct_field = (
+}
+
+function pattern_element_struct_field(
 	input: ArmInput<PathInput<CsharpMap, 'pattern.element.struct.field'>, pattern_element_struct_field$Slots>
-): ReturnType<typeof b.subpattern> => {
+): ReturnType<typeof b.subpattern> {
+	currentHandle()?.admitArguments?.('pattern.element.struct.field', arguments, 1);
 	refuseOtherPath('pattern.element.struct.field', input);
 	return pattern_element_struct_field$391(input);
-};
-const pattern_expression_binary_comparison_greater = (
+}
+
+function pattern_expression_binary_comparison_greater(
 	input: ArmInput<
 		PathInput<CsharpMap, 'pattern.expression.binary.comparison.greater'>,
 		pattern_expression_binary_comparison_greater$Slots
 	>
-): ReturnType<typeof b.relationalPattern> => {
+): ReturnType<typeof b.relationalPattern> {
+	currentHandle()?.admitArguments?.('pattern.expression.binary.comparison.greater', arguments, 1);
 	refuseOtherPath('pattern.expression.binary.comparison.greater', input);
 	return pattern_expression_binary_comparison_greater$392(input);
-};
-const pattern_expression_binary_comparison_greater_equal = (
+}
+
+function pattern_expression_binary_comparison_greater_equal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'pattern.expression.binary.comparison.greater_equal'>,
 		pattern_expression_binary_comparison_greater_equal$Slots
 	>
-): ReturnType<typeof b.relationalPattern> => {
+): ReturnType<typeof b.relationalPattern> {
+	currentHandle()?.admitArguments?.('pattern.expression.binary.comparison.greater_equal', arguments, 1);
 	refuseOtherPath('pattern.expression.binary.comparison.greater_equal', input);
 	return pattern_expression_binary_comparison_greater_equal$392(input);
-};
-const pattern_expression_binary_comparison_less = (
+}
+
+function pattern_expression_binary_comparison_less(
 	input: ArmInput<
 		PathInput<CsharpMap, 'pattern.expression.binary.comparison.less'>,
 		pattern_expression_binary_comparison_less$Slots
 	>
-): ReturnType<typeof b.relationalPattern> => {
+): ReturnType<typeof b.relationalPattern> {
+	currentHandle()?.admitArguments?.('pattern.expression.binary.comparison.less', arguments, 1);
 	refuseOtherPath('pattern.expression.binary.comparison.less', input);
 	return pattern_expression_binary_comparison_less$392(input);
-};
-const pattern_expression_binary_comparison_less_equal = (
+}
+
+function pattern_expression_binary_comparison_less_equal(
 	input: ArmInput<
 		PathInput<CsharpMap, 'pattern.expression.binary.comparison.less_equal'>,
 		pattern_expression_binary_comparison_less_equal$Slots
 	>
-): ReturnType<typeof b.relationalPattern> => {
+): ReturnType<typeof b.relationalPattern> {
+	currentHandle()?.admitArguments?.('pattern.expression.binary.comparison.less_equal', arguments, 1);
 	refuseOtherPath('pattern.expression.binary.comparison.less_equal', input);
 	return pattern_expression_binary_comparison_less_equal$392(input);
-};
-const pattern_expression_binary_logical_and = (
+}
+
+function pattern_expression_binary_logical_and(
 	input: ArmInput<
 		PathInput<CsharpMap, 'pattern.expression.binary.logical.and'>,
 		pattern_expression_binary_logical_and$Slots
 	>
-): ReturnType<typeof b.andPattern> => {
+): ReturnType<typeof b.andPattern> {
+	currentHandle()?.admitArguments?.('pattern.expression.binary.logical.and', arguments, 1);
 	refuseOtherPath('pattern.expression.binary.logical.and', input);
 	return pattern_expression_binary_logical_and$394(input);
-};
-const pattern_expression_binary_logical_or = (
+}
+
+function pattern_expression_binary_logical_or(
 	input: ArmInput<
 		PathInput<CsharpMap, 'pattern.expression.binary.logical.or'>,
 		pattern_expression_binary_logical_or$Slots
 	>
-): ReturnType<typeof b.orPattern> => {
+): ReturnType<typeof b.orPattern> {
+	currentHandle()?.admitArguments?.('pattern.expression.binary.logical.or', arguments, 1);
 	refuseOtherPath('pattern.expression.binary.logical.or', input);
 	return pattern_expression_binary_logical_or$395(input);
-};
-const pattern_expression_call_construct = (
+}
+
+function pattern_expression_call_construct(
 	input: ArmInput<PathInput<CsharpMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
 ):
 	| ReturnType<typeof b.recursivePattern>
 	| ReturnType<typeof b.parenthesizedPatternWithDesignation>
-	| ReturnType<typeof b.recursivePattern> => {
+	| ReturnType<typeof b.recursivePattern> {
+	currentHandle()?.admitArguments?.('pattern.expression.call.construct', arguments, 1);
 	refuseOtherPath('pattern.expression.call.construct', input);
 	if (input.fields !== undefined && input.arguments === undefined) return pattern_expression_call_construct$388(input);
 	if (
@@ -354237,158 +355231,214 @@ const pattern_expression_call_construct = (
 			? [{ absent: [], required: ['arguments'] }]
 			: [])
 	]);
-};
-const pattern_expression_collection_list = (
+}
+
+function pattern_expression_collection_list(
 	input: ArmInput<PathInput<CsharpMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$Slots>
-): ReturnType<typeof b.listPattern> => {
+): ReturnType<typeof b.listPattern> {
+	currentHandle()?.admitArguments?.('pattern.expression.collection.list', arguments, 1);
 	refuseOtherPath('pattern.expression.collection.list', input);
 	return pattern_expression_collection_list$387(input);
-};
-const pattern_expression_parenthesized = (
+}
+
+function pattern_expression_parenthesized(
 	input: ArmInput<PathInput<CsharpMap, 'pattern.expression.parenthesized'>, pattern_expression_parenthesized$Slots>
-): ReturnType<typeof b.parenthesizedPattern> => {
+): ReturnType<typeof b.parenthesizedPattern> {
+	currentHandle()?.admitArguments?.('pattern.expression.parenthesized', arguments, 1);
 	refuseOtherPath('pattern.expression.parenthesized', input);
 	return pattern_expression_parenthesized$384(input);
-};
-const pattern_expression_unary_not = (
+}
+
+function pattern_expression_unary_not(
 	input: ArmInput<PathInput<CsharpMap, 'pattern.expression.unary.not'>, pattern_expression_unary_not$Slots>
-): ReturnType<typeof b.negatedPattern> => {
+): ReturnType<typeof b.negatedPattern> {
+	currentHandle()?.admitArguments?.('pattern.expression.unary.not', arguments, 1);
 	refuseOtherPath('pattern.expression.unary.not', input);
 	return pattern_expression_unary_not$393(input);
-};
-const pattern_instanceof = (
+}
+
+function pattern_instanceof(
 	input: ArmInput<PathInput<CsharpMap, 'pattern.instanceof'>, pattern_instanceof$Slots>
-): ReturnType<typeof b.typePattern> => {
+): ReturnType<typeof b.typePattern> {
+	currentHandle()?.admitArguments?.('pattern.instanceof', arguments, 1);
 	refuseOtherPath('pattern.instanceof', input);
 	return pattern_instanceof$386(input);
-};
-const pattern_wildcard = (input: PathInput<CsharpMap, 'pattern.wildcard'>) => {
+}
+
+function pattern_wildcard(input: PathInput<CsharpMap, 'pattern.wildcard'>) {
+	currentHandle()?.admitArguments?.('pattern.wildcard', arguments, 1);
 	refuseOtherPath('pattern.wildcard', input, ['_']);
 	return pattern_wildcard$87(input);
-};
-const statement_block = (
+}
+
+function statement_block(
 	input: ArmInput<PathInput<CsharpMap, 'statement.block'>, statement_block$Slots>
-): ReturnType<typeof b.block> => {
+): ReturnType<typeof b.block> {
+	currentHandle()?.admitArguments?.('statement.block', arguments, 1);
 	refuseOtherPath('statement.block', input);
 	return statement_block$316(input);
-};
-const statement_block_checked = (
+}
+
+function statement_block_checked(
 	input: ArmInput<PathInput<CsharpMap, 'statement.block.checked'>, statement_block_checked$Slots>
-): ReturnType<typeof b.checkedStatement> => {
+): ReturnType<typeof b.checkedStatement> {
+	currentHandle()?.admitArguments?.('statement.block.checked', arguments, 1);
 	refuseOtherPath('statement.block.checked', input);
 	return statement_block_checked$350(input);
-};
-const statement_block_unchecked = (
+}
+
+function statement_block_unchecked(
 	input: ArmInput<PathInput<CsharpMap, 'statement.block.unchecked'>, statement_block_unchecked$Slots>
-): ReturnType<typeof b.checkedStatement> => {
+): ReturnType<typeof b.checkedStatement> {
+	currentHandle()?.admitArguments?.('statement.block.unchecked', arguments, 1);
 	refuseOtherPath('statement.block.unchecked', input);
 	return statement_block_unchecked$350(input);
-};
-const statement_block_unsafe = (
+}
+
+function statement_block_unsafe(
 	input: ArmInput<PathInput<CsharpMap, 'statement.block.unsafe'>, statement_block_unsafe$Slots>
-): ReturnType<typeof b.unsafeStatement> => {
+): ReturnType<typeof b.unsafeStatement> {
+	currentHandle()?.admitArguments?.('statement.block.unsafe', arguments, 1);
 	refuseOtherPath('statement.block.unsafe', input);
 	return statement_block_unsafe$370(input);
-};
-const statement_break = (input: PathInput<CsharpMap, 'statement.break'>) => {
+}
+
+function statement_break(input: PathInput<CsharpMap, 'statement.break'>) {
+	currentHandle()?.admitArguments?.('statement.break', arguments, 1);
 	refuseOtherPath('statement.break', input, ['break;']);
 	return statement_break$349(input);
-};
-const statement_continue = (input: PathInput<CsharpMap, 'statement.continue'>) => {
+}
+
+function statement_continue(input: PathInput<CsharpMap, 'statement.continue'>) {
+	currentHandle()?.admitArguments?.('statement.continue', arguments, 1);
 	refuseOtherPath('statement.continue', input, ['continue;']);
 	return statement_continue$351(input);
-};
-const statement_empty = (input: PathInput<CsharpMap, 'statement.empty'>) => {
+}
+
+function statement_empty(input: PathInput<CsharpMap, 'statement.empty'>) {
+	currentHandle()?.admitArguments?.('statement.empty', arguments, 1);
 	refuseOtherPath('statement.empty', input, [';']);
 	return statement_empty$353(input);
-};
-const statement_fixed = (
+}
+
+function statement_fixed(
 	input: ArmInput<PathInput<CsharpMap, 'statement.fixed'>, statement_fixed$Slots>
-): ReturnType<typeof b.fixedStatement> => {
+): ReturnType<typeof b.fixedStatement> {
+	currentHandle()?.admitArguments?.('statement.fixed', arguments, 1);
 	refuseOtherPath('statement.fixed', input);
 	return statement_fixed$355(input);
-};
-const statement_goto = (input: PathInput<CsharpMap, 'statement.goto'>): ReturnType<typeof b.gotoStatementLabel> => {
+}
+
+function statement_goto(input: PathInput<CsharpMap, 'statement.goto'>): ReturnType<typeof b.gotoStatementLabel> {
+	currentHandle()?.admitArguments?.('statement.goto', arguments, 1);
 	refuseOtherPath('statement.goto', input);
 	return statement_goto$581(input);
-};
-const statement_goto_case = (
+}
+
+function statement_goto_case(
 	input: ArmInput<PathInput<CsharpMap, 'statement.goto.case'>, statement_goto_case$Slots>
-): ReturnType<typeof b.gotoStatementCase> => {
+): ReturnType<typeof b.gotoStatementCase> {
+	currentHandle()?.admitArguments?.('statement.goto.case', arguments, 1);
 	refuseOtherPath('statement.goto.case', input);
 	return statement_goto_case$582(input);
-};
-const statement_goto_default = (input: PathInput<CsharpMap, 'statement.goto.default'>) => {
+}
+
+function statement_goto_default(input: PathInput<CsharpMap, 'statement.goto.default'>) {
+	currentHandle()?.admitArguments?.('statement.goto.default', arguments, 1);
 	refuseOtherPath('statement.goto.default', input, ['goto default;']);
 	return statement_goto_default$583(input);
-};
-const statement_if = (
+}
+
+function statement_if(
 	input: ArmInput<PathInput<CsharpMap, 'statement.if'>, statement_if$Slots>
-): ReturnType<typeof b.ifStatement> => {
+): ReturnType<typeof b.ifStatement> {
+	currentHandle()?.admitArguments?.('statement.if', arguments, 1);
 	refuseOtherPath('statement.if', input);
 	return statement_if$376(input);
-};
-const statement_import = (
+}
+
+function statement_import(
 	input: ArmInput<PathInput<CsharpMap, 'statement.import'>, statement_import$Slots>
-): ReturnType<typeof b.usingDirective> => {
+): ReturnType<typeof b.usingDirective> {
+	currentHandle()?.admitArguments?.('statement.import', arguments, 1);
 	refuseOtherPath('statement.import', input);
 	return statement_import$260(input);
-};
-const statement_labeled = (
+}
+
+function statement_labeled(
 	input: ArmInput<PathInput<CsharpMap, 'statement.labeled'>, statement_labeled$Slots>
-): ReturnType<typeof b.labeledStatement> => {
+): ReturnType<typeof b.labeledStatement> {
+	currentHandle()?.admitArguments?.('statement.labeled', arguments, 1);
 	refuseOtherPath('statement.labeled', input);
 	return statement_labeled$375(input);
-};
-const statement_lock = (
+}
+
+function statement_lock(
 	input: ArmInput<PathInput<CsharpMap, 'statement.lock'>, statement_lock$Slots>
-): ReturnType<typeof b.lockStatement> => {
+): ReturnType<typeof b.lockStatement> {
+	currentHandle()?.admitArguments?.('statement.lock', arguments, 1);
 	refuseOtherPath('statement.lock', input);
 	return statement_lock$359(input);
-};
-const statement_loop_counted = (
+}
+
+function statement_loop_counted(
 	input: ArmInput<PathInput<CsharpMap, 'statement.loop.counted'>, statement_loop_counted$Slots>
-): ReturnType<typeof b.forStatement> => {
+): ReturnType<typeof b.forStatement> {
+	currentHandle()?.admitArguments?.('statement.loop.counted', arguments, 1);
 	refuseOtherPath('statement.loop.counted', input);
 	return statement_loop_counted$356(input);
-};
-const statement_loop_do_while = (
+}
+
+function statement_loop_do_while(
 	input: ArmInput<PathInput<CsharpMap, 'statement.loop.do_while'>, statement_loop_do_while$Slots>
-): ReturnType<typeof b.doStatement> => {
+): ReturnType<typeof b.doStatement> {
+	currentHandle()?.admitArguments?.('statement.loop.do_while', arguments, 1);
 	refuseOtherPath('statement.loop.do_while', input);
 	return statement_loop_do_while$352(input);
-};
-const statement_loop_for_each = (
+}
+
+function statement_loop_for_each(
 	input: ArmInput<PathInput<CsharpMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
-): ReturnType<typeof b.foreachStatement> => {
+): ReturnType<typeof b.foreachStatement> {
+	currentHandle()?.admitArguments?.('statement.loop.for_each', arguments, 1);
 	refuseOtherPath('statement.loop.for_each', input);
 	return statement_loop_for_each$372(input);
-};
-const statement_loop_while = (
+}
+
+function statement_loop_while(
 	input: ArmInput<PathInput<CsharpMap, 'statement.loop.while'>, statement_loop_while$Slots>
-): ReturnType<typeof b.whileStatement> => {
+): ReturnType<typeof b.whileStatement> {
+	currentHandle()?.admitArguments?.('statement.loop.while', arguments, 1);
 	refuseOtherPath('statement.loop.while', input);
 	return statement_loop_while$377(input);
-};
-const statement_resource = (
+}
+
+function statement_resource(
 	input: ArmInput<PathInput<CsharpMap, 'statement.resource'>, statement_resource$Slots>
-): ReturnType<typeof b.usingStatement> => {
+): ReturnType<typeof b.usingStatement> {
+	currentHandle()?.admitArguments?.('statement.resource', arguments, 1);
 	refuseOtherPath('statement.resource', input);
 	return statement_resource$371(input);
-};
-const statement_return = (
+}
+
+function statement_return(
 	input: ArmInput<PathInput<CsharpMap, 'statement.return'>, statement_return$Slots>
-): ReturnType<typeof b.returnStatement> => {
+): ReturnType<typeof b.returnStatement> {
+	currentHandle()?.admitArguments?.('statement.return', arguments, 1);
 	refuseOtherPath('statement.return', input);
 	return statement_return$358(input);
-};
-const statement_return_generator = (input: PathInput<CsharpMap, 'statement.return.generator'>) => {
+}
+
+function statement_return_generator(input: PathInput<CsharpMap, 'statement.return.generator'>) {
+	currentHandle()?.admitArguments?.('statement.return.generator', arguments, 1);
 	refuseOtherPath('statement.return.generator', input, ['yield break;']);
 	return statement_return_generator$569(input);
-};
-const statement_switch = (
+}
+
+function statement_switch(
 	input: ArmInput<PathInput<CsharpMap, 'statement.switch'>, statement_switch$Slots>
-): ReturnType<typeof b.switchStatementTuple> | ReturnType<typeof b.switchStatementParenthesized> => {
+): ReturnType<typeof b.switchStatementTuple> | ReturnType<typeof b.switchStatementParenthesized> {
+	currentHandle()?.admitArguments?.('statement.switch', arguments, 1);
 	refuseOtherPath('statement.switch', input);
 	if (
 		(input.value === undefined || [475].includes(statement_switch$552_value$kind(input.value) ?? -1)) &&
@@ -354396,81 +355446,107 @@ const statement_switch = (
 	)
 		return statement_switch$552(input);
 	return statement_switch$551(input);
-};
-const statement_throw = (
+}
+
+function statement_throw(
 	input: ArmInput<PathInput<CsharpMap, 'statement.throw'>, statement_throw$Slots>
-): ReturnType<typeof b.throwStatement> => {
+): ReturnType<typeof b.throwStatement> {
+	currentHandle()?.admitArguments?.('statement.throw', arguments, 1);
 	refuseOtherPath('statement.throw', input);
 	return statement_throw$364(input);
-};
-const statement_try = (
+}
+
+function statement_try(
 	input: ArmInput<PathInput<CsharpMap, 'statement.try'>, statement_try$Slots>
-): ReturnType<typeof b.tryStatement> => {
+): ReturnType<typeof b.tryStatement> {
+	currentHandle()?.admitArguments?.('statement.try', arguments, 1);
 	refuseOtherPath('statement.try', input);
 	return statement_try$365(input);
-};
-const type_element_dimension = (
+}
+
+function type_element_dimension(
 	input: ArmInput<PathInput<CsharpMap, 'type.element.dimension'>, type_element_dimension$Slots>
-): ReturnType<typeof b.arrayRankSpecifier> => {
+): ReturnType<typeof b.arrayRankSpecifier> {
+	currentHandle()?.admitArguments?.('type.element.dimension', arguments, 1);
 	refuseOtherPath('type.element.dimension', input);
 	return type_element_dimension$334(input);
-};
-const type_element_tuple_member = (
+}
+
+function type_element_tuple_member(
 	input: ArmInput<PathInput<CsharpMap, 'type.element.tuple.member'>, type_element_tuple_member$Slots>
-): ReturnType<typeof b.tupleElement> => {
+): ReturnType<typeof b.tupleElement> {
+	currentHandle()?.admitArguments?.('type.element.tuple.member', arguments, 1);
 	refuseOtherPath('type.element.tuple.member', input);
 	return type_element_tuple_member$347(input);
-};
-const type_expression_collection_list = (
+}
+
+function type_expression_collection_list(
 	input: ArmInput<PathInput<CsharpMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
-): ReturnType<typeof b.arrayType> => {
+): ReturnType<typeof b.arrayType> {
+	currentHandle()?.admitArguments?.('type.expression.collection.list', arguments, 1);
 	refuseOtherPath('type.expression.collection.list', input);
 	return type_expression_collection_list$332(input);
-};
-const type_expression_collection_tuple = (
+}
+
+function type_expression_collection_tuple(
 	input: ArmInput<PathInput<CsharpMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
-): ReturnType<typeof b.tupleType> => {
+): ReturnType<typeof b.tupleType> {
+	currentHandle()?.admitArguments?.('type.expression.collection.tuple', arguments, 1);
 	refuseOtherPath('type.expression.collection.tuple', input);
 	return type_expression_collection_tuple$346(input);
-};
-const type_expression_function_pointer = (
+}
+
+function type_expression_function_pointer(
 	input: ArmInput<PathInput<CsharpMap, 'type.expression.function.pointer'>, type_expression_function_pointer$Slots>
-): ReturnType<typeof b.functionPointerType> => {
+): ReturnType<typeof b.functionPointerType> {
+	currentHandle()?.admitArguments?.('type.expression.function.pointer', arguments, 1);
 	refuseOtherPath('type.expression.function.pointer', input);
 	return type_expression_function_pointer$338(input);
-};
-const type_expression_instantiation = (
+}
+
+function type_expression_instantiation(
 	input: ArmInput<PathInput<CsharpMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
-): ReturnType<typeof b.genericName> => {
+): ReturnType<typeof b.genericName> {
+	currentHandle()?.admitArguments?.('type.expression.instantiation', arguments, 1);
 	refuseOtherPath('type.expression.instantiation', input);
 	return type_expression_instantiation$328(input);
-};
-const type_expression_instantiation_nullable = (
+}
+
+function type_expression_instantiation_nullable(
 	input: ArmInput<
 		PathInput<CsharpMap, 'type.expression.instantiation.nullable'>,
 		type_expression_instantiation_nullable$Slots
 	>
-): ReturnType<typeof b.nullableType> => {
+): ReturnType<typeof b.nullableType> {
+	currentHandle()?.admitArguments?.('type.expression.instantiation.nullable', arguments, 1);
 	refuseOtherPath('type.expression.instantiation.nullable', input);
 	return type_expression_instantiation_nullable$335(input);
-};
-const type_expression_reference = (
+}
+
+function type_expression_reference(
 	input: ArmInput<PathInput<CsharpMap, 'type.expression.reference'>, type_expression_reference$Slots>
-): ReturnType<typeof b.refType> => {
+): ReturnType<typeof b.refType> {
+	currentHandle()?.admitArguments?.('type.expression.reference', arguments, 1);
 	refuseOtherPath('type.expression.reference', input);
 	return type_expression_reference$342(input);
-};
-const type_expression_reference_raw = (
+}
+
+function type_expression_reference_raw(
 	input: ArmInput<PathInput<CsharpMap, 'type.expression.reference.raw'>, type_expression_reference_raw$Slots>
-): ReturnType<typeof b.pointerType> => {
+): ReturnType<typeof b.pointerType> {
+	currentHandle()?.admitArguments?.('type.expression.reference.raw', arguments, 1);
 	refuseOtherPath('type.expression.reference.raw', input);
 	return type_expression_reference_raw$336(input);
-};
-const type_inferred = (input: PathInput<CsharpMap, 'type.inferred'>) => {
+}
+
+function type_inferred(input: PathInput<CsharpMap, 'type.inferred'>) {
+	currentHandle()?.admitArguments?.('type.inferred', arguments, 1);
 	refuseOtherPath('type.inferred', input, ['var']);
 	return type_inferred$331(input);
-};
-const type_primitive = (input: PathInput<CsharpMap, 'type.primitive'>) => {
+}
+
+function type_primitive(input: PathInput<CsharpMap, 'type.primitive'>) {
+	currentHandle()?.admitArguments?.('type.primitive', arguments, 1);
 	refuseOtherPath('type.primitive', input, [
 		'bool',
 		'byte',
@@ -354510,83 +355586,115 @@ const type_primitive = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	if (input === 'nuint') return type_primitive$67(input);
 	if (input === 'void') return type_primitive$68(input);
 	throw noFormBuildsError('csharp', 'type.primitive', input, []);
-};
-const type_primitive_boolean = (input: PathInput<CsharpMap, 'type.primitive.boolean'>) => {
+}
+
+function type_primitive_boolean(input: PathInput<CsharpMap, 'type.primitive.boolean'>) {
+	currentHandle()?.admitArguments?.('type.primitive.boolean', arguments, 1);
 	refuseOtherPath('type.primitive.boolean', input, ['bool']);
 	return type_primitive_boolean$51(input);
-};
-const type_primitive_character = (input: PathInput<CsharpMap, 'type.primitive.character'>) => {
+}
+
+function type_primitive_character(input: PathInput<CsharpMap, 'type.primitive.character'>) {
+	currentHandle()?.admitArguments?.('type.primitive.character', arguments, 1);
 	refuseOtherPath('type.primitive.character', input, ['char']);
 	return type_primitive_character$53(input);
-};
-const type_primitive_decimal = (input: PathInput<CsharpMap, 'type.primitive.decimal'>) => {
+}
+
+function type_primitive_decimal(input: PathInput<CsharpMap, 'type.primitive.decimal'>) {
+	currentHandle()?.admitArguments?.('type.primitive.decimal', arguments, 1);
 	refuseOtherPath('type.primitive.decimal', input, ['decimal']);
 	return type_primitive_decimal$54(input);
-};
-const type_primitive_floating_float32 = (input: PathInput<CsharpMap, 'type.primitive.floating.float32'>) => {
+}
+
+function type_primitive_floating_float32(input: PathInput<CsharpMap, 'type.primitive.floating.float32'>) {
+	currentHandle()?.admitArguments?.('type.primitive.floating.float32', arguments, 1);
 	refuseOtherPath('type.primitive.floating.float32', input, ['float']);
 	return type_primitive_floating_float32$56(input);
-};
-const type_primitive_floating_float64 = (input: PathInput<CsharpMap, 'type.primitive.floating.float64'>) => {
+}
+
+function type_primitive_floating_float64(input: PathInput<CsharpMap, 'type.primitive.floating.float64'>) {
+	currentHandle()?.admitArguments?.('type.primitive.floating.float64', arguments, 1);
 	refuseOtherPath('type.primitive.floating.float64', input, ['double']);
 	return type_primitive_floating_float64$55(input);
-};
-const type_primitive_integral_int16 = (input: PathInput<CsharpMap, 'type.primitive.integral.int16'>) => {
+}
+
+function type_primitive_integral_int16(input: PathInput<CsharpMap, 'type.primitive.integral.int16'>) {
+	currentHandle()?.admitArguments?.('type.primitive.integral.int16', arguments, 1);
 	refuseOtherPath('type.primitive.integral.int16', input, ['short', 'ushort']);
 	if (input === 'short') return type_primitive_integral_int16$61(input);
 	if (input === 'ushort') return type_primitive_integral_int16$65(input);
 	throw noFormBuildsError('csharp', 'type.primitive.integral.int16', input, []);
-};
-const type_primitive_integral_int32 = (input: PathInput<CsharpMap, 'type.primitive.integral.int32'>) => {
+}
+
+function type_primitive_integral_int32(input: PathInput<CsharpMap, 'type.primitive.integral.int32'>) {
+	currentHandle()?.admitArguments?.('type.primitive.integral.int32', arguments, 1);
 	refuseOtherPath('type.primitive.integral.int32', input, ['int', 'uint']);
 	if (input === 'int') return type_primitive_integral_int32$57(input);
 	if (input === 'uint') return type_primitive_integral_int32$63(input);
 	throw noFormBuildsError('csharp', 'type.primitive.integral.int32', input, []);
-};
-const type_primitive_integral_int64 = (input: PathInput<CsharpMap, 'type.primitive.integral.int64'>) => {
+}
+
+function type_primitive_integral_int64(input: PathInput<CsharpMap, 'type.primitive.integral.int64'>) {
+	currentHandle()?.admitArguments?.('type.primitive.integral.int64', arguments, 1);
 	refuseOtherPath('type.primitive.integral.int64', input, ['long', 'ulong']);
 	if (input === 'long') return type_primitive_integral_int64$58(input);
 	if (input === 'ulong') return type_primitive_integral_int64$64(input);
 	throw noFormBuildsError('csharp', 'type.primitive.integral.int64', input, []);
-};
-const type_primitive_integral_int8 = (input: PathInput<CsharpMap, 'type.primitive.integral.int8'>) => {
+}
+
+function type_primitive_integral_int8(input: PathInput<CsharpMap, 'type.primitive.integral.int8'>) {
+	currentHandle()?.admitArguments?.('type.primitive.integral.int8', arguments, 1);
 	refuseOtherPath('type.primitive.integral.int8', input, ['byte', 'sbyte']);
 	if (input === 'byte') return type_primitive_integral_int8$52(input);
 	if (input === 'sbyte') return type_primitive_integral_int8$60(input);
 	throw noFormBuildsError('csharp', 'type.primitive.integral.int8', input, []);
-};
-const type_primitive_integral_size = (input: PathInput<CsharpMap, 'type.primitive.integral.size'>) => {
+}
+
+function type_primitive_integral_size(input: PathInput<CsharpMap, 'type.primitive.integral.size'>) {
+	currentHandle()?.admitArguments?.('type.primitive.integral.size', arguments, 1);
 	refuseOtherPath('type.primitive.integral.size', input, ['nint', 'nuint']);
 	if (input === 'nint') return type_primitive_integral_size$66(input);
 	if (input === 'nuint') return type_primitive_integral_size$67(input);
 	throw noFormBuildsError('csharp', 'type.primitive.integral.size', input, []);
-};
-const type_primitive_object = (input: PathInput<CsharpMap, 'type.primitive.object'>) => {
+}
+
+function type_primitive_object(input: PathInput<CsharpMap, 'type.primitive.object'>) {
+	currentHandle()?.admitArguments?.('type.primitive.object', arguments, 1);
 	refuseOtherPath('type.primitive.object', input, ['object']);
 	return type_primitive_object$59(input);
-};
-const type_primitive_string = (input: PathInput<CsharpMap, 'type.primitive.string'>) => {
+}
+
+function type_primitive_string(input: PathInput<CsharpMap, 'type.primitive.string'>) {
+	currentHandle()?.admitArguments?.('type.primitive.string', arguments, 1);
 	refuseOtherPath('type.primitive.string', input, ['string']);
 	return type_primitive_string$62(input);
-};
-const type_primitive_void = (input: PathInput<CsharpMap, 'type.primitive.void'>) => {
+}
+
+function type_primitive_void(input: PathInput<CsharpMap, 'type.primitive.void'>) {
+	currentHandle()?.admitArguments?.('type.primitive.void', arguments, 1);
 	refuseOtherPath('type.primitive.void', input, ['void']);
 	return type_primitive_void$68(input);
-};
-const type_scoped = (
+}
+
+function type_scoped(
 	input: ArmInput<PathInput<CsharpMap, 'type.scoped'>, type_scoped$Slots>
-): ReturnType<typeof b.scopedType> => {
+): ReturnType<typeof b.scopedType> {
+	currentHandle()?.admitArguments?.('type.scoped', arguments, 1);
 	refuseOtherPath('type.scoped', input);
 	return type_scoped$344(input);
-};
-const literal_boolean = (input: PathInput<CsharpMap, 'literal.boolean'>) => {
+}
+
+function literal_boolean(input: PathInput<CsharpMap, 'literal.boolean'>) {
+	currentHandle()?.admitArguments?.('literal.boolean', arguments, 1);
 	refuseOtherPath('literal.boolean', input);
 	refuseUnheld('literal.boolean', input, ['$value']);
 	if (input.$value === true) return literal_boolean_true({ $path: 'literal.boolean.true', $value: input.$value });
 	if (input.$value === false) return literal_boolean_false({ $path: 'literal.boolean.false', $value: input.$value });
 	throw noFormBuildsError('csharp', 'literal.boolean', input, []);
-};
-const literal_number = (input: PathInput<CsharpMap, 'literal.number'>) => {
+}
+
+function literal_number(input: PathInput<CsharpMap, 'literal.number'>) {
+	currentHandle()?.admitArguments?.('literal.number', arguments, 1);
 	refuseOtherPath('literal.number', input);
 	refuseUnheld('literal.number', input, ['$value']);
 	if (typeof input.$value === 'bigint' || Number.isSafeInteger(input.$value))
@@ -354594,7 +355702,8 @@ const literal_number = (input: PathInput<CsharpMap, 'literal.number'>) => {
 	if (typeof input.$value === 'number')
 		return literal_number_float({ $path: 'literal.number.float', $value: input.$value });
 	throw noFormBuildsError('csharp', 'literal.number', input, []);
-};
+}
+
 export const portableBuild = {
 	argument: {
 		input: argument_input,

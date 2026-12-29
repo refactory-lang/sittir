@@ -9,6 +9,7 @@ import {
 	admittedStructure,
 	admittedWord,
 	atLeast,
+	currentHandle,
 	decimalSpelling,
 	holdsNone,
 	noFormBuildsError,
@@ -88604,15 +88605,18 @@ const type_wildcard$191 = (
 		});
 	throw noFormBuildsError('java', 'type.wildcard', input, []);
 };
-const argument_named = (
+function argument_named(
 	input: ArmInput<PathInput<JavaMap, 'argument.named'>, argument_named$Slots>
-): ReturnType<typeof b.elementValuePair> => {
+): ReturnType<typeof b.elementValuePair> {
+	currentHandle()?.admitArguments?.('argument.named', arguments, 1);
 	refuseOtherPath('argument.named', input);
 	return argument_named$230(input);
-};
-const attribute = (
+}
+
+function attribute(
 	input: ArmInput<PathInput<JavaMap, 'attribute'>, attribute$Slots>
-): ReturnType<typeof b.markerAnnotation> | ReturnType<typeof b.annotation> => {
+): ReturnType<typeof b.markerAnnotation> | ReturnType<typeof b.annotation> {
+	currentHandle()?.admitArguments?.('attribute', arguments, 1);
 	refuseOtherPath('attribute', input);
 	if (input.path !== undefined && input.arguments === undefined) return attribute$227(input);
 	if (input.arguments !== undefined && input.path !== undefined) return attribute$228(input);
@@ -88620,851 +88624,1081 @@ const attribute = (
 		{ absent: ['arguments'], required: ['path'] },
 		{ absent: [], required: ['arguments', 'path'] }
 	]);
-};
-const clause_case_label_default = (input: PathInput<JavaMap, 'clause.case.label.default'>) => {
+}
+
+function clause_case_label_default(input: PathInput<JavaMap, 'clause.case.label.default'>) {
+	currentHandle()?.admitArguments?.('clause.case.label.default', arguments, 1);
 	refuseOtherPath('clause.case.label.default', input, ['default']);
 	return clause_case_label_default$310(input);
-};
-const clause_case_switch = (
+}
+
+function clause_case_switch(
 	input: ArmInput<PathInput<JavaMap, 'clause.case.switch'>, clause_case_switch$Slots>
-): ReturnType<typeof b.switchBlockStatementGroup> => {
+): ReturnType<typeof b.switchBlockStatementGroup> {
+	currentHandle()?.admitArguments?.('clause.case.switch', arguments, 1);
 	refuseOtherPath('clause.case.switch', input);
 	return clause_case_switch$194(input);
-};
-const clause_catch = (
+}
+
+function clause_catch(
 	input: ArmInput<PathInput<JavaMap, 'clause.catch'>, clause_catch$Slots>
-): ReturnType<typeof b.catchClause> => {
+): ReturnType<typeof b.catchClause> {
+	currentHandle()?.admitArguments?.('clause.catch', arguments, 1);
 	refuseOtherPath('clause.catch', input);
 	return clause_catch$215(input);
-};
-const clause_import_wildcard = (
+}
+
+function clause_import_wildcard(
 	input: ArmInput<PathInput<JavaMap, 'clause.import.wildcard'>, clause_import_wildcard$Slots>
-): ReturnType<typeof b.asterisk> => {
+): ReturnType<typeof b.asterisk> {
+	currentHandle()?.admitArguments?.('clause.import.wildcard', arguments, 1);
 	refuseOtherPath('clause.import.wildcard', input);
 	return clause_import_wildcard$245(input);
-};
-const clause_module_exports = (
+}
+
+function clause_module_exports(
 	input: ArmInput<PathInput<JavaMap, 'clause.module.exports'>, clause_module_exports$Slots>
-): ReturnType<typeof b.exportsModuleDirective> => {
+): ReturnType<typeof b.exportsModuleDirective> {
+	currentHandle()?.admitArguments?.('clause.module.exports', arguments, 1);
 	refuseOtherPath('clause.module.exports', input);
 	return clause_module_exports$239(input);
-};
-const clause_module_opens = (
+}
+
+function clause_module_opens(
 	input: ArmInput<PathInput<JavaMap, 'clause.module.opens'>, clause_module_opens$Slots>
-): ReturnType<typeof b.opensModuleDirective> => {
+): ReturnType<typeof b.opensModuleDirective> {
+	currentHandle()?.admitArguments?.('clause.module.opens', arguments, 1);
 	refuseOtherPath('clause.module.opens', input);
 	return clause_module_opens$240(input);
-};
-const clause_module_provides = (
+}
+
+function clause_module_provides(
 	input: ArmInput<PathInput<JavaMap, 'clause.module.provides'>, clause_module_provides$Slots>
-): ReturnType<typeof b.providesModuleDirective> => {
+): ReturnType<typeof b.providesModuleDirective> {
+	currentHandle()?.admitArguments?.('clause.module.provides', arguments, 1);
 	refuseOtherPath('clause.module.provides', input);
 	return clause_module_provides$242(input);
-};
-const clause_module_requires = (
+}
+
+function clause_module_requires(
 	input: ArmInput<PathInput<JavaMap, 'clause.module.requires'>, clause_module_requires$Slots>
-): ReturnType<typeof b.requiresModuleDirective> => {
+): ReturnType<typeof b.requiresModuleDirective> {
+	currentHandle()?.admitArguments?.('clause.module.requires', arguments, 1);
 	refuseOtherPath('clause.module.requires', input);
 	return clause_module_requires$237(input);
-};
-const clause_module_uses = (
+}
+
+function clause_module_uses(
 	input: ArmInput<PathInput<JavaMap, 'clause.module.uses'>, clause_module_uses$Slots>
-): ReturnType<typeof b.usesModuleDirective> => {
+): ReturnType<typeof b.usesModuleDirective> {
+	currentHandle()?.admitArguments?.('clause.module.uses', arguments, 1);
 	refuseOtherPath('clause.module.uses', input);
 	return clause_module_uses$241(input);
-};
-const comment_block = (input: PathInput<JavaMap, 'comment.block'>): ReturnType<typeof b.blockComment> => {
+}
+
+function comment_block(input: PathInput<JavaMap, 'comment.block'>): ReturnType<typeof b.blockComment> {
+	currentHandle()?.admitArguments?.('comment.block', arguments, 1);
 	refuseOtherPath('comment.block', input);
 	return comment_block$118(input);
-};
-const comment_block_doc = (input: PathInput<JavaMap, 'comment.block.doc'>): ReturnType<typeof b.blockComment> => {
+}
+
+function comment_block_doc(input: PathInput<JavaMap, 'comment.block.doc'>): ReturnType<typeof b.blockComment> {
+	currentHandle()?.admitArguments?.('comment.block.doc', arguments, 1);
 	refuseOtherPath('comment.block.doc', input);
 	return comment_block_doc$118(input);
-};
-const comment_line = (input: PathInput<JavaMap, 'comment.line'>): ReturnType<typeof b.lineComment> => {
+}
+
+function comment_line(input: PathInput<JavaMap, 'comment.line'>): ReturnType<typeof b.lineComment> {
+	currentHandle()?.admitArguments?.('comment.line', arguments, 1);
 	refuseOtherPath('comment.line', input);
 	return comment_line$117(input);
-};
-const declaration_constant = (
+}
+
+function declaration_constant(
 	input: ArmInput<PathInput<JavaMap, 'declaration.constant'>, declaration_constant$Slots>
-): ReturnType<typeof b.constantDeclaration> => {
+): ReturnType<typeof b.constantDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.constant', arguments, 1);
 	refuseOtherPath('declaration.constant', input);
 	return declaration_constant$275(input);
-};
-const declaration_constant_private = (
+}
+
+function declaration_constant_private(
 	input: ArmInput<PathInput<JavaMap, 'declaration.constant.private'>, declaration_constant_private$Slots>
-): ReturnType<typeof b.constantDeclaration> => {
+): ReturnType<typeof b.constantDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.constant.private', arguments, 1);
 	refuseOtherPath('declaration.constant.private', input);
 	return declaration_constant_private$275(input);
-};
-const declaration_constant_public = (
+}
+
+function declaration_constant_public(
 	input: ArmInput<PathInput<JavaMap, 'declaration.constant.public'>, declaration_constant_public$Slots>
-): ReturnType<typeof b.constantDeclaration> => {
+): ReturnType<typeof b.constantDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.constant.public', arguments, 1);
 	refuseOtherPath('declaration.constant.public', input);
 	return declaration_constant_public$275(input);
-};
-const declaration_member_constructor = (
+}
+
+function declaration_member_constructor(
 	input: ArmInput<PathInput<JavaMap, 'declaration.member.constructor'>, declaration_member_constructor$Slots>
-): ReturnType<typeof b.constructorDeclaration> => {
+): ReturnType<typeof b.constructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.constructor', arguments, 1);
 	refuseOtherPath('declaration.member.constructor', input);
 	return declaration_member_constructor$261(input);
-};
-const declaration_member_constructor_compact = (
+}
+
+function declaration_member_constructor_compact(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.constructor.compact'>,
 		declaration_member_constructor_compact$Slots
 	>
-): ReturnType<typeof b.compactConstructorDeclaration> => {
+): ReturnType<typeof b.compactConstructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.constructor.compact', arguments, 1);
 	refuseOtherPath('declaration.member.constructor.compact', input);
 	return declaration_member_constructor_compact$297(input);
-};
-const declaration_member_constructor_compact_private = (
+}
+
+function declaration_member_constructor_compact_private(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.constructor.compact.private'>,
 		declaration_member_constructor_compact_private$Slots
 	>
-): ReturnType<typeof b.compactConstructorDeclaration> => {
+): ReturnType<typeof b.compactConstructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.constructor.compact.private', arguments, 1);
 	refuseOtherPath('declaration.member.constructor.compact.private', input);
 	return declaration_member_constructor_compact_private$297(input);
-};
-const declaration_member_constructor_compact_protected_internal = (
+}
+
+function declaration_member_constructor_compact_protected_internal(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.constructor.compact.protected.internal'>,
 		declaration_member_constructor_compact_protected_internal$Slots
 	>
-): ReturnType<typeof b.compactConstructorDeclaration> => {
+): ReturnType<typeof b.compactConstructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.constructor.compact.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.constructor.compact.protected.internal', input);
 	return declaration_member_constructor_compact_protected_internal$297(input);
-};
-const declaration_member_constructor_compact_public = (
+}
+
+function declaration_member_constructor_compact_public(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.constructor.compact.public'>,
 		declaration_member_constructor_compact_public$Slots
 	>
-): ReturnType<typeof b.compactConstructorDeclaration> => {
+): ReturnType<typeof b.compactConstructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.constructor.compact.public', arguments, 1);
 	refuseOtherPath('declaration.member.constructor.compact.public', input);
 	return declaration_member_constructor_compact_public$297(input);
-};
-const declaration_member_constructor_private = (
+}
+
+function declaration_member_constructor_private(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.constructor.private'>,
 		declaration_member_constructor_private$Slots
 	>
-): ReturnType<typeof b.constructorDeclaration> => {
+): ReturnType<typeof b.constructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.constructor.private', arguments, 1);
 	refuseOtherPath('declaration.member.constructor.private', input);
 	return declaration_member_constructor_private$261(input);
-};
-const declaration_member_constructor_protected_internal = (
+}
+
+function declaration_member_constructor_protected_internal(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.constructor.protected.internal'>,
 		declaration_member_constructor_protected_internal$Slots
 	>
-): ReturnType<typeof b.constructorDeclaration> => {
+): ReturnType<typeof b.constructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.constructor.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.constructor.protected.internal', input);
 	return declaration_member_constructor_protected_internal$261(input);
-};
-const declaration_member_constructor_public = (
+}
+
+function declaration_member_constructor_public(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.constructor.public'>,
 		declaration_member_constructor_public$Slots
 	>
-): ReturnType<typeof b.constructorDeclaration> => {
+): ReturnType<typeof b.constructorDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.constructor.public', arguments, 1);
 	refuseOtherPath('declaration.member.constructor.public', input);
 	return declaration_member_constructor_public$261(input);
-};
-const declaration_member_enum_member = (
+}
+
+function declaration_member_enum_member(
 	input: ArmInput<PathInput<JavaMap, 'declaration.member.enum_member'>, declaration_member_enum_member$Slots>
-): ReturnType<typeof b.enumConstant> => {
+): ReturnType<typeof b.enumConstant> {
+	currentHandle()?.admitArguments?.('declaration.member.enum_member', arguments, 1);
 	refuseOtherPath('declaration.member.enum_member', input);
 	return declaration_member_enum_member$249(input);
-};
-const declaration_member_field = (
+}
+
+function declaration_member_field(
 	input: ArmInput<PathInput<JavaMap, 'declaration.member.field'>, declaration_member_field$Slots>
-): ReturnType<typeof b.fieldDeclaration> => {
+): ReturnType<typeof b.fieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.field', arguments, 1);
 	refuseOtherPath('declaration.member.field', input);
 	return declaration_member_field$266(input);
-};
-const declaration_member_field_private = (
+}
+
+function declaration_member_field_private(
 	input: ArmInput<PathInput<JavaMap, 'declaration.member.field.private'>, declaration_member_field_private$Slots>
-): ReturnType<typeof b.fieldDeclaration> => {
+): ReturnType<typeof b.fieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.field.private', arguments, 1);
 	refuseOtherPath('declaration.member.field.private', input);
 	return declaration_member_field_private$266(input);
-};
-const declaration_member_field_protected_internal = (
+}
+
+function declaration_member_field_protected_internal(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.field.protected.internal'>,
 		declaration_member_field_protected_internal$Slots
 	>
-): ReturnType<typeof b.fieldDeclaration> => {
+): ReturnType<typeof b.fieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.field.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.field.protected.internal', input);
 	return declaration_member_field_protected_internal$266(input);
-};
-const declaration_member_field_public = (
+}
+
+function declaration_member_field_public(
 	input: ArmInput<PathInput<JavaMap, 'declaration.member.field.public'>, declaration_member_field_public$Slots>
-): ReturnType<typeof b.fieldDeclaration> => {
+): ReturnType<typeof b.fieldDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.field.public', arguments, 1);
 	refuseOtherPath('declaration.member.field.public', input);
 	return declaration_member_field_public$266(input);
-};
-const declaration_member_method = (
+}
+
+function declaration_member_method(
 	input: ArmInput<PathInput<JavaMap, 'declaration.member.method'>, declaration_member_method$Slots>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method', arguments, 1);
 	refuseOtherPath('declaration.member.method', input);
 	return declaration_member_method$296(input);
-};
-const declaration_member_method_private = (
+}
+
+function declaration_member_method_private(
 	input: ArmInput<PathInput<JavaMap, 'declaration.member.method.private'>, declaration_member_method_private$Slots>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.private', arguments, 1);
 	refuseOtherPath('declaration.member.method.private', input);
 	return declaration_member_method_private$296(input);
-};
-const declaration_member_method_protected_internal = (
+}
+
+function declaration_member_method_protected_internal(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.method.protected.internal'>,
 		declaration_member_method_protected_internal$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.method.protected.internal', input);
 	return declaration_member_method_protected_internal$296(input);
-};
-const declaration_member_method_public = (
+}
+
+function declaration_member_method_public(
 	input: ArmInput<PathInput<JavaMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.public', arguments, 1);
 	refuseOtherPath('declaration.member.method.public', input);
 	return declaration_member_method_public$296(input);
-};
-const declaration_member_method_signature_abstract_protected_internal = (
+}
+
+function declaration_member_method_signature_abstract_protected_internal(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.method.signature.abstract.protected.internal'>,
 		declaration_member_method_signature_abstract_protected_internal$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.abstract.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.abstract.protected.internal', input);
 	return declaration_member_method_signature_abstract_protected_internal$296(input);
-};
-const declaration_member_method_signature_extern = (
+}
+
+function declaration_member_method_signature_extern(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.method.signature.extern'>,
 		declaration_member_method_signature_extern$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.extern', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.extern', input);
 	return declaration_member_method_signature_extern$296(input);
-};
-const declaration_member_method_signature_extern_private = (
+}
+
+function declaration_member_method_signature_extern_private(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.method.signature.extern.private'>,
 		declaration_member_method_signature_extern_private$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.extern.private', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.extern.private', input);
 	return declaration_member_method_signature_extern_private$296(input);
-};
-const declaration_member_method_signature_extern_protected_internal = (
+}
+
+function declaration_member_method_signature_extern_protected_internal(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.method.signature.extern.protected.internal'>,
 		declaration_member_method_signature_extern_protected_internal$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.extern.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.extern.protected.internal', input);
 	return declaration_member_method_signature_extern_protected_internal$296(input);
-};
-const declaration_member_method_signature_extern_public = (
+}
+
+function declaration_member_method_signature_extern_public(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.method.signature.extern.public'>,
 		declaration_member_method_signature_extern_public$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.extern.public', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.extern.public', input);
 	return declaration_member_method_signature_extern_public$296(input);
-};
-const declaration_member_method_signature_private = (
+}
+
+function declaration_member_method_signature_private(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.method.signature.private'>,
 		declaration_member_method_signature_private$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.private', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.private', input);
 	return declaration_member_method_signature_private$296(input);
-};
-const declaration_member_method_signature_protected_internal = (
+}
+
+function declaration_member_method_signature_protected_internal(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.method.signature.protected.internal'>,
 		declaration_member_method_signature_protected_internal$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.protected.internal', input);
 	return declaration_member_method_signature_protected_internal$296(input);
-};
-const declaration_member_method_signature_static = (
+}
+
+function declaration_member_method_signature_static(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.method.signature.static'>,
 		declaration_member_method_signature_static$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.static', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.static', input);
 	return declaration_member_method_signature_static$296(input);
-};
-const declaration_member_method_signature_static_extern = (
+}
+
+function declaration_member_method_signature_static_extern(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.method.signature.static.extern'>,
 		declaration_member_method_signature_static_extern$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.static.extern', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.static.extern', input);
 	return declaration_member_method_signature_static_extern$296(input);
-};
-const declaration_member_method_signature_static_extern_private = (
+}
+
+function declaration_member_method_signature_static_extern_private(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.method.signature.static.extern.private'>,
 		declaration_member_method_signature_static_extern_private$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.static.extern.private', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.static.extern.private', input);
 	return declaration_member_method_signature_static_extern_private$296(input);
-};
-const declaration_member_method_signature_static_extern_protected_internal = (
+}
+
+function declaration_member_method_signature_static_extern_protected_internal(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.method.signature.static.extern.protected.internal'>,
 		declaration_member_method_signature_static_extern_protected_internal$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.(
+		'declaration.member.method.signature.static.extern.protected.internal',
+		arguments,
+		1
+	);
 	refuseOtherPath('declaration.member.method.signature.static.extern.protected.internal', input);
 	return declaration_member_method_signature_static_extern_protected_internal$296(input);
-};
-const declaration_member_method_signature_static_extern_public = (
+}
+
+function declaration_member_method_signature_static_extern_public(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.method.signature.static.extern.public'>,
 		declaration_member_method_signature_static_extern_public$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.static.extern.public', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.static.extern.public', input);
 	return declaration_member_method_signature_static_extern_public$296(input);
-};
-const declaration_member_method_signature_static_private = (
+}
+
+function declaration_member_method_signature_static_private(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.method.signature.static.private'>,
 		declaration_member_method_signature_static_private$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.static.private', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.static.private', input);
 	return declaration_member_method_signature_static_private$296(input);
-};
-const declaration_member_method_signature_static_protected_internal = (
+}
+
+function declaration_member_method_signature_static_protected_internal(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.method.signature.static.protected.internal'>,
 		declaration_member_method_signature_static_protected_internal$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.static.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.static.protected.internal', input);
 	return declaration_member_method_signature_static_protected_internal$296(input);
-};
-const declaration_member_method_signature_static_public = (
+}
+
+function declaration_member_method_signature_static_public(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.method.signature.static.public'>,
 		declaration_member_method_signature_static_public$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.signature.static.public', arguments, 1);
 	refuseOtherPath('declaration.member.method.signature.static.public', input);
 	return declaration_member_method_signature_static_public$296(input);
-};
-const declaration_member_method_static = (
+}
+
+function declaration_member_method_static(
 	input: ArmInput<PathInput<JavaMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.static', arguments, 1);
 	refuseOtherPath('declaration.member.method.static', input);
 	return declaration_member_method_static$296(input);
-};
-const declaration_member_method_static_private = (
+}
+
+function declaration_member_method_static_private(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.method.static.private'>,
 		declaration_member_method_static_private$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.static.private', arguments, 1);
 	refuseOtherPath('declaration.member.method.static.private', input);
 	return declaration_member_method_static_private$296(input);
-};
-const declaration_member_method_static_protected_internal = (
+}
+
+function declaration_member_method_static_protected_internal(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.method.static.protected.internal'>,
 		declaration_member_method_static_protected_internal$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.static.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.member.method.static.protected.internal', input);
 	return declaration_member_method_static_protected_internal$296(input);
-};
-const declaration_member_method_static_public = (
+}
+
+function declaration_member_method_static_public(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.member.method.static.public'>,
 		declaration_member_method_static_public$Slots
 	>
-): ReturnType<typeof b.methodDeclaration> => {
+): ReturnType<typeof b.methodDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.static.public', arguments, 1);
 	refuseOtherPath('declaration.member.method.static.public', input);
 	return declaration_member_method_static_public$296(input);
-};
-const declaration_member_static_block = (
+}
+
+function declaration_member_static_block(
 	input: ArmInput<PathInput<JavaMap, 'declaration.member.static_block'>, declaration_member_static_block$Slots>
-): ReturnType<typeof b.staticInitializer> => {
+): ReturnType<typeof b.staticInitializer> {
+	currentHandle()?.admitArguments?.('declaration.member.static_block', arguments, 1);
 	refuseOtherPath('declaration.member.static_block', input);
 	return declaration_member_static_block$260(input);
-};
-const declaration_module = (
+}
+
+function declaration_module(
 	input: ArmInput<PathInput<JavaMap, 'declaration.module'>, declaration_module$Slots>
-): ReturnType<typeof b.moduleDeclaration> => {
+): ReturnType<typeof b.moduleDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.module', arguments, 1);
 	refuseOtherPath('declaration.module', input);
 	return declaration_module$234(input);
-};
-const declaration_parameter = (
+}
+
+function declaration_parameter(
 	input: ArmInput<PathInput<JavaMap, 'declaration.parameter'>, declaration_parameter$Slots>
-): ReturnType<typeof b.formalParameter> => {
+): ReturnType<typeof b.formalParameter> {
+	currentHandle()?.admitArguments?.('declaration.parameter', arguments, 1);
 	refuseOtherPath('declaration.parameter', input);
 	return declaration_parameter$291(input);
-};
-const declaration_parameter_constant = (
+}
+
+function declaration_parameter_constant(
 	input: ArmInput<PathInput<JavaMap, 'declaration.parameter.constant'>, declaration_parameter_constant$Slots>
-): ReturnType<typeof b.formalParameter> => {
+): ReturnType<typeof b.formalParameter> {
+	currentHandle()?.admitArguments?.('declaration.parameter.constant', arguments, 1);
 	refuseOtherPath('declaration.parameter.constant', input);
 	return declaration_parameter_constant$291(input);
-};
-const declaration_parameter_receiver = (
+}
+
+function declaration_parameter_receiver(
 	input: ArmInput<PathInput<JavaMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
-): ReturnType<typeof b.receiverParameter> => {
+): ReturnType<typeof b.receiverParameter> {
+	currentHandle()?.admitArguments?.('declaration.parameter.receiver', arguments, 1);
 	refuseOtherPath('declaration.parameter.receiver', input);
 	return declaration_parameter_receiver$292(input);
-};
-const declaration_parameter_variadic = (
+}
+
+function declaration_parameter_variadic(
 	input: ArmInput<PathInput<JavaMap, 'declaration.parameter.variadic'>, declaration_parameter_variadic$Slots>
-): ReturnType<typeof b.spreadParameter> => {
+): ReturnType<typeof b.spreadParameter> {
+	currentHandle()?.admitArguments?.('declaration.parameter.variadic', arguments, 1);
 	refuseOtherPath('declaration.parameter.variadic', input);
 	return declaration_parameter_variadic$293(input);
-};
-const declaration_parameter_variadic_constant = (
+}
+
+function declaration_parameter_variadic_constant(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.parameter.variadic.constant'>,
 		declaration_parameter_variadic_constant$Slots
 	>
-): ReturnType<typeof b.spreadParameter> => {
+): ReturnType<typeof b.spreadParameter> {
+	currentHandle()?.admitArguments?.('declaration.parameter.variadic.constant', arguments, 1);
 	refuseOtherPath('declaration.parameter.variadic.constant', input);
 	return declaration_parameter_variadic_constant$293(input);
-};
-const declaration_type_class = (
+}
+
+function declaration_type_class(
 	input: ArmInput<PathInput<JavaMap, 'declaration.type.class'>, declaration_type_class$Slots>
-): ReturnType<typeof b.classDeclaration> => {
+): ReturnType<typeof b.classDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.class', arguments, 1);
 	refuseOtherPath('declaration.type.class', input);
 	return declaration_type_class$250(input);
-};
-const declaration_type_class_private = (
+}
+
+function declaration_type_class_private(
 	input: ArmInput<PathInput<JavaMap, 'declaration.type.class.private'>, declaration_type_class_private$Slots>
-): ReturnType<typeof b.classDeclaration> => {
+): ReturnType<typeof b.classDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.class.private', arguments, 1);
 	refuseOtherPath('declaration.type.class.private', input);
 	return declaration_type_class_private$250(input);
-};
-const declaration_type_class_protected_internal = (
+}
+
+function declaration_type_class_protected_internal(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.type.class.protected.internal'>,
 		declaration_type_class_protected_internal$Slots
 	>
-): ReturnType<typeof b.classDeclaration> => {
+): ReturnType<typeof b.classDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.class.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.type.class.protected.internal', input);
 	return declaration_type_class_protected_internal$250(input);
-};
-const declaration_type_class_public = (
+}
+
+function declaration_type_class_public(
 	input: ArmInput<PathInput<JavaMap, 'declaration.type.class.public'>, declaration_type_class_public$Slots>
-): ReturnType<typeof b.classDeclaration> => {
+): ReturnType<typeof b.classDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.class.public', arguments, 1);
 	refuseOtherPath('declaration.type.class.public', input);
 	return declaration_type_class_public$250(input);
-};
-const declaration_type_class_record = (
+}
+
+function declaration_type_class_record(
 	input: ArmInput<PathInput<JavaMap, 'declaration.type.class.record'>, declaration_type_class_record$Slots>
-): ReturnType<typeof b.recordDeclaration> => {
+): ReturnType<typeof b.recordDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.class.record', arguments, 1);
 	refuseOtherPath('declaration.type.class.record', input);
 	return declaration_type_class_record$267(input);
-};
-const declaration_type_class_record_private = (
+}
+
+function declaration_type_class_record_private(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.type.class.record.private'>,
 		declaration_type_class_record_private$Slots
 	>
-): ReturnType<typeof b.recordDeclaration> => {
+): ReturnType<typeof b.recordDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.class.record.private', arguments, 1);
 	refuseOtherPath('declaration.type.class.record.private', input);
 	return declaration_type_class_record_private$267(input);
-};
-const declaration_type_class_record_protected_internal = (
+}
+
+function declaration_type_class_record_protected_internal(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.type.class.record.protected.internal'>,
 		declaration_type_class_record_protected_internal$Slots
 	>
-): ReturnType<typeof b.recordDeclaration> => {
+): ReturnType<typeof b.recordDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.class.record.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.type.class.record.protected.internal', input);
 	return declaration_type_class_record_protected_internal$267(input);
-};
-const declaration_type_class_record_public = (
+}
+
+function declaration_type_class_record_public(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.type.class.record.public'>,
 		declaration_type_class_record_public$Slots
 	>
-): ReturnType<typeof b.recordDeclaration> => {
+): ReturnType<typeof b.recordDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.class.record.public', arguments, 1);
 	refuseOtherPath('declaration.type.class.record.public', input);
 	return declaration_type_class_record_public$267(input);
-};
-const declaration_type_enum = (
+}
+
+function declaration_type_enum(
 	input: ArmInput<PathInput<JavaMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
-): ReturnType<typeof b.enumDeclaration> => {
+): ReturnType<typeof b.enumDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.enum', arguments, 1);
 	refuseOtherPath('declaration.type.enum', input);
 	return declaration_type_enum$246(input);
-};
-const declaration_type_enum_private = (
+}
+
+function declaration_type_enum_private(
 	input: ArmInput<PathInput<JavaMap, 'declaration.type.enum.private'>, declaration_type_enum_private$Slots>
-): ReturnType<typeof b.enumDeclaration> => {
+): ReturnType<typeof b.enumDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.enum.private', arguments, 1);
 	refuseOtherPath('declaration.type.enum.private', input);
 	return declaration_type_enum_private$246(input);
-};
-const declaration_type_enum_protected_internal = (
+}
+
+function declaration_type_enum_protected_internal(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.type.enum.protected.internal'>,
 		declaration_type_enum_protected_internal$Slots
 	>
-): ReturnType<typeof b.enumDeclaration> => {
+): ReturnType<typeof b.enumDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.enum.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.type.enum.protected.internal', input);
 	return declaration_type_enum_protected_internal$246(input);
-};
-const declaration_type_enum_public = (
+}
+
+function declaration_type_enum_public(
 	input: ArmInput<PathInput<JavaMap, 'declaration.type.enum.public'>, declaration_type_enum_public$Slots>
-): ReturnType<typeof b.enumDeclaration> => {
+): ReturnType<typeof b.enumDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.enum.public', arguments, 1);
 	refuseOtherPath('declaration.type.enum.public', input);
 	return declaration_type_enum_public$246(input);
-};
-const declaration_type_interface = (
+}
+
+function declaration_type_interface(
 	input: ArmInput<PathInput<JavaMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
-): ReturnType<typeof b.interfaceDeclaration> => {
+): ReturnType<typeof b.interfaceDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.interface', arguments, 1);
 	refuseOtherPath('declaration.type.interface', input);
 	return declaration_type_interface$272(input);
-};
-const declaration_type_interface_annotation = (
+}
+
+function declaration_type_interface_annotation(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.type.interface.annotation'>,
 		declaration_type_interface_annotation$Slots
 	>
-): ReturnType<typeof b.annotationTypeDeclaration> => {
+): ReturnType<typeof b.annotationTypeDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.interface.annotation', arguments, 1);
 	refuseOtherPath('declaration.type.interface.annotation', input);
 	return declaration_type_interface_annotation$268(input);
-};
-const declaration_type_interface_annotation_private = (
+}
+
+function declaration_type_interface_annotation_private(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.type.interface.annotation.private'>,
 		declaration_type_interface_annotation_private$Slots
 	>
-): ReturnType<typeof b.annotationTypeDeclaration> => {
+): ReturnType<typeof b.annotationTypeDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.interface.annotation.private', arguments, 1);
 	refuseOtherPath('declaration.type.interface.annotation.private', input);
 	return declaration_type_interface_annotation_private$268(input);
-};
-const declaration_type_interface_annotation_protected_internal = (
+}
+
+function declaration_type_interface_annotation_protected_internal(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.type.interface.annotation.protected.internal'>,
 		declaration_type_interface_annotation_protected_internal$Slots
 	>
-): ReturnType<typeof b.annotationTypeDeclaration> => {
+): ReturnType<typeof b.annotationTypeDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.interface.annotation.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.type.interface.annotation.protected.internal', input);
 	return declaration_type_interface_annotation_protected_internal$268(input);
-};
-const declaration_type_interface_annotation_public = (
+}
+
+function declaration_type_interface_annotation_public(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.type.interface.annotation.public'>,
 		declaration_type_interface_annotation_public$Slots
 	>
-): ReturnType<typeof b.annotationTypeDeclaration> => {
+): ReturnType<typeof b.annotationTypeDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.interface.annotation.public', arguments, 1);
 	refuseOtherPath('declaration.type.interface.annotation.public', input);
 	return declaration_type_interface_annotation_public$268(input);
-};
-const declaration_type_interface_private = (
+}
+
+function declaration_type_interface_private(
 	input: ArmInput<PathInput<JavaMap, 'declaration.type.interface.private'>, declaration_type_interface_private$Slots>
-): ReturnType<typeof b.interfaceDeclaration> => {
+): ReturnType<typeof b.interfaceDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.interface.private', arguments, 1);
 	refuseOtherPath('declaration.type.interface.private', input);
 	return declaration_type_interface_private$272(input);
-};
-const declaration_type_interface_protected_internal = (
+}
+
+function declaration_type_interface_protected_internal(
 	input: ArmInput<
 		PathInput<JavaMap, 'declaration.type.interface.protected.internal'>,
 		declaration_type_interface_protected_internal$Slots
 	>
-): ReturnType<typeof b.interfaceDeclaration> => {
+): ReturnType<typeof b.interfaceDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.interface.protected.internal', arguments, 1);
 	refuseOtherPath('declaration.type.interface.protected.internal', input);
 	return declaration_type_interface_protected_internal$272(input);
-};
-const declaration_type_interface_public = (
+}
+
+function declaration_type_interface_public(
 	input: ArmInput<PathInput<JavaMap, 'declaration.type.interface.public'>, declaration_type_interface_public$Slots>
-): ReturnType<typeof b.interfaceDeclaration> => {
+): ReturnType<typeof b.interfaceDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.type.interface.public', arguments, 1);
 	refuseOtherPath('declaration.type.interface.public', input);
 	return declaration_type_interface_public$272(input);
-};
-const declaration_type_parameter = (
+}
+
+function declaration_type_parameter(
 	input: ArmInput<PathInput<JavaMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
-): ReturnType<typeof b.typeParameter> => {
+): ReturnType<typeof b.typeParameter> {
+	currentHandle()?.admitArguments?.('declaration.type_parameter', arguments, 1);
 	refuseOtherPath('declaration.type_parameter', input);
 	return declaration_type_parameter$253(input);
-};
-const expression_assignment = (
+}
+
+function expression_assignment(
 	input: ArmInput<PathInput<JavaMap, 'expression.assignment'>, expression_assignment$Slots>
-): ReturnType<typeof b.assignmentExpression> => {
+): ReturnType<typeof b.assignmentExpression> {
+	currentHandle()?.admitArguments?.('expression.assignment', arguments, 1);
 	refuseOtherPath('expression.assignment', input);
 	return expression_assignment$169(input);
-};
-const expression_assignment_compound_add = (
+}
+
+function expression_assignment_compound_add(
 	input: ArmInput<PathInput<JavaMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
-): ReturnType<typeof b.assignmentExpression> => {
+): ReturnType<typeof b.assignmentExpression> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.add', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.add', input);
 	return expression_assignment_compound_add$169(input);
-};
-const expression_assignment_compound_bitwise_and = (
+}
+
+function expression_assignment_compound_bitwise_and(
 	input: ArmInput<
 		PathInput<JavaMap, 'expression.assignment.compound.bitwise_and'>,
 		expression_assignment_compound_bitwise_and$Slots
 	>
-): ReturnType<typeof b.assignmentExpression> => {
+): ReturnType<typeof b.assignmentExpression> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.bitwise_and', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.bitwise_and', input);
 	return expression_assignment_compound_bitwise_and$169(input);
-};
-const expression_assignment_compound_bitwise_or = (
+}
+
+function expression_assignment_compound_bitwise_or(
 	input: ArmInput<
 		PathInput<JavaMap, 'expression.assignment.compound.bitwise_or'>,
 		expression_assignment_compound_bitwise_or$Slots
 	>
-): ReturnType<typeof b.assignmentExpression> => {
+): ReturnType<typeof b.assignmentExpression> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.bitwise_or', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.bitwise_or', input);
 	return expression_assignment_compound_bitwise_or$169(input);
-};
-const expression_assignment_compound_bitwise_xor = (
+}
+
+function expression_assignment_compound_bitwise_xor(
 	input: ArmInput<
 		PathInput<JavaMap, 'expression.assignment.compound.bitwise_xor'>,
 		expression_assignment_compound_bitwise_xor$Slots
 	>
-): ReturnType<typeof b.assignmentExpression> => {
+): ReturnType<typeof b.assignmentExpression> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.bitwise_xor', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.bitwise_xor', input);
 	return expression_assignment_compound_bitwise_xor$169(input);
-};
-const expression_assignment_compound_divide = (
+}
+
+function expression_assignment_compound_divide(
 	input: ArmInput<
 		PathInput<JavaMap, 'expression.assignment.compound.divide'>,
 		expression_assignment_compound_divide$Slots
 	>
-): ReturnType<typeof b.assignmentExpression> => {
+): ReturnType<typeof b.assignmentExpression> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.divide', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.divide', input);
 	return expression_assignment_compound_divide$169(input);
-};
-const expression_assignment_compound_modulo = (
+}
+
+function expression_assignment_compound_modulo(
 	input: ArmInput<
 		PathInput<JavaMap, 'expression.assignment.compound.modulo'>,
 		expression_assignment_compound_modulo$Slots
 	>
-): ReturnType<typeof b.assignmentExpression> => {
+): ReturnType<typeof b.assignmentExpression> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.modulo', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.modulo', input);
 	return expression_assignment_compound_modulo$169(input);
-};
-const expression_assignment_compound_multiply = (
+}
+
+function expression_assignment_compound_multiply(
 	input: ArmInput<
 		PathInput<JavaMap, 'expression.assignment.compound.multiply'>,
 		expression_assignment_compound_multiply$Slots
 	>
-): ReturnType<typeof b.assignmentExpression> => {
+): ReturnType<typeof b.assignmentExpression> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.multiply', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.multiply', input);
 	return expression_assignment_compound_multiply$169(input);
-};
-const expression_assignment_compound_shift_left = (
+}
+
+function expression_assignment_compound_shift_left(
 	input: ArmInput<
 		PathInput<JavaMap, 'expression.assignment.compound.shift_left'>,
 		expression_assignment_compound_shift_left$Slots
 	>
-): ReturnType<typeof b.assignmentExpression> => {
+): ReturnType<typeof b.assignmentExpression> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.shift_left', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.shift_left', input);
 	return expression_assignment_compound_shift_left$169(input);
-};
-const expression_assignment_compound_shift_right = (
+}
+
+function expression_assignment_compound_shift_right(
 	input: ArmInput<
 		PathInput<JavaMap, 'expression.assignment.compound.shift_right'>,
 		expression_assignment_compound_shift_right$Slots
 	>
-): ReturnType<typeof b.assignmentExpression> => {
+): ReturnType<typeof b.assignmentExpression> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.shift_right', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.shift_right', input);
 	return expression_assignment_compound_shift_right$169(input);
-};
-const expression_assignment_compound_shift_right_unsigned = (
+}
+
+function expression_assignment_compound_shift_right_unsigned(
 	input: ArmInput<
 		PathInput<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>,
 		expression_assignment_compound_shift_right_unsigned$Slots
 	>
-): ReturnType<typeof b.assignmentExpression> => {
+): ReturnType<typeof b.assignmentExpression> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.shift_right_unsigned', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.shift_right_unsigned', input);
 	return expression_assignment_compound_shift_right_unsigned$169(input);
-};
-const expression_assignment_compound_subtract = (
+}
+
+function expression_assignment_compound_subtract(
 	input: ArmInput<
 		PathInput<JavaMap, 'expression.assignment.compound.subtract'>,
 		expression_assignment_compound_subtract$Slots
 	>
-): ReturnType<typeof b.assignmentExpression> => {
+): ReturnType<typeof b.assignmentExpression> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.subtract', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.subtract', input);
 	return expression_assignment_compound_subtract$169(input);
-};
-const expression_binary_arithmetic_add = (
+}
+
+function expression_binary_arithmetic_add(
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.arithmetic.add', arguments, 1);
 	refuseOtherPath('expression.binary.arithmetic.add', input);
 	return expression_binary_arithmetic_add$170(input);
-};
-const expression_binary_arithmetic_divide = (
+}
+
+function expression_binary_arithmetic_divide(
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.arithmetic.divide', arguments, 1);
 	refuseOtherPath('expression.binary.arithmetic.divide', input);
 	return expression_binary_arithmetic_divide$170(input);
-};
-const expression_binary_arithmetic_modulo = (
+}
+
+function expression_binary_arithmetic_modulo(
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.arithmetic.modulo', arguments, 1);
 	refuseOtherPath('expression.binary.arithmetic.modulo', input);
 	return expression_binary_arithmetic_modulo$170(input);
-};
-const expression_binary_arithmetic_multiply = (
+}
+
+function expression_binary_arithmetic_multiply(
 	input: ArmInput<
 		PathInput<JavaMap, 'expression.binary.arithmetic.multiply'>,
 		expression_binary_arithmetic_multiply$Slots
 	>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.arithmetic.multiply', arguments, 1);
 	refuseOtherPath('expression.binary.arithmetic.multiply', input);
 	return expression_binary_arithmetic_multiply$170(input);
-};
-const expression_binary_arithmetic_subtract = (
+}
+
+function expression_binary_arithmetic_subtract(
 	input: ArmInput<
 		PathInput<JavaMap, 'expression.binary.arithmetic.subtract'>,
 		expression_binary_arithmetic_subtract$Slots
 	>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.arithmetic.subtract', arguments, 1);
 	refuseOtherPath('expression.binary.arithmetic.subtract', input);
 	return expression_binary_arithmetic_subtract$170(input);
-};
-const expression_binary_bitwise_and = (
+}
+
+function expression_binary_bitwise_and(
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.bitwise.and', arguments, 1);
 	refuseOtherPath('expression.binary.bitwise.and', input);
 	return expression_binary_bitwise_and$170(input);
-};
-const expression_binary_bitwise_or = (
+}
+
+function expression_binary_bitwise_or(
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.bitwise.or', arguments, 1);
 	refuseOtherPath('expression.binary.bitwise.or', input);
 	return expression_binary_bitwise_or$170(input);
-};
-const expression_binary_bitwise_xor = (
+}
+
+function expression_binary_bitwise_xor(
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.bitwise.xor', arguments, 1);
 	refuseOtherPath('expression.binary.bitwise.xor', input);
 	return expression_binary_bitwise_xor$170(input);
-};
-const expression_binary_comparison_equal = (
+}
+
+function expression_binary_comparison_equal(
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.comparison.equal', arguments, 1);
 	refuseOtherPath('expression.binary.comparison.equal', input);
 	return expression_binary_comparison_equal$170(input);
-};
-const expression_binary_comparison_greater = (
+}
+
+function expression_binary_comparison_greater(
 	input: ArmInput<
 		PathInput<JavaMap, 'expression.binary.comparison.greater'>,
 		expression_binary_comparison_greater$Slots
 	>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.comparison.greater', arguments, 1);
 	refuseOtherPath('expression.binary.comparison.greater', input);
 	return expression_binary_comparison_greater$170(input);
-};
-const expression_binary_comparison_greater_equal = (
+}
+
+function expression_binary_comparison_greater_equal(
 	input: ArmInput<
 		PathInput<JavaMap, 'expression.binary.comparison.greater_equal'>,
 		expression_binary_comparison_greater_equal$Slots
 	>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.comparison.greater_equal', arguments, 1);
 	refuseOtherPath('expression.binary.comparison.greater_equal', input);
 	return expression_binary_comparison_greater_equal$170(input);
-};
-const expression_binary_comparison_less = (
+}
+
+function expression_binary_comparison_less(
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.comparison.less', arguments, 1);
 	refuseOtherPath('expression.binary.comparison.less', input);
 	return expression_binary_comparison_less$170(input);
-};
-const expression_binary_comparison_less_equal = (
+}
+
+function expression_binary_comparison_less_equal(
 	input: ArmInput<
 		PathInput<JavaMap, 'expression.binary.comparison.less_equal'>,
 		expression_binary_comparison_less_equal$Slots
 	>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.comparison.less_equal', arguments, 1);
 	refuseOtherPath('expression.binary.comparison.less_equal', input);
 	return expression_binary_comparison_less_equal$170(input);
-};
-const expression_binary_comparison_not_equal = (
+}
+
+function expression_binary_comparison_not_equal(
 	input: ArmInput<
 		PathInput<JavaMap, 'expression.binary.comparison.not_equal'>,
 		expression_binary_comparison_not_equal$Slots
 	>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.comparison.not_equal', arguments, 1);
 	refuseOtherPath('expression.binary.comparison.not_equal', input);
 	return expression_binary_comparison_not_equal$170(input);
-};
-const expression_binary_logical_and = (
+}
+
+function expression_binary_logical_and(
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.logical.and', arguments, 1);
 	refuseOtherPath('expression.binary.logical.and', input);
 	return expression_binary_logical_and$170(input);
-};
-const expression_binary_logical_or = (
+}
+
+function expression_binary_logical_or(
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.logical.or', arguments, 1);
 	refuseOtherPath('expression.binary.logical.or', input);
 	return expression_binary_logical_or$170(input);
-};
-const expression_binary_membership_instanceof = (
+}
+
+function expression_binary_membership_instanceof(
 	input: ArmInput<
 		PathInput<JavaMap, 'expression.binary.membership.instanceof'>,
 		expression_binary_membership_instanceof$Slots
 	>
-): ReturnType<typeof b.instanceofExpression> => {
+): ReturnType<typeof b.instanceofExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.membership.instanceof', arguments, 1);
 	refuseOtherPath('expression.binary.membership.instanceof', input);
 	return expression_binary_membership_instanceof$171(input);
-};
-const expression_binary_shift_left = (
+}
+
+function expression_binary_shift_left(
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.shift.left', arguments, 1);
 	refuseOtherPath('expression.binary.shift.left', input);
 	return expression_binary_shift_left$170(input);
-};
-const expression_binary_shift_right = (
+}
+
+function expression_binary_shift_right(
 	input: ArmInput<PathInput<JavaMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.shift.right', arguments, 1);
 	refuseOtherPath('expression.binary.shift.right', input);
 	return expression_binary_shift_right$170(input);
-};
-const expression_binary_shift_right_unsigned = (
+}
+
+function expression_binary_shift_right_unsigned(
 	input: ArmInput<
 		PathInput<JavaMap, 'expression.binary.shift.right_unsigned'>,
 		expression_binary_shift_right_unsigned$Slots
 	>
-): ReturnType<typeof b.binaryExpression> => {
+): ReturnType<typeof b.binaryExpression> {
+	currentHandle()?.admitArguments?.('expression.binary.shift.right_unsigned', arguments, 1);
 	refuseOtherPath('expression.binary.shift.right_unsigned', input);
 	return expression_binary_shift_right_unsigned$170(input);
-};
-const expression_call = (
+}
+
+function expression_call(
 	input: ArmInput<PathInput<JavaMap, 'expression.call'>, expression_call$Slots>
-): ReturnType<typeof b.methodInvocation> => {
+): ReturnType<typeof b.methodInvocation> {
+	currentHandle()?.admitArguments?.('expression.call', arguments, 1);
 	refuseOtherPath('expression.call', input);
 	return expression_call$187(input);
-};
-const expression_call_construct = (
+}
+
+function expression_call_construct(
 	input: ArmInput<PathInput<JavaMap, 'expression.call.construct'>, expression_call_construct$Slots>
-):
-	| ReturnType<typeof b.unqualifiedObjectCreationExpression>
-	| ReturnType<typeof b.objectCreationExpression.qualified> => {
+): ReturnType<typeof b.unqualifiedObjectCreationExpression> | ReturnType<typeof b.objectCreationExpression.qualified> {
+	currentHandle()?.admitArguments?.('expression.call.construct', arguments, 1);
 	refuseOtherPath('expression.call.construct', input);
 	if (input.callee !== undefined && input.object === undefined) return expression_call_construct$183(input);
 	return expression_call_construct$332$182(input);
-};
-const expression_call_member = (
+}
+
+function expression_call_member(
 	input: ArmInput<PathInput<JavaMap, 'expression.call.member'>, expression_call_member$Slots>
-): ReturnType<typeof b.methodInvocation> | ReturnType<typeof b.explicitConstructorInvocationQualified> => {
+): ReturnType<typeof b.methodInvocation> | ReturnType<typeof b.explicitConstructorInvocationQualified> {
+	currentHandle()?.admitArguments?.('expression.call.member', arguments, 1);
 	refuseOtherPath('expression.call.member', input);
 	if (
 		(input.callee === undefined || [328].includes(expression_call_member$187_callee$kind(input.callee) ?? -1)) &&
@@ -89473,41 +89707,53 @@ const expression_call_member = (
 	)
 		return expression_call_member$187(input);
 	return expression_call_member$330(input);
-};
-const expression_call_template = (
+}
+
+function expression_call_template(
 	input: ArmInput<PathInput<JavaMap, 'expression.call.template'>, expression_call_template$Slots>
-): ReturnType<typeof b.templateExpression> => {
+): ReturnType<typeof b.templateExpression> {
+	currentHandle()?.admitArguments?.('expression.call.template', arguments, 1);
 	refuseOtherPath('expression.call.template', input);
 	return expression_call_template$185(input);
-};
-const expression_cast = (
+}
+
+function expression_cast(
 	input: ArmInput<PathInput<JavaMap, 'expression.cast'>, expression_cast$Slots>
-): ReturnType<typeof b.castExpression> => {
+): ReturnType<typeof b.castExpression> {
+	currentHandle()?.admitArguments?.('expression.cast', arguments, 1);
 	refuseOtherPath('expression.cast', input);
 	return expression_cast$168(input);
-};
-const expression_conditional = (
+}
+
+function expression_conditional(
 	input: ArmInput<PathInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
-): ReturnType<typeof b.ternaryExpression> => {
+): ReturnType<typeof b.ternaryExpression> {
+	currentHandle()?.admitArguments?.('expression.conditional', arguments, 1);
 	refuseOtherPath('expression.conditional', input);
 	return expression_conditional$174(input);
-};
-const expression_interpolation = (
+}
+
+function expression_interpolation(
 	input: ArmInput<PathInput<JavaMap, 'expression.interpolation'>, expression_interpolation$Slots>
-): ReturnType<typeof b.stringInterpolation> => {
+): ReturnType<typeof b.stringInterpolation> {
+	currentHandle()?.admitArguments?.('expression.interpolation', arguments, 1);
 	refuseOtherPath('expression.interpolation', input);
 	return expression_interpolation$165(input);
-};
-const expression_lambda = (
+}
+
+function expression_lambda(
 	input: ArmInput<PathInput<JavaMap, 'expression.lambda'>, expression_lambda$Slots>
-): ReturnType<typeof b.lambdaExpression> => {
+): ReturnType<typeof b.lambdaExpression> {
+	currentHandle()?.admitArguments?.('expression.lambda', arguments, 1);
 	refuseOtherPath('expression.lambda', input);
 	if (input.parameters !== undefined) return expression_lambda$172(input);
 	throw noFormBuildsError('java', 'expression.lambda', input, [{ absent: [], required: ['parameters'] }]);
-};
-const expression_member = (
+}
+
+function expression_member(
 	input: ArmInput<PathInput<JavaMap, 'expression.member'>, expression_member$Slots>
-): ReturnType<typeof b.fieldAccess> => {
+): ReturnType<typeof b.fieldAccess> {
+	currentHandle()?.admitArguments?.('expression.member', arguments, 1);
 	refuseOtherPath('expression.member', input);
 	if (spelledValueIs(input.property, 'super', false))
 		throw new Error(
@@ -89518,102 +89764,136 @@ const expression_member = (
 			'portable build: expression.member\'s property "this" builds only in its holder\'s alternative or argument or arguments or body or callee or condition or consequence or count or defaultValue or elements or expression or guard or index or iterable or labels or left or length or lengths or message or object or operand or right or value slot'
 		);
 	return expression_member$184(input);
-};
-const expression_member_reference = (
+}
+
+function expression_member_reference(
 	input: ArmInput<PathInput<JavaMap, 'expression.member_reference'>, expression_member_reference$Slots>
-): ReturnType<typeof b.methodReference> => {
+): ReturnType<typeof b.methodReference> {
+	currentHandle()?.admitArguments?.('expression.member_reference', arguments, 1);
 	refuseOtherPath('expression.member_reference', input);
 	return expression_member_reference$189(input);
-};
-const expression_parenthesized = (
+}
+
+function expression_parenthesized(
 	input: ArmInput<PathInput<JavaMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
-): ReturnType<typeof b.parenthesizedExpression> => {
+): ReturnType<typeof b.parenthesizedExpression> {
+	currentHandle()?.admitArguments?.('expression.parenthesized', arguments, 1);
 	refuseOtherPath('expression.parenthesized', input);
 	return expression_parenthesized$180(input);
-};
-const expression_subscript = (
+}
+
+function expression_subscript(
 	input: ArmInput<PathInput<JavaMap, 'expression.subscript'>, expression_subscript$Slots>
-): ReturnType<typeof b.arrayAccess> => {
+): ReturnType<typeof b.arrayAccess> {
+	currentHandle()?.admitArguments?.('expression.subscript', arguments, 1);
 	refuseOtherPath('expression.subscript', input);
 	return expression_subscript$186(input);
-};
-const expression_switch = (
+}
+
+function expression_switch(
 	input: ArmInput<PathInput<JavaMap, 'expression.switch'>, expression_switch$Slots>
-): ReturnType<typeof b.switchExpression> => {
+): ReturnType<typeof b.switchExpression> {
+	currentHandle()?.admitArguments?.('expression.switch', arguments, 1);
 	refuseOtherPath('expression.switch', input);
 	return expression_switch$193(input);
-};
-const expression_unary_bitwise_not = (
+}
+
+function expression_unary_bitwise_not(
 	input: ArmInput<PathInput<JavaMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
-): ReturnType<typeof b.unaryExpression> => {
+): ReturnType<typeof b.unaryExpression> {
+	currentHandle()?.admitArguments?.('expression.unary.bitwise_not', arguments, 1);
 	refuseOtherPath('expression.unary.bitwise_not', input);
 	return expression_unary_bitwise_not$175(input);
-};
-const expression_unary_negation = (
+}
+
+function expression_unary_negation(
 	input: ArmInput<PathInput<JavaMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
-): ReturnType<typeof b.unaryExpression> => {
+): ReturnType<typeof b.unaryExpression> {
+	currentHandle()?.admitArguments?.('expression.unary.negation', arguments, 1);
 	refuseOtherPath('expression.unary.negation', input);
 	return expression_unary_negation$175(input);
-};
-const expression_unary_not = (
+}
+
+function expression_unary_not(
 	input: ArmInput<PathInput<JavaMap, 'expression.unary.not'>, expression_unary_not$Slots>
-): ReturnType<typeof b.unaryExpression> => {
+): ReturnType<typeof b.unaryExpression> {
+	currentHandle()?.admitArguments?.('expression.unary.not', arguments, 1);
 	refuseOtherPath('expression.unary.not', input);
 	return expression_unary_not$175(input);
-};
-const expression_unary_plus = (
+}
+
+function expression_unary_plus(
 	input: ArmInput<PathInput<JavaMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
-): ReturnType<typeof b.unaryExpression> => {
+): ReturnType<typeof b.unaryExpression> {
+	currentHandle()?.admitArguments?.('expression.unary.plus', arguments, 1);
 	refuseOtherPath('expression.unary.plus', input);
 	return expression_unary_plus$175(input);
-};
-const expression_update_decrement = (
+}
+
+function expression_update_decrement(
 	input: ArmInput<PathInput<JavaMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
-): ReturnType<typeof b.updateExpressionPrefix> | ReturnType<typeof b.updateExpressionPostfix> => {
+): ReturnType<typeof b.updateExpressionPrefix> | ReturnType<typeof b.updateExpressionPostfix> {
+	currentHandle()?.admitArguments?.('expression.update.decrement', arguments, 1);
 	refuseOtherPath('expression.update.decrement', input);
 	if ((input.$modifiers ?? []).includes('prefix') && input.argument !== undefined)
 		return expression_update_decrement$339(input);
 	return expression_update_decrement$338(input);
-};
-const expression_update_increment = (
+}
+
+function expression_update_increment(
 	input: ArmInput<PathInput<JavaMap, 'expression.update.increment'>, expression_update_increment$Slots>
-): ReturnType<typeof b.updateExpressionPrefix> | ReturnType<typeof b.updateExpressionPostfix> => {
+): ReturnType<typeof b.updateExpressionPrefix> | ReturnType<typeof b.updateExpressionPostfix> {
+	currentHandle()?.admitArguments?.('expression.update.increment', arguments, 1);
 	refuseOtherPath('expression.update.increment', input);
 	if ((input.$modifiers ?? []).includes('prefix') && input.argument !== undefined)
 		return expression_update_increment$339(input);
 	return expression_update_increment$338(input);
-};
-const file = (input: ArmInput<PathInput<JavaMap, 'file'>, file$Slots>): ReturnType<typeof b.program> => {
+}
+
+function file(input: ArmInput<PathInput<JavaMap, 'file'>, file$Slots>): ReturnType<typeof b.program> {
+	currentHandle()?.admitArguments?.('file', arguments, 1);
 	refuseOtherPath('file', input);
 	return file$156(input);
-};
-const identifier = (input: PathInput<JavaMap, 'identifier'>): ReturnType<typeof b.identifier> => {
+}
+
+function identifier(input: PathInput<JavaMap, 'identifier'>): ReturnType<typeof b.identifier> {
+	currentHandle()?.admitArguments?.('identifier', arguments, 1);
 	refuseOtherPath('identifier', input, true);
 	return identifier$1(input);
-};
-const identifier_receiver = (input: PathInput<JavaMap, 'identifier.receiver'>) => {
+}
+
+function identifier_receiver(input: PathInput<JavaMap, 'identifier.receiver'>) {
+	currentHandle()?.admitArguments?.('identifier.receiver', arguments, 1);
 	refuseOtherPath('identifier.receiver', input, ['this']);
 	return identifier_receiver$115(input);
-};
-const identifier_super = (input: PathInput<JavaMap, 'identifier.super'>) => {
+}
+
+function identifier_super(input: PathInput<JavaMap, 'identifier.super'>) {
+	currentHandle()?.admitArguments?.('identifier.super', arguments, 1);
 	refuseOtherPath('identifier.super', input, ['super']);
 	return identifier_super$299(input);
-};
-const literal_boolean_false = (input: PathInput<JavaMap, 'literal.boolean.false'>) => {
+}
+
+function literal_boolean_false(input: PathInput<JavaMap, 'literal.boolean.false'>) {
+	currentHandle()?.admitArguments?.('literal.boolean.false', arguments, 1);
 	refuseOtherPath('literal.boolean.false', input);
 	return literal_boolean_false$8(input);
-};
-const literal_boolean_true = (input: PathInput<JavaMap, 'literal.boolean.true'>) => {
+}
+
+function literal_boolean_true(input: PathInput<JavaMap, 'literal.boolean.true'>) {
+	currentHandle()?.admitArguments?.('literal.boolean.true', arguments, 1);
 	refuseOtherPath('literal.boolean.true', input);
 	return literal_boolean_true$7(input);
-};
-const literal_character = (
+}
+
+function literal_character(
 	input: PathInput<JavaMap, 'literal.character'>
 ):
 	| ReturnType<typeof b.characterLiteralPlain>
 	| ReturnType<typeof b.characterLiteralEscapedOctal>
 	| ReturnType<typeof b.characterLiteralEscapedSimple>
-	| ReturnType<typeof b.characterLiteralEscapedUnicodeFixed> => {
+	| ReturnType<typeof b.characterLiteralEscapedUnicodeFixed> {
+	currentHandle()?.admitArguments?.('literal.character', arguments, 1);
 	refuseOtherPath('literal.character', input);
 	if (
 		(typeof input.content !== 'string'
@@ -89635,69 +89915,91 @@ const literal_character = (
 	)
 		return literal_character$135(input);
 	return literal_character$137(input);
-};
-const literal_class = (
+}
+
+function literal_class(
 	input: ArmInput<PathInput<JavaMap, 'literal.class'>, literal_class$Slots>
-): ReturnType<typeof b.classLiteral> => {
+): ReturnType<typeof b.classLiteral> {
+	currentHandle()?.admitArguments?.('literal.class', arguments, 1);
 	refuseOtherPath('literal.class', input);
 	return literal_class$181(input);
-};
-const literal_null = (input: PathInput<JavaMap, 'literal.null'>) => {
+}
+
+function literal_null(input: PathInput<JavaMap, 'literal.null'>) {
+	currentHandle()?.admitArguments?.('literal.null', arguments, 1);
 	refuseOtherPath('literal.null', input);
 	return literal_null$16(input);
-};
-const literal_number_float = (
+}
+
+function literal_number_float(
 	input: PathInput<JavaMap, 'literal.number.float'>
-): ReturnType<typeof b.decimalFloatingPointLiteralPoint> | ReturnType<typeof b.decimalFloatingPointLiteralSuffixed> => {
+): ReturnType<typeof b.decimalFloatingPointLiteralPoint> | ReturnType<typeof b.decimalFloatingPointLiteralSuffixed> {
+	currentHandle()?.admitArguments?.('literal.number.float', arguments, 1);
 	refuseOtherPath('literal.number.float', input);
 	if (Number.isSafeInteger(input.$value) && input.suffix !== undefined) return literal_number_float$141(input);
 	return literal_number_float$138(input);
-};
-const literal_number_float_hex = (
+}
+
+function literal_number_float_hex(
 	input: PathInput<JavaMap, 'literal.number.float.hex'>
-): ReturnType<typeof b.hexFloatingPointLiteral> => {
+): ReturnType<typeof b.hexFloatingPointLiteral> {
+	currentHandle()?.admitArguments?.('literal.number.float.hex', arguments, 1);
 	refuseOtherPath('literal.number.float.hex', input);
 	return literal_number_float_hex$6(input);
-};
-const literal_number_float_leading_point = (
+}
+
+function literal_number_float_leading_point(
 	input: PathInput<JavaMap, 'literal.number.float.leading_point'>
-): ReturnType<typeof b.decimalFloatingPointLiteralLeadingPoint> => {
+): ReturnType<typeof b.decimalFloatingPointLiteralLeadingPoint> {
+	currentHandle()?.admitArguments?.('literal.number.float.leading_point', arguments, 1);
 	refuseOtherPath('literal.number.float.leading_point', input);
 	return literal_number_float_leading_point$139(input);
-};
-const literal_number_float_scientific = (
+}
+
+function literal_number_float_scientific(
 	input: PathInput<JavaMap, 'literal.number.float.scientific'>
-): ReturnType<typeof b.decimalFloatingPointLiteralScientific> => {
+): ReturnType<typeof b.decimalFloatingPointLiteralScientific> {
+	currentHandle()?.admitArguments?.('literal.number.float.scientific', arguments, 1);
 	refuseOtherPath('literal.number.float.scientific', input);
 	return literal_number_float_scientific$140(input);
-};
-const literal_number_integer = (
+}
+
+function literal_number_integer(
 	input: PathInput<JavaMap, 'literal.number.integer'>
-): ReturnType<typeof b.decimalIntegerLiteral> => {
+): ReturnType<typeof b.decimalIntegerLiteral> {
+	currentHandle()?.admitArguments?.('literal.number.integer', arguments, 1);
 	refuseOtherPath('literal.number.integer', input);
 	return literal_number_integer$2(input);
-};
-const literal_number_integer_binary = (
+}
+
+function literal_number_integer_binary(
 	input: PathInput<JavaMap, 'literal.number.integer.binary'>
-): ReturnType<typeof b.binaryIntegerLiteral> => {
+): ReturnType<typeof b.binaryIntegerLiteral> {
+	currentHandle()?.admitArguments?.('literal.number.integer.binary', arguments, 1);
 	refuseOtherPath('literal.number.integer.binary', input);
 	return literal_number_integer_binary$5(input);
-};
-const literal_number_integer_hex = (
+}
+
+function literal_number_integer_hex(
 	input: PathInput<JavaMap, 'literal.number.integer.hex'>
-): ReturnType<typeof b.hexIntegerLiteral> => {
+): ReturnType<typeof b.hexIntegerLiteral> {
+	currentHandle()?.admitArguments?.('literal.number.integer.hex', arguments, 1);
 	refuseOtherPath('literal.number.integer.hex', input);
 	return literal_number_integer_hex$3(input);
-};
-const literal_number_integer_octal = (
+}
+
+function literal_number_integer_octal(
 	input: PathInput<JavaMap, 'literal.number.integer.octal'>
-): ReturnType<typeof b.octalIntegerLiteral> => {
+): ReturnType<typeof b.octalIntegerLiteral> {
+	currentHandle()?.admitArguments?.('literal.number.integer.octal', arguments, 1);
 	refuseOtherPath('literal.number.integer.octal', input);
 	return literal_number_integer_octal$4(input);
-};
-const literal_string = (
+}
+
+function literal_string(
 	input: ArmInput<PathInput<JavaMap, 'literal.string'>, literal_string$Slots>
-): ReturnType<typeof b.stringLiteralLine> | ReturnType<typeof b.stringLiteralTextBlock> => {
+): ReturnType<typeof b.stringLiteralLine> | ReturnType<typeof b.stringLiteralTextBlock> {
+	currentHandle()?.admitArguments?.('literal.string', arguments, 1);
 	refuseOtherPath('literal.string', input);
 	if (
 		(input.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\]+))$/u.test(item)) &&
@@ -89707,13 +90009,15 @@ const literal_string = (
 	)
 		return literal_string$334(input);
 	return literal_string$335(input);
-};
-const literal_string_escape = (
+}
+
+function literal_string_escape(
 	input: PathInput<JavaMap, 'literal.string.escape'>
 ):
 	| ReturnType<typeof b.escapeSequenceSimple>
 	| ReturnType<typeof b.escapeSequenceOctal>
-	| ReturnType<typeof b.escapeSequenceUnicodeFixed> => {
+	| ReturnType<typeof b.escapeSequenceUnicodeFixed> {
+	currentHandle()?.admitArguments?.('literal.string.escape', arguments, 1);
 	refuseOtherPath('literal.string.escape', input);
 	if ((typeof input.$value !== 'string' || /^(?:(?:[bstnfr"'\\]))$/u.test(input.$value)) && input.$value !== undefined)
 		return literal_string_escape$142(input);
@@ -89723,100 +90027,130 @@ const literal_string_escape = (
 	)
 		return literal_string_escape$143(input);
 	return literal_string_escape$144(input);
-};
-const literal_string_multiline = (
+}
+
+function literal_string_multiline(
 	input: ArmInput<PathInput<JavaMap, 'literal.string.multiline'>, literal_string_multiline$Slots>
-): ReturnType<typeof b.stringLiteralTextBlock> => {
+): ReturnType<typeof b.stringLiteralTextBlock> {
+	currentHandle()?.admitArguments?.('literal.string.multiline', arguments, 1);
 	refuseOtherPath('literal.string.multiline', input);
 	return literal_string_multiline$335(input);
-};
-const pattern_declaration_variable = (
+}
+
+function pattern_declaration_variable(
 	input: ArmInput<PathInput<JavaMap, 'pattern.declaration.variable'>, pattern_declaration_variable$Slots>
-): ReturnType<typeof b.typePattern> => {
+): ReturnType<typeof b.typePattern> {
+	currentHandle()?.admitArguments?.('pattern.declaration.variable', arguments, 1);
 	refuseOtherPath('pattern.declaration.variable', input);
 	return pattern_declaration_variable$197(input);
-};
-const pattern_declaration_variable_constant = (
+}
+
+function pattern_declaration_variable_constant(
 	input: ArmInput<
 		PathInput<JavaMap, 'pattern.declaration.variable.constant'>,
 		pattern_declaration_variable_constant$Slots
 	>
-): ReturnType<typeof b.typePattern> => {
+): ReturnType<typeof b.typePattern> {
+	currentHandle()?.admitArguments?.('pattern.declaration.variable.constant', arguments, 1);
 	refuseOtherPath('pattern.declaration.variable.constant', input);
 	return pattern_declaration_variable_constant$197(input);
-};
-const pattern_expression_call_construct = (
+}
+
+function pattern_expression_call_construct(
 	input: ArmInput<PathInput<JavaMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
-): ReturnType<typeof b.recordPattern> => {
+): ReturnType<typeof b.recordPattern> {
+	currentHandle()?.admitArguments?.('pattern.expression.call.construct', arguments, 1);
 	refuseOtherPath('pattern.expression.call.construct', input);
 	return pattern_expression_call_construct$198(input);
-};
-const pattern_wildcard = (input: PathInput<JavaMap, 'pattern.wildcard'>) => {
+}
+
+function pattern_wildcard(input: PathInput<JavaMap, 'pattern.wildcard'>) {
+	currentHandle()?.admitArguments?.('pattern.wildcard', arguments, 1);
 	refuseOtherPath('pattern.wildcard', input, ['_']);
 	return pattern_wildcard$64(input);
-};
-const statement_assert = (
+}
+
+function statement_assert(
 	input: ArmInput<PathInput<JavaMap, 'statement.assert'>, statement_assert$Slots>
-): ReturnType<typeof b.assertStatement> => {
+): ReturnType<typeof b.assertStatement> {
+	currentHandle()?.admitArguments?.('statement.assert', arguments, 1);
 	refuseOtherPath('statement.assert', input);
 	return statement_assert$206(input);
-};
-const statement_block = (
+}
+
+function statement_block(
 	input: ArmInput<PathInput<JavaMap, 'statement.block'>, statement_block$Slots>
-): ReturnType<typeof b.block> => {
+): ReturnType<typeof b.block> {
+	currentHandle()?.admitArguments?.('statement.block', arguments, 1);
 	refuseOtherPath('statement.block', input);
 	return statement_block$203(input);
-};
-const statement_break = (
+}
+
+function statement_break(
 	input: ArmInput<PathInput<JavaMap, 'statement.break'>, statement_break$Slots>
-): ReturnType<typeof b.breakStatement> | ReturnType<typeof b.yieldStatement> => {
+): ReturnType<typeof b.breakStatement> | ReturnType<typeof b.yieldStatement> {
+	currentHandle()?.admitArguments?.('statement.break', arguments, 1);
 	refuseOtherPath('statement.break', input);
 	if (input.expression === undefined) return statement_break$208(input);
 	return statement_break$211(input);
-};
-const statement_continue = (
-	input: PathInput<JavaMap, 'statement.continue'>
-): ReturnType<typeof b.continueStatement> => {
+}
+
+function statement_continue(input: PathInput<JavaMap, 'statement.continue'>): ReturnType<typeof b.continueStatement> {
+	currentHandle()?.admitArguments?.('statement.continue', arguments, 1);
 	refuseOtherPath('statement.continue', input);
 	return statement_continue$209(input);
-};
-const statement_empty = (input: PathInput<JavaMap, 'statement.empty'>) => {
+}
+
+function statement_empty(input: PathInput<JavaMap, 'statement.empty'>) {
+	currentHandle()?.admitArguments?.('statement.empty', arguments, 1);
 	refuseOtherPath('statement.empty', input, [';']);
 	return statement_empty$305(input);
-};
-const statement_if = (
+}
+
+function statement_if(
 	input: ArmInput<PathInput<JavaMap, 'statement.if'>, statement_if$Slots>
-): ReturnType<typeof b.ifStatement> => {
+): ReturnType<typeof b.ifStatement> {
+	currentHandle()?.admitArguments?.('statement.if', arguments, 1);
 	refuseOtherPath('statement.if', input);
 	return statement_if$222(input);
-};
-const statement_import = (
+}
+
+function statement_import(
 	input: ArmInput<PathInput<JavaMap, 'statement.import'>, statement_import$Slots>
-): ReturnType<typeof b.importDeclaration> => {
+): ReturnType<typeof b.importDeclaration> {
+	currentHandle()?.admitArguments?.('statement.import', arguments, 1);
 	refuseOtherPath('statement.import', input);
 	return statement_import$244(input);
-};
-const statement_import_module = (
+}
+
+function statement_import_module(
 	input: ArmInput<PathInput<JavaMap, 'statement.import.module'>, statement_import_module$Slots>
-): ReturnType<typeof b.moduleImportDeclaration> => {
+): ReturnType<typeof b.moduleImportDeclaration> {
+	currentHandle()?.admitArguments?.('statement.import.module', arguments, 1);
 	refuseOtherPath('statement.import.module', input);
 	return statement_import_module$311(input);
-};
-const statement_labeled = (
+}
+
+function statement_labeled(
 	input: ArmInput<PathInput<JavaMap, 'statement.labeled'>, statement_labeled$Slots>
-): ReturnType<typeof b.labeledStatement> => {
+): ReturnType<typeof b.labeledStatement> {
+	currentHandle()?.admitArguments?.('statement.labeled', arguments, 1);
 	refuseOtherPath('statement.labeled', input);
 	return statement_labeled$205(input);
-};
-const statement_lock = (
+}
+
+function statement_lock(
 	input: ArmInput<PathInput<JavaMap, 'statement.lock'>, statement_lock$Slots>
-): ReturnType<typeof b.synchronizedStatement> => {
+): ReturnType<typeof b.synchronizedStatement> {
+	currentHandle()?.admitArguments?.('statement.lock', arguments, 1);
 	refuseOtherPath('statement.lock', input);
 	return statement_lock$212(input);
-};
-const statement_loop_counted = (
+}
+
+function statement_loop_counted(
 	input: ArmInput<PathInput<JavaMap, 'statement.loop.counted'>, statement_loop_counted$Slots>
-): ReturnType<typeof b.forStatement> | ReturnType<typeof b.forStatement> => {
+): ReturnType<typeof b.forStatement> | ReturnType<typeof b.forStatement> {
+	currentHandle()?.admitArguments?.('statement.loop.counted', arguments, 1);
 	refuseOtherPath('statement.loop.counted', input);
 	if (
 		(input.initializers ?? []).length > 0 &&
@@ -89824,52 +90158,68 @@ const statement_loop_counted = (
 	)
 		return statement_loop_counted$224(input);
 	return statement_loop_counted$224$1(input);
-};
-const statement_loop_do_while = (
+}
+
+function statement_loop_do_while(
 	input: ArmInput<PathInput<JavaMap, 'statement.loop.do_while'>, statement_loop_do_while$Slots>
-): ReturnType<typeof b.doStatement> => {
+): ReturnType<typeof b.doStatement> {
+	currentHandle()?.admitArguments?.('statement.loop.do_while', arguments, 1);
 	refuseOtherPath('statement.loop.do_while', input);
 	return statement_loop_do_while$207(input);
-};
-const statement_loop_for_each = (
+}
+
+function statement_loop_for_each(
 	input: ArmInput<PathInput<JavaMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
-): ReturnType<typeof b.enhancedForStatement> => {
+): ReturnType<typeof b.enhancedForStatement> {
+	currentHandle()?.admitArguments?.('statement.loop.for_each', arguments, 1);
 	refuseOtherPath('statement.loop.for_each', input);
 	return statement_loop_for_each$225(input);
-};
-const statement_loop_while = (
+}
+
+function statement_loop_while(
 	input: ArmInput<PathInput<JavaMap, 'statement.loop.while'>, statement_loop_while$Slots>
-): ReturnType<typeof b.whileStatement> => {
+): ReturnType<typeof b.whileStatement> {
+	currentHandle()?.admitArguments?.('statement.loop.while', arguments, 1);
 	refuseOtherPath('statement.loop.while', input);
 	return statement_loop_while$223(input);
-};
-const statement_resource = (
+}
+
+function statement_resource(
 	input: ArmInput<PathInput<JavaMap, 'statement.resource'>, statement_resource$Slots>
-): ReturnType<typeof b.tryWithResourcesStatement> => {
+): ReturnType<typeof b.tryWithResourcesStatement> {
+	currentHandle()?.admitArguments?.('statement.resource', arguments, 1);
 	refuseOtherPath('statement.resource', input);
 	return statement_resource$219(input);
-};
-const statement_return = (
+}
+
+function statement_return(
 	input: ArmInput<PathInput<JavaMap, 'statement.return'>, statement_return$Slots>
-): ReturnType<typeof b.returnStatement> => {
+): ReturnType<typeof b.returnStatement> {
+	currentHandle()?.admitArguments?.('statement.return', arguments, 1);
 	refuseOtherPath('statement.return', input);
 	return statement_return$210(input);
-};
-const statement_switch = (
+}
+
+function statement_switch(
 	input: ArmInput<PathInput<JavaMap, 'statement.switch'>, statement_switch$Slots>
-): ReturnType<typeof b.switchStatement> => {
+): ReturnType<typeof b.switchStatement> {
+	currentHandle()?.admitArguments?.('statement.switch', arguments, 1);
 	refuseOtherPath('statement.switch', input);
 	return statement_switch$342(input);
-};
-const statement_throw = (
+}
+
+function statement_throw(
 	input: ArmInput<PathInput<JavaMap, 'statement.throw'>, statement_throw$Slots>
-): ReturnType<typeof b.throwStatement> => {
+): ReturnType<typeof b.throwStatement> {
+	currentHandle()?.admitArguments?.('statement.throw', arguments, 1);
 	refuseOtherPath('statement.throw', input);
 	return statement_throw$213(input);
-};
-const statement_try = (
+}
+
+function statement_try(
 	input: ArmInput<PathInput<JavaMap, 'statement.try'>, statement_try$Slots>
-): ReturnType<typeof b.tryStatementCatches> | ReturnType<typeof b.tryStatementFinally> => {
+): ReturnType<typeof b.tryStatementCatches> | ReturnType<typeof b.tryStatementFinally> {
+	currentHandle()?.admitArguments?.('statement.try', arguments, 1);
 	refuseOtherPath('statement.try', input);
 	if (input.finalizer === undefined) return statement_try$336(input);
 	if (input.finalizer !== undefined) return statement_try$337(input);
@@ -89877,60 +90227,82 @@ const statement_try = (
 		{ absent: ['finalizer'], required: [] },
 		{ absent: [], required: ['finalizer'] }
 	]);
-};
-const type_element_attributed = (
+}
+
+function type_element_attributed(
 	input: ArmInput<PathInput<JavaMap, 'type.element.attributed'>, type_element_attributed$Slots>
-): Built$AnnotatedType.Bound => {
+): Built$AnnotatedType.Bound {
+	currentHandle()?.admitArguments?.('type.element.attributed', arguments, 1);
 	refuseOtherPath('type.element.attributed', input);
 	return type_element_attributed$282(input);
-};
-const type_expression_binary_logical_and = (
+}
+
+function type_expression_binary_logical_and(
 	input: ArmInput<PathInput<JavaMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
-): ReturnType<typeof b.intersectionType> => {
+): ReturnType<typeof b.intersectionType> {
+	currentHandle()?.admitArguments?.('type.expression.binary.logical.and', arguments, 1);
 	refuseOtherPath('type.expression.binary.logical.and', input);
 	return type_expression_binary_logical_and$318(input);
-};
-const type_expression_binary_logical_or = (
+}
+
+function type_expression_binary_logical_or(
 	input: ArmInput<PathInput<JavaMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
-): ReturnType<typeof b.unionType> => {
+): ReturnType<typeof b.unionType> {
+	currentHandle()?.admitArguments?.('type.expression.binary.logical.or', arguments, 1);
 	refuseOtherPath('type.expression.binary.logical.or', input);
 	return type_expression_binary_logical_or$319(input);
-};
-const type_expression_collection_list = (
+}
+
+function type_expression_collection_list(
 	input: ArmInput<PathInput<JavaMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
-): ReturnType<typeof b.arrayType> => {
+): ReturnType<typeof b.arrayType> {
+	currentHandle()?.admitArguments?.('type.expression.collection.list', arguments, 1);
 	refuseOtherPath('type.expression.collection.list', input);
 	return type_expression_collection_list$285(input);
-};
-const type_expression_instantiation = (
+}
+
+function type_expression_instantiation(
 	input: ArmInput<PathInput<JavaMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
-): ReturnType<typeof b.genericType> => {
+): ReturnType<typeof b.genericType> {
+	currentHandle()?.admitArguments?.('type.expression.instantiation', arguments, 1);
 	refuseOtherPath('type.expression.instantiation', input);
 	return type_expression_instantiation$284(input);
-};
-const type_primitive_boolean = (input: PathInput<JavaMap, 'type.primitive.boolean'>) => {
+}
+
+function type_primitive_boolean(input: PathInput<JavaMap, 'type.primitive.boolean'>) {
+	currentHandle()?.admitArguments?.('type.primitive.boolean', arguments, 1);
 	refuseOtherPath('type.primitive.boolean', input, ['boolean']);
 	return type_primitive_boolean$109(input);
-};
-const type_primitive_character = (input: PathInput<JavaMap, 'type.primitive.character'>) => {
+}
+
+function type_primitive_character(input: PathInput<JavaMap, 'type.primitive.character'>) {
+	currentHandle()?.admitArguments?.('type.primitive.character', arguments, 1);
 	refuseOtherPath('type.primitive.character', input, ['char']);
 	return type_primitive_character$106(input);
-};
-const type_primitive_floating = (input: PathInput<JavaMap, 'type.primitive.floating'>) => {
+}
+
+function type_primitive_floating(input: PathInput<JavaMap, 'type.primitive.floating'>) {
+	currentHandle()?.admitArguments?.('type.primitive.floating', arguments, 1);
 	refuseOtherPath('type.primitive.floating', input, ['double', 'float']);
 	if (input === 'float') return type_primitive_floating$107(input);
 	if (input === 'double') return type_primitive_floating$108(input);
 	throw noFormBuildsError('java', 'type.primitive.floating', input, []);
-};
-const type_primitive_floating_float32 = (input: PathInput<JavaMap, 'type.primitive.floating.float32'>) => {
+}
+
+function type_primitive_floating_float32(input: PathInput<JavaMap, 'type.primitive.floating.float32'>) {
+	currentHandle()?.admitArguments?.('type.primitive.floating.float32', arguments, 1);
 	refuseOtherPath('type.primitive.floating.float32', input, ['float']);
 	return type_primitive_floating_float32$107(input);
-};
-const type_primitive_floating_float64 = (input: PathInput<JavaMap, 'type.primitive.floating.float64'>) => {
+}
+
+function type_primitive_floating_float64(input: PathInput<JavaMap, 'type.primitive.floating.float64'>) {
+	currentHandle()?.admitArguments?.('type.primitive.floating.float64', arguments, 1);
 	refuseOtherPath('type.primitive.floating.float64', input, ['double']);
 	return type_primitive_floating_float64$108(input);
-};
-const type_primitive_integral = (input: PathInput<JavaMap, 'type.primitive.integral'>) => {
+}
+
+function type_primitive_integral(input: PathInput<JavaMap, 'type.primitive.integral'>) {
+	currentHandle()?.admitArguments?.('type.primitive.integral', arguments, 1);
 	refuseOtherPath('type.primitive.integral', input, ['byte', 'char', 'int', 'long', 'short']);
 	if (input === 'byte') return type_primitive_integral$102(input);
 	if (input === 'short') return type_primitive_integral$103(input);
@@ -89938,41 +90310,57 @@ const type_primitive_integral = (input: PathInput<JavaMap, 'type.primitive.integ
 	if (input === 'long') return type_primitive_integral$105(input);
 	if (input === 'char') return type_primitive_integral$106(input);
 	throw noFormBuildsError('java', 'type.primitive.integral', input, []);
-};
-const type_primitive_integral_int16 = (input: PathInput<JavaMap, 'type.primitive.integral.int16'>) => {
+}
+
+function type_primitive_integral_int16(input: PathInput<JavaMap, 'type.primitive.integral.int16'>) {
+	currentHandle()?.admitArguments?.('type.primitive.integral.int16', arguments, 1);
 	refuseOtherPath('type.primitive.integral.int16', input, ['short']);
 	return type_primitive_integral_int16$103(input);
-};
-const type_primitive_integral_int32 = (input: PathInput<JavaMap, 'type.primitive.integral.int32'>) => {
+}
+
+function type_primitive_integral_int32(input: PathInput<JavaMap, 'type.primitive.integral.int32'>) {
+	currentHandle()?.admitArguments?.('type.primitive.integral.int32', arguments, 1);
 	refuseOtherPath('type.primitive.integral.int32', input, ['int']);
 	return type_primitive_integral_int32$104(input);
-};
-const type_primitive_integral_int64 = (input: PathInput<JavaMap, 'type.primitive.integral.int64'>) => {
+}
+
+function type_primitive_integral_int64(input: PathInput<JavaMap, 'type.primitive.integral.int64'>) {
+	currentHandle()?.admitArguments?.('type.primitive.integral.int64', arguments, 1);
 	refuseOtherPath('type.primitive.integral.int64', input, ['long']);
 	return type_primitive_integral_int64$105(input);
-};
-const type_primitive_integral_int8 = (input: PathInput<JavaMap, 'type.primitive.integral.int8'>) => {
+}
+
+function type_primitive_integral_int8(input: PathInput<JavaMap, 'type.primitive.integral.int8'>) {
+	currentHandle()?.admitArguments?.('type.primitive.integral.int8', arguments, 1);
 	refuseOtherPath('type.primitive.integral.int8', input, ['byte']);
 	return type_primitive_integral_int8$102(input);
-};
-const type_primitive_void = (input: PathInput<JavaMap, 'type.primitive.void'>) => {
+}
+
+function type_primitive_void(input: PathInput<JavaMap, 'type.primitive.void'>) {
+	currentHandle()?.admitArguments?.('type.primitive.void', arguments, 1);
 	refuseOtherPath('type.primitive.void', input, ['void']);
 	return type_primitive_void$110(input);
-};
-const type_wildcard = (
+}
+
+function type_wildcard(
 	input: ArmInput<PathInput<JavaMap, 'type.wildcard'>, type_wildcard$Slots>
-): ReturnType<typeof b.wildcard> => {
+): ReturnType<typeof b.wildcard> {
+	currentHandle()?.admitArguments?.('type.wildcard', arguments, 1);
 	refuseOtherPath('type.wildcard', input);
 	return type_wildcard$191(input);
-};
-const literal_boolean = (input: PathInput<JavaMap, 'literal.boolean'>) => {
+}
+
+function literal_boolean(input: PathInput<JavaMap, 'literal.boolean'>) {
+	currentHandle()?.admitArguments?.('literal.boolean', arguments, 1);
 	refuseOtherPath('literal.boolean', input);
 	refuseUnheld('literal.boolean', input, ['$value']);
 	if (input.$value === true) return literal_boolean_true({ $path: 'literal.boolean.true', $value: input.$value });
 	if (input.$value === false) return literal_boolean_false({ $path: 'literal.boolean.false', $value: input.$value });
 	throw noFormBuildsError('java', 'literal.boolean', input, []);
-};
-const literal_number = (input: PathInput<JavaMap, 'literal.number'>) => {
+}
+
+function literal_number(input: PathInput<JavaMap, 'literal.number'>) {
+	currentHandle()?.admitArguments?.('literal.number', arguments, 1);
 	refuseOtherPath('literal.number', input);
 	refuseUnheld('literal.number', input, ['$value']);
 	if (typeof input.$value === 'bigint' || Number.isSafeInteger(input.$value))
@@ -89980,7 +90368,8 @@ const literal_number = (input: PathInput<JavaMap, 'literal.number'>) => {
 	if (typeof input.$value === 'number')
 		return literal_number_float({ $path: 'literal.number.float', $value: input.$value });
 	throw noFormBuildsError('java', 'literal.number', input, []);
-};
+}
+
 export const portableBuild = {
 	argument: { named: argument_named },
 	attribute: attribute,

@@ -38,8 +38,8 @@ import {
 } from './raw.js';
 
 function buildPattern$patch(source: object, value: Admit<T.Alternation | T.Term>): T.Pattern.Bound {
-	const { _content } = D.buildPattern$data(value);
 	const handle = currentHandle();
+	const { _content } = D.buildPattern$data(value);
 	if (handle !== undefined) admitChildren(handle, 'pattern', { content: _content });
 	handle?.verifyStored?.(TSKindId.Pattern as const, { _content });
 	const node = setSlots(source, TSKindId.Pattern as const, [{ at: 0, key: '_content', value: _content }]);
@@ -49,6 +49,7 @@ function withPattern(node: object, setter: string, args: readonly unknown[]): un
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
+			handle?.admitArguments?.('pattern', args, 1, 'content');
 			return applySetter(args, (value: Admit<T.Alternation | T.Term>) =>
 				rebuilt(node, handle, () => buildPattern$patch(node, value))
 			);
@@ -57,10 +58,10 @@ function withPattern(node: object, setter: string, args: readonly unknown[]): un
 }
 
 function buildAlternation$patch(source: object, ...args: unknown[]): T.Alternation.Bound {
-	const children = restItems(args) as unknown as TwoOrMoreArgs<Admit<T.Term> | null>;
-	currentHandle()?.admit?.(TSKindId.Alternation, children);
-	const { _terms } = D.buildAlternation$data(children);
 	const handle = currentHandle();
+	const children = restItems(args) as unknown as TwoOrMoreArgs<Admit<T.Term> | null>;
+	handle?.admit?.(TSKindId.Alternation, children);
+	const { _terms } = D.buildAlternation$data(children);
 	if (handle !== undefined) admitChildren(handle, 'alternation', { terms: _terms });
 	handle?.verifyStored?.(TSKindId.Alternation as const, { _terms });
 	const node = setSlots(source, TSKindId.Alternation as const, [{ at: 0, key: '_terms', value: _terms }]);
@@ -78,10 +79,10 @@ function withAlternation(node: object, setter: string, args: readonly unknown[])
 }
 
 function buildTerm$patch(source: object, ...args: unknown[]): T.Term.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.TermGroup>>;
-	currentHandle()?.admit?.(TSKindId.Term, children);
-	const { _term_group } = D.buildTerm$data(children);
 	const handle = currentHandle();
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.TermGroup>>;
+	handle?.admit?.(TSKindId.Term, children);
+	const { _term_group } = D.buildTerm$data(children);
 	if (handle !== undefined) admitChildren(handle, 'term', { termGroups: _term_group });
 	handle?.verifyStored?.(TSKindId.Term as const, { _term_group });
 	const node = setSlots(source, TSKindId.Term as const, [{ at: 0, key: '_term_group', value: _term_group }]);
@@ -109,8 +110,8 @@ function buildLookaroundAssertion$patch(
 	source: object,
 	value: Admit<T.LookaheadAssertion | T.LookbehindAssertion>
 ): T.LookaroundAssertion.Bound {
-	const { _content } = D.buildLookaroundAssertion$data(value);
 	const handle = currentHandle();
+	const { _content } = D.buildLookaroundAssertion$data(value);
 	if (handle !== undefined) admitChildren(handle, 'lookaround_assertion', { content: _content });
 	handle?.verifyStored?.(TSKindId.LookaroundAssertion as const, { _content });
 	const node = setSlots(source, TSKindId.LookaroundAssertion as const, [{ at: 0, key: '_content', value: _content }]);
@@ -120,6 +121,7 @@ function withLookaroundAssertion(node: object, setter: string, args: readonly un
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
+			handle?.admitArguments?.('lookaround_assertion', args, 1, 'content');
 			return applySetter(args, (value: Admit<T.LookaheadAssertion | T.LookbehindAssertion>) =>
 				rebuilt(node, handle, () => buildLookaroundAssertion$patch(node, value))
 			);
@@ -131,9 +133,9 @@ function buildLookaheadAssertion$patch(
 	source: object,
 	config: T.LookaheadAssertion.Config
 ): T.LookaheadAssertion.Bound {
-	currentHandle()?.admit?.(TSKindId.LookaheadAssertion, [config]);
-	const { _operator, _pattern } = D.buildLookaheadAssertion$data(config, buildPattern);
 	const handle = currentHandle();
+	handle?.admit?.(TSKindId.LookaheadAssertion, [config]);
+	const { _operator, _pattern } = D.buildLookaheadAssertion$data(config, buildPattern);
 	if (handle !== undefined) admitChildren(handle, 'lookahead_assertion', { operator: _operator, pattern: _pattern });
 	handle?.verifyStored?.(TSKindId.LookaheadAssertion as const, { _operator, _pattern });
 	const node = setSlots(source, TSKindId.LookaheadAssertion as const, [
@@ -189,10 +191,12 @@ function withLookaheadAssertion(node: object, setter: string, args: readonly unk
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'operator':
+			handle?.admitArguments?.('lookahead_assertion', args, 1, 'operator');
 			return applySetter(args, (value: Admit<NonNullable<T.LookaheadAssertion.Config>['operator']>) =>
 				rebuilt(node, handle, () => buildLookaheadAssertion$set(node, 'operator', { operator: value }))
 			);
 		case 'pattern':
+			handle?.admitArguments?.('lookahead_assertion', args, 1, 'pattern');
 			return hoistedWith(
 				node,
 				'pattern',
@@ -219,9 +223,9 @@ function buildLookbehindAssertion$patch(
 	source: object,
 	config: T.LookbehindAssertion.Config
 ): T.LookbehindAssertion.Bound {
-	currentHandle()?.admit?.(TSKindId.LookbehindAssertion, [config]);
-	const { _operator, _pattern } = D.buildLookbehindAssertion$data(config, buildPattern);
 	const handle = currentHandle();
+	handle?.admit?.(TSKindId.LookbehindAssertion, [config]);
+	const { _operator, _pattern } = D.buildLookbehindAssertion$data(config, buildPattern);
 	if (handle !== undefined) admitChildren(handle, 'lookbehind_assertion', { operator: _operator, pattern: _pattern });
 	handle?.verifyStored?.(TSKindId.LookbehindAssertion as const, { _operator, _pattern });
 	const node = setSlots(source, TSKindId.LookbehindAssertion as const, [
@@ -277,10 +281,12 @@ function withLookbehindAssertion(node: object, setter: string, args: readonly un
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'operator':
+			handle?.admitArguments?.('lookbehind_assertion', args, 1, 'operator');
 			return applySetter(args, (value: Admit<NonNullable<T.LookbehindAssertion.Config>['operator']>) =>
 				rebuilt(node, handle, () => buildLookbehindAssertion$set(node, 'operator', { operator: value }))
 			);
 		case 'pattern':
+			handle?.admitArguments?.('lookbehind_assertion', args, 1, 'pattern');
 			return hoistedWith(
 				node,
 				'pattern',
@@ -307,9 +313,9 @@ function buildCharacterClass$patch(
 	source: object,
 	config: Partial<T.CharacterClass.Config> = {}
 ): T.CharacterClass.Bound {
-	currentHandle()?.admit?.(TSKindId.CharacterClass, [config]);
-	const { _negation, _leading, _class_atoms, _trailing } = D.buildCharacterClass$data(config);
 	const handle = currentHandle();
+	handle?.admit?.(TSKindId.CharacterClass, [config]);
+	const { _negation, _leading, _class_atoms, _trailing } = D.buildCharacterClass$data(config);
 	if (handle !== undefined)
 		admitChildren(handle, 'character_class', {
 			negation: _negation,
@@ -403,10 +409,12 @@ function withCharacterClass(node: object, setter: string, args: readonly unknown
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'negation':
+			handle?.admitArguments?.('character_class', args, 1, 'negation');
 			return applySetter(args, (value?: Admit<NonNullable<T.CharacterClass.Config>['negation']>) =>
 				rebuilt(node, handle, () => buildCharacterClass$set(node, 'negation', { negation: value }))
 			);
 		case 'leading':
+			handle?.admitArguments?.('character_class', args, 1, 'leading');
 			return applySetter(args, (value?: Admit<NonNullable<T.CharacterClass.Config>['leading']>) =>
 				rebuilt(node, handle, () => buildCharacterClass$set(node, 'leading', { leading: value }))
 			);
@@ -431,6 +439,7 @@ function withCharacterClass(node: object, setter: string, args: readonly unknown
 					)
 			);
 		case 'trailing':
+			handle?.admitArguments?.('character_class', args, 1, 'trailing');
 			return applySetter(args, (value?: Admit<NonNullable<T.CharacterClass.Config>['trailing']>) =>
 				rebuilt(node, handle, () => buildCharacterClass$set(node, 'trailing', { trailing: value }))
 			);
@@ -439,8 +448,8 @@ function withCharacterClass(node: object, setter: string, args: readonly unknown
 }
 
 function buildPosixCharacterClass$patch(source: object, value: Admit<T.PosixClassName>): T.PosixCharacterClass.Bound {
-	const { _posix_class_name } = D.buildPosixCharacterClass$data(value);
 	const handle = currentHandle();
+	const { _posix_class_name } = D.buildPosixCharacterClass$data(value);
 	if (handle !== undefined) admitChildren(handle, 'posix_character_class', { posixClassName: _posix_class_name });
 	handle?.verifyStored?.(TSKindId.PosixCharacterClass as const, { _posix_class_name });
 	const node = setSlots(source, TSKindId.PosixCharacterClass as const, [
@@ -452,6 +461,7 @@ function withPosixCharacterClass(node: object, setter: string, args: readonly un
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'posixClassName':
+			handle?.admitArguments?.('posix_character_class', args, 1, 'posixClassName');
 			return applySetter(args, (value: Admit<T.PosixClassName>) =>
 				rebuilt(node, handle, () => buildPosixCharacterClass$patch(node, value))
 			);
@@ -460,9 +470,9 @@ function withPosixCharacterClass(node: object, setter: string, args: readonly un
 }
 
 function buildClassRange$patch(source: object, config: T.ClassRange.Config): T.ClassRange.Bound {
-	currentHandle()?.admit?.(TSKindId.ClassRange, [config]);
-	const { _start, _end } = D.buildClassRange$data(config);
 	const handle = currentHandle();
+	handle?.admit?.(TSKindId.ClassRange, [config]);
+	const { _start, _end } = D.buildClassRange$data(config);
 	if (handle !== undefined) admitChildren(handle, 'class_range', { start: _start, end: _end });
 	handle?.verifyStored?.(TSKindId.ClassRange as const, { _start, _end });
 	const node = setSlots(source, TSKindId.ClassRange as const, [
@@ -516,10 +526,12 @@ function withClassRange(node: object, setter: string, args: readonly unknown[]):
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'start':
+			handle?.admitArguments?.('class_range', args, 1, 'start');
 			return applySetter(args, (value: Admit<NonNullable<T.ClassRange.Config>['start']>) =>
 				rebuilt(node, handle, () => buildClassRange$set(node, 'start', { start: place4(value) }))
 			);
 		case 'end':
+			handle?.admitArguments?.('class_range', args, 1, 'end');
 			return applySetter(args, (value: Admit<NonNullable<T.ClassRange.Config>['end']>) =>
 				rebuilt(node, handle, () => buildClassRange$set(node, 'end', { end: place4(value) }))
 			);
@@ -528,8 +540,8 @@ function withClassRange(node: object, setter: string, args: readonly unknown[]):
 }
 
 function _buildAnonymousCapturingGroup$patch(source: object, value: Admit<T.Pattern>): T.AnonymousCapturingGroup.Bound {
-	const { _pattern } = D.buildAnonymousCapturingGroup$data(value);
 	const handle = currentHandle();
+	const { _pattern } = D.buildAnonymousCapturingGroup$data(value);
 	if (handle !== undefined) admitChildren(handle, 'anonymous_capturing_group', { pattern: _pattern });
 	handle?.verifyStored?.(TSKindId.AnonymousCapturingGroup as const, { _pattern });
 	const node = setSlots(source, TSKindId.AnonymousCapturingGroup as const, [
@@ -541,6 +553,7 @@ function withAnonymousCapturingGroup(node: object, setter: string, args: readonl
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'pattern':
+			handle?.admitArguments?.('anonymous_capturing_group', args, 1, 'pattern');
 			return hoistedWith(
 				node,
 				'pattern',
@@ -567,9 +580,9 @@ function buildNamedCapturingGroup$patch(
 	source: object,
 	config: T.NamedCapturingGroup.Config
 ): T.NamedCapturingGroup.Bound {
-	currentHandle()?.admit?.(TSKindId.NamedCapturingGroup, [config]);
-	const { _operator, _group_name, _pattern } = D.buildNamedCapturingGroup$data(config, buildPattern);
 	const handle = currentHandle();
+	handle?.admit?.(TSKindId.NamedCapturingGroup, [config]);
+	const { _operator, _group_name, _pattern } = D.buildNamedCapturingGroup$data(config, buildPattern);
 	if (handle !== undefined)
 		admitChildren(handle, 'named_capturing_group', { operator: _operator, groupName: _group_name, pattern: _pattern });
 	handle?.verifyStored?.(TSKindId.NamedCapturingGroup as const, { _operator, _group_name, _pattern });
@@ -642,14 +655,17 @@ function withNamedCapturingGroup(node: object, setter: string, args: readonly un
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'operator':
+			handle?.admitArguments?.('named_capturing_group', args, 1, 'operator');
 			return applySetter(args, (value: Admit<NonNullable<T.NamedCapturingGroup.Config>['operator']>) =>
 				rebuilt(node, handle, () => buildNamedCapturingGroup$set(node, 'operator', { operator: value }))
 			);
 		case 'groupName':
+			handle?.admitArguments?.('named_capturing_group', args, 1, 'groupName');
 			return applySetter(args, (value: Admit<T.GroupName>) =>
 				rebuilt(node, handle, () => buildNamedCapturingGroup$set(node, 'groupName', { groupName: value }))
 			);
 		case 'pattern':
+			handle?.admitArguments?.('named_capturing_group', args, 1, 'pattern');
 			return hoistedWith(
 				node,
 				'pattern',
@@ -673,8 +689,8 @@ function withNamedCapturingGroup(node: object, setter: string, args: readonly un
 }
 
 function _buildNonCapturingGroup$patch(source: object, value: Admit<T.Pattern>): T.NonCapturingGroup.Bound {
-	const { _pattern } = D.buildNonCapturingGroup$data(value);
 	const handle = currentHandle();
+	const { _pattern } = D.buildNonCapturingGroup$data(value);
 	if (handle !== undefined) admitChildren(handle, 'non_capturing_group', { pattern: _pattern });
 	handle?.verifyStored?.(TSKindId.NonCapturingGroup as const, { _pattern });
 	const node = setSlots(source, TSKindId.NonCapturingGroup as const, [{ at: 0, key: '_pattern', value: _pattern }]);
@@ -684,6 +700,7 @@ function withNonCapturingGroup(node: object, setter: string, args: readonly unkn
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'pattern':
+			handle?.admitArguments?.('non_capturing_group', args, 1, 'pattern');
 			return hoistedWith(
 				node,
 				'pattern',
@@ -707,9 +724,9 @@ function withNonCapturingGroup(node: object, setter: string, args: readonly unkn
 }
 
 function buildZeroOrMore$patch(source: object, config: Partial<T.ZeroOrMore.Config> = {}): T.ZeroOrMore.Bound {
-	currentHandle()?.admit?.(TSKindId.ZeroOrMore, [config]);
-	const { _lazy } = D.buildZeroOrMore$data(config);
 	const handle = currentHandle();
+	handle?.admit?.(TSKindId.ZeroOrMore, [config]);
+	const { _lazy } = D.buildZeroOrMore$data(config);
 	if (handle !== undefined) admitChildren(handle, 'zero_or_more', { lazy: _lazy });
 	handle?.verifyStored?.(TSKindId.ZeroOrMore as const, { _lazy });
 	const node = setSlots(source, TSKindId.ZeroOrMore as const, [{ at: 0, key: '_lazy', value: _lazy }]);
@@ -746,6 +763,7 @@ function withZeroOrMore(node: object, setter: string, args: readonly unknown[]):
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'lazy':
+			handle?.admitArguments?.('zero_or_more', args, 1, 'lazy');
 			return applySetter(args, (value?: Admit<NonNullable<T.ZeroOrMore.Config>['lazy']>) =>
 				rebuilt(node, handle, () => buildZeroOrMore$set(node, 'lazy', { lazy: value }))
 			);
@@ -754,9 +772,9 @@ function withZeroOrMore(node: object, setter: string, args: readonly unknown[]):
 }
 
 function buildOneOrMore$patch(source: object, config: Partial<T.OneOrMore.Config> = {}): T.OneOrMore.Bound {
-	currentHandle()?.admit?.(TSKindId.OneOrMore, [config]);
-	const { _lazy } = D.buildOneOrMore$data(config);
 	const handle = currentHandle();
+	handle?.admit?.(TSKindId.OneOrMore, [config]);
+	const { _lazy } = D.buildOneOrMore$data(config);
 	if (handle !== undefined) admitChildren(handle, 'one_or_more', { lazy: _lazy });
 	handle?.verifyStored?.(TSKindId.OneOrMore as const, { _lazy });
 	const node = setSlots(source, TSKindId.OneOrMore as const, [{ at: 0, key: '_lazy', value: _lazy }]);
@@ -793,6 +811,7 @@ function withOneOrMore(node: object, setter: string, args: readonly unknown[]): 
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'lazy':
+			handle?.admitArguments?.('one_or_more', args, 1, 'lazy');
 			return applySetter(args, (value?: Admit<NonNullable<T.OneOrMore.Config>['lazy']>) =>
 				rebuilt(node, handle, () => buildOneOrMore$set(node, 'lazy', { lazy: value }))
 			);
@@ -801,9 +820,9 @@ function withOneOrMore(node: object, setter: string, args: readonly unknown[]): 
 }
 
 function buildOptional$patch(source: object, config: Partial<T.Optional.Config> = {}): T.Optional.Bound {
-	currentHandle()?.admit?.(TSKindId.Optional, [config]);
-	const { _lazy } = D.buildOptional$data(config);
 	const handle = currentHandle();
+	handle?.admit?.(TSKindId.Optional, [config]);
+	const { _lazy } = D.buildOptional$data(config);
 	if (handle !== undefined) admitChildren(handle, 'optional', { lazy: _lazy });
 	handle?.verifyStored?.(TSKindId.Optional as const, { _lazy });
 	const node = setSlots(source, TSKindId.Optional as const, [{ at: 0, key: '_lazy', value: _lazy }]);
@@ -837,6 +856,7 @@ function withOptional(node: object, setter: string, args: readonly unknown[]): u
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'lazy':
+			handle?.admitArguments?.('optional', args, 1, 'lazy');
 			return applySetter(args, (value?: Admit<NonNullable<T.Optional.Config>['lazy']>) =>
 				rebuilt(node, handle, () => buildOptional$set(node, 'lazy', { lazy: value }))
 			);
@@ -845,9 +865,9 @@ function withOptional(node: object, setter: string, args: readonly unknown[]): u
 }
 
 function buildCountQuantifier$patch(source: object, config: T.CountQuantifier.Config): T.CountQuantifier.Bound {
-	currentHandle()?.admit?.(TSKindId.CountQuantifier, [config]);
-	const { _content, _lazy } = D.buildCountQuantifier$data(config);
 	const handle = currentHandle();
+	handle?.admit?.(TSKindId.CountQuantifier, [config]);
+	const { _content, _lazy } = D.buildCountQuantifier$data(config);
 	if (handle !== undefined) admitChildren(handle, 'count_quantifier', { content: _content, lazy: _lazy });
 	handle?.verifyStored?.(TSKindId.CountQuantifier as const, { _content, _lazy });
 	const node = setSlots(source, TSKindId.CountQuantifier as const, [
@@ -901,10 +921,12 @@ function withCountQuantifier(node: object, setter: string, args: readonly unknow
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
+			handle?.admitArguments?.('count_quantifier', args, 1, 'content');
 			return applySetter(args, (value: Admit<T.CountQuantifierArm | T.DecimalDigits>) =>
 				rebuilt(node, handle, () => buildCountQuantifier$set(node, 'content', { content: value }))
 			);
 		case 'lazy':
+			handle?.admitArguments?.('count_quantifier', args, 1, 'lazy');
 			return applySetter(args, (value?: Admit<NonNullable<T.CountQuantifier.Config>['lazy']>) =>
 				rebuilt(node, handle, () => buildCountQuantifier$set(node, 'lazy', { lazy: value }))
 			);
@@ -913,8 +935,8 @@ function withCountQuantifier(node: object, setter: string, args: readonly unknow
 }
 
 function buildBackreferenceEscape$patch(source: object, value: Admit<T.GroupName>): T.BackreferenceEscape.Bound {
-	const { _group_name } = D.buildBackreferenceEscape$data(value);
 	const handle = currentHandle();
+	const { _group_name } = D.buildBackreferenceEscape$data(value);
 	if (handle !== undefined) admitChildren(handle, 'backreference_escape', { groupName: _group_name });
 	handle?.verifyStored?.(TSKindId.BackreferenceEscape as const, { _group_name });
 	const node = setSlots(source, TSKindId.BackreferenceEscape as const, [
@@ -926,6 +948,7 @@ function withBackreferenceEscape(node: object, setter: string, args: readonly un
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'groupName':
+			handle?.admitArguments?.('backreference_escape', args, 1, 'groupName');
 			return applySetter(args, (value: Admit<T.GroupName>) =>
 				rebuilt(node, handle, () => buildBackreferenceEscape$patch(node, value))
 			);
@@ -937,8 +960,8 @@ function buildNamedGroupBackreference$patch(
 	source: object,
 	value: Admit<T.GroupName>
 ): T.NamedGroupBackreference.Bound {
-	const { _group_name } = D.buildNamedGroupBackreference$data(value);
 	const handle = currentHandle();
+	const { _group_name } = D.buildNamedGroupBackreference$data(value);
 	if (handle !== undefined) admitChildren(handle, 'named_group_backreference', { groupName: _group_name });
 	handle?.verifyStored?.(TSKindId.NamedGroupBackreference as const, { _group_name });
 	const node = setSlots(source, TSKindId.NamedGroupBackreference as const, [
@@ -950,6 +973,7 @@ function withNamedGroupBackreference(node: object, setter: string, args: readonl
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'groupName':
+			handle?.admitArguments?.('named_group_backreference', args, 1, 'groupName');
 			return applySetter(args, (value: Admit<T.GroupName>) =>
 				rebuilt(node, handle, () => buildNamedGroupBackreference$patch(node, value))
 			);
@@ -961,8 +985,8 @@ function buildCharacterClassEscape$patch(
 	source: object,
 	value: Admit<T.CharacterClassEscapeText1 | T.CharacterClassEscapeArm | T.UnicodeCharacterEscape>
 ): T.CharacterClassEscape.Bound {
-	const { _content } = D.buildCharacterClassEscape$data(value);
 	const handle = currentHandle();
+	const { _content } = D.buildCharacterClassEscape$data(value);
 	if (handle !== undefined) admitChildren(handle, 'character_class_escape', { content: _content });
 	handle?.verifyStored?.(TSKindId.CharacterClassEscape as const, { _content });
 	const node = setSlots(source, TSKindId.CharacterClassEscape as const, [{ at: 0, key: '_content', value: _content }]);
@@ -972,6 +996,7 @@ function withCharacterClassEscape(node: object, setter: string, args: readonly u
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
+			handle?.admitArguments?.('character_class_escape', args, 1, 'content');
 			return applySetter(
 				args,
 				(value: Admit<T.CharacterClassEscapeText1 | T.CharacterClassEscapeArm | T.UnicodeCharacterEscape>) =>
@@ -985,10 +1010,10 @@ function buildUnicodePropertyValueExpression$patch(
 	source: object,
 	config: T.UnicodePropertyValueExpression.Config
 ): T.UnicodePropertyValueExpression.Bound {
-	currentHandle()?.admit?.(TSKindId.UnicodePropertyValueExpression, [config]);
+	const handle = currentHandle();
+	handle?.admit?.(TSKindId.UnicodePropertyValueExpression, [config]);
 	const { _unicode_property_value_expression_group, _unicode_property_value } =
 		D.buildUnicodePropertyValueExpression$data(config);
-	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'unicode_property_value_expression', {
 			unicodePropertyValueExpressionGroup: _unicode_property_value_expression_group,
@@ -1054,6 +1079,7 @@ function withUnicodePropertyValueExpression(node: object, setter: string, args: 
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'unicodePropertyValueExpressionGroup':
+			handle?.admitArguments?.('unicode_property_value_expression', args, 1, 'unicodePropertyValueExpressionGroup');
 			return applySetter(args, (value?: Admit<T.UnicodePropertyValueExpressionGroup>) =>
 				rebuilt(node, handle, () =>
 					buildUnicodePropertyValueExpression$set(node, 'unicodePropertyValueExpressionGroup', {
@@ -1062,6 +1088,7 @@ function withUnicodePropertyValueExpression(node: object, setter: string, args: 
 				)
 			);
 		case 'unicodePropertyValue':
+			handle?.admitArguments?.('unicode_property_value_expression', args, 1, 'unicodePropertyValue');
 			return applySetter(args, (value: Admit<T.UnicodePropertyValue>) =>
 				rebuilt(node, handle, () =>
 					buildUnicodePropertyValueExpression$set(node, 'unicodePropertyValue', { unicodePropertyValue: value })
@@ -1072,8 +1099,8 @@ function withUnicodePropertyValueExpression(node: object, setter: string, args: 
 }
 
 function buildIdentityEscape$patch(source: object, input: string, affix: boolean = true): T.IdentityEscape.Bound {
-	const { _content } = D.buildIdentityEscape$data(input, affix);
 	const handle = currentHandle();
+	const { _content } = D.buildIdentityEscape$data(input, affix);
 	if (handle !== undefined) admitChildren(handle, 'identity_escape', { content: _content });
 	handle?.verifyStored?.(TSKindId.IdentityEscape as const, { _content });
 	const node = setSlots(source, TSKindId.IdentityEscape as const, [{ at: 0, key: '_content', value: _content }]);
@@ -1083,6 +1110,7 @@ function withIdentityEscape(node: object, setter: string, args: readonly unknown
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
+			handle?.admitArguments?.('identity_escape', args, 1, 'content');
 			return applySetter(args, (value: Admit<string>) =>
 				rebuilt(node, handle, () => buildIdentityEscape$patch(node, value))
 			);
@@ -1091,9 +1119,9 @@ function withIdentityEscape(node: object, setter: string, args: readonly unknown
 }
 
 function buildTermGroup$patch(source: object, config: T.TermGroup.Config): T.TermGroup.Bound {
-	currentHandle()?.admit?.(TSKindId.TermGroup, [config]);
-	const { _content, _quantifier } = D.buildTermGroup$data(config);
 	const handle = currentHandle();
+	handle?.admit?.(TSKindId.TermGroup, [config]);
+	const { _content, _quantifier } = D.buildTermGroup$data(config);
 	if (handle !== undefined) admitChildren(handle, 'term_group', { content: _content, quantifier: _quantifier });
 	handle?.verifyStored?.(TSKindId.TermGroup as const, { _content, _quantifier });
 	const node = setSlots(source, TSKindId.TermGroup as const, [
@@ -1147,10 +1175,12 @@ function withTermGroup(node: object, setter: string, args: readonly unknown[]): 
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
+			handle?.admitArguments?.('term_group', args, 1, 'content');
 			return applySetter(args, (value: Admit<NonNullable<T.TermGroup.Config>['content']>) =>
 				rebuilt(node, handle, () => buildTermGroup$set(node, 'content', { content: place6(value) }))
 			);
 		case 'quantifier':
+			handle?.admitArguments?.('term_group', args, 1, 'quantifier');
 			return applySetter(args, (value?: Admit<T.ZeroOrMore | T.OneOrMore | T.Optional | T.CountQuantifier>) =>
 				rebuilt(node, handle, () => buildTermGroup$set(node, 'quantifier', { quantifier: value }))
 			);
@@ -1159,8 +1189,8 @@ function withTermGroup(node: object, setter: string, args: readonly unknown[]): 
 }
 
 function buildCountQuantifierGroup$patch(source: object, value?: Admit<T.DecimalDigits>): T.CountQuantifierGroup.Bound {
-	const { _decimal_digits } = D.buildCountQuantifierGroup$data(value);
 	const handle = currentHandle();
+	const { _decimal_digits } = D.buildCountQuantifierGroup$data(value);
 	if (handle !== undefined) admitChildren(handle, 'count_quantifier_group', { decimalDigits: _decimal_digits });
 	handle?.verifyStored?.(TSKindId.CountQuantifierGroup as const, { _decimal_digits });
 	const node = setSlots(source, TSKindId.CountQuantifierGroup as const, [
@@ -1172,6 +1202,7 @@ function withCountQuantifierGroup(node: object, setter: string, args: readonly u
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'decimalDigits':
+			handle?.admitArguments?.('count_quantifier_group', args, 1, 'decimalDigits');
 			return applySetter(args, (value?: Admit<T.DecimalDigits>) =>
 				rebuilt(node, handle, () => buildCountQuantifierGroup$patch(node, value))
 			);
@@ -1183,9 +1214,9 @@ function buildCountQuantifierArm$patch(
 	source: object,
 	config: T.CountQuantifierArm.Config
 ): T.CountQuantifierArm.Bound {
-	currentHandle()?.admit?.(TSKindId.CountQuantifierArm, [config]);
-	const { _decimal_digits, _count_quantifier_group } = D.buildCountQuantifierArm$data(config);
 	const handle = currentHandle();
+	handle?.admit?.(TSKindId.CountQuantifierArm, [config]);
+	const { _decimal_digits, _count_quantifier_group } = D.buildCountQuantifierArm$data(config);
 	if (handle !== undefined)
 		admitChildren(handle, 'count_quantifier_arm', {
 			decimalDigits: _decimal_digits,
@@ -1245,10 +1276,12 @@ function withCountQuantifierArm(node: object, setter: string, args: readonly unk
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'decimalDigits':
+			handle?.admitArguments?.('count_quantifier_arm', args, 1, 'decimalDigits');
 			return applySetter(args, (value: Admit<T.DecimalDigits>) =>
 				rebuilt(node, handle, () => buildCountQuantifierArm$set(node, 'decimalDigits', { decimalDigits: value }))
 			);
 		case 'countQuantifierGroup':
+			handle?.admitArguments?.('count_quantifier_arm', args, 1, 'countQuantifierGroup');
 			return applySetter(args, (value?: Admit<T.CountQuantifierGroup>) =>
 				rebuilt(node, handle, () =>
 					buildCountQuantifierArm$set(node, 'countQuantifierGroup', { countQuantifierGroup: place7(value) })
@@ -1262,10 +1295,10 @@ function buildCharacterClassEscapeArm$patch(
 	source: object,
 	config: T.CharacterClassEscapeArm.Config
 ): T.CharacterClassEscapeArm.Bound {
-	currentHandle()?.admit?.(TSKindId.CharacterClassEscapeArm, [config]);
+	const handle = currentHandle();
+	handle?.admit?.(TSKindId.CharacterClassEscapeArm, [config]);
 	const { _character_class_escape_text2, _unicode_property_value_expression } =
 		D.buildCharacterClassEscapeArm$data(config);
-	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'character_class_escape_arm', {
 			characterClassEscapeText2: _character_class_escape_text2,
@@ -1331,12 +1364,14 @@ function withCharacterClassEscapeArm(node: object, setter: string, args: readonl
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'characterClassEscapeText2':
+			handle?.admitArguments?.('character_class_escape_arm', args, 1, 'characterClassEscapeText2');
 			return applySetter(args, (value: Admit<T.CharacterClassEscapeText2>) =>
 				rebuilt(node, handle, () =>
 					buildCharacterClassEscapeArm$set(node, 'characterClassEscapeText2', { characterClassEscapeText2: value })
 				)
 			);
 		case 'unicodePropertyValueExpression':
+			handle?.admitArguments?.('character_class_escape_arm', args, 1, 'unicodePropertyValueExpression');
 			return applySetter(args, (value: Admit<T.UnicodePropertyValueExpression>) =>
 				rebuilt(node, handle, () =>
 					buildCharacterClassEscapeArm$set(node, 'unicodePropertyValueExpression', {
@@ -1352,8 +1387,8 @@ function buildUnicodePropertyValueExpressionGroup$patch(
 	source: object,
 	value: Admit<T.UnicodePropertyName>
 ): T.UnicodePropertyValueExpressionGroup.Bound {
-	const { _unicode_property_name } = D.buildUnicodePropertyValueExpressionGroup$data(value);
 	const handle = currentHandle();
+	const { _unicode_property_name } = D.buildUnicodePropertyValueExpressionGroup$data(value);
 	if (handle !== undefined)
 		admitChildren(handle, 'unicode_property_value_expression_group', { unicodePropertyName: _unicode_property_name });
 	handle?.verifyStored?.(TSKindId.UnicodePropertyValueExpressionGroup as const, { _unicode_property_name });
@@ -1366,6 +1401,7 @@ function withUnicodePropertyValueExpressionGroup(node: object, setter: string, a
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'unicodePropertyName':
+			handle?.admitArguments?.('unicode_property_value_expression_group', args, 1, 'unicodePropertyName');
 			return applySetter(args, (value: Admit<T.UnicodePropertyName>) =>
 				rebuilt(node, handle, () => buildUnicodePropertyValueExpressionGroup$patch(node, value))
 			);
@@ -1377,9 +1413,9 @@ function buildInlineFlagsGroupEnable$patch(
 	source: object,
 	config: T.InlineFlagsGroupEnable.Config
 ): T.InlineFlagsGroupEnable.Bound {
-	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupEnable, [config]);
-	const { _enabled, _pattern } = D.buildInlineFlagsGroupEnable$data(config, buildPattern);
 	const handle = currentHandle();
+	handle?.admit?.(TSKindId.InlineFlagsGroupEnable, [config]);
+	const { _enabled, _pattern } = D.buildInlineFlagsGroupEnable$data(config, buildPattern);
 	if (handle !== undefined)
 		admitChildren(handle, 'inline_flags_group_enable', { enabled: _enabled, pattern: _pattern });
 	handle?.verifyStored?.(TSKindId.InlineFlagsGroupEnable as const, { _enabled, _pattern });
@@ -1439,10 +1475,12 @@ function withInlineFlagsGroupEnable(node: object, setter: string, args: readonly
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'enabled':
+			handle?.admitArguments?.('inline_flags_group_enable', args, 1, 'enabled');
 			return applySetter(args, (value: Admit<T.Flags>) =>
 				rebuilt(node, handle, () => buildInlineFlagsGroupEnable$set(node, 'enabled', { enabled: value }))
 			);
 		case 'pattern':
+			handle?.admitArguments?.('inline_flags_group_enable', args, 1, 'pattern');
 			return hoistedWith(
 				node,
 				'pattern',
@@ -1469,9 +1507,9 @@ function buildInlineFlagsGroupToggle$patch(
 	source: object,
 	config: T.InlineFlagsGroupToggle.Config
 ): T.InlineFlagsGroupToggle.Bound {
-	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupToggle, [config]);
-	const { _enabled, _disabled, _pattern } = D.buildInlineFlagsGroupToggle$data(config, buildPattern);
 	const handle = currentHandle();
+	handle?.admit?.(TSKindId.InlineFlagsGroupToggle, [config]);
+	const { _enabled, _disabled, _pattern } = D.buildInlineFlagsGroupToggle$data(config, buildPattern);
 	if (handle !== undefined)
 		admitChildren(handle, 'inline_flags_group_toggle', { enabled: _enabled, disabled: _disabled, pattern: _pattern });
 	handle?.verifyStored?.(TSKindId.InlineFlagsGroupToggle as const, { _enabled, _disabled, _pattern });
@@ -1547,14 +1585,17 @@ function withInlineFlagsGroupToggle(node: object, setter: string, args: readonly
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'enabled':
+			handle?.admitArguments?.('inline_flags_group_toggle', args, 1, 'enabled');
 			return applySetter(args, (value: Admit<T.Flags>) =>
 				rebuilt(node, handle, () => buildInlineFlagsGroupToggle$set(node, 'enabled', { enabled: value }))
 			);
 		case 'disabled':
+			handle?.admitArguments?.('inline_flags_group_toggle', args, 1, 'disabled');
 			return applySetter(args, (value: Admit<T.Flags>) =>
 				rebuilt(node, handle, () => buildInlineFlagsGroupToggle$set(node, 'disabled', { disabled: value }))
 			);
 		case 'pattern':
+			handle?.admitArguments?.('inline_flags_group_toggle', args, 1, 'pattern');
 			return hoistedWith(
 				node,
 				'pattern',
@@ -1581,9 +1622,9 @@ function buildInlineFlagsGroupDisable$patch(
 	source: object,
 	config: T.InlineFlagsGroupDisable.Config
 ): T.InlineFlagsGroupDisable.Bound {
-	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupDisable, [config]);
-	const { _disabled, _pattern } = D.buildInlineFlagsGroupDisable$data(config, buildPattern);
 	const handle = currentHandle();
+	handle?.admit?.(TSKindId.InlineFlagsGroupDisable, [config]);
+	const { _disabled, _pattern } = D.buildInlineFlagsGroupDisable$data(config, buildPattern);
 	if (handle !== undefined)
 		admitChildren(handle, 'inline_flags_group_disable', { disabled: _disabled, pattern: _pattern });
 	handle?.verifyStored?.(TSKindId.InlineFlagsGroupDisable as const, { _disabled, _pattern });
@@ -1643,10 +1684,12 @@ function withInlineFlagsGroupDisable(node: object, setter: string, args: readonl
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'disabled':
+			handle?.admitArguments?.('inline_flags_group_disable', args, 1, 'disabled');
 			return applySetter(args, (value: Admit<T.Flags>) =>
 				rebuilt(node, handle, () => buildInlineFlagsGroupDisable$set(node, 'disabled', { disabled: value }))
 			);
 		case 'pattern':
+			handle?.admitArguments?.('inline_flags_group_disable', args, 1, 'pattern');
 			return hoistedWith(
 				node,
 				'pattern',

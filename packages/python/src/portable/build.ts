@@ -29,6 +29,7 @@ import {
 	admittedStructure,
 	admittedWord,
 	atLeast,
+	currentHandle,
 	decimalSpelling,
 	holdsNone,
 	noFormBuildsError,
@@ -93685,18 +93686,18 @@ const type_primitive_string$229 = (input: PathInput<PythonMap, 'type.primitive.s
 	refuseUnheld('type.primitive.string', input);
 	return b.type(b.identifier('str'));
 };
-const argument_named = (
+function argument_named(
 	input: ArmInput<PathInput<PythonMap, 'argument.named'>, argument_named$Slots>
-): ReturnType<typeof b.keywordArgument> => {
+): ReturnType<typeof b.keywordArgument> {
+	currentHandle()?.admitArguments?.('argument.named', arguments, 1);
 	refuseOtherPath('argument.named', input);
 	return argument_named$235(input);
-};
-const attribute = (
+}
+
+function attribute(
 	input: ArmInput<PathInput<PythonMap, 'attribute'>, attribute$Slots>
-):
-	| ReturnType<typeof b.decoratorPlain>
-	| ReturnType<typeof b.decoratorCall>
-	| ReturnType<typeof b.decoratorExpression> => {
+): ReturnType<typeof b.decoratorPlain> | ReturnType<typeof b.decoratorCall> | ReturnType<typeof b.decoratorExpression> {
+	currentHandle()?.admitArguments?.('attribute', arguments, 1);
 	refuseOtherPath('attribute', input);
 	if (
 		(typeof input.path !== 'string' || /^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(input.path)) &&
@@ -93716,58 +93717,75 @@ const attribute = (
 	)
 		return attribute$327(input);
 	return attribute$328(input);
-};
-const clause_case_match = (
+}
+
+function clause_case_match(
 	input: ArmInput<PathInput<PythonMap, 'clause.case.match'>, clause_case_match$Slots>
-): ReturnType<typeof b.caseClause> => {
+): ReturnType<typeof b.caseClause> {
+	currentHandle()?.admitArguments?.('clause.case.match', arguments, 1);
 	refuseOtherPath('clause.case.match', input);
 	return clause_case_match$162(input);
-};
-const clause_catch = (
+}
+
+function clause_catch(
 	input: ArmInput<PathInput<PythonMap, 'clause.catch'>, clause_catch$Slots>
-): ReturnType<typeof b.exceptClause> => {
+): ReturnType<typeof b.exceptClause> {
+	currentHandle()?.admitArguments?.('clause.catch', arguments, 1);
 	refuseOtherPath('clause.catch', input);
 	return clause_catch$166(input);
-};
-const clause_comprehension_for = (
+}
+
+function clause_comprehension_for(
 	input: ArmInput<PathInput<PythonMap, 'clause.comprehension.for'>, clause_comprehension_for$Slots>
-): ReturnType<typeof b.forInClause> => {
+): ReturnType<typeof b.forInClause> {
+	currentHandle()?.admitArguments?.('clause.comprehension.for', arguments, 1);
 	refuseOtherPath('clause.comprehension.for', input);
 	return clause_comprehension_for$247(input);
-};
-const clause_comprehension_if = (
+}
+
+function clause_comprehension_if(
 	input: ArmInput<PathInput<PythonMap, 'clause.comprehension.if'>, clause_comprehension_if$Slots>
-): ReturnType<typeof b.ifClause> => {
+): ReturnType<typeof b.ifClause> {
+	currentHandle()?.admitArguments?.('clause.comprehension.if', arguments, 1);
 	refuseOtherPath('clause.comprehension.if', input);
 	return clause_comprehension_if$248(input);
-};
-const clause_import_relative = (
+}
+
+function clause_import_relative(
 	input: ArmInput<PathInput<PythonMap, 'clause.import.relative'>, clause_import_relative$Slots>
-): ReturnType<typeof b.relativeImport> => {
+): ReturnType<typeof b.relativeImport> {
+	currentHandle()?.admitArguments?.('clause.import.relative', arguments, 1);
 	refuseOtherPath('clause.import.relative', input);
 	return clause_import_relative$139(input);
-};
-const clause_import_wildcard = (input: PathInput<PythonMap, 'clause.import.wildcard'>) => {
+}
+
+function clause_import_wildcard(input: PathInput<PythonMap, 'clause.import.wildcard'>) {
+	currentHandle()?.admitArguments?.('clause.import.wildcard', arguments, 1);
 	refuseOtherPath('clause.import.wildcard', input, ['*']);
 	return clause_import_wildcard$144(input);
-};
-const comment_line = (input: PathInput<PythonMap, 'comment.line'>): ReturnType<typeof b.comment> => {
+}
+
+function comment_line(input: PathInput<PythonMap, 'comment.line'>): ReturnType<typeof b.comment> {
+	currentHandle()?.admitArguments?.('comment.line', arguments, 1);
 	refuseOtherPath('comment.line', input);
 	return comment_line$73(input);
-};
-const declaration_constant = (
+}
+
+function declaration_constant(
 	input: ArmInput<PathInput<PythonMap, 'declaration.constant'>, declaration_constant$Slots>
 ):
 	| ReturnType<typeof b.assignmentUntyped>
 	| ReturnType<typeof b.assignmentUninitialized>
-	| ReturnType<typeof b.assignmentTyped> => {
+	| ReturnType<typeof b.assignmentTyped> {
+	currentHandle()?.admitArguments?.('declaration.constant', arguments, 1);
 	refuseOtherPath('declaration.constant', input);
 	if (input.name !== undefined && input.value !== undefined && input.type === undefined)
 		return declaration_constant$302(input);
 	if (input.name !== undefined && input.type !== undefined && input.value === undefined)
 		return declaration_constant$303(input);
 	return declaration_constant$304(input);
-};
+}
+
 function declaration_function<const I>(
 	input: StatedInput<I, ArmInput<PathInput<PythonMap, 'declaration.function'>, declaration_function$Slots>>
 ): WrappedBuild<
@@ -93780,6 +93798,7 @@ function declaration_function<const I>(
 function declaration_function(
 	input: ArmInput<PathInput<PythonMap, 'declaration.function'>, declaration_function$Slots>
 ) {
+	currentHandle()?.admitArguments?.('declaration.function', arguments, 1);
 	refuseOtherPath('declaration.function', input);
 	if (spelledValueIs(input.name, '__init__', false))
 		throw new Error(
@@ -93797,21 +93816,26 @@ function declaration_function(
 	});
 }
 
-const declaration_import_namespace = (
+function declaration_import_namespace(
 	input: ArmInput<PathInput<PythonMap, 'declaration.import.namespace'>, declaration_import_namespace$Slots>
-): ReturnType<typeof b.namespaceImportDeclaration> => {
+): ReturnType<typeof b.namespaceImportDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.import.namespace', arguments, 1);
 	refuseOtherPath('declaration.import.namespace', input);
 	return declaration_import_namespace$311(input);
-};
-const declaration_import_specifier = (
+}
+
+function declaration_import_specifier(
 	input: ArmInput<PathInput<PythonMap, 'declaration.import.specifier'>, declaration_import_specifier$Slots>
-): ReturnType<typeof b.aliasedImport> => {
+): ReturnType<typeof b.aliasedImport> {
+	currentHandle()?.admitArguments?.('declaration.import.specifier', arguments, 1);
 	refuseOtherPath('declaration.import.specifier', input);
 	return declaration_import_specifier$143(input);
-};
-const declaration_member_accessor_getter = (
+}
+
+function declaration_member_accessor_getter(
 	input: ArmInput<PathInput<PythonMap, 'declaration.member.accessor.getter'>, declaration_member_accessor_getter$Slots>
-): ReturnType<typeof b.decoratedDefinitionClassDeclaration> => {
+): ReturnType<typeof b.decoratedDefinitionClassDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.getter', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.getter', input);
 	return b.decoratedDefinitionClassDeclaration({
 		definition: declaration_member_accessor_getter$380(input),
@@ -93855,10 +93879,12 @@ const declaration_member_accessor_getter = (
 			])
 		)
 	});
-};
-const declaration_member_accessor_setter = (
+}
+
+function declaration_member_accessor_setter(
 	input: ArmInput<PathInput<PythonMap, 'declaration.member.accessor.setter'>, declaration_member_accessor_setter$Slots>
-): ReturnType<typeof b.decoratedDefinitionClassDeclaration> => {
+): ReturnType<typeof b.decoratedDefinitionClassDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.accessor.setter', arguments, 1);
 	refuseOtherPath('declaration.member.accessor.setter', input);
 	return b.decoratedDefinitionClassDeclaration({
 		definition: declaration_member_accessor_setter$380(input),
@@ -93926,7 +93952,8 @@ const declaration_member_accessor_setter = (
 			])
 		)
 	});
-};
+}
+
 function declaration_member_constructor<const I>(
 	input: StatedInput<
 		I,
@@ -93942,6 +93969,7 @@ function declaration_member_constructor<const I>(
 function declaration_member_constructor(
 	input: ArmInput<PathInput<PythonMap, 'declaration.member.constructor'>, declaration_member_constructor$Slots>
 ) {
+	currentHandle()?.admitArguments?.('declaration.member.constructor', arguments, 1);
 	refuseOtherPath('declaration.member.constructor', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined)
 		return declaration_member_constructor$335(input);
@@ -93967,6 +93995,7 @@ function declaration_member_method<const I>(
 function declaration_member_method(
 	input: ArmInput<PathInput<PythonMap, 'declaration.member.method'>, declaration_member_method$Slots>
 ) {
+	currentHandle()?.admitArguments?.('declaration.member.method', arguments, 1);
 	refuseOtherPath('declaration.member.method', input);
 	if (
 		(Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined) &&
@@ -94008,9 +94037,10 @@ function declaration_member_method(
 	});
 }
 
-const declaration_member_method_class = (
+function declaration_member_method_class(
 	input: ArmInput<PathInput<PythonMap, 'declaration.member.method.class'>, declaration_member_method_class$Slots>
-): ReturnType<typeof b.decoratedDefinitionClassDeclaration> => {
+): ReturnType<typeof b.decoratedDefinitionClassDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.class', arguments, 1);
 	refuseOtherPath('declaration.member.method.class', input);
 	return b.decoratedDefinitionClassDeclaration({
 		definition: declaration_member_method_class$380(input),
@@ -94054,13 +94084,15 @@ const declaration_member_method_class = (
 			])
 		)
 	});
-};
-const declaration_member_method_class_private_name = (
+}
+
+function declaration_member_method_class_private_name(
 	input: ArmInput<
 		PathInput<PythonMap, 'declaration.member.method.class.private_name'>,
 		declaration_member_method_class_private_name$Slots
 	>
-): ReturnType<typeof b.decoratedDefinitionClassDeclaration> => {
+): ReturnType<typeof b.decoratedDefinitionClassDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.class.private_name', arguments, 1);
 	refuseOtherPath('declaration.member.method.class.private_name', input);
 	return b.decoratedDefinitionClassDeclaration({
 		definition: declaration_member_method_class_private_name$380(input),
@@ -94107,7 +94139,8 @@ const declaration_member_method_class_private_name = (
 			])
 		)
 	});
-};
+}
+
 function declaration_member_method_private_name<const I>(
 	input: StatedInput<
 		I,
@@ -94129,6 +94162,7 @@ function declaration_member_method_private_name(
 		declaration_member_method_private_name$Slots
 	>
 ) {
+	currentHandle()?.admitArguments?.('declaration.member.method.private_name', arguments, 1);
 	refuseOtherPath('declaration.member.method.private_name', input);
 	if (
 		(Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined) &&
@@ -94193,6 +94227,7 @@ function declaration_member_method_special<const I>(
 function declaration_member_method_special(
 	input: ArmInput<PathInput<PythonMap, 'declaration.member.method.special'>, declaration_member_method_special$Slots>
 ) {
+	currentHandle()?.admitArguments?.('declaration.member.method.special', arguments, 1);
 	refuseOtherPath('declaration.member.method.special', input);
 	if (textIsOneOf(input.name, ['__class_getitem__', '__init_subclass__', '__new__']) && input.name !== undefined) {
 		if (
@@ -94274,9 +94309,10 @@ function declaration_member_method_special(
 	});
 }
 
-const declaration_member_method_static = (
+function declaration_member_method_static(
 	input: ArmInput<PathInput<PythonMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>
-): ReturnType<typeof b.decoratedDefinitionClassDeclaration> => {
+): ReturnType<typeof b.decoratedDefinitionClassDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.static', arguments, 1);
 	refuseOtherPath('declaration.member.method.static', input);
 	return b.decoratedDefinitionClassDeclaration({
 		definition: declaration_member_method_static$380(input),
@@ -94320,13 +94356,15 @@ const declaration_member_method_static = (
 			])
 		)
 	});
-};
-const declaration_member_method_static_private_name = (
+}
+
+function declaration_member_method_static_private_name(
 	input: ArmInput<
 		PathInput<PythonMap, 'declaration.member.method.static.private_name'>,
 		declaration_member_method_static_private_name$Slots
 	>
-): ReturnType<typeof b.decoratedDefinitionClassDeclaration> => {
+): ReturnType<typeof b.decoratedDefinitionClassDeclaration> {
+	currentHandle()?.admitArguments?.('declaration.member.method.static.private_name', arguments, 1);
 	refuseOtherPath('declaration.member.method.static.private_name', input);
 	return b.decoratedDefinitionClassDeclaration({
 		definition: declaration_member_method_static_private_name$380(input),
@@ -94373,26 +94411,30 @@ const declaration_member_method_static_private_name = (
 			])
 		)
 	});
-};
-const declaration_parameter = (
+}
+
+function declaration_parameter(
 	input: ArmInput<PathInput<PythonMap, 'declaration.parameter'>, declaration_parameter$Slots>
 ):
 	| ReturnType<typeof b.typedParameter>
 	| ReturnType<typeof b.defaultParameter>
-	| ReturnType<typeof b.typedDefaultParameter> => {
+	| ReturnType<typeof b.typedDefaultParameter> {
+	currentHandle()?.admitArguments?.('declaration.parameter', arguments, 1);
 	refuseOtherPath('declaration.parameter', input);
 	if (input.name !== undefined && input.type !== undefined && input.default === undefined)
 		return declaration_parameter$228(input);
 	if (input.default !== undefined && input.name !== undefined && input.type === undefined)
 		return declaration_parameter$204(input);
 	return declaration_parameter$205(input);
-};
+}
+
 function declaration_type_class<const I>(
 	input: StatedInput<I, ArmInput<PathInput<PythonMap, 'declaration.type.class'>, declaration_type_class$Slots>>
 ): WrappedBuild<I, 'attributes', never, ReturnType<typeof b.classDefinition>, ReturnType<typeof b.decoratedDefinition>>;
 function declaration_type_class(
 	input: ArmInput<PathInput<PythonMap, 'declaration.type.class'>, declaration_type_class$Slots>
 ) {
+	currentHandle()?.admitArguments?.('declaration.type.class', arguments, 1);
 	refuseOtherPath('declaration.type.class', input);
 	if (Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined)
 		return declaration_type_class$180(input);
@@ -94406,680 +94448,882 @@ function declaration_type_class(
 	});
 }
 
-const declaration_type_type_alias = (
+function declaration_type_type_alias(
 	input: ArmInput<PathInput<PythonMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
-): ReturnType<typeof b.typeAliasStatement> => {
+): ReturnType<typeof b.typeAliasStatement> {
+	currentHandle()?.admitArguments?.('declaration.type.type_alias', arguments, 1);
 	refuseOtherPath('declaration.type.type_alias', input);
 	return declaration_type_type_alias$179(input);
-};
-const declaration_type_parameter = (
+}
+
+function declaration_type_parameter(
 	input: ArmInput<PathInput<PythonMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
-): ReturnType<typeof b.typeParamTypeVar> => {
+): ReturnType<typeof b.typeParamTypeVar> {
+	currentHandle()?.admitArguments?.('declaration.type_parameter', arguments, 1);
 	refuseOtherPath('declaration.type_parameter', input);
 	return declaration_type_parameter$331(input);
-};
-const declaration_type_parameter_parameters = (
+}
+
+function declaration_type_parameter_parameters(
 	input: ArmInput<
 		PathInput<PythonMap, 'declaration.type_parameter.parameters'>,
 		declaration_type_parameter_parameters$Slots
 	>
-): ReturnType<typeof b.typeParamParamSpec> => {
+): ReturnType<typeof b.typeParamParamSpec> {
+	currentHandle()?.admitArguments?.('declaration.type_parameter.parameters', arguments, 1);
 	refuseOtherPath('declaration.type_parameter.parameters', input);
 	return declaration_type_parameter_parameters$333(input);
-};
-const declaration_type_parameter_variadic = (
+}
+
+function declaration_type_parameter_variadic(
 	input: ArmInput<
 		PathInput<PythonMap, 'declaration.type_parameter.variadic'>,
 		declaration_type_parameter_variadic$Slots
 	>
-): ReturnType<typeof b.typeParamTypeVarTuple> => {
+): ReturnType<typeof b.typeParamTypeVarTuple> {
+	currentHandle()?.admitArguments?.('declaration.type_parameter.variadic', arguments, 1);
 	refuseOtherPath('declaration.type_parameter.variadic', input);
 	return declaration_type_parameter_variadic$332(input);
-};
-const declaration_variable = (
+}
+
+function declaration_variable(
 	input: ArmInput<PathInput<PythonMap, 'declaration.variable'>, declaration_variable$Slots>
 ):
 	| ReturnType<typeof b.assignmentUntyped>
 	| ReturnType<typeof b.assignmentUninitialized>
-	| ReturnType<typeof b.assignmentTyped> => {
+	| ReturnType<typeof b.assignmentTyped> {
+	currentHandle()?.admitArguments?.('declaration.variable', arguments, 1);
 	refuseOtherPath('declaration.variable', input);
 	if (input.name !== undefined && input.value !== undefined && input.type === undefined)
 		return declaration_variable$302(input);
 	if (input.name !== undefined && input.type !== undefined && input.value === undefined)
 		return declaration_variable$303(input);
 	return declaration_variable$304(input);
-};
-const element_pair = (
+}
+
+function element_pair(
 	input: ArmInput<PathInput<PythonMap, 'element.pair'>, element_pair$Slots>
-): ReturnType<typeof b.pair> => {
+): ReturnType<typeof b.pair> {
+	currentHandle()?.admitArguments?.('element.pair', arguments, 1);
 	refuseOtherPath('element.pair', input);
 	return element_pair$240(input);
-};
-const element_resource = (
+}
+
+function element_resource(
 	input: ArmInput<PathInput<PythonMap, 'element.resource'>, element_resource$Slots>
-): ReturnType<typeof b.withItem> => {
+): ReturnType<typeof b.withItem> {
+	currentHandle()?.admitArguments?.('element.resource', arguments, 1);
 	refuseOtherPath('element.resource', input);
 	return element_resource$170(input);
-};
-const element_spread = (
+}
+
+function element_spread(
 	input: ArmInput<PathInput<PythonMap, 'element.spread'>, element_spread$Slots>
-): ReturnType<typeof b.listSplat> => {
+): ReturnType<typeof b.listSplat> {
+	currentHandle()?.admitArguments?.('element.spread', arguments, 1);
 	refuseOtherPath('element.spread', input);
 	return element_spread$174(input);
-};
-const element_spread_map = (
+}
+
+function element_spread_map(
 	input: ArmInput<PathInput<PythonMap, 'element.spread.map'>, element_spread_map$Slots>
-): ReturnType<typeof b.dictionarySplat> => {
+): ReturnType<typeof b.dictionarySplat> {
+	currentHandle()?.admitArguments?.('element.spread.map', arguments, 1);
 	refuseOtherPath('element.spread.map', input);
 	return element_spread_map$175(input);
-};
-const element_spread_parenthesized = (
+}
+
+function element_spread_parenthesized(
 	input: ArmInput<PathInput<PythonMap, 'element.spread.parenthesized'>, element_spread_parenthesized$Slots>
-): ReturnType<typeof b.parenthesizedListSplat> => {
+): ReturnType<typeof b.parenthesizedListSplat> {
+	currentHandle()?.admitArguments?.('element.spread.parenthesized', arguments, 1);
 	refuseOtherPath('element.spread.parenthesized', input);
 	return element_spread_parenthesized$182(input);
-};
-const expression_assignment = (
+}
+
+function expression_assignment(
 	input: ArmInput<PathInput<PythonMap, 'expression.assignment'>, expression_assignment$Slots>
-): ReturnType<typeof b.namedExpression> => {
+): ReturnType<typeof b.namedExpression> {
+	currentHandle()?.admitArguments?.('expression.assignment', arguments, 1);
 	refuseOtherPath('expression.assignment', input);
 	return expression_assignment$149(input);
-};
-const expression_assignment_compound_add = (
+}
+
+function expression_assignment_compound_add(
 	input: ArmInput<PathInput<PythonMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
-): ReturnType<typeof b.augmentedAssignment> => {
+): ReturnType<typeof b.augmentedAssignment> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.add', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.add', input);
 	return expression_assignment_compound_add$220(input);
-};
-const expression_assignment_compound_bitwise_and = (
+}
+
+function expression_assignment_compound_bitwise_and(
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.assignment.compound.bitwise_and'>,
 		expression_assignment_compound_bitwise_and$Slots
 	>
-): ReturnType<typeof b.augmentedAssignment> => {
+): ReturnType<typeof b.augmentedAssignment> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.bitwise_and', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.bitwise_and', input);
 	return expression_assignment_compound_bitwise_and$220(input);
-};
-const expression_assignment_compound_bitwise_or = (
+}
+
+function expression_assignment_compound_bitwise_or(
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.assignment.compound.bitwise_or'>,
 		expression_assignment_compound_bitwise_or$Slots
 	>
-): ReturnType<typeof b.augmentedAssignment> => {
+): ReturnType<typeof b.augmentedAssignment> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.bitwise_or', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.bitwise_or', input);
 	return expression_assignment_compound_bitwise_or$220(input);
-};
-const expression_assignment_compound_bitwise_xor = (
+}
+
+function expression_assignment_compound_bitwise_xor(
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.assignment.compound.bitwise_xor'>,
 		expression_assignment_compound_bitwise_xor$Slots
 	>
-): ReturnType<typeof b.augmentedAssignment> => {
+): ReturnType<typeof b.augmentedAssignment> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.bitwise_xor', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.bitwise_xor', input);
 	return expression_assignment_compound_bitwise_xor$220(input);
-};
-const expression_assignment_compound_divide = (
+}
+
+function expression_assignment_compound_divide(
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.assignment.compound.divide'>,
 		expression_assignment_compound_divide$Slots
 	>
-): ReturnType<typeof b.augmentedAssignment> => {
+): ReturnType<typeof b.augmentedAssignment> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.divide', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.divide', input);
 	return expression_assignment_compound_divide$220(input);
-};
-const expression_assignment_compound_exponent = (
+}
+
+function expression_assignment_compound_exponent(
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.assignment.compound.exponent'>,
 		expression_assignment_compound_exponent$Slots
 	>
-): ReturnType<typeof b.augmentedAssignment> => {
+): ReturnType<typeof b.augmentedAssignment> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.exponent', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.exponent', input);
 	return expression_assignment_compound_exponent$220(input);
-};
-const expression_assignment_compound_floor_divide = (
+}
+
+function expression_assignment_compound_floor_divide(
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.assignment.compound.floor_divide'>,
 		expression_assignment_compound_floor_divide$Slots
 	>
-): ReturnType<typeof b.augmentedAssignment> => {
+): ReturnType<typeof b.augmentedAssignment> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.floor_divide', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.floor_divide', input);
 	return expression_assignment_compound_floor_divide$220(input);
-};
-const expression_assignment_compound_matrix_multiply = (
+}
+
+function expression_assignment_compound_matrix_multiply(
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.assignment.compound.matrix_multiply'>,
 		expression_assignment_compound_matrix_multiply$Slots
 	>
-): ReturnType<typeof b.augmentedAssignment> => {
+): ReturnType<typeof b.augmentedAssignment> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.matrix_multiply', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.matrix_multiply', input);
 	return expression_assignment_compound_matrix_multiply$220(input);
-};
-const expression_assignment_compound_modulo = (
+}
+
+function expression_assignment_compound_modulo(
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.assignment.compound.modulo'>,
 		expression_assignment_compound_modulo$Slots
 	>
-): ReturnType<typeof b.augmentedAssignment> => {
+): ReturnType<typeof b.augmentedAssignment> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.modulo', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.modulo', input);
 	return expression_assignment_compound_modulo$220(input);
-};
-const expression_assignment_compound_multiply = (
+}
+
+function expression_assignment_compound_multiply(
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.assignment.compound.multiply'>,
 		expression_assignment_compound_multiply$Slots
 	>
-): ReturnType<typeof b.augmentedAssignment> => {
+): ReturnType<typeof b.augmentedAssignment> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.multiply', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.multiply', input);
 	return expression_assignment_compound_multiply$220(input);
-};
-const expression_assignment_compound_shift_left = (
+}
+
+function expression_assignment_compound_shift_left(
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.assignment.compound.shift_left'>,
 		expression_assignment_compound_shift_left$Slots
 	>
-): ReturnType<typeof b.augmentedAssignment> => {
+): ReturnType<typeof b.augmentedAssignment> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.shift_left', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.shift_left', input);
 	return expression_assignment_compound_shift_left$220(input);
-};
-const expression_assignment_compound_shift_right = (
+}
+
+function expression_assignment_compound_shift_right(
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.assignment.compound.shift_right'>,
 		expression_assignment_compound_shift_right$Slots
 	>
-): ReturnType<typeof b.augmentedAssignment> => {
+): ReturnType<typeof b.augmentedAssignment> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.shift_right', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.shift_right', input);
 	return expression_assignment_compound_shift_right$220(input);
-};
-const expression_assignment_compound_subtract = (
+}
+
+function expression_assignment_compound_subtract(
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.assignment.compound.subtract'>,
 		expression_assignment_compound_subtract$Slots
 	>
-): ReturnType<typeof b.augmentedAssignment> => {
+): ReturnType<typeof b.augmentedAssignment> {
+	currentHandle()?.admitArguments?.('expression.assignment.compound.subtract', arguments, 1);
 	refuseOtherPath('expression.assignment.compound.subtract', input);
 	return expression_assignment_compound_subtract$220(input);
-};
-const expression_await = (
+}
+
+function expression_await(
 	input: ArmInput<PathInput<PythonMap, 'expression.await'>, expression_await$Slots>
-): ReturnType<typeof b.await> => {
+): ReturnType<typeof b.await> {
+	currentHandle()?.admitArguments?.('expression.await', arguments, 1);
 	refuseOtherPath('expression.await', input);
 	return expression_await$260(input);
-};
-const expression_binary_arithmetic_add = (
+}
+
+function expression_binary_arithmetic_add(
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
-): ReturnType<typeof b.binaryOperator> => {
+): ReturnType<typeof b.binaryOperator> {
+	currentHandle()?.admitArguments?.('expression.binary.arithmetic.add', arguments, 1);
 	refuseOtherPath('expression.binary.arithmetic.add', input);
 	return expression_binary_arithmetic_add$213(input);
-};
-const expression_binary_arithmetic_divide = (
+}
+
+function expression_binary_arithmetic_divide(
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.arithmetic.divide'>,
 		expression_binary_arithmetic_divide$Slots
 	>
-): ReturnType<typeof b.binaryOperator> => {
+): ReturnType<typeof b.binaryOperator> {
+	currentHandle()?.admitArguments?.('expression.binary.arithmetic.divide', arguments, 1);
 	refuseOtherPath('expression.binary.arithmetic.divide', input);
 	return expression_binary_arithmetic_divide$213(input);
-};
-const expression_binary_arithmetic_exponent = (
+}
+
+function expression_binary_arithmetic_exponent(
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.arithmetic.exponent'>,
 		expression_binary_arithmetic_exponent$Slots
 	>
-): ReturnType<typeof b.binaryOperator> => {
+): ReturnType<typeof b.binaryOperator> {
+	currentHandle()?.admitArguments?.('expression.binary.arithmetic.exponent', arguments, 1);
 	refuseOtherPath('expression.binary.arithmetic.exponent', input);
 	return expression_binary_arithmetic_exponent$213(input);
-};
-const expression_binary_arithmetic_floor_divide = (
+}
+
+function expression_binary_arithmetic_floor_divide(
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.arithmetic.floor_divide'>,
 		expression_binary_arithmetic_floor_divide$Slots
 	>
-): ReturnType<typeof b.binaryOperator> => {
+): ReturnType<typeof b.binaryOperator> {
+	currentHandle()?.admitArguments?.('expression.binary.arithmetic.floor_divide', arguments, 1);
 	refuseOtherPath('expression.binary.arithmetic.floor_divide', input);
 	return expression_binary_arithmetic_floor_divide$213(input);
-};
-const expression_binary_arithmetic_modulo = (
+}
+
+function expression_binary_arithmetic_modulo(
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.arithmetic.modulo'>,
 		expression_binary_arithmetic_modulo$Slots
 	>
-): ReturnType<typeof b.binaryOperator> => {
+): ReturnType<typeof b.binaryOperator> {
+	currentHandle()?.admitArguments?.('expression.binary.arithmetic.modulo', arguments, 1);
 	refuseOtherPath('expression.binary.arithmetic.modulo', input);
 	return expression_binary_arithmetic_modulo$213(input);
-};
-const expression_binary_arithmetic_multiply = (
+}
+
+function expression_binary_arithmetic_multiply(
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.arithmetic.multiply'>,
 		expression_binary_arithmetic_multiply$Slots
 	>
-): ReturnType<typeof b.binaryOperator> => {
+): ReturnType<typeof b.binaryOperator> {
+	currentHandle()?.admitArguments?.('expression.binary.arithmetic.multiply', arguments, 1);
 	refuseOtherPath('expression.binary.arithmetic.multiply', input);
 	return expression_binary_arithmetic_multiply$213(input);
-};
-const expression_binary_arithmetic_subtract = (
+}
+
+function expression_binary_arithmetic_subtract(
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.arithmetic.subtract'>,
 		expression_binary_arithmetic_subtract$Slots
 	>
-): ReturnType<typeof b.binaryOperator> => {
+): ReturnType<typeof b.binaryOperator> {
+	currentHandle()?.admitArguments?.('expression.binary.arithmetic.subtract', arguments, 1);
 	refuseOtherPath('expression.binary.arithmetic.subtract', input);
 	return expression_binary_arithmetic_subtract$213(input);
-};
-const expression_binary_bitwise_and = (
+}
+
+function expression_binary_bitwise_and(
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
-): ReturnType<typeof b.binaryOperator> => {
+): ReturnType<typeof b.binaryOperator> {
+	currentHandle()?.admitArguments?.('expression.binary.bitwise.and', arguments, 1);
 	refuseOtherPath('expression.binary.bitwise.and', input);
 	return expression_binary_bitwise_and$213(input);
-};
-const expression_binary_bitwise_or = (
+}
+
+function expression_binary_bitwise_or(
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
-): ReturnType<typeof b.binaryOperator> => {
+): ReturnType<typeof b.binaryOperator> {
+	currentHandle()?.admitArguments?.('expression.binary.bitwise.or', arguments, 1);
 	refuseOtherPath('expression.binary.bitwise.or', input);
 	return expression_binary_bitwise_or$213(input);
-};
-const expression_binary_bitwise_xor = (
+}
+
+function expression_binary_bitwise_xor(
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
-): ReturnType<typeof b.binaryOperator> => {
+): ReturnType<typeof b.binaryOperator> {
+	currentHandle()?.admitArguments?.('expression.binary.bitwise.xor', arguments, 1);
 	refuseOtherPath('expression.binary.bitwise.xor', input);
 	return expression_binary_bitwise_xor$213(input);
-};
-const expression_binary_comparison_chain = (
+}
+
+function expression_binary_comparison_chain(
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.comparison.chain'>, expression_binary_comparison_chain$Slots>
-): ReturnType<typeof b.comparisonOperator> => {
+): ReturnType<typeof b.comparisonOperator> {
+	currentHandle()?.admitArguments?.('expression.binary.comparison.chain', arguments, 1);
 	refuseOtherPath('expression.binary.comparison.chain', input);
 	return expression_binary_comparison_chain$217(input);
-};
-const expression_binary_comparison_equal = (
+}
+
+function expression_binary_comparison_equal(
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
-): ReturnType<typeof b.comparisonOperator> => {
+): ReturnType<typeof b.comparisonOperator> {
+	currentHandle()?.admitArguments?.('expression.binary.comparison.equal', arguments, 1);
 	refuseOtherPath('expression.binary.comparison.equal', input);
 	return expression_binary_comparison_equal$217(input);
-};
-const expression_binary_comparison_greater = (
+}
+
+function expression_binary_comparison_greater(
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.comparison.greater'>,
 		expression_binary_comparison_greater$Slots
 	>
-): ReturnType<typeof b.comparisonOperator> => {
+): ReturnType<typeof b.comparisonOperator> {
+	currentHandle()?.admitArguments?.('expression.binary.comparison.greater', arguments, 1);
 	refuseOtherPath('expression.binary.comparison.greater', input);
 	return expression_binary_comparison_greater$217(input);
-};
-const expression_binary_comparison_greater_equal = (
+}
+
+function expression_binary_comparison_greater_equal(
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.comparison.greater_equal'>,
 		expression_binary_comparison_greater_equal$Slots
 	>
-): ReturnType<typeof b.comparisonOperator> => {
+): ReturnType<typeof b.comparisonOperator> {
+	currentHandle()?.admitArguments?.('expression.binary.comparison.greater_equal', arguments, 1);
 	refuseOtherPath('expression.binary.comparison.greater_equal', input);
 	return expression_binary_comparison_greater_equal$217(input);
-};
-const expression_binary_comparison_less = (
+}
+
+function expression_binary_comparison_less(
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
-): ReturnType<typeof b.comparisonOperator> => {
+): ReturnType<typeof b.comparisonOperator> {
+	currentHandle()?.admitArguments?.('expression.binary.comparison.less', arguments, 1);
 	refuseOtherPath('expression.binary.comparison.less', input);
 	return expression_binary_comparison_less$217(input);
-};
-const expression_binary_comparison_less_equal = (
+}
+
+function expression_binary_comparison_less_equal(
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.comparison.less_equal'>,
 		expression_binary_comparison_less_equal$Slots
 	>
-): ReturnType<typeof b.comparisonOperator> => {
+): ReturnType<typeof b.comparisonOperator> {
+	currentHandle()?.admitArguments?.('expression.binary.comparison.less_equal', arguments, 1);
 	refuseOtherPath('expression.binary.comparison.less_equal', input);
 	return expression_binary_comparison_less_equal$217(input);
-};
-const expression_binary_comparison_not_equal = (
+}
+
+function expression_binary_comparison_not_equal(
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.comparison.not_equal'>,
 		expression_binary_comparison_not_equal$Slots
 	>
-): ReturnType<typeof b.comparisonOperator> => {
+): ReturnType<typeof b.comparisonOperator> {
+	currentHandle()?.admitArguments?.('expression.binary.comparison.not_equal', arguments, 1);
 	refuseOtherPath('expression.binary.comparison.not_equal', input);
 	return expression_binary_comparison_not_equal$217(input);
-};
-const expression_binary_comparison_not_equal_legacy = (
+}
+
+function expression_binary_comparison_not_equal_legacy(
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.comparison.not_equal.legacy'>,
 		expression_binary_comparison_not_equal_legacy$Slots
 	>
-): ReturnType<typeof b.comparisonOperator> => {
+): ReturnType<typeof b.comparisonOperator> {
+	currentHandle()?.admitArguments?.('expression.binary.comparison.not_equal.legacy', arguments, 1);
 	refuseOtherPath('expression.binary.comparison.not_equal.legacy', input);
 	return expression_binary_comparison_not_equal_legacy$217(input);
-};
-const expression_binary_identity_is = (
+}
+
+function expression_binary_identity_is(
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.identity.is'>, expression_binary_identity_is$Slots>
-): ReturnType<typeof b.comparisonOperator> => {
+): ReturnType<typeof b.comparisonOperator> {
+	currentHandle()?.admitArguments?.('expression.binary.identity.is', arguments, 1);
 	refuseOtherPath('expression.binary.identity.is', input);
 	return expression_binary_identity_is$217(input);
-};
-const expression_binary_identity_is_not = (
+}
+
+function expression_binary_identity_is_not(
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.identity.is_not'>, expression_binary_identity_is_not$Slots>
-): ReturnType<typeof b.comparisonOperator> => {
+): ReturnType<typeof b.comparisonOperator> {
+	currentHandle()?.admitArguments?.('expression.binary.identity.is_not', arguments, 1);
 	refuseOtherPath('expression.binary.identity.is_not', input);
 	return expression_binary_identity_is_not$217(input);
-};
-const expression_binary_logical_and = (
+}
+
+function expression_binary_logical_and(
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
-): ReturnType<typeof b.booleanOperator> => {
+): ReturnType<typeof b.booleanOperator> {
+	currentHandle()?.admitArguments?.('expression.binary.logical.and', arguments, 1);
 	refuseOtherPath('expression.binary.logical.and', input);
 	return expression_binary_logical_and$212(input);
-};
-const expression_binary_logical_or = (
+}
+
+function expression_binary_logical_or(
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
-): ReturnType<typeof b.booleanOperator> => {
+): ReturnType<typeof b.booleanOperator> {
+	currentHandle()?.admitArguments?.('expression.binary.logical.or', arguments, 1);
 	refuseOtherPath('expression.binary.logical.or', input);
 	return expression_binary_logical_or$212(input);
-};
-const expression_binary_matrix_multiply = (
+}
+
+function expression_binary_matrix_multiply(
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.matrix_multiply'>, expression_binary_matrix_multiply$Slots>
-): ReturnType<typeof b.binaryOperator> => {
+): ReturnType<typeof b.binaryOperator> {
+	currentHandle()?.admitArguments?.('expression.binary.matrix_multiply', arguments, 1);
 	refuseOtherPath('expression.binary.matrix_multiply', input);
 	return expression_binary_matrix_multiply$213(input);
-};
-const expression_binary_membership_in = (
+}
+
+function expression_binary_membership_in(
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.membership.in'>, expression_binary_membership_in$Slots>
-): ReturnType<typeof b.comparisonOperator> => {
+): ReturnType<typeof b.comparisonOperator> {
+	currentHandle()?.admitArguments?.('expression.binary.membership.in', arguments, 1);
 	refuseOtherPath('expression.binary.membership.in', input);
 	return expression_binary_membership_in$217(input);
-};
-const expression_binary_membership_not_in = (
+}
+
+function expression_binary_membership_not_in(
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.membership.not_in'>,
 		expression_binary_membership_not_in$Slots
 	>
-): ReturnType<typeof b.comparisonOperator> => {
+): ReturnType<typeof b.comparisonOperator> {
+	currentHandle()?.admitArguments?.('expression.binary.membership.not_in', arguments, 1);
 	refuseOtherPath('expression.binary.membership.not_in', input);
 	return expression_binary_membership_not_in$217(input);
-};
-const expression_binary_shift_left = (
+}
+
+function expression_binary_shift_left(
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
-): ReturnType<typeof b.binaryOperator> => {
+): ReturnType<typeof b.binaryOperator> {
+	currentHandle()?.admitArguments?.('expression.binary.shift.left', arguments, 1);
 	refuseOtherPath('expression.binary.shift.left', input);
 	return expression_binary_shift_left$213(input);
-};
-const expression_binary_shift_right = (
+}
+
+function expression_binary_shift_right(
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
-): ReturnType<typeof b.binaryOperator> => {
+): ReturnType<typeof b.binaryOperator> {
+	currentHandle()?.admitArguments?.('expression.binary.shift.right', arguments, 1);
 	refuseOtherPath('expression.binary.shift.right', input);
 	return expression_binary_shift_right$213(input);
-};
-const expression_call = (
+}
+
+function expression_call(
 	input: ArmInput<PathInput<PythonMap, 'expression.call'>, expression_call$Slots>
-): ReturnType<typeof b.call> => {
+): ReturnType<typeof b.call> {
+	currentHandle()?.admitArguments?.('expression.call', arguments, 1);
 	refuseOtherPath('expression.call', input);
 	return expression_call$227(input);
-};
-const expression_call_member = (
+}
+
+function expression_call_member(
 	input: ArmInput<PathInput<PythonMap, 'expression.call.member'>, expression_call_member$Slots>
-): ReturnType<typeof b.call> => {
+): ReturnType<typeof b.call> {
+	currentHandle()?.admitArguments?.('expression.call.member', arguments, 1);
 	refuseOtherPath('expression.call.member', input);
 	return expression_call_member$227(input);
-};
-const expression_collection_list = (
+}
+
+function expression_collection_list(
 	input: ArmInput<PathInput<PythonMap, 'expression.collection.list'>, expression_collection_list$Slots>
-): ReturnType<typeof b.list> => {
+): ReturnType<typeof b.list> {
+	currentHandle()?.admitArguments?.('expression.collection.list', arguments, 1);
 	refuseOtherPath('expression.collection.list', input);
 	return expression_collection_list$236(input);
-};
-const expression_collection_map = (
+}
+
+function expression_collection_map(
 	input: ArmInput<PathInput<PythonMap, 'expression.collection.map'>, expression_collection_map$Slots>
-): ReturnType<typeof b.dictionary> => {
+): ReturnType<typeof b.dictionary> {
+	currentHandle()?.admitArguments?.('expression.collection.map', arguments, 1);
 	refuseOtherPath('expression.collection.map', input);
 	return expression_collection_map$239(input);
-};
-const expression_collection_set = (
+}
+
+function expression_collection_set(
 	input: ArmInput<PathInput<PythonMap, 'expression.collection.set'>, expression_collection_set$Slots>
-): ReturnType<typeof b.set> => {
+): ReturnType<typeof b.set> {
+	currentHandle()?.admitArguments?.('expression.collection.set', arguments, 1);
 	refuseOtherPath('expression.collection.set', input);
 	return expression_collection_set$237(input);
-};
-const expression_collection_tuple = (
+}
+
+function expression_collection_tuple(
 	input: ArmInput<PathInput<PythonMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
-): ReturnType<typeof b.tuple> => {
+): ReturnType<typeof b.tuple> {
+	currentHandle()?.admitArguments?.('expression.collection.tuple', arguments, 1);
 	refuseOtherPath('expression.collection.tuple', input);
 	return expression_collection_tuple$238(input);
-};
-const expression_collection_tuple_bare = (
+}
+
+function expression_collection_tuple_bare(
 	input: ArmInput<PathInput<PythonMap, 'expression.collection.tuple.bare'>, expression_collection_tuple_bare$Slots>
-): ReturnType<typeof b.expressionList> => {
+): ReturnType<typeof b.expressionList> {
+	currentHandle()?.admitArguments?.('expression.collection.tuple.bare', arguments, 1);
 	refuseOtherPath('expression.collection.tuple.bare', input);
 	return expression_collection_tuple_bare$187(input);
-};
-const expression_comprehension_generator = (
+}
+
+function expression_comprehension_generator(
 	input: ArmInput<PathInput<PythonMap, 'expression.comprehension.generator'>, expression_comprehension_generator$Slots>
-): ReturnType<typeof b.generatorExpression> => {
+): ReturnType<typeof b.generatorExpression> {
+	currentHandle()?.admitArguments?.('expression.comprehension.generator', arguments, 1);
 	refuseOtherPath('expression.comprehension.generator', input);
 	return expression_comprehension_generator$244(input);
-};
-const expression_comprehension_list = (
+}
+
+function expression_comprehension_list(
 	input: ArmInput<PathInput<PythonMap, 'expression.comprehension.list'>, expression_comprehension_list$Slots>
-): ReturnType<typeof b.listComprehension> => {
+): ReturnType<typeof b.listComprehension> {
+	currentHandle()?.admitArguments?.('expression.comprehension.list', arguments, 1);
 	refuseOtherPath('expression.comprehension.list', input);
 	return expression_comprehension_list$241(input);
-};
-const expression_comprehension_map = (
+}
+
+function expression_comprehension_map(
 	input: ArmInput<PathInput<PythonMap, 'expression.comprehension.map'>, expression_comprehension_map$Slots>
-): ReturnType<typeof b.dictionaryComprehension> => {
+): ReturnType<typeof b.dictionaryComprehension> {
+	currentHandle()?.admitArguments?.('expression.comprehension.map', arguments, 1);
 	refuseOtherPath('expression.comprehension.map', input);
 	return expression_comprehension_map$242(input);
-};
-const expression_comprehension_set = (
+}
+
+function expression_comprehension_set(
 	input: ArmInput<PathInput<PythonMap, 'expression.comprehension.set'>, expression_comprehension_set$Slots>
-): ReturnType<typeof b.setComprehension> => {
+): ReturnType<typeof b.setComprehension> {
+	currentHandle()?.admitArguments?.('expression.comprehension.set', arguments, 1);
 	refuseOtherPath('expression.comprehension.set', input);
 	return expression_comprehension_set$243(input);
-};
-const expression_conditional = (
+}
+
+function expression_conditional(
 	input: ArmInput<PathInput<PythonMap, 'expression.conditional'>, expression_conditional$Slots>
-): ReturnType<typeof b.conditionalExpression> => {
+): ReturnType<typeof b.conditionalExpression> {
+	currentHandle()?.admitArguments?.('expression.conditional', arguments, 1);
 	refuseOtherPath('expression.conditional', input);
 	return expression_conditional$249(input);
-};
-const expression_interpolation_conversion = (
+}
+
+function expression_interpolation_conversion(
 	input: PathInput<PythonMap, 'expression.interpolation.conversion'>
-): ReturnType<typeof b.typeConversion> => {
+): ReturnType<typeof b.typeConversion> {
+	currentHandle()?.admitArguments?.('expression.interpolation.conversion', arguments, 1);
 	refuseOtherPath('expression.interpolation.conversion', input, true);
 	return expression_interpolation_conversion$66(input);
-};
-const expression_interpolation_format = (
+}
+
+function expression_interpolation_format(
 	input: ArmInput<PathInput<PythonMap, 'expression.interpolation.format'>, expression_interpolation_format$Slots>
-): ReturnType<typeof b.formatSpecifier> => {
+): ReturnType<typeof b.formatSpecifier> {
+	currentHandle()?.admitArguments?.('expression.interpolation.format', arguments, 1);
 	refuseOtherPath('expression.interpolation.format', input);
 	return expression_interpolation_format$257(input);
-};
-const expression_lambda = (
+}
+
+function expression_lambda(
 	input: ArmInput<PathInput<PythonMap, 'expression.lambda'>, expression_lambda$Slots>
-): ReturnType<typeof b.lambda> => {
+): ReturnType<typeof b.lambda> {
+	currentHandle()?.admitArguments?.('expression.lambda', arguments, 1);
 	refuseOtherPath('expression.lambda', input);
 	return expression_lambda$218(input);
-};
-const expression_member = (
+}
+
+function expression_member(
 	input: ArmInput<PathInput<PythonMap, 'expression.member'>, expression_member$Slots>
-): ReturnType<typeof b.attribute> => {
+): ReturnType<typeof b.attribute> {
+	currentHandle()?.admitArguments?.('expression.member', arguments, 1);
 	refuseOtherPath('expression.member', input);
 	return expression_member$224(input);
-};
-const expression_parenthesized = (
+}
+
+function expression_parenthesized(
 	input: ArmInput<PathInput<PythonMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
-): ReturnType<typeof b.parenthesizedExpression> => {
+): ReturnType<typeof b.parenthesizedExpression> {
+	currentHandle()?.admitArguments?.('expression.parenthesized', arguments, 1);
 	refuseOtherPath('expression.parenthesized', input);
 	return expression_parenthesized$245(input);
-};
-const expression_slice = (
+}
+
+function expression_slice(
 	input: ArmInput<PathInput<PythonMap, 'expression.slice'>, expression_slice$Slots>
-): ReturnType<typeof b.slice> => {
+): ReturnType<typeof b.slice> {
+	currentHandle()?.admitArguments?.('expression.slice', arguments, 1);
 	refuseOtherPath('expression.slice', input);
 	return expression_slice$226(input);
-};
-const expression_subscript = (
+}
+
+function expression_subscript(
 	input: ArmInput<PathInput<PythonMap, 'expression.subscript'>, expression_subscript$Slots>
-): ReturnType<typeof b.subscript> => {
+): ReturnType<typeof b.subscript> {
+	currentHandle()?.admitArguments?.('expression.subscript', arguments, 1);
 	refuseOtherPath('expression.subscript', input);
 	return expression_subscript$225(input);
-};
-const expression_unary_bitwise_not = (
+}
+
+function expression_unary_bitwise_not(
 	input: ArmInput<PathInput<PythonMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
-): ReturnType<typeof b.unaryOperator> => {
+): ReturnType<typeof b.unaryOperator> {
+	currentHandle()?.admitArguments?.('expression.unary.bitwise_not', arguments, 1);
 	refuseOtherPath('expression.unary.bitwise_not', input);
 	return expression_unary_bitwise_not$214(input);
-};
-const expression_unary_negation = (
+}
+
+function expression_unary_negation(
 	input: ArmInput<PathInput<PythonMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
-): ReturnType<typeof b.unaryOperator> => {
+): ReturnType<typeof b.unaryOperator> {
+	currentHandle()?.admitArguments?.('expression.unary.negation', arguments, 1);
 	refuseOtherPath('expression.unary.negation', input);
 	return expression_unary_negation$214(input);
-};
-const expression_unary_not = (
+}
+
+function expression_unary_not(
 	input: ArmInput<PathInput<PythonMap, 'expression.unary.not'>, expression_unary_not$Slots>
-): ReturnType<typeof b.notOperator> => {
+): ReturnType<typeof b.notOperator> {
+	currentHandle()?.admitArguments?.('expression.unary.not', arguments, 1);
 	refuseOtherPath('expression.unary.not', input);
 	return expression_unary_not$211(input);
-};
-const expression_unary_plus = (
+}
+
+function expression_unary_plus(
 	input: ArmInput<PathInput<PythonMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
-): ReturnType<typeof b.unaryOperator> => {
+): ReturnType<typeof b.unaryOperator> {
+	currentHandle()?.admitArguments?.('expression.unary.plus', arguments, 1);
 	refuseOtherPath('expression.unary.plus', input);
 	return expression_unary_plus$214(input);
-};
-const expression_yield = (
+}
+
+function expression_yield(
 	input: ArmInput<PathInput<PythonMap, 'expression.yield'>, expression_yield$Slots>
-): ReturnType<typeof b.yield> => {
+): ReturnType<typeof b.yield> {
+	currentHandle()?.admitArguments?.('expression.yield', arguments, 1);
 	refuseOtherPath('expression.yield', input);
 	return expression_yield$223(input);
-};
-const expression_yield_delegate = (
+}
+
+function expression_yield_delegate(
 	input: ArmInput<PathInput<PythonMap, 'expression.yield.delegate'>, expression_yield_delegate$Slots>
-): ReturnType<typeof b.yield> => {
+): ReturnType<typeof b.yield> {
+	currentHandle()?.admitArguments?.('expression.yield.delegate', arguments, 1);
 	refuseOtherPath('expression.yield.delegate', input);
 	return expression_yield_delegate$223(input);
-};
-const file = (input: ArmInput<PathInput<PythonMap, 'file'>, file$Slots>): ReturnType<typeof b.module> => {
+}
+
+function file(input: ArmInput<PathInput<PythonMap, 'file'>, file$Slots>): ReturnType<typeof b.module> {
+	currentHandle()?.admitArguments?.('file', arguments, 1);
 	refuseOtherPath('file', input);
 	return file$134(input);
-};
-const identifier = (input: PathInput<PythonMap, 'identifier'>): ReturnType<typeof b.identifier> => {
+}
+
+function identifier(input: PathInput<PythonMap, 'identifier'>): ReturnType<typeof b.identifier> {
+	currentHandle()?.admitArguments?.('identifier', arguments, 1);
 	refuseOtherPath('identifier', input, true);
 	return identifier$1(input);
-};
-const literal_boolean_false = (input: PathInput<PythonMap, 'literal.boolean.false'>) => {
+}
+
+function literal_boolean_false(input: PathInput<PythonMap, 'literal.boolean.false'>) {
+	currentHandle()?.admitArguments?.('literal.boolean.false', arguments, 1);
 	refuseOtherPath('literal.boolean.false', input);
 	return literal_boolean_false$70(input);
-};
-const literal_boolean_true = (input: PathInput<PythonMap, 'literal.boolean.true'>) => {
+}
+
+function literal_boolean_true(input: PathInput<PythonMap, 'literal.boolean.true'>) {
+	currentHandle()?.admitArguments?.('literal.boolean.true', arguments, 1);
 	refuseOtherPath('literal.boolean.true', input);
 	return literal_boolean_true$69(input);
-};
-const literal_ellipsis = (input: PathInput<PythonMap, 'literal.ellipsis'>) => {
+}
+
+function literal_ellipsis(input: PathInput<PythonMap, 'literal.ellipsis'>) {
+	currentHandle()?.admitArguments?.('literal.ellipsis', arguments, 1);
 	refuseOtherPath('literal.ellipsis', input);
 	return literal_ellipsis$63(input);
-};
-const literal_null = (input: PathInput<PythonMap, 'literal.null'>) => {
+}
+
+function literal_null(input: PathInput<PythonMap, 'literal.null'>) {
+	currentHandle()?.admitArguments?.('literal.null', arguments, 1);
 	refuseOtherPath('literal.null', input);
 	return literal_null$71(input);
-};
-const literal_number_float = (input: PathInput<PythonMap, 'literal.number.float'>): ReturnType<typeof b.floatPoint> => {
+}
+
+function literal_number_float(input: PathInput<PythonMap, 'literal.number.float'>): ReturnType<typeof b.floatPoint> {
+	currentHandle()?.admitArguments?.('literal.number.float', arguments, 1);
 	refuseOtherPath('literal.number.float', input);
 	return literal_number_float$102(input);
-};
-const literal_number_float_leading_point = (
+}
+
+function literal_number_float_leading_point(
 	input: PathInput<PythonMap, 'literal.number.float.leading_point'>
-): ReturnType<typeof b.floatLeadingPoint> => {
+): ReturnType<typeof b.floatLeadingPoint> {
+	currentHandle()?.admitArguments?.('literal.number.float.leading_point', arguments, 1);
 	refuseOtherPath('literal.number.float.leading_point', input);
 	return literal_number_float_leading_point$103(input);
-};
-const literal_number_float_scientific = (
+}
+
+function literal_number_float_scientific(
 	input: PathInput<PythonMap, 'literal.number.float.scientific'>
-): ReturnType<typeof b.floatScientific> => {
+): ReturnType<typeof b.floatScientific> {
+	currentHandle()?.admitArguments?.('literal.number.float.scientific', arguments, 1);
 	refuseOtherPath('literal.number.float.scientific', input);
 	return literal_number_float_scientific$104(input);
-};
-const literal_number_integer = (
+}
+
+function literal_number_integer(
 	input: PathInput<PythonMap, 'literal.number.integer'>
-): ReturnType<typeof b.integerDecimal.plain> => {
+): ReturnType<typeof b.integerDecimal.plain> {
+	currentHandle()?.admitArguments?.('literal.number.integer', arguments, 1);
 	refuseOtherPath('literal.number.integer', input, true);
 	return literal_number_integer$101(input);
-};
-const literal_number_integer_big = (
+}
+
+function literal_number_integer_big(
 	input: PathInput<PythonMap, 'literal.number.integer.big'>
-): ReturnType<typeof b.integerDecimalLong> => {
+): ReturnType<typeof b.integerDecimalLong> {
+	currentHandle()?.admitArguments?.('literal.number.integer.big', arguments, 1);
 	refuseOtherPath('literal.number.integer.big', input);
 	return literal_number_integer_big$99(input);
-};
-const literal_number_integer_big_binary = (
+}
+
+function literal_number_integer_big_binary(
 	input: PathInput<PythonMap, 'literal.number.integer.big.binary'>
-): ReturnType<typeof b.integerBinaryLong> => {
+): ReturnType<typeof b.integerBinaryLong> {
+	currentHandle()?.admitArguments?.('literal.number.integer.big.binary', arguments, 1);
 	refuseOtherPath('literal.number.integer.big.binary', input);
 	return literal_number_integer_big_binary$95(input);
-};
-const literal_number_integer_big_hex = (
+}
+
+function literal_number_integer_big_hex(
 	input: PathInput<PythonMap, 'literal.number.integer.big.hex'>
-): ReturnType<typeof b.integerHexLong> => {
+): ReturnType<typeof b.integerHexLong> {
+	currentHandle()?.admitArguments?.('literal.number.integer.big.hex', arguments, 1);
 	refuseOtherPath('literal.number.integer.big.hex', input);
 	return literal_number_integer_big_hex$91(input);
-};
-const literal_number_integer_big_octal = (
+}
+
+function literal_number_integer_big_octal(
 	input: PathInput<PythonMap, 'literal.number.integer.big.octal'>
-): ReturnType<typeof b.integerOctalLong> | ReturnType<typeof b.integerLegacyOctalLong> => {
+): ReturnType<typeof b.integerOctalLong> | ReturnType<typeof b.integerLegacyOctalLong> {
+	currentHandle()?.admitArguments?.('literal.number.integer.big.octal', arguments, 1);
 	refuseOtherPath('literal.number.integer.big.octal', input);
 	return literal_number_integer_big_octal$93(input);
-};
-const literal_number_integer_binary = (
+}
+
+function literal_number_integer_binary(
 	input: PathInput<PythonMap, 'literal.number.integer.binary'>
-): ReturnType<typeof b.integerBinaryPlain> => {
+): ReturnType<typeof b.integerBinaryPlain> {
+	currentHandle()?.admitArguments?.('literal.number.integer.binary', arguments, 1);
 	refuseOtherPath('literal.number.integer.binary', input);
 	return literal_number_integer_binary$96(input);
-};
-const literal_number_integer_hex = (
+}
+
+function literal_number_integer_hex(
 	input: PathInput<PythonMap, 'literal.number.integer.hex'>
-): ReturnType<typeof b.integerHexPlain> => {
+): ReturnType<typeof b.integerHexPlain> {
+	currentHandle()?.admitArguments?.('literal.number.integer.hex', arguments, 1);
 	refuseOtherPath('literal.number.integer.hex', input);
 	return literal_number_integer_hex$92(input);
-};
-const literal_number_integer_imaginary = (
+}
+
+function literal_number_integer_imaginary(
 	input: PathInput<PythonMap, 'literal.number.integer.imaginary'>
-): ReturnType<typeof b.integerDecimalImaginary> => {
+): ReturnType<typeof b.integerDecimalImaginary> {
+	currentHandle()?.admitArguments?.('literal.number.integer.imaginary', arguments, 1);
 	refuseOtherPath('literal.number.integer.imaginary', input);
 	return literal_number_integer_imaginary$100(input);
-};
-const literal_number_integer_octal = (
+}
+
+function literal_number_integer_octal(
 	input: PathInput<PythonMap, 'literal.number.integer.octal'>
-): ReturnType<typeof b.integerOctalPlain> | ReturnType<typeof b.integerLegacyOctalPlain> => {
+): ReturnType<typeof b.integerOctalPlain> | ReturnType<typeof b.integerLegacyOctalPlain> {
+	currentHandle()?.admitArguments?.('literal.number.integer.octal', arguments, 1);
 	refuseOtherPath('literal.number.integer.octal', input);
 	return literal_number_integer_octal$94(input);
-};
-const literal_string = (input: PathInput<PythonMap, 'literal.string'>): ReturnType<typeof b.string> => {
+}
+
+function literal_string(input: PathInput<PythonMap, 'literal.string'>): ReturnType<typeof b.string> {
+	currentHandle()?.admitArguments?.('literal.string', arguments, 1);
 	refuseOtherPath('literal.string', input);
 	return literal_string$251(input);
-};
-const literal_string_bytes = (input: PathInput<PythonMap, 'literal.string.bytes'>): ReturnType<typeof b.string> => {
+}
+
+function literal_string_bytes(input: PathInput<PythonMap, 'literal.string.bytes'>): ReturnType<typeof b.string> {
+	currentHandle()?.admitArguments?.('literal.string.bytes', arguments, 1);
 	refuseOtherPath('literal.string.bytes', input);
 	return literal_string_bytes$251(input);
-};
-const literal_string_bytes_multiline = (
+}
+
+function literal_string_bytes_multiline(
 	input: PathInput<PythonMap, 'literal.string.bytes.multiline'>
-): ReturnType<typeof b.string> => {
+): ReturnType<typeof b.string> {
+	currentHandle()?.admitArguments?.('literal.string.bytes.multiline', arguments, 1);
 	refuseOtherPath('literal.string.bytes.multiline', input);
 	return literal_string_bytes_multiline$251(input);
-};
-const literal_string_bytes_raw = (
+}
+
+function literal_string_bytes_raw(
 	input: PathInput<PythonMap, 'literal.string.bytes.raw'>
-): ReturnType<typeof b.string> => {
+): ReturnType<typeof b.string> {
+	currentHandle()?.admitArguments?.('literal.string.bytes.raw', arguments, 1);
 	refuseOtherPath('literal.string.bytes.raw', input);
 	return literal_string_bytes_raw$251(input);
-};
-const literal_string_bytes_raw_multiline = (
+}
+
+function literal_string_bytes_raw_multiline(
 	input: PathInput<PythonMap, 'literal.string.bytes.raw.multiline'>
-): ReturnType<typeof b.string> => {
+): ReturnType<typeof b.string> {
+	currentHandle()?.admitArguments?.('literal.string.bytes.raw.multiline', arguments, 1);
 	refuseOtherPath('literal.string.bytes.raw.multiline', input);
 	return literal_string_bytes_raw_multiline$251(input);
-};
-const literal_string_concatenated = (
+}
+
+function literal_string_concatenated(
 	input: ArmInput<PathInput<PythonMap, 'literal.string.concatenated'>, literal_string_concatenated$Slots>
-): ReturnType<typeof b.concatenatedString> => {
+): ReturnType<typeof b.concatenatedString> {
+	currentHandle()?.admitArguments?.('literal.string.concatenated', arguments, 1);
 	refuseOtherPath('literal.string.concatenated', input);
 	return literal_string_concatenated$250(input);
-};
-const literal_string_escape = (
+}
+
+function literal_string_escape(
 	input: PathInput<PythonMap, 'literal.string.escape'>
 ):
 	| ReturnType<typeof b.escapeSequenceSimple>
@@ -95089,7 +95333,8 @@ const literal_string_escape = (
 	| ReturnType<typeof b.escapeSequenceOctal>
 	| ReturnType<typeof b.escapeSequenceUnicodeFixed>
 	| ReturnType<typeof b.escapeSequenceUnicodeWide>
-	| ReturnType<typeof b.escapeInterpolation> => {
+	| ReturnType<typeof b.escapeInterpolation> {
+	currentHandle()?.admitArguments?.('literal.string.escape', arguments, 1);
 	refuseOtherPath('literal.string.escape', input, true);
 	if (
 		(typeof (typeof input === 'string' ? input : input.$value) !== 'string' ||
@@ -95134,162 +95379,206 @@ const literal_string_escape = (
 	)
 		return literal_string_escape$106(input);
 	return literal_string_escape$127(input);
-};
-const literal_string_interpolated = (
+}
+
+function literal_string_interpolated(
 	input: ArmInput<PathInput<PythonMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
-): ReturnType<typeof b.string> => {
+): ReturnType<typeof b.string> {
+	currentHandle()?.admitArguments?.('literal.string.interpolated', arguments, 1);
 	refuseOtherPath('literal.string.interpolated', input);
 	return literal_string_interpolated$251(input);
-};
-const literal_string_interpolated_deferred = (
+}
+
+function literal_string_interpolated_deferred(
 	input: ArmInput<
 		PathInput<PythonMap, 'literal.string.interpolated.deferred'>,
 		literal_string_interpolated_deferred$Slots
 	>
-): ReturnType<typeof b.string> => {
+): ReturnType<typeof b.string> {
+	currentHandle()?.admitArguments?.('literal.string.interpolated.deferred', arguments, 1);
 	refuseOtherPath('literal.string.interpolated.deferred', input);
 	return literal_string_interpolated_deferred$251(input);
-};
-const literal_string_interpolated_deferred_multiline = (
+}
+
+function literal_string_interpolated_deferred_multiline(
 	input: ArmInput<
 		PathInput<PythonMap, 'literal.string.interpolated.deferred.multiline'>,
 		literal_string_interpolated_deferred_multiline$Slots
 	>
-): ReturnType<typeof b.string> => {
+): ReturnType<typeof b.string> {
+	currentHandle()?.admitArguments?.('literal.string.interpolated.deferred.multiline', arguments, 1);
 	refuseOtherPath('literal.string.interpolated.deferred.multiline', input);
 	return literal_string_interpolated_deferred_multiline$251(input);
-};
-const literal_string_interpolated_deferred_raw = (
+}
+
+function literal_string_interpolated_deferred_raw(
 	input: ArmInput<
 		PathInput<PythonMap, 'literal.string.interpolated.deferred.raw'>,
 		literal_string_interpolated_deferred_raw$Slots
 	>
-): ReturnType<typeof b.string> => {
+): ReturnType<typeof b.string> {
+	currentHandle()?.admitArguments?.('literal.string.interpolated.deferred.raw', arguments, 1);
 	refuseOtherPath('literal.string.interpolated.deferred.raw', input);
 	return literal_string_interpolated_deferred_raw$251(input);
-};
-const literal_string_interpolated_deferred_raw_multiline = (
+}
+
+function literal_string_interpolated_deferred_raw_multiline(
 	input: ArmInput<
 		PathInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>,
 		literal_string_interpolated_deferred_raw_multiline$Slots
 	>
-): ReturnType<typeof b.string> => {
+): ReturnType<typeof b.string> {
+	currentHandle()?.admitArguments?.('literal.string.interpolated.deferred.raw.multiline', arguments, 1);
 	refuseOtherPath('literal.string.interpolated.deferred.raw.multiline', input);
 	return literal_string_interpolated_deferred_raw_multiline$251(input);
-};
-const literal_string_interpolated_multiline = (
+}
+
+function literal_string_interpolated_multiline(
 	input: ArmInput<
 		PathInput<PythonMap, 'literal.string.interpolated.multiline'>,
 		literal_string_interpolated_multiline$Slots
 	>
-): ReturnType<typeof b.string> => {
+): ReturnType<typeof b.string> {
+	currentHandle()?.admitArguments?.('literal.string.interpolated.multiline', arguments, 1);
 	refuseOtherPath('literal.string.interpolated.multiline', input);
 	return literal_string_interpolated_multiline$251(input);
-};
-const literal_string_interpolated_raw = (
+}
+
+function literal_string_interpolated_raw(
 	input: ArmInput<PathInput<PythonMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
-): ReturnType<typeof b.string> => {
+): ReturnType<typeof b.string> {
+	currentHandle()?.admitArguments?.('literal.string.interpolated.raw', arguments, 1);
 	refuseOtherPath('literal.string.interpolated.raw', input);
 	return literal_string_interpolated_raw$251(input);
-};
-const literal_string_interpolated_raw_multiline = (
+}
+
+function literal_string_interpolated_raw_multiline(
 	input: ArmInput<
 		PathInput<PythonMap, 'literal.string.interpolated.raw.multiline'>,
 		literal_string_interpolated_raw_multiline$Slots
 	>
-): ReturnType<typeof b.string> => {
+): ReturnType<typeof b.string> {
+	currentHandle()?.admitArguments?.('literal.string.interpolated.raw.multiline', arguments, 1);
 	refuseOtherPath('literal.string.interpolated.raw.multiline', input);
 	return literal_string_interpolated_raw_multiline$251(input);
-};
-const literal_string_multiline = (
+}
+
+function literal_string_multiline(
 	input: PathInput<PythonMap, 'literal.string.multiline'>
-): ReturnType<typeof b.string> => {
+): ReturnType<typeof b.string> {
+	currentHandle()?.admitArguments?.('literal.string.multiline', arguments, 1);
 	refuseOtherPath('literal.string.multiline', input);
 	return literal_string_multiline$251(input);
-};
-const literal_string_raw = (input: PathInput<PythonMap, 'literal.string.raw'>): ReturnType<typeof b.string> => {
+}
+
+function literal_string_raw(input: PathInput<PythonMap, 'literal.string.raw'>): ReturnType<typeof b.string> {
+	currentHandle()?.admitArguments?.('literal.string.raw', arguments, 1);
 	refuseOtherPath('literal.string.raw', input);
 	return literal_string_raw$251(input);
-};
-const literal_string_raw_multiline = (
+}
+
+function literal_string_raw_multiline(
 	input: PathInput<PythonMap, 'literal.string.raw.multiline'>
-): ReturnType<typeof b.string> => {
+): ReturnType<typeof b.string> {
+	currentHandle()?.admitArguments?.('literal.string.raw.multiline', arguments, 1);
 	refuseOtherPath('literal.string.raw.multiline', input);
 	return literal_string_raw_multiline$251(input);
-};
-const literal_string_text = (
-	input: PathInput<PythonMap, 'literal.string.text'>
-): ReturnType<typeof b.stringFragment> => {
+}
+
+function literal_string_text(input: PathInput<PythonMap, 'literal.string.text'>): ReturnType<typeof b.stringFragment> {
+	currentHandle()?.admitArguments?.('literal.string.text', arguments, 1);
 	refuseOtherPath('literal.string.text', input, true);
 	return literal_string_text$126(input);
-};
-const literal_string_unicode = (input: PathInput<PythonMap, 'literal.string.unicode'>): ReturnType<typeof b.string> => {
+}
+
+function literal_string_unicode(input: PathInput<PythonMap, 'literal.string.unicode'>): ReturnType<typeof b.string> {
+	currentHandle()?.admitArguments?.('literal.string.unicode', arguments, 1);
 	refuseOtherPath('literal.string.unicode', input);
 	return literal_string_unicode$251(input);
-};
-const pattern_declaration_variable = (
+}
+
+function pattern_declaration_variable(
 	input: ArmInput<PathInput<PythonMap, 'pattern.declaration.variable'>, pattern_declaration_variable$Slots>
-): ReturnType<typeof b.caseAsPattern> => {
+): ReturnType<typeof b.caseAsPattern> {
+	currentHandle()?.admitArguments?.('pattern.declaration.variable', arguments, 1);
 	refuseOtherPath('pattern.declaration.variable', input);
 	return pattern_declaration_variable$191(input);
-};
-const pattern_element_pair = (
+}
+
+function pattern_element_pair(
 	input: ArmInput<PathInput<PythonMap, 'pattern.element.pair'>, pattern_element_pair$Slots>
-): ReturnType<typeof b.keyValuePattern> => {
+): ReturnType<typeof b.keyValuePattern> {
+	currentHandle()?.admitArguments?.('pattern.element.pair', arguments, 1);
 	refuseOtherPath('pattern.element.pair', input);
 	return pattern_element_pair$194(input);
-};
-const pattern_element_spread_map = (
+}
+
+function pattern_element_spread_map(
 	input: ArmInput<PathInput<PythonMap, 'pattern.element.spread.map'>, pattern_element_spread_map$Slots>
-): Built$MapSpreadPattern.Bound => {
+): Built$MapSpreadPattern.Bound {
+	currentHandle()?.admitArguments?.('pattern.element.spread.map', arguments, 1);
 	refuseOtherPath('pattern.element.spread.map', input);
 	return pattern_element_spread_map$207(input);
-};
-const pattern_element_struct_field = (
+}
+
+function pattern_element_struct_field(
 	input: ArmInput<PathInput<PythonMap, 'pattern.element.struct.field'>, pattern_element_struct_field$Slots>
-): ReturnType<typeof b.keywordPattern> => {
+): ReturnType<typeof b.keywordPattern> {
+	currentHandle()?.admitArguments?.('pattern.element.struct.field', arguments, 1);
 	refuseOtherPath('pattern.element.struct.field', input);
 	return pattern_element_struct_field$195(input);
-};
-const pattern_expression_binary_arithmetic_add = (
+}
+
+function pattern_expression_binary_arithmetic_add(
 	input: PathInput<PythonMap, 'pattern.expression.binary.arithmetic.add'>
-): ReturnType<typeof b.complexPattern> => {
+): ReturnType<typeof b.complexPattern> {
+	currentHandle()?.admitArguments?.('pattern.expression.binary.arithmetic.add', arguments, 1);
 	refuseOtherPath('pattern.expression.binary.arithmetic.add', input);
 	return pattern_expression_binary_arithmetic_add$197(input);
-};
-const pattern_expression_binary_arithmetic_subtract = (
+}
+
+function pattern_expression_binary_arithmetic_subtract(
 	input: PathInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
-): ReturnType<typeof b.complexPattern> => {
+): ReturnType<typeof b.complexPattern> {
+	currentHandle()?.admitArguments?.('pattern.expression.binary.arithmetic.subtract', arguments, 1);
 	refuseOtherPath('pattern.expression.binary.arithmetic.subtract', input);
 	return pattern_expression_binary_arithmetic_subtract$197(input);
-};
-const pattern_expression_binary_logical_or = (
+}
+
+function pattern_expression_binary_logical_or(
 	input: ArmInput<
 		PathInput<PythonMap, 'pattern.expression.binary.logical.or'>,
 		pattern_expression_binary_logical_or$Slots
 	>
-): ReturnType<typeof b.unionPattern> => {
+): ReturnType<typeof b.unionPattern> {
+	currentHandle()?.admitArguments?.('pattern.expression.binary.logical.or', arguments, 1);
 	refuseOtherPath('pattern.expression.binary.logical.or', input);
 	return pattern_expression_binary_logical_or$192(input);
-};
-const pattern_expression_call_construct = (
+}
+
+function pattern_expression_call_construct(
 	input: ArmInput<PathInput<PythonMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
-): ReturnType<typeof b.classPattern> => {
+): ReturnType<typeof b.classPattern> {
+	currentHandle()?.admitArguments?.('pattern.expression.call.construct', arguments, 1);
 	refuseOtherPath('pattern.expression.call.construct', input);
 	return pattern_expression_call_construct$196(input);
-};
-const pattern_expression_collection_map = (
+}
+
+function pattern_expression_collection_map(
 	input: ArmInput<PathInput<PythonMap, 'pattern.expression.collection.map'>, pattern_expression_collection_map$Slots>
-): ReturnType<typeof b.dictPattern> => {
+): ReturnType<typeof b.dictPattern> {
+	currentHandle()?.admitArguments?.('pattern.expression.collection.map', arguments, 1);
 	refuseOtherPath('pattern.expression.collection.map', input);
 	return pattern_expression_collection_map$193(input);
-};
-const pattern_expression_collection_tuple_bare = (
+}
+
+function pattern_expression_collection_tuple_bare(
 	input: ArmInput<
 		PathInput<PythonMap, 'pattern.expression.collection.tuple.bare'>,
 		pattern_expression_collection_tuple_bare$Slots
 	>
-): SupertypeSurface<PatternList, BoundByKindId> | SupertypeSurface<CasePatternList, BoundByKindId> => {
+): SupertypeSurface<PatternList, BoundByKindId> | SupertypeSurface<CasePatternList, BoundByKindId> {
+	currentHandle()?.admitArguments?.('pattern.expression.collection.tuple.bare', arguments, 1);
 	refuseOtherPath('pattern.expression.collection.tuple.bare', input);
 	if (
 		(input.elements ?? []).every((item) =>
@@ -95300,10 +95589,12 @@ const pattern_expression_collection_tuple_bare = (
 	)
 		return pattern_expression_collection_tuple_bare$221(input);
 	return pattern_expression_collection_tuple_bare$280(input);
-};
-const pattern_expression_parenthesized = (
+}
+
+function pattern_expression_parenthesized(
 	input: ArmInput<PathInput<PythonMap, 'pattern.expression.parenthesized'>, pattern_expression_parenthesized$Slots>
-): ReturnType<typeof b.parenthesizedPattern> | ReturnType<typeof b.caseParenthesizedPattern> => {
+): ReturnType<typeof b.parenthesizedPattern> | ReturnType<typeof b.caseParenthesizedPattern> {
+	currentHandle()?.admitArguments?.('pattern.expression.parenthesized', arguments, 1);
 	refuseOtherPath('pattern.expression.parenthesized', input);
 	if (
 		(input.pattern === undefined ||
@@ -95312,183 +95603,245 @@ const pattern_expression_parenthesized = (
 	)
 		return pattern_expression_parenthesized$334(input);
 	return pattern_expression_parenthesized$323(input);
-};
-const pattern_wildcard = (input: PathInput<PythonMap, 'pattern.wildcard'>) => {
+}
+
+function pattern_wildcard(input: PathInput<PythonMap, 'pattern.wildcard'>) {
+	currentHandle()?.admitArguments?.('pattern.wildcard', arguments, 1);
 	refuseOtherPath('pattern.wildcard', input, ['_']);
 	return pattern_wildcard$287(input);
-};
-const statement_assert = (
+}
+
+function statement_assert(
 	input: ArmInput<PathInput<PythonMap, 'statement.assert'>, statement_assert$Slots>
-): ReturnType<typeof b.assertStatement> => {
+): ReturnType<typeof b.assertStatement> {
+	currentHandle()?.admitArguments?.('statement.assert', arguments, 1);
 	refuseOtherPath('statement.assert', input);
 	return statement_assert$147(input);
-};
-const statement_break = (input: PathInput<PythonMap, 'statement.break'>) => {
+}
+
+function statement_break(input: PathInput<PythonMap, 'statement.break'>) {
+	currentHandle()?.admitArguments?.('statement.break', arguments, 1);
 	refuseOtherPath('statement.break', input, ['break']);
 	return statement_break$155(input);
-};
-const statement_continue = (input: PathInput<PythonMap, 'statement.continue'>) => {
+}
+
+function statement_continue(input: PathInput<PythonMap, 'statement.continue'>) {
+	currentHandle()?.admitArguments?.('statement.continue', arguments, 1);
 	refuseOtherPath('statement.continue', input, ['continue']);
 	return statement_continue$156(input);
-};
-const statement_delete = (
+}
+
+function statement_delete(
 	input: ArmInput<PathInput<PythonMap, 'statement.delete'>, statement_delete$Slots>
-): ReturnType<typeof b.deleteStatement> => {
+): ReturnType<typeof b.deleteStatement> {
+	currentHandle()?.admitArguments?.('statement.delete', arguments, 1);
 	refuseOtherPath('statement.delete', input);
 	return statement_delete$152(input);
-};
-const statement_empty = (input: PathInput<PythonMap, 'statement.empty'>) => {
+}
+
+function statement_empty(input: PathInput<PythonMap, 'statement.empty'>) {
+	currentHandle()?.admitArguments?.('statement.empty', arguments, 1);
 	refuseOtherPath('statement.empty', input, ['pass']);
 	return statement_empty$154(input);
-};
-const statement_exec = (
+}
+
+function statement_exec(
 	input: ArmInput<PathInput<PythonMap, 'statement.exec'>, statement_exec$Slots>
-): ReturnType<typeof b.execStatement> => {
+): ReturnType<typeof b.execStatement> {
+	currentHandle()?.admitArguments?.('statement.exec', arguments, 1);
 	refuseOtherPath('statement.exec', input);
 	return statement_exec$178(input);
-};
-const statement_global = (input: PathInput<PythonMap, 'statement.global'>): ReturnType<typeof b.globalStatement> => {
+}
+
+function statement_global(input: PathInput<PythonMap, 'statement.global'>): ReturnType<typeof b.globalStatement> {
+	currentHandle()?.admitArguments?.('statement.global', arguments, 1);
 	refuseOtherPath('statement.global', input);
 	return statement_global$176(input);
-};
-const statement_if = (
+}
+
+function statement_if(
 	input: ArmInput<PathInput<PythonMap, 'statement.if'>, statement_if$Slots>
-): ReturnType<typeof b.ifStatement> => {
+): ReturnType<typeof b.ifStatement> {
+	currentHandle()?.admitArguments?.('statement.if', arguments, 1);
 	refuseOtherPath('statement.if', input);
 	return statement_if$157(input);
-};
-const statement_import = (
+}
+
+function statement_import(
 	input: ArmInput<PathInput<PythonMap, 'statement.import'>, statement_import$Slots>
-): ReturnType<typeof b.importStatement> => {
+): ReturnType<typeof b.importStatement> {
+	currentHandle()?.admitArguments?.('statement.import', arguments, 1);
 	refuseOtherPath('statement.import', input);
 	return statement_import$137(input);
-};
-const statement_import_from = (
+}
+
+function statement_import_from(
 	input: ArmInput<PathInput<PythonMap, 'statement.import.from'>, statement_import_from$Slots>
-): ReturnType<typeof b.importFromStatement> => {
+): ReturnType<typeof b.importFromStatement> {
+	currentHandle()?.admitArguments?.('statement.import.from', arguments, 1);
 	refuseOtherPath('statement.import.from', input);
 	return statement_import_from$141(input);
-};
-const statement_import_future = (
+}
+
+function statement_import_future(
 	input: ArmInput<PathInput<PythonMap, 'statement.import.future'>, statement_import_future$Slots>
-): ReturnType<typeof b.futureImportStatement> => {
+): ReturnType<typeof b.futureImportStatement> {
+	currentHandle()?.admitArguments?.('statement.import.future', arguments, 1);
 	refuseOtherPath('statement.import.future', input);
 	return statement_import_future$140(input);
-};
-const statement_loop_for_each = (
+}
+
+function statement_loop_for_each(
 	input: ArmInput<PathInput<PythonMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
-): ReturnType<typeof b.forStatement> => {
+): ReturnType<typeof b.forStatement> {
+	currentHandle()?.admitArguments?.('statement.loop.for_each', arguments, 1);
 	refuseOtherPath('statement.loop.for_each', input);
 	return statement_loop_for_each$163(input);
-};
-const statement_loop_while = (
+}
+
+function statement_loop_while(
 	input: ArmInput<PathInput<PythonMap, 'statement.loop.while'>, statement_loop_while$Slots>
-): ReturnType<typeof b.whileStatement> => {
+): ReturnType<typeof b.whileStatement> {
+	currentHandle()?.admitArguments?.('statement.loop.while', arguments, 1);
 	refuseOtherPath('statement.loop.while', input);
 	return statement_loop_while$164(input);
-};
-const statement_match = (
+}
+
+function statement_match(
 	input: ArmInput<PathInput<PythonMap, 'statement.match'>, statement_match$Slots>
-): ReturnType<typeof b.matchStatement> => {
+): ReturnType<typeof b.matchStatement> {
+	currentHandle()?.admitArguments?.('statement.match', arguments, 1);
 	refuseOtherPath('statement.match', input);
 	return statement_match$160(input);
-};
-const statement_nonlocal = (
-	input: PathInput<PythonMap, 'statement.nonlocal'>
-): ReturnType<typeof b.nonlocalStatement> => {
+}
+
+function statement_nonlocal(input: PathInput<PythonMap, 'statement.nonlocal'>): ReturnType<typeof b.nonlocalStatement> {
+	currentHandle()?.admitArguments?.('statement.nonlocal', arguments, 1);
 	refuseOtherPath('statement.nonlocal', input);
 	return statement_nonlocal$177(input);
-};
-const statement_print = (
+}
+
+function statement_print(
 	input: ArmInput<PathInput<PythonMap, 'statement.print'>, statement_print$Slots>
-): ReturnType<typeof b.printStatementPlain> | ReturnType<typeof b.printStatementChevron> => {
+): ReturnType<typeof b.printStatementPlain> | ReturnType<typeof b.printStatementChevron> {
+	currentHandle()?.admitArguments?.('statement.print', arguments, 1);
 	refuseOtherPath('statement.print', input);
 	if (input.destination === undefined) return statement_print$286(input);
 	return statement_print$285(input);
-};
-const statement_resource = (
+}
+
+function statement_resource(
 	input: ArmInput<PathInput<PythonMap, 'statement.resource'>, statement_resource$Slots>
-): ReturnType<typeof b.withStatement> => {
+): ReturnType<typeof b.withStatement> {
+	currentHandle()?.admitArguments?.('statement.resource', arguments, 1);
 	refuseOtherPath('statement.resource', input);
 	return statement_resource$168(input);
-};
-const statement_return = (
+}
+
+function statement_return(
 	input: ArmInput<PathInput<PythonMap, 'statement.return'>, statement_return$Slots>
-): ReturnType<typeof b.returnStatement> => {
+): ReturnType<typeof b.returnStatement> {
+	currentHandle()?.admitArguments?.('statement.return', arguments, 1);
 	refuseOtherPath('statement.return', input);
 	return statement_return$151(input);
-};
-const statement_throw = (
+}
+
+function statement_throw(
 	input: ArmInput<PathInput<PythonMap, 'statement.throw'>, statement_throw$Slots>
-): ReturnType<typeof b.raiseStatement> => {
+): ReturnType<typeof b.raiseStatement> {
+	currentHandle()?.admitArguments?.('statement.throw', arguments, 1);
 	refuseOtherPath('statement.throw', input);
 	return statement_throw$153(input);
-};
-const statement_try = (
+}
+
+function statement_try(
 	input: ArmInput<PathInput<PythonMap, 'statement.try'>, statement_try$Slots>
-): ReturnType<typeof b.tryStatement> => {
+): ReturnType<typeof b.tryStatement> {
+	currentHandle()?.admitArguments?.('statement.try', arguments, 1);
 	refuseOtherPath('statement.try', input);
 	return statement_try$165(input);
-};
-const type_constrained = (
+}
+
+function type_constrained(
 	input: ArmInput<PathInput<PythonMap, 'type.constrained'>, type_constrained$Slots>
-): ReturnType<typeof b.constrainedType> => {
+): ReturnType<typeof b.constrainedType> {
+	currentHandle()?.admitArguments?.('type.constrained', arguments, 1);
 	refuseOtherPath('type.constrained', input);
 	return type_constrained$233(input);
-};
-const type_element_spread = (
+}
+
+function type_element_spread(
 	input: ArmInput<PathInput<PythonMap, 'type.element.spread'>, type_element_spread$Slots>
-): ReturnType<typeof b.splatType> => {
+): ReturnType<typeof b.splatType> {
+	currentHandle()?.admitArguments?.('type.element.spread', arguments, 1);
 	refuseOtherPath('type.element.spread', input);
 	return type_element_spread$230(input);
-};
-const type_expression_binary_logical_or = (
+}
+
+function type_expression_binary_logical_or(
 	input: ArmInput<PathInput<PythonMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
-): ReturnType<typeof b.unionType> => {
+): ReturnType<typeof b.unionType> {
+	currentHandle()?.admitArguments?.('type.expression.binary.logical.or', arguments, 1);
 	refuseOtherPath('type.expression.binary.logical.or', input);
 	return type_expression_binary_logical_or$232(input);
-};
-const type_expression_instantiation = (
+}
+
+function type_expression_instantiation(
 	input: ArmInput<PathInput<PythonMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
-): ReturnType<typeof b.genericType> => {
+): ReturnType<typeof b.genericType> {
+	currentHandle()?.admitArguments?.('type.expression.instantiation', arguments, 1);
 	refuseOtherPath('type.expression.instantiation', input);
 	return type_expression_instantiation$231(input);
-};
-const type_expression_instantiation_nullable = (
+}
+
+function type_expression_instantiation_nullable(
 	input: ArmInput<
 		PathInput<PythonMap, 'type.expression.instantiation.nullable'>,
 		type_expression_instantiation_nullable$Slots
 	>
-): ReturnType<typeof b.genericType> => {
+): ReturnType<typeof b.genericType> {
+	currentHandle()?.admitArguments?.('type.expression.instantiation.nullable', arguments, 1);
 	refuseOtherPath('type.expression.instantiation.nullable', input);
 	return type_expression_instantiation_nullable$231(input);
-};
-const type_primitive_boolean = (input: PathInput<PythonMap, 'type.primitive.boolean'>): Built$Type.Bound => {
+}
+
+function type_primitive_boolean(input: PathInput<PythonMap, 'type.primitive.boolean'>): Built$Type.Bound {
+	currentHandle()?.admitArguments?.('type.primitive.boolean', arguments, 1);
 	refuseOtherPath('type.primitive.boolean', input, ['bool']);
 	return type_primitive_boolean$229(input);
-};
-const type_primitive_floating_float64 = (
+}
+
+function type_primitive_floating_float64(
 	input: PathInput<PythonMap, 'type.primitive.floating.float64'>
-): Built$Type.Bound => {
+): Built$Type.Bound {
+	currentHandle()?.admitArguments?.('type.primitive.floating.float64', arguments, 1);
 	refuseOtherPath('type.primitive.floating.float64', input, ['float']);
 	return type_primitive_floating_float64$229(input);
-};
-const type_primitive_integral = (input: PathInput<PythonMap, 'type.primitive.integral'>): Built$Type.Bound => {
+}
+
+function type_primitive_integral(input: PathInput<PythonMap, 'type.primitive.integral'>): Built$Type.Bound {
+	currentHandle()?.admitArguments?.('type.primitive.integral', arguments, 1);
 	refuseOtherPath('type.primitive.integral', input, ['int']);
 	return type_primitive_integral$229(input);
-};
-const type_primitive_string = (input: PathInput<PythonMap, 'type.primitive.string'>): Built$Type.Bound => {
+}
+
+function type_primitive_string(input: PathInput<PythonMap, 'type.primitive.string'>): Built$Type.Bound {
+	currentHandle()?.admitArguments?.('type.primitive.string', arguments, 1);
 	refuseOtherPath('type.primitive.string', input, ['str']);
 	return type_primitive_string$229(input);
-};
-const literal_boolean = (input: PathInput<PythonMap, 'literal.boolean'>) => {
+}
+
+function literal_boolean(input: PathInput<PythonMap, 'literal.boolean'>) {
+	currentHandle()?.admitArguments?.('literal.boolean', arguments, 1);
 	refuseOtherPath('literal.boolean', input);
 	refuseUnheld('literal.boolean', input, ['$value']);
 	if (input.$value === true) return literal_boolean_true({ $path: 'literal.boolean.true', $value: input.$value });
 	if (input.$value === false) return literal_boolean_false({ $path: 'literal.boolean.false', $value: input.$value });
 	throw noFormBuildsError('python', 'literal.boolean', input, []);
-};
-const literal_number = (input: PathInput<PythonMap, 'literal.number'>) => {
+}
+
+function literal_number(input: PathInput<PythonMap, 'literal.number'>) {
+	currentHandle()?.admitArguments?.('literal.number', arguments, 1);
 	refuseOtherPath('literal.number', input);
 	refuseUnheld('literal.number', input, ['$value']);
 	if (typeof input.$value === 'bigint' || Number.isSafeInteger(input.$value))
@@ -95496,7 +95849,8 @@ const literal_number = (input: PathInput<PythonMap, 'literal.number'>) => {
 	if (typeof input.$value === 'number')
 		return literal_number_float({ $path: 'literal.number.float', $value: input.$value });
 	throw noFormBuildsError('python', 'literal.number', input, []);
-};
+}
+
 export const portableBuild = {
 	argument: { named: argument_named },
 	attribute: attribute,

@@ -51,7 +51,7 @@ import {
 } from '../compiler/model/node-map.ts';
 import { anchoredLeafRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import type { BuilderSurface } from './overlays/module.ts';
-import { keyTest, oneOfTest, storedIdsOf, arrayTypeOf, openItemsOver, type OpenItems, bareNodesType, DELIMITER_IMPORT, finalSeatOf, itemsTypeOf, slotItemsTypeOf, slotListTypeOf, isRequired, isMultiple, isNonEmpty, standsEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, emptyOverloads, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, signatureText, type Signature, optionalRefusing, plainParams, refuseUndeclared, typeText, refusingParam, refusingTypeParam, declaredParameters, parameterListText, type Parameter, withTrailingParam, type RefusingParams, spelledReadImports, importLocalName, optionsTypeOf, LIST_ROW_TYPES, slotMaximum } from './shared.ts';
+import { keyTest, oneOfTest, storedIdsOf, arrayTypeOf, openItemsOver, type OpenItems, bareNodesType, DELIMITER_IMPORT, finalSeatOf, itemsTypeOf, slotItemsTypeOf, slotListTypeOf, isRequired, isMultiple, isNonEmpty, standsEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, emptyOverloads, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, signatureText, type Signature, optionalRefusing, plainParams, refuseUndeclared, typeText, refusingParam, refusingTypeParam, declaredParameters, arityOf, argumentsStatement, parameterListText, type Parameter, withTrailingParam, type RefusingParams, spelledReadImports, importLocalName, optionsTypeOf, LIST_ROW_TYPES, slotMaximum } from './shared.ts';
 import { quoteKey } from '../util/identifier-shape.ts';
 import { parenthesizeUnion } from './type-expression.ts';
 import type { TypeParameter } from './inputs/types.ts';
@@ -2308,14 +2308,15 @@ export function admitStatement(
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[],
 	args: string,
-	loose?: 'config' | 'wrapper'
+	loose?: 'config' | 'wrapper',
+	handle = 'currentHandle()'
 ): string[] {
 	const row = structureRowOfKind(kind, nodeMap, kindEntries);
 	if (kindEntries === undefined || (row?.config === undefined && row?.lists === undefined)) return [];
 	const node = nodeMap.nodes.get(kind);
 	const shape = node === undefined ? null : classifyFactoryShape(node, nodeMap);
 	if ((loose !== 'wrapper' && isWrapperShape(shape)) || (loose === undefined && shape === 'nullary')) return [];
-	return [`  currentHandle()?.admit?.(${kindDiscriminantExpr(kind, nodeMap, kindEntries)}, ${args}${loose === undefined ? '' : ', undefined, true'});`];
+	return [`  ${handle}?.admit?.(${kindDiscriminantExpr(kind, nodeMap, kindEntries)}, ${args}${loose === undefined ? '' : ', undefined, true'});`];
 }
 
 function finalRowsOf(slot: AssembledNonterminal, storageKey: string, label: string, nodeMap: NodeMap): NonNullable<StructureRow['final']> {
@@ -2475,11 +2476,12 @@ function admittedSlot(slot: AssembledNonterminal): AdmittedSlot {
 	return { name: slot.propertyName, storage: slot.storageKey };
 }
 
+const HANDLE_LINE = '  const handle = currentHandle();';
+
 function builderHandleLines(node: AssembledNode, slots: readonly AdmittedSlot[]): string[] {
-	const handle = '  const handle = currentHandle();';
-	if (slots.length === 0) return [handle];
+	if (slots.length === 0) return [];
 	const admitted = slots.map(({ name, storage }) => `${name}: ${storage}`).join(', ');
-	return [handle, `  if (handle !== undefined) admitChildren(handle, '${node.kind}', { ${admitted} });`];
+	return [`  if (handle !== undefined) admitChildren(handle, '${node.kind}', { ${admitted} });`];
 }
 
 function objectField(node: AssembledNode, slot: AssembledNonterminal, { name, storage }: AdmittedSlot, nodeMap: NodeMap): string {
@@ -2498,7 +2500,7 @@ interface ObjectTail {
 function objectTailLines({ type, members, fields, given, check, result }: ObjectTail): string[] {
 	const data = `{ ${[`$type: ${type}`, ...fields, '$_layout: undefined'].join(', ')} }`;
 	const made = `${members}$view(${[data, 'handle', 'start', ...given].join(', ')}) as unknown as ${result}`;
-	return ['  const handle = currentHandle();', '  const start = startOf(handle);', ...(check === undefined ? [`  return ${made};`] : [`  const node = ${made};`, `  ${check};`, '  return node;'])];
+	return ['  const start = startOf(handle);', ...(check === undefined ? [`  return ${made};`] : [`  const node = ${made};`, `  ${check};`, '  return node;'])];
 }
 
 function emitFieldCarryingFactory(
@@ -2519,6 +2521,16 @@ function withLinesAfter(backend: Backend, text: string, after: readonly string[]
 	if (backend.name !== 'records') return [text, '', ...after].join('\n');
 	backend.setters.push(after.join('\n'));
 	return text;
+}
+
+export function builderArityOf(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): number | undefined {
+	if (!isAuthoredCompound(node)) return undefined;
+	const surface = resolveFactorySurface(node, nodeMap, kindEntries);
+	const forwarded = forwardedConstruction(node, surface, nodeMap, kindEntries);
+	if (forwarded !== null) return arityOf(forwarded.overloads);
+	if (surface.leadingOptions !== undefined || surface.spreadFacts?.multiple === true) return undefined;
+	if (ownTextLeaf(node) !== undefined) return 2;
+	return arityOf([{ params: forwardedOptionsTarget(node, nodeMap) === undefined ? surface.params : resolveConfigFactorySurface(node, nodeMap, kindEntries).params }]);
 }
 
 function fieldCarryingFactoryText(
@@ -2696,6 +2708,10 @@ function fieldCarryingFactoryText(
 					`${exportKw}function ${fn}(input: ${ownTextContentType(ownText)}, affix: boolean = true): ${builtName} {`
 				];
 	if (backend.name === 'drafts') lines.splice(0, lines.length - 1);
+	else lines.push(HANDLE_LINE);
+	const arity = builderArityOf(node, nodeMap, kindEntries);
+	const takes = forwarded !== null ? undefined : arity;
+	const countAt = lines.length;
 	const dataHead: string[] =
 		ownText === undefined
 			? []
@@ -2722,7 +2738,7 @@ function fieldCarryingFactoryText(
 	} else if (surface.leadingOptions !== undefined) {
 		lines.push(...leadingOptionsSplit(surface.leadingOptions, 'children', strictParamType(surface.param)));
 	}
-	if (backend.name !== 'drafts') lines.push(...admitStatement(node.kind, nodeMap, kindEntries, surface.spreadFacts === null ? '[config]' : surface.leadingOptions === undefined ? 'children' : 'args'));
+	if (backend.name !== 'drafts') lines.push(...admitStatement(node.kind, nodeMap, kindEntries, surface.spreadFacts === null ? '[config]' : surface.leadingOptions === undefined ? 'children' : 'args', undefined, 'handle'));
 	const pinnedByDefault = singleField === undefined && spreadFacts === null ? surface.refineDefault : undefined;
 	if (pinnedByDefault !== undefined) {
 		const properties = pinnedPropertiesOf(pinnedByDefault);
@@ -2813,6 +2829,7 @@ function fieldCarryingFactoryText(
 		lines.push(...objectTailLines({ type: typeExpr, members, fields: slotsToEmit.map((f) => objectField(node, f, admittedSlot(f), nodeMap)), given: owner === undefined ? [] : [owner.storage], check, result: builtName }));
 	}
 	lines.push('}');
+	if (takes !== undefined) lines.splice(countAt, 0, argumentsStatement(backend.name === 'drafts' ? 'currentHandle()' : 'handle', kindDiscriminantExpr(node.kind, nodeMap, kindEntries), takes));
 
 	const { directParamOptional } = surface;
 	if (forwarded !== null && forwardTarget !== null) {
@@ -2840,7 +2857,8 @@ function fieldCarryingFactoryText(
 		const returnOf = (declared: RefusingParams): string => forwardedFoldType(node, declared, nodeMap, kindEntries) ?? `ReturnType<typeof _${fn}>`;
 		const wrapper = [
 			...[...emptyOverloads(ctx, node.kind), ...(backend.name === 'drafts' ? [] : forwarded.overloads.flatMap((declared) => declaredOverload(declared, returnOf(declared))))].map(overloadText),
-			`${exportKw}function ${fn}(...args: unknown[]) {`
+			`${exportKw}function ${fn}(...args: unknown[]) {`,
+			...(arity === undefined ? [] : [argumentsStatement('currentHandle()', kindDiscriminantExpr(node.kind, nodeMap, kindEntries), arity, 'args')])
 		];
 		if (!forwardsTargetArguments(node, nodeMap)) {
 			if (optionsOnlyRoutes(node, forwarded, nodeMap)) {
@@ -3957,7 +3975,7 @@ function emitSeparatedListFactory(
 			setters.push({ name: 'delimiter', params: `v?: ${delimiterUnion}`, ...optionsSet('delimiter') });
 		}
 		const content: AdmittedSlot = { name: contentAccessorName, storage: contentStorageKey };
-		if (backend.name === 'records') lines.push(...builderHandleLines(node, [content]));
+		if (backend.name === 'records') lines.push(HANDLE_LINE, ...builderHandleLines(node, [content]));
 		const typeExpr = factoryTypeDiscriminant(node.kind, nodeMap, kindEntries);
 		const seated = seatedSetters(withHoists(setters, node, nodeMap, kindEntries), plan);
 		const after: string[] = [];
@@ -4025,6 +4043,7 @@ function emitSeparatedListFactory(
 				})
 			);
 			lines.push(
+				HANDLE_LINE,
 				...objectTailLines({
 					type: typeExpr,
 					members,
@@ -4096,10 +4115,11 @@ function textFactoryFunction(
 ): string[] {
 	const typeExpr = factoryTypeDiscriminant(node.kind, ctx.nodeMap, kindEntries);
 	const literal = leafLiteralTypeOf(node.typeName, typeParams === WORD_TEXT_PARAMS ? 'W' : undefined);
-	const body = [`export function ${fn}${typeParams}(${params}): ${literal} {`];
+	const staged = backend.name === 'drafts';
+	const body = [`export function ${fn}${typeParams}(${params}): ${literal} {`, ...(staged ? [] : [HANDLE_LINE]), argumentsStatement(staged ? 'currentHandle()' : 'handle', kindDiscriminantExpr(node.kind, ctx.nodeMap, kindEntries), 1)];
 	const textExpr = backend.data.text(backend.name, fn, textType, guard);
 	if (backend.name === 'drafts' && fn === node.rawFactoryName) backend.kinds.addLeaf(kindEnumEntryOf(node.kindEntry!, kindEntries), textExpr);
-	body.push(`  return ${backend.name === 'drafts' ? 'stageLeaf' : 'leafLiteral'}(${typeExpr}, ${textExpr}) as unknown as ${literal};`, '}');
+	body.push(`  return ${staged ? `stageLeaf(${typeExpr}, ${textExpr})` : `leafLiteral(${typeExpr}, ${textExpr}, handle)`} as unknown as ${literal};`, '}');
 	return body;
 }
 

@@ -126,15 +126,15 @@ let times = 0;
 describe.skipIf(!isBootstrapped(bootstrapDir()))('the functions of paths that hold one another', () => {
 	it('narrow the input of every holder of a chain up to the root where the last one takes less, and are written twice however long the chain is', () => {
 		const holders = named('h', 5);
-		const { text, diagnostics } = runThroughPin(emitProbe('src/portable/build.ts', chainOf(holders, ['fits', 'other'], 1), counting('variableDeclaratorPlain', "args[0].name === 'holder_h0'")));
-		for (const name of holders) expect(text).toContain(`const holder_${name} = (input: ArmInput<PathInput<PythonMap, 'holder.${name}'>, holder_${name}$Slots>`);
+		const { text, diagnostics } = runThroughPin(emitProbe('src/portable/build.ts', chainOf(holders, ['fits', 'other'], 1), counting('functionDeclaration', "args[0].name === 'holder_h0'")));
+		for (const name of holders) expect(text).toContain(`function holder_${name}(input: ArmInput<PathInput<PythonMap, 'holder.${name}'>, holder_${name}$Slots>`);
 		expect(diagnostics.map(({ message }) => message)).toEqual(['written 2 times']);
 	}, 150_000);
 
 	it('need no more stack for a long chain than for a short one', () => {
 		const holders = named('h', 6_000);
 		const { text, diagnostics } = runThroughPin(emitProbe('src/portable/build.ts', chainOf(holders, ['fits'])));
-		expect(text.match(/^const holder_h\d+ = \(/gm)).toHaveLength(holders.length);
+		expect(text.match(/^function holder_h\d+\(/gm)).toHaveLength(holders.length);
 		expect(diagnostics).toEqual([]);
 	}, 150_000);
 
