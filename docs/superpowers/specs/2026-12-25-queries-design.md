@@ -1,21 +1,21 @@
 # Queries
 
-A query finds nodes in parsed code: in a file, below a node, or in a whole project. It says what is wanted, and reads no more than the answer needs. The same views and conditions work everywhere, and the edits a search leads to go through them too.
+A query finds nodes in code: in a file, below a node, or in a whole project. It says what is wanted, and reads no more than the answer needs. The same views and conditions work everywhere, and the edits a search leads to go through them too. A node a query returns is the node an accessor would reach: the same members, at the same place.
 
-**Status:** approved by the user (2026-12-25). What isn't built is marked here and in its section. The work is in the [plan for native queries](../plans/2026-12-22-native-queries.md).
+**Status:** approved by the user (2026-12-25). What isn't built is marked here and in its section. The work is in the [plan for native queries](../plans/2026-12-22-native-queries.md). Four rulings of 2026-12-28 change it, each quoted where it stands: recorded conditions move to `filter` ([section 1](#1-at-a-glance)), a built or edited tree is to be queryable ([section 2](#2-where-a-query-starts)), a parent is offered only where the walk can give one ([upward navigation](#upward-navigation)), and `not` complements inside `some` ([section 4](#4-conditions)). Two rulings of 2026-12-29 stand in upward navigation: a returned node's type carries its route, and a root list is the parent of its items.
 
 | section | state |
 | --- | --- |
 | [1. At a glance](#1-at-a-glance) | |
-| [2. Where a query starts](#2-where-a-query-starts) | built, except `$query(K)`, the verbs on `$query()` itself, and projects |
-| [3. The views](#3-the-views) | built, except `count()` and `some()` without a condition |
-| [4. Conditions](#4-conditions) | texts of slots, keywords, flags, patterns, `at` and `count` are built, each on what the slot's getter gives; the node's own text and `some` aren't |
+| [2. Where a query starts](#2-where-a-query-starts) | built for parsed code, except `$query(K)`, the verbs on `$query()` itself, and projects. Not built: a query on a built or edited tree, `$query()` on a leaf, and [upward navigation](#upward-navigation) |
+| [3. The views](#3-the-views) | built, except `count()` and `some()` without a condition, and the upward steps |
+| [4. Conditions](#4-conditions) | texts of slots, keywords, flags, patterns, `at`, `count` and `some` are built, each on what the slot's getter gives; the node's own text isn't, nor the 2026-12-28 rule for `not` |
 | [5. Portable paths](#5-portable-paths) | built, partly in JavaScript |
 | [6. In a project](#6-in-a-project) | not built |
 | [7. Edits at a hit](#7-edits-at-a-hit) | not built |
 | [8. Edits in a loop](#8-edits-in-a-loop) | not built |
 | [9. How a query runs](#9-how-a-query-runs) | the walk and the slot tests run in Rust; the rest is planned |
-| [10. Two evaluators, one meaning](#10-two-evaluators-one-meaning) | built, with five known differences |
+| [10. Two evaluators, one meaning](#10-two-evaluators-one-meaning) | built, with two known differences |
 | [11. Later](#11-later) | |
 | [12. What must hold](#12-what-must-hold) | |
 
@@ -36,6 +36,7 @@ fn.$query().parameters.filter(isTyped).find(hasDefault);   // in python
 
 - **An accessor returns a value, a view describes a selection.** `fn.parameters()` is the array it always was. `ids` and `xs` read nothing. `find`, `count` and a loop do, each time from the start.
 - **`where` is a description, `filter` is a function.** A condition is recorded once and tested in Rust, so a node that fails it never reaches JavaScript. `filter` takes any function, and each node it sees has to be read.
+- **Recorded conditions are to move to `filter`** (the user, 2026-12-28: "Yes, decided: recorded conditions are `filter`"). *Not built, and one name is open:* what the verb that takes a plain JavaScript function is then called. Until it is built, every example here uses today's names.
 
 What works today, for the first search: `root.$query().$descendants.ofType(rs.kinds.Identifier).filter(id => id.$text() === 'x')`.
 
@@ -43,14 +44,14 @@ What works today, for the first search: `root.$query().$descendants.ofType(rs.ki
 
 | call | what it goes over |
 | --- | --- |
-| `node.$query()` | everything below the node, and a view for each of its slots |
+| `node.$query()` | everything below the node, a view for each of its slots, and, where the node was reached through a walk, its [parent and ancestors](#upward-navigation) |
 | `node.$query(K)` | the same as `node.$query().$descendants.ofType(K)`. *Not built* |
 | `engine.query(node)`, `engine.query(node, K)` | the same, asked of the engine; works for a leaf too, which has nothing below it |
 | `project.$query()`, `project.$query(K)` | the whole project ([section 6](#6-in-a-project)). *Not built* |
 
 `node.$query()` offers:
 
-- **`.parameters`, `.name`, …** A view for each slot, over what the accessor of that name returns. A slot with one value gives one item or none. A list node that is the slot's value is one item. A view is no function: `fn.parameters()` gives the array, `fn.$query().parameters` the view.
+- **`.parameters`, `.name`, …** A view for each slot, over what the accessor of that name returns. A slot with one value gives one item or none. A list node that is the slot's value is one item. A view is no function: `fn.parameters()` gives the array, `fn.$query().parameters` the view. Where the getter reads through a wrapper, `call.$query().arguments` gives the items of `call.arguments()` in order, each with the route an edit of it needs. A repeated keyword follows [section 3](#3-the-views).
 - **`.$children`** The node's direct children.
 - **`.$descendants`** Everything below the node, each parent before its children. The node itself isn't in it.
 - **The verbs of [section 3](#3-the-views)**, which go over `$descendants`: `node.$query().where(…)`. A slot of the same name comes first; `$descendants` always works. *Not built.*
@@ -59,9 +60,35 @@ Rules:
 
 - **Children and descendants are what stands in the slots:** no punctuation, no comments, and no flag such as `static`. A value that is one fixed word, such as rust's `i32` or python's `pass`, comes as the number of its kind, as its accessor gives it. They come in the order in which the form holds its slots, which on every source of the corpora is the order of the code.
 - **A union of kinds** has the slots that all of them have.
-- **Only code that was read can be searched.** A built node, a draft and the changed copy that `$with` returns have no text of their own yet: render it, parse the text and search that. The same goes for a part of a changed copy that nobody touched: it is refused, "changed after it was parsed" (the user, 2026-12-25), because an answer from the old text wouldn't fit the new tree.
+- **A built or edited tree is to be queryable as it stands** (the user, 2026-12-28: "Approve the target; mechanism proposed first"), with no render and no parse in between. This replaces the rule of 2026-12-25 that only code that was read can be searched. A leaf has no children and no descendants. A draft that is still open, a snapshot and a bare kind number are not nodes of a tree and have no `$query()`. *Not built, and the way is open:* in arena storage both entry points of the walk take the identity of one read, so a walk over the records as they stand is new; in object storage a built tree lives in JavaScript only, so it needs either generated code that walks it or a copy handed to Rust. No table is read at run time for it. The engine API's owner proposes the way for each storage with its cost before a plan step is built. Until then a built node, a draft and the changed copy `$with` returns are refused, and a leaf is asked through `engine.query(leaf)`.
+- **One limit stays:** a test on the text of a node that has parts, such as `n.callee.match(/^self\./)`, needs the code as it was read ([section 9](#where-a-text-comes-from)). On a changed node it is refused, so one query can answer on a parsed tree and be refused on an edited one.
 - **An unknown name** on `$query()` is refused, and so is writing to it. Symbols and `then` read as `undefined`, so nothing breaks when JavaScript itself looks for them.
 - **A kind is asked for** by its number, by a supertype, or by a [portable path](#5-portable-paths). A path the language doesn't have finds nothing. Something that is no kind is an error.
+
+### Upward navigation
+
+*Not built.* `$parent` and `$ancestors` stand on a query facet, on a view whose items are still nodes of the tree, and on the stand-in a recorded condition gets. They are no members of a node: a node that `find()`, `at()` or a loop returns, or that a JavaScript function is given, has exactly the members of one reached by hand, and asks through its own `$query()`.
+
+```ts
+const ids = root.$query(K.Identifier)
+const hit = ids.find()
+hit?.$query().$parent                  // a view of one node, or of none
+ids.$parent                            // the parents of the whole selection
+ids.$ancestors.ofType(K.FunctionDefinition)
+ids.where(i => i.$ancestors.ofType(K.FunctionDefinition)
+  .some(f => f.name.eq('main').and(f.is('async'))))
+```
+
+- **A parent is offered only where the walk can give one** (the user, 2026-12-28: "Parent would only be visible where traversal supports it"). A node reached by an accessor or returned by a query keeps the route it was reached by, in both storages, and that route is what an edit of it uses; reading it costs an accessor nothing. A node that stands alone, with no route, has no `$parent` and no `$ancestors` on its facet. A route whose tree has changed since is refused.
+- **The types know it, for a node a query returns** (the user, 2026-12-29). What a view hands out carries a mark in its type only, so after `root.$query(K.FunctionDefinition).find()`, `fn.$query().$parent.find()` and `fn.$query().$ancestors.ofType(K.ClassDefinition).find()` need no test, cast or assertion. The mark is kept through `ofType`, a recorded condition, a window, `find`, `at`, a loop, a slot's own view and a further upward step, and is lost by a mapping to other values. A node's plain type and the root have no `$parent`. No generated type changes. Measured in a prototype of the types alone: python's type instantiations go from 118.9 M to 133.8 M (+12.5 %), typescript's from 47.4 M to 49.2 M (+3.8 %).
+  - A node an accessor returns (`fn.parameters()`) offers the steps at run time, by its route, but not by type. Marking accessor results is a second step with a design of its own, because it changes what the generated portable build types accept.
+  - `includes(node)` takes a plain node.
+  - *Open:* with the mark, a type guard a caller writes over the plain type, `filter((n): n is T.Call.Parsed => …)`, no longer fits the parameter. A `filter` signature that still takes such a guard is tried first; if none works, the break is its own decision before anything is built.
+- **`$parent` goes back over one `$children` edge.** `node.$query().$parent` starts at the node, `node.$query().$descendants.$parent` at each descendant. A list that `$children` shows is the parent of its items; a holder that exists only in storage is passed through to the nearest node `$children` shows. Reading through a wrapper's getter gives an item no other parent. `$ancestors` runs from the parent to the root, without the node itself, and may climb above the node a query started at. It ends at the root that owns the node, in a project too.
+- **An item of a list that is its own root has that list as its parent, and nothing above it** (the user, 2026-12-29). Such an item has a route in both storages. An edit through it is still refused ("this list stands alone"), because the route doesn't keep the list alive; see the [rendered-text design](2026-12-16-textref-rendered-text-design.md#routes-on-borrowed-views).
+- **A view of parents** holds each input's parents in order, repeats included; a root adds none. The steps after it see the kinds of the parents. `ids.$ancestors.at(0)` picks once over the whole sequence, and a window applies where it is written.
+- **In a recorded condition** each step is taken from the item the condition is about, also inside a test on a slot's items. `$parent` has one node or none, `$ancestors` any number. `ofType`, a window, `at`, `count` and `some` apply to them as to a slot. `i.$parent.name.eq('main')` asks for a parent that has that name. At a root `some` fails and a count is 0. That differs from a node with no route, where the question is an error.
+- **Each node returned has its own route** for an edit, and two returns of one node follow the rules of a batch for two edits of one place. A bare keyword can be gone over while its holder is known; once returned it is a number, with no route. A hole in a list is no node, and has no parent to ask for.
 
 ## 3. The views
 
@@ -110,9 +137,18 @@ A condition is recorded: the function gets a stand-in for the node, calls its te
 | `a.and(b)`, `a.or(b)`, `a.not()` | both, one, or not |
 
 - **Two tests can be met by two items.** `n.ps.some(a).and(n.ps.some(b))` holds when one parameter meets `a` and another `b`. `n.ps.some(p => a(p).and(b(p)))` asks for one that meets both. `not` turns the finished condition round.
-- **Inside `some`, `p` can be any kind the slot holds.** `p.name` is allowed when at least one of those kinds has a `name`, and an item of another kind doesn't match (the user, 2026-12-27: "Test fails on those kinds"). A python parameter can be nine kinds, and three have a `name`; without the rule the example above would be refused. A name none of them has is still an error, and so is asking one item for slots that no one kind has together, as in `some(p => p.name.eq('x').and(p.pattern.eq('x')))`. `where` over several kinds still takes only the slots they all have. `p.is('async')` follows the same rule, as `n.slot.is('async')` does.
-- **A condition inside `some` is about the kinds that have the slots it reads** (the user, 2026-12-27: "Skip it"). `p.name.eq('x')` is about the kinds with a `name`, `a.and(b)` about those of both sides, `a.or(b)` about those of either, and `a.not()` about the same ones as `a`. So `some(p => p.name.eq('x').not())` asks for a parameter that has a name other than `x`, and `def f(y)`, whose plain `y` has no `name`, doesn't match.
-- **`where` differs on purpose.** There a missing slot fails every test and `not` around it holds, as [below](#keywords-and-slots-a-form-doesnt-have). A `where` callback can only name slots that all its kinds have, so the difference shows only on a form without the slot. Letting `where` narrow its nodes the same way is a step of its own, because it would also narrow their type.
+- **Inside `some`, `p` can be any kind the slot holds.** `p.name` is allowed when at least one of those kinds has a `name`. A name none of them has is an error.
+- **A test on a slot the item doesn't have fails, and `not` turns that round** (the user, 2026-12-28: "New meaning: `not` complements"). So an item of a kind without the slot fails `p.name.eq('x')` and meets `p.name.eq('x').not()`. This replaces the rulings of 2026-12-27, by which a condition was only about the kinds that have the slots it reads. *Not built: the code still has the rule of 2026-12-27.*
+
+  | `f.parameters.some(p => p.name.eq('x').not())` | until now | from now |
+  | --- | --- | --- |
+  | `def f(x: int)` | no | no |
+  | `def f(y=1)` | yes | yes |
+  | `def f(y)`, whose plain `y` has no `name` | no | **yes** |
+  | `def f(*x)` | no | **yes** |
+
+  Asking one item for slots that no one kind has together, as in `p.name.eq('x').and(p.pattern.eq('x'))`, is refused today and is false for every item from then on.
+- **`where` over several kinds takes the slots they all have.** A form without a slot fails every test on it and `not` around it holds, as [below](#keywords-and-slots-a-form-doesnt-have), which is the rule `some` now shares. Whether `where` may name a slot only some of its kinds have, and narrow its nodes by it, is a step of its own, because it would also narrow their type.
 - **A place and a count are whole numbers,** and a count is never negative. Anything else is refused when the view is made.
 - **The whole text** can be asked of a kind that has `$text()`. A text made of parts is asked by its parts, and the refusal names them: typescript's `#p` by `n.content.eq('p')`, rust's `'a` by `n.name.eq('a')`.
 - **Texts are compared as they are written.** Nothing is cut off, decoded or folded.
@@ -127,9 +163,10 @@ A condition is recorded: the function gets a stand-in for the node, calls its te
 | there, and not set | fails | holds | holds |
 | not on this form | fails | fails | holds |
 
-Three things are kept apart everywhere:
+Four things are kept apart everywhere:
 
 - **Nothing in the slot:** a missing value, an empty list, a keyword that isn't there. It has no items, and `count().eq(0)` holds. An empty string is one item.
+- **A hole in a list,** as in typescript's `[a, , b]`: the getter gives `null` for it, so it is an item. `count()` and `some()` include it, and places count past it: `b` is at 2. It has no text and is no node, so `eq` and `match` fail on it, and so does every condition inside `some`, `not` included. A binding's anchored step, a leading or trailing `.` in its pattern, names a node, as in tree-sitter, so it skips holes.
 - **No such slot on this form.** Every test on it fails, `count().eq(0)` too. Only `not` around it holds.
 - **An error:** an unknown slot, a wrong value, a read that is over. It is reported, and no `not` turns it into a hit.
 
@@ -242,6 +279,8 @@ fns.forEach(fn => root.$update(d => { d.statements.push(testFor(fn)); }));
 - **Only hits come back.** No node that failed, no text of the file, no positions to test in JavaScript.
 - **Batches grow** from 1 hit through 4, 16, 64 and 256 up to 65,536. The first hit comes quickly, and a long result costs few calls. Every batch size gives the same items in the same order.
 - **Nothing stays open in Rust between two batches.** JavaScript holds where to go on, as plain data. Stopping early needs no call. Each hit carries its own place, never that of the batch.
+- **An upward step reads the walk's own stack.** The nodes above the one being tested are the ones the walk is standing in, above the route of the node the query started at, so a parent costs no link, no index and no second structure. A candidate is tested before any route is made for it, and a rejected one gets none. A plan without upward steps carries nothing more than today. *Not built.*
+- **A returned parent has the route an edit uses,** which is the front part of the route of the node it was reached from, holders that only storage has included. No wrapper around a node, no pointer to a parent and no index from child to parent exists for queries alone. *Not built.*
 - **A window counted from the end** needs the number of items first. Rust counts them, then reads the window.
 - **A plan is compiled once per engine,** its patterns with it, and kept in a cache with a limit. It holds no node and no file.
 - **What crosses is numbers and the texts that were given,** not JSON. *Not built: today the plan and the results are JSON.*
@@ -254,7 +293,7 @@ fns.forEach(fn => root.$update(d => { d.statements.push(testFor(fn)); }));
 | the node's own text (`$text`) | what `$text()` returns |
 | a leaf or a word in a slot | its spelling |
 | a word the source doesn't spell out | its kind's own text (the user, 2026-12-25), so parsed and built code answer alike. The automatic semicolon after `foo()` in `foo()⏎bar();` is `\n`, the end of a go file is the NUL character. A word the parser adds to repair broken code counts as one of these (the user, 2026-12-25): `terminator.eq(';')` finds a statement whose `;` is missing, and the root's `$errors` lists every added word. Broken code between the tokens of a word doesn't change its text either. This is about queries only: a portable read hands back what holds such a word as the node ([portable API, section 2](2026-12-25-portable-api-design.md#2-what-a-parse-returns)) |
-| a node with parts in a slot | the code of that node as it was read, with everything between its parts. In python, `n.callee.match(/^self\./)` finds the calls of `self`'s methods |
+| a node with parts in a slot, as it was read | the code of that node as it was read, with everything between its parts. In python, `n.callee.match(/^self\./)` finds the calls of `self`'s methods |
 | a value nobody read, as in a guard on a built node | what the model knows exactly. If that isn't enough, the test is refused. Nothing is rendered to guess |
 | the text of a built or changed node that has parts, in a query's text condition | its rendered text (the user, 2026-12-29: "test the rendered text, yes"), so `calls.where(c => c.callee.match(/^self\./))` finds a built `self.run()` as it finds a parsed one. Only such a condition renders, and only the node it asks. A name, a literal and a keyword have their exact text without rendering. *Not built; it comes with queries on built and edited trees* |
 
@@ -267,20 +306,18 @@ Where the two still differ, each stated in `query-open-differences.test.ts`:
 - a test for a trailing comma on a node that wraps its list, as in rust's `g(1u8, 2,)`: JavaScript finds it, Rust doesn't;
 - a word the grammar spells in more than one way, as the prefix of python's `UR'a'`: JavaScript reads the one spelling its accessor returns, `ur`, and Rust the text as it is written, which is right.
 
-In one case both differ from the getter: **a hole in a list,** as in typescript's `[a, , b]`. The getter gives `null` for it, so it is an item, and counts and places should include it. Both evaluators skip it. It concerns `Array.elements` in typescript, `ArrayRankSpecifier.expressions` and `ArrayType.rank` in C#, and `Alternation.terms` in regex.
-
 **Why two:** testing in JavaScript alone would send every candidate's text across, or read every candidate. On the measured files that costs up to 1.4 times and up to 16 times as much. The [measurements](../probes/2026-10-08-one-query-evaluator/README.md) have the numbers. Rust alone would cost a guard a call of 1.3 to 19 µs, against about 1 µs in JavaScript.
 
 ## 11. Later
 
-- **Parents:** `$ancestors`, siblings, `within` and `containing` wait for links to the parent in Rust.
+- **Siblings, `within` and `containing`.** Parents and ancestors are in [upward navigation](#upward-navigation).
 - **Removing or replacing by value** instead of by place.
 - **A shorter way to write a condition,** `n => n == needle`. A function's source doesn't show the values it captured, so nothing reads it at run time. A step before the type check could rewrite such a line. That is an experiment of its own, and `where(needle)` stays.
 - **A condition as a tree-sitter query,** for tools that run queries themselves. It is exported only if it finds exactly the same in every supported binding, and otherwise refused by name. sittir itself never runs an exported one.
 
 ### What an exported query can hold
 
-- **Not:** a negated text test on a slot with several values, two texts at one such slot, a test for an item by its place, the absence of a slot without a field, anything inside a token, a hidden kind or a node that forwards to its content, and the steps of a view.
+- **Not:** a negated text test on a slot with several values, two texts at one such slot, a test for an item by its place, the absence of a slot without a field, anything inside a token, a hidden kind or a node that forwards to its content, the steps of a view, and an upward step unless the whole condition can be said exactly.
 - **Patterns** only where Rust's `regex` and JavaScript with and without `u` agree: ASCII characters and classes that aren't negated, `^`, `$`, groups, alternatives and the usual repeats. Not `.`, `\w`, `\d`, `\s`, `\b`, `\p{…}` or characters outside ASCII. `#eq?` is always exact.
 - **How it is built.** Each alternative of the condition becomes a pattern of its own. All tests on a slot share one capture, a test stands inside the pattern it belongs to, and it sits only on a capture that is never empty, since the bindings disagree about an empty one.
 - **Before it ships:** a test for each refusal, and both bindings compared with sittir's own answer on the measured files.
@@ -289,10 +326,10 @@ In one case both differ from the getter: **a hole in a list,** as in typescript'
 
 - `x.slot()` and `[...x.$query().slot]` have the same items. Only for a repeated keyword the accessor gives their number instead.
 - A condition selects the same nodes in Rust and in JavaScript.
-- A hit is the same node, at the same place, as one reached by hand, whatever the batch size.
+- A hit is the same node, at the same place, as one reached by hand, whatever the batch size. Neither has `$parent` as a member, and their two `$query()` facets give the same parent, the same ancestors in the same order, and the same place for an edit of each.
 - A function of the caller sees the items and numbers of the view as written. No step is moved past it.
 - A rejected node is never read: `where('x').count()` makes no node in JavaScript, and `where('x').find()` at most one.
-- An edit that fails or changes nothing leaves every view and every begun walk usable. An edit that succeeds ends the walks on that code.
+- An edit that fails or changes nothing leaves every view and every begun walk usable. An edit in place that succeeds ends the walks on that code. `$with` returns a copy and leaves the walks on its input as they were.
 - After a loop of edits there is one change of the tree, and none if nothing was changed.
 - On a file whose query took more than a millisecond, a change that makes it more than twice as slow stops the work, and so does any difference in the hits that nobody can explain.
 
