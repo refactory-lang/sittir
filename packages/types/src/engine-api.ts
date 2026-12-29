@@ -9,7 +9,7 @@ import type { PortableCarried, PortableModules, PortableTypes } from './portable
 import type { ReadOf } from './vocabulary/input.ts';
 import type { Read } from './vocabulary/index.ts';
 import type { FeatureContract, Offered, PathTree } from './vocabulary/contract.ts';
-import type { AnyOutside, GrammarMap, Paths, Unmapped } from './vocabulary/map.ts';
+import type { AnyOutside, Paths, Unmapped } from './vocabulary/map.ts';
 
 export interface TriviaFacts<Kind extends number = number> {
 	kindName(type: Kind): string | undefined;
@@ -742,7 +742,10 @@ export interface PortableSurface<API extends PortableLanguageAPI> extends Engine
  * A flag stands for its feature and every feature that one builds on: `{ classes: true }` includes methods.
  */
 export interface WithFeatures<C extends object = {}> extends EngineIdentity, Disposable {
-	/** Per vocabulary path, the function that builds it from a structure of `C`; a path `C` lacks is refused, naming the feature. */
+	/**
+	 * Per vocabulary path, the function that builds it from a structure of `C`. A path `C` lacks is refused, naming the feature,
+	 * and so is one that some language with `C` does not build, naming the languages.
+	 */
 	readonly build: PathTree<FeatureContract<C>, 'build'>;
 	/** Parses `source` into one structure, as {@link PortableSurface.parse} does. A value outside `C` keeps its own `$path`. */
 	readonly parse: (source: string | Uint8Array, options?: ParseOptions) => Read<FeatureContract<C>, 'file'>;
@@ -767,6 +770,8 @@ export interface WithFeatures<C extends object = {}> extends EngineIdentity, Dis
 	/**
 	 * Per vocabulary path, a guard that holds for a node or a structure reading as it, and narrows a structure to the path's
 	 * members. A value outside `C` is looked into only through these: its `$path` alone does not say which members it has.
+	 * A node in the value's type stays in the narrowed type, since it reads as the path and is not the structure: check
+	 * {@link WithFeatures.isNode} before reading a member of a value that may be one.
 	 */
 	readonly is: PathTree<FeatureContract<C>, 'is'>;
 }

@@ -24,8 +24,10 @@ import {
 	restatedHeritage,
 	restatedTest,
 	UNFIT_RESTATED,
-	type UnfitRestated
+	type UnfitRestated,
+	WITHHELD_BUILDS
 } from './write.ts';
+import { languageBuilds, withheldBuilds, withheldReport } from './builds.ts';
 
 export interface VocabularyFeaturesOptions {
 	readonly write?: boolean;
@@ -43,7 +45,9 @@ export async function generate(dir: string = VOCABULARY_DIR): Promise<Generated>
 	const p = plan(source);
 	const files = new Map<string, string>();
 	if (p.issues.length > 0) return { plan: p, files };
-	files.set(AUGMENTATION, await formatSource(join(dir, AUGMENTATION), augmentation(source, p, unfitRestated(dir))));
+	const languages = await languageBuilds(source);
+	files.set(AUGMENTATION, await formatSource(join(dir, AUGMENTATION), augmentation(source, p, unfitRestated(dir), languages)));
+	if (languages.length > 0) files.set(WITHHELD_BUILDS, `${JSON.stringify(withheldReport(withheldBuilds(p, languages), languages), null, '\t')}\n`);
 	files.set(FEATURES_INDEX, await formatSource(join(dir, FEATURES_INDEX), featuresIndex(p)));
 	for (const [file, text] of restatedSources(dir, p)) files.set(file, text);
 	for (const [file, text] of restatedTests(dir, source, p)) files.set(file, await formatSource(join(dir, file), text));

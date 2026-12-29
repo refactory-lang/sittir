@@ -29751,6 +29751,1096 @@ declare module './contract.ts' {
 		readonly 'wildcard-patterns': features.WildcardPatterns;
 		readonly 'wildcard-types': features.WildcardTypes;
 	}
+	interface LanguageFeatures {
+		readonly csharp:
+			| 'abstract-classes'
+			| 'abstract-fields'
+			| 'accessor-signatures'
+			| 'accessors'
+			| 'annotated-constants'
+			| 'annotated-lambdas'
+			| 'arguments'
+			| 'array-creation-expressions'
+			| 'async-await'
+			| 'async-function-expressions'
+			| 'async-function-signatures'
+			| 'async-iteration'
+			| 'async-lambdas'
+			| 'async-resources'
+			| 'attribute-arguments'
+			| 'attribute-targets'
+			| 'attributes'
+			| 'auto-accessors'
+			| 'base-lists'
+			| 'block-comments'
+			| 'byte-strings'
+			| 'c-family-unary-operators'
+			| 'characters'
+			| 'checked-arithmetic'
+			| 'class-attributes'
+			| 'class-literals'
+			| 'class-visibility'
+			| 'class-where-clauses'
+			| 'classes'
+			| 'coalescing-assignment'
+			| 'composite-literals'
+			| 'comprehension-clauses'
+			| 'conditional-casts'
+			| 'conditional-expressions'
+			| 'constant-attributes'
+			| 'constant-bindings'
+			| 'constant-declarator-lists'
+			| 'constants'
+			| 'constructor-initializers'
+			| 'constructor-names'
+			| 'constructor-patterns'
+			| 'constructor-signatures'
+			| 'coroutines'
+			| 'counted-loop-lists'
+			| 'counted-loops'
+			| 'csharp-declarations'
+			| 'csharp-expressions'
+			| 'csharp-patterns'
+			| 'csharp-statements'
+			| 'csharp-types'
+			| 'declaration-patterns'
+			| 'declarator-lists'
+			| 'default-arguments'
+			| 'destructors'
+			| 'destructuring'
+			| 'disposable-declarations'
+			| 'doc-comments'
+			| 'elisions'
+			| 'enum-member-attributes'
+			| 'enum-underlying-types'
+			| 'enumerations'
+			| 'events'
+			| 'exception-filters'
+			| 'exceptions'
+			| 'explicit-interface-implementations'
+			| 'explicit-overrides'
+			| 'expression-bodied-members'
+			| 'field-attributes'
+			| 'field-declarator-lists'
+			| 'fields-and-modifiers'
+			| 'file-visibility'
+			| 'final-classes'
+			| 'for-each-targets'
+			| 'foreign-function-interface'
+			| 'foreign-functions'
+			| 'format-specifiers'
+			| 'function-attributes'
+			| 'function-expressions'
+			| 'function-pointer-types'
+			| 'function-return-types'
+			| 'function-signatures'
+			| 'function-types'
+			| 'generic-calls'
+			| 'generic-classes'
+			| 'generic-functions'
+			| 'generic-signatures'
+			| 'goto-statements'
+			| 'if-alternative'
+			| 'import-aliases'
+			| 'import-bindings'
+			| 'import-paths'
+			| 'increment-decrement'
+			| 'indexers'
+			| 'inferred-construction'
+			| 'inferred-types'
+			| 'interface-visibility'
+			| 'interfaces'
+			| 'internal-visibility'
+			| 'interpolated-strings'
+			| 'intersection-visibility'
+			| 'key-value-pairs'
+			| 'labeled-statements'
+			| 'line-doc-comments'
+			| 'literal-facets'
+			| 'literal-suffixes'
+			| 'lock-statements'
+			| 'manifest-typing'
+			| 'member-overrides'
+			| 'method-return-types'
+			| 'method-signatures'
+			| 'methods'
+			| 'module-declarations'
+			| 'module-visibility'
+			| 'modules'
+			| 'multiway-branch'
+			| 'named-arguments'
+			| 'named-tuple-members'
+			| 'nested-types'
+			| 'new-expressions'
+			| 'non-null-assertions'
+			| 'nullable-types'
+			| 'nullish-coalescing'
+			| 'object-initializers'
+			| 'object-literals'
+			| 'operator-overloading'
+			| 'optional-chaining'
+			| 'overloading'
+			| 'parametric-polymorphism'
+			| 'path-aliases'
+			| 'pattern-cases'
+			| 'pattern-variables'
+			| 'pointer-member-access'
+			| 'post-test-loops'
+			| 'primary-constructors'
+			| 'primitive-character-types'
+			| 'primitive-integer-types'
+			| 'primitive-object-types'
+			| 'primitive-pointer-sized-integer-types'
+			| 'primitive-sized-number-types'
+			| 'primitive-string-types'
+			| 'primitive-types'
+			| 'primitive-void-types'
+			| 'property-accessors'
+			| 'property-annotations'
+			| 'query-expressions'
+			| 'range-expressions'
+			| 'raw-interpolated-strings'
+			| 'raw-pointer-types'
+			| 'raw-strings'
+			| 'readonly-members'
+			| 'readonly-methods'
+			| 'receiver-references'
+			| 'records'
+			| 'reference-parameters'
+			| 'reference-types'
+			| 'references'
+			| 'resource-management'
+			| 'resource-statements'
+			| 'rest-patterns'
+			| 'sizeof-expressions'
+			| 'spreads'
+			| 'standalone-attributes'
+			| 'static-classes'
+			| 'static-imports'
+			| 'static-lambdas'
+			| 'static-members'
+			| 'static-methods'
+			| 'static-properties'
+			| 'static-types'
+			| 'string-interpolation'
+			| 'struct-attributes'
+			| 'struct-conformance'
+			| 'struct-field-initializers'
+			| 'struct-members'
+			| 'struct-patterns'
+			| 'struct-visibility'
+			| 'structs'
+			| 'superclass-references'
+			| 'switch-expressions'
+			| 'switch-patterns'
+			| 'throw-expressions'
+			| 'tuple-patterns'
+			| 'tuple-types'
+			| 'tuples'
+			| 'type-annotations'
+			| 'type-attributes'
+			| 'type-patterns'
+			| 'type-tests'
+			| 'type-visibility'
+			| 'union-visibility'
+			| 'unsafe-code'
+			| 'unsigned-shift'
+			| 'variadic-parameters'
+			| 'variance-annotations'
+			| 'verbatim-strings'
+			| 'virtual-members'
+			| 'visibility'
+			| 'volatile-fields'
+			| 'where-clauses'
+			| 'wildcard-imports'
+			| 'wildcard-patterns';
+		readonly go:
+			| 'annotated-constants'
+			| 'block-comments'
+			| 'bounded-quantification'
+			| 'c-family-unary-operators'
+			| 'characters'
+			| 'complex-numbers'
+			| 'composite-literals'
+			| 'constant-declarator-lists'
+			| 'constants'
+			| 'conversion-expressions'
+			| 'counted-loops'
+			| 'declarator-lists'
+			| 'deferred-execution'
+			| 'explicit-fallthrough'
+			| 'explicit-receivers'
+			| 'fields-and-modifiers'
+			| 'function-expression-parameters'
+			| 'function-expressions'
+			| 'function-signatures'
+			| 'function-types'
+			| 'generic-calls'
+			| 'generic-functions'
+			| 'generic-signatures'
+			| 'generic-type-aliases'
+			| 'go-declarations'
+			| 'go-expressions'
+			| 'go-statements'
+			| 'go-types'
+			| 'goto-statements'
+			| 'hexadecimal-floats'
+			| 'if-alternative'
+			| 'imaginary-integer-radixes'
+			| 'import-bindings'
+			| 'import-lists'
+			| 'increment-decrement'
+			| 'instantiation-expressions'
+			| 'interface-visibility'
+			| 'interfaces'
+			| 'key-value-pairs'
+			| 'labeled-control-flow'
+			| 'labeled-statements'
+			| 'literal-facets'
+			| 'map-literals'
+			| 'map-types'
+			| 'method-signatures'
+			| 'methods'
+			| 'module-visibility'
+			| 'modules'
+			| 'multiway-branch'
+			| 'namespace-imports'
+			| 'object-types'
+			| 'package-clauses'
+			| 'parametric-polymorphism'
+			| 'parenthesized-types'
+			| 'primitive-character-types'
+			| 'primitive-integer-types'
+			| 'primitive-pointer-sized-integer-types'
+			| 'primitive-sized-number-types'
+			| 'primitive-string-types'
+			| 'primitive-types'
+			| 'raw-strings'
+			| 'reference-types'
+			| 'references'
+			| 'selection-initializers'
+			| 'sized-array-types'
+			| 'slice-expressions'
+			| 'spreads'
+			| 'static-types'
+			| 'struct-literals'
+			| 'struct-visibility'
+			| 'structs'
+			| 'top-level-visibility'
+			| 'type-aliases'
+			| 'type-annotations'
+			| 'type-assertions'
+			| 'type-operators'
+			| 'union-types'
+			| 'variadic-parameters'
+			| 'visibility'
+			| 'wildcard-imports'
+			| 'wildcard-patterns';
+		readonly java:
+			| 'abstract-classes'
+			| 'annotated-constants'
+			| 'array-creation-expressions'
+			| 'array-dimensions'
+			| 'assertions'
+			| 'attribute-arguments'
+			| 'attributed-types'
+			| 'attributes'
+			| 'block-comments'
+			| 'bounded-quantification'
+			| 'c-family-unary-operators'
+			| 'characters'
+			| 'class-attributes'
+			| 'class-literals'
+			| 'class-visibility'
+			| 'classes'
+			| 'composite-literals'
+			| 'conditional-expressions'
+			| 'constant-attributes'
+			| 'constant-bindings'
+			| 'constant-declarator-lists'
+			| 'constant-parameters'
+			| 'constants'
+			| 'constructor-names'
+			| 'constructor-patterns'
+			| 'counted-loop-lists'
+			| 'counted-loops'
+			| 'declaration-patterns'
+			| 'declarator-lists'
+			| 'doc-comments'
+			| 'enum-conformance'
+			| 'enum-member-attributes'
+			| 'enumerations'
+			| 'exception-specifications'
+			| 'exceptions'
+			| 'explicit-receivers'
+			| 'field-attributes'
+			| 'field-declarator-lists'
+			| 'fields-and-modifiers'
+			| 'file-attributes'
+			| 'final-classes'
+			| 'for-each-targets'
+			| 'foreign-function-interface'
+			| 'generic-calls'
+			| 'generic-classes'
+			| 'generic-constructors'
+			| 'generic-signatures'
+			| 'hexadecimal-floats'
+			| 'if-alternative'
+			| 'import-paths'
+			| 'increment-decrement'
+			| 'interface-conformance'
+			| 'interface-visibility'
+			| 'interfaces'
+			| 'intersection-types'
+			| 'java-declarations'
+			| 'java-expressions'
+			| 'java-modules'
+			| 'java-patterns'
+			| 'java-statements'
+			| 'labeled-control-flow'
+			| 'labeled-statements'
+			| 'literal-facets'
+			| 'literal-suffixes'
+			| 'lock-statements'
+			| 'member-references'
+			| 'method-return-types'
+			| 'method-signatures'
+			| 'methods'
+			| 'module-declarations'
+			| 'module-visibility'
+			| 'modules'
+			| 'multiline-strings'
+			| 'multiway-branch'
+			| 'named-arguments'
+			| 'new-expressions'
+			| 'octal-suffixes'
+			| 'open-modules'
+			| 'overloading'
+			| 'package-clauses'
+			| 'parametric-polymorphism'
+			| 'pattern-variables'
+			| 'post-test-loops'
+			| 'primary-constructors'
+			| 'primitive-character-types'
+			| 'primitive-integer-types'
+			| 'primitive-sized-number-types'
+			| 'primitive-types'
+			| 'primitive-void-types'
+			| 'readonly-members'
+			| 'receiver-parameters'
+			| 'receiver-references'
+			| 'records'
+			| 'resource-management'
+			| 'resource-statements'
+			| 'single-inheritance'
+			| 'specialization'
+			| 'static-classes'
+			| 'static-imports'
+			| 'static-initializers'
+			| 'static-members'
+			| 'static-methods'
+			| 'static-types'
+			| 'string-interpolation'
+			| 'superclass-references'
+			| 'switch-expressions'
+			| 'switch-patterns'
+			| 'tagged-templates'
+			| 'type-annotations'
+			| 'type-attributes'
+			| 'type-tests'
+			| 'type-visibility'
+			| 'union-types'
+			| 'union-visibility'
+			| 'unsigned-shift'
+			| 'valued-breaks'
+			| 'variadic-parameters'
+			| 'visibility'
+			| 'volatile-fields'
+			| 'wildcard-imports'
+			| 'wildcard-patterns'
+			| 'wildcard-types';
+		readonly python:
+			| 'accessor-annotations'
+			| 'accessor-overrides'
+			| 'accessors'
+			| 'annotated'
+			| 'annotated-constants'
+			| 'arbitrary-precision-integers'
+			| 'arguments'
+			| 'assertions'
+			| 'async-await'
+			| 'async-contexts'
+			| 'async-iteration'
+			| 'async-resources'
+			| 'asynchronous'
+			| 'attribute-arguments'
+			| 'attributes'
+			| 'bare-tuples'
+			| 'base-lists'
+			| 'big-integer-radixes'
+			| 'bounded-quantification'
+			| 'byte-strings'
+			| 'c-family-unary-operators'
+			| 'class-attributes'
+			| 'classes'
+			| 'complex-numbers'
+			| 'comprehension-clauses'
+			| 'comprehensions'
+			| 'conditional-expressions'
+			| 'constants'
+			| 'constrained-type-parameters'
+			| 'constructor-patterns'
+			| 'coroutines'
+			| 'decorators'
+			| 'default-arguments'
+			| 'destructuring'
+			| 'ellipsis-literal'
+			| 'encapsulation'
+			| 'exceptions'
+			| 'exec-statements'
+			| 'executable-class-bodies'
+			| 'explicit-overrides'
+			| 'exponentiation-and-membership'
+			| 'for-each-targets'
+			| 'format-specifiers'
+			| 'format-strings'
+			| 'from-imports'
+			| 'function-attributes'
+			| 'function-return-types'
+			| 'generators'
+			| 'generic'
+			| 'generic-classes'
+			| 'generic-constructors'
+			| 'generic-functions'
+			| 'generic-type-aliases'
+			| 'identity-comparison'
+			| 'if-alternative'
+			| 'implicit-concatenation'
+			| 'import-aliases'
+			| 'import-bindings'
+			| 'import-lists'
+			| 'interpolated-strings'
+			| 'key-value-pairs'
+			| 'key-value-patterns'
+			| 'lazy-imports'
+			| 'leading-point-floats'
+			| 'literal-facets'
+			| 'map-literals'
+			| 'mapping-patterns'
+			| 'match-expressions'
+			| 'method-return-types'
+			| 'methods'
+			| 'modules'
+			| 'multiline-byte-strings'
+			| 'multiline-strings'
+			| 'named-accessors'
+			| 'named-arguments'
+			| 'named-imports'
+			| 'namespace-imports'
+			| 'nested-types'
+			| 'nullable-types'
+			| 'object-oriented'
+			| 'param-specs'
+			| 'parametric-polymorphism'
+			| 'pattern-cases'
+			| 'pattern-matching'
+			| 'pattern-variables'
+			| 'primitive-integer-types'
+			| 'primitive-string-types'
+			| 'primitive-types'
+			| 'print-statements'
+			| 'python-declarations'
+			| 'python-destructuring'
+			| 'python-operators'
+			| 'python-statements'
+			| 'python-type-forms'
+			| 'raw-interpolated-strings'
+			| 'raw-string-forms'
+			| 'raw-strings'
+			| 'resource-management'
+			| 'resource-statements'
+			| 'rest-patterns'
+			| 'scope-declarations'
+			| 'set-literals'
+			| 'slice-expressions'
+			| 'special-methods'
+			| 'spread-types'
+			| 'spreads'
+			| 'static-methods'
+			| 'string-interpolation'
+			| 'struct-patterns'
+			| 'tuple-patterns'
+			| 'tuples'
+			| 'type-aliases'
+			| 'type-annotations'
+			| 'type-expressions'
+			| 'unicode-strings'
+			| 'union-types'
+			| 'variadic-type-parameters'
+			| 'wildcard-imports'
+			| 'wildcard-patterns';
+		readonly rust:
+			| 'algebraic-data-types'
+			| 'annotated'
+			| 'annotated-constants'
+			| 'annotated-lambdas'
+			| 'arguments'
+			| 'associated-types'
+			| 'async-await'
+			| 'async-blocks'
+			| 'async-function-signatures'
+			| 'async-lambdas'
+			| 'asynchronous'
+			| 'attributes'
+			| 'bare-trait-objects'
+			| 'block-comments'
+			| 'bottom-types'
+			| 'bound-clauses'
+			| 'bounded-quantification'
+			| 'byte-strings'
+			| 'c-strings'
+			| 'characters'
+			| 'compile-time-evaluation'
+			| 'const-generics'
+			| 'constants'
+			| 'constructor-patterns'
+			| 'conversion-expressions'
+			| 'coroutines'
+			| 'destructuring'
+			| 'doc-comments'
+			| 'enum-member-attributes'
+			| 'enumerations'
+			| 'error-propagation'
+			| 'explicit-receivers'
+			| 'field-attributes'
+			| 'fields-and-modifiers'
+			| 'for-each-targets'
+			| 'foreign-function-interface'
+			| 'foreign-functions'
+			| 'foreign-modules'
+			| 'function-receivers'
+			| 'function-return-types'
+			| 'function-signatures'
+			| 'function-types'
+			| 'generator-blocks'
+			| 'generic'
+			| 'generic-calls'
+			| 'generic-function-types'
+			| 'generic-functions'
+			| 'generic-items'
+			| 'generic-signatures'
+			| 'generic-type-aliases'
+			| 'higher-rank-polymorphism'
+			| 'if-alternative'
+			| 'import-aliases'
+			| 'import-bindings'
+			| 'import-paths'
+			| 'import-trees'
+			| 'inclusive-ranges'
+			| 'inner-doc-comments'
+			| 'instantiation-expressions'
+			| 'interfaces'
+			| 'internal-visibility'
+			| 'item-where-clauses'
+			| 'labeled-control-flow'
+			| 'let-patterns'
+			| 'lifetimes'
+			| 'line-doc-comments'
+			| 'literal-suffixes'
+			| 'loop-labels'
+			| 'manifest-typing'
+			| 'match-expressions'
+			| 'method-return-types'
+			| 'method-signatures'
+			| 'methods'
+			| 'module-declarations'
+			| 'module-visibility'
+			| 'modules'
+			| 'octal-suffixes'
+			| 'open-type-extension'
+			| 'parametric-polymorphism'
+			| 'parenthesized-types'
+			| 'path-aliases'
+			| 'pattern-cases'
+			| 'pattern-matching'
+			| 'pattern-variables'
+			| 'primitive-character-types'
+			| 'primitive-integer-types'
+			| 'primitive-pointer-sized-integer-types'
+			| 'primitive-sized-number-types'
+			| 'primitive-string-types'
+			| 'primitive-types'
+			| 'primitive-wide-integer-types'
+			| 'range-expressions'
+			| 'raw-pointer-types'
+			| 'raw-strings'
+			| 'receiver-parameters'
+			| 'receiver-references'
+			| 'reference-types'
+			| 'references'
+			| 'rust-declarations'
+			| 'rust-expressions'
+			| 'scoped-visibility'
+			| 'sized-array-types'
+			| 'specialization'
+			| 'standalone-attributes'
+			| 'static-lambdas'
+			| 'static-methods'
+			| 'static-storage'
+			| 'static-types'
+			| 'struct-field-initializers'
+			| 'struct-literals'
+			| 'struct-patterns'
+			| 'struct-visibility'
+			| 'structs'
+			| 'syntactic-metaprogramming'
+			| 'systems-types'
+			| 'top-level-visibility'
+			| 'traits'
+			| 'tuple-patterns'
+			| 'tuple-structs'
+			| 'tuple-types'
+			| 'tuples'
+			| 'type-aliases'
+			| 'type-annotations'
+			| 'typeclasses'
+			| 'unit-values'
+			| 'unsafe-code'
+			| 'untagged-unions'
+			| 'valued-blocks'
+			| 'valued-breaks'
+			| 'variadic-parameters'
+			| 'visibility'
+			| 'where-clauses'
+			| 'wildcard-imports'
+			| 'wildcard-patterns';
+		readonly typescript:
+			| 'abstract-accessors'
+			| 'abstract-classes'
+			| 'abstract-fields'
+			| 'accessor-annotations'
+			| 'accessor-overrides'
+			| 'accessor-signatures'
+			| 'accessors'
+			| 'ambient-declarations'
+			| 'annotated'
+			| 'annotated-function-expressions'
+			| 'annotated-lambdas'
+			| 'arbitrary-precision-integers'
+			| 'async-await'
+			| 'async-function-expressions'
+			| 'async-function-signatures'
+			| 'async-iteration'
+			| 'async-lambdas'
+			| 'asynchronous'
+			| 'attribute-arguments'
+			| 'attributes'
+			| 'auto-accessors'
+			| 'bare-new-expressions'
+			| 'big-integer-radixes'
+			| 'block-comments'
+			| 'bottom-types'
+			| 'bounded-quantification'
+			| 'c-family-unary-operators'
+			| 'c-like'
+			| 'class-attributes'
+			| 'class-visibility'
+			| 'classes'
+			| 'coalescing-assignment'
+			| 'coercive-equality'
+			| 'computed-keys'
+			| 'conditional-expressions'
+			| 'constant-bindings'
+			| 'constructor-signatures'
+			| 'coroutines'
+			| 'counted-loops'
+			| 'debugger-statements'
+			| 'declarator-lists'
+			| 'decorators'
+			| 'default-arguments'
+			| 'definite-assignments'
+			| 'destructuring'
+			| 'disposable-declarations'
+			| 'doc-comments'
+			| 'dynamic-scope'
+			| 'elisions'
+			| 'encapsulation'
+			| 'enumerations'
+			| 'exceptions'
+			| 'explicit-overrides'
+			| 'explicit-receivers'
+			| 'exponentiation-and-membership'
+			| 'external-modules'
+			| 'field-attributes'
+			| 'field-encapsulation'
+			| 'field-signatures'
+			| 'fields-and-modifiers'
+			| 'for-each-targets'
+			| 'function-expression-parameters'
+			| 'function-expressions'
+			| 'function-receivers'
+			| 'function-return-types'
+			| 'function-signatures'
+			| 'function-types'
+			| 'generator-functions'
+			| 'generators'
+			| 'generic'
+			| 'generic-calls'
+			| 'generic-classes'
+			| 'generic-expressions'
+			| 'generic-function-types'
+			| 'generic-functions'
+			| 'generic-lambdas'
+			| 'generic-signatures'
+			| 'generic-type-aliases'
+			| 'html-comments'
+			| 'if-alternative'
+			| 'import-aliases'
+			| 'import-bindings'
+			| 'increment-decrement'
+			| 'instantiation-expressions'
+			| 'interface-conformance'
+			| 'interface-extends'
+			| 'interfaces'
+			| 'interpolated-strings'
+			| 'intersection-types'
+			| 'javascript-bindings'
+			| 'javascript-classes'
+			| 'javascript-expressions'
+			| 'javascript-modules'
+			| 'javascript-operators'
+			| 'javascript-statements'
+			| 'key-value-pairs'
+			| 'key-value-patterns'
+			| 'labeled-control-flow'
+			| 'labeled-statements'
+			| 'literal-facets'
+			| 'loop-labels'
+			| 'mapped-types'
+			| 'member-overrides'
+			| 'method-return-types'
+			| 'method-signatures'
+			| 'methods'
+			| 'module-declarations'
+			| 'modules'
+			| 'multiway-branch'
+			| 'named-accessors'
+			| 'named-imports'
+			| 'named-tuple-members'
+			| 'namespace-imports'
+			| 'new-expressions'
+			| 'non-null-assertions'
+			| 'nullish-coalescing'
+			| 'object-literals'
+			| 'object-oriented'
+			| 'object-patterns'
+			| 'object-types'
+			| 'optional-calls'
+			| 'optional-chaining'
+			| 'optional-members'
+			| 'overloading'
+			| 'parametric-polymorphism'
+			| 'parenthesized-types'
+			| 'pattern-declarations'
+			| 'post-test-loops'
+			| 'primitive-object-types'
+			| 'primitive-string-types'
+			| 'primitive-types'
+			| 'primitive-void-types'
+			| 'property-annotations'
+			| 'readonly-members'
+			| 'readonly-methods'
+			| 'reassignable-bindings'
+			| 'receiver-parameters'
+			| 'receiver-references'
+			| 'regular-expressions'
+			| 'resource-management'
+			| 'rest-patterns'
+			| 'sequence-expressions'
+			| 'single-inheritance'
+			| 'spread-types'
+			| 'spreads'
+			| 'static-accessors'
+			| 'static-initializers'
+			| 'static-members'
+			| 'static-methods'
+			| 'static-properties'
+			| 'static-types'
+			| 'string-interpolation'
+			| 'structural-conformance'
+			| 'superclass-references'
+			| 'tagged-templates'
+			| 'tuple-types'
+			| 'type-algebra'
+			| 'type-aliases'
+			| 'type-annotations'
+			| 'type-assertions'
+			| 'type-expressions'
+			| 'type-only-imports'
+			| 'type-operators'
+			| 'type-tests'
+			| 'typed-receivers'
+			| 'typescript-declarations'
+			| 'typescript-types'
+			| 'undefined-value'
+			| 'union-types'
+			| 'unsigned-shift'
+			| 'variance-annotations'
+			| 'visibility';
+	}
+	interface NotBuilt {
+		readonly argument: 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
+		readonly 'argument.named': 'csharp';
+		readonly attribute: 'go';
+		readonly clause: 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
+		readonly 'clause.bounds': 'rust';
+		readonly 'clause.case': 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
+		readonly 'clause.case.switch.rule': 'java';
+		readonly 'clause.comprehension': 'csharp' | 'python';
+		readonly 'clause.import': 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
+		readonly 'clause.import.attributes': 'typescript';
+		readonly comment: 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
+		readonly 'comment.text': 'rust';
+		readonly declaration: 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
+		readonly 'declaration.constant': 'go';
+		readonly 'declaration.constant.protected': 'java';
+		readonly 'declaration.constant.protected.internal': 'java';
+		readonly 'declaration.export': 'typescript';
+		readonly 'declaration.export.specifier': 'typescript';
+		readonly 'declaration.function': 'java';
+		readonly 'declaration.function.extern': 'csharp';
+		readonly 'declaration.import': 'csharp' | 'go' | 'python' | 'rust' | 'typescript';
+		readonly 'declaration.member.accessor.adder.public': 'csharp';
+		readonly 'declaration.member.accessor.adder.signature.public': 'csharp';
+		readonly 'declaration.member.accessor.getter.public': 'csharp';
+		readonly 'declaration.member.accessor.getter.signature.public': 'csharp';
+		readonly 'declaration.member.accessor.remover.public': 'csharp';
+		readonly 'declaration.member.accessor.remover.signature.public': 'csharp';
+		readonly 'declaration.member.accessor.setter.init.public': 'csharp';
+		readonly 'declaration.member.accessor.setter.init.signature.public': 'csharp';
+		readonly 'declaration.member.accessor.setter.public': 'csharp';
+		readonly 'declaration.member.accessor.setter.signature.public': 'csharp';
+		readonly 'declaration.member.constructor.compact.protected': 'java';
+		readonly 'declaration.member.constructor.extern': 'csharp';
+		readonly 'declaration.member.constructor.extern.private': 'csharp';
+		readonly 'declaration.member.constructor.extern.private.protected': 'csharp';
+		readonly 'declaration.member.constructor.extern.protected': 'csharp';
+		readonly 'declaration.member.constructor.extern.protected.internal': 'csharp';
+		readonly 'declaration.member.constructor.extern.public': 'csharp';
+		readonly 'declaration.member.constructor.extern.public.internal': 'csharp';
+		readonly 'declaration.member.constructor.protected': 'java';
+		readonly 'declaration.member.event.signature.abstract.extern': 'csharp';
+		readonly 'declaration.member.event.signature.abstract.extern.private': 'csharp';
+		readonly 'declaration.member.event.signature.abstract.extern.private.protected': 'csharp';
+		readonly 'declaration.member.event.signature.abstract.extern.protected': 'csharp';
+		readonly 'declaration.member.event.signature.abstract.extern.protected.internal': 'csharp';
+		readonly 'declaration.member.event.signature.abstract.extern.public': 'csharp';
+		readonly 'declaration.member.event.signature.abstract.extern.public.internal': 'csharp';
+		readonly 'declaration.member.field': 'rust';
+		readonly 'declaration.member.field.private': 'rust';
+		readonly 'declaration.member.field.protected': 'java';
+		readonly 'declaration.member.field.public': 'rust';
+		readonly 'declaration.member.field.public.internal': 'rust';
+		readonly 'declaration.member.field.public.restricted': 'rust';
+		readonly 'declaration.member.index.signature.abstract.extern': 'csharp';
+		readonly 'declaration.member.index.signature.abstract.extern.private': 'csharp';
+		readonly 'declaration.member.index.signature.abstract.extern.private.protected': 'csharp';
+		readonly 'declaration.member.index.signature.abstract.extern.protected': 'csharp';
+		readonly 'declaration.member.index.signature.abstract.extern.protected.internal': 'csharp';
+		readonly 'declaration.member.index.signature.abstract.extern.public': 'csharp';
+		readonly 'declaration.member.index.signature.abstract.extern.public.internal': 'csharp';
+		readonly 'declaration.member.method.extern': 'csharp' | 'java';
+		readonly 'declaration.member.method.extern.private': 'csharp' | 'java';
+		readonly 'declaration.member.method.extern.private.protected': 'csharp';
+		readonly 'declaration.member.method.extern.protected': 'csharp' | 'java';
+		readonly 'declaration.member.method.extern.protected.internal': 'csharp' | 'java';
+		readonly 'declaration.member.method.extern.public': 'csharp' | 'java';
+		readonly 'declaration.member.method.extern.public.internal': 'csharp';
+		readonly 'declaration.member.method.protected': 'java';
+		readonly 'declaration.member.method.signature': 'go' | 'java';
+		readonly 'declaration.member.method.signature.abstract': 'java';
+		readonly 'declaration.member.method.signature.abstract.private': 'java';
+		readonly 'declaration.member.method.signature.abstract.protected': 'java';
+		readonly 'declaration.member.method.signature.abstract.public': 'java';
+		readonly 'declaration.member.method.signature.extern.protected': 'java';
+		readonly 'declaration.member.method.signature.private': 'go';
+		readonly 'declaration.member.method.signature.protected': 'java';
+		readonly 'declaration.member.method.signature.public': 'go' | 'java';
+		readonly 'declaration.member.method.signature.static.extern.protected': 'java';
+		readonly 'declaration.member.method.signature.static.protected': 'java';
+		readonly 'declaration.member.method.static.extern': 'csharp' | 'java';
+		readonly 'declaration.member.method.static.extern.private': 'csharp' | 'java';
+		readonly 'declaration.member.method.static.extern.private.protected': 'csharp';
+		readonly 'declaration.member.method.static.extern.protected': 'csharp' | 'java';
+		readonly 'declaration.member.method.static.extern.protected.internal': 'csharp' | 'java';
+		readonly 'declaration.member.method.static.extern.public': 'csharp' | 'java';
+		readonly 'declaration.member.method.static.extern.public.internal': 'csharp';
+		readonly 'declaration.member.method.static.protected': 'java';
+		readonly 'declaration.member.operator': 'csharp';
+		readonly 'declaration.member.operator.arithmetic.add.private': 'csharp';
+		readonly 'declaration.member.operator.arithmetic.add.public.internal': 'csharp';
+		readonly 'declaration.member.operator.arithmetic.divide.private': 'csharp';
+		readonly 'declaration.member.operator.arithmetic.divide.public.internal': 'csharp';
+		readonly 'declaration.member.operator.arithmetic.modulo.private': 'csharp';
+		readonly 'declaration.member.operator.arithmetic.modulo.public.internal': 'csharp';
+		readonly 'declaration.member.operator.arithmetic.multiply.private': 'csharp';
+		readonly 'declaration.member.operator.arithmetic.multiply.public.internal': 'csharp';
+		readonly 'declaration.member.operator.arithmetic.subtract.private': 'csharp';
+		readonly 'declaration.member.operator.arithmetic.subtract.public.internal': 'csharp';
+		readonly 'declaration.member.operator.bitwise.and.private': 'csharp';
+		readonly 'declaration.member.operator.bitwise.and.public.internal': 'csharp';
+		readonly 'declaration.member.operator.bitwise.or.private': 'csharp';
+		readonly 'declaration.member.operator.bitwise.or.public.internal': 'csharp';
+		readonly 'declaration.member.operator.bitwise.xor.private': 'csharp';
+		readonly 'declaration.member.operator.bitwise.xor.public.internal': 'csharp';
+		readonly 'declaration.member.operator.boolean.false.private': 'csharp';
+		readonly 'declaration.member.operator.boolean.false.public.internal': 'csharp';
+		readonly 'declaration.member.operator.boolean.true.private': 'csharp';
+		readonly 'declaration.member.operator.boolean.true.public.internal': 'csharp';
+		readonly 'declaration.member.operator.comparison.equal.private': 'csharp';
+		readonly 'declaration.member.operator.comparison.equal.public.internal': 'csharp';
+		readonly 'declaration.member.operator.comparison.greater.private': 'csharp';
+		readonly 'declaration.member.operator.comparison.greater.public.internal': 'csharp';
+		readonly 'declaration.member.operator.comparison.greater_equal.private': 'csharp';
+		readonly 'declaration.member.operator.comparison.greater_equal.public.internal': 'csharp';
+		readonly 'declaration.member.operator.comparison.less.private': 'csharp';
+		readonly 'declaration.member.operator.comparison.less.public.internal': 'csharp';
+		readonly 'declaration.member.operator.comparison.less_equal.private': 'csharp';
+		readonly 'declaration.member.operator.comparison.less_equal.public.internal': 'csharp';
+		readonly 'declaration.member.operator.comparison.not_equal.private': 'csharp';
+		readonly 'declaration.member.operator.comparison.not_equal.public.internal': 'csharp';
+		readonly 'declaration.member.operator.conversion': 'csharp';
+		readonly 'declaration.member.operator.conversion.explicit.private': 'csharp';
+		readonly 'declaration.member.operator.conversion.explicit.public.internal': 'csharp';
+		readonly 'declaration.member.operator.conversion.implicit.private': 'csharp';
+		readonly 'declaration.member.operator.conversion.implicit.public.internal': 'csharp';
+		readonly 'declaration.member.operator.conversion.private': 'csharp';
+		readonly 'declaration.member.operator.conversion.public': 'csharp';
+		readonly 'declaration.member.operator.conversion.public.internal': 'csharp';
+		readonly 'declaration.member.operator.private': 'csharp';
+		readonly 'declaration.member.operator.public': 'csharp';
+		readonly 'declaration.member.operator.public.internal': 'csharp';
+		readonly 'declaration.member.operator.shift.left.private': 'csharp';
+		readonly 'declaration.member.operator.shift.left.public.internal': 'csharp';
+		readonly 'declaration.member.operator.shift.right.private': 'csharp';
+		readonly 'declaration.member.operator.shift.right.public.internal': 'csharp';
+		readonly 'declaration.member.operator.shift.right_unsigned.private': 'csharp';
+		readonly 'declaration.member.operator.shift.right_unsigned.public.internal': 'csharp';
+		readonly 'declaration.member.operator.unary.bitwise_not.private': 'csharp';
+		readonly 'declaration.member.operator.unary.bitwise_not.public.internal': 'csharp';
+		readonly 'declaration.member.operator.unary.not.private': 'csharp';
+		readonly 'declaration.member.operator.unary.not.public.internal': 'csharp';
+		readonly 'declaration.member.operator.update.decrement.private': 'csharp';
+		readonly 'declaration.member.operator.update.decrement.public.internal': 'csharp';
+		readonly 'declaration.member.operator.update.increment.private': 'csharp';
+		readonly 'declaration.member.operator.update.increment.public.internal': 'csharp';
+		readonly 'declaration.member.property.signature': 'csharp' | 'typescript';
+		readonly 'declaration.member.property.signature.abstract.extern': 'csharp';
+		readonly 'declaration.member.property.signature.abstract.extern.private': 'csharp';
+		readonly 'declaration.member.property.signature.abstract.extern.private.protected': 'csharp';
+		readonly 'declaration.member.property.signature.abstract.extern.protected': 'csharp';
+		readonly 'declaration.member.property.signature.abstract.extern.protected.internal': 'csharp';
+		readonly 'declaration.member.property.signature.abstract.extern.public': 'csharp';
+		readonly 'declaration.member.property.signature.abstract.extern.public.internal': 'csharp';
+		readonly 'declaration.member.property.signature.extern': 'csharp';
+		readonly 'declaration.member.property.signature.extern.private': 'csharp';
+		readonly 'declaration.member.property.signature.extern.private.protected': 'csharp';
+		readonly 'declaration.member.property.signature.extern.protected': 'csharp';
+		readonly 'declaration.member.property.signature.extern.protected.internal': 'csharp';
+		readonly 'declaration.member.property.signature.extern.public': 'csharp';
+		readonly 'declaration.member.property.signature.extern.public.internal': 'csharp';
+		readonly 'declaration.member.property.signature.private': 'csharp' | 'typescript';
+		readonly 'declaration.member.property.signature.private.protected': 'csharp';
+		readonly 'declaration.member.property.signature.private_name': 'typescript';
+		readonly 'declaration.member.property.signature.protected': 'csharp' | 'typescript';
+		readonly 'declaration.member.property.signature.protected.internal': 'csharp';
+		readonly 'declaration.member.property.signature.public': 'csharp' | 'typescript';
+		readonly 'declaration.member.property.signature.public.internal': 'csharp';
+		readonly 'declaration.member.signature': 'typescript';
+		readonly 'declaration.parameter': 'csharp' | 'rust' | 'typescript';
+		readonly 'declaration.parameter.input': 'csharp';
+		readonly 'declaration.parameter.input_output': 'csharp';
+		readonly 'declaration.parameter.output': 'csharp';
+		readonly 'declaration.parameter.private': 'typescript';
+		readonly 'declaration.parameter.protected': 'typescript';
+		readonly 'declaration.parameter.public': 'typescript';
+		readonly 'declaration.type.class.protected': 'java';
+		readonly 'declaration.type.class.record.protected': 'java';
+		readonly 'declaration.type.enum.protected': 'java';
+		readonly 'declaration.type.interface': 'rust';
+		readonly 'declaration.type.interface.annotation.protected': 'java';
+		readonly 'declaration.type.interface.protected': 'java';
+		readonly 'declaration.variable': 'csharp' | 'go' | 'java' | 'typescript';
+		readonly 'declaration.variable.constant': 'java';
+		readonly element: 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
+		readonly 'element.comparator': 'python';
+		readonly 'element.comparator.comparison.equal': 'python';
+		readonly 'element.comparator.comparison.greater': 'python';
+		readonly 'element.comparator.comparison.greater_equal': 'python';
+		readonly 'element.comparator.comparison.less': 'python';
+		readonly 'element.comparator.comparison.less_equal': 'python';
+		readonly 'element.comparator.comparison.not_equal': 'python';
+		readonly 'element.comparator.comparison.not_equal.legacy': 'python';
+		readonly 'element.comparator.identity.is': 'python';
+		readonly 'element.comparator.identity.is_not': 'python';
+		readonly 'element.comparator.membership.in': 'python';
+		readonly 'element.comparator.membership.not_in': 'python';
+		readonly 'element.struct': 'csharp' | 'rust';
+		readonly 'element.template': 'typescript';
+		readonly 'element.type_argument': 'rust';
+		readonly expression: 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
+		readonly 'expression.assignment.compound': 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
+		readonly 'expression.binary': 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
+		readonly 'expression.binary.identity': 'python';
+		readonly 'expression.binary.logical': 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
+		readonly 'expression.binary.membership': 'python' | 'typescript';
+		readonly 'expression.call': 'csharp';
+		readonly 'expression.call.construct': 'csharp';
+		readonly 'expression.cast': 'go' | 'rust' | 'typescript';
+		readonly 'expression.collection.list': 'java';
+		readonly 'expression.comprehension': 'python';
+		readonly 'expression.interpolation': 'python';
+		readonly 'expression.lambda': 'go';
+		readonly 'expression.range': 'csharp';
+		readonly 'expression.unary': 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
+		readonly 'expression.update': 'csharp' | 'go' | 'java' | 'typescript';
+		readonly 'identifier.qualified': 'java' | 'python' | 'rust' | 'typescript';
+		readonly literal: 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
+		readonly 'literal.number.integer.octal': 'csharp';
+		readonly 'literal.number.negative': 'csharp' | 'go' | 'java' | 'python';
+		readonly 'literal.string.text': 'go' | 'java';
+		readonly macro: 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
+		readonly 'macro.repetition': 'rust';
+		readonly 'macro.repetition.one_or_more': 'rust';
+		readonly 'macro.repetition.zero_or_more': 'rust';
+		readonly 'macro.repetition.zero_or_one': 'rust';
+		readonly 'macro.token_tree': 'rust';
+		readonly 'macro.token_tree.brace': 'rust';
+		readonly 'macro.token_tree.bracket': 'rust';
+		readonly 'macro.token_tree.paren': 'rust';
+		readonly pattern: 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
+		readonly 'pattern.element.spread': 'python';
+		readonly 'pattern.element.struct': 'csharp' | 'python' | 'rust';
+		readonly 'pattern.expression.assignment': 'typescript';
+		readonly 'pattern.expression.binary.arithmetic': 'python';
+		readonly 'pattern.expression.collection.list': 'python';
+		readonly 'pattern.expression.collection.tuple': 'csharp' | 'python';
+		readonly statement: 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
+		readonly 'statement.block': 'python';
+		readonly 'statement.loop': 'csharp' | 'java' | 'python' | 'typescript';
+		readonly type: 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
+		readonly 'type.element.dimension': 'java';
+		readonly 'type.element.tuple': 'csharp' | 'typescript';
+		readonly 'type.expression': 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
+		readonly 'type.expression.binary.logical.or': 'go';
+		readonly 'type.expression.comprehension': 'typescript';
+		readonly 'type.expression.function': 'csharp';
+		readonly 'type.expression.parenthesized': 'rust';
+		readonly 'type.expression.unary': 'go' | 'typescript';
+		readonly 'type.primitive': 'java';
+		readonly 'type.primitive.floating': 'csharp' | 'go' | 'python' | 'rust' | 'typescript';
+		readonly 'type.primitive.integral': 'csharp' | 'rust';
+	}
 	interface PathTree<G extends GrammarMap, M extends TreeMode> {
 		readonly argument: PathAt<G, 'argument', M, 'argument' | `argument.${string}`> & {
 			readonly input: PathAt<G, 'argument.input', M, 'argument.input' | `argument.input.${string}`>;

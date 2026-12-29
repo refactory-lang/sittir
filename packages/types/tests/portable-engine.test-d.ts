@@ -1,6 +1,7 @@
 import type { WithFeatures } from '../src/index.ts';
 
 declare const classes: WithFeatures<{ classes: true }>;
+declare const chaining: WithFeatures<{ 'optional-chaining': true }>;
 const x = { $path: 'identifier', $value: 'x' } as const;
 
 classes.build.statement.return({ expression: x });
@@ -9,6 +10,9 @@ classes.build.statement.return({ expression: 1 });
 classes.build.declaration.type.class({ name: x, members: [] });
 // @ts-expect-error the contract has no structs, so the path builds nothing
 classes.build.declaration.type.struct({ name: x });
+// @ts-expect-error python has classes and builds no block, so no contract with classes builds one
+classes.build.statement.block({ statements: [] });
+chaining.build.statement.block({ statements: [] });
 // @ts-expect-error a slot takes no kind the contract lacks
 classes.build.statement.if({ condition: x, statements: [{ $path: 'declaration.type.struct', name: x }] });
 
@@ -17,13 +21,20 @@ export function read(source: string) {
 	const [item] = file.statements ?? [];
 	if (item !== undefined) classes.build.statement.if({ condition: x, statements: [item] });
 	if (classes.is.statement.return(item)) {
+		// @ts-expect-error a node reads as the path too, and a node has no `$path`
+		void item.$path;
+		if (classes.isNode(item)) return item.$type;
 		const path: 'statement.return' | `statement.return.${string}` = item.$path;
 		return [path, item.expression] as const;
 	}
 	// @ts-expect-error a value outside the contract may have this path too, so only a guard looks into it
 	if (typeof item === 'object' && '$path' in item && item.$path === 'statement.return') return item.expression;
-	if (classes.is.expression.call(item)) return item.callee;
+	if (classes.is.expression.call(item) && !classes.isNode(item)) return item.callee;
 	return undefined;
+}
+
+export function aValueThatHoldsNoNodeNeedsNoCheck(value: { readonly $path: `expression.${string}` }) {
+	return classes.is.expression.call(value) ? value.callee : undefined;
 }
 
 export function methodsComeWithClasses(engine: WithFeatures<{ classes: true }>) {

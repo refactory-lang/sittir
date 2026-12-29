@@ -261,7 +261,7 @@ describe('createEngine', () => {
 				if (node.text === 'kept') carried?.(node, carry);
 				return node.text === 'kept' ? node : { $path: 'expression', text: node.text };
 			},
-			structures: async () => (guards: object) => Object.freeze({ ...guards, structured: true })
+			structures: async () => (guards: object, kinds: object) => ({ is: Object.freeze({ ...guards, structured: true }), kinds })
 		};
 		Object.assign(hooks, { portableModules });
 		return { f, kinds, expression, carry, engine: (await createEngine(language as never, { ...OBJECT, api: 'portable' } as never)) as any };
@@ -309,7 +309,7 @@ describe('createEngine', () => {
 
 	it('names the language whose portable modules fail to load', async () => {
 		const f = fakeLanguage();
-		Object.assign(await f.language.load(), { portableModules: { build: async () => Promise.reject(new Error('gone')), project: async () => () => undefined, structures: async () => (guards: object) => guards } });
+		Object.assign(await f.language.load(), { portableModules: { build: async () => Promise.reject(new Error('gone')), project: async () => () => undefined, structures: async () => (guards: object, kinds: object) => ({ is: guards, kinds }) } });
 		await expect(createEngine(f.language as never, { ...OBJECT, api: 'portable' } as never)).rejects.toThrow('failed to load the portable modules of language "fake"');
 	});
 

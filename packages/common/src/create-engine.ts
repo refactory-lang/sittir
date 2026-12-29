@@ -607,6 +607,7 @@ async function assemblePortableSurface<API extends PortableLanguageAPI>(language
 			if (!keeps) engine.release(root);
 		}
 	};
+	const surface = structures(guardsOf(language).portable, language.kinds.portable);
 	const portableSurface: PortableSurface<API> = {
 		language,
 		renderModuleHash: engine.renderModuleHash,
@@ -614,8 +615,8 @@ async function assemblePortableSurface<API extends PortableLanguageAPI>(language
 		trivia: engine.trivia,
 		rootKinds: engine.rootKinds,
 		build: engine.build as API['portable']['build'],
-		kinds: language.kinds.portable as API['portable']['kinds'],
-		is: structures(guardsOf(language).portable) as API['portable']['is'],
+		kinds: surface.kinds as API['portable']['kinds'],
+		is: surface.is as API['portable']['is'],
 		parse,
 		project: projected,
 		render: (node, renderOptions) => engine.render(node as RenderArgument<API, 'strict'>, renderOptions),

@@ -13538,7 +13538,7 @@ What a grammar's structures module (`portable/structures.ts`) is emitted from: i
 
 ### `packages/codegen/src/emitters/pinned/portable-structures.ts::emitPortableStructures`
 
-Writes a grammar's structures module through the pinned builders: `portableStructures(is)`, the guards of the portable surface, which is the language's guard at each path wrapped so that it also holds for a structure read as that path (`structureGuard`). A path's test lists the `$path`s of its own and calls the tests of the paths under it that it holds whole, so each listed `$path` is written once down a branch; paths that list and call the same share one function. It is a module of its own so that only a program that makes a portable surface loads it.
+Writes a grammar's structures module through the pinned builders: `portableStructures(is)`, the guards of the portable surface, which is the language's guard at each path wrapped so that it also holds for a structure read as that path (`structureGuard`). A path's test lists the `$path`s of its own and calls the tests of the paths under it that it holds whole, so each listed `$path` is written once down a branch; paths that list and call the same share one function. A path of the contract's tree that the language never reads gets `unreadGuard` and, in the surface's `kinds`, a `pathKind` or `namespaceKind`, so both trees of a contract are whole on every language. `kinds` rewrites only the branches that hold such a path and spreads the rest from the language's. It is a module of its own so that only a program that makes a portable surface loads it.
 
 ### `packages/codegen/src/emitters/inputs/portable-is.ts::GuardedKind`
 

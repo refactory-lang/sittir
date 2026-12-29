@@ -20,11 +20,17 @@ type At = (path: string, test: PathTest, beneath?: object, claimed?: TextTest) =
 /** A language's vocabulary paths, nested by segment: built by what makes a kind's node and what makes a namespace's. */
 export type PathTree = (kind: At, namespace: At) => object;
 
+/** The entry of a kind's path in a tree of kinds, holding the entries beneath it. */
+export const pathKind = (path: string, beneath: object = {}): object => Object.freeze({ $path: path, ...beneath });
+
+/** The entry of a namespace's path in a tree of kinds, holding the entries beneath it. */
+export const namespaceKind = (path: string, beneath: object = {}): object => Object.freeze({ $namespace: path, ...beneath });
+
 export const pathKinds = (tree: PathTree): object =>
 	Object.freeze(
 		tree(
-			(path, _test, beneath) => Object.freeze({ $path: path, ...beneath }),
-			(path, _test, beneath) => Object.freeze({ $namespace: path, ...beneath })
+			(path, _test, beneath) => pathKind(path, beneath),
+			(path, _test, beneath) => namespaceKind(path, beneath)
 		)
 	);
 
@@ -33,6 +39,9 @@ const isStructure = (value: unknown): value is { readonly $path: string } => typ
 /** A portable surface's guard of a path: `guard`, which tests nodes, kind ids and texts, and `holds`, which tests a structure by its `$path`. */
 export const structureGuard = (guard: Guard, holds: StructureTest, beneath: object = {}): Guard =>
 	Object.freeze(Object.defineProperties((value: unknown): boolean => guard(value) || (isStructure(value) && holds(value.$path)), Object.getOwnPropertyDescriptors(beneath)));
+
+/** A portable surface's guard of a path its language never reads. */
+export const unreadGuard = (beneath: object = {}): Guard => structureGuard(() => false, () => false, beneath);
 
 export const pathGuards = (tree: PathTree, kindsOfText: (text: string) => readonly number[], language: object): object => {
 	const ofLanguage = inLanguage(language);

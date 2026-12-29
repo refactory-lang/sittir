@@ -75,6 +75,9 @@ export type PortableCarried = (node: { readonly $type: number }, carry: Portable
 export interface PortableModules {
 	readonly build: () => Promise<object>;
 	readonly project: () => Promise<(node: { readonly $type: number } | number, carried?: PortableCarried) => unknown>;
-	/** Wraps the language's guards so that each also holds for the structures read as its path. */
-	readonly structures: () => Promise<(guards: any) => object>;
+	/**
+	 * Wraps the language's guards so that each also holds for the structures read as its path, and adds a guard and a kind for
+	 * each path of the vocabulary the language never reads.
+	 */
+	readonly structures: () => Promise<(guards: any, kinds: object) => { readonly is: object; readonly kinds: object }>;
 }

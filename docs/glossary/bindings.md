@@ -2708,3 +2708,7 @@ One message of the pinned child's protocol, in either direction, as a line of JS
 ### `packages/codegen/src/bindings/read.ts::emitModule`
 
 Runs one module's pinned emitter in the pinned child (`runPinned`'s `emit` mode) for one grammar. The memo keys the entry by the grammar and the module, so each module of each grammar keeps one stored emit, replaced when its input or an emitter changes. A request names no output file, so a run that writes to another folder reads the same entry.
+
+### `packages/codegen/src/bindings/vocabulary.ts::contractTreePaths`
+
+Every path of a contract's tree: each kind and alias, and each prefix of one. A portable surface needs a guard at each.

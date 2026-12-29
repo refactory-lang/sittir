@@ -2,7 +2,9 @@ import { type PortableBuildArm, type PortableBuildTable, type PortableSeat, cont
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { VOCABULARY_DIR } from '../bindings/facts.ts';
 import { readableEntries } from '../bindings/read-entries.ts';
+import { contractTreePaths, readVocabulary } from '../bindings/vocabulary.ts';
 import { NODE_MODEL_FILE } from '@sittir/model/grammars';
 import type { NodeModelRecord } from '@sittir/model/node-model';
 import { slotClaimsOf } from '@sittir/model/portable-unread';
@@ -145,10 +147,14 @@ export const portableModuleInputsOf = async (grammar: string, outDir: string, si
 		})
 	);
 	const paths = guardedPathsOf(read, claimedTextsOf(build));
+	const vocabulary = await readVocabulary(VOCABULARY_DIR);
+	const unread = contractTreePaths(vocabulary)
+		.filter((path) => !Object.hasOwn(read.paths, path))
+		.map((path) => ({ path, namespace: !vocabulary.kinds.has(path) }));
 	return {
 		paths: { ...slots, imports: { values: GUARD_VALUES_MODULE }, fixedText, entries },
 		is: { imports: { values: GUARD_VALUES_MODULE, paths: imports.paths }, paths, texts: textKindsOf(read) },
-		structures: { imports: { values: GUARD_VALUES_MODULE }, paths },
+		structures: { imports: { values: GUARD_VALUES_MODULE }, paths, unread },
 		query: { imports: { is: imports.is, types: '@sittir/types' }, paths, modifiers: read.modifiers, slotModifiers: read.slotModifiers },
 		project: { ...facts, ...slots, imports: { values: VALUES_MODULE, natives: imports.natives, paths: imports.paths }, fixedText, entries, idPaths, ...tableInput(read, querySlots, build), grammar }
 	};

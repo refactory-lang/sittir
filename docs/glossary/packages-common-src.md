@@ -102,7 +102,7 @@ A lazy output handle whose text is produced through render middleware. The hook 
 
 ### `packages/common/src/create-engine.ts::assemblePortableSurface`
 
-The portable surface: the language's identity; its portable `kinds` and guards, the same objects as the descriptor's `kinds.portable` and `is.portable` (`guardsOf`, so an engine of a copied descriptor gets the copy's); the generated build functions and projection, loaded with it; and the parse, render and release of the strict engine it is built on. A language whose hooks carry no portable modules (its grammar has no bindings) is refused with its name.
+The portable surface: the language's identity; its portable `kinds` and guards, made by the language's structures module from the descriptor's `kinds.portable` and `is.portable` (`guardsOf`, so an engine of a copied descriptor gets the copy's). The module's guards also take structures, and it adds a guard and a kind for each vocabulary path the language never reads, so neither object is the descriptor's; the generated build functions and projection, loaded with it; and the parse, render and release of the strict engine it is built on. A language whose hooks carry no portable modules (its grammar has no bindings) is refused with its name.
 
 ### `packages/common/src/create-engine.ts::mergeRenderOptions`
 
@@ -2357,6 +2357,14 @@ Whether a text reads at or under one path though no kind is fixed to it: the who
 
 A language's vocabulary paths nested by segment, as a function of what makes the entry of a kind's path and of a namespace's. The kinds and the guards are built from one such function, so they have the same paths at the same places, and the paths are written once.
 
+### `packages/common/src/portable/guards.ts::pathKind`
+
+The entry of a kind's path in a tree of kinds: its `$path`, over the entries beneath it. `pathKinds` and the generated structures module make every such entry with it.
+
+### `packages/common/src/portable/guards.ts::namespaceKind`
+
+The entry of a namespace's path in a tree of kinds: its `$namespace`, over the entries beneath it.
+
 ### `packages/common/src/portable/guards.ts::pathKinds`
 
 A language's portable kinds: at each path an object with its `$path`, or its `$namespace` for a namespace, holding the paths under it. The descriptor exposes it as `kinds.portable`.
@@ -2364,6 +2372,10 @@ A language's portable kinds: at each path an object with its `$path`, or its `$n
 ### `packages/common/src/portable/guards.ts::structureGuard`
 
 One guard of a portable surface: the language's guard, then, where that refuses, the test of a structure's `$path`. A node is answered by the language's guard alone, so it costs no more on the surface. The child guards are own properties of the result, as `pathGuards` makes them.
+
+### `packages/common/src/portable/guards.ts::unreadGuard`
+
+The guard of a contract path a language never reads: it holds for nothing, which is true of every value the language gives. The contract's `is` has a guard at every path of the tree, so a surface has to have one too; calling an absent one would throw.
 
 ### `packages/common/src/portable/guards.ts::pathGuards`
 

@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import type { AnyUntypedNode, Language, PortableLanguageAPI } from '@sittir/types';
+import { readVocabularySource, VOCABULARY_DIR } from '@sittir/codegen/bindings';
 import { loadCorpusEntries } from '../../src/validate/common.ts';
+import { plan } from '../../src/vocabulary/plan.ts';
 import csharp from '../../../csharp/src/index.ts';
 import go from '../../../go/src/index.ts';
 import java from '../../../java/src/index.ts';
@@ -42,9 +44,30 @@ async function compared(language: Language<PortableLanguageAPI>): Promise<{ read
 	return { disagreements: [...found].sort(), nodes };
 }
 
+const LANGUAGES = [csharp, go, java, python, rust, typescript] as unknown as Language<PortableLanguageAPI>[];
+
+const entryAt = (tree: unknown, path: string): { readonly $path?: string; readonly $namespace?: string } | undefined =>
+	path.split('.').reduce<any>((entry, segment) => entry?.[segment], tree);
+
+describe('a contract’s guard and kind are on every language’s surface', () => {
+	it.each(LANGUAGES)(
+		'$name, at every path of the contract’s tree, whether or not it reads the path',
+		async (language) => {
+			const { kinds, aliases } = plan(await readVocabularySource(VOCABULARY_DIR));
+			const tree = new Set([...kinds.keys(), ...aliases.map((alias) => alias.path)].flatMap((path) => path.split('.').map((_, i, segments) => segments.slice(0, i + 1).join('.'))));
+			using engine = await createEngine(language, { api: 'portable' });
+			const guards = new Map(guardsUnder(engine.is as object, ''));
+			expect([...tree].filter((path) => typeof guards.get(path) !== 'function')).toEqual([]);
+			const stated = (path: string) => (kinds.has(path) ? entryAt(engine.kinds, path)?.$path : entryAt(engine.kinds, path)?.$namespace);
+			expect([...tree].filter((path) => stated(path) !== path)).toEqual([]);
+		},
+		60_000
+	);
+});
+
 // A node no guard holds for is a wrapper, whose structure is the read of what it holds; that node is compared itself.
 describe('a guard answers the same for a node and for its structure', () => {
-	it.each([csharp, go, java, python, rust, typescript] as unknown as Language<PortableLanguageAPI>[])(
+	it.each(LANGUAGES)(
 		'$name',
 		async (language) => {
 			const { disagreements, nodes } = await compared(language);

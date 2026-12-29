@@ -2840,9 +2840,41 @@ What a flag's type is asked to be when the language has no such feature, so that
 
 The constraint on the flags a surface may become: each flag the language holds stays as written, and each other one must be `Lacks`, which `true` is not.
 
+### `packages/types/src/vocabulary/contract.ts::LanguageFeatures`
+
+Per language with a portable surface, the feature flags it composes; augmented by the generated `augment.ts`.
+
+### `packages/types/src/vocabulary/contract.ts::NotBuilt`
+
+Per vocabulary path that a language composes and does not build, the languages that lack the builder; augmented by the generated `augment.ts`.
+
+### `packages/types/src/vocabulary/contract.ts::NotBuiltBy`
+
+What `build` holds at a path some language with the contract's features does not build. It has no call signature, so the refusal names the languages.
+
+### `packages/types/src/vocabulary/contract.ts::Holding`
+
+The languages that have every flag of a contract: with `{}`, all of them.
+
 ### `packages/types/src/vocabulary/contract.ts::FeatureContract`
 
-The contract a set of feature flags stands for.
+The contract a set of feature flags stands for, with the languages that have them as `holders`, which decides the paths `build` offers.
+
+### `packages/types/src/vocabulary/contract.ts::Lacking`
+
+The languages among a contract's `holders` that do not build a path. A grammar map without `holders` lacks none.
+
+### `packages/types/src/vocabulary/contract.ts::Builder`
+
+The function that builds a path, or `NotBuiltBy` where a language with the contract lacks it. A contract offers only what every such language builds, so a build that type-checks exists on whichever of them runs it.
+
+### `packages/types/src/vocabulary/contract.ts::Build`
+
+What `build` holds at a path: the `$missing` marker where the contract lacks the feature, and `Builder` otherwise.
+
+### `packages/types/src/vocabulary/contract.ts::NodeArms`
+
+The node members of a value's type. A guard that holds keeps them, since a node reads as a path without being its structure, so a slot that can hold one asks for `isNode` before a member is read.
 
 ### `packages/types/src/vocabulary/contract.ts::TreeMode`
 
@@ -2854,11 +2886,11 @@ The vocabulary's paths nested by segment, augmented by the generated `augment.ts
 
 ### `packages/types/src/vocabulary/contract.ts::PathGuard`
 
-A guard over a contract. A node, kind id or text on its own, and an `unknown` value, get a plain `boolean`: a guard can say nothing about the members of a node or an id, and narrowing one would also rule it out where the guard fails. A value that may be a structure narrows to the path's structure. A comparison of `$path` cannot narrow such a value, because the open type of a value outside the contract may hold the same path.
+A guard over a contract. A node, kind id or text on its own, and an `unknown` value, get a plain `boolean`: a guard can say nothing about the members of a node or an id, and narrowing one would also rule it out where the guard fails. A value that may be a structure narrows to the path's structure, and to whatever nodes its type holds: a node reads as a path without being its structure, so a narrowed value that may still be a node is checked with `isNode` before a member is read. A comparison of `$path` cannot narrow such a value, because the open type of a value outside the contract may hold the same path.
 
 ### `packages/types/src/vocabulary/contract.ts::PathAt`
 
-A path's member of the tree: a build function (`Missing<Feature>`, which has no call signature, where the contract lacks the path), a guard, or its kind.
+A path's member of the tree: a build function (`Missing<Feature>`, which has no call signature, where the contract lacks the path, and `NotBuiltBy` where a language with the contract does not build it), a guard, or its kind.
 
 ### `packages/types/src/vocabulary/contract.ts::SpaceAt`
 

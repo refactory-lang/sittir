@@ -224,3 +224,39 @@ The members a kind restates, which become its `Kind::restated`: those declared a
 ### `packages/tools/src/vocabulary/plan.ts::crossingsOf`
 
 Lists what crosses a sub-grammar boundary in the vocabulary plan: an alias whose target lies at another level than its own path, and a slot whose type spells kinds of two levels outside an `AnyWith` type. Declaration, expression and statement make up the host level; macro, pattern and type are each a level of their own. The plan carries the list as `crossings`, which `vocabulary-features --check` prints without failing, since a crossing is a finding to weigh rather than a drift.
+
+### `packages/tools/src/vocabulary/builds.ts::LanguageBuilds`
+
+What one language with a portable surface offers: the features it composes and the paths its `portableBuild` has a function at.
+
+### `packages/tools/src/vocabulary/builds.ts::WithheldBuild`
+
+A path some language that composes it does not build, with those languages, and whether any language builds it.
+
+### `packages/tools/src/vocabulary/builds.ts::UnbuiltPaths`
+
+Withheld paths split in two: `refinedOnly`, a grouping built through a path beneath it, and `unbuilt`, a path nothing is built at or beneath.
+
+### `packages/tools/src/vocabulary/builds.ts::WithheldReport`
+
+The generated list of withheld builds. `builtByNone` holds the paths no language with the feature builds. `builtByOthers` holds, per language, the paths it does not build and another does; a language that has a feature has all of it, so each of those is a gap, and their number only falls.
+
+### `packages/tools/src/vocabulary/builds.ts::languageBuilds`
+
+Reads each language's built paths from its generated `portable/build.ts`, so what a language builds is decided in one place. Every grammar with bindings and a composition counts, stable or not, because each has a portable surface that `withFeatures` can widen. The generated files must be current: regenerate the grammars before the vocabulary.
+
+### `packages/tools/src/vocabulary/builds.ts::withheldBuilds`
+
+The kind paths a contract may not offer to build. A language composes a path when it has each of the path's gates.
+
+### `packages/tools/src/vocabulary/builds.ts::withheldReport`
+
+Sorts the withheld builds into `WithheldReport`. For `builtByNone`, a path is `refinedOnly` when any language builds beneath it; per language, when that language does.
+
+### `packages/tools/src/vocabulary/write.ts::WITHHELD_BUILDS`
+
+The generated file that lists the withheld builds.
+
+### `packages/tools/src/vocabulary/write.ts::languageTables`
+
+The `LanguageFeatures` and `NotBuilt` augmentations, from which a contract's type works out the builds it offers. A vocabulary that no language composes gets neither.

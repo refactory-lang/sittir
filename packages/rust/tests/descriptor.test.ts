@@ -57,8 +57,8 @@ describe('the rust descriptor shares is and kinds with its engines', () => {
 		expect(engine.is).toBe((await createEngine(copy)).is);
 	});
 
-	it('serves the same portable kinds on the descriptor and on the portable surface', async () => {
+	it('serves every portable kind of the descriptor on the portable surface', async () => {
 		expect(rust.kinds.portable.declaration.function.$path).toBe('declaration.function');
-		expect((await createEngine(rust, { api: 'portable' })).kinds).toBe(rust.kinds.portable);
+		expect((await createEngine(rust, { api: 'portable' })).kinds).toMatchObject(rust.kinds.portable);
 	});
 });

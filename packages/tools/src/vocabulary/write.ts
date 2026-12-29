@@ -1,8 +1,10 @@
+import { type LanguageBuilds, withheldBuilds } from './builds.ts';
 import { composes, type Owned, type Plan, stubAlias, under } from './plan.ts';
 import { AUGMENTATION, FEATURES, REFINED_BY, SUB_KIND_OF, aliasTargets, type FactValue, type Feature, type VocabularySource, byCodepoint, portableKindOfPath, portableRowHasFacts } from '@sittir/codegen/bindings';
 
 export const FEATURES_INDEX = `${FEATURES}/index.ts`;
-export const GENERATED_FILES: readonly string[] = [AUGMENTATION, FEATURES_INDEX];
+export const WITHHELD_BUILDS = 'withheld-builds.json';
+export const GENERATED_FILES: readonly string[] = [AUGMENTATION, FEATURES_INDEX, WITHHELD_BUILDS];
 export const UNFIT_RESTATED = 'unfit-restated.json';
 export const RESTATED_TEST = 'vocabulary-restated.test-d.ts';
 
@@ -150,7 +152,15 @@ function tailOf(path: string, targets: readonly string[], isKind: boolean): stri
 	return [...new Set(tails)].join(' | ');
 }
 
-function contractTree(p: Plan, unfit: UnfitRestated): string[] {
+function languageTables(p: Plan, languages: readonly LanguageBuilds[]): string[] {
+	if (languages.length === 0) return [];
+	const union = (names: readonly string[]): string => (names.length === 0 ? 'never' : names.map((name) => `'${name}'`).join(' | '));
+	const features = languages.map(({ grammar, features }) => `\t\treadonly ${grammar}: ${union([...features].map((name) => p.features.get(name)!.key).sort(byCodepoint))};`);
+	const notBuilt = withheldBuilds(p, languages).map(({ path, lacking }) => `\t\treadonly '${path}': ${union(lacking)};`);
+	return ['\tinterface LanguageFeatures {', ...features, '\t}', '\tinterface NotBuilt {', ...notBuilt, '\t}'];
+}
+
+function contractTree(p: Plan, unfit: UnfitRestated, languages: readonly LanguageBuilds[]): string[] {
 	const aliases = new Map(p.aliases.filter((alias) => !p.kinds.has(alias.path)).map((alias) => [alias.path, alias]));
 	const entryOf = (path: string): string => {
 		const alias = aliases.get(path);
@@ -192,6 +202,7 @@ function contractTree(p: Plan, unfit: UnfitRestated): string[] {
 		'\tinterface FeatureOf {',
 		...flags,
 		'\t}',
+		...languageTables(p, languages),
 		'\tinterface PathTree<G extends GrammarMap, M extends TreeMode> {',
 		...members(root).map((line) => `\t\t${line}`),
 		'\t}',
@@ -199,7 +210,7 @@ function contractTree(p: Plan, unfit: UnfitRestated): string[] {
 	];
 }
 
-export function augmentation(source: VocabularySource, p: Plan, unfit: UnfitRestated = {}): string {
+export function augmentation(source: VocabularySource, p: Plan, unfit: UnfitRestated = {}, languages: readonly LanguageBuilds[] = []): string {
 	const byModule = new Map<string, Entry[]>();
 	const add = (qname: string, lines: readonly string[]): void => {
 		const top = qname.replace(/\..*$/, '');
@@ -292,7 +303,7 @@ export function augmentation(source: VocabularySource, p: Plan, unfit: UnfitRest
 		'}',
 		...(flagged.length === 0 ? [] : ['', "declare module './utils.ts' {", '\tinterface ModifierFeatures {', ...flagged.map(flagRow), '\t}', '}']),
 		'',
-		...contractTree(p, unfit),
+		...contractTree(p, unfit, languages),
 		''
 	].join('\n');
 }
