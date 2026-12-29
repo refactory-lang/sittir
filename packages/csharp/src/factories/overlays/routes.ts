@@ -144,7 +144,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	) => ReturnType<Builders['buildCallingConvention']>;
 	readonly callingConvention$arm: Seat<
 		ArgsOf<Builders['buildCallingConventionArm']>,
-		ReturnType<typeof F.buildCallingConvention>
+		ReturnType<typeof F.buildCallingConvention>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.CallingConventionArm, 'elements'>
 	>;
 	readonly callingConvention: Builders['buildCallingConvention'] & {
 		readonly managed: Overlay.Routes<Builders>['callingConvention$managed'];
@@ -239,7 +244,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	) => ReturnType<Builders['buildVarPattern']>;
 	readonly varPattern$parenthesizedVariableDesignation: Seat<
 		ArgsOf<Builders['buildParenthesizedVariableDesignation']>,
-		ReturnType<typeof F.buildVarPattern>
+		ReturnType<typeof F.buildVarPattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.ParenthesizedVariableDesignation, 'elements'>
 	>;
 	readonly varPattern$identifier: Seat<ArgsOf<Builders['buildIdentifier']>, ReturnType<typeof F.buildVarPattern>>;
 	readonly varPattern: Builders['buildVarPattern'] & {
@@ -335,7 +345,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	) => ReturnType<Builders['buildVariableDesignation']>;
 	readonly variableDesignation$parenthesizedVariableDesignation: Seat<
 		ArgsOf<Builders['buildParenthesizedVariableDesignation']>,
-		ReturnType<typeof F.buildVariableDesignation>
+		ReturnType<typeof F.buildVariableDesignation>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.ParenthesizedVariableDesignation, 'elements'>
 	>;
 	readonly variableDesignation$identifier: Seat<
 		ArgsOf<Builders['buildIdentifier']>,
@@ -978,7 +993,12 @@ export interface Routes<Builders extends AnyBuilders> {
 			ArgsOf<Builders['buildMemberBindingExpression']>,
 			false
 		>,
-		ReturnType<Builders['buildConditionalAccessExpressionMember']>
+		ReturnType<Builders['buildConditionalAccessExpressionMember']>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.MemberBindingExpression, 'name'>
 	>;
 	readonly conditionalAccessExpressionMember$this: Seat<
 		FormArgs<
@@ -987,7 +1007,12 @@ export interface Routes<Builders extends AnyBuilders> {
 			ArgsOf<Builders['buildMemberBindingExpression']>,
 			false
 		>,
-		ReturnType<Builders['buildConditionalAccessExpressionMember']>
+		ReturnType<Builders['buildConditionalAccessExpressionMember']>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.MemberBindingExpression, 'name'>
 	>;
 	readonly conditionalAccessExpressionMember: Builders['buildConditionalAccessExpressionMember'] & {
 		readonly base: Overlay.Routes<Builders>['conditionalAccessExpressionMember$base'];

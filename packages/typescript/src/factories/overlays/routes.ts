@@ -41,11 +41,21 @@ export interface Routes<Builders extends AnyBuilders> {
 	};
 	readonly importClauseGroup$namespaceImport: Seat<
 		ArgsOf<Builders['buildNamespaceImport']>,
-		ReturnType<typeof F.buildImportClauseGroup>
+		ReturnType<typeof F.buildImportClauseGroup>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.NamespaceImport, 'name'>
 	>;
 	readonly importClauseGroup$namedImports: Seat<
 		ArgsOf<Builders['buildNamedImports']>,
-		ReturnType<typeof F.buildImportClauseGroup>
+		ReturnType<typeof F.buildImportClauseGroup>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.NamedImports, 'importSpecifiers'>
 	>;
 	readonly importClauseGroup: {
 		readonly namespaceImport: Overlay.Routes<Builders>['importClauseGroup$namespaceImport'];
@@ -101,11 +111,21 @@ export interface Routes<Builders extends AnyBuilders> {
 	};
 	readonly importClause$namespaceImport: Seat<
 		ArgsOf<Builders['buildNamespaceImport']>,
-		ReturnType<typeof F.buildImportClause>
+		ReturnType<typeof F.buildImportClause>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.NamespaceImport, 'name'>
 	>;
 	readonly importClause$namedImports: Seat<
 		ArgsOf<Builders['buildNamedImports']>,
-		ReturnType<typeof F.buildImportClause>
+		ReturnType<typeof F.buildImportClause>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.NamedImports, 'importSpecifiers'>
 	>;
 	readonly importClause$defaultImport: Seat<
 		ArgsOf<Builders['buildImportClauseDefaultImport']>,
@@ -247,7 +267,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	readonly lhsExpression$identifier: Seat<ArgsOf<Builders['buildIdentifier']>, ReturnType<typeof F.buildLhsExpression>>;
 	readonly lhsExpression$nonNullExpression: Seat<
 		ArgsOf<Builders['buildNonNullExpression']>,
-		ReturnType<typeof F.buildLhsExpression>
+		ReturnType<typeof F.buildLhsExpression>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.NonNullExpression, 'expression'>
 	>;
 	readonly lhsExpression: Builders['buildLhsExpression'] & {
 		readonly memberExpression: Overlay.Routes<Builders>['lhsExpression$memberExpression'];
@@ -270,7 +295,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	readonly restPattern$identifier: Seat<ArgsOf<Builders['buildIdentifier']>, ReturnType<typeof F.buildRestPattern>>;
 	readonly restPattern$nonNullExpression: Seat<
 		ArgsOf<Builders['buildNonNullExpression']>,
-		ReturnType<typeof F.buildRestPattern>
+		ReturnType<typeof F.buildRestPattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.NonNullExpression, 'expression'>
 	>;
 	readonly restPattern: Builders['buildRestPattern'] & {
 		readonly memberExpression: Overlay.Routes<Builders>['restPattern$memberExpression'];
@@ -438,7 +468,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly yieldExpressionDelegate$await: Seat<
 		ArgsOf<Builders['buildAwaitExpression']>,
-		ReturnType<typeof F.buildYieldExpressionDelegate>
+		ReturnType<typeof F.buildYieldExpressionDelegate>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.AwaitExpression, 'expression'>
 	>;
 	readonly yieldExpressionDelegate$unary: Seat<
 		ArgsOf<Builders['buildUnaryExpression']>,
@@ -462,7 +497,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly yieldExpressionDelegate$yield: Seat<
 		ArgsOf<Builders['buildYieldExpression']>,
-		ReturnType<typeof F.buildYieldExpressionDelegate>
+		ReturnType<typeof F.buildYieldExpressionDelegate>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldExpression, 'expression'>
 	>;
 	readonly yieldExpressionDelegate$arrowFunction: Seat<
 		ArgsOf<Builders['buildArrowFunction']>,
@@ -514,39 +554,84 @@ export interface Routes<Builders extends AnyBuilders> {
 	};
 	readonly yieldExpression$delegate: Seat<
 		ArgsOf<Builders['buildYieldExpressionDelegate']>,
-		ReturnType<typeof F.buildYieldExpression>
+		ReturnType<typeof F.buildYieldExpression>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldExpressionDelegate, 'expression'>
 	>;
 	readonly yieldExpression$delegate$as: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$as']>,
-		ReturnType<typeof F.buildYieldExpression>
+		ReturnType<typeof F.buildYieldExpression>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldExpressionDelegate, 'expression'>
 	>;
 	readonly yieldExpression$delegate$satisfies: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$satisfies']>,
-		ReturnType<typeof F.buildYieldExpression>
+		ReturnType<typeof F.buildYieldExpression>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldExpressionDelegate, 'expression'>
 	>;
 	readonly yieldExpression$delegate$instantiation: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$instantiation']>,
-		ReturnType<typeof F.buildYieldExpression>
+		ReturnType<typeof F.buildYieldExpression>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldExpressionDelegate, 'expression'>
 	>;
 	readonly yieldExpression$delegate$typeAssertion: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$typeAssertion']>,
-		ReturnType<typeof F.buildYieldExpression>
+		ReturnType<typeof F.buildYieldExpression>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldExpressionDelegate, 'expression'>
 	>;
 	readonly yieldExpression$delegate$assignment: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$assignment']>,
-		ReturnType<typeof F.buildYieldExpression>
+		ReturnType<typeof F.buildYieldExpression>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldExpressionDelegate, 'expression'>
 	>;
 	readonly yieldExpression$delegate$augmentedAssignment: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$augmentedAssignment']>,
-		ReturnType<typeof F.buildYieldExpression>
+		ReturnType<typeof F.buildYieldExpression>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldExpressionDelegate, 'expression'>
 	>;
 	readonly yieldExpression$delegate$await: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$await']>,
-		ReturnType<typeof F.buildYieldExpression>
+		ReturnType<typeof F.buildYieldExpression>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldExpressionDelegate, 'expression'>
 	>;
 	readonly yieldExpression$delegate$unary: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$unary']>,
-		ReturnType<typeof F.buildYieldExpression>
+		ReturnType<typeof F.buildYieldExpression>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldExpressionDelegate, 'expression'>
 	>;
 	readonly yieldExpression$delegate$binary: Seat<
 		ArgsOf<
@@ -554,11 +639,21 @@ export interface Routes<Builders extends AnyBuilders> {
 				readonly in: Overlay.Routes<Builders>['yieldExpressionDelegate$binary$in'];
 			}
 		>,
-		ReturnType<typeof F.buildYieldExpression>
+		ReturnType<typeof F.buildYieldExpression>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldExpressionDelegate, 'expression'>
 	>;
 	readonly yieldExpression$delegate$ternary: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$ternary']>,
-		ReturnType<typeof F.buildYieldExpression>
+		ReturnType<typeof F.buildYieldExpression>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldExpressionDelegate, 'expression'>
 	>;
 	readonly yieldExpression$delegate$update: Seat<
 		ArgsOf<
@@ -567,15 +662,30 @@ export interface Routes<Builders extends AnyBuilders> {
 				readonly prefix: Overlay.Routes<Builders>['yieldExpressionDelegate$update$prefix'];
 			}
 		>,
-		ReturnType<typeof F.buildYieldExpression>
+		ReturnType<typeof F.buildYieldExpression>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldExpressionDelegate, 'expression'>
 	>;
 	readonly yieldExpression$delegate$new: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$new']>,
-		ReturnType<typeof F.buildYieldExpression>
+		ReturnType<typeof F.buildYieldExpression>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldExpressionDelegate, 'expression'>
 	>;
 	readonly yieldExpression$delegate$yield: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$yield']>,
-		ReturnType<typeof F.buildYieldExpression>
+		ReturnType<typeof F.buildYieldExpression>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldExpressionDelegate, 'expression'>
 	>;
 	readonly yieldExpression$delegate$arrowFunction: Seat<
 		ArgsOf<
@@ -584,27 +694,57 @@ export interface Routes<Builders extends AnyBuilders> {
 				readonly callSignature: Overlay.Routes<Builders>['yieldExpressionDelegate$arrowFunction$callSignature'];
 			}
 		>,
-		ReturnType<typeof F.buildYieldExpression>
+		ReturnType<typeof F.buildYieldExpression>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldExpressionDelegate, 'expression'>
 	>;
 	readonly yieldExpression$delegate$binary$in: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$binary$in']>,
-		ReturnType<typeof F.buildYieldExpression>
+		ReturnType<typeof F.buildYieldExpression>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldExpressionDelegate, 'expression'>
 	>;
 	readonly yieldExpression$delegate$update$postfix: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$update$postfix']>,
-		ReturnType<typeof F.buildYieldExpression>
+		ReturnType<typeof F.buildYieldExpression>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldExpressionDelegate, 'expression'>
 	>;
 	readonly yieldExpression$delegate$update$prefix: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$update$prefix']>,
-		ReturnType<typeof F.buildYieldExpression>
+		ReturnType<typeof F.buildYieldExpression>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldExpressionDelegate, 'expression'>
 	>;
 	readonly yieldExpression$delegate$arrowFunction$parameter: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$arrowFunction$parameter']>,
-		ReturnType<typeof F.buildYieldExpression>
+		ReturnType<typeof F.buildYieldExpression>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldExpressionDelegate, 'expression'>
 	>;
 	readonly yieldExpression$delegate$arrowFunction$callSignature: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$arrowFunction$callSignature']>,
-		ReturnType<typeof F.buildYieldExpression>
+		ReturnType<typeof F.buildYieldExpression>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldExpressionDelegate, 'expression'>
 	>;
 	readonly yieldExpression: Builders['buildYieldExpression'] & {
 		readonly delegate: Overlay.Routes<Builders>['yieldExpression$delegate'] & {
@@ -690,7 +830,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly ambientDeclaration$variable: Seat<
 		ArgsOf<Builders['buildVariableDeclaration']>,
-		ReturnType<typeof F.buildAmbientDeclaration>
+		ReturnType<typeof F.buildAmbientDeclaration>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.VariableDeclaration, 'declarators'>
 	>;
 	readonly ambientDeclaration$functionSignature: Seat<
 		ArgsOf<Builders['buildFunctionSignature']>,
@@ -722,7 +867,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly ambientDeclaration$globalModuleDeclaration: Seat<
 		ArgsOf<Builders['buildGlobalModuleDeclaration']>,
-		ReturnType<typeof F.buildAmbientDeclaration>
+		ReturnType<typeof F.buildAmbientDeclaration>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.GlobalModuleDeclaration, 'body'>
 	>;
 	readonly ambientDeclaration$importAlias$entityName: Seat<
 		ArgsOf<Builders['buildImportAliasEntityName']>,
