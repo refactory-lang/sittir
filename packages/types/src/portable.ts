@@ -28,7 +28,17 @@ export type PortableGuard<
 	Path extends string = never
 > = <T extends Node | Kind | ([Path] extends [never] ? never : PortableKind | string) | ([Text] extends [never] ? never : string)>(
 	value: T
-) => value is T extends string ? T & Text : T extends number ? T & Ids : T extends PortableKind ? T & PortableKind<Path> : T & { readonly $type: Ids };
+) => value is T extends string
+	? T & Text
+	: T extends number
+		? T & Ids
+		: T extends PortableKind<Path>
+			? T
+			: T extends PortableKind
+				? [Extract<Path, T['$path']>] extends [never]
+					? never
+					: T & PortableKind<Path>
+				: T & { readonly $type: Ids };
 
 /**
  * The guards of a language's portable surface: at each path of `Is`, the language's guard, which also takes a structure and narrows it to

@@ -106,3 +106,7 @@ export function aFailedGuardOfAKindPathRulesItOut(source: string) {
 	const gone: [Extract<typeof item, { readonly $path: 'statement.return' }>] extends [never] ? true : never = true;
 	return gone;
 }
+
+export function aTrueGuardReadsItsMembersBesideAStructureItCannotHold(value: { readonly $path: 'statement.return'; readonly expression: 1 } | { readonly $path: `literal.${string}` }) {
+	return classes.is.statement.return(value) ? value.expression : undefined;
+}

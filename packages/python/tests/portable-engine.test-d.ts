@@ -67,6 +67,13 @@ describe('the portable surface', async () => {
 		void test;
 	});
 
+	it('rules out of a true branch a member whose $path cannot be one the guard holds for', () => {
+		const test = (value: { readonly $path: 'expression.call'; readonly callee: string } | { readonly $path: `literal.${string}` }) => {
+			if (engine.is.expression.call(value)) expectTypeOf(value.callee).toEqualTypeOf<string>();
+		};
+		void test;
+	});
+
 	it("is the engine the language's own createEngine makes", async () => {
 		expectTypeOf(await python.createEngine({ api: 'portable' })).toEqualTypeOf<typeof engine>();
 		expectTypeOf(await python.createEngine({ api: 'strict' })).toEqualTypeOf<typeof strict>();
