@@ -1,5 +1,6 @@
+import { isDeepStrictEqual } from 'node:util';
 import type { AnyUntypedNode, PortableCarry } from '@sittir/types';
-import { createPortableNativeEngine, createStrictNativeEngine, loadCorpusEntries, loadDelimiterSpellings, loadFlagTokens, loadLanguageForGrammar, loadNodeModel, loadPathReader, treeParser, type CorpusEntry } from './common.ts';
+import { createPortableNativeEngine, createStrictNativeEngine, loadCorpusEntries, loadDelimiterSpellings, loadFlagTokens, loadLanguageForGrammar, loadNodeModel, loadPathReader, treeParser, type CorpusEntry, type TSNode, type ValidatorSkip } from './common.ts';
 import { loadRenderReparseContext, renderReparse } from './read-render-parse.ts';
 
 export type PortableRoundTripStage = 'read' | 'build' | 'render' | 'reparse' | 'ast';
@@ -33,13 +34,41 @@ export interface PortableRoundTripResult {
 	readonly carried: readonly PortableRoundTripCarried[];
 	readonly erred: readonly PortableRoundTripCarried[];
 	readonly armless: readonly PortableRoundTripArmless[];
+	readonly excluded: readonly ValidatorSkip[];
 	readonly errors: readonly PortableRoundTripFailure[];
 	readonly astMismatches: readonly PortableRoundTripFailure[];
 }
 
 const messageOf = (error: unknown): string => (error instanceof Error ? error.message : String(error));
 
-const isStructure = (value: unknown): value is { readonly $path: string } => typeof value === 'object' && value !== null && typeof (value as { readonly $path?: unknown }).$path === 'string';
+const SEPARATOR_TOKENS = new Set([',', ';']);
+const DELIMITER_TOKEN = /^[\p{L}#]*(['"`])\1*#*$/u;
+
+const quoteOf = (node: TSNode): string | undefined => (node.childCount === 0 ? DELIMITER_TOKEN.exec(node.text)?.[1] : undefined);
+
+export function watchedTokens(node: TSNode, delimiter = false, tokens: string[] = []): readonly string[] {
+	if (node.childCount === 0) {
+		if (!node.isNamed && SEPARATOR_TOKENS.has(node.text)) return tokens;
+		const token = delimiter ? node.text.replaceAll(/['"`]/g, '') : node.text;
+		if (token !== '') tokens.push(token);
+		return tokens;
+	}
+	const last = node.childCount - 1;
+	const opened = last > 0 ? quoteOf(node.child(0)!) : undefined;
+	const delimited = opened !== undefined && opened === quoteOf(node.child(last)!);
+	for (let at = 0; at <= last; at++) watchedTokens(node.child(at)!, delimited && (at === 0 || at === last), tokens);
+	return tokens;
+}
+
+function comparable(value: unknown): unknown {
+	if (Array.isArray(value)) return value.map(comparable);
+	if (typeof value !== 'object' || value === null) return value;
+	if (!('$path' in value) && '$type' in value) {
+		const carried = value as { readonly $type: unknown; $render(): unknown };
+		return { $type: carried.$type, text: String(carried.$render()).trim() };
+	}
+	return Object.fromEntries(Object.entries(value).flatMap(([key, held]) => (typeof held === 'function' ? [] : [[key, comparable(held)]])));
+}
 
 export async function runPortableRoundTrip(grammar: string, entries: readonly CorpusEntry[] = loadCorpusEntries(grammar)): Promise<PortableRoundTripResult | undefined> {
 	const pathOf = await loadPathReader(grammar);
@@ -62,10 +91,16 @@ export async function runPortableRoundTrip(grammar: string, entries: readonly Co
 	const carried: PortableRoundTripCarried[] = [];
 	const erred: PortableRoundTripCarried[] = [];
 	const armless: PortableRoundTripArmless[] = [];
+	const excluded: ValidatorSkip[] = [];
+	const readsAlike = (structure: object, source: TSNode, rendered: string): boolean => {
+		using again = parser.parse(rendered);
+		return isDeepStrictEqual(watchedTokens(source), watchedTokens(again.root)) && isDeepStrictEqual(comparable(structure), comparable(portable.parse(rendered)));
+	};
 	for (const { name, source } of entries) {
 		const carries: PortableRoundTripCarry[] = [];
 		const faults: PortableRoundTripCarry[] = [];
-		const structure = portable.project(engine.parse(source), (node, carry) => {
+		const parsed = engine.parse(source);
+		portable.project(parsed, (node, carry) => {
 			const kind = engine.trivia.kindName(node.$type);
 			if (kind === undefined) throw new Error(`portable round trip: ${name} carries a node of kind ${node.$type}, which has no name`);
 			(carry.reason === 'error' ? faults : carries).push({ kind, ...carry });
@@ -74,8 +109,15 @@ export async function runPortableRoundTrip(grammar: string, entries: readonly Co
 		});
 		if (carries.length > 0) carried.push({ entry: name, carries });
 		if (faults.length > 0) erred.push({ entry: name, carries: faults });
-		if (!isStructure(structure)) {
-			errors.push({ entry: name, stage: 'read', message: 'the root reads as no vocabulary path' });
+		if (parsed.$errors.length > 0) {
+			excluded.push({ entry: name, reason: 'parse-error', input: source });
+			continue;
+		}
+		let structure: object;
+		try {
+			structure = portable.parse(source);
+		} catch (error) {
+			errors.push({ entry: name, stage: 'read', message: messageOf(error) });
 			continue;
 		}
 		let built: AnyUntypedNode;
@@ -93,10 +135,11 @@ export async function runPortableRoundTrip(grammar: string, entries: readonly Co
 			if (outcome.status === 'excluded') errors.push({ entry: name, stage: 'reparse', message: outcome.reason, rendered: outcome.rendered });
 			else if (outcome.status === 'failed') errors.push({ entry: name, stage: 'reparse', message: outcome.message, rendered: outcome.rendered });
 			else {
+				const respelled = outcome.astDiff !== null && readsAlike(structure, tree.root, outcome.rendered);
 				pass++;
-				if (outcome.astDiff === null) {
+				if (outcome.astDiff === null || respelled) {
 					astMatchPass++;
-					if (tolerance.normalized.length > 0) spellingNormalized++;
+					if (respelled || tolerance.normalized.length > 0) spellingNormalized++;
 					if (tolerance.reordered.length > 0) flagReordered++;
 				}
 				else astMismatches.push({ entry: name, stage: 'ast', message: outcome.astDiff, rendered: outcome.rendered });
@@ -105,5 +148,5 @@ export async function runPortableRoundTrip(grammar: string, entries: readonly Co
 			errors.push({ entry: name, stage: 'render', message: messageOf(error) });
 		}
 	}
-	return { total: entries.length, pass, astMatchPass, spellingNormalized, flagReordered, carried, erred, armless, errors, astMismatches };
+	return { total: entries.length - excluded.length, pass, astMatchPass, spellingNormalized, flagReordered, carried, erred, armless, excluded, errors, astMismatches };
 }

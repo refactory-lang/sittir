@@ -1,4 +1,3 @@
-import type { AtMostOneArray, NonEmptyArray, TwoOrMoreArray } from '../index.ts';
 import type { NamedModifiers } from './utils.ts';
 
 export interface GrammarMap {
@@ -86,8 +85,10 @@ export type Valued<G extends GrammarMap, D> = D extends { readonly $path: infer 
 
 export type OnlyText<G extends GrammarMap, P> = P extends keyof G['onlyTexts'] ? G['onlyTexts'][P] : never;
 
+type Held<G extends GrammarMap, D> = {} extends G['nodes'] ? D : D extends { readonly $path: infer P } ? (P extends keyof G['nodes'] ? D : never) : D;
+
 export type Slot<G extends GrammarMap, P extends string, M extends string, D> =
-	OverrideAt<G, P, M> extends [infer O] ? O : NamedModifiers<G, D> | NodeArm<G, P, M, D> | Valued<G, D>;
+	OverrideAt<G, P, M> extends [infer O] ? O : NamedModifiers<G, Held<G, D>> | NodeArm<G, P, M, D> | Valued<G, D>;
 
 export type Text<G extends GrammarMap, P extends string> = OverrideAt<G, P, '$text'> extends [infer O] ? O : string;
 
@@ -108,13 +109,13 @@ type FormsAt<G extends GrammarMap, P> = [P] extends [keyof G['overrides']]
 
 type ArmsAt<G extends GrammarMap, P, A> = P extends keyof G['overrides'] ? (G['overrides'][P] extends { readonly $arms: infer Arms } ? (A extends keyof Arms ? Arms[A] : never) : never) : never;
 
-type NonEmptyOf<T> = T extends readonly (infer E)[] ? NonEmptyArray<E> : T;
+type NonEmptyOf<T> = T extends readonly (infer E)[] ? [E, ...E[]] : T;
 
-type AtMostOneOf<T> = T extends readonly (infer E)[] ? AtMostOneArray<E> : T;
+type AtMostOneOf<T> = T extends readonly (infer E)[] ? E[] & { readonly length: 0 | 1 } : T;
 
-type OneOf<T> = T extends readonly (infer E)[] ? readonly [E] : T;
+type OneOf<T> = T extends readonly (infer E)[] ? [E] : T;
 
-type TwoOrMoreOf<T> = T extends readonly (infer E)[] ? TwoOrMoreArray<E> : T;
+type TwoOrMoreOf<T> = T extends readonly (infer E)[] ? [E, E, ...E[]] : T;
 
 type MemberOf<R, Members, M> = Exclude<M extends keyof Members ? Members[M] : M extends keyof R ? R[M] : never, undefined>;
 

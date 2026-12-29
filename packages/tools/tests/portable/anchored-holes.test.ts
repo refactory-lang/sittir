@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { sharedEngine } from '@sittir/common/testing';
 import { nodeAddressOf, treeOf } from '@sittir/common/utils';
+import { routeReadOf } from '../../../common/src/record-view.ts';
 import type { QueryPlan, StepAnchor } from '@sittir/types';
 import { bootstrapDir, isBootstrapped } from '../../../codegen/src/bootstrap/bootstrap.ts';
 import { pathReader, type PathReader } from '../../../codegen/src/emitters/pinned/__tests__/support.ts';
@@ -22,7 +23,7 @@ const readThrough = (anchor: StepAnchor): Promise<PathReader> =>
 	pathReader({ fixedText: {}, entries: { [TSKindId.Array]: [{ path: 'probe', within: [], test: [{ up: 0, via: [{ ...elements, anchor }], plan: PROPERTIES }] }] } }, querySlots);
 
 const holdsNatively = (anchor: StepAnchor, node: ReturnType<typeof arrayIn>): boolean | undefined =>
-	treeOf(node)!.query!.planHolds([nodeAddressOf(node)!], { op: 'child', ...elements, anchor, of: PROPERTIES })[0];
+	treeOf(node)!.query!.planHolds([nodeAddressOf(node)!], { op: 'child', ...elements, anchor, of: PROPERTIES }, routeReadOf(node))[0];
 
 describe.skipIf(!isBootstrapped(bootstrapDir()))('an anchored step over a list with holes', () => {
 	const readers = new Map<StepAnchor, PathReader>();

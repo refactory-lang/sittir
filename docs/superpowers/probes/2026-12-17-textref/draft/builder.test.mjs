@@ -6,10 +6,10 @@ import typescript from '../../../../../packages/typescript/dist/index.js';
 import python from '../../../../../packages/python/dist/index.js';
 import { editable } from './draft.mjs';
 
-for (const [language, source] of [
-	[rust, 'fn foo() {}'],
-	[typescript, 'function foo() {}'],
-	[python, 'def foo():\n    pass\n']
+for (const [language, source, refusedNames] of [
+	[rust, 'fn foo() {}', []],
+	[typescript, 'function foo() {}', ['class', 'return']],
+	[python, 'def foo():\n    pass\n', []]
 ]) {
 	test(language.name + ' validates shorthand and explicit draft identifiers like the ordinary builder', async (t) => {
 		const engine = await language.createEngine({ nodeStorage: 'arena' });
@@ -43,38 +43,36 @@ for (const [language, source] of [
 				);
 				continue;
 			}
-			let explicit;
-			try {
-				explicit = fn.$with.name(ordinary);
-			} catch (error) {
-				assert.match(error.message, /reserved word/);
+			const explicit = fn.$with.name(ordinary);
+			const results = [];
+			if (refusedNames.includes(text)) {
 				assert.equal(
-					edit.$with((d, build) => {
-						const value = build.identifier(text);
+					edit.$with((draft) => {
 						assert.throws(() => {
-							d.name = text;
-						}, /identifier/);
-						assert.throws(() => {
-							d.name = value;
-						}, /identifier/);
-						assert.throws(() => {
-							d.name = ordinary;
-						}, /identifier/);
-						assert.equal(d.name.text, 'foo');
+							draft.name = text;
+						}, /Reserved identifier for name/);
+						assert.equal(draft.name.text, 'foo');
 					}),
 					fn
 				);
-				continue;
+			} else {
+				results.push(
+					edit.$with((draft) => {
+						draft.name = text;
+					})
+				);
+				assert.equal(edit.stats.views, 1);
+				assert.equal(edit.stats.slotReads, 0);
 			}
-			const changed = edit.$with((draft) => {
-				draft.name = text;
-			});
-			assert.equal(edit.stats.views, 1);
-			assert.equal(edit.stats.slotReads, 0);
-			const viaBuilder = edit.$with((draft, build) => {
-				draft.name = build.identifier(text);
-			});
-			for (const result of [changed, viaBuilder]) {
+			results.push(
+				edit.$with((draft, build) => {
+					draft.name = build.identifier(text);
+				}),
+				edit.$with((draft) => {
+					draft.name = ordinary;
+				})
+			);
+			for (const result of results) {
 				assert.equal(result.$render(), explicit.$render());
 				assert.equal(result.name().$text(), text);
 				assert.equal(result.name().$type, leaf.$type);

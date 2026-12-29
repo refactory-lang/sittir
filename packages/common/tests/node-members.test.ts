@@ -13,9 +13,8 @@ import {
 	rebuilt,
 	renderText,
 	seatWith,
-	triviaInner,
-	triviaSide
 } from '../src/utils.ts';
+import { setSides, sideRead } from '../src/sides.ts';
 
 const comment = (text: string): AnyUntypedNode => factoryNode({ $type: 9, $text: text });
 const facts = (inner: readonly string[] = []) => ({
@@ -23,7 +22,7 @@ const facts = (inner: readonly string[] = []) => ({
 	kinds: new Set(['comment']),
 	innerKinds: new Set(inner),
 	rebuildWrappers: new Set<number>(),
-	listKinds: new Set<number>(), layout: new Set<number>(), innerRegions: new Map<number, readonly string[]>(), namedUnits: new Set<number>()
+	layout: new Set<number>(), innerRegions: new Map<number, readonly string[]>(inner.map(() => [1, ['_a', '_statements']])), namedUnits: new Set<number>()
 });
 const handleOf = (inner?: readonly string[]) => liveHandle({ render: () => 'rendered', trivia: facts(inner) });
 
@@ -39,13 +38,6 @@ describe('renderText', () => {
 });
 
 describe('rebuilt', () => {
-	it('hands the source node trivia to the node it returns', () => {
-		const handle = handleOf();
-		const source = factoryNode({ $type: 1, _a: undefined, $_layout: { trivia: { leading: [comment('// c')] } } }) as unknown as AnyUntypedNode;
-		const result = rebuilt(source, handle, () => factoryNode({ $type: 1, _a: 'v' }) as unknown as AnyUntypedNode);
-		expect(result.$_layout?.trivia).toBe(source.$_layout?.trivia);
-	});
-
 	it('runs the rebuild inside the engine of the node, and with no engine just runs it', () => {
 		const handle = handleOf();
 		const seen: unknown[] = [];
@@ -54,41 +46,47 @@ describe('rebuilt', () => {
 		expect(rebuilt(node, undefined, () => 5)).toBe(5);
 	});
 
+	const holding = (slots: object): AnyUntypedNode => factoryNode({ $type: 1, ...slots, $_layout: { trivia: { inner: [comment('// c')] } } }) as unknown as AnyUntypedNode;
+
 	it('refuses inner comments on a node that is no longer empty', () => {
+		const handle = handleOf(['block']);
+		const [source, filled, empty] = [holding({}), holding({ _a: 'v' }), holding({})];
+		expect(() => rebuilt(source, handle, () => filled)).toThrow('holds inner comments');
+		expect(rebuilt(source, handle, () => empty)).toBe(empty);
+	});
+
+	it('refuses inner comments on a node of a kind with no inner side, also when it was not empty before', () => {
 		const handle = handleOf();
-		const source = factoryNode({ $type: 1, $_layout: { trivia: { inner: [comment('// c')] } } }) as unknown as AnyUntypedNode;
-		expect(() => rebuilt(source, handle, () => factoryNode({ $type: 1, _a: 'v' }) as unknown as AnyUntypedNode)).toThrow(
-			'holds inner comments'
-		);
-		expect(rebuilt(source, handle, () => factoryNode({ $type: 1 }) as AnyUntypedNode).$_layout?.trivia).toBe(source.$_layout?.trivia);
+		expect(() => rebuilt(holding({}), handle, () => holding({ _a: 'v' }))).toThrow('holds inner comments');
+		expect(() => rebuilt(holding({ _a: 'v' }), handle, () => holding({ _a: 'w' }))).toThrow('holds inner comments');
 	});
 });
 
-describe('trivia positions', () => {
-	it('set a position and keep the other, return the node, and read back with no items', () => {
+describe('the sides of a node', () => {
+	it('are written one by one, each keeping the others, and read back', () => {
 		const handle = handleOf();
 		const node = factoryNode({ $type: 1 }) as AnyUntypedNode;
-		expect(triviaSide(node, handle, 'leading', [comment('// a')])).toBe(node);
-		expect(triviaSide(node, handle, 'trailing', [comment('// b')])).toBe(node);
+		setSides(node, handle, { leading: [comment('// a')] });
+		setSides(node, handle, { trailing: [comment('// b')] });
 		expect(node.$_layout?.trivia?.leading).toHaveLength(1);
-		expect(triviaSide(node, handle, 'trailing', [])).toBe(node.$_layout?.trivia?.trailing);
-		expect(triviaSide(factoryNode({ $type: 1 }) as AnyUntypedNode, handle, 'leading', [])).toEqual([]);
+		expect(sideRead(node, handle, 'trailing')).toBe(node.$_layout?.trivia?.trailing);
+		expect(sideRead(factoryNode({ $type: 1 }) as AnyUntypedNode, handle, 'leading')).toEqual([]);
 	});
 
-	it('refuse with no engine', () => {
+	it('are not read with no engine', () => {
 		const node = factoryNode({ $type: 1 }) as AnyUntypedNode;
-		expect(() => triviaSide(node, undefined, 'leading', [])).toThrow('node has no engine');
+		expect(() => sideRead(node, undefined, 'leading')).toThrow('node has no engine');
 	});
 
-	it('write inner entries only to an empty node of a kind with an inner site', () => {
+	it('hold inner entries only on an empty node of a kind with an inner site', () => {
 		const handle = handleOf(['block']);
 		const empty = factoryNode({ $type: 1, _statements: [] }) as unknown as AnyUntypedNode;
-		expect(triviaInner(empty, handle, [comment('// x')])).toBe(empty);
+		setSides(empty, handle, { inner: [comment('// x')] });
 		expect(empty.$_layout?.trivia?.inner).toHaveLength(1);
-		expect(triviaInner(empty, handle, [])).toHaveLength(1);
+		expect(sideRead(empty, handle, 'inner')).toHaveLength(1);
 		const full = factoryNode({ $type: 1, _statements: [1] }) as unknown as AnyUntypedNode;
-		expect(() => triviaInner(full, handle, [comment('// x')])).toThrow('not empty');
-		expect(() => triviaInner(factoryNode({ $type: 2 }) as AnyUntypedNode, handle, [comment('// x')])).toThrow('no inner site');
+		expect(() => setSides(full, handle, { inner: [comment('// x')] })).toThrow('not empty');
+		expect(() => setSides(factoryNode({ $type: 2 }) as AnyUntypedNode, handle, { inner: [comment('// x')] })).toThrow('no inner site');
 	});
 });
 
@@ -108,14 +106,15 @@ describe('list members', () => {
 		expect(list.with(0, 'z')).toEqual(['z', 'b', 'c']);
 	});
 
-	it('listItems freezes the elements and reads a content-only wrapper as its content', () => {
+	it('listItems gives the elements as they are, and reads a content-only wrapper as its content', () => {
 		const content = { $type: 5 };
 		const wrapped = { $type: 8, attr: () => undefined, expression: () => content };
-		const items = listItems([wrapped, 'x'], { kind: 8, content: 'expression', decorated: (node: object) => (node as typeof wrapped).attr() !== undefined });
+		const elements = [wrapped, 'x'];
+		expect(listItems(elements, undefined)).toBe(elements);
+		const items = listItems(elements, { kind: 8, content: 'expression', decorated: (node, holds) => holds(node, 'attr', '_attr', false) });
 		expect(items).toEqual([content, 'x']);
-		expect(Object.isFrozen(items)).toBe(true);
-		const decorated = { ...wrapped, attr: () => 'a' };
-		expect(listItems([decorated], { kind: 8, content: 'expression', decorated: (node: object) => (node as typeof wrapped).attr() !== undefined })[0]).toBe(decorated);
+		const decorated = { ...wrapped, _attr: 'a', attr: () => 'a' };
+		expect(listItems([decorated], { kind: 8, content: 'expression', decorated: (node, holds) => holds(node, 'attr', '_attr', false) })[0]).toBe(decorated);
 	});
 });
 

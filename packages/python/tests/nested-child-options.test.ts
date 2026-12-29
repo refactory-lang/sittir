@@ -12,7 +12,7 @@ describe.each(['object', 'arena'] as const)('a nested string_start config takes 
 	it("renders '' for string_start: { quote: \"'\" }, the same as the bag form", async () => {
 		const py = await engine;
 		const nested = coerceToString({ stringStart: { quote: "'" }, contents: [] } as never);
-		const bag = coerceToString({ contents: [] } as never, { quote: "'" } as never);
+		const bag = py.build.string({ contents: [] } as never, { quote: "'" } as never);
 		expect(String(await py.render(nested))).toBe("''");
 		expect(String(await py.render(bag))).toBe("''");
 	});

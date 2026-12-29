@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { AnyUntypedNode } from '@sittir/types';
-import { inEngine, type EngineHandle } from '../src/engine-scope.ts';
+import rust from '../../rust/src/index.ts';
+import { engineOf, inEngine, type EngineHandle } from '../src/engine-scope.ts';
 import { rebuilt as rebuiltIn } from '../src/utils.ts';
 import { withMembers as withMethods } from './support/members.ts';
 import { detach, liveHandle, triviaFacts } from './support/fake-engine.ts';
@@ -22,7 +23,6 @@ type Methods = {
 	$engine?(): unknown;
 	$render(): string;
 	$with: { x(): AnyUntypedNode & Methods };
-	$trivia: { leading(...items: unknown[]): AnyUntypedNode & Methods; leading(): readonly unknown[] };
 };
 const methods = (node: AnyUntypedNode): AnyUntypedNode & Methods => node as AnyUntypedNode & Methods;
 
@@ -33,11 +33,10 @@ describe('a node and its engine', () => {
 		expect(node.$engine?.()).toBe(a.current);
 	});
 
-	it('carries no engine outside a scope, so it cannot render or take trivia', () => {
+	it('carries no engine outside a scope, so it cannot render', () => {
 		const node = methods(withMethods({ $type: 1, $text: 'x' } as AnyUntypedNode));
 		expect(node.$engine).toBeUndefined();
 		expect(() => node.$render()).toThrow(/no engine.*engine\.render\(node\)/);
-		expect(() => node.$trivia.leading('// x')).toThrow(/no engine/);
 	});
 
 	it('renders through its engine, not the supplied facts', () => {
@@ -70,22 +69,20 @@ describe('a node and its engine', () => {
 		expect(methods(rebuilt).$engine?.()).toBe(a.current);
 	});
 
-	it('builds a comment from $trivia text under its own engine', () => {
-		const a = engineHandle('a');
-		const b = engineHandle('b');
-		const node = methods(builtIn(a));
-		inEngine(b, () => node.$trivia.leading('// x'));
-		const [entry] = node.$trivia.leading() as (AnyUntypedNode & Methods)[];
-		expect(entry?.$engine?.()).toBe(a.current);
+	it.each(['object', 'arena'] as const)('builds a comment from the text an edit gives under its own engine, whatever scope makes the edit, in %s storage', async (nodeStorage) => {
+		using a = await rust.createEngine({ nodeStorage });
+		using b = await rust.createEngine({ nodeStorage });
+		const node = a.build.expressionStatement(a.build.identifier('x'));
+		const made = inEngine(engineOf(b.build.identifier('y')) as unknown as EngineHandle, () => node.$trivia.with({ leading: ['// x'] }));
+		const [entry] = made.$trivia.leading();
+		expect([engineOf(entry as object) === engineOf(node), String(entry).trimEnd()]).toEqual([true, '// x']);
 	});
 
-	it('keeps $trivia working on a node whose engine is disposed', () => {
-		const a = engineHandle('a');
-		const node = methods(builtIn(a));
-		const identity = detach(a);
-		node.$trivia.leading('// x');
-		const [entry] = node.$trivia.leading() as (AnyUntypedNode & Methods)[];
-		expect(entry?.$engine?.()).toBe(identity);
-		expect(() => entry?.$render()).toThrow(/engine disposed/);
+	it.each(['object', 'arena'] as const)('refuses an edit once its engine is disposed, in %s storage', async (nodeStorage) => {
+		const engine = await rust.createEngine({ nodeStorage });
+		const node = engine.build.expressionStatement(engine.build.identifier('x'));
+		engine.dispose();
+		expect(() => node.$trivia.with({ leading: ['// x'] })).toThrow(/engine disposed/);
+		expect(() => node.$update((draft) => void draft.$trivia.with({ leading: ['// x'] }))).toThrow(/engine disposed/);
 	});
 });

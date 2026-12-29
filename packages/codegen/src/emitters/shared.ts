@@ -105,34 +105,12 @@ import { emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import { classifyFactoryEmission, classifyFactoryShape, classifyFromEmission, classifyParserSymbolEmission, forwardedTargetKind, slotLiteralValues, type FactoryDispatchContext, type FromDispatchContext, type ParserSymbolDispatchContext, type ParserSymbolEmission } from '../compiler/model/shared.ts';
 import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
 import { classifyKindsForResolver } from '../compiler/model/shared.ts';
-import { bareTextTables, isAffixedLeaf } from '../compiler/model/bare-text.ts';
+import { bareTextTables, isAffixedLeaf, textRoutesAt } from '../compiler/model/bare-text.ts';
+import { wordLeafKinds } from '../compiler/model/reserved-wordsets.ts';
 import { arrayKindAt, bareContentSlot, bareNodeKindsOf, holdsList, opensAndCloses, slotResolverKinds, soleKindOf, wrapsChildren } from '../compiler/model/from.ts';
 import { bareValueSlot, classifyChildFactorySurface, fromBareInput, isSlotBearingCompound, soleSlotFacts, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 
 export { isRequired, isMultiple, isNonEmpty, slotMinimum, slotMaximum, hasOptionalElements, deriveSlotCardinality, deriveChildrenCardinality };
-
-export function collectAliasTargetToSourceMap(nodeMap: NodeMap): Map<string, string> {
-	const out = new Map<string, string>();
-	for (const [kind, node] of nodeMap.nodes) {
-		if (!node.surfaceHidden) continue;
-		if (!node.userFacing) continue;
-		if (storageNodeOf(node) instanceof AssembledPunctuation) continue;
-		const visible = kind.replace(/^_+/, '');
-		if (visible.length === 0) continue;
-		if (nodeMap.nodes.has(visible)) continue;
-		out.set(visible, kind);
-	}
-	for (const [, node] of nodeMap.nodes) {
-		if (!(storageNodeOf(node) instanceof AssembledSupertype)) continue;
-		for (const [storage, parse] of Object.entries((storageNodeOf(node) as AssembledSupertype).subtypeParseNames ?? {})) {
-			if (!nodeMap.nodes.has(storage)) continue;
-			if (!nodeMap.nodes.has(parse) && !out.has(parse)) out.set(parse, storage);
-			const catalogKey = `_${parse}`;
-			if (!nodeMap.nodes.has(catalogKey) && !out.has(catalogKey)) out.set(catalogKey, storage);
-		}
-	}
-	return out;
-}
 
 export function referencedKinds(nodeMap: NodeMap): Set<string> {
 	const referenced = new Set<string>();
@@ -325,11 +303,41 @@ function forwardedShadowTexts(slot: AssembledNonterminal, nodeMap: NodeMap, kind
 	return target === undefined ? [] : shadowedTextsOf(via, target, nodeMap, kindEntries, new Set([...seen, via]));
 }
 
+type TextEnd = 'built' | 'reserved' | 'untaken';
+
+function reservedTextEnds(slot: AssembledNonterminal, words: readonly string[], nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], seen: ReadonlySet<string>): ReadonlyMap<string, TextEnd> {
+	const claimed = slotKeywordTexts(slot, nodeMap, kindEntries);
+	const wordLeaves = wordLeafKinds(nodeMap);
+	const routes = textRoutesAt(slot, words, { nodeMap, kindEntries });
+	const ends = new Map<string, TextEnd>();
+	const onward = new Map<string, string[]>();
+	for (const text of words) {
+		const route = routes.get(text);
+		if (claimed.has(text)) ends.set(text, 'built');
+		else if (route === undefined) ends.set(text, 'untaken');
+		else if (route.via && !seen.has(route.kind)) onward.set(route.kind, [...(onward.get(route.kind) ?? []), text]);
+		else ends.set(text, !route.via && wordLeaves.includes(route.kind) && slot.reservedWords?.includes(text) === true ? 'reserved' : 'built');
+	}
+	for (const [via, texts] of onward) {
+		const content = bareContentSlot(nodeMap.nodes.get(via)!, nodeMap);
+		const held = content === undefined ? undefined : reservedTextEnds(content, texts, nodeMap, kindEntries, new Set([...seen, via]));
+		for (const text of texts) ends.set(text, held?.get(text) ?? 'built');
+	}
+	return ends;
+}
+
+function reservedTextsOf(slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly string[] {
+	const words = [...new Set(Object.values(nodeMap.reservedWordsets).flat())];
+	if (words.length === 0) return [];
+	const ends = reservedTextEnds(slot, words, nodeMap, kindEntries, new Set());
+	return [...ends.values()].includes('reserved') ? words.filter((text) => ends.get(text) !== 'built') : [];
+}
+
 function shadowedTextsOf(holder: string, field: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], seen: ReadonlySet<string>): readonly string[] {
 	const chain = wrapperChainFor(nodeMap, holder, field.name);
 	const slot = chain === undefined ? field : chain.slots[chain.slots.length - 1]!;
 	const claimed = slotKeywordTexts(slot, nodeMap, kindEntries);
-	return [...new Set([...shadowedMemberTexts(slot, nodeMap, kindEntries), ...routedShadowTexts(slot, nodeMap, kindEntries, new Set()), ...forwardedShadowTexts(slot, nodeMap, kindEntries, seen).filter((text) => !claimed.has(text))])];
+	return [...new Set([...shadowedMemberTexts(slot, nodeMap, kindEntries), ...routedShadowTexts(slot, nodeMap, kindEntries, new Set()), ...forwardedShadowTexts(slot, nodeMap, kindEntries, seen).filter((text) => !claimed.has(text)), ...reservedTextsOf(slot, nodeMap, kindEntries)])];
 }
 
 export function shadowedSlotTexts(holder: string, field: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly string[] {
@@ -888,7 +896,7 @@ const NAMED_IMPORT = /^(import (?:type )?)\{ (.*) \}( from .*)$/;
 const NAMESPACE_IMPORT = /^import \* as (\w+) from /;
 
 export function importLocalName(specifier: string): string {
-	return specifier.split(' as ').at(-1)!;
+	return specifier.replace(/^type /, '').split(' as ').at(-1)!;
 }
 
 export interface SupertypeCopyNarrowing {
@@ -1003,7 +1011,7 @@ export const nodeTypeText = (kind: string, typeName: string, nodeMap: NodeMap, p
 
 export function pruneUnusedImports(lines: readonly string[], names: readonly string[]): string[] {
 	const body = lines.filter((l) => !l.startsWith('import ')).join('\n');
-	const unused = new Set(names.filter((name) => !new RegExp(`\\b${name}\\b`).test(body)));
+	const unused = new Set(names.filter((name) => !new RegExp(`(?<![\\w$])${name}(?![\\w$])`).test(body)));
 	if (unused.size === 0) return [...lines];
 	return lines.flatMap((l) => {
 		const namespace = NAMESPACE_IMPORT.exec(l);
@@ -1249,7 +1257,7 @@ export function seatDeclaration(ctx: InnerSideCtx, kind: string, name: string, t
 }
 
 export function resolvesLooseInput(slot: AssembledNonterminal, nodeMap: NodeMap): boolean {
-	if (slotLiteralValues(slot).length === 0) return true;
+	if (isMultiple(slot) || slotLiteralValues(slot).length === 0) return true;
 	const { leafKinds, branchKinds } = classifyKindsForResolver(
 		expandAndDedupeContentTypes(slotKindNames(slot), nodeMap, storageKindIdByNameOf(slot)),
 		nodeMap

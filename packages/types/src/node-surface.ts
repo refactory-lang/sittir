@@ -1,13 +1,16 @@
 import type { TriviaSetter } from './core-types.ts';
+import type { DraftBuilders, DraftCallback, DraftNode } from './draft-surface.ts';
 import type { NonEmptyArray, NonEmptyArgs, RefuseNumeric, TwoOrMoreArray, TwoOrMoreArgs } from './index.ts';
 import type { KeysOfUnion } from 'type-fest';
 import type { IsExactly, IsKindConstant, ItemOfRead, NarrowedKeys, ReadAt } from './type-utils.ts';
+import type { BranchHint, BranchNames, BranchOf, ClearedBy, FlatHint, FlatKeyNames, FlatOf, FlatSeatSlots, HintsOf, IntersectionOf, IsBroadNumber, ListSlotHint, ListSlotsOf, ListViewHint, ListViewOf, ModifiersHintOf, PlacedOf, Remap, SlotConfig, SlotHintsOf, SlotInput, SlotModifiersHintOf, SlotOptional, SlotRest } from './slot-hints.ts';
+export type { BranchHint, CountedHintOf, FlatHint, ListSlotHint, ListViewHint, ListViewOf, ModifiersHintOf, PlacedHint, Remap, SlotHint, SlotHintsOf, SlotModifiersHintOf } from './slot-hints.ts';
 
 /** The member a parsed object holds its `TreeToken` under. Type-only: no value of it is exported. */
 export declare const TreeMember: unique symbol;
 
-/** The member a node holds its source stamp under. Type-only: no value of it is exported. */
-export declare const SourceMember: unique symbol;
+/** The brand a node carries. Type-only: no value of it is exported. */
+export declare const NodeBrand: unique symbol;
 /** The type-only key a fold's narrowed surface carries its narrowing under, so a node of it resolves to the same narrowing under another surface map. Nothing holds it at run time. */
 export declare const NarrowingMember: unique symbol;
 
@@ -34,18 +37,19 @@ export interface HoldsTree {
 	readonly [TreeMember]: TreeToken;
 }
 
-/** A node: an object a factory built or a parse read, stamped with which of them produced it; a copy keeps its stamp. Every `.Bound` and `.Parsed` node is one. */
-export interface HoldsSource {
-	readonly [SourceMember]: 0 | 2;
+/** A node: an object a builder or a parse gave, told from a plain object by its brand. Every `.Bound` and `.Parsed` node is one, and a leaf a builder made. */
+export interface NodeMarker {
+	readonly [NodeBrand]: true;
 }
 
 /**
- * What a leaf builder returns, as `build.identifier('x')` does: the leaf's kind and text, frozen, until a builder places
- * it in a slot. A builder takes it as it takes the leaf's text, from any engine of its language. It holds no trivia and
- * has no address, so it is never `$equals` a node; the leaf read back from its holder is the kind's node, and trivia
- * written through that read stays at that site.
+ * What a leaf builder returns, as `build.identifier('x')` does: the leaf's kind and text, a value to use in as many
+ * nodes as wanted. A builder takes it as it takes the leaf's text, from any engine of its language, and each use is a
+ * copy. It keeps its own text when a node it was put in is edited or released; {@link LeafLiteral.$update} changes it
+ * together with the first place it was put in. It holds no trivia and has no address, so it is never `$equals` a node;
+ * the leaf read back from its holder is the kind's node, and trivia written through that read stays at that site.
  */
-export interface LeafLiteral<Kind extends number = number, Text extends string = string> extends HoldsSource {
+export interface LeafLiteral<Kind extends number = number, Text extends string = string> extends NodeMarker {
 	/** The leaf's kind id. */
 	readonly $type: Kind;
 	/**
@@ -53,7 +57,7 @@ export interface LeafLiteral<Kind extends number = number, Text extends string =
 	 *
 	 * @returns The text the builder was given, typed as the literal it was given when the builder saw one.
 	 */
-	$text(): Text;
+	readonly $text: () => Text;
 	/**
 	 * The leaf's rendered text.
 	 *
@@ -61,44 +65,26 @@ export interface LeafLiteral<Kind extends number = number, Text extends string =
 	 * @throws When the leaf was built outside an engine, or its engine was disposed.
 	 */
 	$render(): string;
+	/**
+	 * The leaf's rendered text, the same as `$render()`, so a leaf interpolated into a template string or concatenated
+	 * with a string gives its text.
+	 *
+	 * @returns The text the engine that built it renders for it.
+	 * @throws As `$render()` does.
+	 */
+	toString(): string;
+	/**
+	 * Changes the leaf's text, and the first place it was put in with it: `id.$update((draft) => { draft.text = 'y'; })`.
+	 * Other places keep what they have. A comment goes to that place alone.
+	 *
+	 * @param callback - Gets a draft of the leaf as it stands at that place.
+	 * @throws When that place is gone, because its tree was released or changed by another edit: update the node that
+	 *   holds the leaf then. When a leaf that is in no node yet is given a comment. When its kind can't have the text.
+	 *   When a build, or a callback that edits the same tree, is running. An `$update` that throws changes nothing.
+	 */
+	$update<Self>(this: Self, callback: DraftCallback<Self, unknown>): void;
 }
 
-export interface SlotHint<Input, Optional extends boolean = false, Rest extends boolean = false, Config = never> {
-	readonly input: Input;
-	readonly optional: Optional;
-	readonly rest: Rest;
-	readonly config: Config;
-}
-export interface ListViewHint<Element, Options extends object> {
-	readonly element: Element;
-	readonly options: Options;
-}
-export interface ListSlotHint<Args extends readonly unknown[], Cleared extends boolean = false> {
-	readonly args: Args;
-	readonly cleared: Cleared;
-}
-export interface PlacedHint<Input, Alone extends number = never, Items extends number = never> {
-	readonly input: Input;
-	readonly alone: Alone;
-	readonly items: Items;
-}
-export interface FlatHint<
-	Slot extends string,
-	Group,
-	Keys extends { readonly [Name: string]: string },
-	Optional extends boolean
-> {
-	readonly slot: Slot;
-	readonly group: Group;
-	readonly keys: Keys;
-	readonly optional: Optional;
-}
-export interface BranchHint<Names extends string, Required extends string, Needed extends string> {
-	readonly names: Names;
-	readonly required: Required;
-	readonly needed: Needed;
-}
-type IsBroadNumber<X> = (<Y>() => Y extends number ? 1 : 2) extends <Y>() => Y extends X ? 1 : 2 ? true : false;
 export type NarrowTo<T, D extends number> = T extends number
 	? Extract<T, D>
 	: T extends { readonly $type: infer Id }
@@ -110,28 +96,6 @@ export type NarrowTo<T, D extends number> = T extends number
 					? T & { readonly $type: D }
 					: never
 		: never;
-export type Remap<T, K extends PropertyKey> = { [P in keyof T as P extends K ? never : P]: T[P] };
-
-type HintsOf<Self> = Self extends { readonly __slotHints__?: infer H } ? NonNullable<H> : never;
-/** The vocabulary modifiers a node type's kind declares (its `__modifiers__`), or `never` for a kind with none. */
-export type ModifiersHintOf<Self> = Self extends { readonly __modifiers__?: infer F } ? NonNullable<F> : never;
-/** The vocabulary modifiers a slot test can read on each of a node type's slots (its `__slotModifiers__`), by slot accessor. */
-export type SlotModifiersHintOf<Self> = Self extends { readonly __slotModifiers__?: infer F } ? NonNullable<F> : never;
-export type SlotHintsOf<Self> = Remap<HintsOf<Self>, '$listView' | '$listSlots' | '$placed' | '$flat' | '$branch' | '$clears' | '$counted'>;
-/** Each slot of a node type that counts a repeated keyword, by its accessor, with the keyword's kind id. */
-export type CountedHintOf<Self> = HintsOf<Self> extends { readonly $counted: infer C } ? C : {};
-type ClearsOf<Self> = HintsOf<Self> extends { readonly $clears: infer C } ? C : {};
-type ClearedBy<Self, K> = K extends keyof ClearsOf<Self> ? ClearsOf<Self>[K] & PropertyKey : never;
-type FlatOf<Self> = HintsOf<Self> extends { readonly $flat: infer F } ? F : never;
-type BranchOf<Self> = HintsOf<Self> extends { readonly $branch: infer B } ? B : never;
-type BranchNames<B> = B extends BranchHint<infer Names, string, string> ? Names : never;
-type FlatNames<F> = F extends FlatHint<string, unknown, infer Keys, boolean> ? keyof Keys & string : never;
-type FlatSeatSlots<F> = F extends FlatHint<infer S, unknown, { readonly [Name: string]: string }, boolean> ? S : never;
-type FlatKeyNames<Self> = FlatNames<FlatOf<Self>>;
-export type ListViewOf<Self> = HintsOf<Self> extends { readonly $listView: infer L } ? L : never;
-type ListSlotsOf<Self> = HintsOf<Self> extends { readonly $listSlots: infer L } ? L : {};
-type AnyPlacedHint = PlacedHint<unknown, number, number>;
-type PlacedOf<Self, K> = HintsOf<Self> extends { readonly $placed: infer P } ? (K extends keyof P ? Extract<P[K], AnyPlacedHint> : never) : never;
 type NodeIn<V> = V extends NodeMarker & { readonly $type: number } ? V : never;
 type PlacedAt<Self, K> = NodeIn<PlacedOf<Self, K>['input']> | PlacedOf<Self, K>['alone'];
 type PlacedItemAt<Self, K> = NodeIn<Extract<PlacedOf<Self, K>['input'], readonly unknown[]>[number]> | PlacedOf<Self, K>['items'];
@@ -140,19 +104,11 @@ type PlacedList<Self, K> = PlacedItems<Self, K> extends infer List extends reado
 type SettingItems<Self, K, List extends readonly unknown[]> = List extends unknown ? ([] extends List ? (ListSlotsOf<Self> extends { readonly [P in K & PropertyKey]: { readonly cleared: true } } ? readonly [List[number], ...List] : List) : List) : never;
 type SpreadRows<Rows> = Exclude<Rows, readonly [] | readonly [ListItems<readonly unknown[]>]>;
 type PlacedRows<Self, K, Rows> = PlacedList<Self, K> extends infer List extends readonly unknown[] ? readonly [ListItems<List>] | ([SpreadRows<Rows>] extends [never] ? never : List) : never;
-type SlotInput<Self, K extends keyof SlotHintsOf<Self>> =
-	SlotHintsOf<Self>[K] extends SlotHint<infer I, boolean, boolean, unknown> ? I : never;
-type SlotOptional<Self, K extends keyof SlotHintsOf<Self>> =
-	SlotHintsOf<Self>[K] extends SlotHint<unknown, infer O, boolean, unknown> ? O : false;
 type SetterInput<Self, K extends keyof SlotHintsOf<Self>> = ArraysAsItems<Admit<SlotInput<Self, K>>> | PlacedAt<Self, K>;
 type ArraysAsItems<V> = V extends { readonly $type: unknown } ? V : V extends readonly unknown[] ? ListItems<V extends readonly [] ? readonly never[] : V> : V;
-type SlotRest<Self, K extends keyof SlotHintsOf<Self>> =
-	SlotHintsOf<Self>[K] extends SlotHint<unknown, boolean, infer R, unknown> ? R : false;
-type SlotConfig<Self, K extends keyof SlotHintsOf<Self>> =
-	SlotHintsOf<Self>[K] extends SlotHint<unknown, boolean, boolean, infer C> ? C : never;
 type WidenElements<R extends readonly unknown[], C> = [C] extends [never] ? R : { [I in keyof R]: R[I] | C };
 
-type NodeMarkerKeys = keyof HoldsSource | keyof HoldsTree;
+type NodeMarkerKeys = keyof NodeMarker | keyof HoldsTree;
 type NarrowingMarkers = NodeMarkerKeys | typeof refusedWords | typeof shadowedTexts;
 /** A node of kind `S` read as narrower than its kind: a slot in `Reads` reads as given there, and every other slot as `S` reads it. Its `$with` setters take what `S`'s take. Each returns the node with the slot read as the value given, as far as the value's type tells, and with the other slots' narrowings kept, except those that setting this slot clears. */
 export type Narrowed<S, R, Reads> = { readonly $with: NarrowedSetters<S, R, Reads> } & Omit<S, keyof Reads> & Reads & { readonly [NarrowingMember]?: Admit<R> };
@@ -254,7 +210,7 @@ type FoldNode<Given, Id, Facts extends FoldFacts, Held = FoldMember<Facts['nodes
 type FoldSurface<R, ByKindId> = 0 extends 1 & R ? R : FoldNodeSurface<Exclude<R, ListIn<R>>, ByKindId> | FoldListSurface<ListIn<R>, ByKindId>;
 type FoldListSurface<List extends readonly unknown[], ByKindId> = { readonly [I in keyof List]: FoldSurface<List[I], ByKindId> };
 type FoldNodeSurface<R, ByKindId> = R extends unknown ? (ReadsAsBound<R> extends true ? R : Resolve<R, ByKindId>) : never;
-type ReadsAsBound<R> = R extends HoldsTree ? false : R extends HoldsSource & { $render(): string; readonly [NarrowingMember]?: infer N } ? (unknown extends N ? false : true) : false;
+type ReadsAsBound<R> = R extends HoldsTree ? false : R extends NodeMarker & { $render(): string; readonly [NarrowingMember]?: infer N } ? (unknown extends N ? false : true) : false;
 type OrElse<X, Otherwise> = [X] extends [never] ? Otherwise : X;
 
 /**
@@ -401,7 +357,7 @@ type FoldSpread<A, Self> = A extends readonly unknown[]
 			: A
 		: readonly A[number][]
 	: A;
-type FoldSelf<Id, SelfHeld extends boolean> = SelfHeld extends true ? { readonly $type: Id } & { readonly [K in keyof HoldsSource | keyof HoldsTree]?: never } : { readonly $type: Id };
+type FoldSelf<Id, SelfHeld extends boolean> = SelfHeld extends true ? { readonly $type: Id } & { readonly [K in NodeMarkerKeys]?: never } : { readonly $type: Id };
 /** What the arguments of a fold builder over a list give, as a config of its one slot `Slot`: past a leading options object when `Options`, the arguments, one array of them, or a lone config holding them when `Keyed`. A lone node or config of the fold `Id` itself is given as it is; where the fold holds its own kind (`SelfHeld`), such a node is an item. */
 export type FoldItems<A, Id, Slot extends PropertyKey, Options extends boolean = false, Keyed extends boolean = false, SelfHeld extends boolean = false> = FoldArguments<AfterOptions<A, Options, Slot>, Id, Slot, Keyed, SelfHeld>;
 /** What the one value of a fold builder over one slot `Slot` gives, as a config of that slot. A config that holds the slot, and a node or config of the fold `Id` itself, are given as they are; a config with no keys gives nothing; where the fold holds its own kind (`SelfHeld`), such a node is the slot's value. */
@@ -452,7 +408,7 @@ type TakesFirst<Lists, Value> = Lists extends unknown ? ([Value] extends Lists ?
  * @typeParam Value - the value the setter must admit.
  * @example `FormsHolding<CallExpression.Parsed, 'arguments', Arguments.Parsed>` is the call and member forms.
  */
-export type FormsHolding<Union, Slot extends string, Value> = [Refusals<Value, never, false>] extends [never]
+export type FormsHolding<Union, Slot extends string, Value> = [WholeRefusals<Value, never, false>] extends [never]
 	? Union extends {
 			readonly $with: { readonly [K in Slot]: infer Setter };
 		}
@@ -493,19 +449,20 @@ type AdmitNode<V> = V extends { readonly $type: infer Id extends number }
 		? { [I in keyof V]: Admit<V[I]> }
 		: V;
 
-type NodeMarker = HoldsSource | HoldsTree;
 
 /**
  * What a slot's loose input `V` admits when a builder takes it directly, in place of its config: a text, a number, a
  * boolean, a node, a kind id or an array. A plain object is always the builder's own config, so the configs `V` admits
  * stay under the slot's name.
  */
-export type DirectValue<V> = V extends string | number | bigint | boolean | NodeMarker | readonly unknown[] ? V : never;
+export type DirectValue<V> = V extends string | number | bigint | boolean | NodeMarker | HoldsTree | readonly unknown[] ? V : never;
 
 type IsOneOf<V, U> = true extends (U extends unknown ? IsExactly<V, U> : never) ? true : false;
 
 type Refusals<V, Declared, Signed extends boolean, Depth extends readonly 0[] = [], Path extends string = ''> = 0 extends 1 & V
-	? never
+	? Path extends ''
+		? 'a value typed any'
+		: `a value typed any: ${Path}`
 	: IsExactly<V, Declared> extends true
 		? never
 		: V extends unknown
@@ -519,7 +476,9 @@ type MemberRefusals<V, Declared, Signed extends boolean, Depth extends readonly 
 		? 'an untyped node has no language'
 		: V extends NodeMarker
 			? WordRefusals<V, Declared, Path>
-			: OpenedRefusals<V, Declared, Signed, Depth, Path>
+			: V extends DraftNode
+				? PartRefusals<V, Declared, Path>
+				: OpenedRefusals<V, Declared, Signed, Depth, Path>
 	: V extends string | number | bigint | boolean
 		? NegativeRefusals<V, Declared, Signed, Path> | TextRefusals<V, Declared, Path> | KindRefusals<V, Declared, Path>
 		: V extends object
@@ -527,6 +486,12 @@ type MemberRefusals<V, Declared, Signed extends boolean, Depth extends readonly 
 				? never
 				: OpenedRefusals<V, Declared, Signed, Depth, Path>
 			: NegativeRefusals<V, Declared, Signed, Path>;
+
+type PartRefusals<V, Declared, Path extends string> = V extends Extract<Declared, DraftNode>
+	? never
+	: Path extends ''
+		? 'a part of a draft goes only to the build of its own callback'
+		: `a part of a draft goes only to the build of its own callback: ${Path}`;
 
 declare const refusedWords: unique symbol;
 declare const shadowedTexts: unique symbol;
@@ -543,13 +508,14 @@ export interface RefusesWords<Words extends string> {
 }
 
 /**
- * The texts a slot's enum arms spell, carried by the slot's declared type under an optional key no value holds, as
- * {@link RefusesWords} carries words. A text that is also the text of another arm of the slot, a word leaf such as an
- * identifier, builds that arm, which parses back as the enum's member; a builder's parameter refuses such a string
- * literal ({@link RefuseUndeclared}) and takes the member's kind id instead. A leaf node is not refused, and nor is a
- * value typed `string`.
+ * The texts a slot refuses by name, carried by the slot's declared type under an optional key no value holds, as
+ * {@link RefusesWords} carries words: the texts its enum arms spell, and the reserved words that build nothing there.
+ * An enum member's text that is also the text of another arm of the slot, a word leaf such as an identifier, builds
+ * that arm, which parses back as the enum's member. A builder's parameter refuses such a string literal
+ * ({@link RefuseUndeclared}); the member is given by its kind id. A leaf node is not refused, and nor is a value typed
+ * `string`.
  *
- * @typeParam Texts - the member texts the slot's enum arms spell.
+ * @typeParam Texts - the refused texts: the slot's enum members and the reserved words that build nothing there.
  */
 export interface ShadowsTexts<Texts extends string> {
 	readonly [shadowedTexts]?: Texts;
@@ -606,8 +572,8 @@ type SharedWordsAt<N, Key> = Key extends keyof RefusedWordsOf<N> ? RefusedWordsO
 type RefusingWords<Words> = [Words] extends [never] ? never : RefusesWords<Words & string>;
 
 /**
- * The member texts node `N` shadows at slot `Key`, read from the node's `__shadowedTexts__` table as the
- * {@link ShadowsTexts} a refusal reads; `never` when the slot shadows none. A coercer's declared input and the loose
+ * The texts node `N` refuses by name at slot `Key`, read from the node's `__shadowedTexts__` table as the
+ * {@link ShadowsTexts} a refusal reads; `never` when the slot refuses none. A coercer's declared input and the loose
  * bag's string arms carry it; the strict builders and the setters read the words alone.
  *
  * @typeParam N - the node type that holds the slot.
@@ -714,7 +680,7 @@ type KeyRefusals<V, Shapes, Path extends string> = [Shapes] extends [never]
 type KeyText<K> = K extends string | number ? `${K}` : '[symbol]';
 
 type FieldRefusals<V, Shapes, Signed extends boolean, Depth extends readonly 0[], Path extends string> = {
-	[K in keyof V]-?: K extends '$type' ? never : Refusals<V extends { readonly $type: unknown } ? UntakenText<V[K], Shapes, K> : V[K], FieldOf<Shapes, K>, Signed, Depth, Step<Path, KeyText<K>>>;
+	[K in keyof V]-?: K extends '$type' ? (0 extends 1 & V[K] ? Refusals<V[K], never, false, Depth, Step<Path, KeyText<K>>> : never) : Refusals<V extends { readonly $type: unknown } ? UntakenText<V[K], Shapes, K> : V[K], FieldOf<Shapes, K>, Signed, Depth, Step<Path, KeyText<K>>>;
 }[keyof V];
 
 type UntakenText<V, Shapes, K> = V extends string
@@ -751,13 +717,17 @@ type ItemOf<D, I> = D extends readonly unknown[] ? (I extends keyof D ? D[I] : D
  *   build one.
  * @returns `unknown` when `V` holds nothing refused, otherwise `{ readonly refused: … }`, which no argument carries,
  *   naming each refusal: `an untyped node has no language`, `an unknown key: <path>`,
+ *   `a part of a draft goes only to the build of its own callback: <path>`,
  *   `a negative number is a unary minus applied to a positive literal: <path>`,
  *   `'<text>' is a word this slot refuses: <path>` for a leaf whose literal text its position's {@link RefusesWords}
- *   holds, or `an input nested too deep to check: <path>`.
+ *   holds, `a value typed any: <path>` for one inside a config or an argument list, or
+ *   `an input nested too deep to check: <path>`. A whole value typed `any` is not refused.
  */
-export type RefuseUndeclared<V, Declared = never, Signed extends boolean = false> = [Refusals<V, Declared, Signed>] extends [never]
+export type RefuseUndeclared<V, Declared = never, Signed extends boolean = false> = [WholeRefusals<V, Declared, Signed>] extends [never]
 	? unknown
-	: { readonly refused: Refusals<V, Declared, Signed> };
+	: { readonly refused: WholeRefusals<V, Declared, Signed> };
+
+type WholeRefusals<V, Declared, Signed extends boolean> = 0 extends 1 & V ? never : Refusals<V, Declared, Signed>;
 
 /**
  * A seat's parameter: the value as inferred, refusing what {@link RefuseUndeclared} refuses against the seat's declared
@@ -981,7 +951,7 @@ type ResolveInput<V, ByBound> =
 				: R
 		: never;
 type BoundFormOf<Self, ByBound> = Self extends { readonly $type: infer T } ? (T extends keyof ByBound ? ByBound[T] : Self) : Self;
-type DraftTrivia<Self, ByBound> = Self extends { readonly $trivia: TriviaSetter<any, infer Trivia> } ? TriviaSetter<BoundFormOf<Self, ByBound>, Trivia> : never;
+type EditedTrivia<Self, ByBound> = Self extends { readonly $trivia: TriviaSetter<any, infer Trivia> } ? TriviaSetter<BoundFormOf<Self, ByBound>, Trivia> : never;
 type LeftOutRead<Self, K> = K extends keyof Self ? (Self[K] extends () => infer R ? (undefined extends R ? undefined : [Extract<R, readonly unknown[]>] extends [never] ? undefined : readonly []) : undefined) : undefined;
 type SetRead<Self, K, V, ByBound> = undefined extends V ? ResolveInput<Exclude<V, undefined>, ByBound> | LeftOutRead<BoundFormOf<Self, ByBound>, K> : ResolveInput<V, ByBound>;
 export type WithSlot<Self, K extends PropertyKey, V, ByBound> = Remap<Self, K | ClearedBy<Self, K> | '$with' | '$trivia' | '$query' | '$snapshot'> & {
@@ -989,9 +959,23 @@ export type WithSlot<Self, K extends PropertyKey, V, ByBound> = Remap<Self, K | 
 } & {
 	readonly [P in ClearedBy<Self, K>]: () => LeftOutRead<BoundFormOf<Self, ByBound>, P>;
 } & {
-	readonly $trivia: DraftTrivia<Self, ByBound>;
+	readonly $trivia: EditedTrivia<Self, ByBound>;
 	readonly $with: WithOf<WithSlot<Self, K, V, ByBound>, ByBound>;
 };
+
+export interface WithEdits<Build = unknown, ByBound = unknown> {
+	/**
+	 * Edits a copy of the node in `callback`, which gets a draft of the node and the builders of its language, and
+	 * leaves the node as it was. The copy is made once the callback returns; a callback that changes nothing gets the
+	 * node itself back.
+	 *
+	 * @param callback - A synchronous function that changes the draft; what it returns is ignored.
+	 * @returns The changed copy, a node of its own, or the node itself when the callback wrote nothing.
+	 * @throws When the node's engine is disposed, when the node was released, when the callback is asynchronous or
+	 *   returns a promise, and when the draft breaks the grammar.
+	 */
+	$withEdits<Self>(this: Self, callback: DraftCallback<Self, DraftBuilders<Build>>): BoundFormOf<Self, ByBound>;
+}
 
 type ListPart<N, ByKindId> = [ListViewOf<N>] extends [never]
 	? {}
@@ -1098,8 +1082,6 @@ type FlatShape<Surface, N, H, F, ByChild> =
 					: PresentMembers<Surface, N, H, F, ByChild>)
 		: never;
 
-type IntersectionOf<U> = (U extends unknown ? (u: U) => void : never) extends (i: infer I) => void ? I : never;
-
 type ShapesOf<Surface, N, H, Of, ByChild> = [Of] extends [never]
 	? {}
 	: IntersectionOf<Of extends unknown ? { readonly shape: FlatShape<Surface, N, H, Of, ByChild> } : never> extends {
@@ -1161,7 +1143,7 @@ export type BranchShapesOf<Surface, N, ByChild> = [BranchOf<N>] extends [never]
 type SurfaceOf<N, ByChild, S = Storage<N>> = S &
 	Accessors<N, ByChild> &
 	ListPart<N, ByChild> &
-	Pick<N, Extract<keyof N, '__refusedWords__' | '__foldKeywords__'>> & {
+	Pick<N, Extract<keyof N, '__refusedWords__' | '__foldKeywords__' | '__slotNames__' | '__draftSlots__'>> & {
 		readonly __slotHints__?: HintsOf<N>;
 		readonly __modifiers__?: ModifiersHintOf<N>;
 		readonly __slotModifiers__?: SlotModifiersHintOf<N>;

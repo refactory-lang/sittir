@@ -18,8 +18,9 @@ read-debug-checks = []
 napi-bindings = ["dep:napi", "dep:napi-derive"]
 
 # The counts a test reads of the work a call does (`side::run_entries_decoded`,
-# `side::side_facts_read`). Only test crates enable it, so a shipped addon
-# keeps no counter.
+# `side::side_facts_read`), and the values a slot holds as the query and the
+# slot decoder read them (`query::slot_values`, `arena::slot_values_into`).
+# Only test crates enable it, so a shipped addon keeps neither.
 read-counts = []
 
 # The record codec and its entry points, beside the object codec: additive,

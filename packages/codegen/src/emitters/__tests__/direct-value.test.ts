@@ -42,6 +42,8 @@ function loaded(grammar: string): Promise<{ readonly model: Model; readonly modu
 	return known;
 }
 
+const shown = (value: unknown): string => (Array.isArray(value) ? `[${value.map(shown).join(', ')}]` : typeof value === 'object' ? 'a node of another kind' : String(value));
+
 describe.each(GRAMMARS)('%s: a builder given one slot\'s value', (grammar) => {
 	it('has builders that take one', async () => {
 		expect(directBuildersOf((await loaded(grammar)).model).length).toBeGreaterThan(0);
@@ -54,7 +56,7 @@ describe.each(GRAMMARS)('%s: a builder given one slot\'s value', (grammar) => {
 			const foreign = module.node(member === some ? other! : some!);
 			for (const value of ['x', '1', '', 1, 2n, true, module.kinds[some!], [], ['x'], [foreign], foreign]) {
 				const direct = outcomeOf(() => module.loose[coercer]!(value));
-				expect(direct, `${coercer}(${String(value)})`).toEqual(outcomeOf(() => module.loose[coercer]!({ [key]: value })));
+				expect(direct, `${coercer}(${shown(value)})`).toEqual(outcomeOf(() => module.loose[coercer]!({ [key]: value })));
 			}
 		}
 	}, 120_000);

@@ -20,15 +20,15 @@ const statement = csharp.kinds.BreakStatement;
 
 export function takesTheValue(): unknown[] {
 	return [
-		loose.build.prefixUnaryExpression.bang('x'),
-		loose.build.prefixUnaryExpression.bang(name),
+		loose.build.prefixUnaryExpression.operator.bang('x'),
+		loose.build.prefixUnaryExpression.operator.bang(name),
 		loose.build.ordering.ascending('x'),
-		loose.build.gotoStatement.default(),
+		loose.build.block(loose.build.gotoStatement.default),
 		loose.build.switchSection.default(statement, statement),
 		loose.build.switchSection.default([statement]),
 		loose.build.checkedStatement.checked(statement),
 		loose.build.checkedStatement.checked(loose.build.block(statement)),
-		strict.build.prefixUnaryExpression.bang(name),
+		strict.build.prefixUnaryExpression.operator.bang(name),
 		strict.build.ordering.descending(name),
 		strict.build.gotoStatement.case(name),
 		strict.build.checkedStatement.unchecked(strict.build.block(statement))
@@ -37,7 +37,7 @@ export function takesTheValue(): unknown[] {
 
 export function theLooseSurfaceTakesTheConfigToo(): unknown[] {
 	return [
-		loose.build.prefixUnaryExpression.bang({ expression: 'x' }),
+		loose.build.prefixUnaryExpression.operator.bang({ argument: 'x' }),
 		loose.build.ordering.ascending({ expression: name }),
 		loose.build.switchSection.default({ statements: [statement] }),
 		loose.build.checkedStatement.checked({ block: loose.build.block(statement) })
@@ -47,7 +47,7 @@ export function theLooseSurfaceTakesTheConfigToo(): unknown[] {
 export function theStrictSurfaceTakesTheValueOnly(): unknown[] {
 	return [
 		// @ts-expect-error the form leaves one slot, so it takes the operand
-		strict.build.prefixUnaryExpression.bang({ expression: name }),
+		strict.build.prefixUnaryExpression.operator.bang({ argument: name }),
 		// @ts-expect-error the form leaves one slot, so it takes the operand
 		strict.build.ordering.ascending({ expression: name }),
 		// @ts-expect-error the strict surface takes nodes
@@ -55,20 +55,20 @@ export function theStrictSurfaceTakesTheValueOnly(): unknown[] {
 		// @ts-expect-error the strict surface takes nodes
 		strict.build.switchSection.default({ statements: [] }),
 		// @ts-expect-error the strict surface takes nodes
-		strict.build.prefixUnaryExpression.bang('x')
+		strict.build.prefixUnaryExpression.operator.bang('x')
 	];
 }
 
 export function refusals(): unknown[] {
 	return [
 		// @ts-expect-error the operand is required
-		loose.build.prefixUnaryExpression.bang(),
+		loose.build.prefixUnaryExpression.operator.bang(),
 		// @ts-expect-error the form sets the direction
 		loose.build.ordering.ascending({ expression: 'x', direction: 'descending' }),
 		// @ts-expect-error the kind has no options
-		loose.build.prefixUnaryExpression.bang('x', 1),
+		loose.build.prefixUnaryExpression.operator.bang('x', 1),
 		// @ts-expect-error a key the config does not declare
-		loose.build.prefixUnaryExpression.bang({ expression: 'x', extra: 1 })
+		loose.build.prefixUnaryExpression.operator.bang({ argument: 'x', extra: 1 })
 	];
 }
 

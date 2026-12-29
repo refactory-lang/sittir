@@ -24,8 +24,11 @@ on:
 permissions:
   contents: read
 
+# GitHub drops a waiting run when a newer one joins its group, so each master
+# commit has a group of its own. Runs may store at the same time: nothing stored
+# is ever replaced (build-store.mts).
 concurrency:
-  group: benchmark-builds
+  group: benchmark-builds-${{ github.ref == 'refs/heads/master' && github.sha || github.ref }}
   cancel-in-progress: false
 
 env:

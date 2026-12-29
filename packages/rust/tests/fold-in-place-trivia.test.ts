@@ -15,7 +15,9 @@ describe.each([
 		if (!engine.is.functionItem(first)) throw new Error('expected a function');
 		const body = first.body();
 		if (!engine.isEmptyNode(body)) throw new Error('expected an empty block');
-		body.$trivia.inner(engine.build.lineComment(' inside'));
+		body.$update((draft) => {
+			draft.$trivia.with({ inner: [engine.build.lineComment(' inside')] });
+		});
 		expect(root.$render()).toBe('fn a() {\n    // inside\n}\nfn b() { let x = 1; }\n');
 	});
 
@@ -25,7 +27,9 @@ describe.each([
 		if (!engine.is.functionItem(second)) throw new Error('expected a function');
 		const statement = second.body().statements()[0];
 		if (statement === undefined || !engine.is.letDeclaration(statement)) throw new Error('expected a let declaration');
-		statement.$trivia.leading(engine.build.lineComment(' before'));
+		statement.$update((draft) => {
+			draft.$trivia.with({ leading: [engine.build.lineComment(' before')] });
+		});
 		expect(root.$render()).toBe('fn a() {}\nfn b() { // before\n    let x = 1; }\n');
 	});
 
@@ -33,7 +37,9 @@ describe.each([
 		const root = engine.parse(SOURCE, { depth });
 		const viewed = Array.from(root.$query().$descendants).find((node) => engine.is.letDeclaration(node));
 		if (viewed === undefined || !engine.is.letDeclaration(viewed)) throw new Error('expected a let declaration');
-		viewed.$trivia.leading(engine.build.lineComment(' before'));
+		viewed.$update((draft) => {
+			draft.$trivia.with({ leading: [engine.build.lineComment(' before')] });
+		});
 		expect(root.$render()).toBe('fn a() {}\nfn b() { // before\n    let x = 1; }\n');
 	});
 

@@ -1,17 +1,36 @@
 import type { TreeMember, TreeToken } from '@sittir/types';
 import type { TreeHandle } from './read.ts';
-import { isHandle } from './handle.ts';
+import { dataOf, isHandle, isObjectNode, isRecordPosition, readOfLink, resolveRoot, type ObjectLink } from './handle.ts';
 
 export type { TreeToken };
 
-export const TREE = Symbol('sittir.tree') as typeof TreeMember;
+export const TREE: typeof TreeMember = Symbol('sittir.tree') as typeof TreeMember;
 
 type Holder = { [TREE]?: TreeToken | null };
 
+interface HeldToken extends TreeToken {
+	readonly from?: TreeToken;
+	readonly copy?: number;
+}
+
 /** Mint the token of a tree this thread parsed. */
 export function mintTreeToken(treeId: number): TreeToken {
-	return Object.freeze({ treeId });
+	return { treeId } as TreeToken;
 }
+
+let copies = 0;
+
+export function copyTreeToken(token: TreeToken): TreeToken {
+	const { from = token } = token as HeldToken;
+	return { treeId: token.treeId, from, copy: ++copies } as TreeToken;
+}
+
+export const isCopyToken = (token: TreeToken): boolean => (token as HeldToken).copy !== undefined;
+
+export const nodeNameOf = (token: TreeToken | undefined, handle: number): string => {
+	const copy = (token as HeldToken | undefined)?.copy;
+	return copy === undefined ? `node:${handle}` : `node:${handle}:${copy}`;
+};
 
 /** Make `node` hold `token`, and with it the tree the token names. */
 export function holdTreeOn(node: object, token: TreeToken): void {
@@ -20,12 +39,18 @@ export function holdTreeOn(node: object, token: TreeToken): void {
 
 /** The token `node` holds, or `undefined` when it holds no tree. */
 export function treeTokenOf(node: object): TreeToken | undefined {
-	const own = (node as Holder)[TREE];
+	const own = (dataOf(node) as Holder)[TREE];
 	if (own != null) return own;
 	const tree = (node as { readonly $tree?: TreeHandle }).$tree;
 	if (tree === undefined || !isHandle(node)) return undefined;
-	const at = (node as { readonly $at?: unknown }).$at;
-	return tree.arena === undefined || (typeof at === 'number' && tree.arena.parsed(at)) ? tree.token : undefined;
+	if (tree.arena === undefined) return tree.token;
+	resolveRoot(node);
+	return isRecordPosition(node) && readOfLink(node.$link) !== undefined ? tree.token : undefined;
+}
+
+export function treeStandsAsRead(node: object, link: ObjectLink | null | undefined = isObjectNode(node) ? node.$link : undefined): boolean {
+	const token = (dataOf(node) as Holder)[TREE];
+	return (token == null || !isCopyToken(token)) && (link == null || link.root.read);
 }
 
 /**
@@ -50,9 +75,26 @@ export function treeOf(node: object): TreeHandle | undefined {
 }
 
 /** The tree `token` names, while it is registered. */
-export function treeOfToken(token: TreeToken): TreeHandle | undefined {
-	return trees.get(token);
+function treeOfToken(token: TreeToken): TreeHandle | undefined {
+	const tree = trees.get(token);
+	const { from } = token as HeldToken;
+	if (tree !== undefined || from === undefined) return tree;
+	const copy = trees.get(from)?.copied!(token);
+	if (copy !== undefined) trees.set(token, copy);
+	return copy;
 }
+
+export function parsedTreeOf(node: object): TreeHandle | undefined {
+	const token = treeTokenOf(node) as HeldToken | undefined;
+	return token === undefined ? undefined : trees.get(token.from ?? token);
+}
+
+export function holdsTree(node: object): boolean {
+	const token = treeTokenOf(node);
+	return token !== undefined && namesTree(token);
+}
+
+const namesTree = (token: TreeToken): boolean => trees.has((token as HeldToken).from ?? token);
 
 /** Make `node` stop holding its tree. */
 export function releaseTreeOn(node: object): void {

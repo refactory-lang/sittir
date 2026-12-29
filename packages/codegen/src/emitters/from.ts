@@ -9,7 +9,7 @@ import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { AuthoredCompound } from '../compiler/model/node-map.ts';
 import type { FullForm } from '@sittir/model/node-model-members';
 import type { NodeMap } from '../compiler/types.ts';
-import { isBuilderTextLeaf } from '../compiler/model/node-map.ts';
+import { isNonEmpty, isBuilderTextLeaf } from '../compiler/model/node-map.ts';
 import { bareNumberShape, interiorSlotGuards, numberInputTest, numberInputType, numberTextArgs, looseRefusal, numericInputRefusal } from './interior.ts';
 import { bareInteriorText, numericLeafShape, numericSlotShape, type NumberShape } from '../compiler/model/interior.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
@@ -19,14 +19,17 @@ import type { AssembledNode, AssembledNonterminal } from '../compiler/model/node
 
 type BranchLikeForFrom = AuthoredCompound | AssembledAlias<AuthoredCompound>;
 type FormChildForFrom = AuthoredCompound;
+type SlottedForFrom = BranchLikeForFrom | AssembledList | AssembledAlias<AssembledList>;
+
+const isListForFrom = (node: SlottedForFrom): node is AssembledList | AssembledAlias<AssembledList> => storageNodeOf(node) instanceof AssembledList;
 
 import { wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
 import { emptyOverloads, declaredOverload, functionText, signatureInput, type Parameter, refuseUndeclared, refusingParam, seatFunction, type FunctionDeclaration, type Signature, isRequired, isMultiple, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, canonicalSeparatedListField, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, type LeadingOptions, coercerShadow, shadowedWordsAt, typeText, LIST_ROW_TYPES } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
-import { classifyFactoryShape, resolveSingleFieldFactorySlot, lexedContentSlot, classifyFromEmission } from '../compiler/model/shared.ts';
-import { admitStatement, heldArgumentsType, heldNodeCast, childElementType, foldBuiltType, foldItemsBuiltType, separatedListSurface, spellingTypeOf, listOptionKeys, spellingKeysOf } from './factories.ts';
+import { classifyFactoryShape, resolveSingleFieldFactorySlot, bareTextSlot, classifyFromEmission } from '../compiler/model/shared.ts';
+import { admitStatement, heldArgumentsType, heldNodeCast, childElementType, foldBuiltType, foldItemsBuiltType, separatedListSurface, spellingTypeOf, listOptionKeys, spellingKeysOf, storedSlotType } from './factories.ts';
 import { hoistedListKind, holdsOwnKind, nestsInArray } from '../compiler/model/held-lists.ts';
 import { listSpreadTarget } from '../compiler/model/factories.ts';
 import { defaultFormOf, pinnedPropertiesOf } from '../compiler/model/refine-forms.ts';
@@ -38,7 +41,7 @@ import { keywordPresenceKind } from '../compiler/model/field-storage.ts';
 import { siblingLeads } from '../compiler/model/spelled-trivia.ts';
 import type { TriviaSibling } from '../compiler/model/spelled-trivia.ts';
 import { directSlotOf, slotResolverKinds } from '../compiler/model/from.ts';
-import { SlotFunctions, type Words } from './slot-functions.ts';
+import { SlotFunctions, storedSlotOf, type Words } from './slot-functions.ts';
 import { quoteKey } from '../util/identifier-shape.ts';
 import type { CoerceEmitInput } from './inputs/coerce.ts';
 
@@ -74,11 +77,11 @@ const configReads = (config: string, own: string, key: string, value: string, op
 
 function wrapperConfigReads(owner: string, key: string, keys: readonly string[], own: string): string[] {
 	const [reads, wraps] = configReads('_config', own, key, '_value', keys);
-	return ['  let _content: unknown;', '  let _wraps = false;', '  const _config: unknown = input;', '  if (_isConfig(_config)) {', `    ${reads}`, `    if (${wraps}) {`, '      _content = _value;', '      _wraps = true;', ...mergedOptions(owner, keys, '      '), '    }', '  }'];
+	return ['  let _content: unknown;', '  let _wraps = false;', '  const _config: unknown = input;', '  if (_isConfig(_config)) {', `    ${reads}`, `    if (${wraps}) {`, '      _content = _value;', '      _wraps = true;', ...mergedOptions(owner, keys, '      '), `    } else if (_config.$type === ${own}) _refuseUndeclaredKey(_strays, ${asciiJson(key)}, ${own});`, '  }'];
 }
 
 function emptyOptionalListTest(value: string): string {
-	return `Array.isArray(${value}) && ${value}.length === 0`;
+	return `Array.isArray(${value}) && ${value}.length === 0 && !isNodeValue(${value})`;
 }
 
 const ARGS_HELPER = [
@@ -118,7 +121,8 @@ const IMPORT_CANDIDATES: readonly ModuleImport[] = [
 		'listStorage',
 		'numberRefusal',
 		'restItems',
-		'taggedContent'
+		'taggedContent',
+		'withOptions'
 	])
 ];
 
@@ -335,8 +339,8 @@ function emitBranchFrom(
 	const opt = nodeStorage.argumentOptional(nodeMap) ? '?' : '';
 	const typeName = node.typeName;
 	const returnType = factoryReturnTypeExpr(factory);
-	const soleField = resolveSingleFieldFactorySlot(node, nodeMap);
-	const canDirectFactoryCall = soleField && fromBareInput(node, nodeMap) === 'value';
+	const soleField = soleInputSlot(node, nodeMap);
+	const canDirectFactoryCall = soleField !== undefined;
 	const directSlot = directSlotOf(node, nodeMap);
 	const { inputType, inputOptional } = buildBranchSignatureParts(node, factory, opt);
 	const fullForm = canDirectFactoryCall ? nodeStorage.fullForm : undefined;
@@ -453,7 +457,7 @@ function emitBranchFrom(
 	const readsOwnKeys = canDirectFactoryCall && spellingType !== undefined && ownKeys.length > 0;
 	if (readsOwnKeys) body.push(...wrapperConfigReads(node.kind, soleField.propertyName, ownKeys, own));
 	else if (spellingType !== undefined) body.push(...ownOptionReads(node.kind, ownKeys));
-	const bareContent = canDirectFactoryCall ? undefined : lexedContentSlot(node);
+	const bareContent = canDirectFactoryCall ? undefined : bareTextSlot(node);
 	const bareInterior = canDirectFactoryCall || slots.length === 0 ? undefined : bareInteriorText(node.kind, node);
 	const cfg = bareContent === undefined && bareInterior === undefined && directSlot === undefined ? 'input' : '_cfg';
 	if (slots.length > 0) {
@@ -537,10 +541,10 @@ function emitBranchFrom(
 				}
 				body.push(`  if (_child !== undefined && isNodeOfKind(_child, ${kindDiscriminantCheck(forwardedTarget.kind, kindEntries, nodeMap)}) && options[0] !== undefined) throw new TypeError('${typeName}: a built node carries its own options; pass them when the node is built');`);
 			}
-			const forwardedChild = forwardedTarget === undefined ? '' : `(options[0] === undefined ? ${slotValue('_child', soleField, typeName, functions)} : ${functions.withOptions(forwardedTarget.kind, '_child', 'options[0]')})`;
+			const forwardedChild = forwardedTarget === undefined ? '' : `(options[0] === undefined ? ${slotValue('_child', soleField, placeOf(node, soleField), functions)} : ${functions.withOptions(forwardedTarget.kind, '_child', 'options[0]')})`;
 			const resolved =
 				forwardedTarget === undefined
-					? slotValue(numeric ? '_value' : givenWhereOnlyTheListStands(inputExpr, hoistedListAt(node, soleField, nodeMap), nodeMap, kindEntries), soleField, typeName, functions)
+					? slotValue(numeric ? '_value' : givenWhereOnlyTheListStands(inputExpr, hoistedListAt(node, soleField, nodeMap), nodeMap, kindEntries), soleField, placeOf(node, soleField), functions)
 					: isRequired(soleField)
 						? forwardedChild
 						: `(_child === undefined ? undefined : ${forwardedChild})`;
@@ -635,7 +639,12 @@ function leadingOptionReads({ type, keys }: LeadingOptions): string[] {
 	];
 }
 
-function listConfigReads(owner: string, key: string, keys: readonly string[], own: string, again: string): string[] {
+function takesOtherConfig(kind: string, slot: AssembledNonterminal, nodeMap: NodeMap): boolean {
+	const { branchKinds } = slotResolverKinds(slot, nodeMap);
+	return branchKinds.length === 1 && branchKinds[0] !== kind;
+}
+
+function listConfigReads(owner: string, key: string, keys: readonly string[], own: string, again: string, ownConfigOnly: boolean): string[] {
 	const [reads, wraps] = configReads('_rest[0]', own, key, '_items', keys);
 	return [
 		'  if (_rest.length === 1 && _isConfig(_rest[0])) {',
@@ -644,6 +653,7 @@ function listConfigReads(owner: string, key: string, keys: readonly string[], ow
 		...keys.map((name, at) => `      ${givenTwice(owner, name, `_own${at}`, optionOf(name))}`),
 		`      return ${again}({ ${keys.map((name, at) => `${quoteKey(name)}: ${ownOr(at, optionOf(name))}`).join(', ')} }, _items === undefined ? [] : Array.isArray(_items) ? _items : [_items]);`,
 		'    }',
+		`    if (${ownConfigOnly ? '_tag' : '_rest[0].$type'} === ${own}) _refuseUndeclaredKey(_strays, ${asciiJson(key)}, ${own});`,
 		'  }'
 	];
 }
@@ -657,6 +667,7 @@ function emitRestParamFromResolver(
 	ctx: InnerSideCtx,
 	listKey: string,
 	itemSlot: AssembledNonterminal | undefined,
+	ownConfigOnly: boolean,
 	buildCallExpr: (varExpr: string) => string,
 	leadingOptions?: LeadingOptions
 ): CoercerBlock {
@@ -681,8 +692,8 @@ function emitRestParamFromResolver(
 	const again = `(${fn} as (...args: readonly unknown[]) => ${returnType})`;
 	const items = [
 		...(leadingOptions === undefined
-			? [`  if (input.length === 1 && isWrapperConfig(input[0], ${listKeyArg}, ${typeCheck})) return ${again}(...configArguments(input[0], ${listKeyArg}));`]
-			: listConfigReads(kind, listKey, leadingOptions.keys, typeCheck, again)),
+			? [`  if (input.length === 1 && ${ownConfigOnly ? '_isOwnConfigOrRefuse' : '_isWrapperConfigOrRefuse'}(input[0], ${listKeyArg}, ${typeCheck})) return ${again}(...configArguments(input[0], ${listKeyArg}));`]
+			: listConfigReads(kind, listKey, leadingOptions.keys, typeCheck, again, ownConfigOnly)),
 		`  const _elems = restItems(${source});`
 	];
 	const listShadow = node === undefined ? undefined : shadowedWordsAt(node, itemSlot, nodeMap, kindEntries, false);
@@ -708,11 +719,7 @@ function emitRestParamFromResolver(
 		...(leadingOptions === undefined
 			? [`  if (input.length === 1 && isNodeOfKind(input[0], ${typeCheck})) return input[0] as unknown as ${returnType};`]
 			: [
-					`  if (_rest.length === 1 && isNodeOfKind(_rest[0], ${typeCheck})) {`,
-					`    let _node = _rest[0] as { readonly $with: { ${leadingOptions.keys.map((name) => `${quoteKey(name)}(value: unknown): typeof _node`).join('; ')} } };`,
-					...leadingOptions.keys.map((name) => `    if (${optionOf(name)} !== undefined) _node = _node.$with${memberOf(name)}(${optionOf(name)});`),
-					`    return _node as unknown as ${returnType};`,
-					'  }'
+					`  if (_rest.length === 1 && isNodeOfKind(_rest[0], ${typeCheck})) return withOptions(_rest[0], options) as unknown as ${returnType};`
 				]),
 		...items,
 		`  return ${built};`
@@ -731,9 +738,7 @@ function emitRepeatedChildrenFrom(
 	leadingOptions?: LeadingOptions
 ): CoercerBlock {
 	const { nodeMap } = ctx;
-	const resolvable = resolvesLooseInput(slot, nodeMap);
-	const items = (given: string): string =>
-		resolvable ? slotValue(given, slot, nodeMap.nodes.get(kind)!.typeName, functions, { many: true, presence: false }) : `(${given} as unknown as Parameters<typeof ${factory}>)`;
+	const items = (given: string): string => childFromInput(nodeMap.nodes.get(kind)!, { slot, multiple: true }, given, functions) ?? `(${given} as unknown as Parameters<typeof ${factory}>)`;
 	assertItemConfigApart(kind, slot, leadingOptions?.keys ?? [], nodeMap);
 	return emitRestParamFromResolver(
 		fn,
@@ -744,6 +749,7 @@ function emitRepeatedChildrenFrom(
 		ctx,
 		slot.propertyName,
 		slot,
+		resolvesLooseInput(slot, nodeMap) && !takesOtherConfig(kind, slot, nodeMap),
 		(varExpr) => `${factory}(${leadingOptions === undefined ? '' : 'options, '}...${items(varExpr)})`,
 		leadingOptions
 	);
@@ -776,11 +782,7 @@ function emitSingularChildrenFrom(
 			: [
 					`  if (isNodeOfKind(input, ${typeCheck})) return input as unknown as ${factoryReturnTypeExpr(factory)};`
 				]),
-		`  return ${factory}(${
-			resolvesLooseInput(slot, nodeMap)
-				? slotValue('input', slot, nodeMap.nodes.get(kind)!.typeName, functions, { many: false, presence: false })
-				: `input as Parameters<typeof ${factory}>[0]`
-		});`
+		`  return ${factory}(${childFromInput(nodeMap.nodes.get(kind)!, { slot, multiple: false }, 'input', functions) ?? `input as Parameters<typeof ${factory}>[0]`});`
 	], { slot, kindEntries });
 }
 
@@ -865,14 +867,8 @@ function emitSeparatedListFrom(
 	const contentSlot = canonicalSeparatedListField(nodeStorage);
 	const surface = separatedListSurface(node, nodeMap, kindEntries);
 	const elemType = surface.elemType;
-	const wrapperKind = surface.wrapper === undefined ? undefined : slotKindNames(contentSlot)[0];
-	const elementSlot =
-		(wrapperKind === undefined ? undefined : transparentWrapperContentSlot(wrapperKind, nodeMap)) ?? contentSlot;
-	const resolvable = resolvesLooseInput(elementSlot, nodeMap);
-	const element = functions.element(node.kind, wrapperKind, elementSlot, resolvable);
 	const elementsType = nodeStorage.nonEmpty ? `NonEmptyArray<Admit<${elemType}>>` : `Admit<${elemType}>[]`;
-	const elements = (varExpr: string): string =>
-		element === undefined ? `...(${varExpr} as unknown as ${elementsType})` : `..._each(${varExpr}, ${element}, ${asciiJson(`${node.typeName}.${contentSlot.propertyName}`)})`;
+	const elements = (varExpr: string): string => `...${itemsFromInput(node, varExpr, kindEntries, functions) ?? `(${varExpr} as unknown as ${elementsType})`}`;
 
 	const leadingOptions: LeadingOptions | undefined =
 		surface.optionsType === undefined ? undefined : { type: surface.optionsType, keys: listOptionKeys(surface) };
@@ -887,6 +883,7 @@ function emitSeparatedListFrom(
 		ctx,
 		contentSlot.propertyName,
 		nodeStorage instanceof AssembledList && nodeStorage.slots.length === 1 ? nodeStorage.slots[0] : undefined,
+		resolvesLooseInput(listItemSlot(node, kindEntries, nodeMap).slot, nodeMap) && !takesOtherConfig(node.kind, contentSlot, nodeMap),
 		(varExpr) => `${factory}(${leadingOptions === undefined ? '' : 'options, '}${elements(varExpr)})`,
 		leadingOptions
 	)];
@@ -942,32 +939,102 @@ interface ResolvedAs {
 	readonly wrapsLone?: boolean;
 }
 
-function slotValue(value: string, slot: AssembledNonterminal, owner: string, functions: SlotFunctions, { many = isMultiple(slot), presence = true, wrapsLone = false }: ResolvedAs = {}): string {
-	const held = presence ? keywordPresenceKind(slot, functions.nodeMap) : null;
-	if (held !== null) return held === 'boolean' ? `(typeof ${value} === 'string' ? true : ${value})` : value;
-	const { name, absent } = functions.slot(slot, wrapsLone);
-	const where = asciiJson(`${owner}.${slot.propertyName}`);
-	if (!many) return `${name}(${value}, ${where})`;
-	const each = `_each(${value}, ${name}, ${where})`;
-	return absent === 'undefined' ? `listStorage<any>(${each})` : each;
+function eachOf(value: string, one: string, where: string, takesList: string | undefined): string {
+	return `_each(${[value, one, where, ...(takesList === undefined ? [] : [takesList])].join(', ')})`;
 }
 
-export function slotFromInput(owner: FormChildForFrom | AssembledAlias<FormChildForFrom>, slot: AssembledNonterminal, value: string, kindEntries: readonly KindEnumEntry[], functions: SlotFunctions): string {
+interface SlotPlace {
+	readonly owner: string;
+	readonly where: string;
+	readonly asserts: boolean;
+}
+
+const placeOf = (owner: { readonly typeName: string }, slot: AssembledNonterminal): SlotPlace => ({ owner: owner.typeName, where: asciiJson(`${owner.typeName}.${slot.propertyName}`), asserts: true });
+
+function slotValue(value: string, slot: AssembledNonterminal, { owner, where, asserts }: SlotPlace, functions: SlotFunctions, { many = isMultiple(slot), presence = true, wrapsLone = false }: ResolvedAs = {}): string {
+	const held = presence ? keywordPresenceKind(slot, functions.nodeMap) : null;
+	if (held !== null) return held === 'boolean' ? `(typeof ${value} === 'string' ? true : ${value})` : value;
+	const { name, absent } = functions.slot(slot, owner, wrapsLone);
+	const stored = `Admit<${storedSlotType(slot, owner)}>`;
+	const stated = !asserts || functions.states(name, slot);
+	const asStored = (call: string, holds: boolean): string => (holds ? call : `(${call} as ${stored})`);
+	if (!many) return asStored(`${name}(${value}, ${where})`, stated);
+	const each = eachOf(value, name, where, functions.listTest(slot));
+	if (absent !== 'undefined') return asStored(each, stated && !(asserts && isNonEmpty(slot)));
+	return asserts ? `listStorage<${stored}>(${asStored(each, false)})` : `listStorage(${each})`;
+}
+
+function soleInputSlot(node: FormChildForFrom | AssembledAlias<FormChildForFrom>, nodeMap: NodeMap): AssembledNonterminal | undefined {
+	return fromBareInput(node, nodeMap) === 'value' ? resolveSingleFieldFactorySlot(node, nodeMap) : undefined;
+}
+
+export function slotFromInput(owner: FormChildForFrom | AssembledAlias<FormChildForFrom>, slot: AssembledNonterminal, value: string, kindEntries: readonly KindEnumEntry[], functions: SlotFunctions, place = placeOf(owner, slot)): string {
 	const { nodeMap } = functions;
+	const { asserts } = place;
+	const alone = slot === soleInputSlot(owner, nodeMap);
+	const chain = alone ? undefined : wrapperChainOfSlot(nodeMap, slot);
 	const listed = hoistedListAt(owner, slot, nodeMap);
-	const body = slotValue(givenWhereOnlyTheListStands(value, listed, nodeMap, kindEntries), slot, owner.typeName, functions, { wrapsLone: listed !== undefined });
+	const body = slotValue(givenWhereOnlyTheListStands(value, listed, nodeMap, kindEntries), slot, place, functions, { wrapsLone: !alone && listed !== undefined });
 	const emptyDefault = hoistedSlotDefault(slot, nodeMap, kindEntries);
 	const orDefault = (built: string): string => (emptyDefault ? `${built} ?? ${emptyDefault}` : built);
-	if (wrapperChainOfSlot(nodeMap, slot) !== undefined) {
+	if (chain !== undefined) {
 		if (listed === undefined) return orDefault(body);
 		const list = listed.kind.fromFunctionName;
 		const givenWhole = nestsInArray(listed.kind, nodeMap) && !holdsOwnKind(listed.kind, nodeMap);
 		const given = givenWhole ? `${value} as unknown as Parameters<typeof ${list}>[0]` : `...(${value} as unknown as Parameters<typeof ${list}>)`;
 		const items = listed.wrappers.reduceRight((inner, wrapper) => `F.${wrapper.rawFactoryName}(${inner})`, `${list}(${given})`);
-		return orDefault(`(Array.isArray(${value}) && ${value}.length > 0 ? ${items} : ${body})`);
+		const stored = !asserts || functions.storedText(slot) === (listed.wrappers[0] ?? listed.kind).typeName ? items : `(${items} as Admit<${storedSlotType(slot, owner.typeName)}>)`;
+		return orDefault(`(_hasItems(${value}) ? ${stored} : ${body})`);
 	}
 	const shape = needsNonEmptyHoist(slot, nodeMap) ? undefined : numericSlotShape(slot);
 	return orDefault(shape === undefined ? body : `(${numberInputTest(value)} ? numberText(${numberTextArgs(shape)}, ${value}) : ${body})`);
+}
+
+function childFromInput(owner: { readonly typeName: string }, { slot, multiple }: Pick<SoleSlotFacts, 'slot' | 'multiple'>, value: string, functions: SlotFunctions, place = placeOf(owner, slot)): string | undefined {
+	return resolvesLooseInput(slot, functions.nodeMap) ? slotValue(value, slot, place, functions, { many: multiple, presence: false }) : undefined;
+}
+
+function listItemSlot(owner: AssembledList | AssembledAlias<AssembledList>, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap): { readonly wrapper: string | undefined; readonly slot: AssembledNonterminal } {
+	const held = canonicalSeparatedListField(storageNodeOf(owner));
+	const wrapper = separatedListSurface(owner, nodeMap, kindEntries).wrapper === undefined ? undefined : slotKindNames(held)[0];
+	return { wrapper, slot: (wrapper === undefined ? undefined : transparentWrapperContentSlot(wrapper, nodeMap)) ?? held };
+}
+
+function itemsFromInput(owner: AssembledList | AssembledAlias<AssembledList>, value: string, kindEntries: readonly KindEnumEntry[], functions: SlotFunctions, place = placeOf(owner, canonicalSeparatedListField(storageNodeOf(owner)))): string | undefined {
+	const { nodeMap } = functions;
+	const { wrapper, slot } = listItemSlot(owner, kindEntries, nodeMap);
+	const held = canonicalSeparatedListField(storageNodeOf(owner));
+	const element = functions.element(owner.kind, wrapper, slot, resolvesLooseInput(slot, nodeMap), storedSlotOf(held, owner.typeName));
+	if (element === undefined) return undefined;
+	const each = eachOf(value, element, place.where, functions.listTest(slot));
+	return place.asserts && storageNodeOf(owner).nonEmpty ? `(${each} as Admit<${storedSlotType(held, owner.typeName)}>)` : each;
+}
+
+function slotsFromInput(node: SlottedForFrom, value: string, where: string, kindEntries: readonly KindEnumEntry[], functions: SlotFunctions): readonly (readonly [slot: string, built: string])[] {
+	const { nodeMap } = functions;
+	const place: SlotPlace = { owner: node.typeName, where, asserts: false };
+	const answered = (slot: AssembledNonterminal, built: string | undefined): readonly (readonly [string, string])[] => (built === undefined ? [] : [[slot.propertyName, built]]);
+	if (isListForFrom(node)) return answered(canonicalSeparatedListField(storageNodeOf(node)), itemsFromInput(node, value, kindEntries, functions, place));
+	if (!fromEmitsChildrenCoercer(node, nodeMap)) return storageNodeOf(node).configSlots.flatMap((slot) => answered(slot, slotFromInput(node, slot, value, kindEntries, functions, place)));
+	const child = soleSlotFacts(node, nodeMap);
+	return child === null ? [] : answered(child.slot, childFromInput(node, child, value, functions, place));
+}
+
+function slotResolver(nodes: readonly SlottedForFrom[], kindEntries: readonly KindEnumEntry[], functions: SlotFunctions): FunctionItem {
+	const cases = nodes.flatMap((node) => {
+		const slots = findOwnKindEntry(kindEntries, node.kind) === undefined ? [] : slotsFromInput(node, 'value', 'where', kindEntries, functions);
+		if (slots.length === 0) return [];
+		const arms = [...Map.groupBy(slots, ([, built]) => built)].flatMap(([built, alike]) => [...alike.map(([slot]) => `        case ${asciiJson(slot)}:`), `          return ${built};`]);
+		return [`    case ${kindDiscriminantExpr(node.kind, functions.nodeMap, kindEntries)}:`, `      where = ${asciiJson(`${node.typeName}.`)} + slot;`, '      switch (slot) {', ...arms, '      }', '      break;'];
+	});
+	return {
+		kind: 'function',
+		name: 'resolveSlot',
+		writer: 'slot resolver',
+		overloads: [],
+		implementation: signatureInput({ typeParams: [], params: [{ label: 'kind', type: predefinedType('number') }, { label: 'slot', type: predefinedType('string') }, { label: 'value', type: predefinedType('unknown') }], returnType: predefinedType('unknown') }),
+		body: [...(cases.length === 0 ? [] : ['  let where: string;', '  switch (kind) {', ...cases, '  }']), '  return value;']
+	};
 }
 
 function requireOptionsForm(kind: string, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): void {
@@ -1018,6 +1085,7 @@ export class FromEmitter implements CodegenEmitter<CoerceEmitDraft> {
 	readonly #kindEntries: readonly KindEnumEntry[];
 	readonly #functions: SlotFunctions;
 	readonly #output: CoercerBlock[] = [];
+	readonly #slotted: SlottedForFrom[] = [];
 
 	constructor(config: EmitFromConfig) {
 		this.#ctx = config;
@@ -1030,10 +1098,12 @@ export class FromEmitter implements CodegenEmitter<CoerceEmitDraft> {
 	}
 
 	emitBranch(node: BranchLikeForFrom): void {
+		this.#slotted.push(node);
 		from.branch(this.#output, node, this.#ctx, this.#functions, this.#kindEntries);
 	}
 
 	emitSeparatedList(node: AssembledList | AssembledAlias<AssembledList>): void {
+		this.#slotted.push(node);
 		from.separatedList(this.#output, node, this.#ctx, this.#functions, this.#kindEntries);
 	}
 
@@ -1062,11 +1132,12 @@ export class FromEmitter implements CodegenEmitter<CoerceEmitDraft> {
 	}
 
 	finalize(): CoerceEmitDraft {
+		const resolver = slotResolver(this.#slotted, this.#kindEntries, this.#functions);
 		const functions = this.#functions.functions;
 		const optioned = [...this.#functions.withoutCoercer].map(([kind, name]) => optionedBuilder(kind, name, this.#ctx.nodeMap));
 		const textItem = (text: string): TextBlockItem => ({ kind: 'text', site: 'coercer text', text });
 		const coercers = this.#output.map((block) => (typeof block === 'string' ? textItem(block) : block));
-		const code = [textItem(LOOSE_CONFIG_GUARD), ...optioned, ...coercers];
+		const code = [textItem(LOOSE_CONFIG_GUARD), ...optioned, ...coercers, resolver];
 		const args = referencesOf(code).names.has('_Args') ? [textItem(ARGS_HELPER)] : [];
 		const helpers = this.#functions.helpers(referencesOf(code).names);
 		const read = referencesOf([...args, ...code]);

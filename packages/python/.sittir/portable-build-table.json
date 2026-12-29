@@ -3259,7 +3259,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -4049,7 +4049,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -4814,7 +4814,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -7389,7 +7389,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -8177,7 +8177,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -9012,7 +9012,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -9862,7 +9862,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -10709,7 +10709,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -11570,7 +11570,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -12377,7 +12377,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -13210,7 +13210,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -14047,7 +14047,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -15432,7 +15432,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -47070,6 +47070,7 @@
 	},
 	"features": [
 		"AccessorAnnotations",
+		"AccessorOverrides",
 		"Accessors",
 		"Annotated",
 		"AnnotatedConstants",
@@ -47079,10 +47080,12 @@
 		"AsyncAwait",
 		"AsyncContexts",
 		"AsyncIteration",
+		"AsyncResources",
 		"Asynchronous",
 		"AttributeArguments",
 		"Attributes",
 		"BareTuples",
+		"BaseLists",
 		"BigIntegerRadixes",
 		"BoundedQuantification",
 		"ByteStrings",
@@ -47090,6 +47093,7 @@
 		"ClassAttributes",
 		"Classes",
 		"ComplexNumbers",
+		"ComprehensionClauses",
 		"Comprehensions",
 		"ConditionalExpressions",
 		"Constants",
@@ -47107,14 +47111,17 @@
 		"ExplicitOverrides",
 		"ExponentiationAndMembership",
 		"ForEachTargets",
+		"FormatSpecifiers",
 		"FormatStrings",
 		"FromImports",
+		"FunctionAttributes",
 		"FunctionReturnTypes",
 		"Generators",
 		"Generic",
 		"GenericClasses",
 		"GenericConstructors",
 		"GenericFunctions",
+		"GenericTypeAliases",
 		"IdentityComparison",
 		"IfAlternative",
 		"ImplicitConcatenation",
@@ -47135,16 +47142,16 @@
 		"Modules",
 		"MultilineByteStrings",
 		"MultilineStrings",
-		"MultipleInheritance",
+		"NamedAccessors",
 		"NamedArguments",
 		"NamedImports",
 		"NamespaceImports",
 		"NestedTypes",
 		"NullableTypes",
 		"ObjectOriented",
-		"OperatorOverloading",
 		"ParamSpecs",
 		"ParametricPolymorphism",
+		"PatternCases",
 		"PatternMatching",
 		"PatternVariables",
 		"PrimitiveIntegerTypes",
@@ -47156,6 +47163,7 @@
 		"PythonOperators",
 		"PythonStatements",
 		"PythonTypeForms",
+		"RawInterpolatedStrings",
 		"RawStringForms",
 		"RawStrings",
 		"ResourceManagement",

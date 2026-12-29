@@ -48,7 +48,7 @@ describe('a separated list without a trailing separator, the default beside a fo
 	const idOf = (kind: string) => grammar.nodeMap.nodes.get(kind)!.kindId!;
 	const setterOf = (kind: string): string => {
 		const text = emitFactories({ grammar: 'demo', nodeMap: grammar.nodeMap, generatedIdTables: grammar.generatedIdTables }).replace(/\s+/g, ' ');
-		return new RegExp(`function build${kind}\\$with\\(.*?case "parameters": (.*?TSKindId\\.Wrapped)`).exec(text)![1]!;
+		return new RegExp(`function with${kind}\\(.*?case "parameters": (.*?TSKindId\\.Wrapped)`).exec(text)![1]!;
 	};
 
 	it('is what an array builds there', () => {

@@ -42,7 +42,10 @@ struct Gap {
 
 #[derive(Debug)]
 enum Event {
+    /// Layout, its breaks spelled `\n`.
     Text(Vec<u8>),
+    /// A token's bytes, as they are (`Output::exact`).
+    Exact(Vec<u8>),
     Gap(Gap),
     Indent(usize),
     Open(usize),
@@ -53,9 +56,12 @@ enum Event {
 }
 
 /// An [`Output`] that breaks lists to keep lines within `width` columns, a
-/// tab counting two. Lines are measured from column 0.
+/// tab counting two. Lines are measured from column 0, and a `\r` is a line
+/// break as a `\n` is. Layout, its own breaks included, is spelled `newline`
+/// as it is appended.
 pub struct BreakOutput<'o> {
     out: &'o mut Vec<u8>,
+    newline: &'o [u8],
     width: usize,
     unit: String,
     lists: Vec<List>,
@@ -87,7 +93,8 @@ pub struct BreakOutput<'o> {
     blank_line: bool,
 }
 
-/// The columns `text` takes: one a character, two a tab.
+/// The columns `text`, which holds no line break, takes: one a character,
+/// two a tab.
 fn columns(text: &[u8]) -> usize {
     crate::utf8::chars(text).map(|c| if c == '\t' { 2 } else { 1 }).sum()
 }
@@ -96,6 +103,7 @@ impl<'o> BreakOutput<'o> {
     pub fn new(out: &'o mut Vec<u8>, width: u32, unit: &str) -> Self {
         Self {
             out,
+            newline: b"\n",
             width: usize::try_from(width).unwrap_or(usize::MAX),
             unit: unit.to_owned(),
             lists: Vec::new(),
@@ -115,6 +123,13 @@ impl<'o> BreakOutput<'o> {
         }
     }
 
+    /// The output spelling layout's line breaks `newline` as it appends them.
+    #[must_use]
+    pub(crate) fn with_newline(mut self, newline: &'o str) -> Self {
+        self.newline = newline.as_bytes();
+        self
+    }
+
     /// Whether `gap` is written as a line break its list makes.
     fn breaking(&self, gap: &Gap) -> Option<Place> {
         if gap.explicit || gap.text.contains(&b'\n') {
@@ -129,7 +144,7 @@ impl<'o> BreakOutput<'o> {
             return;
         }
         let ends_line = match &event {
-            Event::Text(text) => text.contains(&b'\n'),
+            Event::Text(text) | Event::Exact(text) => crate::line_endings::holds_break(text),
             Event::Gap(gap) => gap.text.contains(&b'\n') || self.breaking(gap).is_some(),
             _ => false,
         };
@@ -146,7 +161,7 @@ impl<'o> BreakOutput<'o> {
         let mut closed = false;
         for event in &record[at + 1..] {
             match event {
-                Event::Text(text) => match text.iter().position(|&byte| byte == b'\n') {
+                Event::Text(text) | Event::Exact(text) => match text.iter().position(|&byte| crate::line_endings::is_break(byte)) {
                     Some(end) => return column + columns(&text[..end]),
                     None => column += columns(text),
                 },
@@ -192,27 +207,34 @@ impl<'o> BreakOutput<'o> {
         lists.iter().map(|&list| &self.lists[list]).filter(|list| list.breaks_a_gap && !list.grammar_indents && !list.opens_the_output).count()
     }
 
-    fn write_bytes(&mut self, text: &[u8]) {
-        match text.iter().rposition(|&byte| byte == b'\n') {
+    /// Appends `text`, layout spelled `newline` (`line_endings::spell_into`)
+    /// or a token's bytes as they are.
+    fn write_bytes(&mut self, text: &[u8], layout: bool) {
+        match text.iter().rposition(|&byte| crate::line_endings::is_break(byte)) {
             Some(end) => self.column = columns(&text[end + 1..]),
             None => self.column += columns(text),
         }
         self.started |= !text.is_empty();
-        self.out.extend_from_slice(text);
+        if layout {
+            crate::line_endings::spell_into(self.out, text, self.newline);
+        } else {
+            self.out.extend_from_slice(text);
+        }
     }
 
     fn write(&mut self, event: &Event) {
         match event {
-            Event::Text(text) => {
-                if std::mem::take(&mut self.broke) && text == b" " {
+            Event::Text(text) | Event::Exact(text) => {
+                let layout = matches!(event, Event::Text(_));
+                if std::mem::take(&mut self.broke) && layout && text == b" " {
                     return;
                 }
                 self.after_break.clear();
                 self.free.append(&mut self.closed);
-                if !text.is_empty() {
-                    self.blank_line = text.ends_with(b"\n");
+                if let Some(&last) = text.last() {
+                    self.blank_line = last == b'\n';
                 }
-                self.write_bytes(text);
+                self.write_bytes(text, layout);
             }
             Event::Gap(gap) => self.write_gap(gap),
             &Event::Indent(depth) => {
@@ -226,7 +248,7 @@ impl<'o> BreakOutput<'o> {
                 let levels = depth + self.added_levels(&self.written_open);
                 for _ in 0..levels {
                     let unit = std::mem::take(&mut self.unit);
-                    self.write_bytes(unit.as_bytes());
+                    self.write_bytes(unit.as_bytes(), true);
                     self.unit = unit;
                 }
             }
@@ -240,7 +262,7 @@ impl<'o> BreakOutput<'o> {
                 let list = &self.lists[*list];
                 if list.written_break || list.breaks_a_gap || (list.broken && *tail_admits_break) {
                     self.blank_line = false;
-                    self.write_bytes(token.as_bytes());
+                    self.write_bytes(token.as_bytes(), true);
                 }
             }
         }
@@ -267,7 +289,7 @@ impl<'o> BreakOutput<'o> {
             };
             self.blank_line = true;
             self.broke = true;
-            self.write_bytes(break_text.as_bytes());
+            self.write_bytes(break_text.as_bytes(), true);
             return;
         }
         if gap.text.contains(&b'\n') {
@@ -280,7 +302,7 @@ impl<'o> BreakOutput<'o> {
         if !gap.text.is_empty() {
             self.blank_line = gap.text.ends_with(b"\n");
         }
-        self.write_bytes(&gap.text);
+        self.write_bytes(&gap.text, true);
     }
 
     /// Closes the innermost list open where the output is.
@@ -302,6 +324,11 @@ impl Output for BreakOutput<'_> {
     fn text(&mut self, s: &[u8]) {
         self.settle_places();
         self.push(Event::Text(s.to_vec()));
+    }
+
+    fn exact(&mut self, s: &[u8]) {
+        self.settle_places();
+        self.push(Event::Exact(s.to_vec()));
     }
 
     fn gap(&mut self, text: &[u8], facts: GapFacts) {
@@ -391,5 +418,51 @@ mod tests {
         w.finish();
         assert!(w.lists.len() <= 3, "{} entries for 101 lists, one open inside another", w.lists.len());
         assert_eq!(out, "a,\n".repeat(100).into_bytes());
+    }
+
+    #[test]
+    fn layout_and_the_output_s_own_breaks_take_the_newline_as_appended_and_a_token_s_bytes_stay() {
+        let mut out = Vec::new();
+        let mut w = BreakOutput::new(&mut out, 12, "  ").with_newline("\r\n");
+        w.text(b"a");
+        w.gap(b"\n", PLAIN);
+        assert_eq!(w.out.as_slice(), b"a\r\n", "an offset is final once written");
+        w.exact(b"'1\n2\r\n3'");
+        w.gap(b"\n", PLAIN);
+        w.text(b"f(");
+        w.list_open();
+        w.list_gap(ListPlace::Head, true);
+        w.text(b"alpha_beta");
+        w.gap(b"", PLAIN);
+        w.text(b",");
+        w.list_gap(ListPlace::AfterSeparator, true);
+        w.exact(b"'x\r\ny'");
+        w.list_gap(ListPlace::Tail, true);
+        w.list_close();
+        w.gap(b"", PLAIN);
+        w.text(b")");
+        w.finish();
+        assert_eq!(out, b"a\r\n'1\n2\r\n3'\r\nf(\r\n  alpha_beta,\r\n  'x\r\ny'\r\n)");
+    }
+
+    #[test]
+    fn a_carriage_return_in_a_token_s_bytes_ends_the_line_it_measures() {
+        let flat = |token: &[u8]| {
+            let mut out = Vec::new();
+            let mut w = BreakOutput::new(&mut out, 8, "  ");
+            w.exact(token);
+            w.text(b"f(");
+            w.list_open();
+            w.list_gap(ListPlace::Head, true);
+            w.text(b"a");
+            w.list_gap(ListPlace::Tail, true);
+            w.list_close();
+            w.gap(b"", PLAIN);
+            w.text(b")");
+            w.finish();
+            String::from_utf8(out).unwrap()
+        };
+        assert_eq!(flat(b"'123456\r'"), "'123456\r'f(a)", "the line after the `\\r` holds `'f(a)`");
+        assert_eq!(flat(b"'1234567'"), "'1234567'f(\n  a\n)");
     }
 }

@@ -118,7 +118,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly spreadParameter: Builders['buildSpreadParameter'];
 	readonly throws: Builders['buildThrows'];
 	readonly localVariableDeclaration: Builders['buildLocalVariableDeclaration'];
-	readonly methodDeclaration: Overlay.Routes<Builders>['methodDeclaration'];
+	readonly methodDeclaration: Builders['buildMethodDeclaration'];
 	readonly compactConstructorDeclaration: Builders['buildCompactConstructorDeclaration'];
 	readonly resources: Builders['buildResources'];
 	readonly elementValues: Builders['buildElementValues'];
@@ -298,7 +298,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		Object.assign(delegate($at('buildForStatement')), { expressions: forStatement$expressions } as const)
 	);
 	const enumBody: Overlay.Routes<Builders>['enumBody'] = $at('enumBody$seated');
-	const methodDeclaration: Overlay.Routes<Builders>['methodDeclaration'] = $at('methodDeclaration$seated');
 	const wildcardBound: Overlay.Routes<Builders>['wildcardBound'] = $at('wildcardBound$seated');
 	const decimalFloatingPointLiteralPoint: Overlay.Routes<Builders>['decimalFloatingPointLiteralPoint'] = $at(
 		'decimalFloatingPointLiteralPoint$seated'
@@ -778,7 +777,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		spreadParameter: $at('buildSpreadParameter'),
 		throws: $at('buildThrows'),
 		localVariableDeclaration: $at('buildLocalVariableDeclaration'),
-		methodDeclaration: methodDeclaration,
+		methodDeclaration: $at('buildMethodDeclaration'),
 		compactConstructorDeclaration: $at('buildCompactConstructorDeclaration'),
 		resources: $at('buildResources'),
 		elementValues: $at('buildElementValues'),

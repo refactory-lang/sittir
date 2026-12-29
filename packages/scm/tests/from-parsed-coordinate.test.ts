@@ -2,7 +2,7 @@
 // takes that coordinate as a node of its kind and stores it as it is.
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { isCoordinate } from '@sittir/common/utils';
+import { dataOf, isCoordinate } from '@sittir/common/utils';
 import scm from '../src/index.ts';
 import { sharedEngine } from '@sittir/common/testing';
 
@@ -14,10 +14,10 @@ describe('from() of a parsed program whose definitions are unread', () => {
 	it('keeps the coordinate, and renders the source', () => {
 		const source = '(program)\n';
 		const parsed = query.parse(source);
-		const [unread] = (parsed as unknown as Definitions)._definitions;
+		const [unread] = (dataOf(parsed) as Definitions)._definitions;
 		expect(isCoordinate(unread)).toBe(true);
 		const built = query.build.program(parsed);
-		expect((built as unknown as Definitions)._definitions[0]).toBe(unread);
+		expect((dataOf(built) as Definitions)._definitions[0]).toBe(unread);
 		expect(query.render(built).toString()).toBe(source);
 	});
 });

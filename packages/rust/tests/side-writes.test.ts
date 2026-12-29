@@ -36,7 +36,8 @@ describe("a built record's side written in JavaScript, as the shared fixture the
 			arena.writeSide(
 				at,
 				write.side,
-				write.entries.map((item) => (item === 'newline' ? newline : { $type: rs.kinds.LineComment, $text: item.text }))
+				write.entries.map((item) => (item === 'newline' ? newline : { $type: rs.kinds.LineComment, $text: item.text })),
+				record
 			);
 		}
 		const words = arena.words(at, 2);

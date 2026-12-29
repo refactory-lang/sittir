@@ -901,16 +901,68 @@ describe("a paired run's rebuilt rows", () => {
 	it('pass within the ceiling, and fail over it', async () => {
 		const within = harness({ time: () => 100, rows: () => ['rebuilt-flat.arenaChunkBytes'], rowTime: () => 1_031_132 });
 		expect(await exitOf(within, 'arena')).toBe(0);
-		expect(within.summary().rebuilt).toMatchObject([{ kind: 'rebuilt-flat', version: 'master', overCeiling: false }, { kind: 'rebuilt-flat', version: 'feature', overCeiling: false }]);
+		expect(within.summary().arena).toMatchObject([{ kind: 'rebuilt-flat', version: 'master', overCeiling: false }, { kind: 'rebuilt-flat', version: 'feature', overCeiling: false }]);
 		const over = harness({ time: () => 100, rows: () => ['rebuilt-flat.arenaChunkBytes'], rowTime: (request) => (isFeature(request) ? 1_048_577 : 1_031_132) });
 		expect(await exitOf(over, 'arena')).toBe(1);
+	});
+
+	it('hold only the versions --ceilings names, so a base measured before a ceiling came down does not fail the run', async () => {
+		const lowered = { time: () => 100, rows: () => ['rebuilt-flat.arenaChunkBytes'], rowTime: (request: WorkerRequest) => (isFeature(request) ? 1_048_576 : 1_048_577) };
+		expect(await exitOf(harness(lowered), 'arena')).toBe(1);
+		const h = harness(lowered);
+		expect(await run({ ...rebuiltOptions(h.out, 'arena'), ceilings: ['feature'] }, h.seams)).toBe(0);
+		expect(h.summary().arena).toMatchObject([
+			{ version: 'master', judged: false, overCeiling: true },
+			{ version: 'feature', judged: true, overCeiling: false }
+		]);
+		await expect(run({ ...rebuiltOptions(harness(lowered).out, 'arena'), ceilings: ['nobody'] }, h.seams)).rejects.toThrow('--ceilings nobody names no measured arena version');
+	});
+
+	it('fail a reference that reads no figure, though no ceiling holds it', async () => {
+		const h = harness({ time: () => 100, rows: (request) => (isFeature(request) ? ['rebuilt-flat.heapUsedBytes', 'rebuilt-flat.arenaChunkBytes'] : ['rebuilt-flat.heapUsedBytes']), rowTime: () => 1_031_132 });
+		const spy = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
+		try {
+			expect(await run({ ...rebuiltOptions(h.out, 'arena'), ceilings: ['feature'] }, h.seams)).toBe(1);
+			expect(h.summary().arena).toMatchObject([
+				{ version: 'master', judged: false, unread: true },
+				{ version: 'feature', judged: true, unread: false }
+			]);
+		} finally {
+			spy.mockRestore();
+		}
+	});
+
+	it('refuse a ceiling on an object version, which would leave the arena version beside it unjudged', async () => {
+		const h = harness({ time: () => 100 });
+		const mixed = { ...rebuiltOptions(h.out, 'arena'), versions: ['master=/t/master', 'feature=/t/feature@arena'], ceilings: ['master'] };
+		await expect(run(mixed, h.seams)).rejects.toThrow('--ceilings master names no measured arena version');
+	});
+
+	it('refuse, in an A/A run, a ceiling on a version the run does not measure', async () => {
+		const h = harness({ time: () => 100 });
+		await expect(run({ ...rebuiltOptions(h.out, 'arena'), aa: 1, ceilings: ['feature'] }, h.seams)).rejects.toThrow('--ceilings feature names no measured arena version');
+	});
+
+	it.each([
+		['with no memory readings', { arena: [], rebuilt: [] }, false],
+		['with memory readings it cannot show', { arena: [], rebuilt: [{ kind: 'rebuilt-flat', bytes: 9, ceiling: 1, overCeiling: true }] }, true]
+	])('are decided again from a summary an earlier runner wrote %s', async (_, earlier, noted) => {
+		const h = harness({ time: () => 100, rows: () => ['rebuilt-flat.arenaChunkBytes'], rowTime: () => 1_031_132 });
+		expect(await exitOf(h, 'arena')).toBe(0);
+		writeFileSync(join(h.out, 'summary.json'), JSON.stringify({ ...h.summary(), ...earlier }));
+		const into = mkdtempSync(join(tmpdir(), 'paired-redecided-'));
+		redecide(h.out, into);
+		const markdown = readFileSync(join(into, 'summary.md'), 'utf8');
+		expect(markdown.includes(`recorded by an earlier runner and stand as written in ${join(h.out, 'summary.md')}`)).toBe(noted);
+		expect(markdown).not.toContain('undefined');
+		expect(JSON.parse(readFileSync(join(into, 'summary.json'), 'utf8'))).toMatchObject(earlier);
 	});
 
 	it('fail an arena worker that reads no figure, and let an object worker omit it', async () => {
 		const none = { time: () => 100, rows: () => ['rebuilt-flat.heapUsedBytes'] };
 		const arena = harness(none);
 		expect(await exitOf(arena, 'arena')).toBe(1);
-		expect(arena.summary().rebuilt).toMatchObject([{ unread: true }, { unread: true }]);
+		expect(arena.summary().arena).toMatchObject([{ unread: true }, { unread: true }]);
 		expect(await exitOf(harness(none), 'object')).toBe(0);
 	});
 });

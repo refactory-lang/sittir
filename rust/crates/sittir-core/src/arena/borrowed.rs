@@ -83,6 +83,14 @@ pub trait ArenaRead {
         super::source::text(self, entry)
     }
 
+    /// What the writer asks of the bytes of the pool entry at `entry`, and
+    /// of any slice of them, held as long as the entry is: plain for one
+    /// without any, and in an arena that keeps none (`ArenaChunks` does).
+    fn byte_facts(&self, entry: Address) -> &crate::byte_facts::ByteFacts {
+        let _ = entry;
+        &crate::byte_facts::PLAIN
+    }
+
     /// The bytes the `TextRef` at `at` names (`text_of`).
     ///
     /// # Errors
@@ -138,13 +146,6 @@ pub trait ArenaRead {
     fn parsed_chunk(&self, n: u32) -> bool {
         let _ = n;
         false
-    }
-
-    /// Whether `at` lies in a chunk a read wrote (`parsed_chunk`): where a
-    /// record a read left is, its own entry or one embedded in its
-    /// holder's.
-    fn read_record(&self, at: Address) -> bool {
-        self.parsed_chunk(at.chunk())
     }
 
     /// Whether `at` is where a read wrote an entry of its records
@@ -234,10 +235,13 @@ pub(crate) fn record_words(arena: &dyn ArenaRead, at: Address, len: u32) -> Resu
     Ok((kind_in(words)?, side_in(words), words))
 }
 
-/// The kind the record header `header` names, its kind field `bits` bits;
-/// refuses a header with flags.
+/// The kind the record header `header` names (`kind_of`).
 fn kind_in(header: &[u32]) -> Result<KindId, ArenaError> {
-    let word = header_word(header);
+    kind_of(header_word(header))
+}
+
+/// The kind the header word `word` names; refuses a header with flags.
+pub(crate) fn kind_of(word: u32) -> Result<KindId, ArenaError> {
     match super::cell::header_of(word) {
         (kind, 0) => Ok(kind),
         _ => Err(ArenaError::Malformed { what: "record kind", word }),

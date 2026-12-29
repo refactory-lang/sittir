@@ -148,6 +148,7 @@ export interface Vocabulary {
 	readonly kinds: ReadonlyMap<string, VocabularyKind>;
 	readonly aliases: readonly VocabularyAlias[];
 	readonly namespaces: ReadonlySet<string>;
+	readonly nestedValues: ReadonlySet<string>;
 	readonly shortened: ReadonlySet<string>;
 	readonly subNamespaces: ReadonlySet<string>;
 	readonly modifiers: ReadonlySet<string>;
@@ -473,6 +474,7 @@ export async function readVocabulary(dir: string): Promise<Vocabulary> {
 	};
 	const flags = new Set([...kinds.values()].flatMap((kind) => [...kind.own].flatMap(([name, slot]) => (slot.modifier ? [name] : []))));
 	const namespaces = vocabularyNamespaces(kinds.keys());
+	const nestedValues = new Set(source.facts.values.flatMap(({ segments }) => segments.slice(1).map((segment, i) => `${snake(segments[i]!)}.${snake(segment)}`)));
 	const shortened = vocabularyShortened(kinds.keys(), (path) => (kinds.has(path) ? slotsWithin(undefined)(path).keys() : []));
 	const subNamespaces = vocabularySubNamespaces(kinds.keys());
 	const featuresOf = composedFeatures(source);
@@ -481,6 +483,7 @@ export async function readVocabulary(dir: string): Promise<Vocabulary> {
 		kinds,
 		aliases: composed === undefined ? aliases : aliases.filter((alias) => alias.feature === undefined || composed.has(alias.feature)),
 		namespaces,
+		nestedValues,
 		shortened,
 		subNamespaces,
 		modifiers: flags,

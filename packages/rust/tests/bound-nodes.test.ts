@@ -9,18 +9,17 @@ const stampOf = (node: unknown): unknown => (node as { $engine?: () => unknown }
 describe('a node built over parsed children', () => {
 	it('renders through $render() exactly as through engine.render', async () => {
 		const engine = await createEngine(rust);
-		const root = engine.parse(SOURCE);
-		const fn = root.statements()[1] as any;
-		const existing = fn.parameters() ?? [];
-		const params = engine.build.parameters(...existing);
-		expect(engine.render(params).toString()).toBe('(input: &str)');
-		expect(params.$render()).toBe('(input: &str)');
+		const root = engine.parse('fn process(input: &str, times: u8) {}');
+		const fn = root.statements()[0] as rust.FunctionItem.Parsed;
+		const params = engine.build.parameters(fn.parameters());
+		expect(engine.render(params).toString()).toBe('(input: &str, times: u8)');
+		expect(params.$render()).toBe('(input: &str, times: u8)');
 	});
 
 	it('is rendered by the calling engine, with its options, whichever engine parsed its children, in object storage', async () => {
 		const tabs = await createEngine(rust, { nodeStorage: 'object', render: { layout: { indent: '\t' } } });
 		const spaces = await createEngine(rust, { nodeStorage: 'object', render: { layout: { indent: '  ' } } });
-		const fn = spaces.parse(SOURCE).statements()[1] as any;
+		const fn = spaces.parse(SOURCE).statements()[1] as rust.FunctionItem.Parsed;
 		const block = tabs.build.block({
 			statements: [tabs.build.expressionStatement(tabs.build.identifier('a')), ...fn.body().statements()]
 		});
@@ -33,8 +32,8 @@ describe('a node built over parsed children', () => {
 		const first = await createEngine(rust, { nodeStorage: 'object' });
 		const second = await createEngine(rust, { nodeStorage: 'object' });
 		const third = await createEngine(rust, { nodeStorage: 'object' });
-		const one = (first.parse(SOURCE).statements()[1] as any).body().statements();
-		const two = (second.parse('fn g() {\n    b;\n}\n').statements()[0] as any).body().statements();
+		const one = (first.parse(SOURCE).statements()[1] as rust.FunctionItem.Parsed).body().statements();
+		const two = (second.parse('fn g() {\n    b;\n}\n').statements()[0] as rust.FunctionItem.Parsed).body().statements();
 		const block = third.build.block({ statements: [...one, ...two] });
 		const expected = '{\n    // keep me\n    println!("{}",   input);\n    b;\n}';
 		expect(third.render(block).toString()).toBe(expected);
@@ -44,7 +43,7 @@ describe('a node built over parsed children', () => {
 	it('refuses children another engine parsed, in arena storage', async () => {
 		const builder = await createEngine(rust, { nodeStorage: 'arena' });
 		const parser = await createEngine(rust, { nodeStorage: 'arena' });
-		const statements = (parser.parse(SOURCE).statements()[1] as any).body().statements();
+		const statements = (parser.parse(SOURCE).statements()[1] as rust.FunctionItem.Parsed).body().statements();
 		expect(() => builder.build.block({ statements: [...statements] })).toThrow(/another engine/);
 	});
 });
@@ -63,7 +62,7 @@ describe('the engine a node belongs to', () => {
 		const engine = await createEngine(rust);
 		const other = await createEngine(rust);
 		const root = engine.parse(SOURCE);
-		const fn = root.statements()[1] as any;
+		const fn = root.statements()[1] as rust.FunctionItem.Parsed;
 		const built = engine.build.functionItem({
 			name: 'f',
 			parameters: engine.build.parameters(),
@@ -89,20 +88,24 @@ describe('the engine a node belongs to', () => {
 			parameters: engine.build.parameters(),
 			body: engine.build.block()
 		});
-		fn.$trivia.leading('// x');
+		fn.$update((draft) => {
+			draft.$trivia.with({ leading: ['// x'] });
+		});
 		expect(stampOf((fn.$trivia.leading() as unknown[])[0])).toBe(engine);
 	});
 
 	it('is kept by a $with rebuild called from another engine scope', async () => {
 		const engine = await createEngine(rust);
 		const other = await createEngine(rust);
-		const fn = engine.parse(SOURCE).statements()[1] as any;
+		const fn = engine.parse(SOURCE).statements()[1] as rust.FunctionItem.Parsed;
+		const renamed = engine.build.identifier('renamed');
 		let rebuilt: unknown;
 		other.render((build) => {
-			rebuilt = fn.$with.name('renamed');
+			rebuilt = fn.$with.name(renamed);
 			return build.identifier('a');
 		});
 		expect(stampOf(rebuilt)).toBe(engine);
+		expect(engine.render(rebuilt as rust.FunctionItem.Bound).toString()).toContain('fn renamed(input: &str)');
 	});
 
 	it('detaches its nodes on dispose and leaves another engine alone', async () => {

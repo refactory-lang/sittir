@@ -4,10 +4,12 @@ import { pathHasFacts } from '@sittir/model/path-facts';
 import type { PortableCondition, PortableReadEntry } from '@sittir/model/portable-read-table';
 import type { ItemPlace, PortableStep, QueryPlan, QuerySubject, SlotSubject } from '@sittir/types/query-plan';
 import { holds, type PlanSubjects } from './plan-holds.ts';
+import { vocabularyNestedValues } from './vocabulary-nested-values.ts';
 
 const namespaces: ReadonlySet<string> = new Set(vocabularyNamespaces);
+const nestedValues: ReadonlySet<string> = new Set(vocabularyNestedValues);
 
-export const portablePathHasFacts = (path: string, read: string | undefined): boolean => pathHasFacts(namespaces, path, read);
+export const portablePathHasFacts = (path: string, read: string | undefined): boolean => pathHasFacts(namespaces, path, read, nestedValues);
 
 export const portableRowHasFacts = (path: string, targets: readonly string[] | undefined, read: string | undefined): boolean =>
 	portablePathHasFacts(path, read) || (targets ?? []).some((target) => portablePathHasFacts(target, read));

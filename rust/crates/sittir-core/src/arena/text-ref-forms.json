@@ -4,6 +4,7 @@
 	"forms": [
 		{ "name": "a whole string", "kind": 1, "entry": 65540, "words": [131071, 65540] },
 		{ "name": "a slice", "kind": 1, "entry": 65540, "offset": 450, "length": 12, "words": [65548, 65540, 450] },
+		{ "name": "a short slice at a large offset", "kind": 1, "entry": 65540, "offset": 100000, "length": 5, "words": [65541, 65540, 100000] },
 		{ "name": "captured text", "kind": 0, "entry": 65540, "offset": 22, "length": 95, "words": [95, 65540, 22] },
 		{ "name": "an ERROR slice", "kind": 65535, "entry": 65540, "offset": 0, "length": 12, "words": [4294901772, 65540, 0] },
 		{ "name": "an empty slice", "kind": 1, "entry": 65540, "offset": 7, "length": 0, "words": [65536, 65540, 7] },

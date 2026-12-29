@@ -34,7 +34,7 @@ describe.each(stableGrammars())('%s grammar internals', (grammar) => {
 		});
 		try {
 			const root = engine.parse(source);
-			expect(engine.isParsedNode(root)).toBe(true);
+			expect(engine.isNode(root)).toBe(true);
 			using rendered = engine.render(root);
 			expect(rendered.toString()).toBe(source);
 			expect(rendered.toString()).toBe(source);

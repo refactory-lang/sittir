@@ -159,7 +159,7 @@ export interface FieldStorageInfo {
 }
 
 export function storageCollapsesMultiplicity(kind: string): boolean {
-	return kind === 'boolean' || kind === 'count' || kind === 'bitflag';
+	return kind === 'boolean' || kind === 'count';
 }
 
 export function storesNodes(info: FieldStorageInfo): boolean {
@@ -2389,22 +2389,23 @@ export function taggedLiteralsOf(rule: RenderRule): ReadonlyMap<string, readonly
 export type InteriorMember =
 	| { readonly lit: string }
 	| { readonly group: readonly InteriorMember[] }
-	| { readonly field: string; readonly type: RenderRule['type']; readonly value?: string }
+	| { readonly field: string; readonly type: RenderRule['type']; readonly value?: string; readonly coOptional?: RenderRule['coOptional'] }
 	| { readonly type: RenderRule['type'] };
 
 export type InteriorTree = readonly InteriorMember[] | { readonly rootType: RenderRule['type'] };
 
 function interiorMembersOf(members: readonly RenderRule[]): readonly InteriorMember[] {
 	return members.map((member): InteriorMember => {
-		const { fieldName, value } = member as { readonly fieldName?: string; readonly value?: string };
-		if (fieldName !== undefined) return { field: fieldName, type: member.type, ...(value === undefined ? {} : { value }) };
+		const { fieldName, value, coOptional } = member as { readonly fieldName?: string; readonly value?: string; readonly coOptional?: RenderRule['coOptional'] };
+		if (fieldName !== undefined) return { field: fieldName, type: member.type, ...(value === undefined ? {} : { value }), ...(coOptional === undefined ? {} : { coOptional }) };
 		if (member.type === STRING && value !== undefined) return { lit: value };
 		return member.type === SEQ ? { group: interiorMembersOf(member.members) } : { type: member.type };
 	});
 }
 
 function interiorTreeOf(rule: RenderRule): InteriorTree {
-	return rule.type === SEQ ? interiorMembersOf(rule.members) : { rootType: rule.type };
+	if (rule.type === SEQ) return interiorMembersOf(rule.members);
+	return rule.fieldName === undefined ? { rootType: rule.type } : interiorMembersOf([rule]);
 }
 
 export type TemplateToken =
@@ -2605,21 +2606,35 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 		return this.innerGaps(ctx).at(-1);
 	}
 
-	innerGaps(ctx: InnerGapCtx): readonly InnerGap[] {
-		if (this.triviaInterior) return [];
+	flagGap(ctx: FlagGapCtx): string | undefined {
+		const walked = this.gapWalk(ctx);
+		if (walked === undefined || walked.tokens.some((token) => token.named)) return undefined;
+		const { occurrences, tokens } = walked;
+		const flags = occurrences.flatMap((occurrence, i) => (ctx.isFlag(occurrence.slot) ? [{ ...occurrence, i }] : []));
+		if (flags.length === 0) return undefined;
+		const gap = occurrences.find((occurrence, i) => {
+			if (occurrence.precedingTokens === 0 && !flags.some((flag) => flag.i < i)) return false;
+			const next = flags.find((flag) => flag.i >= i && flag.precedingTokens === occurrence.precedingTokens) ?? tokens[occurrence.precedingTokens];
+			return next !== undefined && !next.tight;
+		});
+		return gap?.slot.name;
+	}
+
+	private gapWalk(ctx: InnerGapCtx): GapWalk | undefined {
+		if (this.triviaInterior) return undefined;
 		const root = ctx.rules[this.kind]!;
 		const owned = { owned: ownedSlotsOf(this._slots) };
-		if (!realizesEmpty(root, slotEmptiness(root, owned))) return [];
-		const occurrences: { readonly slot: AssembledNonterminal; readonly precedingTokens: number }[] = [];
-		const immediateTokens: boolean[] = [];
+		if (!realizesEmpty(root, slotEmptiness(root, owned))) return undefined;
+		const occurrences: GapWalk['occurrences'][number][] = [];
+		const tokens: GapWalk['tokens'][number][] = [];
 		const walk = (rule: RenderRule, gap: GapWalkCtx): void => {
 			const slot = rule === root ? undefined : slotWrittenAt(rule, owned);
 			if (slot !== undefined) {
-				occurrences.push({ slot, precedingTokens: immediateTokens.length });
+				occurrences.push({ slot, precedingTokens: tokens.length, tight: admitsOnlyTight(rule, ctx) });
 				return;
 			}
 			if (rule.type === STRING || (rule.type === SYMBOL && rule.nonterminal === false)) {
-				if (!gap.conditional) immediateTokens.push(admitsOnlyTight(rule, ctx));
+				if (!gap.conditional) tokens.push({ tight: admitsOnlyTight(rule, ctx), named: rule.type === SYMBOL });
 				return;
 			}
 			const inner =
@@ -2630,6 +2645,14 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 			for (const child of renderRuleWalker.childrenOf(rule)) walk(child, { conditional: inner });
 		};
 		walk(root, { conditional: false });
+		return { root, owned, occurrences, tokens };
+	}
+
+	innerGaps(ctx: InnerGapCtx): readonly InnerGap[] {
+		const walked = this.gapWalk(ctx);
+		if (walked === undefined) return [];
+		const { root, owned, occurrences } = walked;
+		const immediateTokens = walked.tokens.map((token) => token.tight);
 		const tokens = immediateTokens.length;
 		const slotsAt = (precedingTokens: number): string[] => [
 			...new Set(occurrences.filter((occurrence) => occurrence.precedingTokens === precedingTokens).map((occurrence) => storageKeyOf(occurrence.slot.storageName)))
@@ -2640,10 +2663,10 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 		if (tokens === 0) {
 			if (!this.grammarRoot) return [];
 			const rootSlot = slotWrittenAt(root, owned);
-			const repeat =
+			const held =
 				occurrences.find((occurrence) => isMultiple(occurrence.slot))?.slot ??
-				(rootSlot !== undefined && isMultiple(rootSlot) ? rootSlot : undefined);
-			return repeat === undefined ? [] : [{ key: repeat.name, precedingTokens: 0, slots: [...new Set([...slotsAt(0), storageKeyOf(repeat.storageName)])] }];
+				(rootSlot !== undefined && isMultiple(rootSlot) ? rootSlot : occurrences.at(-1)?.slot);
+			return held === undefined ? [] : [{ key: held.name, precedingTokens: 0, slots: [...new Set([...slotsAt(0), storageKeyOf(held.storageName)])] }];
 		}
 		return occurrences
 			.filter(
@@ -2902,10 +2925,9 @@ export function isAliasEnvelopeKind(display: string, ctx: CompoundModelTypeCtx):
 	const refs = aliasContentRefs(ctx.simplifiedRules[display]);
 	if (refs === undefined) return false;
 	if (findEntryForKindName(ctx.kindEntries, display)?.alias !== true) return false;
-	return refs.every((ref) => {
-		const storage = findEntryForKindName(ctx.kindEntries, ref.name);
-		return storage === undefined || !surfaceHiddenOf(storage, ref.name);
-	});
+	const storages = refs.map(({ name }) => ({ name, entry: findEntryForKindName(ctx.kindEntries, name) }));
+	if (storages.length > 1 && storages.every(({ entry }) => entry?.terminal === true)) return false;
+	return storages.every(({ name, entry }) => entry === undefined || !surfaceHiddenOf(entry, name));
 }
 export interface DisplayRef {
 	readonly name: string;
@@ -3476,6 +3498,17 @@ export interface AdmitsOnlyTightCtx {
 
 export interface InnerGapCtx extends AdmitsOnlyTightCtx {
 	readonly rules: Readonly<Record<string, RenderRule>>;
+}
+
+export interface FlagGapCtx extends InnerGapCtx {
+	readonly isFlag: (slot: AssembledNonterminal) => boolean;
+}
+
+interface GapWalk {
+	readonly root: RenderRule;
+	readonly owned: OwnedSlotsCtx;
+	readonly occurrences: readonly { readonly slot: AssembledNonterminal; readonly precedingTokens: number; readonly tight: boolean }[];
+	readonly tokens: readonly { readonly tight: boolean; readonly named: boolean }[];
 }
 
 export interface LeftmostWalkCtx extends AdmitsOnlyTightCtx {

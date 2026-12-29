@@ -1,5 +1,4 @@
-import { SOURCE } from '../../src/source-stamp.ts';
-import { Source } from '../../src/source.ts';
+import { NODE_BRAND } from '../../src/node-brand.ts';
 
-/** A hand-written node as a builder makes one: its members, then its factory source. */
-export const factoryNode = <T extends object>(node: T): T => ({ ...node, [SOURCE]: Source.Factory });
+/** A hand-written node: its members, then the brand that tells it from a plain object. */
+export const factoryNode = <T extends object>(node: T): T => ({ ...node, [NODE_BRAND]: true });

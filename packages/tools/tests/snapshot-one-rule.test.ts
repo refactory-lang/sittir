@@ -76,7 +76,7 @@ describe('a snapshot of an ERROR side or a MISSING token', () => {
 		const root = ts.parse('let a = b + ;\nf(x) // c\n', WHOLE);
 		expect(snapshotOf(kindIn(root, ts.kinds.CallExpressionCall))).toEqual({
 			$type: ts.kinds.CallExpressionCall,
-			$_layout: { trivia: { leading: [{ $type: ERROR_KIND_ID, $text: ';', span: span([0, 0], [0, 1]) }, ts.kinds.Newline] }, span: span([1, 0], [1, 4]), flanks: 257 },
+			$_layout: { trivia: { leading: [{ $type: ERROR_KIND_ID, $text: ';', span: span([0, 0], [0, 1]) }, ts.kinds.Newline] }, span: span([1, 0], [1, 4]) },
 			_callee: { $type: ts.kinds.Identifier, $_layout: { span: span([0, 0], [0, 1]) }, $text: 'f' },
 			_arguments: { $type: ts.kinds.Arguments, $_layout: { span: span([0, 1], [0, 4]) }, _elements: [{ $type: ts.kinds.Identifier, $_layout: { span: span([0, 1], [0, 2]) }, $text: 'x' }] }
 		});
@@ -95,7 +95,7 @@ describe('a snapshot of an ERROR side or a MISSING token', () => {
 		const root = ts.parse('let a = (1;\n', WHOLE);
 		expect(snapshotOf(kindIn(root, ts.kinds.ParenthesizedExpression))).toEqual({
 			$type: ts.kinds.ParenthesizedExpression,
-			$_layout: { span: span([0, 0], [0, 2]), flanks: 257 },
+			$_layout: { span: span([0, 0], [0, 2]) },
 			_expression: { $type: ts.kinds.NumberDecimal, $_layout: { span: span([0, 1], [0, 2]) }, $text: '1' }
 		});
 	});
@@ -104,7 +104,7 @@ describe('a snapshot of an ERROR side or a MISSING token', () => {
 		const root = rs.parse('fn f() { let x = 1 }\n', WHOLE);
 		expect(snapshotOf(kindIn(root, rs.kinds.LetDeclaration))).toEqual({
 			$type: rs.kinds.LetDeclaration,
-			$_layout: { span: span([0, 0], [0, 9]), flanks: 257 },
+			$_layout: { span: span([0, 0], [0, 9]) },
 			_mutable: false,
 			_name: { $type: rs.kinds.Identifier, $_layout: { span: span([0, 4], [0, 5]) }, $text: 'x' },
 			_value: { $type: rs.kinds.IntegerLiteralDecimal, $_layout: { span: span([0, 8], [0, 9]) }, _content: '1' }

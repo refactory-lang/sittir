@@ -226,6 +226,28 @@ pub unsafe fn presence<V: ::napi::bindgen_prelude::FromNapiValue + Default>(
     Ok(unsafe { optional::<V>(env, obj, key, owner)? }.unwrap_or_default())
 }
 
+/// A required slot of a token interior: read as `required` reads one, save
+/// where the object leaves it out and gives the token's whole text
+/// (`$verbatim`), a text no form of the kind spells: there it is the type's
+/// default, as hydration leaves it.
+///
+/// # Safety
+/// `obj` must be a live object in `env`.
+#[cfg(feature = "napi-bindings")]
+pub unsafe fn interior<V: ::napi::bindgen_prelude::FromNapiValue + Default>(
+    env: ::napi::sys::napi_env,
+    obj: ::napi::sys::napi_value,
+    key: &'static ::std::ffi::CStr,
+    owner: &'static str,
+) -> ::napi::Result<V> {
+    // SAFETY: this fn requires `obj` to be live in `env`.
+    if let Some(value) = unsafe { optional(env, obj, key, owner)? } {
+        return Ok(value);
+    }
+    // SAFETY: as above.
+    if unsafe { optional_raw(env, obj, c"$verbatim")? }.is_some() { Ok(V::default()) } else { Err(::napi::missing_field_error(key_name(key))) }
+}
+
 /// A count slot: read as a double, as `optional` reads a field, and narrowed
 /// to `u32` by `napi_engine::checked_whole`; `undefined` is 0, and a count
 /// below `least`, 1 for a keyword the grammar repeats at least once, is

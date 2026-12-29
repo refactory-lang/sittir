@@ -1027,7 +1027,7 @@ describe("keptKinds over a modifier capture", () => {
 		].map((n) => [n.kind, n])
 	);
 	const KEPT_VOCABULARY: Vocabulary = {
-		namespaces: new Set(), aliases: [], shortened: new Set(), subNamespaces: new Set(),
+		namespaces: new Set(), nestedValues: new Set(), aliases: [], shortened: new Set(), subNamespaces: new Set(),
 		kinds: new Map([["declaration.function", { name: "declaration.function", own: new Map([["marked", { optional: true, modifier: true }]]), parent: undefined, refines: undefined }]]),
 		modifiers: new Set(["marked"]),
 		synonyms: { levels: new Map(), modifiers: new Map() },

@@ -40,6 +40,14 @@ The user decided this for every rule of the kind on 2026-12-25 ("Write it; 'runt
 
 **A key a kind doesn't have.** The loose builders' types refuse it at any depth, also in a value held in a variable. What is nested too deep for the types to open is refused as too deep, not let through. The strict builders' types refuse the key in an object written at the call. In a config held in a variable they let it through, and by default the key is dropped. `'runtime'` names it: `function_declaration: undeclared config key 'nme'`.
 
+**More arguments than a builder takes.** JavaScript ignores them, so rust's `build.parameters(...list)` with two parameters writes `(input: &str)` and loses the second, where `build.parameters(list)` keeps both. The types refuse such a call. By default nothing is checked. `'runtime'` refuses it and names the builder and how many arguments it takes (the user, 2026-12-28: "Refuse under 'runtime'"): `parameters: takes 1 argument, not 2`, with both counts as digits and `argument` in the singular only for 1 (`break: takes 0 arguments, not 1`). *Not built.*
+
+- **A trailing `undefined` doesn't count** (the user, 2026-12-28): the arguments are counted up to the last one that isn't `undefined`. So `globalStatement.break(undefined)`, which the types accept, builds, and code that forwards an optional it didn't get keeps working.
+- **There is no exception for a builder of one value** (the user, 2026-12-28: "Refused under 'runtime', as the rule says"). `names.map(build.identifier)` is refused, because `map` passes the index and the array as well; the caller writes `names.map((n) => build.identifier(n))`. With the check off it works as before.
+- **A setter is a builder here:** `fn.$with.name(a, b)` keeps `a` and drops `b` by default, and is refused under `'runtime'`.
+- **The check stands in the builder,** as an optional call on the engine's handle that exists only under `'runtime'`: with the check off no argument is evaluated and nothing is called. It covers the default and the strict builders, the routes and forms, the portable builders, the setters of one value, and the builders a draft's callback gets. It doesn't cover the builders `hooks.namespaces` hands out, which run without an engine; `hooks` is for `createEngine` only.
+- **What it may cost with the check off:** a read of the handle in a builder that read none before; a route or portable builder written as a function where it was an arrow, so that it has `arguments`; and the `arguments` object itself, which a function that mentions it creates on entry until the code is optimized. With the check on, the check is handed the arguments, to leave trailing `undefined`s out of the count. A paired run decides: no arena row may be decided slower with the check off. If one is, the count is kept per builder where the engine hands the builder out, and the builder itself stays as it is.
+
 **A node of another language, or of none.** The types refuse it: a node's `$type` is a member of its language's own enum, and a plain number is refused as well.
 
 ## 2. What a builder is given
@@ -81,6 +89,7 @@ A builder that needs one slot takes that slot's value itself, beside its config.
 
 - **An enum member is given by its kind id,** never by its text (the user, 2026-12-15: "take the enum values (kindIds) only - no runtime lookup"), also in a slot that holds nothing else. `typeAnnotation(TSKindId.StringKeyword)` builds the keyword type and `typeAnnotation('string')` doesn't compile. The check in the types is generated from the enum's members and costs nothing at run time (the user, 2026-12-15: "Add the type guard").
 - **A word that is no enum member,** in an operator slot for instance, is given by its text or its kind id (the user, 2026-12-22: "Enum members only", and "Keep both forms"). A text that is both, such as rust's `bool` or typescript's `any`, is the word.
+- **A reserved word given as text is refused by the types wherever it builds nothing,** as the builder refuses it at run time: `typeAliasDeclaration({ name: 'N', value: 'null' })` doesn't compile and `kinds.Null` does. A reserved word that builds, such as `'this'` there, stays.
 - **A member's text that gets past the types** goes through rule 1 like any other: it becomes the leaf it matches, which prints the same text. If no leaf of the slot matches, it is refused in every mode, and the error names the slot and the member's kind id. Under `verifyStructure: 'runtime'` it is always refused.
 - **A number that isn't a kind id the slot holds is a number.** Where the slot takes one it builds the literal, so typescript's `arguments(75)` is `(75)`, although 75 is also the id of `super`. Only the types can refuse a kind id there. A member of the caller's own enum is a number.
 - **Where the slot takes no number,** a loose builder refuses it at the call and names the slot. A strict one builds the node, which fails when it is printed, or at the call under `'runtime'`.
@@ -117,7 +126,9 @@ The generator reads all of this from the grammar; no slot or kind is listed by n
 
 ### Texts, numbers and booleans
 
-A text goes where a node of the leaf it reads as would go: into the one kind that writes nothing (C#'s `collectionExpression('a', 'b')` is `[a, b]`), else into the default (typescript's `statementBlock('x')` is `{ x; }`). Rule 6 comes first, and otherwise the text is refused, as the node is. A number or a boolean goes where the literal it builds would go: typescript's `statementBlock(1)` is `{ 1; }`. At a slot that holds a name of its own, a text is one of the slot's own leaves or refused (typescript's `typeAnnotation('1')`), so what a built node reads there stays a name.
+A text goes into the one kind of the slot that writes nothing (C#'s `collectionExpression('a', 'b')` is `[a, b]`), else into the default (typescript's `statementBlock('x')` is `{ x; }`). Rule 6 comes first. Beyond that, a name goes where its node would go: java's `attributes: ['Override']` is `@Override`, go's `alternative: 'a'` is `else { a }`, and rust's `body: 'T'` on an enum variant is `(T)`. Any other text is refused there, also where its node would be taken (the user, 2026-12-28: only "Names in Go else, Rust variants"): rust's `block({ statements: ['1'] })`, python's `decorators: ['None']`, and the regex text `'alpha'` for `[:alpha:]`. A constant that could pass as a name, such as rust's `self`, is refused with them. A number or a boolean goes where the literal it builds would go: typescript's `statementBlock(1)` is `{ 1; }`. At a slot that holds a name of its own, a text is one of the slot's own leaves or refused (typescript's `typeAnnotation('1')`), so what a built node reads there stays a name.
+
+The types take any text at a slot only where a kind that the slot holds or takes bare is read from a text of its own choosing, such as a name or a number. So python's `dictionary('a')` doesn't compile.
 
 ### Arrays
 
@@ -180,6 +191,8 @@ type BuildArgs =
 ```
 
 `{ integer: 1, exponentSign: '+' }` and `{ integer: 1 }, { marker: 'E' }` are type errors. It is a union of tuples because `ArgsOf` and `Parameters` read only the last signature of an overload. The second tuple takes both shapes, so a config held in a variable still builds. A flag is not a slot and is outside this rule.
+
+The option that spells the branch belongs to the branch (the user, 2026-12-28: "the marker should be co-optional with the exponent.... part of the exponent's 'template'"). A `marker` where there is no exponent is refused under `'runtime'` whatever the input is: `numberFloatPoint(1.5, { marker: 'E' })` and `numberFloatPoint('1.5', { marker: 'E' })` as much as the config above, and `n.$with.marker('E')` on a float without one. With an exponent it spells it: `numberFloatPoint('1.5e3', { marker: 'E' })` writes `1.5E3`. A node without the branch keeps no marker, clearing the branch clears it, and a setter that adds the exponent writes the grammar's default: `n.$with.exponent('3')` gives `1.5e3` (the user, 2026-12-28: "Default `e` is enough"). A caller who wants `E` builds the float with both.
 
 ### One config per arm
 

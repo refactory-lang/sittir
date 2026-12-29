@@ -232,7 +232,7 @@ export interface FoldFacts {
 			};
 			readonly returnType: {
 				readonly texts: {};
-				readonly leaf: never;
+				readonly leaf: TypeAnnotation;
 			};
 		};
 		readonly [TSKindId.FormalParametersElements]: {

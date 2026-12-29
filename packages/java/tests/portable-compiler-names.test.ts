@@ -63,11 +63,11 @@ const rows: [source: string, path: string, read: Record<string, unknown>, gone?:
 
 	[inClass('native int f();'), 'declaration.member.method.signature.extern', { returnType: 'int', name: 'f', parameters: [], thrown: [] }],
 	[inClass('public native void f();'), 'declaration.member.method.signature.extern.public', { returnType: 'void', name: 'f' }],
-	[inClass('protected native void f();'), 'declaration.member.method.signature.extern.protected', { returnType: 'void', name: 'f' }],
+	[inClass('protected native void f();'), 'declaration.member.method.signature.extern.protected.internal', { returnType: 'void', name: 'f' }],
 	[inClass('private native void f();'), 'declaration.member.method.signature.extern.private', { returnType: 'void', name: 'f' }],
 	[inClass('static native void f();'), 'declaration.member.method.signature.static.extern', { returnType: 'void', name: 'f' }],
 	[inClass('public static native void f();'), 'declaration.member.method.signature.static.extern.public', { returnType: 'void', name: 'f' }],
-	[inClass('protected static native void f();'), 'declaration.member.method.signature.static.extern.protected', { returnType: 'void', name: 'f' }],
+	[inClass('protected static native void f();'), 'declaration.member.method.signature.static.extern.protected.internal', { returnType: 'void', name: 'f' }],
 	[inClass('private static native void f();'), 'declaration.member.method.signature.static.extern.private', { returnType: 'void', name: 'f' }],
 	[inClass('@X public native void f();'), 'declaration.member.method.signature.extern.public', { attributes: [{ $path: 'attribute' }] }],
 	[inClass('abstract void f() throws E, F;'), 'declaration.member.method.signature.abstract', { name: 'f', thrown: ['E', 'F'] }],

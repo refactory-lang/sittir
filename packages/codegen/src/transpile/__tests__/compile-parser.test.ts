@@ -1,14 +1,28 @@
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
-import { join, posix, win32 } from 'node:path';
+import { dirname, join, posix, win32 } from 'node:path';
 import { tmpdir } from 'node:os';
 import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { buildParserWasm, buildUpstreamWasm, builtParserWasm, copyRelativeScannerIncludes, ensureParserWasm, generatedFromCurrentGrammar, parserSourceKey, readUpstreamRecord, upstreamKeyOf, withUpstreamGrammar, writeUpstreamRecord } from '../compile-parser.ts';
+import { pathToFileURL } from 'node:url';
+import { buildParserWasm, buildUpstreamWasm, builtParserWasm, builtUpstreamWasm, copyRelativeScannerIncludes, ensureParserWasm, generatedFromCurrentGrammar, parserSourceKey, recordGeneratedParser, readUpstreamRecord, upstreamKeyOf, withUpstreamGrammar, writeUpstreamRecord } from '../compile-parser.ts';
 import { runTreeSitterCli, treeSitterToolchain } from '../tree-sitter-cli.ts';
-import { transpileOverrides } from '../transpile-overrides.ts';
+import { stubScannerSource, transpileOverrides } from '../transpile-overrides.ts';
 import { grammarPackage, sittirDirOf } from '../../grammars.ts';
 import { sha256 } from '../../util/content-hash.ts';
 import { languageAt, treeParser } from '../../engine-loader.ts';
+
+let changeDuringBuild: (() => void) | undefined;
+vi.mock('../tree-sitter-cli.ts', async (original) => {
+	const cli = await original<typeof import('../tree-sitter-cli.ts')>();
+	return {
+		...cli,
+		runTreeSitterCli: (...args: Parameters<typeof cli.runTreeSitterCli>) => {
+			cli.runTreeSitterCli(...args);
+			if (args[0][0] === 'build') changeDuringBuild?.();
+		}
+	};
+});
 
 const realPythonDir = join(__dirname, '../../../../', 'python');
 const realPythonSittir = join(realPythonDir, '.sittir');
@@ -33,6 +47,11 @@ function copyOfPython(name: string): { readonly dir: string; readonly sittir: st
 	return { dir, sittir: sittirDirOf({ dir }) };
 }
 
+it('loads in Node with its types only stripped, as the built tools import it', () => {
+	const load = `await import(${JSON.stringify(pathToFileURL(join(__dirname, '../compile-parser.ts')).href)})`;
+	expect(() => execFileSync('node', ['--input-type=module', '-e', load], { stdio: 'pipe', env: { ...process.env, NODE_OPTIONS: '' } })).not.toThrow();
+});
+
 describe('generatedFromCurrentGrammar', () => {
 	const probeOf = (folder: string) => {
 		const pkg = grammarPackage('probe', join(tmpRoot, folder));
@@ -45,7 +64,8 @@ describe('generatedFromCurrentGrammar', () => {
 			writeFileSync(join(pkg.dir, layer), `export default grammar({ name: 'probe', rules: { source: ($: any) => field('${field}', $.word), word: () => /[a-z]+/ } } as never);\n`);
 		const build = (): void => {
 			transpileOverrides({ package: pkg });
-			runTreeSitterCli(['generate', '--no-parser'], sittirDirOf(pkg), 'pipe');
+			runTreeSitterCli(['generate'], sittirDirOf(pkg), 'pipe');
+			recordGeneratedParser(sittirDirOf(pkg));
 		};
 		write('grammar.sittir.ts', 'extern_modifier');
 		return { pkg, upstream, write, build };
@@ -75,6 +95,92 @@ describe('generatedFromCurrentGrammar', () => {
 		const { pkg, upstream, build } = probeOf('changed-scanner');
 		build();
 		writeFileSync(join(upstream, 'src', 'scanner.c'), '// changed\n');
+		expect(generatedFromCurrentGrammar(pkg)).toBe(false);
+	}, 60_000);
+});
+
+describe('buildParserWasm', () => {
+	it("puts the header a transpiled scanner includes in place, in a new package whose upstream holds several grammars", () => {
+		const pkg = grammarPackage('probe', join(tmpRoot, 'new-dialect', 'probe'));
+		const upstream = join(pkg.dir, 'node_modules', 'tree-sitter-probe');
+		const at = (path: string, text: string): void => {
+			mkdirSync(dirname(join(upstream, path)), { recursive: true });
+			writeFileSync(join(upstream, path), text);
+		};
+		at('package.json', '{"name":"tree-sitter-probe","version":"0.0.0"}');
+		at('tree-sitter.json', '{"grammars":[{"name":"probe","file-types":["probe"]}]}');
+		at('probe/src/scanner.c', `#include "../../common/scanner.h"\n${stubScannerSource('probe')}`);
+		at('common/scanner.h', 'enum { PROBE };\n');
+		writeFileSync(join(pkg.dir, 'grammar.sittir.ts'), `export default grammar({ name: 'probe', externals: ($: any) => [$.mark], rules: { source: ($: any) => $.word, word: () => /[a-z]+/ } } as never);\n`);
+		transpileOverrides({ package: pkg });
+		runTreeSitterCli(['generate'], sittirDirOf(pkg), 'pipe');
+		recordGeneratedParser(sittirDirOf(pkg));
+		expect(existsSync(buildParserWasm(pkg.dir))).toBe(true);
+		expect(readFileSync(join(pkg.dir, 'common', 'scanner.h'), 'utf8')).toBe('enum { PROBE };\n');
+		expect(() => transpileOverrides({ package: pkg })).not.toThrow();
+		at('common/scanner.h', 'enum { CHANGED };\n');
+		expect(() => transpileOverrides({ package: pkg })).toThrow(/names no version of tree-sitter-probe/);
+	}, 120_000);
+});
+
+describe('a parser.c that was not generated from the grammar.json beside it', () => {
+	const renamed = (sittir: string): void => {
+		const path = join(sittir, 'src', 'grammar.json');
+		writeFileSync(path, readFileSync(path, 'utf8').replace('"name": "return_type"', '"name": "returns"'));
+	};
+
+	it('is not compiled, and the record of the last build stays', () => {
+		const { dir, sittir } = copyOfPython('interrupted');
+		const record = readFileSync(join(sittir, 'parser.json'), 'utf8');
+		renamed(sittir);
+		expect(() => buildParserWasm(dir)).toThrow(/stale-parser.*parser\.c was not generated from the grammar\.json beside it/);
+		expect(readFileSync(join(sittir, 'parser.json'), 'utf8')).toBe(record);
+	});
+
+	it('is not recorded as current when grammar.json changes while the wasm is built', () => {
+		const { dir, sittir } = copyOfPython('changed-meanwhile');
+		changeDuringBuild = () => renamed(sittir);
+		try {
+			buildParserWasm(dir);
+		} finally {
+			changeDuringBuild = undefined;
+		}
+		expect(builtParserWasm(dir)).toMatchObject({ fresh: false, reason: 'it was built from other sources than it reads now' });
+	}, 120_000);
+
+	it.each(['parser.json', 'upstream.json'])('stops no full generate when %s is no JSON, as after a merge conflict', (record) => {
+		const { dir, sittir } = copyOfPython(`conflicted-${record}`);
+		writeFileSync(join(sittir, 'parser.wasm'), '');
+		writeFileSync(join(sittir, record), '<<<<<<< HEAD\n{\n');
+		expect(record === 'parser.json' ? builtParserWasm(dir) : builtUpstreamWasm(dir)).toMatchObject({ fresh: false, reason: `no ${record} records what it was built from` });
+		if (record === 'parser.json') {
+			expect(() => buildParserWasm(dir)).toThrow(/stale-parser/);
+			recordGeneratedParser(sittir);
+			expect(JSON.parse(readFileSync(join(sittir, record), 'utf8'))).toEqual({ generated: expect.any(String) });
+		}
+	});
+
+	it('is not compiled where nothing records what it was generated from', () => {
+		const { dir, sittir } = copyOfPython('no-record');
+		rmSync(join(sittir, 'parser.json'));
+		expect(() => buildParserWasm(dir)).toThrow(/stale-parser/);
+	});
+
+	it('is not left in place, though grammar.json is of the current grammar', () => {
+		const pkg = grammarPackage('probe', join(tmpRoot, 'interrupted-probe'));
+		const upstream = join(pkg.dir, 'node_modules', 'tree-sitter-probe');
+		mkdirSync(join(upstream, 'src'), { recursive: true });
+		writeFileSync(join(upstream, 'package.json'), '{"name":"tree-sitter-probe","version":"0.0.0"}');
+		writeFileSync(join(upstream, 'tree-sitter.json'), '{"grammars":[{"name":"probe","file-types":["probe"]}]}');
+		const write = (field: string): void =>
+			writeFileSync(join(pkg.dir, 'grammar.sittir.ts'), `export default grammar({ name: 'probe', rules: { source: ($: any) => field('${field}', $.word), word: () => /[a-z]+/ } } as never);\n`);
+		write('before');
+		transpileOverrides({ package: pkg });
+		runTreeSitterCli(['generate'], sittirDirOf(pkg), 'pipe');
+		recordGeneratedParser(sittirDirOf(pkg));
+		expect(generatedFromCurrentGrammar(pkg)).toBe(true);
+		write('after');
+		runTreeSitterCli(['generate', '--no-parser'], sittirDirOf(pkg), 'pipe');
 		expect(generatedFromCurrentGrammar(pkg)).toBe(false);
 	}, 60_000);
 });
@@ -181,7 +287,7 @@ describe('ensureParserWasm', () => {
 
 	it('rebuilds a parser.wasm built from other sources than it reads now', () => {
 		const { dir, sittir } = copyOfPython('rebuilt');
-		appendFileSync(join(sittir, 'src', 'parser.c'), '\n');
+		appendFileSync(join(sittir, 'src', 'scanner.c'), '\n');
 		expect(builtParserWasm(dir)).toMatchObject({ fresh: false });
 		expect(ensureParserWasm(dir)).toEqual({ wasmPath: join(sittir, 'parser.wasm'), built: true });
 		expect(builtParserWasm(dir)).toMatchObject({ fresh: true });

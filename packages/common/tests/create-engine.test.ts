@@ -16,6 +16,7 @@ type NamespaceLoader = () => Promise<object>;
 
 function fakeLanguage(name = 'fake', loaders: { readonly default?: NamespaceLoader; readonly strict?: NamespaceLoader } = {}) {
 	let loads = 0;
+	let slotLoads = 0;
 	const created: (FakeRenderOptions | undefined)[] = [];
 	const natives: { readonly disposed: boolean; readonly released: readonly { readonly text?: string }[]; dispose: () => void }[] = [];
 	const loose = {
@@ -32,6 +33,12 @@ function fakeLanguage(name = 'fake', loaders: { readonly default?: NamespaceLoad
 		namespaces: {
 			default: loaders.default ?? (async () => loose),
 			strict: loaders.strict ?? (async () => strict)
+		},
+		draftBuilders: async () => ({}),
+		setters: async () => ({}),
+		resolveSlot: async () => {
+			slotLoads++;
+			return (_kind: number, _slot: string, value: unknown) => value;
 		},
 		trivia: { kindName: () => undefined, kinds: new Set<string>(), innerGaps: {} },
 		rootKinds: [1],
@@ -59,7 +66,7 @@ function fakeLanguage(name = 'fake', loaders: { readonly default?: NamespaceLoad
 			natives.push(native);
 			return native;
 		},
-		wrap: (root: object, tree: object) => ({ ...root, wrappedWith: tree })
+		view: (data: object, handle: { readonly current: object }) => ({ ...data, shownIn: handle.current })
 	};
 	return {
 		language: {
@@ -72,6 +79,7 @@ function fakeLanguage(name = 'fake', loaders: { readonly default?: NamespaceLoad
 			}
 		},
 		loads: () => loads,
+		slotLoads: () => slotLoads,
 		created,
 		natives
 	};
@@ -83,6 +91,14 @@ const engineOf = async (options?: object, f = fakeLanguage()) =>
 	(await createEngine(f.language as never, { ...OBJECT, ...options } as never)) as any;
 
 describe('createEngine', () => {
+	it('loads what a slot of a draft calls for an engine with the default builders alone', async () => {
+		const f = fakeLanguage();
+		await engineOf({ api: 'strict' }, f);
+		expect(f.slotLoads()).toBe(0);
+		await engineOf({}, f);
+		expect(f.slotLoads()).toBe(1);
+	});
+
 	it('loads a language once', async () => {
 		const f = fakeLanguage();
 		await createEngine(f.language as never, OBJECT as never);
@@ -167,9 +183,10 @@ describe('createEngine', () => {
 		expect(String(b.render(b.build.leaf('n')))).toBe('Bn');
 	});
 
-	it('parses through the native engine and wraps the root with its tree', async () => {
+	it('parses through the native engine and shows the root as a node of the engine', async () => {
 		const e = await engineOf();
-		expect(e.parse('src')).toEqual({ $type: 1, text: 'src', wrappedWith: { source: 'src' } });
+		const { shownIn, ...root } = e.parse('src');
+		expect([shownIn === e, root]).toEqual([true, { $type: 1, text: 'src' }]);
 	});
 
 	it('disposes its native engine', async () => {

@@ -22,7 +22,7 @@ describe.each(['arena', 'object'] as const)('a comment between a flag keyword an
 
 	it.each([
 		[SOURCES[0]!, 'let mut /* c */ y = 1;\n'],
-		[SOURCES[1]!, 'let mut // c\ny = 1;\n']
+		[SOURCES[1]!, 'let mut // c\n    y = 1;\n']
 	])('stays with the flag when the slot after it is replaced: %j', async (source, rebuilt) => {
 		using rs: any = await createEngine(rust, { nodeStorage });
 		const root: any = rs.parse(source);

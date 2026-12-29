@@ -1,5 +1,4 @@
-import { Source } from './source.ts';
-import { SOURCE } from './source-stamp.ts';
+import { dataOf } from './handle.ts';
 import { TREE } from './tree-token.ts';
 
 const vacant = (): undefined => undefined;
@@ -15,16 +14,13 @@ export function keepExemplar<T extends object>(exemplars: object[], node: T): T 
 	return node;
 }
 
-export function keepLayout<T extends object>(layouts: object[], node: T): T {
-	if (unkeptKind(layouts, node) !== undefined) keepLayouts(layouts, node);
+export function keepLayout<T extends object>(layouts: object[], node: T, kept?: (shell: object) => void): T {
+	const data = dataOf(node);
+	if (unkeptKind(layouts, data) !== undefined) keepLayouts(layouts, data, kept);
 	return node;
 }
 
-function isBuiltLiteral(value: object): boolean {
-	return (value as { readonly [SOURCE]?: unknown })[SOURCE] === Source.Factory && !Object.hasOwn(value, TREE);
-}
-
-function keepLayouts(layouts: object[], root: object): void {
+function keepLayouts(layouts: object[], root: object, kept: ((shell: object) => void) | undefined): void {
 	const open: unknown[] = [root];
 	while (open.length > 0) {
 		const value = open.pop();
@@ -32,10 +28,12 @@ function keepLayouts(layouts: object[], root: object): void {
 			for (const item of value) open.push(item);
 			continue;
 		}
-		if (typeof value !== 'object' || value === null || !isBuiltLiteral(value)) continue;
+		if (typeof value !== 'object' || value === null || Object.hasOwn(value, TREE)) continue;
 		const kind = unkeptKind(layouts, value);
 		if (kind === undefined) continue;
-		layouts[kind] = layoutShell(value);
+		const shell = layoutShell(value);
+		layouts[kind] = shell;
+		kept?.(shell);
 		for (const held of Object.values(value)) open.push(held);
 	}
 }

@@ -4,7 +4,7 @@ import { compileGrammar } from '../compile.ts';
 import { AssembledLexedPattern, storageNodeOf } from '../model/node-map.ts';
 
 const RENDER_ONLY: Readonly<Record<string, readonly string[]>> = {
-	csharp: [],
+	csharp: ['interpolation_close_brace', 'interpolation_end_quote', 'interpolation_open_brace', 'interpolation_raw_start', 'interpolation_start_quote', 'interpolation_verbatim_start', 'raw_string_end', 'raw_string_start'],
 	go: [],
 	java: [],
 	python: ['string_end', 'string_start'],

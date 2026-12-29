@@ -803,6 +803,7 @@ export default grammar(enrich(base), wire({
 			1: variant('block')
 		},
 		literal_type: { 0: variant('negative_number') },
+		_call_signature: { 'return_type:/0/(type_annotation)': arm.default },
 		_number: { '0/0': { type: 'STRING', value: '-' } },
 		number: {
 			'0/0/0': field('radix_prefix'),
@@ -1624,7 +1625,7 @@ export default grammar(enrich(base), wire({
 		})
 	},
 	renderAs: ($) => ({
-		html_comment: /<!--[\s\S]*?-->/,
+		html_comment: /(<!--|-->)[^\n\u2028\u2029]*/,
 		jsx_text: /[^{}<>]+/,
 		_template_chars: token.immediate(/(?:[^`\\$]|\$+[^`\\${])+\$*|\$+/),
 		_automatic_semicolon: string('\n'),

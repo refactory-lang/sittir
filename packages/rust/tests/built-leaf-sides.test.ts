@@ -17,28 +17,37 @@ function named(rs: Engine, name: string) {
 
 function rejectedWrite(rs: Engine): string[] {
 	const fn = named(rs, 'x');
-	const x = fn.name();
-	x.$trivia.leading(comment(rs, 'ok'));
-	expect(() => x.$trivia.leading(comment(foreign, 'foreign'))).toThrow();
-	return [rs.render(x).toString(), rs.render(fn).toString()];
+	const lead = (by: Engine, text: string) =>
+		fn.name().$update((draft) => {
+			draft.$trivia.with({ leading: [comment(by, text)] });
+		});
+	lead(rs, 'ok');
+	expect(() => lead(foreign, 'foreign')).toThrow();
+	return [rs.render(fn.name()).toString(), rs.render(fn).toString()];
 }
 
 function parsedLeafRender(rs: Engine): string {
 	const parsed = rs.parse('fn f() { a; }\n');
-	const fn = parsed.statements()[0];
-	if (fn === undefined || !rs.is.functionItem(fn)) throw new Error('expected a function');
-	const statement = fn.body().statements()[0];
-	if (statement === undefined || !rs.is.expressionStatement(statement)) throw new Error('expected an expression statement');
-	const a = statement.content() as unknown as { $trivia: { leading(...items: unknown[]): unknown } };
-	a.$trivia.leading(comment(rs, 'row'));
-	return rs.render(rs.build.expressionStatement(a as never)).toString();
+	const leaf = () => {
+		const fn = parsed.statements()[0];
+		if (fn === undefined || !rs.is.functionItem(fn)) throw new Error('expected a function');
+		const statement = fn.body().statements()[0];
+		if (statement === undefined || !rs.is.expressionStatement(statement)) throw new Error('expected an expression statement');
+		return statement.content() as unknown as ReturnType<ReturnType<typeof named>['name']>;
+	};
+	leaf().$update((draft) => {
+		draft.$trivia.with({ leading: [comment(rs, 'row')] });
+	});
+	return rs.render(rs.build.expressionStatement(leaf() as never)).toString();
 }
 
 function writtenAfterWith(rs: Engine): string {
 	const fn = rs.parse('fn f() {}\n').statements()[0];
 	if (fn === undefined || !rs.is.functionItem(fn)) throw new Error('expected a function');
 	const edited = fn.$with.name(rs.build.identifier('g'));
-	edited.name().$trivia.leading(comment(rs, 'after'));
+	edited.name().$update((draft) => {
+		draft.$trivia.with({ leading: [comment(rs, 'after')] });
+	});
 	return rs.render(edited).toString();
 }
 

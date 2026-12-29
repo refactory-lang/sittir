@@ -37,9 +37,9 @@ type Builders = any;
 
 const BUILT: Readonly<Record<string, (build: Builders) => readonly (readonly [made: unknown, written: string])[]>> = {
 	csharp: (build) => [
-		[build.memberAccessExpression({ expression: build.integerLiteral('1'), operator: '.', name: 'b' }), '1.b'],
+		[build.memberAccessExpression({ object: build.integerLiteral('1'), operator: '.', property: 'b' }), '1.b'],
 		[
-			build.returnStatement(build.memberAccessExpression({ expression: 'a1', operator: '.', name: 'b' })),
+			build.returnStatement(build.memberAccessExpression({ object: 'a1', operator: '.', property: 'b' })),
 			'return a1.b;'
 		]
 	],
@@ -152,6 +152,30 @@ describe.each(Object.keys(TOUCHING))('%s: a number right before a dot', async (g
 	});
 });
 
+const PUT: readonly (readonly [grammar: string, text: string, slot: string, number: (build: Builders) => unknown, written: string])[] = [
+	['go', 'a.b', 'object', (build) => build.intLiteral('1'), '1 .b'],
+	['java', 'a.b', 'object', (build) => build.decimalIntegerLiteral('1'), '1 .b'],
+	['python', 'a.b', 'object', (build) => build.integer('1'), '1 .b'],
+	['rust', 'a..b', 'start', (build) => build.floatLiteral('1.'), '1. ..b'],
+	['typescript', 'a.b', 'object', (build) => build.number('1'), '1 .b']
+];
+
+describe.each(PUT)('%s: a number put into %s by an edit', async (grammar, text, slot, number, written) => {
+	const { before, after } = FRAMES[grammar]!;
+	const language = await languageByName(grammar);
+
+	it.each(STORAGES)('keeps apart from the dot after it, in %s storage', async (nodeStorage) => {
+		using engine = await createEngine(language, { nodeStorage });
+		const root = engine.parse(before + text + after) as unknown as { $query(): { readonly $descendants: Iterable<unknown> } };
+		const node = [...root.$query().$descendants].filter(isParsed).find((node) => String(node) === text && slot in node.$with)!;
+		expect(String(node.$with[slot]!(number(engine.build)))).toBe(written);
+		(node as unknown as { $update(edit: (draft: Record<string, unknown>) => void): void }).$update((draft) => {
+			draft[slot] = number(engine.build);
+		});
+		expect(String(root)).toBe(before + written + after);
+	});
+});
+
 describe('rust: a name right before a quote, in a token tree written with no space', async () => {
 	const language = await languageByName('rust');
 	const { Tight } = language.kinds as unknown as { readonly Tight: number };
@@ -161,18 +185,20 @@ describe('rust: a name right before a quote, in a token tree written with no spa
 			nodeStorage,
 			render: { delimTokenTreeParen: { tokens: { separator: Tight } } }
 		});
-		const written = (text: string): string => {
+		const { build } = engine as unknown as { readonly build: Builders };
+		const written = (text: string): readonly [built: string, edited: string] => {
 			const root = engine.parse(`fn f() { m!${text}; }`) as unknown as {
 				$query(): { readonly $descendants: Iterable<unknown> };
 			};
 			const tree = [...root.$query().$descendants].filter(isParsed).find((node) => String(node) === text)!;
-			return String(tree.$with.tokens!(...(tree.tokens as () => readonly unknown[])()));
+			const tokens = (tree.tokens as () => readonly unknown[])();
+			return [String(build.delimTokenTreeParen(...tokens)), String(tree.$with.tokens!(...tokens))];
 		};
 		expect(['(b "x")', "(b 'x')", '(c "x")', '(b . c)'].map(written)).toEqual([
-			'(b "x")',
-			"(b 'x')",
-			'(c "x")',
-			'(b.c)'
+			['(b "x")', '(b "x")'],
+			["(b 'x')", "(b 'x')"],
+			['(c "x")', '(c "x")'],
+			['(b.c)', '(b . c)']
 		]);
 	});
 });

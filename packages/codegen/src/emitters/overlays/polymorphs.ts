@@ -703,6 +703,7 @@ function renamedField(keys: readonly FlattenKey[]): string {
 }
 
 function flattenShape(
+	owner: string,
 	k: string,
 	keys: readonly FlattenKey[],
 	m: string,
@@ -710,7 +711,7 @@ function flattenShape(
 	directKey: string | undefined,
 	always: { readonly optional: boolean; readonly preferred: string | undefined } | undefined
 ): SeatShape {
-	if (always !== undefined) return alwaysFlattenShape(k, keys, m, directKey, always.optional, always.preferred);
+	if (always !== undefined) return alwaysFlattenShape(owner, k, keys, m, directKey, always.optional, always.preferred);
 	if (positional) {
 		const typeFor = (p: string, c: string): string => `${p} | ${c}[0]`;
 		return {
@@ -761,7 +762,7 @@ function flattenShape(
 	};
 }
 
-function alwaysFlattenShape(k: string, keys: readonly FlattenKey[], m: string, directKey: string | undefined, optional: boolean, preferred: string | undefined): SeatShape {
+function alwaysFlattenShape(owner: string, k: string, keys: readonly FlattenKey[], m: string, directKey: string | undefined, optional: boolean, preferred: string | undefined): SeatShape {
 	const groupOf = (config: string): string => (directKey === undefined ? config : `{ ${keys.find(({ field }) => field === directKey)?.key ?? directKey}${optional ? '?' : ''}: ${config} }`);
 	const childOptions = preferred === undefined ? '' : `, { ${preferred}: (options as { readonly ${preferred}?: unknown } | undefined)?.${preferred} }`;
 	const buildGroup = directKey === undefined ? `${CALL_C}(inner${childOptions})` : `${CALL_C}(inner[${asciiJson(directKey)}]${childOptions})`;
@@ -777,6 +778,7 @@ function alwaysFlattenShape(k: string, keys: readonly FlattenKey[], m: string, d
 				? [`			rest[key] = value;`]
 				: [`			if (${isOneOf('key', keys.map(({ key }) => asciiJson(key)))}) inner[${renamedField(keys)}] = value;`, `			else rest[key] = value;`]),
 			`		}`,
+			`		if (rest[${asciiJson(k)}] !== undefined && currentHandle()?.admit !== undefined) throw new TypeError(${asciiJson(`${owner}: undeclared config key '${k}'`)});`,
 			`		return ${CALL_PO(`{ ...rest, ${k}: ${buildGroup} }`)};`,
 			`	};`
 		],
@@ -896,6 +898,7 @@ function seatEmission(
 			? tupleShape(seat.slot.propertyName, m, !isRequired(seat.slot))
 			: kind === 'flatten'
 			? flattenShape(
+					parent.kind,
 					seat.slot.propertyName,
 					flattenedKeysOf(seat),
 					m,

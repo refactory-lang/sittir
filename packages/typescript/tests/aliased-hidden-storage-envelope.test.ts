@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import typescript from '../src/index.ts';
 import { createEngine } from '@sittir/common';
+import { dataOf } from '@sittir/common/utils';
 
 const ts = await createEngine(typescript, { nodeStorage: 'object' });
 const tsStrict = await createEngine(typescript, { api: 'strict', nodeStorage: 'object' });
@@ -9,7 +10,7 @@ function shapeOf(node: unknown): unknown {
 	if (Array.isArray(node)) return node.map(shapeOf);
 	if (node === null || typeof node !== 'object') return node;
 	return Object.fromEntries(
-		Object.entries(node as Record<string, unknown>)
+		Object.entries(dataOf(node))
 			.filter(([key, value]) => typeof value !== 'function' && (key === '$type' || !key.startsWith('$')))
 			.map(([key, value]) => [key, shapeOf(value)])
 	);
@@ -46,7 +47,7 @@ describe('an assignment target over aliased hidden storage', () => {
 		});
 		expect(built.$render().toString()).toBe('a = 1');
 		const assignment = findParsed(ts.parse('a = 1;'), ts.kinds.AssignmentExpression) as { left(): unknown } | undefined;
-		expect(shapeOf(assignment?.left())).toEqual(shapeOf(built._left));
+		expect(shapeOf(assignment?.left())).toEqual(shapeOf(built.left()));
 	});
 
 	it('takes a bare string on the loose surface and builds the strict envelope', () => {
