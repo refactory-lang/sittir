@@ -245,6 +245,7 @@ pub struct SlotNode {
 pub enum SlotHit<'a> {
     Node(SlotNode),
     Text(&'a [u8]),
+    Hole,
 }
 
 /// Visits the nodes the slots of the record at `at` hold, in its shape's
@@ -301,20 +302,22 @@ pub fn slot_values_into<'a>(arena: &'a dyn ArenaRead, shape: super::ReadShape, a
 /// One value of a slot as the walk over it reads it (`HeldSlots::values`):
 /// a node the record's cell names, with that cell, its item there and, for
 /// a leaf, the address of its `TextRef`; a set flag's or a count's node,
-/// with the token its keyword is; or a text that is no node.
+/// with the token its keyword is; a text that is no node; or a hole of a
+/// list.
 #[derive(Clone, Copy)]
 enum Held<'a> {
     Cell { node: SlotNode, cell: CellShape, item: u32, text: Option<Address> },
     Keyword { node: SlotNode, token: KindId },
     Text(&'a [u8]),
+    Hole,
 }
 
 impl<'a> Held<'a> {
-    /// The node the value is; none for a text.
+    /// The node the value is; none for a text and a hole.
     fn node(self) -> Option<SlotNode> {
         match self {
             Held::Cell { node, .. } | Held::Keyword { node, .. } => Some(node),
-            Held::Text(_) => None,
+            Held::Text(_) | Held::Hole => None,
         }
     }
 
@@ -324,20 +327,21 @@ impl<'a> Held<'a> {
         match self {
             Held::Cell { node, .. } | Held::Keyword { node, .. } => SlotHit::Node(node),
             Held::Text(text) => SlotHit::Text(text),
+            Held::Hole => SlotHit::Hole,
         }
     }
 
     /// The child as its holder's listing names it (`Listed`): a record by
     /// the cell that names it, a leaf by its site, each with its place in
     /// `bytes`, a unit by its site, and a flag's or count's keyword as its
-    /// token shown as the slot's kind; none for a text.
+    /// token shown as the slot's kind; none for a text and a hole.
     fn listed(self, arena: &dyn ArenaRead, bytes: NamedBytes<'_>) -> Result<Option<Listed>, ArenaError> {
         Ok(Some(match self {
             Held::Cell { node: SlotNode { site: NodeSite::Record(at), .. }, cell, item, .. } => Listed::Record { at, cell: Some((cell, item)), span: bytes.place(arena, at, record_bytes(arena, at)?)? },
             Held::Cell { node: SlotNode { site: NodeSite::Leaf(site), kind, field, .. }, text: Some(text), .. } => Listed::Leaf { site, kind, span: bytes.place(arena, text, leaf_bytes(arena, text)?)?, field },
             Held::Cell { node: SlotNode { site, kind, field, named }, .. } => Listed::Unit { site, kind, alias: None, field, listed: named },
             Held::Keyword { node: SlotNode { site, kind, field, .. }, token } => Listed::Unit { site, kind: token, alias: (token != kind).then_some(kind), field, listed: false },
-            Held::Text(_) => return Ok(None),
+            Held::Text(_) | Held::Hole => return Ok(None),
         }))
     }
 }
@@ -392,16 +396,16 @@ impl<'a> HeldSlots<'a> {
         Ok(true)
     }
 
-    /// Visits each value `slot` holds: each node, and where `texts` asks for
-    /// them each text a text cell or a set text flag holds, whose `TextRef`
-    /// is read only then.
-    fn values<V: FnMut(Held<'a>) -> Result<bool, ArenaError> + ?Sized>(&self, slot: BodySlot, texts: bool, visit: &mut V) -> Result<bool, ArenaError> {
+    /// Visits each value `slot` holds: each node, and where `all` asks for
+    /// them each hole of a list and each text a text cell or a set text flag
+    /// holds, whose `TextRef` is read only then.
+    fn values<V: FnMut(Held<'a>) -> Result<bool, ArenaError> + ?Sized>(&self, slot: BodySlot, all: bool, visit: &mut V) -> Result<bool, ArenaError> {
         let (arena, at) = (self.arena, self.at);
         let word = |word: u32, what: &'static str| self.words.get(word as usize).copied().ok_or(malformed(what, at));
         let token = |tokens: &[KindId]| tokens.first().copied().ok_or(malformed("flag keyword", at));
         match slot {
             BodySlot::TextFlag { word: flag, bit, spelling } => {
-                if texts && word(flag, "flag word")? >> bit & 1 == 1 {
+                if all && word(flag, "flag word")? >> bit & 1 == 1 {
                     return visit(Held::Text(spelling.as_bytes()));
                 }
             }
@@ -425,12 +429,16 @@ impl<'a> HeldSlots<'a> {
                 let cell = *self.record.cells.get(usize::from(cell)).ok_or(malformed("body slot cell", at))?;
                 let held = word(cell.word, "cell word")?;
                 if !cell.run {
-                    if let Some(hit) = self.held_by(cell, 0, Cell::decode(CellWord(held), arena)?, texts)? {
+                    if let Some(hit) = self.held_by(cell, 0, Cell::decode(CellWord(held), arena)?, all)? {
                         return visit(hit);
                     }
                 } else if held != 0 {
                     for (item, value) in ListCell::of_word(CellWord(held), arena)?.cells(arena)?.enumerate() {
-                        if let Some(hit) = self.held_by(cell, item, Cell::decode(value, arena)?, texts)? {
+                        let hit = match Cell::decode(value, arena)? {
+                            Cell::Absent => all.then_some(Held::Hole),
+                            value => self.held_by(cell, item, value, all)?,
+                        };
+                        if let Some(hit) = hit {
                             if !visit(hit)? {
                                 return Ok(false);
                             }
@@ -1017,6 +1025,10 @@ impl Walk<'_> {
             let (kind, unit) = match value {
                 Held::Text(text) => {
                     visit(SlotContent::Text(text));
+                    return Ok(true);
+                }
+                Held::Hole => {
+                    visit(SlotContent::Hole);
                     return Ok(true);
                 }
                 Held::Cell { node: SlotNode { site: NodeSite::Unit(_), kind, .. }, .. } => (kind, true),

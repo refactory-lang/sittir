@@ -82,7 +82,7 @@ function planSubjects<N>(reached: readonly unknown[], items: PlanItems<N>): Plan
 	return {
 		texts: (subject) => subjects(subject).flatMap((item) => textOf(item) ?? []),
 		types: (subject) => subjects(subject).flatMap(typeOf),
-		children: (subject) => subjects(subject).filter(isChild).map((child) => planSubjects([child], items)),
+		children: (subject) => subjects(subject).filter((item) => item === null || isChild(item)).map((child) => (child === null ? undefined : planSubjects([child], items))),
 		empty: (subject) => listsIn(subject).some((held) => held.length === 0),
 		count: (subject) => {
 			const lists = listsIn(subject);

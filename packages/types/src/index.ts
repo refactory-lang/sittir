@@ -1293,11 +1293,15 @@ export interface BareArray<T, Key extends PropertyKey> {
 type WidenBareArrays<T, Scalars, Strings, Depth extends number[], NsMap, Hops extends number[], Nodes> = Hops['length'] extends MaxBareHops
 	? never
 	: T extends BareArray<infer K extends { readonly $type: number }, infer Key>
-		? ArrayOrItem<WithRefusedWords<BareLoose<K, Key, Scalars, Strings, Depth, NsMap, [...Hops, 0]>, K, SlotKey<K, Key & string>>, Nodes>
+		? ArrayOrItem<BareLoose<K, Key, Scalars, Strings, Depth, NsMap, [...Hops, 0]>, Nodes, Strings, K, SlotKey<K, Key & string>>
 		: never;
 
-/** @internal — the arrays in `V`, and the nodes, tagged bags and kind ids in it whose kind is one of `Nodes` ({@link BareNodesAt}). */
-type ArrayOrItem<V, Nodes> = Extract<V, readonly unknown[]> | (unknown extends Nodes ? never : WithNodesOf<Extract<V, { readonly $type: unknown }>, Nodes, {}, {}> | KindIdsOf<V, Nodes>);
+/** @internal — the arrays in `V`, and the nodes, tagged bags and kind ids in it whose kind is one of `Nodes` ({@link BareNodesAt}).
+ *  Any text at all is one too, where one of `Nodes` is read from a text of its own choosing. */
+type ArrayOrItem<V, Nodes, Strings, Holder, Key> = WithRefusedWords<Extract<V, readonly unknown[]>, Holder, Key> | (unknown extends Nodes ? never : WithNodesOf<Extract<V, { readonly $type: unknown }> | AnyTextOf<V>, Nodes, {}, Strings> | KindIdsOf<V, Nodes>);
+
+/** @internal — the members of `V` that take any text at all. */
+type AnyTextOf<V> = V extends string ? (string extends V ? V : never) : never;
 
 /** @internal — the kind ids in `V` that are among `Nodes`. A plain number is none. */
 type KindIdsOf<V, Nodes> = V extends number ? (number extends V ? never : V extends Nodes ? V : never) : never;
