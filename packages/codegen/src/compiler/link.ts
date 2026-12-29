@@ -389,7 +389,14 @@ function withoutReferences(raw: RawGrammar, zeroWidth: ReadonlySet<string>, sent
 			return kept === undefined ? undefined : ({ ...rule, content: kept } as Rule<'evaluate'>);
 		}
 		if (members === undefined) return rule;
-		const kept = members.flatMap((member) => pruned(member) ?? []);
+		const held = rule.type === CHOICE ? members.flatMap((member) => (member.type === SYMBOL ? [member.name] : [])) : [];
+		const kept = members.flatMap((member) => {
+			const as = pruned(member);
+			if (as === undefined) return [];
+			const alone = as.type === SEQ && as.members.length === 1 ? as.members[0]! : as;
+			const readBySupertype = as !== member && alone.type === SYMBOL && held.some((supertype) => supertypeHolds(alone.name, { raw, supertype, seen: new Set() }));
+			return readBySupertype ? [] : [as];
+		});
 		if (kept.length === members.length && kept.every((member, i) => member === members[i])) return rule;
 		if (kept.length === 0) return undefined;
 		const pruning = { ...rule, members: kept } as Rule<'evaluate'>;
@@ -404,6 +411,20 @@ function withoutReferences(raw: RawGrammar, zeroWidth: ReadonlySet<string>, sent
 		})
 	);
 	return { ...raw, rules: rules as RawGrammar['rules'] };
+}
+
+interface SupertypeCtx {
+	readonly raw: RawGrammar;
+	readonly supertype: string;
+	readonly seen: Set<string>;
+}
+
+function supertypeHolds(name: string, ctx: SupertypeCtx): boolean {
+	const { raw, supertype, seen } = ctx;
+	if (seen.has(supertype) || !raw.supertypes.includes(supertype)) return false;
+	seen.add(supertype);
+	const rule = raw.rules[supertype] as { readonly members?: readonly Rule<'evaluate'>[] } | undefined;
+	return (rule?.members ?? []).some((member) => member.type === SYMBOL && (member.name === name || supertypeHolds(name, { ...ctx, supertype: member.name })));
 }
 
 function createSyntheticExternalRules(

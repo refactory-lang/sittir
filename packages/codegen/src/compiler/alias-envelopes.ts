@@ -517,6 +517,17 @@ function linkCopyFolds({ nodes, rules, derive }: FoldInput): void {
 		if (copy.standsBesideSource !== true) display.foldedKinds = [...(display.foldedKinds ?? [display]), copy];
 	}
 	for (const [ref, fold] of refsOfCopies) pointRefAt(ref, surfaceNodeOf(fold.source));
+	const besideRefs = new Set<NodeOrTerminal>([...refsOfCopies].flatMap(([ref, { copy }]) => (copy.standsBesideSource === true ? [ref] : [])));
+	if (besideRefs.size > 0) for (const node of nodes.values()) withoutValues(node, besideRefs);
+}
+
+function withoutValues(node: AssembledNode, gone: ReadonlySet<NodeOrTerminal>): void {
+	if (node.modelType === 'alias' || !node.slots.some((slot) => slot.values.some((value) => gone.has(value)))) return;
+	const kept = (slot: AssembledNonterminal): AssembledNonterminal =>
+		slot.values.some((value) => gone.has(value))
+			? Object.assign(Object.create(Object.getPrototypeOf(slot)) as AssembledNonterminal, slot, { values: slot.values.filter((value) => !gone.has(value)) })
+			: slot;
+	(node as unknown as { _slots: readonly AssembledNonterminal[] })._slots = Object.freeze(node.slots.map(kept));
 }
 
 function linkExternalFolds(nodes: ReadonlyMap<string, AssembledNode>, idFolds: ReadonlyMap<number, readonly number[]>): void {

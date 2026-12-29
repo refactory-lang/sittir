@@ -296,15 +296,12 @@ describe('a copy shown as its source', () => {
 		expect(heldBy(nodeMap, 'holder', 'pair')).toEqual([['pair', '_pair_holder']]);
 	});
 
-	it('stands beside its source where every place that holds it holds its source too: it folds whole, its source keeps no kind under it, and the bindings model carries the fact', async () => {
+	it('stands beside its source where every place that holds it holds its source too: it folds whole, its source keeps no kind under it, the slot holds the source once, and the bindings model carries the fact', async () => {
 		const { nodeMap, generatedIdTables } = await assembledRowsWith("seq('h', field('pair', choice($.pair, replace(copy($.pair), 'left:', $.word))))");
 		const pair = nodeMap.nodes.get('pair')!;
 		const copy = nodeMap.nodes.get('_pair_holder')!;
 		expect([copy.standsBesideSource, copy.foldsWhole, copy.foldedInto, copy.userFacing, pair.foldedKinds]).toEqual([true, true, pair, false, undefined]);
-		expect(heldBy(nodeMap, 'holder', 'pair')).toEqual([
-			['pair', undefined],
-			['pair', undefined]
-		]);
+		expect(heldBy(nodeMap, 'holder', 'pair')).toEqual([['pair', undefined]]);
 		const model = slotModelOf(buildNodeModel(nodeMap, generatedIdTables), { rules: {}, supertypes: [] });
 		expect([model.get('pair')!.standsBesideSource, model.get('_pair_holder')!.standsBesideSource]).toEqual([undefined, true]);
 	});

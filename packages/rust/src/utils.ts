@@ -3365,12 +3365,7 @@ export const structure: StructureTable = Object.freeze({
 		single: [['_shebang', 'SourceFile.shebang']],
 		nodeOnly: [
 			['_shebang', 'SourceFile.shebang', 'a built Shebang', [127]],
-			[
-				'_statements',
-				'SourceFile.statements',
-				'a built Statement / ExpressionStatement / MacroInvocation',
-				[180, 182, 259]
-			]
+			['_statements', 'SourceFile.statements', 'a built Statement', [180]]
 		],
 		config: ['shebang', 'statements'],
 		lists: [['statements', false, 'key']]
@@ -5163,7 +5158,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'block',
 		single: [['_trailing_expression', 'Block.trailingExpression']],
 		nodeOnly: [
-			['_statements', 'Block.statements', 'a built Statement / ExpressionStatement / MacroInvocation', [180, 182, 259]],
+			['_statements', 'Block.statements', 'a built Statement', [180]],
 			['_trailing_expression', 'Block.trailingExpression', 'a built Expression', [258]]
 		],
 		folds: [['_trailing_expression', 'block.trailingExpression', 263, ['scoped_identifier']]],

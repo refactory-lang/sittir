@@ -3035,18 +3035,13 @@ export enum LayoutKind {
 export interface SourceFile {
 	readonly $type: TSKindId.SourceFile;
 	readonly _shebang?: Shebang;
-	readonly _statements: readonly (Statement | ExpressionStatement | MacroInvocation)[];
+	readonly _statements: readonly Statement[];
 	readonly __slotNames__?: {
 		readonly _shebang: 'shebang';
 		readonly _statements: 'statements';
 	};
 	readonly __inputHints__?: {
-		readonly statements?: readonly (
-			| KindEnum<';', TSKindId.EmptyStatement>
-			| Statement
-			| ExpressionStatement
-			| MacroInvocation
-		)[];
+		readonly statements?: readonly (KindEnum<';', TSKindId.EmptyStatement> | Statement)[];
 	};
 	readonly __bareNodes__?: {
 		readonly statements: _N0;
@@ -3070,7 +3065,7 @@ export interface SourceFile {
 	};
 	readonly __draftSlots__?: DraftSlots<SourceFile>;
 	readonly shebang: () => Shebang | undefined;
-	readonly statements: () => readonly (Statement | ExpressionStatement | MacroInvocation)[];
+	readonly statements: () => readonly Statement[];
 }
 
 export interface ExpressionStatement {
@@ -9402,19 +9397,14 @@ export interface TryBlock {
 
 export interface Block {
 	readonly $type: TSKindId.Block;
-	readonly _statements: readonly (Statement | ExpressionStatement | MacroInvocation)[];
+	readonly _statements: readonly Statement[];
 	readonly _trailing_expression?: Expression;
 	readonly __slotNames__?: {
 		readonly _statements: 'statements';
 		readonly _trailing_expression: 'trailingExpression';
 	};
 	readonly __inputHints__?: {
-		readonly statements?: readonly (
-			| KindEnum<';', TSKindId.EmptyStatement>
-			| Statement
-			| ExpressionStatement
-			| MacroInvocation
-		)[];
+		readonly statements?: readonly (KindEnum<';', TSKindId.EmptyStatement> | Statement)[];
 		readonly trailing_expression?:
 			| KindEnum<
 					'true' | 'false' | 'self',
@@ -9448,7 +9438,7 @@ export interface Block {
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<Block>;
-	readonly statements: () => readonly (Statement | ExpressionStatement | MacroInvocation)[];
+	readonly statements: () => readonly Statement[];
 	readonly trailingExpression: () => Expression | undefined;
 }
 

@@ -291,7 +291,7 @@ export function kindsTakenBare(kind: string, nodeMap: NodeMap): ReadonlySet<stri
 }
 
 export function kindsTakenByDefault(kind: string, nodeMap: NodeMap): ReadonlySet<string> {
-	return holdsList(nodeMap.nodes.get(kind)!, nodeMap) ? NO_KINDS : new Set([...kindsTakenBare(kind, nodeMap), ...(kindsTakenAlone(nodeMap).get(kind) ?? []), ...placedInside(kind, nodeMap, new Set())]);
+	return holdsList(nodeMap.nodes.get(kind)!, nodeMap) ? NO_KINDS : new Set([...kindsTakenBare(kind, nodeMap), ...(kindsTakenAlone(nodeMap).get(kind) ?? [])]);
 }
 
 const takenAsItemByNodeMap = new WeakMap<NodeMap, Map<string, ReadonlySet<string>>>();

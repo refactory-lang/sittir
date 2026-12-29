@@ -212905,6 +212905,43 @@
     "wrappedText": "fn _f() { let _ = if a {}; }"
   },
   {
+    "expectedOutput": "u!{a}",
+    "grammar": "rust",
+    "input": {
+      "$type": 259,
+      "_arguments": {
+        "$type": 422,
+        "_tokens": [
+          {
+            "$type": 192,
+            "_content": {
+              "$text": "a",
+              "$type": 1
+            }
+          }
+        ]
+      },
+      "_callee": {
+        "$text": "u",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "macro_invocation",
+    "source": "\nfn f() {\n    {} || 1;\n    if a {} || 1;\n    u! { a } *c;\n    unsafe {} *c;\n    m! { a }.abs();\n    return || b;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(macro_invocation callee: (identifier) arguments: (delim_token_tree_brace tokens: (non_special_token (identifier))))",
+    "expectedSourceOut": "u!{a}",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "macro_invocation",
+    "sourceIn": "u! { a }",
+    "wrappedOffset": 0,
+    "wrappedText": "u!{a}"
+  },
+  {
     "expectedOutput": "m!{a}",
     "grammar": "rust",
     "input": {

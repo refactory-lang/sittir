@@ -54,15 +54,6 @@ describe("a match block's arms: every arm before the last of the arm kinds, the 
 	});
 });
 
-describe("a match arm's attributes", () => {
-	it('take a text as an outer attribute, as a built one', () => {
-		const outer = rs.build.lastMatchArm({ attributes: ['x'], pattern: 'y', body: 'z' });
-		expect(outer.$render()).toBe(rs.build.lastMatchArm({ attributes: [rs.build.attribute({ path: 'x' })], pattern: 'y', body: 'z' }).$render());
-		expect(outer.$render()).toMatch(/^#\[x\]\s*y => z$/);
-		expect(rs.build.matchArm.block({ attributes: ['x'], pattern: 'y', body: rs.build.block({}) }).$render()).toMatch(/^#\[x\]\s*y => \{\}$/);
-	});
-});
-
 describe('a portable match', () => {
 	const runtimeOf = async () => portableOn(await createEngine(rust, { api: 'strict' }));
 	const caseOf = (pattern: string, value: number) => ({

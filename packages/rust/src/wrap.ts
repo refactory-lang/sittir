@@ -75,7 +75,7 @@ function viewSourceFile$shebang(this: RecordHandle) {
 	return viewSlot<T.Shebang | undefined>(this, 2);
 }
 function viewSourceFile$statements(this: RecordHandle) {
-	return viewSlots<T.Statement | T.ExpressionStatement | T.MacroInvocation>(this, 3, true);
+	return viewSlots<T.Statement>(this, 3, true);
 }
 function viewSourceFile(data: RecordPosition, tree: TreeHandle): T.SourceFile.Parsed {
 	const node = {
@@ -5540,7 +5540,7 @@ function viewTryBlock(data: RecordPosition, tree: TreeHandle): T.TryBlock.Parsed
 }
 
 function viewBlock$statements(this: RecordHandle) {
-	return viewSlots<T.Statement | T.ExpressionStatement | T.MacroInvocation>(this, 2, true);
+	return viewSlots<T.Statement>(this, 2, true);
 }
 function viewBlock$trailingExpression(this: RecordHandle) {
 	return viewSlot<T.Expression | undefined>(this, 3);

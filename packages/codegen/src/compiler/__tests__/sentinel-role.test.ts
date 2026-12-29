@@ -78,4 +78,19 @@ describe('the zero-width externals: a sentinel the scanner never emits, and a lo
 		expect([ahead.includes('_mark'), ahead.includes('"OPTIONAL"')]).toEqual([false, true]);
 		expect([never.includes('_mark'), never.includes('"OPTIONAL"')]).toEqual([false, false]);
 	}, 60_000);
+
+	it('drops a choice arm that differs from a kind its supertype arm holds only by a lookahead, since the supertype arm reads it', async () => {
+		const raw = await evaluateTempGrammar(
+			{
+				extras: '/\\s/',
+				externals: '$._ahead',
+				supertypes: '$.either',
+				rules: "source: ($) => repeat($.either), either: ($) => choice($.group, $.other), group: ($) => seq('(', $.word, ')'), other: ($) => seq('o', $.word)"
+			},
+			"externals: ($, previous) => { role($._ahead, 'lookahead'); return previous; }, rules: { source: ($) => repeat(choice($.either, seq($.group, $._ahead), seq($.word, $._ahead))) }"
+		);
+		const linked = JSON.stringify(diagnosePredicted(raw).linked.rules['source']);
+
+		expect([linked.includes('"either"'), linked.includes('"group"'), linked.includes('"word"'), linked.includes('_ahead')]).toEqual([true, false, true, false]);
+	}, 60_000);
 });

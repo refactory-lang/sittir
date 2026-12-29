@@ -1,6 +1,6 @@
 {
     "backend": "native",
-    "commit": "a86d89b",
+    "commit": "931d9c5",
     "baselineCounterChange": {
         "reason": "rust refuses `async {}` and `gen {}` as a statement without `;`, as rustc does, so the upstream entries \"Async Block\" and \"Gen Block\" no longer parse; the local entries \"Async blocks as statements\" and \"Generator blocks as statements\" hold the same blocks with `;`",
         "grammars": {
@@ -1699,7 +1699,7 @@
                     "loop_expression": 3,
                     "macro_definition_brace": 9,
                     "macro_definition_bracket": 1,
-                    "macro_invocation": 31,
+                    "macro_invocation": 32,
                     "macro_pattern": 3,
                     "macro_rule": 11,
                     "macro_rules": 10,
@@ -1819,8 +1819,8 @@
                 "failingByKind": {},
                 "formatDeferredByKind": {},
                 "leftOutByKind": {},
-                "pass": 4372,
-                "total": 4372
+                "pass": 4373,
+                "total": 4373
             },
             "validators": {
                 "builtRenderParse": {
@@ -4306,7 +4306,7 @@
     },
     "totals": {
         "fail": 18,
-        "pass": 29245,
-        "total": 29263
+        "pass": 29246,
+        "total": 29264
     }
 }

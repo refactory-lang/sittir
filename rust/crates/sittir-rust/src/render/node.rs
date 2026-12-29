@@ -2293,6 +2293,202 @@ pub type NodeLayout = ::sittir_core::layout::NodeLayout<TriviaNode>;
 pub type VerbatimNode = ::sittir_core::VerbatimNode<TriviaNode>;
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(choice, stamp = kind::decided_kind, view = StatementNodeRecord)]
+pub enum StatementNode {
+    #[kind(kind::EXPRESSION_STATEMENT)]
+    ExpressionStatement(ExpressionStatementNode),
+    #[kind(kind::CONST_ITEM, kind::MACRO_INVOCATION, kind::MACRO_DEFINITION_PAREN, kind::MACRO_DEFINITION_BRACKET, kind::MACRO_DEFINITION_BRACE, kind::ATTRIBUTE_ITEM, kind::INNER_ATTRIBUTE_ITEM, kind::MOD_ITEM_EXTERNAL, kind::MOD_ITEM_INLINE, kind::FOREIGN_MOD_ITEM, kind::STRUCT_ITEM_NAMED, kind::STRUCT_ITEM_TUPLE, kind::STRUCT_ITEM_UNIT, kind::UNION_ITEM, kind::ENUM_ITEM, kind::TYPE_ITEM, kind::FUNCTION_ITEM, kind::FUNCTION_SIGNATURE_ITEM, kind::IMPL_ITEM, kind::TRAIT_ITEM, kind::ASSOCIATED_TYPE, kind::LET_DECLARATION, kind::USE_DECLARATION, kind::EXTERN_CRATE_DECLARATION, kind::STATIC_ITEM, kind::MACRO_DEFINITION, kind::MOD_ITEM, kind::STRUCT_ITEM)]
+    DeclarationStatement(DeclarationStatementNode),
+    ConstItem(Box<ConstItemNode>),
+    MacroInvocation(MacroInvocationNode),
+    MacroDefinition(MacroDefinitionNode),
+    #[kind(kind::EMPTY_STATEMENT)]
+    #[node(edged)]
+    EmptyStatement(::sittir_core::options::Edges),
+    AttributeItem(Box<AttributeItemNode>),
+    InnerAttributeItem(Box<InnerAttributeItemNode>),
+    ModItem(ModItemNode),
+    ForeignModItem(ForeignModItemNode),
+    StructItem(StructItemNode),
+    UnionItem(Box<UnionItemNode>),
+    EnumItem(Box<EnumItemNode>),
+    TypeItem(Box<TypeItemNode>),
+    FunctionItem(Box<FunctionItemNode>),
+    FunctionSignatureItem(Box<FunctionSignatureItemNode>),
+    ImplItem(Box<ImplItemNode>),
+    TraitItem(Box<TraitItemNode>),
+    AssociatedType(AssociatedTypeNode),
+    LetDeclaration(Box<LetDeclarationNode>),
+    UseDeclaration(Box<UseDeclarationNode>),
+    ExternCrateDeclaration(ExternCrateDeclarationNode),
+    StaticItem(Box<StaticItemNode>),
+}
+
+impl ::sittir_core::prepare::Prepare for StatementNode {
+    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+        match self {
+            StatementNode::ExpressionStatement(t) => t.prepare(ctx),
+            StatementNode::DeclarationStatement(t) => t.prepare(ctx),
+            StatementNode::ConstItem(t) => t.prepare(ctx),
+            StatementNode::MacroInvocation(t) => t.prepare(ctx),
+            StatementNode::MacroDefinition(t) => t.prepare(ctx),
+            StatementNode::EmptyStatement(_) => Ok(()),
+            StatementNode::AttributeItem(t) => t.prepare(ctx),
+            StatementNode::InnerAttributeItem(t) => t.prepare(ctx),
+            StatementNode::ModItem(t) => t.prepare(ctx),
+            StatementNode::ForeignModItem(t) => t.prepare(ctx),
+            StatementNode::StructItem(t) => t.prepare(ctx),
+            StatementNode::UnionItem(t) => t.prepare(ctx),
+            StatementNode::EnumItem(t) => t.prepare(ctx),
+            StatementNode::TypeItem(t) => t.prepare(ctx),
+            StatementNode::FunctionItem(t) => t.prepare(ctx),
+            StatementNode::FunctionSignatureItem(t) => t.prepare(ctx),
+            StatementNode::ImplItem(t) => t.prepare(ctx),
+            StatementNode::TraitItem(t) => t.prepare(ctx),
+            StatementNode::AssociatedType(t) => t.prepare(ctx),
+            StatementNode::LetDeclaration(t) => t.prepare(ctx),
+            StatementNode::UseDeclaration(t) => t.prepare(ctx),
+            StatementNode::ExternCrateDeclaration(t) => t.prepare(ctx),
+            StatementNode::StaticItem(t) => t.prepare(ctx),
+        }
+    }
+    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
+        match self {
+            StatementNode::ExpressionStatement(t) => t.gap_edges(),
+            StatementNode::DeclarationStatement(t) => t.gap_edges(),
+            StatementNode::ConstItem(t) => t.gap_edges(),
+            StatementNode::MacroInvocation(t) => t.gap_edges(),
+            StatementNode::MacroDefinition(t) => t.gap_edges(),
+            StatementNode::EmptyStatement(edges) => Some(edges),
+            StatementNode::AttributeItem(t) => t.gap_edges(),
+            StatementNode::InnerAttributeItem(t) => t.gap_edges(),
+            StatementNode::ModItem(t) => t.gap_edges(),
+            StatementNode::ForeignModItem(t) => t.gap_edges(),
+            StatementNode::StructItem(t) => t.gap_edges(),
+            StatementNode::UnionItem(t) => t.gap_edges(),
+            StatementNode::EnumItem(t) => t.gap_edges(),
+            StatementNode::TypeItem(t) => t.gap_edges(),
+            StatementNode::FunctionItem(t) => t.gap_edges(),
+            StatementNode::FunctionSignatureItem(t) => t.gap_edges(),
+            StatementNode::ImplItem(t) => t.gap_edges(),
+            StatementNode::TraitItem(t) => t.gap_edges(),
+            StatementNode::AssociatedType(t) => t.gap_edges(),
+            StatementNode::LetDeclaration(t) => t.gap_edges(),
+            StatementNode::UseDeclaration(t) => t.gap_edges(),
+            StatementNode::ExternCrateDeclaration(t) => t.gap_edges(),
+            StatementNode::StaticItem(t) => t.gap_edges(),
+        }
+    }
+    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
+        match self {
+            StatementNode::ExpressionStatement(t) => t.source_coordinate(),
+            StatementNode::DeclarationStatement(t) => t.source_coordinate(),
+            StatementNode::ConstItem(t) => t.source_coordinate(),
+            StatementNode::MacroInvocation(t) => t.source_coordinate(),
+            StatementNode::MacroDefinition(t) => t.source_coordinate(),
+            StatementNode::EmptyStatement(_) => None,
+            StatementNode::AttributeItem(t) => t.source_coordinate(),
+            StatementNode::InnerAttributeItem(t) => t.source_coordinate(),
+            StatementNode::ModItem(t) => t.source_coordinate(),
+            StatementNode::ForeignModItem(t) => t.source_coordinate(),
+            StatementNode::StructItem(t) => t.source_coordinate(),
+            StatementNode::UnionItem(t) => t.source_coordinate(),
+            StatementNode::EnumItem(t) => t.source_coordinate(),
+            StatementNode::TypeItem(t) => t.source_coordinate(),
+            StatementNode::FunctionItem(t) => t.source_coordinate(),
+            StatementNode::FunctionSignatureItem(t) => t.source_coordinate(),
+            StatementNode::ImplItem(t) => t.source_coordinate(),
+            StatementNode::TraitItem(t) => t.source_coordinate(),
+            StatementNode::AssociatedType(t) => t.source_coordinate(),
+            StatementNode::LetDeclaration(t) => t.source_coordinate(),
+            StatementNode::UseDeclaration(t) => t.source_coordinate(),
+            StatementNode::ExternCrateDeclaration(t) => t.source_coordinate(),
+            StatementNode::StaticItem(t) => t.source_coordinate(),
+        }
+    }
+    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
+        Some(::sittir_core::read::read_coordinate(cursor, ctx))
+    }
+    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
+        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
+    }
+}
+
+impl ::sittir_core::view::KindOf for StatementNode {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        match self {
+            Self::ExpressionStatement(inner) => inner.kind_in(kinds),
+            Self::DeclarationStatement(inner) => inner.kind_in(kinds),
+            Self::ConstItem(inner) => inner.kind_in(kinds),
+            Self::MacroInvocation(inner) => inner.kind_in(kinds),
+            Self::MacroDefinition(inner) => inner.kind_in(kinds),
+            Self::EmptyStatement(_) => [::sittir_core::types::KindId(181)].iter().any(|k| kinds.contains(k)),
+            Self::AttributeItem(inner) => inner.kind_in(kinds),
+            Self::InnerAttributeItem(inner) => inner.kind_in(kinds),
+            Self::ModItem(inner) => inner.kind_in(kinds),
+            Self::ForeignModItem(inner) => inner.kind_in(kinds),
+            Self::StructItem(inner) => inner.kind_in(kinds),
+            Self::UnionItem(inner) => inner.kind_in(kinds),
+            Self::EnumItem(inner) => inner.kind_in(kinds),
+            Self::TypeItem(inner) => inner.kind_in(kinds),
+            Self::FunctionItem(inner) => inner.kind_in(kinds),
+            Self::FunctionSignatureItem(inner) => inner.kind_in(kinds),
+            Self::ImplItem(inner) => inner.kind_in(kinds),
+            Self::TraitItem(inner) => inner.kind_in(kinds),
+            Self::AssociatedType(inner) => inner.kind_in(kinds),
+            Self::LetDeclaration(inner) => inner.kind_in(kinds),
+            Self::UseDeclaration(inner) => inner.kind_in(kinds),
+            Self::ExternCrateDeclaration(inner) => inner.kind_in(kinds),
+            Self::StaticItem(inner) => inner.kind_in(kinds),
+        }
+    }
+}
+
+impl ::sittir_core::render::Render for StatementNode {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        render_statement(self, w)
+    }
+}
+
+::sittir_core::records_codec! {
+impl ::sittir_core::view::KindOf for StatementNodeRecord<'_> {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        match self {
+            Self::ExpressionStatement(inner) => inner.kind_in(kinds),
+            Self::DeclarationStatement(inner) => inner.kind_in(kinds),
+            Self::ConstItem(inner) => inner.kind_in(kinds),
+            Self::MacroInvocation(inner) => inner.kind_in(kinds),
+            Self::MacroDefinition(inner) => inner.kind_in(kinds),
+            Self::EmptyStatement(_) => [::sittir_core::types::KindId(181)].iter().any(|k| kinds.contains(k)),
+            Self::AttributeItem(inner) => inner.kind_in(kinds),
+            Self::InnerAttributeItem(inner) => inner.kind_in(kinds),
+            Self::ModItem(inner) => inner.kind_in(kinds),
+            Self::ForeignModItem(inner) => inner.kind_in(kinds),
+            Self::StructItem(inner) => inner.kind_in(kinds),
+            Self::UnionItem(inner) => inner.kind_in(kinds),
+            Self::EnumItem(inner) => inner.kind_in(kinds),
+            Self::TypeItem(inner) => inner.kind_in(kinds),
+            Self::FunctionItem(inner) => inner.kind_in(kinds),
+            Self::FunctionSignatureItem(inner) => inner.kind_in(kinds),
+            Self::ImplItem(inner) => inner.kind_in(kinds),
+            Self::TraitItem(inner) => inner.kind_in(kinds),
+            Self::AssociatedType(inner) => inner.kind_in(kinds),
+            Self::LetDeclaration(inner) => inner.kind_in(kinds),
+            Self::UseDeclaration(inner) => inner.kind_in(kinds),
+            Self::ExternCrateDeclaration(inner) => inner.kind_in(kinds),
+            Self::StaticItem(inner) => inner.kind_in(kinds),
+        }
+    }
+}
+
+impl ::sittir_core::render::Render for StatementNodeRecord<'_> {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        render_statement_record(self, w)
+    }
+}
+}
+
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = DeclarationStatementNodeRecord)]
 pub enum DeclarationStatementNode {
     #[kind(kind::CONST_ITEM)]
@@ -5407,306 +5603,6 @@ impl ::sittir_core::view::KindOf for DeclarationStatementImplItemNodeRecord<'_> 
 impl ::sittir_core::render::Render for DeclarationStatementImplItemNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         render_declaration_statement_impl_item_record(self, w)
-    }
-}
-}
-
-#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(choice, stamp = kind::decided_kind, view = SourceFileStatementsNodeSlotRecord)]
-pub enum SourceFileStatementsNodeSlot {
-    #[kind(kind::EXPRESSION_STATEMENT)]
-    ExpressionStatement(ExpressionStatementNode),
-    #[kind(kind::CONST_ITEM)]
-    ConstItem(Box<ConstItemNode>),
-    #[kind(kind::_MACRO_STATEMENT, kind::MACRO_INVOCATION)]
-    MacroInvocation(MacroInvocationNode),
-    #[kind(kind::MACRO_DEFINITION_PAREN)]
-    MacroDefinitionParen(MacroDefinitionParenNode),
-    #[kind(kind::MACRO_DEFINITION_BRACKET)]
-    MacroDefinitionBracket(MacroDefinitionBracketNode),
-    #[kind(kind::MACRO_DEFINITION_BRACE)]
-    MacroDefinitionBrace(MacroDefinitionBraceNode),
-    #[kind(kind::ATTRIBUTE_ITEM)]
-    AttributeItem(Box<AttributeItemNode>),
-    #[kind(kind::INNER_ATTRIBUTE_ITEM)]
-    InnerAttributeItem(Box<InnerAttributeItemNode>),
-    #[kind(kind::MOD_ITEM_EXTERNAL)]
-    ModItemExternal(ModItemExternalNode),
-    #[kind(kind::MOD_ITEM_INLINE)]
-    ModItemInline(Box<ModItemInlineNode>),
-    #[kind(kind::FOREIGN_MOD_ITEM)]
-    ForeignModItem(ForeignModItemNode),
-    #[kind(kind::STRUCT_ITEM_NAMED)]
-    StructItemNamed(Box<StructItemNamedNode>),
-    #[kind(kind::STRUCT_ITEM_TUPLE)]
-    StructItemTuple(Box<StructItemTupleNode>),
-    #[kind(kind::STRUCT_ITEM_UNIT)]
-    StructItemUnit(Box<StructItemUnitNode>),
-    #[kind(kind::UNION_ITEM)]
-    UnionItem(Box<UnionItemNode>),
-    #[kind(kind::ENUM_ITEM)]
-    EnumItem(Box<EnumItemNode>),
-    #[kind(kind::TYPE_ITEM)]
-    TypeItem(Box<TypeItemNode>),
-    #[kind(kind::FUNCTION_ITEM)]
-    FunctionItem(Box<FunctionItemNode>),
-    #[kind(kind::FUNCTION_SIGNATURE_ITEM)]
-    FunctionSignatureItem(Box<FunctionSignatureItemNode>),
-    #[kind(kind::IMPL_ITEM)]
-    ImplItem(Box<ImplItemNode>),
-    #[kind(kind::TRAIT_ITEM)]
-    TraitItem(Box<TraitItemNode>),
-    #[kind(kind::ASSOCIATED_TYPE)]
-    AssociatedType(AssociatedTypeNode),
-    #[kind(kind::LET_DECLARATION)]
-    LetDeclaration(Box<LetDeclarationNode>),
-    #[kind(kind::USE_DECLARATION)]
-    UseDeclaration(Box<UseDeclarationNode>),
-    #[kind(kind::EXTERN_CRATE_DECLARATION)]
-    ExternCrateDeclaration(ExternCrateDeclarationNode),
-    #[kind(kind::STATIC_ITEM)]
-    StaticItem(Box<StaticItemNode>),
-    #[kind(kind::EMPTY_STATEMENT)]
-    #[node(edged)]
-    EmptyStatement(::sittir_core::options::Edges),
-}
-
-impl ::sittir_core::prepare::Prepare for SourceFileStatementsNodeSlot {
-    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        match self {
-            SourceFileStatementsNodeSlot::ExpressionStatement(t) => t.prepare(ctx),
-            SourceFileStatementsNodeSlot::ConstItem(t) => t.prepare(ctx),
-            SourceFileStatementsNodeSlot::MacroInvocation(t) => t.prepare(ctx),
-            SourceFileStatementsNodeSlot::MacroDefinitionParen(t) => t.prepare(ctx),
-            SourceFileStatementsNodeSlot::MacroDefinitionBracket(t) => t.prepare(ctx),
-            SourceFileStatementsNodeSlot::MacroDefinitionBrace(t) => t.prepare(ctx),
-            SourceFileStatementsNodeSlot::AttributeItem(t) => t.prepare(ctx),
-            SourceFileStatementsNodeSlot::InnerAttributeItem(t) => t.prepare(ctx),
-            SourceFileStatementsNodeSlot::ModItemExternal(t) => t.prepare(ctx),
-            SourceFileStatementsNodeSlot::ModItemInline(t) => t.prepare(ctx),
-            SourceFileStatementsNodeSlot::ForeignModItem(t) => t.prepare(ctx),
-            SourceFileStatementsNodeSlot::StructItemNamed(t) => t.prepare(ctx),
-            SourceFileStatementsNodeSlot::StructItemTuple(t) => t.prepare(ctx),
-            SourceFileStatementsNodeSlot::StructItemUnit(t) => t.prepare(ctx),
-            SourceFileStatementsNodeSlot::UnionItem(t) => t.prepare(ctx),
-            SourceFileStatementsNodeSlot::EnumItem(t) => t.prepare(ctx),
-            SourceFileStatementsNodeSlot::TypeItem(t) => t.prepare(ctx),
-            SourceFileStatementsNodeSlot::FunctionItem(t) => t.prepare(ctx),
-            SourceFileStatementsNodeSlot::FunctionSignatureItem(t) => t.prepare(ctx),
-            SourceFileStatementsNodeSlot::ImplItem(t) => t.prepare(ctx),
-            SourceFileStatementsNodeSlot::TraitItem(t) => t.prepare(ctx),
-            SourceFileStatementsNodeSlot::AssociatedType(t) => t.prepare(ctx),
-            SourceFileStatementsNodeSlot::LetDeclaration(t) => t.prepare(ctx),
-            SourceFileStatementsNodeSlot::UseDeclaration(t) => t.prepare(ctx),
-            SourceFileStatementsNodeSlot::ExternCrateDeclaration(t) => t.prepare(ctx),
-            SourceFileStatementsNodeSlot::StaticItem(t) => t.prepare(ctx),
-            SourceFileStatementsNodeSlot::EmptyStatement(_) => Ok(()),
-        }
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
-        match self {
-            SourceFileStatementsNodeSlot::ExpressionStatement(t) => t.gap_edges(),
-            SourceFileStatementsNodeSlot::ConstItem(t) => t.gap_edges(),
-            SourceFileStatementsNodeSlot::MacroInvocation(t) => t.gap_edges(),
-            SourceFileStatementsNodeSlot::MacroDefinitionParen(t) => t.gap_edges(),
-            SourceFileStatementsNodeSlot::MacroDefinitionBracket(t) => t.gap_edges(),
-            SourceFileStatementsNodeSlot::MacroDefinitionBrace(t) => t.gap_edges(),
-            SourceFileStatementsNodeSlot::AttributeItem(t) => t.gap_edges(),
-            SourceFileStatementsNodeSlot::InnerAttributeItem(t) => t.gap_edges(),
-            SourceFileStatementsNodeSlot::ModItemExternal(t) => t.gap_edges(),
-            SourceFileStatementsNodeSlot::ModItemInline(t) => t.gap_edges(),
-            SourceFileStatementsNodeSlot::ForeignModItem(t) => t.gap_edges(),
-            SourceFileStatementsNodeSlot::StructItemNamed(t) => t.gap_edges(),
-            SourceFileStatementsNodeSlot::StructItemTuple(t) => t.gap_edges(),
-            SourceFileStatementsNodeSlot::StructItemUnit(t) => t.gap_edges(),
-            SourceFileStatementsNodeSlot::UnionItem(t) => t.gap_edges(),
-            SourceFileStatementsNodeSlot::EnumItem(t) => t.gap_edges(),
-            SourceFileStatementsNodeSlot::TypeItem(t) => t.gap_edges(),
-            SourceFileStatementsNodeSlot::FunctionItem(t) => t.gap_edges(),
-            SourceFileStatementsNodeSlot::FunctionSignatureItem(t) => t.gap_edges(),
-            SourceFileStatementsNodeSlot::ImplItem(t) => t.gap_edges(),
-            SourceFileStatementsNodeSlot::TraitItem(t) => t.gap_edges(),
-            SourceFileStatementsNodeSlot::AssociatedType(t) => t.gap_edges(),
-            SourceFileStatementsNodeSlot::LetDeclaration(t) => t.gap_edges(),
-            SourceFileStatementsNodeSlot::UseDeclaration(t) => t.gap_edges(),
-            SourceFileStatementsNodeSlot::ExternCrateDeclaration(t) => t.gap_edges(),
-            SourceFileStatementsNodeSlot::StaticItem(t) => t.gap_edges(),
-            SourceFileStatementsNodeSlot::EmptyStatement(edges) => Some(edges),
-        }
-    }
-    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
-        match self {
-            SourceFileStatementsNodeSlot::ExpressionStatement(t) => t.source_coordinate(),
-            SourceFileStatementsNodeSlot::ConstItem(t) => t.source_coordinate(),
-            SourceFileStatementsNodeSlot::MacroInvocation(t) => t.source_coordinate(),
-            SourceFileStatementsNodeSlot::MacroDefinitionParen(t) => t.source_coordinate(),
-            SourceFileStatementsNodeSlot::MacroDefinitionBracket(t) => t.source_coordinate(),
-            SourceFileStatementsNodeSlot::MacroDefinitionBrace(t) => t.source_coordinate(),
-            SourceFileStatementsNodeSlot::AttributeItem(t) => t.source_coordinate(),
-            SourceFileStatementsNodeSlot::InnerAttributeItem(t) => t.source_coordinate(),
-            SourceFileStatementsNodeSlot::ModItemExternal(t) => t.source_coordinate(),
-            SourceFileStatementsNodeSlot::ModItemInline(t) => t.source_coordinate(),
-            SourceFileStatementsNodeSlot::ForeignModItem(t) => t.source_coordinate(),
-            SourceFileStatementsNodeSlot::StructItemNamed(t) => t.source_coordinate(),
-            SourceFileStatementsNodeSlot::StructItemTuple(t) => t.source_coordinate(),
-            SourceFileStatementsNodeSlot::StructItemUnit(t) => t.source_coordinate(),
-            SourceFileStatementsNodeSlot::UnionItem(t) => t.source_coordinate(),
-            SourceFileStatementsNodeSlot::EnumItem(t) => t.source_coordinate(),
-            SourceFileStatementsNodeSlot::TypeItem(t) => t.source_coordinate(),
-            SourceFileStatementsNodeSlot::FunctionItem(t) => t.source_coordinate(),
-            SourceFileStatementsNodeSlot::FunctionSignatureItem(t) => t.source_coordinate(),
-            SourceFileStatementsNodeSlot::ImplItem(t) => t.source_coordinate(),
-            SourceFileStatementsNodeSlot::TraitItem(t) => t.source_coordinate(),
-            SourceFileStatementsNodeSlot::AssociatedType(t) => t.source_coordinate(),
-            SourceFileStatementsNodeSlot::LetDeclaration(t) => t.source_coordinate(),
-            SourceFileStatementsNodeSlot::UseDeclaration(t) => t.source_coordinate(),
-            SourceFileStatementsNodeSlot::ExternCrateDeclaration(t) => t.source_coordinate(),
-            SourceFileStatementsNodeSlot::StaticItem(t) => t.source_coordinate(),
-            SourceFileStatementsNodeSlot::EmptyStatement(_) => None,
-        }
-    }
-    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
-        Some(::sittir_core::read::read_coordinate(cursor, ctx))
-    }
-    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
-        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
-    }
-}
-
-impl ::sittir_core::view::KindOf for SourceFileStatementsNodeSlot {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        match self {
-            Self::ExpressionStatement(inner) => inner.kind_in(kinds),
-            Self::ConstItem(inner) => inner.kind_in(kinds),
-            Self::MacroInvocation(inner) => inner.kind_in(kinds),
-            Self::MacroDefinitionParen(inner) => inner.kind_in(kinds),
-            Self::MacroDefinitionBracket(inner) => inner.kind_in(kinds),
-            Self::MacroDefinitionBrace(inner) => inner.kind_in(kinds),
-            Self::AttributeItem(inner) => inner.kind_in(kinds),
-            Self::InnerAttributeItem(inner) => inner.kind_in(kinds),
-            Self::ModItemExternal(inner) => inner.kind_in(kinds),
-            Self::ModItemInline(inner) => inner.kind_in(kinds),
-            Self::ForeignModItem(inner) => inner.kind_in(kinds),
-            Self::StructItemNamed(inner) => inner.kind_in(kinds),
-            Self::StructItemTuple(inner) => inner.kind_in(kinds),
-            Self::StructItemUnit(inner) => inner.kind_in(kinds),
-            Self::UnionItem(inner) => inner.kind_in(kinds),
-            Self::EnumItem(inner) => inner.kind_in(kinds),
-            Self::TypeItem(inner) => inner.kind_in(kinds),
-            Self::FunctionItem(inner) => inner.kind_in(kinds),
-            Self::FunctionSignatureItem(inner) => inner.kind_in(kinds),
-            Self::ImplItem(inner) => inner.kind_in(kinds),
-            Self::TraitItem(inner) => inner.kind_in(kinds),
-            Self::AssociatedType(inner) => inner.kind_in(kinds),
-            Self::LetDeclaration(inner) => inner.kind_in(kinds),
-            Self::UseDeclaration(inner) => inner.kind_in(kinds),
-            Self::ExternCrateDeclaration(inner) => inner.kind_in(kinds),
-            Self::StaticItem(inner) => inner.kind_in(kinds),
-            Self::EmptyStatement(_) => [::sittir_core::types::KindId(181)].iter().any(|k| kinds.contains(k)),
-        }
-    }
-}
-
-impl ::sittir_core::render::Render for SourceFileStatementsNodeSlot {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        match self {
-            SourceFileStatementsNodeSlot::ExpressionStatement(inner) => inner.render(w),
-            SourceFileStatementsNodeSlot::ConstItem(inner) => inner.as_ref().render(w),
-            SourceFileStatementsNodeSlot::MacroInvocation(inner) => inner.render(w),
-            SourceFileStatementsNodeSlot::MacroDefinitionParen(inner) => inner.render(w),
-            SourceFileStatementsNodeSlot::MacroDefinitionBracket(inner) => inner.render(w),
-            SourceFileStatementsNodeSlot::MacroDefinitionBrace(inner) => inner.render(w),
-            SourceFileStatementsNodeSlot::AttributeItem(inner) => inner.as_ref().render(w),
-            SourceFileStatementsNodeSlot::InnerAttributeItem(inner) => inner.as_ref().render(w),
-            SourceFileStatementsNodeSlot::ModItemExternal(inner) => inner.render(w),
-            SourceFileStatementsNodeSlot::ModItemInline(inner) => inner.as_ref().render(w),
-            SourceFileStatementsNodeSlot::ForeignModItem(inner) => inner.render(w),
-            SourceFileStatementsNodeSlot::StructItemNamed(inner) => inner.as_ref().render(w),
-            SourceFileStatementsNodeSlot::StructItemTuple(inner) => inner.as_ref().render(w),
-            SourceFileStatementsNodeSlot::StructItemUnit(inner) => inner.as_ref().render(w),
-            SourceFileStatementsNodeSlot::UnionItem(inner) => inner.as_ref().render(w),
-            SourceFileStatementsNodeSlot::EnumItem(inner) => inner.as_ref().render(w),
-            SourceFileStatementsNodeSlot::TypeItem(inner) => inner.as_ref().render(w),
-            SourceFileStatementsNodeSlot::FunctionItem(inner) => inner.as_ref().render(w),
-            SourceFileStatementsNodeSlot::FunctionSignatureItem(inner) => inner.as_ref().render(w),
-            SourceFileStatementsNodeSlot::ImplItem(inner) => inner.as_ref().render(w),
-            SourceFileStatementsNodeSlot::TraitItem(inner) => inner.as_ref().render(w),
-            SourceFileStatementsNodeSlot::AssociatedType(inner) => inner.render(w),
-            SourceFileStatementsNodeSlot::LetDeclaration(inner) => inner.as_ref().render(w),
-            SourceFileStatementsNodeSlot::UseDeclaration(inner) => inner.as_ref().render(w),
-            SourceFileStatementsNodeSlot::ExternCrateDeclaration(inner) => inner.render(w),
-            SourceFileStatementsNodeSlot::StaticItem(inner) => inner.as_ref().render(w),
-            SourceFileStatementsNodeSlot::EmptyStatement(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(181), edges, w, render_empty_statement),
-        }
-    }
-}
-
-::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for SourceFileStatementsNodeSlotRecord<'_> {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        match self {
-            Self::ExpressionStatement(inner) => inner.kind_in(kinds),
-            Self::ConstItem(inner) => inner.kind_in(kinds),
-            Self::MacroInvocation(inner) => inner.kind_in(kinds),
-            Self::MacroDefinitionParen(inner) => inner.kind_in(kinds),
-            Self::MacroDefinitionBracket(inner) => inner.kind_in(kinds),
-            Self::MacroDefinitionBrace(inner) => inner.kind_in(kinds),
-            Self::AttributeItem(inner) => inner.kind_in(kinds),
-            Self::InnerAttributeItem(inner) => inner.kind_in(kinds),
-            Self::ModItemExternal(inner) => inner.kind_in(kinds),
-            Self::ModItemInline(inner) => inner.kind_in(kinds),
-            Self::ForeignModItem(inner) => inner.kind_in(kinds),
-            Self::StructItemNamed(inner) => inner.kind_in(kinds),
-            Self::StructItemTuple(inner) => inner.kind_in(kinds),
-            Self::StructItemUnit(inner) => inner.kind_in(kinds),
-            Self::UnionItem(inner) => inner.kind_in(kinds),
-            Self::EnumItem(inner) => inner.kind_in(kinds),
-            Self::TypeItem(inner) => inner.kind_in(kinds),
-            Self::FunctionItem(inner) => inner.kind_in(kinds),
-            Self::FunctionSignatureItem(inner) => inner.kind_in(kinds),
-            Self::ImplItem(inner) => inner.kind_in(kinds),
-            Self::TraitItem(inner) => inner.kind_in(kinds),
-            Self::AssociatedType(inner) => inner.kind_in(kinds),
-            Self::LetDeclaration(inner) => inner.kind_in(kinds),
-            Self::UseDeclaration(inner) => inner.kind_in(kinds),
-            Self::ExternCrateDeclaration(inner) => inner.kind_in(kinds),
-            Self::StaticItem(inner) => inner.kind_in(kinds),
-            Self::EmptyStatement(_) => [::sittir_core::types::KindId(181)].iter().any(|k| kinds.contains(k)),
-        }
-    }
-}
-
-impl ::sittir_core::render::Render for SourceFileStatementsNodeSlotRecord<'_> {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        match self {
-            SourceFileStatementsNodeSlotRecord::ExpressionStatement(inner) => inner.render(w),
-            SourceFileStatementsNodeSlotRecord::ConstItem(inner) => inner.render(w),
-            SourceFileStatementsNodeSlotRecord::MacroInvocation(inner) => inner.render(w),
-            SourceFileStatementsNodeSlotRecord::MacroDefinitionParen(inner) => inner.render(w),
-            SourceFileStatementsNodeSlotRecord::MacroDefinitionBracket(inner) => inner.render(w),
-            SourceFileStatementsNodeSlotRecord::MacroDefinitionBrace(inner) => inner.render(w),
-            SourceFileStatementsNodeSlotRecord::AttributeItem(inner) => inner.render(w),
-            SourceFileStatementsNodeSlotRecord::InnerAttributeItem(inner) => inner.render(w),
-            SourceFileStatementsNodeSlotRecord::ModItemExternal(inner) => inner.render(w),
-            SourceFileStatementsNodeSlotRecord::ModItemInline(inner) => inner.render(w),
-            SourceFileStatementsNodeSlotRecord::ForeignModItem(inner) => inner.render(w),
-            SourceFileStatementsNodeSlotRecord::StructItemNamed(inner) => inner.render(w),
-            SourceFileStatementsNodeSlotRecord::StructItemTuple(inner) => inner.render(w),
-            SourceFileStatementsNodeSlotRecord::StructItemUnit(inner) => inner.render(w),
-            SourceFileStatementsNodeSlotRecord::UnionItem(inner) => inner.render(w),
-            SourceFileStatementsNodeSlotRecord::EnumItem(inner) => inner.render(w),
-            SourceFileStatementsNodeSlotRecord::TypeItem(inner) => inner.render(w),
-            SourceFileStatementsNodeSlotRecord::FunctionItem(inner) => inner.render(w),
-            SourceFileStatementsNodeSlotRecord::FunctionSignatureItem(inner) => inner.render(w),
-            SourceFileStatementsNodeSlotRecord::ImplItem(inner) => inner.render(w),
-            SourceFileStatementsNodeSlotRecord::TraitItem(inner) => inner.render(w),
-            SourceFileStatementsNodeSlotRecord::AssociatedType(inner) => inner.render(w),
-            SourceFileStatementsNodeSlotRecord::LetDeclaration(inner) => inner.render(w),
-            SourceFileStatementsNodeSlotRecord::UseDeclaration(inner) => inner.render(w),
-            SourceFileStatementsNodeSlotRecord::ExternCrateDeclaration(inner) => inner.render(w),
-            SourceFileStatementsNodeSlotRecord::StaticItem(inner) => inner.render(w),
-            SourceFileStatementsNodeSlotRecord::EmptyStatement(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(181), edges, w, render_empty_statement),
-        }
     }
 }
 }
@@ -15980,7 +15876,7 @@ pub struct SourceFileNode {
     pub shebang: Option<::sittir_core::SlotValue<ShebangNode>>,
     #[wire(key = "_statements")]
     #[slot(number = 1, field = field::STATEMENTS, word = 3, run, seated)]
-    pub statements: Vec<::sittir_core::SlotValue<SourceFileStatementsNodeSlot>>,
+    pub statements: Vec<::sittir_core::SlotValue<StatementNode>>,
     #[wire(key = "_statements_separator_space")]
     #[space(slot = 3, side = after, site = options::SITE_SOURCE_FILE_STATEMENTS_SEPARATOR_SPACE)]
     pub statements_separator_space: Option<KindId>,
@@ -24901,7 +24797,7 @@ pub struct BlockNode {
     height: u16,
     #[wire(key = "_statements")]
     #[slot(number = 0, field = field::STATEMENTS, word = 2, run, seated)]
-    pub statements: Vec<::sittir_core::SlotValue<SourceFileStatementsNodeSlot>>,
+    pub statements: Vec<::sittir_core::SlotValue<StatementNode>>,
     #[wire(key = "_trailing_expression")]
     #[slot(number = 1, field = field::TRAILING_EXPRESSION, word = 3)]
     pub trailing_expression: Option<::sittir_core::SlotValue<Box<ExpressionNode>>>,
@@ -43751,6 +43647,36 @@ impl ::sittir_core::prepare::SeatTarget for QualifiedIdentifierNode {
     }
 }
 
+impl ::sittir_core::prepare::SeatTarget for StatementNode {
+    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
+        match self {
+            Self::ExpressionStatement(t) => t.seat_target(table, ctx),
+            Self::DeclarationStatement(t) => t.seat_target(table, ctx),
+            Self::ConstItem(t) => t.seat_target(table, ctx),
+            Self::MacroInvocation(t) => t.seat_target(table, ctx),
+            Self::MacroDefinition(t) => t.seat_target(table, ctx),
+            Self::EmptyStatement(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(181)).map(|site| (edges, site)),
+            Self::AttributeItem(t) => t.seat_target(table, ctx),
+            Self::InnerAttributeItem(t) => t.seat_target(table, ctx),
+            Self::ModItem(t) => t.seat_target(table, ctx),
+            Self::ForeignModItem(t) => t.seat_target(table, ctx),
+            Self::StructItem(t) => t.seat_target(table, ctx),
+            Self::UnionItem(t) => t.seat_target(table, ctx),
+            Self::EnumItem(t) => t.seat_target(table, ctx),
+            Self::TypeItem(t) => t.seat_target(table, ctx),
+            Self::FunctionItem(t) => t.seat_target(table, ctx),
+            Self::FunctionSignatureItem(t) => t.seat_target(table, ctx),
+            Self::ImplItem(t) => t.seat_target(table, ctx),
+            Self::TraitItem(t) => t.seat_target(table, ctx),
+            Self::AssociatedType(t) => t.seat_target(table, ctx),
+            Self::LetDeclaration(t) => t.seat_target(table, ctx),
+            Self::UseDeclaration(t) => t.seat_target(table, ctx),
+            Self::ExternCrateDeclaration(t) => t.seat_target(table, ctx),
+            Self::StaticItem(t) => t.seat_target(table, ctx),
+        }
+    }
+}
+
 impl ::sittir_core::prepare::SeatTarget for DeclarationStatementNode {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
@@ -44144,40 +44070,6 @@ impl ::sittir_core::prepare::SeatTarget for DeclarationStatementImplItemNode {
             Self::ExternCrateDeclaration(t) => t.seat_target(table, ctx),
             Self::StaticItem(t) => t.seat_target(table, ctx),
             Self::MethodDeclaration { .. } => None,
-        }
-    }
-}
-
-impl ::sittir_core::prepare::SeatTarget for SourceFileStatementsNodeSlot {
-    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
-        match self {
-            Self::ExpressionStatement(t) => t.seat_target(table, ctx),
-            Self::ConstItem(t) => t.seat_target(table, ctx),
-            Self::MacroInvocation(t) => t.seat_target(table, ctx),
-            Self::MacroDefinitionParen(t) => t.seat_target(table, ctx),
-            Self::MacroDefinitionBracket(t) => t.seat_target(table, ctx),
-            Self::MacroDefinitionBrace(t) => t.seat_target(table, ctx),
-            Self::EmptyStatement(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(181)).map(|site| (edges, site)),
-            Self::AttributeItem(t) => t.seat_target(table, ctx),
-            Self::InnerAttributeItem(t) => t.seat_target(table, ctx),
-            Self::ModItemExternal(t) => t.seat_target(table, ctx),
-            Self::ModItemInline(t) => t.seat_target(table, ctx),
-            Self::ForeignModItem(t) => t.seat_target(table, ctx),
-            Self::StructItemNamed(t) => t.seat_target(table, ctx),
-            Self::StructItemTuple(t) => t.seat_target(table, ctx),
-            Self::StructItemUnit(t) => t.seat_target(table, ctx),
-            Self::UnionItem(t) => t.seat_target(table, ctx),
-            Self::EnumItem(t) => t.seat_target(table, ctx),
-            Self::TypeItem(t) => t.seat_target(table, ctx),
-            Self::FunctionItem(t) => t.seat_target(table, ctx),
-            Self::FunctionSignatureItem(t) => t.seat_target(table, ctx),
-            Self::ImplItem(t) => t.seat_target(table, ctx),
-            Self::TraitItem(t) => t.seat_target(table, ctx),
-            Self::AssociatedType(t) => t.seat_target(table, ctx),
-            Self::LetDeclaration(t) => t.seat_target(table, ctx),
-            Self::UseDeclaration(t) => t.seat_target(table, ctx),
-            Self::ExternCrateDeclaration(t) => t.seat_target(table, ctx),
-            Self::StaticItem(t) => t.seat_target(table, ctx),
         }
     }
 }
@@ -50501,6 +50393,64 @@ fn render_macro_rules_bang(w: &mut dyn ::sittir_core::render::RenderSink) -> ::s
     NodeLayout::render(None, Some(::sittir_core::types::KindId(158)), ::sittir_core::layout::TriviaRole::Token, w, |w| w.text("macro_rules!"))
 }
 
+fn render_statement(t: &StatementNode, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    match t {
+        StatementNode::ExpressionStatement(inner) => inner.render(w),
+        StatementNode::DeclarationStatement(inner) => inner.render(w),
+        StatementNode::ConstItem(inner) => inner.as_ref().render(w),
+        StatementNode::MacroInvocation(inner) => inner.render(w),
+        StatementNode::MacroDefinition(inner) => inner.render(w),
+        StatementNode::EmptyStatement(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(181), edges, w, render_empty_statement),
+        StatementNode::AttributeItem(inner) => inner.as_ref().render(w),
+        StatementNode::InnerAttributeItem(inner) => inner.as_ref().render(w),
+        StatementNode::ModItem(inner) => inner.render(w),
+        StatementNode::ForeignModItem(inner) => inner.render(w),
+        StatementNode::StructItem(inner) => inner.render(w),
+        StatementNode::UnionItem(inner) => inner.as_ref().render(w),
+        StatementNode::EnumItem(inner) => inner.as_ref().render(w),
+        StatementNode::TypeItem(inner) => inner.as_ref().render(w),
+        StatementNode::FunctionItem(inner) => inner.as_ref().render(w),
+        StatementNode::FunctionSignatureItem(inner) => inner.as_ref().render(w),
+        StatementNode::ImplItem(inner) => inner.as_ref().render(w),
+        StatementNode::TraitItem(inner) => inner.as_ref().render(w),
+        StatementNode::AssociatedType(inner) => inner.render(w),
+        StatementNode::LetDeclaration(inner) => inner.as_ref().render(w),
+        StatementNode::UseDeclaration(inner) => inner.as_ref().render(w),
+        StatementNode::ExternCrateDeclaration(inner) => inner.render(w),
+        StatementNode::StaticItem(inner) => inner.as_ref().render(w),
+    }
+}
+
+::sittir_core::records_codec! {
+fn render_statement_record(t: &StatementNodeRecord<'_>, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    match t {
+        StatementNodeRecord::ExpressionStatement(inner) => inner.render(w),
+        StatementNodeRecord::DeclarationStatement(inner) => inner.render(w),
+        StatementNodeRecord::ConstItem(inner) => inner.render(w),
+        StatementNodeRecord::MacroInvocation(inner) => inner.render(w),
+        StatementNodeRecord::MacroDefinition(inner) => inner.render(w),
+        StatementNodeRecord::EmptyStatement(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(181), edges, w, render_empty_statement),
+        StatementNodeRecord::AttributeItem(inner) => inner.render(w),
+        StatementNodeRecord::InnerAttributeItem(inner) => inner.render(w),
+        StatementNodeRecord::ModItem(inner) => inner.render(w),
+        StatementNodeRecord::ForeignModItem(inner) => inner.render(w),
+        StatementNodeRecord::StructItem(inner) => inner.render(w),
+        StatementNodeRecord::UnionItem(inner) => inner.render(w),
+        StatementNodeRecord::EnumItem(inner) => inner.render(w),
+        StatementNodeRecord::TypeItem(inner) => inner.render(w),
+        StatementNodeRecord::FunctionItem(inner) => inner.render(w),
+        StatementNodeRecord::FunctionSignatureItem(inner) => inner.render(w),
+        StatementNodeRecord::ImplItem(inner) => inner.render(w),
+        StatementNodeRecord::TraitItem(inner) => inner.render(w),
+        StatementNodeRecord::AssociatedType(inner) => inner.render(w),
+        StatementNodeRecord::LetDeclaration(inner) => inner.render(w),
+        StatementNodeRecord::UseDeclaration(inner) => inner.render(w),
+        StatementNodeRecord::ExternCrateDeclaration(inner) => inner.render(w),
+        StatementNodeRecord::StaticItem(inner) => inner.render(w),
+    }
+}
+}
+
 fn render_declaration_statement(t: &DeclarationStatementNode, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     match t {
         DeclarationStatementNode::ConstItem(inner) => inner.as_ref().render(w),
@@ -53272,6 +53222,7 @@ const _: () = assert!(::core::mem::size_of::<ConstItemNode>()> 256, "ConstItemNo
 const _: () = assert!(::core::mem::size_of::<ConstParameterNode>()> 256, "ConstParameterNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<ContinueExpressionNode>() <= 256, "ContinueExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<DeclarationListNode>() <= 256, "DeclarationListNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<DeclarationStatementNode>() <= 256, "DeclarationStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<DelimTokenTreeBraceNode>() <= 256, "DelimTokenTreeBraceNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<DelimTokenTreeBracketNode>() <= 256, "DelimTokenTreeBracketNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<DelimTokenTreeParenNode>() <= 256, "DelimTokenTreeParenNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -53480,7 +53431,7 @@ const _: () = assert!(::core::mem::size_of::<WherePredicatesNode>() <= 256, "Whe
 const _: () = assert!(::core::mem::size_of::<WhileExpressionNode>() <= 256, "WhileExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<YieldExpressionNode>() <= 256, "YieldExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
-::sittir_core::grammar_nodes!(TriviaNode; AnyNode, DeclarationStatementNode, MacroDefinitionNode, TokenTreePatternNode, TokenTreeNode, ModItemNode, StructItemNode, WherePredicateNode, TypeNode, FunctionTypeNode, PointerTypeNode, ExpressionNode, DelimTokenTreeNode, RangeExpressionNode, ReferenceExpressionNode, ArrayExpressionNode, ClosureExpressionNode, PatternNode, RangePatternNode, OrPatternNode, LiteralPatternNode, IntegerLiteralNode, CharLiteralNode, PatternNoTopAltNode, CharLiteralEscapedNode, BoundTypeNode, PatternWithoutRangeNode, DeclarationStatementTraitItemNode, DeclarationStatementImplItemNode, SourceFileStatementsNodeSlot, ExpressionStatementContentNodeSlot, TokenRepetitionPatternTokensNodeSlot, TokenRepetitionPatternKleeneNodeSlot, TokenRepetitionTokensNodeSlot, NonSpecialTokenContentNodeSlot, AttributePathNodeSlot, EnumVariantBodyNodeSlot, ExternCrateDeclarationModuleNodeSlot, ImplItemTraitNodeSlot, TraitBoundsBoundsNodeSlot, HigherRankedTraitBoundTypeNodeSlot, ConstParameterDefaultNodeSlot, UseDeclarationArgumentNodeSlot, ParametersElementsNodeSlot, VisibilityModifierContentNodeSlot, GenericFunctionFunctionNodeSlot, GenericTypeTypeNodeSlot, GenericTypeWithTurbofishTypeNodeSlot, MacroInvocationCalleeNodeSlot, UnaryExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, CompoundAssignmentExprOperatorNodeSlot, CallExpressionFunctionNodeSlot, StructExpressionTypeNodeSlot, FieldInitializerNameNodeSlot, IfExpressionConditionNodeSlot, LetChainLeftNodeSlot, LetChainRightNodeSlot, ElseClauseBodyNodeSlot, LastMatchArmAttributesNodeSlot, LastMatchArmTrailingCommaNodeSlot, TupleStructPatternTypeNodeSlot, NegativeLiteralValueNodeSlot, StringLiteralElementsNodeSlot, LineCommentContentNodeSlot, BlockCommentContentNodeSlot, UseBoundsElementsItemNodeSlot, FieldInitializerListElementsItemNodeSlot, StructPatternElementsItemNodeSlot, DynamicTypeElementsItemNodeSlot, ClosureParametersElementsItemNodeSlot, ArrayExpressionListElementsItemNodeSlot, AttributedParameterContentNodeSlot, ClosureExpressionExprBodyNodeSlot, ImplItemPositiveClauseTraitNodeSlot, VisibilityModifierPublicScopeContentNodeSlot, RangeExpressionBoundedOperatorNodeSlot, RangeExpressionUpperBoundedOperatorNodeSlot, MatchArmBlockBodyNodeSlot, DelimTokenTreeParenTokensNodeSlot, RangePatternUpperBoundedEndNodeSlot, RangePatternUpperBoundedOperatorNodeSlot, RangePatternBoundedOperatorNodeSlot, TypeArgumentContentNodeSlot, MatchBlockArmsArmsNodeSlot, ParenthesizedTraitBoundTypeNodeSlot, ParenthesizedPatternPatternNodeSlot, OrPatternListLeadingVertNodeSlot, AttributedTypeParameterContentNodeSlot, AttributedParameterReceiverContentNodeSlot, ParenTokenTreeMacroTokensNodeSlot, QualifiedIdentifierQualifierNodeSlot, QualifiedIdentifierNameNodeSlot, SourceFileNode, EmptyStatementNode, ExpressionStatementNode, MacroRuleNode, TokenBindingPatternNode, TokenRepetitionPatternNode, TokenRepetitionPatternTextNode, FragmentSpecifierEnum, TokenRepetitionNode, NonSpecialTokenNode, AttributeItemNode, InnerAttributeItemNode, AttributeNode, ForeignModItemNode, DeclarationListNode, UnionItemNode, EnumItemNode, EnumVariantListNode, EnumVariantNode, FieldDeclarationListNode, FieldDeclarationNode, OrderedFieldDeclarationListNode, ExternCrateDeclarationNode, ConstItemNode, StaticItemNode, TypeItemNode, FunctionItemNode, FunctionSignatureItemNode, WhereClauseNode, ImplItemNode, TraitItemNode, AssociatedTypeNode, TraitBoundsNode, HigherRankedTraitBoundNode, RemovedTraitBoundNode, TypeParametersNode, ConstParameterNode, TypeParameterNode, LifetimeParameterNode, LetDeclarationNode, UseDeclarationNode, ScopedUseListNode, UseListNode, UseAsClauseNode, UseWildcardNode, ParametersNode, SelfParameterNode, VariadicParameterNode, ParameterNode, ExternModifierNode, VisibilityModifierNode, BracketedTypeNode, LifetimeNode, ArrayTypeNode, TupleTypeNode, UnitTypeNode, GenericFunctionNode, GenericTypeNode, GenericTypeWithTurbofishNode, BoundedTypeNode, UseBoundsNode, TypeArgumentsNode, TypeBindingNode, ReferenceTypeNode, NeverTypeNode, AbstractTypeNode, DynamicTypeNode, MutableSpecifierNode, MacroInvocationNode, UnaryExpressionNode, TryExpressionNode, BinaryExpressionNode, AssignmentExpressionNode, CompoundAssignmentExprNode, TypeCastExpressionNode, ReturnExpressionNode, YieldExpressionNode, CallExpressionNode, ArgumentsNode, ParenthesizedExpressionNode, TupleExpressionNode, UnitExpressionNode, StructExpressionNode, FieldInitializerListNode, ShorthandFieldInitializerNode, FieldInitializerNode, BaseFieldInitializerNode, IfExpressionNode, LetConditionNode, LetChainNode, ElseClauseNode, MatchExpressionNode, MatchBlockNode, LastMatchArmNode, MatchPatternNode, WhileExpressionNode, LoopExpressionNode, ForExpressionNode, ConstBlockNode, ClosureParametersNode, LabelNode, BreakExpressionNode, ContinueExpressionNode, IndexExpressionNode, AwaitExpressionNode, FieldExpressionNode, UnsafeBlockNode, AsyncBlockNode, GenBlockNode, TryBlockNode, BlockNode, GenericPatternNode, TuplePatternNode, SlicePatternNode, TupleStructPatternNode, StructPatternNode, RemainingFieldPatternNode, MutPatternNode, RefPatternNode, CapturedPatternNode, ReferencePatternNode, NegativeLiteralNode, StringLiteralNode, StringOpenNode, RawStringLiteralNode, BooleanLiteralEnum, LineCommentNode, InnerLineDocCommentMarkerNode, OuterLineDocCommentMarkerNode, BlockCommentNode, IdentifierNode, ShebangNode, Self_Node, SuperNode, CrateNode, MetavariableNode, PrimitiveTypeEnum, MacroRulesNode, EnumVariantListElementsNode, FieldDeclarationListElementsNode, OrderedFieldDeclarationListElementsNode, WherePredicatesNode, TypeParametersElementsNode, UseClausesNode, ParametersElementsNode, UseBoundsElementsNode, TypeArgumentsElementsNode, ArgumentsElementsNode, FieldInitializerListElementsNode, PatternsNode, StructPatternElementsNode, UseWildcardGroupNode, OrPatternElementsNode, DynamicTypeElementsNode, AbstractTypeElementsNode, BoundedTypeElementsNode, ParenthesizedTypeNode, TupleTypeElementsNode, SliceTypeNode, TokenTreePunctuationEnum, TokenKeywordsEnum, ClosureParametersElementsNode, LabeledBlockNode, AttributedElementNode, ArrayExpressionListElementsNode, TupleExpressionElementsNode, AttributedParameterNode, ImplItemUnsafeMarkerNode, IntegerLiteralDecimalNode, IntegerLiteralHexNode, IntegerLiteralBinaryNode, IntegerLiteralOctalNode, CharLiteralPlainNode, CharLiteralEmptyNode, CharLiteralEscapedSimpleNode, CharLiteralEscapedUnicodeFixedNode, CharLiteralEscapedUnicodeBracedNode, CharLiteralEscapedHexNode, EscapeSequenceSimpleNode, EscapeSequenceUnicodeFixedNode, EscapeSequenceUnicodeBracedNode, EscapeSequenceHexNode, AttributeInputNode, ClosureExpressionBlockNode, ClosureExpressionExprNode, ReferenceExpressionRawNode, ReferenceExpressionRawMutableNode, ReferenceExpressionMutableNode, ReferenceExpressionBareNode, ImplItemPositiveClauseNode, ImplItemNegativeClauseNode, VisibilityModifierPublicScopePathNode, VisibilityModifierPublicScopeNode, VisibilityModifierPublicNode, FunctionTypeTraitNode, FunctionTypePointerNode, WherePredicateLifetimeNode, WherePredicateTypeBoundNode, ModItemExternalNode, ModItemInlineNode, PointerTypeImmutableNode, PointerTypeMutableNode, _RangeExpressionUnboundedNode, RangeExpressionBoundedNode, RangeExpressionLowerBoundedNode, RangeExpressionUpperBoundedNode, RangeExpressionUnboundedNode, ExpressionStatementTerminatedNode, MatchArmExpressionNode, MatchArmBlockNode, LineCommentExtraSlashesNode, LineCommentDocOuterNode, LineCommentDocInnerNode, LineCommentRegularNode, BlockCommentDocOuterNode, BlockCommentDocInnerNode, BlockCommentRegularNode, DelimTokenTreeParenNode, DelimTokenTreeBracketNode, DelimTokenTreeBraceNode, FieldPatternShorthandNode, FieldPatternNamedNode, MacroDefinitionParenNode, MacroDefinitionBracketNode, MacroDefinitionBraceNode, RangePatternUpperBoundedNode, RangePatternBoundedNode, RangePatternLowerBoundedNode, AttributedFieldDeclarationNode, AttributedEnumVariantNode, ArgumentNode, AttributedOrderedFieldNode, TypeArgumentNode, MatchBlockArmsNode, ParenthesizedTraitBoundNode, WildcardPatternNode, ParenthesizedPatternNode, OrPatternListNode, OrPatternPrefixNode, TuplePatternElementsNode, ArrayExpressionRepeatNode, ArrayExpressionListNode, StructItemNamedNode, StructItemTupleNode, StructItemUnitNode, AttributedTypeParameterNode, FloatLiteralNode, StringContentNode, RawStringLiteralContentNode, OuterDocCommentMarkerNode, InnerDocCommentMarkerNode, RawStringLiteralStartNode, RawStringLiteralEndNode, DocCommentNode, BlockCommentContentNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, TraitInterfaceDeclarationBodyNode, ExtensionDeclarationBodyNode, ReceiverParameterDeclarationNode, AttributedParameterReceiverNode, ParametersElementsReceiverNode, ParametersElementsReceiverGroupNode, ErrorSentinelNode, ParenTokenTreeMacroNode, BracketTokenTreeMacroNode, BraceTokenTreeMacroNode, QualifiedIdentifierNode, ClosureParameterNode, SemiNode, EqGtNode, ColonNode, DollarNode, LparenNode, RparenNode, PlusNode, StarNode, QmarkNode, BlockKeywordNode, ExprKeywordNode, Expr2021KeywordNode, IdentKeywordNode, ItemKeywordNode, LifetimeKeywordNode, LiteralKeywordNode, MetaKeywordNode, PatKeywordNode, PatParamKeywordNode, PathKeywordNode, StmtKeywordNode, TtKeywordNode, TyKeywordNode, VisKeywordNode, PoundNode, LbrackNode, RbrackNode, BangNode, UnsafeKeywordNode, LbraceNode, RbraceNode, UnionKeywordNode, EnumKeywordNode, EqNode, ExternKeywordNode, AsKeywordNode, ConstKeywordNode, SafeKeywordNode, StaticKeywordNode, RefKeywordNode, TypeKeywordNode, DefaultKeywordNode, AsyncKeywordNode, FnKeywordNode, DashGtNode, WhereKeywordNode, ImplKeywordNode, TraitKeywordNode, ForKeywordNode, LtNode, GtNode, LetKeywordNode, ElseKeywordNode, UseKeywordNode, ColonColonNode, AmpNode, DotDotDotNode, SquoteNode, DynKeywordNode, DashNode, AmpAmpNode, PipePipeNode, PipeNode, CaretNode, EqEqNode, BangEqNode, LtEqNode, GtEqNode, LtLtNode, GtGtNode, SlashNode, PercentNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, PercentEqNode, AmpEqNode, PipeEqNode, CaretEqNode, LtLtEqNode, GtGtEqNode, ReturnKeywordNode, YieldKeywordNode, DotDotNode, IfKeywordNode, MatchKeywordNode, CommaNode, WhileKeywordNode, LoopKeywordNode, InKeywordNode, BreakKeywordNode, ContinueKeywordNode, DotNode, AwaitKeywordNode, MoveKeywordNode, GenKeywordNode, TryKeywordNode, AtNode, StringCloseNode, TrueKeywordNode, FalseKeywordNode, SlashSlashNode, SlashStarNode, StarSlashNode, U8KeywordNode, I8KeywordNode, U16KeywordNode, I16KeywordNode, U32KeywordNode, I32KeywordNode, U64KeywordNode, I64KeywordNode, U128KeywordNode, I128KeywordNode, IsizeKeywordNode, UsizeKeywordNode, F32KeywordNode, F64KeywordNode, BoolKeywordNode, StrKeywordNode, CharKeywordNode, UnderscoreNode, DotDotEqNode, TildeNode, ModKeywordNode, PubKeywordNode, StructKeywordNode, RawKeywordNode, MacroRulesBangNode, TriviaNode);
+::sittir_core::grammar_nodes!(TriviaNode; AnyNode, StatementNode, DeclarationStatementNode, MacroDefinitionNode, TokenTreePatternNode, TokenTreeNode, ModItemNode, StructItemNode, WherePredicateNode, TypeNode, FunctionTypeNode, PointerTypeNode, ExpressionNode, DelimTokenTreeNode, RangeExpressionNode, ReferenceExpressionNode, ArrayExpressionNode, ClosureExpressionNode, PatternNode, RangePatternNode, OrPatternNode, LiteralPatternNode, IntegerLiteralNode, CharLiteralNode, PatternNoTopAltNode, CharLiteralEscapedNode, BoundTypeNode, PatternWithoutRangeNode, DeclarationStatementTraitItemNode, DeclarationStatementImplItemNode, ExpressionStatementContentNodeSlot, TokenRepetitionPatternTokensNodeSlot, TokenRepetitionPatternKleeneNodeSlot, TokenRepetitionTokensNodeSlot, NonSpecialTokenContentNodeSlot, AttributePathNodeSlot, EnumVariantBodyNodeSlot, ExternCrateDeclarationModuleNodeSlot, ImplItemTraitNodeSlot, TraitBoundsBoundsNodeSlot, HigherRankedTraitBoundTypeNodeSlot, ConstParameterDefaultNodeSlot, UseDeclarationArgumentNodeSlot, ParametersElementsNodeSlot, VisibilityModifierContentNodeSlot, GenericFunctionFunctionNodeSlot, GenericTypeTypeNodeSlot, GenericTypeWithTurbofishTypeNodeSlot, MacroInvocationCalleeNodeSlot, UnaryExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, CompoundAssignmentExprOperatorNodeSlot, CallExpressionFunctionNodeSlot, StructExpressionTypeNodeSlot, FieldInitializerNameNodeSlot, IfExpressionConditionNodeSlot, LetChainLeftNodeSlot, LetChainRightNodeSlot, ElseClauseBodyNodeSlot, LastMatchArmAttributesNodeSlot, LastMatchArmTrailingCommaNodeSlot, TupleStructPatternTypeNodeSlot, NegativeLiteralValueNodeSlot, StringLiteralElementsNodeSlot, LineCommentContentNodeSlot, BlockCommentContentNodeSlot, UseBoundsElementsItemNodeSlot, FieldInitializerListElementsItemNodeSlot, StructPatternElementsItemNodeSlot, DynamicTypeElementsItemNodeSlot, ClosureParametersElementsItemNodeSlot, ArrayExpressionListElementsItemNodeSlot, AttributedParameterContentNodeSlot, ClosureExpressionExprBodyNodeSlot, ImplItemPositiveClauseTraitNodeSlot, VisibilityModifierPublicScopeContentNodeSlot, RangeExpressionBoundedOperatorNodeSlot, RangeExpressionUpperBoundedOperatorNodeSlot, MatchArmBlockBodyNodeSlot, DelimTokenTreeParenTokensNodeSlot, RangePatternUpperBoundedEndNodeSlot, RangePatternUpperBoundedOperatorNodeSlot, RangePatternBoundedOperatorNodeSlot, TypeArgumentContentNodeSlot, MatchBlockArmsArmsNodeSlot, ParenthesizedTraitBoundTypeNodeSlot, ParenthesizedPatternPatternNodeSlot, OrPatternListLeadingVertNodeSlot, AttributedTypeParameterContentNodeSlot, AttributedParameterReceiverContentNodeSlot, ParenTokenTreeMacroTokensNodeSlot, QualifiedIdentifierQualifierNodeSlot, QualifiedIdentifierNameNodeSlot, SourceFileNode, EmptyStatementNode, ExpressionStatementNode, MacroRuleNode, TokenBindingPatternNode, TokenRepetitionPatternNode, TokenRepetitionPatternTextNode, FragmentSpecifierEnum, TokenRepetitionNode, NonSpecialTokenNode, AttributeItemNode, InnerAttributeItemNode, AttributeNode, ForeignModItemNode, DeclarationListNode, UnionItemNode, EnumItemNode, EnumVariantListNode, EnumVariantNode, FieldDeclarationListNode, FieldDeclarationNode, OrderedFieldDeclarationListNode, ExternCrateDeclarationNode, ConstItemNode, StaticItemNode, TypeItemNode, FunctionItemNode, FunctionSignatureItemNode, WhereClauseNode, ImplItemNode, TraitItemNode, AssociatedTypeNode, TraitBoundsNode, HigherRankedTraitBoundNode, RemovedTraitBoundNode, TypeParametersNode, ConstParameterNode, TypeParameterNode, LifetimeParameterNode, LetDeclarationNode, UseDeclarationNode, ScopedUseListNode, UseListNode, UseAsClauseNode, UseWildcardNode, ParametersNode, SelfParameterNode, VariadicParameterNode, ParameterNode, ExternModifierNode, VisibilityModifierNode, BracketedTypeNode, LifetimeNode, ArrayTypeNode, TupleTypeNode, UnitTypeNode, GenericFunctionNode, GenericTypeNode, GenericTypeWithTurbofishNode, BoundedTypeNode, UseBoundsNode, TypeArgumentsNode, TypeBindingNode, ReferenceTypeNode, NeverTypeNode, AbstractTypeNode, DynamicTypeNode, MutableSpecifierNode, MacroInvocationNode, UnaryExpressionNode, TryExpressionNode, BinaryExpressionNode, AssignmentExpressionNode, CompoundAssignmentExprNode, TypeCastExpressionNode, ReturnExpressionNode, YieldExpressionNode, CallExpressionNode, ArgumentsNode, ParenthesizedExpressionNode, TupleExpressionNode, UnitExpressionNode, StructExpressionNode, FieldInitializerListNode, ShorthandFieldInitializerNode, FieldInitializerNode, BaseFieldInitializerNode, IfExpressionNode, LetConditionNode, LetChainNode, ElseClauseNode, MatchExpressionNode, MatchBlockNode, LastMatchArmNode, MatchPatternNode, WhileExpressionNode, LoopExpressionNode, ForExpressionNode, ConstBlockNode, ClosureParametersNode, LabelNode, BreakExpressionNode, ContinueExpressionNode, IndexExpressionNode, AwaitExpressionNode, FieldExpressionNode, UnsafeBlockNode, AsyncBlockNode, GenBlockNode, TryBlockNode, BlockNode, GenericPatternNode, TuplePatternNode, SlicePatternNode, TupleStructPatternNode, StructPatternNode, RemainingFieldPatternNode, MutPatternNode, RefPatternNode, CapturedPatternNode, ReferencePatternNode, NegativeLiteralNode, StringLiteralNode, StringOpenNode, RawStringLiteralNode, BooleanLiteralEnum, LineCommentNode, InnerLineDocCommentMarkerNode, OuterLineDocCommentMarkerNode, BlockCommentNode, IdentifierNode, ShebangNode, Self_Node, SuperNode, CrateNode, MetavariableNode, PrimitiveTypeEnum, MacroRulesNode, EnumVariantListElementsNode, FieldDeclarationListElementsNode, OrderedFieldDeclarationListElementsNode, WherePredicatesNode, TypeParametersElementsNode, UseClausesNode, ParametersElementsNode, UseBoundsElementsNode, TypeArgumentsElementsNode, ArgumentsElementsNode, FieldInitializerListElementsNode, PatternsNode, StructPatternElementsNode, UseWildcardGroupNode, OrPatternElementsNode, DynamicTypeElementsNode, AbstractTypeElementsNode, BoundedTypeElementsNode, ParenthesizedTypeNode, TupleTypeElementsNode, SliceTypeNode, TokenTreePunctuationEnum, TokenKeywordsEnum, ClosureParametersElementsNode, LabeledBlockNode, AttributedElementNode, ArrayExpressionListElementsNode, TupleExpressionElementsNode, AttributedParameterNode, ImplItemUnsafeMarkerNode, IntegerLiteralDecimalNode, IntegerLiteralHexNode, IntegerLiteralBinaryNode, IntegerLiteralOctalNode, CharLiteralPlainNode, CharLiteralEmptyNode, CharLiteralEscapedSimpleNode, CharLiteralEscapedUnicodeFixedNode, CharLiteralEscapedUnicodeBracedNode, CharLiteralEscapedHexNode, EscapeSequenceSimpleNode, EscapeSequenceUnicodeFixedNode, EscapeSequenceUnicodeBracedNode, EscapeSequenceHexNode, AttributeInputNode, ClosureExpressionBlockNode, ClosureExpressionExprNode, ReferenceExpressionRawNode, ReferenceExpressionRawMutableNode, ReferenceExpressionMutableNode, ReferenceExpressionBareNode, ImplItemPositiveClauseNode, ImplItemNegativeClauseNode, VisibilityModifierPublicScopePathNode, VisibilityModifierPublicScopeNode, VisibilityModifierPublicNode, FunctionTypeTraitNode, FunctionTypePointerNode, WherePredicateLifetimeNode, WherePredicateTypeBoundNode, ModItemExternalNode, ModItemInlineNode, PointerTypeImmutableNode, PointerTypeMutableNode, _RangeExpressionUnboundedNode, RangeExpressionBoundedNode, RangeExpressionLowerBoundedNode, RangeExpressionUpperBoundedNode, RangeExpressionUnboundedNode, ExpressionStatementTerminatedNode, MatchArmExpressionNode, MatchArmBlockNode, LineCommentExtraSlashesNode, LineCommentDocOuterNode, LineCommentDocInnerNode, LineCommentRegularNode, BlockCommentDocOuterNode, BlockCommentDocInnerNode, BlockCommentRegularNode, DelimTokenTreeParenNode, DelimTokenTreeBracketNode, DelimTokenTreeBraceNode, FieldPatternShorthandNode, FieldPatternNamedNode, MacroDefinitionParenNode, MacroDefinitionBracketNode, MacroDefinitionBraceNode, RangePatternUpperBoundedNode, RangePatternBoundedNode, RangePatternLowerBoundedNode, AttributedFieldDeclarationNode, AttributedEnumVariantNode, ArgumentNode, AttributedOrderedFieldNode, TypeArgumentNode, MatchBlockArmsNode, ParenthesizedTraitBoundNode, WildcardPatternNode, ParenthesizedPatternNode, OrPatternListNode, OrPatternPrefixNode, TuplePatternElementsNode, ArrayExpressionRepeatNode, ArrayExpressionListNode, StructItemNamedNode, StructItemTupleNode, StructItemUnitNode, AttributedTypeParameterNode, FloatLiteralNode, StringContentNode, RawStringLiteralContentNode, OuterDocCommentMarkerNode, InnerDocCommentMarkerNode, RawStringLiteralStartNode, RawStringLiteralEndNode, DocCommentNode, BlockCommentContentNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, TraitInterfaceDeclarationBodyNode, ExtensionDeclarationBodyNode, ReceiverParameterDeclarationNode, AttributedParameterReceiverNode, ParametersElementsReceiverNode, ParametersElementsReceiverGroupNode, ErrorSentinelNode, ParenTokenTreeMacroNode, BracketTokenTreeMacroNode, BraceTokenTreeMacroNode, QualifiedIdentifierNode, ClosureParameterNode, SemiNode, EqGtNode, ColonNode, DollarNode, LparenNode, RparenNode, PlusNode, StarNode, QmarkNode, BlockKeywordNode, ExprKeywordNode, Expr2021KeywordNode, IdentKeywordNode, ItemKeywordNode, LifetimeKeywordNode, LiteralKeywordNode, MetaKeywordNode, PatKeywordNode, PatParamKeywordNode, PathKeywordNode, StmtKeywordNode, TtKeywordNode, TyKeywordNode, VisKeywordNode, PoundNode, LbrackNode, RbrackNode, BangNode, UnsafeKeywordNode, LbraceNode, RbraceNode, UnionKeywordNode, EnumKeywordNode, EqNode, ExternKeywordNode, AsKeywordNode, ConstKeywordNode, SafeKeywordNode, StaticKeywordNode, RefKeywordNode, TypeKeywordNode, DefaultKeywordNode, AsyncKeywordNode, FnKeywordNode, DashGtNode, WhereKeywordNode, ImplKeywordNode, TraitKeywordNode, ForKeywordNode, LtNode, GtNode, LetKeywordNode, ElseKeywordNode, UseKeywordNode, ColonColonNode, AmpNode, DotDotDotNode, SquoteNode, DynKeywordNode, DashNode, AmpAmpNode, PipePipeNode, PipeNode, CaretNode, EqEqNode, BangEqNode, LtEqNode, GtEqNode, LtLtNode, GtGtNode, SlashNode, PercentNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, PercentEqNode, AmpEqNode, PipeEqNode, CaretEqNode, LtLtEqNode, GtGtEqNode, ReturnKeywordNode, YieldKeywordNode, DotDotNode, IfKeywordNode, MatchKeywordNode, CommaNode, WhileKeywordNode, LoopKeywordNode, InKeywordNode, BreakKeywordNode, ContinueKeywordNode, DotNode, AwaitKeywordNode, MoveKeywordNode, GenKeywordNode, TryKeywordNode, AtNode, StringCloseNode, TrueKeywordNode, FalseKeywordNode, SlashSlashNode, SlashStarNode, StarSlashNode, U8KeywordNode, I8KeywordNode, U16KeywordNode, I16KeywordNode, U32KeywordNode, I32KeywordNode, U64KeywordNode, I64KeywordNode, U128KeywordNode, I128KeywordNode, IsizeKeywordNode, UsizeKeywordNode, F32KeywordNode, F64KeywordNode, BoolKeywordNode, StrKeywordNode, CharKeywordNode, UnderscoreNode, DotDotEqNode, TildeNode, ModKeywordNode, PubKeywordNode, StructKeywordNode, RawKeywordNode, MacroRulesBangNode, TriviaNode);
 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AbstractTypeElementsNode>() == 48, "AbstractTypeElementsNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
@@ -54245,8 +54196,6 @@ const _: () = assert!(::core::mem::size_of::<SliceTypeNode>() == 56, "SliceTypeN
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<SourceFileNode>() == 96, "SourceFileNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<SourceFileStatementsNodeSlot>() == 256, "SourceFileStatementsNodeSlot is not the 256 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<SpaceNode>() == 0, "SpaceNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<SquoteNode>() == 0, "SquoteNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
@@ -54256,6 +54205,8 @@ const _: () = assert!(::core::mem::size_of::<StarEqNode>() == 0, "StarEqNode is 
 const _: () = assert!(::core::mem::size_of::<StarNode>() == 0, "StarNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<StarSlashNode>() == 0, "StarSlashNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<StatementNode>() == 264, "StatementNode is not the 264 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<StaticItemNode>() == 672, "StaticItemNode is not the 672 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
