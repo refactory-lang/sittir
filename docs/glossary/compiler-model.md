@@ -7921,7 +7921,7 @@ projected like any other, and an optional pattern slot is an optional named grou
 
 ### `packages/codegen/src/compiler/model/interior.ts::walkInterior`
 
-Resolves a lexed kind's `interiorTree` against its slots: an entry for a literal, flag, enum or slot, and a group node for a nested sequence, walked recursively. A member that is none of these, or names no slot, is refused here, when the interior is asked for, not when the node is built.
+Resolves a lexed kind's `interiorTree` against its slots: an entry for a literal, flag, enum or slot, and a group node for a nested sequence, walked recursively. Whether a member of a group may be left out is what the grammar says of it within the group (its `coOptional` stamp), not whether the kind can do without its slot: every member of an optional group can be absent from the kind, and the group still takes them together. A member that is none of these, or names no slot, is refused here, when the interior is asked for, not when the node is built.
 
 ### `packages/codegen/src/compiler/model/interior.ts::interiorNodesOf`
 

@@ -100,15 +100,16 @@ function walkInterior(node: AbstractAssembledCompound, members: readonly Interio
 			continue;
 		}
 		if (!('field' in member)) unsupported(node.kind, `member of type ${member.type} is neither template text nor a slot`);
-		const { field, value } = member;
+		const { field, value, coOptional } = member;
 		const slot = node.slots.find((s) => s.name === field);
 		if (slot === undefined) unsupported(node.kind, `member '${field}' names no slot of the kind`);
-		if (member.type === PATTERN && value !== undefined) out.push({ slot: slot.name, pattern: value, ...(isRequired(slot) ? {} : { optional: true as const }) });
+		const absent = coOptional === undefined ? !isRequired(slot) : !coOptional.required;
+		if (member.type === PATTERN && value !== undefined) out.push({ slot: slot.name, pattern: value, ...(absent ? { optional: true as const } : {}) });
 		else if (member.type === STRING && value !== undefined) out.push({ flag: slot.name, text: value });
 		else if (member.type === CHOICE && slot.values.length > 0 && slot.values.every(isPatternValue)) {
-			out.push({ slot: slot.name, pattern: slot.values[0]!.pattern, optional: true });
+			out.push({ slot: slot.name, pattern: slot.values[0]!.pattern, ...(coOptional?.required === true ? {} : { optional: true as const }) });
 		} else if (member.type === CHOICE) {
-			out.push({ enum: slot.name, values: [...new Set(slotLiteralValues(slot))], optional: !isRequired(slot) });
+			out.push({ enum: slot.name, values: [...new Set(slotLiteralValues(slot))], optional: absent });
 		} else unsupported(node.kind, `member '${field}' of type ${member.type} is not a pattern, a literal or an enum of literals`);
 	}
 	return out;

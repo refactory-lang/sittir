@@ -17,7 +17,7 @@ import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import type { InnerSideCtx } from '../compiler/model/trivia.ts';
 import { relaxedKeywordsOf, wordLeafKinds } from '../compiler/model/reserved-wordsets.ts';
 import { bareArrayType, foldMemberType, foldMemberTypeText, foldNarrowingsOf, foldPositionsOf, foldPositionTypes, type FoldNarrowing } from './types.ts';
-import { interiorSlotGuards, numberInputType, numberTextArgs, numericLiteralArgument, numericLiteralSignature, numericConfigSlots, numericSlotKeys, optionalGroupPeers, numericSlotInputs } from './interior.ts';
+import { interiorSlotGuards, numberInputType, numberTextArgs, numericLiteralArgument, numericLiteralSignature, numericConfigSlots, numericSlotKeys, optionalGroupPeers, numericSlotInputs, groupedTextGuard, storedTextExpression } from './interior.ts';
 import { interiorOf, numericLeafShape, numericSlotShape } from '../compiler/model/interior.ts';
 import type { GeneratedIdTables, GeneratedKindEntry } from '../dsl/symbol-table.ts';
 import type { PropertySignature, TypeExpression } from './inputs/type-expression.ts';
@@ -302,6 +302,10 @@ function buildLeafReConsts(
 		if (declaration === undefined) continue;
 		leafReConsts.set(kind, declaration.constName);
 		declare(declaration.constName, declaration.literal);
+	}
+	for (const node of nodeMap.nodes.values()) {
+		const guard = node.rawFactoryName === undefined ? undefined : groupedTextGuard(node);
+		if (guard !== undefined) declare(guard.constName, regexLiteral(guard.regex));
 	}
 	for (const [kind, node] of nodeMap.nodes) {
 		for (const { slot, literal, constName } of interiorSlotGuards(kind, node)) {
@@ -2286,6 +2290,19 @@ function isWrapperShape(shape: ReturnType<typeof classifyFactoryShape>): boolean
 	return shape === 'direct' || shape === 'forwarded';
 }
 
+function groupStatement(node: FieldCarryingNode | AssembledAlias<FieldCarryingNode>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string[] {
+	const branch = coOptionalBranchOfNode(node);
+	if (branch === undefined) return [];
+	const kind = kindDiscriminantExpr(node.kind, nodeMap, kindEntries);
+	const { slots } = storageNodeOf(node);
+	const stored = (key: string): string => `${key}: ${slots.find((slot) => slot.propertyName === key)!.storageKey}`;
+	const group = (parts: readonly string[]): string => `  currentHandle()?.admitGroup?.(${kind}, { ${parts.join(', ')} }, [${branch.needed.map((key) => asciiJson(key)).join(', ')}]);`;
+	const guard = groupedTextGuard(node);
+	if (guard === undefined) return [group(branch.keys.map(stored))];
+	const spelled = branch.options.length === 0 ? [] : [group([...branch.options.map((key) => `${key}: options?.${key}`), ...branch.needed.map(stored)])];
+	return [...spelled, `  currentHandle()?.admitText?.(${kind}, ${guard.constName}, ${storedTextExpression(node)});`];
+}
+
 export function admitStatement(
 	kind: string,
 	nodeMap: NodeMap,
@@ -2633,21 +2650,23 @@ function fieldCarryingFactoryText(
 		setters = [];
 		const optionsArg = registered.length === 0 && preference === undefined ? '' : ', options';
 		const branch = coOptionalBranchOf(node, slots);
-		const withoutBranch = (): string => {
+		const withoutBranch = (config: string, options: string): string => {
 			const cleared = (keys: readonly string[]): string => keys.map((key) => `${key}: undefined`).join(', ');
-			const options = branch!.options.length === 0 ? '' : `, { ...options, ${cleared(branch!.options)} }`;
-			return call(fn, `{ ...${configAccess}, ${cleared(branch!.keys)} }${options}`);
+			const givenOptions = branch!.options.length === 0 ? '' : `, { ...${options}, ${cleared(branch!.options)} }`;
+			return call(fn, `{ ...${config}, ${cleared(branch!.keys)} }${givenOptions}`);
 		};
 		const slotSet = (f: AssembledNonterminal, value: string): Pick<SetterEntry, 'body' | 'reads'> => {
 			const placed = placedAt(node, f, value, nodeMap);
 			const setOf = (cleared: readonly AssembledNonterminal[]): string => call(fn, `{ ...${configAccess}, ${[...cleared.map((other) => `${other.propertyName}: undefined`), `${f.propertyName}: ${placed}`].join(', ')} }${optionsArg}`);
 			const filled = setAcrossArms(node, slots, f, value, setOf);
-			const full = {
-				body: branch?.needed.includes(f.propertyName) === true ? `${value} === undefined ? ${withoutBranch()} : ${filled}` : filled,
-				reads: optionsArg === '' ? [configAccess] : [configAccess, 'options']
-			};
+			const reads = optionsArg === '' ? [configAccess] : [configAccess, 'options'];
+			const needed = branch?.needed.includes(f.propertyName) === true;
+			const orAbsent = (body: string, config: string, options: string): string => (needed ? `${value} === undefined ? ${withoutBranch(config, options)} : ${body}` : body);
+			const full = { body: orAbsent(filled, configAccess, 'options'), reads };
 			if (armCrossingClears(node, slots, f).length > 0) return full;
-			return setBy(f, { local: configAccess, input: `Partial<${configType}>`, partial: true }, `{ ${f.propertyName}: ${placed} }`, full);
+			const set = setBy(f, { local: configAccess, input: `Partial<${configType}>`, partial: true }, `{ ${f.propertyName}: ${placed} }`, full);
+			if (set === full) return set;
+			return { ...set, body: orAbsent(set.body, `(builtInputs(node).config as ${configType})`, `(builtInputs(node).options as ${optionsType})`) };
 		};
 		const formDefined = formDefinedProperties(node, nodeMap);
 		for (const f of slots) {
@@ -2738,6 +2757,7 @@ function fieldCarryingFactoryText(
 		dataHead.push(...head);
 		slotHeads.set(f.storageKey, head);
 	}
+	dataHead.push(...groupStatement(node, nodeMap, kindEntries));
 	lines.push(...backend.data.construct(backend.name, { builder: fn, node: node.typeName, params: dataParams, head: dataHead, fields: slotsToEmit.map((f) => f.storageKey) }));
 	if (backend.name === 'records') lines.push(...builderHandleLines(node, slotsToEmit.map(admittedSlot)));
 	const seated = seatedSetters(withHoists(inSlotOrder(setters, nodeStorage.slots), node, nodeMap, kindEntries), plan);

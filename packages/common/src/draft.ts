@@ -108,6 +108,8 @@ export class DraftSession {
 			session: this,
 			records: builders,
 			settle: (node) => node,
+			admitText: engine.admitText,
+			admitGroup: engine.admitGroup,
 			get current() {
 				return live().current;
 			}

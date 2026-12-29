@@ -7,6 +7,7 @@ import { _resolve0, _resolve1 } from './option-slots.js';
 import type { Admit, NonEmptyArgs, TwoOrMoreArgs, NonEmptyArray, NumberBeside, WidenSlots } from '@sittir/types';
 import type { DelimitedSpec } from '@sittir/common/utils';
 import {
+	currentHandle,
 	wrapHoisted,
 	isNodeOfKind,
 	hydrateStored,
@@ -85,6 +86,14 @@ export const _leafRe_buildInterpretedStringLiteralContent = /^(?:(?:[^"\n\\]+))$
 export const _leafRe_buildFloatLiteralHex =
 	/^(?:(?:0[xX](_?[0-9a-fA-F](_?[0-9a-fA-F])*(\.([0-9a-fA-F](_?[0-9a-fA-F])*)?)?|\.[0-9a-fA-F](_?[0-9a-fA-F])*)[pP][+-]?[0-9](_?[0-9])*))$/u;
 export const _leafRe_buildIntLiteralDecimal = /^(?:(?:0|[1-9](_?[0-9])*))$/u;
+export const _leafRe_buildFloatLiteralPoint =
+	/^(?<integer>(?:[0-9](?:_?[0-9])*))\.(?<fraction>(?:[0-9](?:_?[0-9])*))?(?:(?<marker>e|E)(?<exponent_sign>-|\+)?(?<exponent>(?:[0-9](?:_?[0-9])*)))?$/su;
+export const _leafRe_buildFloatLiteralLeadingPoint =
+	/^\.(?<fraction>(?:[0-9](?:_?[0-9])*))(?:(?<marker>e|E)(?<exponent_sign>-|\+)?(?<exponent>(?:[0-9](?:_?[0-9])*)))?$/su;
+export const _leafRe_buildImaginaryLiteralFloatPoint =
+	/^(?<integer>(?:[0-9](?:_?[0-9])*))\.(?<fraction>(?:[0-9](?:_?[0-9])*))?(?:(?<marker>e|E)(?<exponent_sign>-|\+)?(?<exponent>(?:[0-9](?:_?[0-9])*)))?i$/su;
+export const _leafRe_buildImaginaryLiteralFloatLeadingPoint =
+	/^\.(?<fraction>(?:[0-9](?:_?[0-9])*))(?:(?<marker>e|E)(?<exponent_sign>-|\+)?(?<exponent>(?:[0-9](?:_?[0-9])*)))?i$/su;
 export const _slotRe_buildCommentLine_content = /^(?:(?:[^\x0A]*))$/u;
 export const _slotRe_buildCommentBlock_content = /^(?:(?:[^*]*\*+([^/*][^*]*\*+)*))$/u;
 export const _slotRe_buildEscapeSequenceSimple_content = /^(?:(?:[abfnrtv\\"]))$/u;
@@ -1531,6 +1540,14 @@ export function buildFloatLiteralPoint$data(
 		throw new Error(`float_literal_point.exponent: text must be a string: ${describeValue(_exponent)}`);
 	if (_exponent !== undefined && !_slotRe_buildFloatLiteralPoint_exponent.test(_exponent))
 		throw new Error(`float_literal_point.exponent: text does not match pattern: ${describeValue(_exponent)}`);
+	currentHandle()?.admitGroup?.(TSKindId.FloatLiteralPoint, { marker: options?.marker, exponent: _exponent }, [
+		'exponent'
+	]);
+	currentHandle()?.admitText?.(
+		TSKindId.FloatLiteralPoint,
+		_leafRe_buildFloatLiteralPoint,
+		`${_integer}.${_fraction ?? ''}${_marker ?? ''}${_exponent_sign ?? ''}${_exponent ?? ''}`
+	);
 	return { _integer, _fraction, _marker, _exponent_sign, _exponent } as unknown as Pick<
 		T.FloatLiteralPoint,
 		'_integer' | '_fraction' | '_marker' | '_exponent_sign' | '_exponent'
@@ -1569,6 +1586,14 @@ export function buildFloatLiteralLeadingPoint$data(
 		throw new Error(`float_literal_leading_point.exponent: text must be a string: ${describeValue(_exponent)}`);
 	if (_exponent !== undefined && !_slotRe_buildFloatLiteralLeadingPoint_exponent.test(_exponent))
 		throw new Error(`float_literal_leading_point.exponent: text does not match pattern: ${describeValue(_exponent)}`);
+	currentHandle()?.admitGroup?.(TSKindId.FloatLiteralLeadingPoint, { marker: options?.marker, exponent: _exponent }, [
+		'exponent'
+	]);
+	currentHandle()?.admitText?.(
+		TSKindId.FloatLiteralLeadingPoint,
+		_leafRe_buildFloatLiteralLeadingPoint,
+		`.${_fraction}${_marker ?? ''}${_exponent_sign ?? ''}${_exponent ?? ''}`
+	);
 	return { _fraction, _marker, _exponent_sign, _exponent } as unknown as Pick<
 		T.FloatLiteralLeadingPoint,
 		'_fraction' | '_marker' | '_exponent_sign' | '_exponent'
@@ -1811,6 +1836,14 @@ export function buildImaginaryLiteralFloatPoint$data(
 		throw new Error(`imaginary_literal_float_point.exponent: text must be a string: ${describeValue(_exponent)}`);
 	if (_exponent !== undefined && !_slotRe_buildImaginaryLiteralFloatPoint_exponent.test(_exponent))
 		throw new Error(`imaginary_literal_float_point.exponent: text does not match pattern: ${describeValue(_exponent)}`);
+	currentHandle()?.admitGroup?.(TSKindId.ImaginaryLiteralFloatPoint, { marker: options?.marker, exponent: _exponent }, [
+		'exponent'
+	]);
+	currentHandle()?.admitText?.(
+		TSKindId.ImaginaryLiteralFloatPoint,
+		_leafRe_buildImaginaryLiteralFloatPoint,
+		`${_integer}.${_fraction ?? ''}${_marker ?? ''}${_exponent_sign ?? ''}${_exponent ?? ''}i`
+	);
 	return { _integer, _fraction, _marker, _exponent_sign, _exponent } as unknown as Pick<
 		T.ImaginaryLiteralFloatPoint,
 		'_integer' | '_fraction' | '_marker' | '_exponent_sign' | '_exponent'
@@ -1862,6 +1895,16 @@ export function buildImaginaryLiteralFloatLeadingPoint$data(
 		throw new Error(
 			`imaginary_literal_float_leading_point.exponent: text does not match pattern: ${describeValue(_exponent)}`
 		);
+	currentHandle()?.admitGroup?.(
+		TSKindId.ImaginaryLiteralFloatLeadingPoint,
+		{ marker: options?.marker, exponent: _exponent },
+		['exponent']
+	);
+	currentHandle()?.admitText?.(
+		TSKindId.ImaginaryLiteralFloatLeadingPoint,
+		_leafRe_buildImaginaryLiteralFloatLeadingPoint,
+		`.${_fraction}${_marker ?? ''}${_exponent_sign ?? ''}${_exponent ?? ''}i`
+	);
 	return { _fraction, _marker, _exponent_sign, _exponent } as unknown as Pick<
 		T.ImaginaryLiteralFloatLeadingPoint,
 		'_fraction' | '_marker' | '_exponent_sign' | '_exponent'

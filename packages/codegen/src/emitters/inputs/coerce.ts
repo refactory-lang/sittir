@@ -103,7 +103,7 @@ export interface PatternConstant {
 export interface LexedFunctionInput {
 	readonly kind: 'lexedFunction';
 	readonly name: string;
-	readonly pattern: PatternConstant;
+	readonly pattern: PatternConstant | { readonly constant: string };
 	readonly builder: string;
 	readonly slots: readonly LexedSlot[];
 	readonly options: readonly LexedSlot[];
