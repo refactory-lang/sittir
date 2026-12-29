@@ -11,7 +11,7 @@
 //! does.
 #![cfg(feature = "arena")]
 
-use sittir_core::arena::{header_of, slot_into, slots_into, Address, ArenaError, ArenaRead, BodySlot, Cell, HydrateNode, NodeSite, ReadShape, RecordCells, RecordGrammar, RecordSink, SlotNode, WriteCell};
+use sittir_core::arena::{header_of, slot_into, slots_into, Address, ArenaError, ArenaRead, BodySlot, Cell, HydrateNode, NodeSite, ReadShape, RecordCells, RecordGrammar, RecordShape, RecordSink, SlotNode, WriteCell};
 use sittir_core::engine::{Backing as _, Descendant, Engine, EngineGrammar as _};
 use sittir_core::query::Plan;
 use sittir_core::nodes::{Kid, Nodes as _};
@@ -407,6 +407,24 @@ fn with_run_witnesses(name: &str, sources: Vec<String>) -> Vec<String> {
     sources.into_iter().chain(ALIASED_AND_COMMENTED.iter().filter(|(grammar, _)| *grammar == name).map(|(_, source)| (*source).to_owned())).collect()
 }
 
+/// `held`, the nodes a slot of the record at `at` holds, with `None` at each
+/// hole of a list, a cell of its run that holds nothing.
+fn with_holes(arena: &dyn ArenaRead, shape: RecordShape, at: Address, slot: BodySlot, held: Vec<SlotNode>) -> Vec<Option<SlotNode>> {
+    let words = arena.words(at, shape.words).expect("a record");
+    let run = match slot {
+        BodySlot::Cell(cell) => Some(shape.cells[usize::from(cell)]).filter(|cell| cell.run && words[cell.word as usize] != 0),
+        _ => None,
+    };
+    let Some(run) = run else { return held.into_iter().map(Some).collect() };
+    let mut held = held.into_iter();
+    let items: Vec<Option<SlotNode>> = sittir_parity_tests::slot_cells(arena, words, run)
+        .into_iter()
+        .filter_map(|cell| if matches!(Cell::decode(cell, arena).expect("a cell"), Cell::Absent) { Some(None) } else { held.next().map(Some) })
+        .collect();
+    assert!(held.next().is_none(), "a run has a cell for each node its slot holds");
+    items
+}
+
 /// The nodes one slot of the record at `at` holds, as `slot_into` reads it.
 fn one_slot(arena: &dyn ArenaRead, shape: ReadShape, at: Address, slot: BodySlot) -> Vec<SlotNode> {
     let mut held = Vec::new();
@@ -426,14 +444,15 @@ fn slot_plan(kinds: &[KindId], number: usize, mut spec: serde_json::Value) -> Pl
 }
 
 /// One record's read of one slot: its node, the kind it stamps, the slot as
-/// its shape keeps it, the nodes `slot_into` reads there, and for a keyword
+/// its shape keeps it, the nodes `slot_into` reads there with the holes
+/// between them (`with_holes`), and for a keyword
 /// slot shown as a display kind (`presence = display(…)`), that kind and
 /// the token the query sees it as.
 struct SlotRead {
     index: NodeIndex,
     kind: KindId,
     slot: String,
-    held: Vec<SlotNode>,
+    held: Vec<Option<SlotNode>>,
     shown: Option<(KindId, KindId)>,
 }
 
@@ -444,8 +463,8 @@ struct SlotRead {
 /// line per kind, slot and answer with how many nodes answered so and a
 /// source that has one. A slot is read for each record of each of
 /// `sources` read by the grammar `name`, by its number in its kind's shape:
-/// a count of at least as many nodes as it holds holds and one more does
-/// not, each kind it holds is one an `is` finds there, and a filtered walk
+/// a count of at least as many items as it holds, holes included, holds and
+/// one more does not, each kind it holds is one an `is` finds there, and a filtered walk
 /// lists a node of its kind when the slot holds a node, and whenever the
 /// filter asks for none. The counts: records read, plan answers compared,
 /// walk listings compared, nodes with no record, and nodes of the records
@@ -504,7 +523,7 @@ fn slot_answers_against_slot_hits<G: RecordGrammar + Copy, N: HydrateNode + Reco
                     BodySlot::Count { kind, tokens, .. } => (format!("count {}", G::kind_name(kind)), tokens.first().filter(|&&token| token != kind).map(|&token| (kind, token))),
                     BodySlot::TextFlag { spelling, .. } => (format!("text flag {spelling}"), None),
                 };
-                rounds[number].push(SlotRead { index, kind, slot: described, held: one_slot(arena, G::read_shape(), at, slot), shown });
+                rounds[number].push(SlotRead { index, kind, slot: described, held: with_holes(arena, shape, at, slot, one_slot(arena, G::read_shape(), at, slot)), shown });
             }
         }
         let tree = parsed(grammar, options(), source);
@@ -518,7 +537,7 @@ fn slot_answers_against_slot_hits<G: RecordGrammar + Copy, N: HydrateNode + Reco
             let kinds: Vec<KindId> = reads.iter().map(|read| read.kind).collect::<BTreeSet<_>>().into_iter().collect();
             let of = |index: NodeIndex| reads.iter().find(|read| read.index == index).expect("a read");
             let line = |read: &SlotRead, storage: &str, answer: String| {
-                let held: Vec<String> = read.held.iter().map(|node| descendant_text::<G>(node.kind, matches!(node.site, NodeSite::Unit(_) | NodeSite::Flag { .. } | NodeSite::Count { .. }))).collect();
+                let held: Vec<String> = read.held.iter().map(|item| item.map_or_else(|| "a hole".to_owned(), |node| descendant_text::<G>(node.kind, matches!(node.site, NodeSite::Unit(_) | NodeSite::Flag { .. } | NodeSite::Count { .. })))).collect();
                 format!("{name} {storage}: {} slot {number} ({}), holding {held:?} by slot_into, {answer}", G::kind_name(read.kind), read.slot)
             };
             let mut checks: Vec<(String, Plan, Vec<NodeIndex>, bool)> = Vec::new();
@@ -526,7 +545,7 @@ fn slot_answers_against_slot_hits<G: RecordGrammar + Copy, N: HydrateNode + Reco
             let mut by_kind: BTreeMap<KindId, Vec<NodeIndex>> = BTreeMap::new();
             for read in reads {
                 by_count.entry(read.held.len()).or_default().push(read.index);
-                for kind in read.held.iter().map(|node| node.kind).collect::<BTreeSet<_>>() {
+                for kind in read.held.iter().flatten().map(|node| node.kind).collect::<BTreeSet<_>>() {
                     let seen = match read.shown {
                         Some((display, token)) if display == kind => {
                             counts[6] += 1;
@@ -546,7 +565,7 @@ fn slot_answers_against_slot_hits<G: RecordGrammar + Copy, N: HydrateNode + Reco
             }
             let mut by_end: BTreeMap<(&str, KindId), Vec<NodeIndex>> = BTreeMap::new();
             for read in reads {
-                for (anchor, end) in [("first", read.held.first()), ("last", read.held.last())] {
+                for (anchor, end) in [("first", read.held.first().copied().flatten()), ("last", read.held.last().copied().flatten())] {
                     match end {
                         Some(node) if matches!(node.site, NodeSite::Record(_) | NodeSite::Leaf(_)) => by_end.entry((anchor, node.kind)).or_default().push(read.index),
                         Some(_) => counts[7] += 1,
