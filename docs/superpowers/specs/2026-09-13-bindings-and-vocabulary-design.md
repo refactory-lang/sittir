@@ -655,7 +655,7 @@ A language's map narrows slots one at a time, and that alone cannot make a slot 
 - **Requiredness has two sources.** An augmentation cannot change a slot's optionality: a second declaration of a slot must agree with the first. A slot is required:
   - where a feature the language composes declares it required, gated on that feature: python-type-forms declares a typed parameter's `type` as `readonly type: gate.In<G, features.PythonTypeForms, …>`. A feature that declares required a slot another owner declares optional, with the same type, restates it, and it must extend that owner; `sittir tool vocabulary-features` reports one that does not. A feature never declares required a slot of a kind another feature adds, or of a kind above it, unless the feature that adds the kind extends it: a language with the kind alone would have a path with a slot no value fits. The tool reports that too;
   - where every claim of the kind in the language's bindings requires it, as rust requires a function's body and name: the map's `$forms` override for the path names the slot required (`V.Form<'body' | 'name'>` at rust's `declaration.function`), and `Formed` applies it to the read (`Read<G, P>`) and to the build input (`BuildInput<G, P>`).
-- **A slot is declared through `Slot`.** A slot typed by a direct reference to an interface would not see a language's override for it, so a slot is declared as `Slot<G, K, M, D>`, which takes the map's override for `M` at `K` where there is one (§3.4): `declaration.type.union`'s `body` is `Slot<G, K, 'body', V.Declaration.Member.Field<G> | …>[]`.
+- **A slot is declared through `Slot`.** For an inherited slot, [`BoundTo`](#inherited-slots-with-boundto) preserves the same map lookup under the child’s canonical key. A slot typed by a direct reference to an interface would not see a language's override for it, so a slot is declared as `Slot<G, K, M, D>`, which takes the map's override for `M` at `K` where there is one (§3.4): `declaration.type.union`'s `body` is `Slot<G, K, 'body', V.Declaration.Member.Field<G> | …>[]`.
 - **Route gaps stay out of the types.** A slot or modifier a composed feature gives a kind is present even where the language's bindings give it no route. Python composes `generators` and marks a generator by its body, so a Python method still has the `generator` guard and step. Building one through the step is refused at run time, and the inventory reports the gap.
 - **What a language lacks isn't there.** A language's types have only the slots its language has, so a JavaScript function has no `returnType`.
 - **One copy serves polyglot programs.** An augmentation applies to the whole program, so the feature folders and `augment.ts` live once, in the vocabulary package, which loads them through its index. A program that imports several languages sees every feature, each gated per map, and no feature comes from outside the package.
@@ -730,6 +730,91 @@ The maintainer, 2026-11-21: "The vocabulary should be content based by default",
   - No grammar has a rule for the member kind-set: rust's trait and impl lists reuse the module's `_declaration_statement`, typescript's class body spells its members in place, and python's class body is a block. A grammar gains `_member_declaration` where its layer writes the rule, which is where rust's trait and impl lists are narrowed to what rustc accepts.
   - How a slot's own rule references its kind-set's rule is the rule library's.
 
+#### Inherited slots with BoundTo
+
+**Planned · 2026-12-29.** Use `BoundTo` when a child keeps a parent's slot under a more specific name or explicitly narrows the same slot. Both spellings read the same occurrence. Use [`From`](#written-names-and-other-slot-roles) when the consumer asks a distinct question, such as the written name of the item at that occurrence. An unchanged inherited slot needs neither declaration.
+
+For example, the existing `Expression.Binary.Shift.Left`, `Right` and `RightUnsigned` interfaces each extend `Expression.Binary` through `SubKindOf`. Replace their two slot declarations with the following. `G` and `K` are the grammar map and the concrete child path.
+
+```ts
+readonly operand?: BoundTo<'left', V.Expression.Binary<G, K>>
+readonly count?: BoundTo<'right', V.Expression.Binary<G, K>>
+```
+
+The member on the left is the canonical child slot. The string names a slot of the parent **before** `SubKindOf` omits restated keys. `operand` and `count` keep their optionality. The shift direction supplies the operator, so `operator` remains blocked. The [portable read](2026-12-25-portable-api-design.md#reading-an-inherited-slot) exposes both names. This association belongs to that inheritance chain. It introduces no global synonym, modifier, new binding capture or second child. In particular, a shift count does not make every slot named `count` a right operand.
+
+##### Type and narrowing
+
+```ts
+declare const boundSlot: unique symbol
+
+type Mark<T, S extends PropertyKey> =
+  unknown extends T ? T :
+  T extends null | undefined ? T :
+  T & { readonly [boundSlot]?: { readonly [K in S]: true } }
+
+type Payload<P, S extends keyof P> = Required<Pick<P, S>>[S]
+
+type BoundTo<S extends keyof Parent, Parent,
+  Narrow extends Payload<Parent, S> = Payload<Parent, S>
+> = Mark<Narrow, S>
+```
+
+`Payload` reads the value when the slot is present. The member's `?`, feature gates and active form still decide presence. This keeps an optional slot from silently admitting an explicit `undefined` under exact optional property types. Preserve explicit nulls, list holes, order and cardinality. The optional symbol is type information only. The keys of the marker preserve successive inherited names when a child reuses the payload. Using one literal for the marker would intersect two different names to `never` on a second rename. The declared edges are authoritative even when an explicit narrowing supplies a fresh type or the payload is `unknown` or nullish. Read them before erasure. Never add the symbol to a value.
+
+**The third argument is the child's actual value type.** Omit it for the parent's full payload. A restricted slot can supply its type directly, as in `BoundTo<'left', { left: string | number }, string>`. A map-aware narrowing uses the existing slot type as that argument. For example, `Type.Expression.Instantiation.Turbofish` keeps the applied type and restricts it to identifiers. In that interface write the following instead of repeating `NameFrom<'type'>`.
+
+```ts
+readonly type: BoundTo<
+  'type',
+  V.Type.Expression.Instantiation<G, K>,
+  Slot<G, K, 'type', V.Identifier.Any<G>>
+>
+```
+
+This same-spelling form preserves the parent's role without adding an accessor. A renamed slot can use the third argument in exactly the same way. Validate the restriction against the parent domain before applying grammar overrides and again on each active form. Reject widening, a list becoming a scalar, a weakened presence requirement or a different feature gate. Do not silently intersect an incompatible type down to `never`. In particular, a generic parent whose grammar can narrow a slot needs a map-aware restriction.
+
+**Resolution.** The source must be an available data slot of the actual parent, directly declared or inherited. Check that relationship in the vocabulary reader in addition to `keyof`. Reject a missing, blocked or unrelated source, competing destinations for one slot, collisions with a different member, and cycles. Resolve a chain from the parent outward, retaining each inherited spelling and all applicable role declarations. A same-spelling link crosses to the parent declaration and ends there if the parent has no further link. Plain replacement stops inheritance. A disabled child slot disables its aliases too.
+
+`BoundTo` is shorthand for the existing `Slot` contract in §4.4. Resolve the parent slot's default domain, then apply the child's restrictions using **the child path and canonical child key**. For example, on a shift both `left` and `operand` use the map entry for `operand`. A lookup under `left` alone loses that override. Keep a single grammar route and a single canonical entry for form checks, narrowing, inputs and serialization. Project the inherited spelling into read types after removing the corresponding `?: never` blockers. An intersection with a blocked key would erase the alias.
+
+##### Inheritance audit
+
+The audit compared compiled base and feature declarations, including restatements supplied in another feature. Count each `SubKindOf` edge once, each key in its restatement argument once, and a blocked key once where the composed declaration gives it `?: never`. The separate 269 and 699 generated `RefinedBy` edges for visibility and `extern` introduce no further renames.
+
+| Vocabulary snapshot | Parent edges | Children restating keys | Restated keys | Blocked | Kept at the same spelling |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Original snapshot](https://github.com/refactory-lang/sittir/actions/runs/52430358626) | 479 | 128 | 208 | 74 | 134 |
+| [Expanded vocabulary including C#](https://github.com/refactory-lang/sittir/actions/runs/52558790529) | 575 | 138 | 219 | 79 | 140 |
+
+**Renamed slots.** Six bindings across three kinds replace the proposed binary operand roles. Apply the two declarations above to each kind. An inherited read has the same type, presence, value and location as the corresponding specialized read.
+
+| Owner under `Expression.Binary.Shift` | Inherited `left` | Inherited `right` | Grammars in the expanded snapshot |
+| --- | --- | --- | --- |
+| `Left` | `operand` | `count` | C#, Go, Java, Python, Rust, TypeScript |
+| `Right` | `operand` | `count` | C#, Go, Java, Python, Rust, TypeScript |
+| `RightUnsigned` | `operand` | `count` | C#, Java, TypeScript |
+
+**Preserving an existing name source.** The following are the candidates among the [written-name declarations](#where-namefrom-applies) that restate a slot while retaining its meaning. Prefer ordinary inheritance when the restatement can be removed. Otherwise bind to the inherited slot once. These account for 15 restatements of `name` and one of `type`. The types below are relative to `Declaration` unless fully qualified.
+
+| Refinement | What to preserve |
+| --- | --- |
+| `Function.Signature`, `Type.Interface.Trait`, `Member.Method.{Class,Static,Signature,Signature.Abstract}` | Same `name` domain. Preserve the parent's source without another `NameFrom`. |
+| `Member.Field.Signature`, `Module.External`, `Type.TypeAlias.Associated`, `TypeParameter.{Parameters,Value,Variadic}` | Optional `name` becomes required. The child's declaration carries presence. |
+| `Member.EnumMember.{Struct,Tuple}`, `Member.Method.Special` | Narrow `name` to the identifier domain or special method spelling where the map proves the restriction. Keep the original token, including underscores. |
+| `Type.Expression.Instantiation.Turbofish` | Narrow `type` as shown above. This also preserves a future generic target role. |
+
+**Limits.** The following differences need separate treatment.
+
+| Case | Decision |
+| --- | --- |
+| Compound shift assignments, comparison chains and overloaded shift declarations | Assignments already inherit `left` and `right`. Chains and operator declarations have different structure. No binary shift alias applies. |
+| `Type.Expression.Instantiation.Nullable`, `Type.Expression.Unary.Typeof`, `Statement.Goto.Case`, `Type.Expression.Reference.Raw` | A wrapped type, a value expression, a case expression and pointer writability respectively replace a different fact. Do not carry the old role across. |
+| Receiver parameters, inferred construction, implicit subscripts and bare calls | A missing `name`, `callee`, `object` or `arguments` supplies no alias. Macro groups and template arguments also change what is held. |
+| Qualified identifiers, labels, lifetimes, metavariables, negative numbers, raw strings and regex parts | Replacing leaf text with structure or vice versa changes the value. The portable `name` to `segment` migration is a change on the same interface. Its parent has no `name` slot to bind. |
+| `Type.Expression.Function.Constructor` | It adds `type` while retaining `returnType` from its parent. These slots cannot be collapsed on the strength of that addition. |
+| Generic targets, module sources and result annotations across unrelated owners | The common question still calls for `From` if adopted. A getter's `type` does not make `returnType` a getter slot. An import's `module` does not become an alias of a type import's `source`. |
+
 #### Written names and other slot roles
 
 **Planned · 2026-12-29.** The handwritten vocabulary says which slot supplies a semantic role. The [query condition](2026-12-25-queries-design.md#the-name-of-an-item) asks for one such role, the written name of an item. It works without a project. The separate [reference target](#declarations-and-reference-bearing-slots) describes what a use could denote. A call can refer to a function while the result of the call has no written name.
@@ -758,13 +843,13 @@ These are the initial declarations to put on the owning interfaces. The compiler
 | `Expression.Member` (also attribute, field and property spellings) | `NameFrom<'property'>` | `get().f` gives `f`. Neither `o.0` nor a computed key supplies an identifier. |
 | `Expression.MemberReference` | `NameFrom<'method'>` | Java `C::f` gives `f`. The keyword in `C::new` supplies none. |
 | `Expression.Instantiation` | `NameFrom<'function'>` | `a::f::<T>` gives `f` through the qualified target. |
-| `Type.Expression.Instantiation`, its `Turbofish` refinement and `Pattern.Expression.Instantiation` | `NameFrom<'type'>` | `Ns.Box<T>` gives `Box`. Follow the applied type, never an argument. `Turbofish` restates the slot and repeats the trait. |
+| `Type.Expression.Instantiation`, its `Turbofish` refinement and `Pattern.Expression.Instantiation` | `NameFrom<'type'>` | `Ns.Box<T>` gives `Box`. Follow the applied type, never an argument. `Turbofish` keeps the source through the narrower [`BoundTo` declaration](#type-and-narrowing). |
 | `Type.Element.Attributed` | `NameFrom<'type'>` | Java `Outer.@A Inner` gives `Inner` through the annotated segment. Never inspect the attributes. |
 | `Declaration.Named` and the single-name forms below | `NameFrom<'name'>` | A declaration supplies its own identifier. `type C = Box<T>` declares `C`. The type on the right separately gives `Box`. |
 
 **Qualified identifiers.** For the portable vocabulary, `segment` replaces `Identifier.Qualified.name` and supersedes the earlier choice of `qualifier` and `name` for that pair in [the slot census](../plans/2026-12-03-vocabulary-compiler-names.md#d-a-slots-name-says-its-role-the-user-2026-12-10). Reserve `name` for declared identity when authoring these interfaces. Keep `qualifier` optional and preserve the existing domain and grammar overrides for the last component, including generic and attributed segments. A one-component dotted identifier still has a segment. The portable slot change leaves the grammar getters intact. Until that migration the trait names the existing portable slot `name`. Change the trait and the portable slot together, with no fallback between spellings. This does not require splitting the leaf into a new `identifier.simple` path.
 
-**Single-name declarations.** Read the names relative to the namespace in the first column. The 45 entries include optional and restated sources. The right column marks direct use on the eligible arm only. A refinement inherits the source while it retains the slot. Removing, disabling or restating that slot ends inheritance. A refinement can declare the source again. For instance, `Type.Expression.Instantiation.Nullable` gives `type` a different meaning and omits the trait. In Python’s `Optional[T]` that slot holds the wrapped `T`. The wrapper supplies no name. Only a proven identifier arm participates. An absent name, a literal key, a computed declaration, a pattern or a grouped list cannot supply one by accident.
+**Single-name declarations.** Read the names relative to the namespace in the first column. The 45 entries include optional and restated sources. The right column applies only to the eligible arm. These rows describe the effective role. A refinement inherits the source through an unchanged slot or an explicit `BoundTo` link. A removal, disabled slot or unlinked replacement ends inheritance. A replacement may declare a new source. For instance, `Type.Expression.Instantiation.Nullable` gives `type` a different meaning and omits the trait. In Python’s `Optional[T]` that slot holds the wrapped `T`. The wrapper supplies no name. Only a proven identifier arm participates. An absent name, a literal key, a computed declaration, a pattern or a grouped list cannot supply one by accident.
 
 | Namespace | Required identity via `Declaration.Named` | Optional or form-dependent `NameFrom<'name'>` |
 | --- | --- | --- |
@@ -781,6 +866,7 @@ These are the initial declarations to put on the owning interfaces. The compiler
 - Within `Declaration.Member`, the getter and setter `Signature` and `Signature.Abstract`, `Constructor.{Compact,Signature}`, `Field.{Definite,Optional}`, `Method.Signature.Static` and `Property.{Definite,Signature,Signature.Abstract}` inherit the source. `Method.Special` supplies the original spelling, for example `__init__`, even when a capture also exposes the stem.
 - In `import { B as C } from "m"` the specifier supplies `C`. In `export { B as C }` the exported identity is also `C`. The referenced `export` or `local` remains `B`. Never infer a missing binding from a module, path or wildcard. A blank import supplies no declared identity. A default binding on an import clause never searches its specifiers.
 - With no source the item is unnamed. This includes ordinary and macro invocations in all positions, construction, subscripts, casts, function and class expressions, nullable wrappers, receiver parameters and `Declaration.Variable.Pattern`. Resolve aliases to their underlying form first. In particular, `Declaration.Member.Macro` aliases a macro invocation. A macro definition uses `name`, while an invocation has a separately testable `callee`.
+
 **Coverage check.** In the [compiled vocabulary snapshot](https://github.com/refactory-lang/sittir/actions/runs/52430358626) 74 distinct interfaces directly declare or restate `name`, counting the owning declarations once and excluding generated augmentations. The 45 entries above and `Identifier.Qualified` account for 46. The remaining 28 deliberately supply no name in this design.
 
 | Excluded interfaces | Reason |
@@ -789,6 +875,12 @@ These are the initial declarations to put on the owning interfaces. The compiler
 | `Declaration.Variable.Pattern`, `Declaration.Parameter.Receiver`, `Expression.Class`, `Expression.Function` | Keep patterns structural, respect the blocked receiver slot and leave expression values unnamed even if they contain a local binding. |
 | `Identifier.Label`, `Identifier.Lifetime`, `Declaration.TypeParameter.Lifetime` | Leave label and lifetime syntax to their own features. |
 | All 13 `Macro.Identifier.Metavariable` forms declaring `name` | Macro pattern syntax cannot supply an ordinary identifier by searching its tokens. |
+
+**Expanded vocabulary.** The [later snapshot](https://github.com/refactory-lang/sittir/actions/runs/52558790529) adds seven owners of `name`, bringing the distinct count to 81. None renames an inherited slot. The following decisions apply when those features are composed.
+
+- `Declaration.Type.Delegate`, `Declaration.Member.Event` and `Declaration.Member.Destructor` take their written identifier through `Declaration.Named`. A field-like event with only a declarator list has no singular name.
+- `Expression.Declaration` and `Clause.Comprehension.Let` can supply the one identifier they introduce. Exclude pattern arms. A designation on `Pattern.Expression.Call.Construct` or `Pattern.Expression.Collection.List` identifies a binding inside the pattern. Keep the containing pattern unnamed.
+- The getter and setter features now also admit forms without an explicit name. Require `Declaration.Named` only on the named forms. The accessor with no name never takes one from an enclosing property.
 
 ##### Other uses of the same declaration
 
@@ -799,9 +891,8 @@ These are the initial declarations to put on the owning interfaces. The compiler
 | What received explicit type arguments? | `From<'genericTarget', 'function'>` on expression instantiation and `From<'genericTarget', 'type'>` on type and pattern instantiation | `a::f::<T>` yields the whole `a::f`. If adopted, a shared instantiation interface can take the slot once and supply both roles. Exclude nullable wrappers, ordinary calls and subscripts. |
 | What module was written? | `From<'moduleSource', 'module'>` on imports, from-imports and re-exports with a module, `From<'moduleSource', 'source'>` on `Type.Expression.Call.Import` | Preserve a string, relative module or expression as written. Keep the qualifier, imported binding and resolved file separate. |
 | What single result annotation was written? | `From<'resultAnnotation', 'returnType'>` on functions, methods and call signatures, `From<'resultAnnotation', 'type'>` on a getter | An omitted annotation stays absent. Do not infer a type from the body, collapse Go's `results` list or follow a cast. |
-| Which operands form a binary expression? | Left and right roles could use `left` and `right` on ordinary binaries and `operand` and `count` on shifts | Read each side independently and preserve the shift count's specific meaning. Exclude comparison chains and assignment targets. |
 
-Start with the generic target when a second role is needed. A single feature interface parameterized by `S` could extend both `From<'genericTarget', S>` and `NameFrom<S>`. This would preserve the different outcomes for `a::f::<T>` without renaming `function` or `type` to `target`.
+Use [`BoundTo` for shifts](#inheritance-audit) because binary expressions already own `left` and `right`. Start with the generic target when a second semantic role is needed. A single feature interface parameterized by `S` could extend both `From<'genericTarget', S>` and `NameFrom<S>`. This would preserve the different outcomes for `a::f::<T>` without renaming `function` or `type` to `target`.
 
 Prefer a shared interface when the role already has a common slot, as with callable `parameters`, access `object` or declaration `type`. A single source cannot choose between `local`, `export` and `name` by context, expand grouped names or destructuring, or count arguments through different wrappers. Keep those questions separate. This facility has no arbitrary callbacks, path strings, fallback lists or language-specific semantics.
 
@@ -916,7 +1007,7 @@ Names converge before kinds. The rules govern the names the vocabulary uses and 
      - `rename` for an import alias (`import a as b`, `use a as b`: `{ name: 'a', rename: 'b' }`);
      - `name` for a struct field initializer's field, beside its `value`;
      - `argument` for a rust type argument, beside its `bounds` (`Iterator<Item: Copy>`: `{ argument: 'Item', bounds: ['Copy'] }`);
-     - `operand` and `count` for a shift (`a << b`), while other binaries keep `left` and `right`. Both are optional, as a binary's `left` and `right` are (the user, 2026-11-16: "Approve all listed");
+     - `operand` and `count` for a shift (`a << b`), while other binaries keep `left` and `right`. These are the canonical slots. The [inherited read names](#inherited-slots-with-boundto) preserve this choice. Both are optional, as a binary's `left` and `right` are (the user, 2026-11-16: "Approve all listed");
      - `expression` for a yield's operand and a parenthesized spread's spread, and `body` for an ambient declaration, as for `statement.labeled`;
      - `value` for a typescript literal type, its one slot, which stays a kind of its own;
      - python's `def f(x=1)` takes the path `declaration.parameter.defaulted`, so its slot stays `default`, as `declaration.parameter.typed_default` and every typescript parameter read it.

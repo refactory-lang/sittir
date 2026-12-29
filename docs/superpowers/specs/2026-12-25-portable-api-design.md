@@ -63,7 +63,7 @@ The same `getter({ … })` on a typescript engine writes `get x() {⏎  return 1
 		  statements: [{ $path: 'statement.return', expression: { $path: 'literal.number.integer', $value: 1 } }] }] }] }
 ```
 
-**The whole file, at once, as plain data.** It isn't lazy: a lazy slot would have to be a getter, a proxy or a function, and then a structure would be no input for a build and no JSON.
+**The whole file, at once, as plain data.** Every slot is materialized by the time the read returns. The [planned inherited spellings](#reading-an-inherited-slot) can forward to data already present on the structure.
 
 - **Every root reads as `file`,** whatever its grammar calls it. A grammar whose root has no such path isn't generated.
 - **What the vocabulary can't express stays in its slot as the node itself:** a kind no path claims, a node a syntax error sits on, a modifier no form builds. A build passes it through. In python's `x = = 1` the `1` stays a node. So does whatever holds a token that the parser only made up, such as a missing `)`: it is never read as if it stood there (the user, 2026-11-08).
@@ -113,6 +113,20 @@ An `else` that holds one `if` is written as the language writes it, `else if (d)
 - A token reads as its text, never as a number that names its kind. *Kind ids have no meaning in the portable API* (the user, 2026-11-17).
 
 **Numbers.** `$value` is the number the language means: python's old `0377` is 255. What else is written at it has slots of its own, such as rust's `suffix` or python's `imaginary`.
+
+### Reading an inherited slot
+
+**Planned.** A [`BoundTo` declaration](2026-09-13-bindings-and-vocabulary-design.md#inherited-slots-with-boundto) allows two names for one slot on a portable read. For `x << n`, the complete data still has three keys.
+
+```json
+{"$path":"expression.binary.shift.left","operand":"x","count":"n"}
+```
+
+On that read, `shift.left === shift.operand` and `shift.right === shift.count`. This is identity even when the item is an object. An absent optional slot gives `undefined` through either spelling. A missing slot on a form has no alias. Physical slot presence is checked on the canonical member.
+
+- Only `operand` and `count` are data slots. On portable structures returned by parsing or projection, provide `left` and `right` as read-only, non-enumerable forwarding properties. Both see the current value. This is a narrow exception to the plain-data rule in §2. It needs no deferred tree reads, proxy, second storage location or live engine. Projecting equivalent parsed and built nodes must give the same result.
+- `Object.keys`, JSON, spreads, child walks and comparisons of the data see each canonical slot once. Property descriptor inspection can see the aliases too. A plain copy or a JSON round trip keeps the canonical data only. A fresh portable read restores the aliases. Type copied data as canonical input wherever the distinction matters.
+- Accept the read itself as a build input. Builders and edits use the canonical names. Never consume the forwarding properties as additional input. Reject an explicitly supplied alias as a data slot, alone or alongside its canonical key. Preserve both the optionality and any narrower value type on both reads. Keep aliases out of the set of keys from which the builder derives inputs. No ordinary grammar accessor changes.
 
 ## 4. What a build takes
 
@@ -181,7 +195,7 @@ typescript.build.declaration.function(one);   // function one() {⏎  return 1;�
 
 A language's package exports its map under its name (the user, 2026-12-26), for lines such as `V.BuildInput<PythonMap, 'clause.catch'>`: `import type { PythonMap } from '@sittir/python'`.
 
-- **A read type and an input type.** Only the read type is written. The input type is derived from it, so everything that can be read can be built.
+- **A read type and an input type.** Only the read type is written. The input type is derived from its canonical slots, so everything that can be read can be built. Inherited read aliases share the value type of the specialized slot and introduce no extra input.
 - **A map may narrow, never widen, and never take away.** One that is wider than the vocabulary doesn't compile. What a language lacks is a feature it doesn't have, and the error names that feature.
 - **Features are the unit.** A language that has a feature has all of it. Where a language would have only a part, the feature is split. Features extend each other without limit, and a feature that only combines others is a *composition*, such as c-like or object-oriented. There is no language that has everything.
 - **What one language has alone** is a feature of its own area, written by hand in the vocabulary (`PythonStatements`). When a second language needs it, it becomes a shared one.
@@ -214,6 +228,8 @@ A tie that remains stops the generation. Nothing is guessed at run time, and the
 **From claims to code.** `bindings.scm` says which grammar kind reads as which path, and the vocabulary says whether a name is a kind, a modifier or a slot. The generator joins the two once, for reading and building alike, and never guesses from a grammar's shape: a keyword or a choice decides nothing. A name that the vocabulary doesn't have is reported, and nothing is generated for it. A modifier that the vocabulary moves between the path and `$modifiers` keeps the names of its guard and its step.
 
 **A claim's slot name is the grammar's name too.** Where a claim names a slot that is a field of the grammar, the field takes the name in the parser, in the ordinary builders and here (the user, 2026-11-20 and 2026-12-25).
+
+**Planned scope of the naming rule.** `BoundTo` reuses the existing child key in the binding. It never renames the grammar field. The [qualified identifier migration](2026-09-13-bindings-and-vocabulary-design.md#where-namefrom-applies) has a different purpose. For that migration only, keep the existing grammar name and project the final component as `segment` on the portable side. This exception to the shared spelling above preserves `QualifiedIdentifier.name` and existing grammar builders.
 
 ## 8. Several grammar kinds under one name
 
