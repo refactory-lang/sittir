@@ -346,8 +346,15 @@ export function nativeSlotReader(node: object, accessor: string): ((this: object
 }
 
 export function slotItems(node: object, accessor: string): readonly unknown[] {
+	return itemsRead(node, slotReader(node, accessor));
+}
+
+export function getterItems(node: object, accessor: string): readonly unknown[] {
+	return itemsRead(node, (node as Record<string, unknown>)[accessor]);
+}
+
+function itemsRead(node: object, read: unknown): readonly unknown[] {
 	if (opaqueText(node) !== undefined) return [];
-	const read = slotReader(node, accessor);
 	const value = typeof read === 'function' ? (read as () => unknown).call(node) : read;
 	return Array.isArray(value) ? value : value === undefined ? [] : [value];
 }
