@@ -1,5 +1,6 @@
+import { isDeepStrictEqual } from 'node:util';
 import type { AnyUntypedNode, PortableCarry } from '@sittir/types';
-import { createPortableNativeEngine, createStrictNativeEngine, loadCorpusEntries, loadDelimiterSpellings, loadFlagTokens, loadLanguageForGrammar, loadNodeModel, loadPathReader, treeParser, type CorpusEntry, type ValidatorSkip } from './common.ts';
+import { createPortableNativeEngine, createStrictNativeEngine, loadCorpusEntries, loadDelimiterSpellings, loadFlagTokens, loadLanguageForGrammar, loadNodeModel, loadPathReader, treeParser, type CorpusEntry, type TSNode, type ValidatorSkip } from './common.ts';
 import { loadRenderReparseContext, renderReparse } from './read-render-parse.ts';
 
 export type PortableRoundTripStage = 'read' | 'build' | 'render' | 'reparse' | 'ast';
@@ -40,6 +41,35 @@ export interface PortableRoundTripResult {
 
 const messageOf = (error: unknown): string => (error instanceof Error ? error.message : String(error));
 
+const SEPARATOR_TOKENS = new Set([',', ';']);
+const DELIMITER_TOKEN = /^[\p{L}#]*(['"`])\1*#*$/u;
+
+const quoteOf = (node: TSNode): string | undefined => (node.childCount === 0 ? DELIMITER_TOKEN.exec(node.text)?.[1] : undefined);
+
+export function watchedTokens(node: TSNode, delimiter = false, tokens: string[] = []): readonly string[] {
+	if (node.childCount === 0) {
+		if (!node.isNamed && SEPARATOR_TOKENS.has(node.text)) return tokens;
+		const token = delimiter ? node.text.replaceAll(/['"`]/g, '') : node.text;
+		if (token !== '') tokens.push(token);
+		return tokens;
+	}
+	const last = node.childCount - 1;
+	const opened = last > 0 ? quoteOf(node.child(0)!) : undefined;
+	const delimited = opened !== undefined && opened === quoteOf(node.child(last)!);
+	for (let at = 0; at <= last; at++) watchedTokens(node.child(at)!, delimited && (at === 0 || at === last), tokens);
+	return tokens;
+}
+
+function comparable(value: unknown): unknown {
+	if (Array.isArray(value)) return value.map(comparable);
+	if (typeof value !== 'object' || value === null) return value;
+	if (!('$path' in value) && '$type' in value) {
+		const carried = value as { readonly $type: unknown; $render(): unknown };
+		return { $type: carried.$type, text: String(carried.$render()).trim() };
+	}
+	return Object.fromEntries(Object.entries(value).flatMap(([key, held]) => (typeof held === 'function' ? [] : [[key, comparable(held)]])));
+}
+
 export async function runPortableRoundTrip(grammar: string, entries: readonly CorpusEntry[] = loadCorpusEntries(grammar)): Promise<PortableRoundTripResult | undefined> {
 	const pathOf = await loadPathReader(grammar);
 	if (pathOf === undefined) return undefined;
@@ -62,6 +92,10 @@ export async function runPortableRoundTrip(grammar: string, entries: readonly Co
 	const erred: PortableRoundTripCarried[] = [];
 	const armless: PortableRoundTripArmless[] = [];
 	const excluded: ValidatorSkip[] = [];
+	const readsAlike = (structure: object, source: TSNode, rendered: string): boolean => {
+		using again = parser.parse(rendered);
+		return isDeepStrictEqual(watchedTokens(source), watchedTokens(again.root)) && isDeepStrictEqual(comparable(structure), comparable(portable.parse(rendered)));
+	};
 	for (const { name, source } of entries) {
 		const carries: PortableRoundTripCarry[] = [];
 		const faults: PortableRoundTripCarry[] = [];
@@ -101,10 +135,11 @@ export async function runPortableRoundTrip(grammar: string, entries: readonly Co
 			if (outcome.status === 'excluded') errors.push({ entry: name, stage: 'reparse', message: outcome.reason, rendered: outcome.rendered });
 			else if (outcome.status === 'failed') errors.push({ entry: name, stage: 'reparse', message: outcome.message, rendered: outcome.rendered });
 			else {
+				const respelled = outcome.astDiff !== null && readsAlike(structure, tree.root, outcome.rendered);
 				pass++;
-				if (outcome.astDiff === null) {
+				if (outcome.astDiff === null || respelled) {
 					astMatchPass++;
-					if (tolerance.normalized.length > 0) spellingNormalized++;
+					if (respelled || tolerance.normalized.length > 0) spellingNormalized++;
 					if (tolerance.reordered.length > 0) flagReordered++;
 				}
 				else astMismatches.push({ entry: name, stage: 'ast', message: outcome.astDiff, rendered: outcome.rendered });

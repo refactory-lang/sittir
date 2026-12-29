@@ -130,7 +130,7 @@ export function formatGrammarCounts(counts: GrammarCounts): string {
 		...(portableRoundTrip === undefined
 			? []
 			: [
-					`  portable-round-tripPass=${portableRoundTrip.pass}    portable-round-tripTotal=${portableRoundTrip.total}    portable-round-tripAstMatchPass=${portableRoundTrip.astMatchPass}    portable-round-tripFlagReordered=${portableRoundTrip.flagReordered}    portable-round-tripCarriedNodes=${carriedNodes(portableRoundTrip)}    portable-round-tripExcluded=${portableRoundTrip.excluded.length}`
+					`  portable-round-tripPass=${portableRoundTrip.pass}    portable-round-tripTotal=${portableRoundTrip.total}    portable-round-tripAstMatchPass=${portableRoundTrip.astMatchPass}    portable-round-tripSpellingNormalized=${portableRoundTrip.spellingNormalized}    portable-round-tripFlagReordered=${portableRoundTrip.flagReordered}    portable-round-tripCarriedNodes=${carriedNodes(portableRoundTrip)}    portable-round-tripExcluded=${portableRoundTrip.excluded.length}`
 				])
 	];
 	const rtFails = formatFirstFailures(
