@@ -60,8 +60,18 @@ Rules:
 - **Children and descendants are what stands in the slots:** no punctuation, no comments, and no flag such as `static`. A value that is one fixed word, such as rust's `i32` or python's `pass`, comes as the number of its kind, as its accessor gives it. They come in the order in which the form holds its slots, which on every source of the corpora is the order of the code.
 - **A union of kinds** has the slots that all of them have.
 - **Built and changed code can be searched too,** in both storages, with the same views, conditions and order of hits (the user, 2026-12-28). A built node, the copy that `$with` returns, a tree after `$update` and every part of them offer `$query()`. How it is done is in [section 9](#code-that-was-built-or-changed). *Not built. Today only code that was read can be searched, and one edit takes `$query` from every node of its tree.*
-- **A draft can't be searched.** It is over when its function ends.
-- **An edit ends the queries made before it.** A view or a walk that was begun refuses its next step in both storages: "this node was read before an edit changed its tree: read it again from its root".
+- **By type,** every built node with slots has `$query`, as a read one does, and its views hold built nodes. The empty form of a kind has the views of the full kind, so an empty block can still stand wherever a block can. *Not built.*
+- **A draft can be searched too** (*proposed, not ruled, not built*). `draft.$query()` searches the draft as it stands when the loop begins, with the writes made so far. A hit is the part of the draft that stands there, so the loop can change it. What the loop writes adds no hit and takes none away, as in [section 8](#8-edits-in-a-loop):
+
+  ```ts
+  fn.$update(draft => {
+  	for (const call of draft.$query(py.kinds.Call)) call.callee = 'traced';
+  });
+  ```
+
+  Without it a callback can search `fn` itself, which stays as it was until the callback ends, but it can't change what it finds there.
+- **`$update` ends the queries made before it** on that tree. A view, or a walk that was begun, refuses its next step in both storages: "this node was read before an edit changed its tree: read it again from its root". An `$update` that fails or writes nothing ends none.
+- **`$with` and `$withEdits` end none.** They return a copy and leave the receiver as it was, so a view over the receiver goes on.
 - **An unknown name** on `$query()` is refused, and so is writing to it. Symbols and `then` read as `undefined`, so nothing breaks when JavaScript itself looks for them.
 - **A kind is asked for** by its number, by a supertype, or by a [portable path](#5-portable-paths). A path the language doesn't have finds nothing. Something that is no kind is an error.
 
@@ -261,7 +271,7 @@ fns.forEach(fn => root.$update(d => { d.statements.push(testFor(fn)); }));
 - **In arena storage the walk reads the records** and makes a node only for a hit.
 - **A condition on a changed node is tested in JavaScript,** by the evaluator of [section 10](#10-two-evaluators-one-meaning). It asks the node for its slots by name. No generated table is read.
 - **A text condition on a built or changed node with parts** renders that node, as the table below says.
-- **After a print that makes the tree stand as read again,** all of it is Rust's again.
+- **Where a print leaves a tree standing as read,** all of it is Rust's again. No print does so today.
 
 ### Where a text comes from
 
