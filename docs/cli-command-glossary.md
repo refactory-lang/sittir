@@ -754,6 +754,7 @@ Time built trees in interleaved A/B process pairs under a fixed sampling policy,
 - `--rows <rows...>` — Only these rows, and only the workers that time them: corpus, built, render, hydration and library rows by name, construction, commented-list and validation steps as construction:<step>, commented-list:<step> and validation:<step>; the corpus worker skips the renders and edits none of them times, the construction worker the long list; takes no --kinds, and adds the forced-collection work when it names matchedPipelineMs
 - `--gc` — Add the forced-collection work: the corpus pipeline again after forced GC, retained memory and the held-tree kinds
 - `--identity <version>` — The version whose renders and edits every version must hold (the base unless named); where it differs from the base, the base may be held
+- `--ceilings <versions...>` — The arena versions that fail the run over an arena memory ceiling (every version unless named); a reference tree built before a ceiling came down is over it
 - `--aa <pairs>` — An A/A run of the first version alone, with this many pairs per kind and grammar
 - `--profile <profile>` — The cargo profile every tree's addons were built under (the base's stamp unless named)
 - `--hold-peers` — On macOS, keep other sessions' work on the efficiency cores for the whole run

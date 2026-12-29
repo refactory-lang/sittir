@@ -730,58 +730,43 @@ The reference summary as Markdown: what was measured and how, the output differe
 
 Summarizes the copies into the Markdown file named and `summary.json` beside it, prints the Markdown and appends it to `$GITHUB_STEP_SUMMARY` when that is set; 1 when any output difference was found, else 0. The script's entry point, `<out.md> <copy dir>...`, which the corpus reference workflow runs from the built tools package.
 
-### `packages/tools/src/profile/paired-memory.ts::ARENA_CLASSES`
+### `packages/tools/src/profile/paired-memory.ts::ARENA_FIGURES`
 
-The classes of arena chunk the held rows report, each with the row it is reported as, the field of `arenaMemory()` it is read from, the multiple of the source bytes the design expects of it, and its ceiling. A ceiling is a multiple of the corpus's source bytes, the same for every grammar. It is set from the first measurement of the class counters, rounded up, and only comes down. A measurement past its expectation is a finding with an owner, never a reason to raise the expectation. An engine that counts no such class adds no row.
+The figures the engine reports about its built arena that have a ceiling, each with the field of `arenaMemory()` it is read from: the bytes of its chunks, and of them the bytes of their count tables. The engine reports no bytes by class of chunk, so none has a ceiling of its own.
 
-### `packages/tools/src/profile/paired-memory.ts::CHUNK_ALLOWANCE_BYTES`
+### `packages/tools/src/profile/paired-memory.ts::ArenaFigure`
 
-What every bound adds for the one chunk of a class that is partly filled.
+The name of one of those figures, as a worker's rows carry it (see `ARENA_FIGURES`).
 
-### `packages/tools/src/profile/paired-memory.ts::arenaReadings`
+### `packages/tools/src/profile/paired-memory.ts::ArenaCeilings`
 
-One reading for each held kind, grammar, version and class: the largest figure that version's workers read. It takes each worker's own rows, not the pairs', because a pair holds only the rows its base tree reports and a ceiling must apply to a class the base does not count.
+The most bytes each figure may be. A figure without one is read and not judged.
 
-### `packages/tools/src/profile/paired-memory.ts::arenaSection`
+### `packages/tools/src/profile/paired-memory.ts::HELD_CEILINGS`
 
-The summary's table of those readings.
-
-### `packages/tools/src/profile/paired-memory.ts::ArenaClass`
-
-One class of arena chunk as the held rows report it (see `ARENA_CLASSES`).
-
-### `packages/tools/src/profile/paired-memory.ts::arenaClassValues`
-
-The held rows' values for the classes an engine's `arenaMemory()` reports; object storage reports none.
-
-### `packages/tools/src/profile/paired-memory.ts::classBound`
-
-A multiple of the source bytes plus the chunk allowance.
-
-### `packages/tools/src/profile/paired-memory.ts::ArenaReading`
-
-One version's figure for one class, against its expectation and ceiling.
-
-### `packages/tools/src/profile/paired-memory.ts::ArenaMeasurement`
-
-One worker's rows with the source bytes it parsed.
+The ceilings of the held rows, by grammar, the same for all three held modes. Each is the measured figure exactly, not a rounded one, and only comes down: a change that shrinks a figure lowers its ceiling, and one that grows it fails the run. They are amounts and not multiples of the source bytes, because the corpora are 0.7 to 15 KB of source and one chunk's allowance held every count table without any multiple. A grammar with no entry is measured and not judged.
 
 ### `packages/tools/src/profile/paired-memory.ts::REBUILT_CEILINGS`
 
-The absolute ceiling, in bytes, on the arena chunk bytes each rebuilt row adds: 1,048,576 for `rebuilt-flat` and 1,572,864 for `rebuilt-nested`. A rebuilt row has no corpus, so unlike a held row's multiple of the source bytes the figure is one amount. Each is the first measurement on a master build with the long-run rule (1,031,132 and 1,568,182 bytes, identical in every worker), rounded up to a whole `CHUNK_ALLOWANCE_BYTES`, and may only come down.
+The ceiling on the arena chunk bytes of each rebuilt row. A rebuilt row has no corpus, and each ceiling is the first measurement on a master build with the long-run rule (1,031,132 and 1,568,182 bytes, identical in every worker), rounded up to the next 64 KiB. They only come down.
 
-### `packages/tools/src/profile/paired-memory.ts::RebuiltReading`
+### `packages/tools/src/profile/paired-memory.ts::arenaValues`
 
-One version's reading of a rebuilt row on a grammar: the largest arena chunk bytes any of its workers read, the row's ceiling, and whether the reading is over it. An arena worker that read no finite figure leaves `bytes` null and the reading `unread`, which fails the run as an over-ceiling reading does.
+A held row's values for the figures an engine's `arenaMemory()` reports; object storage reports none.
 
-### `packages/tools/src/profile/paired-memory.ts::RebuiltMeasurement`
+### `packages/tools/src/profile/paired-memory.ts::ArenaMeasurement`
 
-What a rebuilt worker reports for a reading: its kind, grammar, version, the storage it ran in, and its rows.
+What one worker reports for a reading: its kind, grammar, version, the storage it ran in, and its rows.
 
-### `packages/tools/src/profile/paired-memory.ts::rebuiltReadings`
+### `packages/tools/src/profile/paired-memory.ts::ArenaReading`
 
-The readings of the rebuilt rows: each version's largest `arenaChunkBytes` per kind and grammar, against `REBUILT_CEILINGS`. A kind with no ceiling, or a worker in object storage (which has no arena), yields none; an arena worker that reported no figure, an empty one or one that is not a finite number yields an `unread` reading, so a missing counter cannot pass as a clean run.
+One version's figure for one kind and grammar: the largest any of its workers read, its ceiling, whether it is over it, and whether its version is held to the ceilings (`judged`). `bytes` is null and `unread` true where a worker reported no finite figure.
 
-### `packages/tools/src/profile/paired-memory.ts::rebuiltSection`
+### `packages/tools/src/profile/paired-memory.ts::arenaReadings`
 
-The summary's table of the rebuilt rows' arena chunk bytes against their ceilings. A reading over its ceiling is named, and fails the run as a held row does.
+One reading for each held or rebuilt kind, grammar, version and figure. It takes each worker's own rows, not the pairs', because a pair holds only the rows its base tree reports. A held worker must report both figures and a rebuilt one its chunk bytes: an arena worker that lacks one, or reports one that is not a finite number, leaves the reading unread, which fails the run as an over-ceiling reading does, so a missing counter cannot pass as a clean run. A worker in object storage has no arena and yields none. `held` names the versions that fail the run with a figure over a ceiling, every version unless named: the ceilings are the ones of the code under test, and a reference tree built before one came down is over it. A missing figure fails the run whichever version lacks it.
+
+### `packages/tools/src/profile/paired-memory.ts::arenaSection`
+
+The summary's table of those readings, in bytes. A held row below its ceiling says so, so the ceiling gets lowered; a rebuilt row does not, since its ceiling is rounded up.
+

@@ -31,6 +31,7 @@ test('measures each tree in object and arena storage, and compares each storage 
 		'feature-arena/feature'
 	]);
 	assert.deepEqual(after(args, '--identity'), ['base']);
+	assert.deepEqual(after(args, '--ceilings'), ['feature-arena']);
 	assert.deepEqual(after(args, '--profile'), ['release']);
 	assert.deepEqual(after(args, '--gc'), []);
 	assert.equal(after(args, '--rows'), undefined);
@@ -45,11 +46,13 @@ test('lets master stand for a merge base whose code equals it', () => {
 	assert.deepEqual(versionsOf(args), ['master=/t/master', 'feature=/t/feature']);
 	assert.deepEqual(after(args, '--versus'), ['feature/master']);
 	assert.deepEqual(after(args, '--identity'), ['master']);
+	assert.ok(!args.includes('--ceilings'), 'object storage has no arena to hold');
 });
 
 test('compares each candidate with the base and with feature, in both storages, and with itself across storages', () => {
 	const args = pairedArgs(run({ refs: refs({ candidates: { split: { commit: 'c', ref: 'perf/split' } } }) }));
 	assert.deepEqual(versionsOf(args).slice(-2), ['split=/t/split', 'split-arena=/t/split@arena']);
+	assert.deepEqual(after(args, '--ceilings'), ['feature-arena', 'split-arena']);
 	assert.deepEqual(
 		after(args, '--versus').filter((comparison) => comparison.includes('split')),
 		['split/base', 'split-arena/base-arena', 'split/feature', 'split-arena/feature-arena', 'split-arena/split']
