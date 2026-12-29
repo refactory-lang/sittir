@@ -2388,7 +2388,7 @@ How a grammar's nodes read as vocabulary paths: the kinds of each path, each kin
 
 ### `packages/model/src/portable-read-table.ts::PortablePath`
 
-The kinds read at or under a path; the `$path`s of the structures its guard holds for (`reads`: every read path of the grammar with the path's facts); whether the path is a namespace or an alias, which name no kind of their own; and what the aliases the language holds there reach.
+The kinds read at or under a path; the `$path`s of the structures its guard holds for (`structurePaths`, as `structurePathsAt` states them); whether the path is a namespace or an alias, which name no kind of their own; and what the aliases the language holds there reach.
 
 ### `packages/model/src/portable-read-table.ts::PortableReadEntry`
 

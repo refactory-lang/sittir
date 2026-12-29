@@ -1,7 +1,12 @@
-import type { GuardedPath } from './portable-is.ts';
+import type { StructurePaths } from '../overlays/portable/namespaces.ts';
+
+export interface StructuredPath {
+	readonly path: string;
+	readonly structure: StructurePaths;
+}
 
 export interface PortableStructuresEmitInput {
 	readonly imports: { readonly values: string };
-	readonly paths: readonly Pick<GuardedPath, 'path' | 'structure'>[];
-	readonly unread: readonly { readonly path: string; readonly namespace: boolean }[];
+	readonly paths: readonly StructuredPath[];
+	readonly unread: readonly (StructuredPath & { readonly namespace: boolean; readonly through: readonly string[] })[];
 }

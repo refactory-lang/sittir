@@ -206,21 +206,21 @@ The `namespaces` section of `node-model-portable.json5`. Per depth (`NamespaceLe
 
 ### `packages/codegen/src/emitters/overlays/portable/namespaces.ts::NamespaceNode`
 
-One level of the portable namespace tree: its dotted path, the kinds whose readings carry every fact it names, those readings themselves (`reads`, the `$path`s a structure can carry that its guard holds for), and its child levels by segment.
+One level of the portable namespace tree: its dotted path, the kinds whose readings carry every fact it names, the `$path`s of the structures its guard holds for (`structurePaths`), and its child levels by segment.
 
 Its `targets` are what the aliases at or beneath it reach in this language.
 
-### `packages/codegen/src/emitters/overlays/portable/namespaces.ts::Reads`
+### `packages/codegen/src/emitters/overlays/portable/namespaces.ts::StructurePaths`
 
-A path and the `$path`s its guard holds for.
+The `$path`s a path's guard holds for: every `$path` that is one of `under` or lies under one, and each of `also`.
 
-### `packages/codegen/src/emitters/overlays/portable/namespaces.ts::ComposedReads`
+### `packages/codegen/src/emitters/overlays/portable/namespaces.ts::structurePathsAt`
 
-A path's `$path`s as a test writes them: `own`, listed, and `of`, the paths under it whose tests it calls.
+The `$path`s of the structures a guard of a path holds for. A structure is data without a language, so they are the vocabulary's: the path itself and what lies under it, and what the language's own aliases place there (`aliasTargets`), each a root in `under`; and in `also`, the kind paths that state the path's facts in another order (`declaration.member.method.public.static` at `declaration.member.method.static`), which no root covers. A grammar's own readings play no part, so a structure another language read is answered too. The structures module tests them at run time and `PortableStructurePaths` types them.
 
-### `packages/codegen/src/emitters/overlays/portable/namespaces.ts::composedReads`
+### `packages/codegen/src/emitters/overlays/portable/namespaces.ts::readsStating`
 
-How a path's guard tests a `$path`, or nothing where it holds only the path itself. A child whose every `$path` the path also holds is tested by calling it, so only what no child covers is listed. A child that holds a `$path` the parent doesn't is left out of the calls, since calling it would widen the parent. The structures module and the `PortableStructurePaths` types are both written from it.
+The paths a language reads that state a path's facts, the broadest of them: one whose facts another of them already states is left out, and of two that state the same facts in another order one stays. A path of the contract's tree that no reading is spelled under (csharp's `declaration.member.operator.public`, read as `…operator.conversion.explicit.public`) has its surface guard written from the language's guards at these.
 
 ### `packages/codegen/src/emitters/overlays/portable/namespaces.ts::MutableNode`
 

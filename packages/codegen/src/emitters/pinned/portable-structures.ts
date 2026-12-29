@@ -1,5 +1,5 @@
 import type { PortableStructuresEmitInput } from '../inputs/portable-structures.ts';
-import type { B, Expression, Operand, Statement } from './code.ts';
+import type { B, Expression } from './code.ts';
 import type { PinnedKinds } from './engine.ts';
 import type { EmitBuilt } from './index.ts';
 import { readKitOf } from './portable-read-kit.ts';
@@ -20,22 +20,12 @@ const holdsUnread = ({ unread, children }: PathNode): boolean => unread !== unde
 export function emitPortableStructures(builders: B, input: PortableStructuresEmitInput, pin: string, kinds: PinnedKinds): EmitBuilt {
 	const { t, id, call, dot, str, binary, paren, constant, lambda, or, value, object, pair, spread, moduleOf } = readKitOf(builders, NO_SLOTS, input.imports, pin, kinds);
 
-	const tests: Statement[] = [];
-	const names = new Map<string, string>();
-	const nameOf = new Map<string, string>();
-	const testFor = ({ path, structure = { own: [path], of: [] } }: Guarded): Expression => {
-		const calls = structure.of.map((child) => nameOf.get(child)!);
-		const key = JSON.stringify([structure.own, calls]);
-		let name = names.get(key);
-		if (name === undefined) {
-			name = `structures${names.size}`;
-			names.set(key, name);
-			const held: Operand[] = [...structure.own.map((read) => binary(id('path'), '===', str(read))), ...calls.map((test) => call(id(test), id('path')))];
-			tests.push(constant(name, lambda(or(held), 'path')));
-		}
-		nameOf.set(path, name);
-		return id(name);
-	};
+	const testFor = ({ path, structure: { under, also } }: Guarded): Expression =>
+		under.length === 1 && under[0] === path && also.length === 0
+			? call(value('pathsUnder'), str(path))
+			: lambda(or([...under.map((root) => call(value('liesUnder'), id('path'), str(root))), ...also.map((read) => binary(id('path'), '===', str(read)))]), 'path');
+
+	const anyOf = (reads: readonly string[]): Expression => lambda(or(reads.map((read) => call(read.split('.').reduce<Expression>((at, segment) => dot(at, segment), id('is')), id('value')))), 'value');
 
 	const root: PathNode = { children: new Map() };
 	const nodeAt = (path: string): PathNode => {
@@ -50,7 +40,9 @@ export function emitPortableStructures(builders: B, input: PortableStructuresEmi
 			...[...children].map(([segment, node]) => {
 				const guard = dot(guards, segment);
 				const beneath = node.children.size === 0 ? [] : [nested(node, guard)];
-				return pair(segment, node.path === undefined ? call(value('unreadGuard'), ...beneath) : call(value('structureGuard'), guard, testFor(node.path), ...beneath));
+				if (node.path !== undefined) return pair(segment, call(value('structureGuard'), guard, testFor(node.path), ...beneath));
+				const { through } = node.unread!;
+				return pair(segment, through.length === 0 ? call(value('unreadGuard'), testFor(node.unread!), ...beneath) : call(value('structureGuard'), anyOf(through), testFor(node.unread!), ...beneath));
 			})
 		);
 
@@ -68,5 +60,5 @@ export function emitPortableStructures(builders: B, input: PortableStructuresEmi
 
 	const surface = frozen(pair('is', call(dot(id('Object'), 'freeze'), nested(root, id('is')))), pair('kinds', frozen(spread(id('kinds')), ...kindsAt(root, id('kinds')))));
 	const made = t.exportStatementDefaultDeclaration({ content: constant('portableStructures', lambda(paren(surface), 'is', 'kinds')) });
-	return { root: moduleOf([...tests, made]), diagnostics: [] };
+	return { root: moduleOf([made]), diagnostics: [] };
 }

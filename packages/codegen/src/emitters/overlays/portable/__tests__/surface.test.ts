@@ -27,18 +27,20 @@ const input = async (scm: string): Promise<GrammarInput> => ({
 
 const kindIdOf = (kind: string): string => `TSKindId.${kind[0]!.toUpperCase()}${kind.slice(1)}`;
 
-const emit = async (scm: string, changed: Partial<PortableSurfaceConfig> = {}) =>
-	emitPortableSurface({
+const emit = async (scm: string, changed: Partial<PortableSurfaceConfig> = {}) => {
+	const { readEntries } = resolveRoutes(await input(scm));
+	return emitPortableSurface({
 		nodeType: 'TestNode',
 		namespaces: new Set(),
 		aliases: [],
-		root: namespaceTree(resolveRoutes(await input(scm)).readEntries),
+		root: namespaceTree(readEntries, [], []),
 		kindIdOf,
 		textsOf: fixedTextsOf([], [], kindIdOf),
 		modifierTypes: [],
 		slotModifierTypes: [],
 		...changed
 	});
+};
 
 const SCM = [
 	'(binary operator: "+") @expression.binary.add',
@@ -71,8 +73,8 @@ describe('emitPortableSurface', () => {
 			'\t"expression.call": PortableGuard<PortableIds["expression.call"], TestNode, TSKindId, PortableTexts["expression.call"]> & { readonly "nested": PortableIsAt["expression.call.nested"] };'
 		);
 		expect(text).toContain('export interface PortableIs { readonly "expression": PortableIsAt["expression"] }');
-		expect(text).toContain('\t"expression.call": "expression.call" | "expression.call.nested";');
-		expect(text).toContain('\t"expression": PortableStructurePaths["expression.assignment"] | PortableStructurePaths["expression.binary"] | PortableStructurePaths["expression.call"];');
+		expect(text).toContain('\t"expression.call": "expression.call" | `expression.call.${string}`;');
+		expect(text).toContain('\t"expression": "expression" | `expression.${string}`;');
 		expect(text).toContain("import type { TestNode } from '../types.js';");
 	});
 

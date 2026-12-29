@@ -16,7 +16,7 @@ export interface PortableReadEntry {
 
 export interface PortablePath {
 	readonly ids: readonly number[];
-	readonly reads: readonly string[];
+	readonly structurePaths: { readonly under: readonly string[]; readonly also: readonly string[] };
 	readonly namespace?: true;
 	readonly targets?: readonly string[];
 }

@@ -36,12 +36,18 @@ export const pathKinds = (tree: PathTree): object =>
 
 const isStructure = (value: unknown): value is { readonly $path: string } => typeof value === 'object' && value !== null && typeof (value as { readonly $path?: unknown }).$path === 'string';
 
+/** Whether a `$path` is `root` or lies under it. */
+export const liesUnder = (path: string, root: string): boolean => path === root || (path.startsWith(root) && path[root.length] === '.');
+
+/** The test of a `$path` that is `root` or lies under it. */
+export const pathsUnder = (root: string): StructureTest => (path) => liesUnder(path, root);
+
 /** A portable surface's guard of a path: `guard`, which tests nodes, kind ids and texts, and `holds`, which tests a structure by its `$path`. */
 export const structureGuard = (guard: Guard, holds: StructureTest, beneath: object = {}): Guard =>
 	Object.freeze(Object.defineProperties((value: unknown): boolean => guard(value) || (isStructure(value) && holds(value.$path)), Object.getOwnPropertyDescriptors(beneath)));
 
-/** A portable surface's guard of a path its language never reads. */
-export const unreadGuard = (beneath: object = {}): Guard => structureGuard(() => false, () => false, beneath);
+/** A portable surface's guard of a path its language never reads: no node answers it, and a structure answers by its `$path`. */
+export const unreadGuard = (holds: StructureTest, beneath: object = {}): Guard => structureGuard(() => false, holds, beneath);
 
 export const pathGuards = (tree: PathTree, kindsOfText: (text: string) => readonly number[], language: object): object => {
 	const ofLanguage = inLanguage(language);

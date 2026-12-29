@@ -1,11 +1,11 @@
 import { portablePathHasFacts, portableRowHasFacts } from '../../../bindings/read-entries.ts';
-import { aliasTargets, type VocabularyAlias } from '../../../bindings/vocabulary.ts';
+import { aliasTargets, byCodepoint, type VocabularyAlias } from '../../../bindings/vocabulary.ts';
 import type { NamespaceLevel } from '@sittir/model/node-model-portable';
 
 export interface NamespaceNode {
 	readonly path: string;
 	readonly kinds: readonly string[];
-	readonly reads: readonly string[];
+	readonly structurePaths: StructurePaths;
 	readonly targets: readonly string[];
 	readonly children: ReadonlyMap<string, NamespaceNode>;
 }
@@ -17,7 +17,28 @@ interface MutableNode {
 
 const joinPath = (under: string, segment: string): string => (under === '' ? segment : `${under}.${segment}`);
 
-export function namespaceTree(readEntries: ReadonlyMap<string, readonly { readonly vocab: string }[]>, aliases: readonly VocabularyAlias[] = []): NamespaceNode {
+export interface StructurePaths {
+	readonly under: readonly string[];
+	readonly also: readonly string[];
+}
+
+const liesUnder = (path: string, root: string): boolean => path === root || path.startsWith(`${root}.`);
+
+export const structurePathsAt = (path: string, aliases: readonly VocabularyAlias[], vocabularyKinds: readonly string[]): StructurePaths => {
+	const targets = aliasTargets(path, aliases);
+	const roots = [path, ...targets];
+	const under = roots.filter((root) => !roots.some((other) => other !== root && liesUnder(root, other))).sort(byCodepoint);
+	return { under, also: vocabularyKinds.filter((kind) => !under.some((root) => liesUnder(kind, root)) && portableRowHasFacts(path, targets, kind)).sort(byCodepoint) };
+};
+
+export const readsStating = (path: string, aliases: readonly VocabularyAlias[], readPaths: readonly string[]): readonly string[] => {
+	const targets = aliasTargets(path, aliases);
+	const stating = readPaths.filter((read) => portableRowHasFacts(path, targets, read));
+	const covers = (other: string, read: string): boolean => other !== read && portablePathHasFacts(other, read) && (!portablePathHasFacts(read, other) || other < read);
+	return stating.filter((read) => !stating.some((other) => covers(other, read))).sort(byCodepoint);
+};
+
+export function namespaceTree(readEntries: ReadonlyMap<string, readonly { readonly vocab: string }[]>, aliases: readonly VocabularyAlias[], vocabularyKinds: readonly string[]): NamespaceNode {
 	const root: MutableNode = { path: '', children: new Map() };
 	const entries = [...readEntries].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
 	const reads = entries.flatMap(([, held]) => held.map(({ vocab }) => vocab));
@@ -38,32 +59,12 @@ export function namespaceTree(readEntries: ReadonlyMap<string, readonly { readon
 		return {
 			path: node.path,
 			kinds: entries.filter(([, held]) => held.some(({ vocab }) => holds(vocab))).map(([kind]) => kind),
-			reads: [...new Set(reads.filter(holds))].sort(),
+			structurePaths: node === root ? { under: [], also: [] } : structurePathsAt(node.path, aliases, vocabularyKinds),
 			targets,
 			children: new Map([...node.children].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([segment, child]) => [segment, freeze(child)]))
 		};
 	};
 	return freeze(root);
-}
-
-export interface ComposedReads {
-	readonly own: readonly string[];
-	readonly of: readonly string[];
-}
-
-export interface Reads {
-	readonly path: string;
-	readonly reads: readonly string[];
-}
-
-const readsOnlyItself = ({ path, reads }: Reads): boolean => reads.length === 1 && reads[0] === path;
-
-export function composedReads(node: Reads, children: readonly Reads[]): ComposedReads | undefined {
-	if (readsOnlyItself(node)) return undefined;
-	const held = new Set(node.reads);
-	const of = children.filter((child) => !readsOnlyItself(child) && child.reads.every((read) => held.has(read)));
-	const covered = new Set(of.flatMap((child) => child.reads));
-	return { own: node.reads.filter((read) => !covered.has(read)), of: of.map((child) => child.path) };
 }
 
 export function descendants(node: NamespaceNode): NamespaceNode[] {
@@ -73,7 +74,7 @@ export function descendants(node: NamespaceNode): NamespaceNode[] {
 const depthOf = (path: string): number => (path === '' ? 0 : path.split('.').length);
 
 export function namespaceSection(readEntries: ReadonlyMap<string, readonly { readonly vocab: string }[]>): { readonly levels: NamespaceLevel[] } {
-	const root = namespaceTree(readEntries);
+	const root = namespaceTree(readEntries, [], []);
 	const read = [...readEntries].flatMap(([kind, entries]) => entries.map(({ vocab }) => ({ kind, vocab })));
 	const claimed = new Set(read.map((r) => r.vocab));
 	const paths = descendants(root).map((n) => n.path);

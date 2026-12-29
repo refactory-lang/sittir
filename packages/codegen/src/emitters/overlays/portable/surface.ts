@@ -3,7 +3,7 @@ import { stringLiteral as q } from '../../../util/string-literal.ts';
 import { PORTABLE_SURFACE_FILE, moduleSpecifier } from '../../../grammars.ts';
 import type { VocabularyAlias } from '../../../bindings/vocabulary.ts';
 import { textsClaimedAt, type ClaimedText } from './guarded-paths.ts';
-import { composedReads, descendants, type NamespaceNode } from './namespaces.ts';
+import { descendants, type NamespaceNode } from './namespaces.ts';
 
 type TextsOf = (node: Pick<NamespaceNode, 'path' | 'kinds' | 'targets'>) => readonly string[];
 
@@ -31,11 +31,7 @@ export function emitPortableSurface({ nodeType, namespaces, aliases, root, kindI
 	const braces = (parts: readonly string[]): string => (parts.length === 0 ? '{}' : `{ ${parts.join('; ')} }`);
 	const members = (under: string, at: string): string[] =>
 		[...byPath.get(under)!.children].map(([name, child]) => `readonly ${q(name)}: ${at}[${q(child.path)}]`);
-	const structurePathsOf = (node: NamespaceNode): string => {
-		const composed = composedReads(node, [...node.children.values()]);
-		if (composed === undefined) return q(node.path);
-		return [...composed.own.map(q), ...composed.of.map((child) => `PortableStructurePaths[${q(child)}]`)].join(' | ');
-	};
+	const structurePathsOf = ({ structurePaths: { under, also } }: NamespaceNode): string => [...under.flatMap((root) => [q(root), `\`${root}.\${string}\``]), ...also.map(q)].join(' | ');
 	const idsOf = (kinds: readonly string[]): string[] => [...new Set(kinds.map(kindIdOf))];
 	return [
 		GENERATED_HEADER,

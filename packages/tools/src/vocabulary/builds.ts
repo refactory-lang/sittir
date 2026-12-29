@@ -54,9 +54,10 @@ export async function languagePaths(source: VocabularySource): Promise<readonly 
 	return Promise.all(
 		bound.map(async (grammar) => {
 			const { portableBuild } = await generated<{ readonly portableBuild: object }>(grammar, 'build.ts');
-			const { portableGuards } = await generated<{ readonly portableGuards: (language: object) => object }>(grammar, 'is.ts');
+			const { portableGuards, portableKinds } = await generated<{ readonly portableGuards: (language: object) => object; readonly portableKinds: object }>(grammar, 'is.ts');
+			const { portableStructures } = await generated<{ readonly portableStructures: (is: object, kinds: object) => { readonly is: object } }>(grammar, 'structures.ts');
 			const texts = fixedTexts(grammar);
-			const takingText = functionsUnder(portableGuards({}), '').flatMap(([path, guard]) => (texts.some((text) => guard(text) === true) ? [path] : []));
+			const takingText = functionsUnder(portableStructures(portableGuards({}), portableKinds).is, '').flatMap(([path, guard]) => (texts.some((text) => guard(text) === true) ? [path] : []));
 			return { grammar, features: featuresOf(compositionOf(grammar)), built: new Set(functionsUnder(portableBuild, '').map(([path]) => path)), takingText: new Set(takingText) };
 		})
 	);

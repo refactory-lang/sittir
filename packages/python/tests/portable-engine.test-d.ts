@@ -49,6 +49,14 @@ describe('the portable surface', async () => {
 		python.is.portable.statement.return({ $path: 'statement.return' });
 	});
 
+	it("keeps another language's structure in a true branch, since a structure answers by its $path", () => {
+		const test = (value: { readonly $path: 'declaration.type.struct' } | { readonly $path: 'statement.return' }) => {
+			if (engine.is.declaration.type(value)) expectTypeOf(value.$path).toEqualTypeOf<'declaration.type.struct'>();
+			else expectTypeOf(value.$path).toEqualTypeOf<'statement.return'>();
+		};
+		void test;
+	});
+
 	it("is the engine the language's own createEngine makes", async () => {
 		expectTypeOf(await python.createEngine({ api: 'portable' })).toEqualTypeOf<typeof engine>();
 		expectTypeOf(await python.createEngine({ api: 'strict' })).toEqualTypeOf<typeof strict>();

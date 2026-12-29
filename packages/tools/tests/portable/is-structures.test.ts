@@ -73,6 +73,23 @@ describe('a contract’s guard and kind are on every language’s surface', () =
 });
 
 // A node no guard holds for is a wrapper, whose structure is the read of what it holds; that node is compared itself.
+describe('a structure answers a guard by its $path, on every surface', () => {
+	it.each(LANGUAGES)('$name holds for a structure at every path of the vocabulary', async (language) => {
+		const vocabulary = plan(await readVocabularySource(VOCABULARY_DIR));
+		using engine = await createEngine(language, { api: 'portable' });
+		const guards = guardsUnder(engine.is as object, '');
+		expect(guards.filter(([path, guard]) => vocabulary.kinds.has(path) && !guard({ $path: path })).map(([path]) => path)).toEqual([]);
+		expect(guards.length).toBeGreaterThan(1000);
+	});
+
+	it("takes what an alias places under a path from the guard's own language", async () => {
+		using ofRust = await createEngine(rust as unknown as Language<PortableLanguageAPI>, { api: 'portable' });
+		using ofPython = await createEngine(python as unknown as Language<PortableLanguageAPI>, { api: 'portable' });
+		const expression = (engine: typeof ofRust): Guard => (engine.is as unknown as { readonly expression: Guard }).expression;
+		expect([expression(ofRust)({ $path: 'statement.if' }), expression(ofPython)({ $path: 'statement.if' })]).toEqual([true, false]);
+	});
+});
+
 describe('a guard answers the same for a node and for its structure', () => {
 	it.each(LANGUAGES)(
 		'$name',

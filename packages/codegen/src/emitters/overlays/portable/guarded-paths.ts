@@ -3,7 +3,6 @@ import type { PortableBuildTable } from '@sittir/model/portable-table';
 import { portableRowHasFacts, readableEntries } from '../../../bindings/read-entries.ts';
 import type { GuardedKind, GuardedPath, PortableIsEmitInput } from '../../inputs/portable-is.ts';
 import { idPathOf } from './id-paths.ts';
-import { composedReads, type Reads } from './namespaces.ts';
 
 const readsOf = (table: PortableReadTable, kind: number): readonly (string | null)[] => {
 	const readable = readableEntries(table.entries[kind] ?? []);
@@ -24,11 +23,7 @@ export function guardedPathsOf(table: PortableReadTable, claimed: readonly Claim
 		const key = JSON.stringify([kinds, tested]);
 		return tests.get(key) ?? tests.set(key, `reads${tests.size}`).get(key)!;
 	};
-	const beneath = Map.groupBy(
-		Object.entries(table.paths).map(([path, { reads }]): Reads => ({ path, reads })),
-		({ path }) => path.slice(0, path.lastIndexOf('.') + 1).replace(/\.$/, '')
-	);
-	return Object.entries(table.paths).map(([path, { ids, reads, namespace, targets }]) => {
+	return Object.entries(table.paths).map(([path, { ids, namespace, targets }]) => {
 		const kinds: number[] = [];
 		const tested: GuardedKind[] = [];
 		for (const kind of ids) {
@@ -40,8 +35,7 @@ export function guardedPathsOf(table: PortableReadTable, claimed: readonly Claim
 			else if (holds.length > 0) tested.push({ kind, byId: portableRowHasFacts(path, targets, idPathOf(table, kind)), holds, fails });
 		}
 		const texts = textsClaimedAt(claimed, path, targets);
-		const structure = composedReads({ path, reads }, beneath.get(path) ?? []);
-		return { path, namespace: namespace === true, ...(structure === undefined ? {} : { structure }), kinds, tested, ...(tested.length === 0 ? {} : { test: testOf(kinds, tested) }), ...(texts.length === 0 ? {} : { texts }) };
+		return { path, namespace: namespace === true, kinds, tested, ...(tested.length === 0 ? {} : { test: testOf(kinds, tested) }), ...(texts.length === 0 ? {} : { texts }) };
 	});
 }
 

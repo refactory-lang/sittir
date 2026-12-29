@@ -243,7 +243,7 @@ The generated list of withheld builds. `builtByNone` holds the paths no language
 
 ### `packages/tools/src/vocabulary/builds.ts::languagePaths`
 
-Reads each language's built paths from its generated `portable/build.ts`, and asks its generated guards (`portable/is.ts`) which paths take a text, so both are decided in one place. The candidate texts are the fixed and claimed texts of the language's committed portable tables, which are every text a guard can answer. Every grammar with bindings and a composition counts, stable or not, because each has a portable surface that `withFeatures` can widen. The generated files must be current: regenerate the grammars before the vocabulary.
+Reads each language's built paths from its generated `portable/build.ts`, and asks the guards of its portable surface (`portable/structures.ts` over `portable/is.ts`) which paths take a text, so both are decided in one place. The candidate texts are the fixed and claimed texts of the language's committed portable tables, which are every text a guard can answer. Every grammar with bindings and a composition counts, stable or not, because each has a portable surface that `withFeatures` can widen. The generated files must be current: regenerate the grammars before the vocabulary.
 
 ### `packages/tools/src/vocabulary/builds.ts::withheldBuilds`
 

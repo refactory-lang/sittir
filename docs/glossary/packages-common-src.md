@@ -2355,7 +2355,7 @@ Whether a kind reads at or under one path, given the kind and, for a node, the n
 
 ### `packages/common/src/portable/guards.ts::StructureTest`
 
-Whether a structure with this `$path` reads as a path. The generator writes each as equality tests over the paths the guard holds for, so a structure gets the answer its node does without comparing paths by their parts.
+Whether a structure with this `$path` reads as a path. The generator writes each from the `$path`s the guard holds for (`structurePathsAt`): a path and what lies under it by `liesUnder`, and the rest by equality.
 
 ### `packages/common/src/portable/guards.ts::TextTest`
 
@@ -2377,13 +2377,21 @@ The entry of a namespace's path in a tree of kinds: its `$namespace`, over the e
 
 A language's portable kinds: at each path an object with its `$path`, or its `$namespace` for a namespace, holding the paths under it. The descriptor exposes it as `kinds.portable`.
 
+### `packages/common/src/portable/guards.ts::liesUnder`
+
+Whether a `$path` is a path or lies under it, by whole segments: `statement.returns` does not lie under `statement.return`.
+
+### `packages/common/src/portable/guards.ts::pathsUnder`
+
+The test of a `$path` that is one path or lies under it, which is what most guards of a portable surface hold for. One call each, since a surface has a guard at every path of the contract's tree.
+
 ### `packages/common/src/portable/guards.ts::structureGuard`
 
 One guard of a portable surface: the language's guard, then, where that refuses, the test of a structure's `$path`. A node is answered by the language's guard alone, so it costs no more on the surface. The child guards are own properties of the result, as `pathGuards` makes them.
 
 ### `packages/common/src/portable/guards.ts::unreadGuard`
 
-The guard of a contract path a language never reads: it holds for nothing, which is true of every value the language gives. The contract's `is` has a guard at every path of the tree, so a surface has to have one too; calling an absent one would throw.
+The guard of a contract path whose facts a language reads nowhere: no node, kind id or text answers it, and a structure answers by its `$path`, as on every language. The contract's `is` has a guard at every path of the tree, so a surface has to have one too; calling an absent one would throw.
 
 ### `packages/common/src/portable/guards.ts::pathGuards`
 
