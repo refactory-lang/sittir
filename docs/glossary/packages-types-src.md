@@ -2874,7 +2874,7 @@ What `build` holds at a path: the `$missing` marker where the contract lacks the
 
 ### `packages/types/src/vocabulary/contract.ts::NodeArms`
 
-The node members of a value's type. A guard that holds keeps them, since a node reads as a path without being its structure, so a slot that can hold one asks for `isNode` before a member is read.
+The node members of a value's type, each marked with a class that has a private member. A guard that holds keeps them, since a node reads as a path without being its structure, so a slot that can hold one asks for `isNode` before a member is read. The mark keeps a failed guard from removing them: a type predicate removes from the other branch whatever is assignable to the asserted type, a plain node type is not assignable to a marked one, and a node that fails the guard is still a node.
 
 ### `packages/types/src/vocabulary/contract.ts::TreeMode`
 

@@ -57,3 +57,11 @@ export function aProjectionKeepsAPathTheContractLacks(node: { readonly $type: nu
 	const value = classes.project(node);
 	return typeof value === 'object' && '$path' in value && value.$path === 'declaration.type.struct';
 }
+
+export function aFailedGuardRulesOutNoNode(mixed: { readonly $type: number } | { readonly $path: 'statement.return' } | undefined) {
+	if (classes.is.statement.return(mixed)) return undefined;
+	const stillMayBeANode: { readonly $type: number } extends typeof mixed ? true : never = true;
+	// @ts-expect-error the node is still there, so what is left is more than nothing
+	const gone: undefined = mixed;
+	return [stillMayBeANode, gone];
+}

@@ -35,7 +35,11 @@ type Builder<G extends GrammarMap, P extends keyof Paths<G>> = [Lacking<G, P>] e
 
 type Build<G extends GrammarMap, P extends keyof Paths<G>> = [Paths<G>[P]] extends [{ readonly $missing: unknown }] ? Paths<G>[P] : Builder<G, P>;
 
-type NodeArms<V> = Extract<V, { readonly $type: number }>;
+declare class Held {
+	private readonly held: true;
+}
+
+type NodeArms<V> = Extract<V, { readonly $type: number }> & Held;
 
 export interface PathGuard<S> {
 	<T extends { readonly $type: number } | number | string>(value: T): boolean;
