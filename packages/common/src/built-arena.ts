@@ -104,6 +104,8 @@ export interface ArenaRecords extends Required<Pick<TreeHandle, 'snapshotLayouts
 	bump(at: number): void;
 	copy(batch: WritableWords): number;
 	copiedChanged(): readonly number[];
+	readonly publish?: ((at: number, leading: boolean, trailing: boolean) => [text: string, words: number[], slots: string[]]) | undefined;
+	readonly moveToOutput?: ((to: number, records: number[], leaves: number[], written: number[], joined: number[]) => number[] | null) | undefined;
 	standing(at: number, values: boolean): readonly number[];
 	release(at: number, held: number): void;
 	reserve(releases: number): void;
@@ -115,6 +117,16 @@ export interface ArenaRecords extends Required<Pick<TreeHandle, 'snapshotLayouts
 	entryText(entry: number, start?: number, end?: number, limit?: number): string;
 	parse(source: string | object, options?: ParseOptions): ParsedRecords;
 	readonly query: TreeQuery;
+}
+
+export const publication = { on: false };
+
+interface Publication {
+	readonly sides: [at: number, span: ByteSpan | undefined, kept: boolean][];
+	readonly records: number[];
+	readonly leaves: number[];
+	readonly written: number[];
+	readonly joined: number[];
 }
 
 interface CountAt {
@@ -578,6 +590,8 @@ export class Arena {
 	readonly #copy: ArenaRecords['copy'];
 	readonly #copiedChanged: ArenaRecords['copiedChanged'];
 	readonly #standingWords: ArenaRecords['standing'];
+	readonly #publish: ArenaRecords['publish'];
+	readonly #moveToOutput: ArenaRecords['moveToOutput'];
 	/** What native code found of each record as its read left it that the open edit asked about (`#standing`). */
 	readonly #found = new Map<number, readonly number[]>();
 	readonly #batch = new Uint32Array(COPIED_AT + 16);
@@ -656,6 +670,8 @@ export class Arena {
 		this.#copy = copy;
 		this.#copiedChanged = copiedChanged;
 		this.#standingWords = standing;
+		this.#publish = records.publish;
+		this.#moveToOutput = records.moveToOutput;
 		this.#release = (at, held, movesCount) => {
 			if (movesCount) this.#releaseCount++;
 			this.#leafHolder = undefined;
@@ -1797,7 +1813,7 @@ export class Arena {
 		if (side.base !== undefined) {
 			this.holdText(side.base.entry);
 			this.#holdMore(side.base.table);
-		}
+		} else if (side.at !== undefined) this.holdText(side.at.entry);
 		const words = builtSideWords(side, this.format);
 		return words[0] === 0 ? 0 : this.push(words, 1);
 	}
@@ -2656,6 +2672,78 @@ export class Arena {
 		if (base === undefined) return;
 		const site = this.#slotSite(this.kindAt(at), key, item);
 		this.#changing(base.table).rowsOf(at).keepSides(site.word, site.item, sides);
+	}
+
+	publish(node: object, leading: boolean, trailing: boolean): string | undefined {
+		const [publish, moveToOutput] = [this.#publish, this.#moveToOutput];
+		const at = this.liveAt(node);
+		if (!publication.on || publish === undefined || moveToOutput === undefined || this.#table !== undefined || this.#baseIn(at) === undefined || this.rootOfView(node)?.at !== at) return undefined;
+		const [text, words, slots] = publish(at, leading, trailing);
+		if (words.length === 0) return text;
+		const entry = words[0]!;
+		const plan = this.#publicationOf(at, words, slots);
+		const ends = moveToOutput(entry, plan?.records ?? [], plan?.leaves ?? [], plan?.written ?? [], plan?.joined ?? []);
+		if (plan !== undefined && ends !== null) {
+			const joined = new Map(plan.joined.map((record, n) => [record, { start: ends[2 * n]!, end: ends[2 * n + 1]! }]));
+			for (const [record, placed, kept] of plan.sides) {
+				const span = placed ?? joined.get(record)!;
+				const side = this.#builtSideOf(record);
+				if (kept) this.holdText(entry);
+				this.#setUnder(record, kept ? { ...side, text: { entry, span } } : { ...side, base: undefined, at: { entry, span } });
+			}
+		}
+		this.#dropText(entry);
+		return text;
+	}
+
+	#publicationOf(root: number, words: readonly number[], slots: readonly string[]): Publication | undefined {
+		const values = 3 + 3 * words[1]!;
+		const frames = new Map<number, ByteSpan | undefined>();
+		for (let n = 3; n < values; n += 3) frames.set(words[n]!, frames.has(words[n]!) ? undefined : { start: words[n + 1]!, end: words[n + 2]! });
+		frames.set(root, { start: 0, end: words[2]! });
+		const written = new Map<string, ByteSpan>();
+		for (let n = values; n < words.length; n += 5) {
+			const holder = words[n]!;
+			const place = this.writtenPlaces(this.kindAt(holder))?.find((row) => isCellPlace(row) && row[2] === slots[words[n + 1]!]);
+			if (place !== undefined) written.set(`${holder}:${place[0]}:${words[n + 2]!}`, { start: words[n + 3]!, end: words[n + 4]! });
+		}
+		const plan: Publication = { sides: [], records: [], leaves: [], written: [], joined: [] };
+		const changed = [root];
+		for (let at = changed.pop(); at !== undefined; at = changed.pop()) {
+			const [span, base, kind] = [frames.get(at), this.#baseIn(at), this.kindAt(at)];
+			const places = this.writtenPlaces(kind);
+			if (base === undefined || places === undefined || (span === undefined && frames.has(at))) return undefined;
+			if (span === undefined) plan.joined.push(at);
+			plan.sides.push([at, span, false]);
+			const record = this.#reader.words(at, this.#widthOf(kind));
+			const from = wordOf(at, this.format);
+			for (const place of places) {
+				if (!isCellPlace(place)) continue;
+				const [word, list] = place;
+				const cell = record[from + word]!;
+				const cells = list ? this.#rowCells(cell) : [cell];
+				const first = list ? decodeListCell(this.#reader, cell).run : at + word;
+				for (let item = 0; item < cells.length; item++) {
+					const held = decodeCell(this.#reader, cells[item]!);
+					if (held.form === 'child') {
+						if (this.#baseIn(held.at) !== undefined) changed.push(held.at);
+						else if (this.#spanIn(this.#sideUnder(held.at)) !== undefined) plan.records.push(held.at);
+						else {
+							const own = frames.get(held.at);
+							if (own === undefined) return undefined;
+							plan.sides.push([held.at, own, true]);
+						}
+					} else if (held.form === 'leaf' || held.form === 'text') {
+						const { entry, length } = this.textRefFields(held.text);
+						const own = written.get(`${at}:${word}:${item}`);
+						if (own !== undefined) plan.written.push(first + item, own.start, own.end);
+						else if (entry === base.entry && length !== undefined) plan.leaves.push(held.text);
+						else return undefined;
+					}
+				}
+			}
+		}
+		return plan;
 	}
 
 	/** The base slice the changed record at `at` keeps; `undefined` for any other. */

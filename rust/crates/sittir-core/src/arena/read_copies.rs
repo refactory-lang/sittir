@@ -462,11 +462,11 @@ fn a_copy_s_spans_and_leaves_move_onto_an_output_that_copied_its_bytes() {
     let out = format!("xx{}yy", &TEXT[..30]);
     let placed = copied_to(&arena, source, &[(0, 2, 30)]);
     let to = arena.keep_output(out.as_bytes(), placed, crate::line_endings::BreakSpelling::Lf).expect("room").expect("kept");
-    assert_eq!(arena.move_to_output(to, &[copy], &[]), Ok(true));
+    assert_eq!(arena.move_to_output(to, &[copy], &[], &[], &[]), Ok(Some(Vec::new())));
     let bytes = super::side::record_bytes(&arena, copy).expect("its bytes");
     assert_eq!((bytes.entry, bytes.span, bytes.text(&arena)), (to, Span { start: 2, end: 32 }, Ok(&TEXT.as_bytes()[..30])));
     assert_eq!((arena.text_holds(source), arena.text_holds(to)), (Ok(read_holds), Ok(copy_holds + 1)), "each span and leaf gave its hold of the source for one of the output");
-    assert_eq!(arena.move_to_output(to, &[copy], &[]), Ok(true), "a subtree already there moves nothing");
+    assert_eq!(arena.move_to_output(to, &[copy], &[], &[], &[]), Ok(Some(Vec::new())), "a subtree already there moves nothing");
     assert_eq!(arena.text_holds(to), Ok(copy_holds + 1));
     arena.release(Held::Record(copy), false).expect("released");
     arena.release(Held::Text(to), false).expect("the caller's hold");
@@ -485,8 +485,8 @@ fn a_subtree_an_output_copied_in_two_pieces_or_not_at_all_stays_where_it_is() {
         let (holds, spelling) = (arena.text_holds(source), spelled(&arena, copy).0);
         let placed = copied_to(&arena, source, pieces);
         let to = arena.keep_output(&[b'x'; 64], placed, crate::line_endings::BreakSpelling::Lf).expect("room").expect("kept");
-        assert_eq!(arena.move_to_output(to, &[copy], &[]), Ok(false));
+        assert_eq!(arena.move_to_output(to, &[copy], &[], &[], &[]), Ok(None));
         assert_eq!((arena.text_holds(source), spelled(&arena, copy).0), (holds, spelling));
-        assert_eq!(arena.move_to_output(Address(to.0 + 4), &[copy], &[]), Ok(false), "an output that is not the last one kept");
+        assert_eq!(arena.move_to_output(Address(to.0 + 4), &[copy], &[], &[], &[]), Ok(None), "an output that is not the last one kept");
     }
 }

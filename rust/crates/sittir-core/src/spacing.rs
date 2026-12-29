@@ -696,14 +696,22 @@ impl Placed {
 
     /// Where a changed node over the `len` source bytes at `from` lies in
     /// the output, when its first and its last byte were copied, each with
-    /// its own displacement, and stand in that order: what was replaced
-    /// between them lies between them. None otherwise, and for no bytes.
+    /// its own displacement, and stand in that order with every other byte
+    /// copied from between them: what was replaced between them lies between
+    /// them. None otherwise, as for a node one of whose values moved out of
+    /// it or changed places in it, and for no bytes.
     #[must_use]
     pub fn ends_moved(&self, from: usize, len: usize) -> Option<std::ops::Range<usize>> {
         let last = from.checked_add(len.checked_sub(1)?)?;
         let (first, end) = (self.holding(from)?, self.holding(last)?);
         let (start, end) = (first.out + (from - first.from), end.out + (last - end.from) + 1);
-        (start < end).then_some(start..end)
+        let inside = &self.copies[self.copies.partition_point(|copy| copy.from + copy.len <= from)..self.copies.partition_point(|copy| copy.from <= last)];
+        let within = inside.iter().all(|copy| {
+            let skipped = from.saturating_sub(copy.from);
+            let kept = (copy.from + copy.len).min(last + 1) - copy.from.max(from);
+            start <= copy.out + skipped && copy.out + skipped + kept <= end
+        });
+        (start < end && within).then_some(start..end)
     }
 }
 
@@ -4915,6 +4923,17 @@ mod placed_tests {
     fn ends_that_changed_places_do_not_bound_a_node() {
         let placed = placed(&[(1000, 20, 10), (1020, 0, 6)]);
         assert_eq!(placed.ends_moved(1002, 22), None);
+    }
+
+    #[test]
+    fn a_node_one_of_whose_bytes_was_copied_outside_its_ends_has_no_place() {
+        let moved_out = placed(&[(1000, 0, 4), (1004, 90, 3), (1007, 4, 5)]);
+        assert_eq!(moved_out.ends_moved(1000, 12), None, "a value copied to a place past the node's last byte");
+        let reordered = placed(&[(1000, 4, 4), (1004, 0, 4), (1008, 8, 4)]);
+        assert_eq!(reordered.ends_moved(1000, 12), None, "the first value stands second");
+        assert_eq!(reordered.ends_moved(1008, 4), Some(8..12));
+        let around = placed(&[(996, 0, 6), (1004, 20, 12)]);
+        assert_eq!(around.ends_moved(1000, 12), Some(4..28), "copies that reach past the node count by their bytes in it");
     }
 
     #[test]

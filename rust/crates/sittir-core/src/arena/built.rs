@@ -159,12 +159,44 @@ impl<G: RecordGrammar> Engine<G> {
     /// `admit` refuses, a side's built record `entries` refuses, else what
     /// the record's render refuses.
     pub fn render_at(&self, built: &super::ArenaChunks, at: Address, changed: ChangedEdges, options: &crate::options::ResolvedOptions, templates: bool, entries: crate::engine::AdmitEntry) -> Result<Vec<u8>, RenderError> {
+        self.render_with(built, at, changed, options, templates, entries, None)
+    }
+
+    /// `render_at` under the engine's own options, with what the print says
+    /// of where its text landed (`spacing::Placed`); none from a print whose
+    /// output could not tell.
+    ///
+    /// # Errors
+    ///
+    /// As `render_at`.
+    pub fn render_placed(&self, built: &super::ArenaChunks, at: Address, changed: ChangedEdges, entries: crate::engine::AdmitEntry) -> Result<(Vec<u8>, Option<crate::spacing::Placed>), RenderError> {
+        let placed = std::cell::Cell::new(None);
+        let out = self.render_with(built, at, changed, self.options(), false, entries, Some(&placed))?;
+        Ok((out, placed.take()))
+    }
+
+    #[allow(clippy::too_many_arguments, reason = "`render_at`'s, and where the print leaves what it placed")]
+    fn render_with(
+        &self,
+        built: &super::ArenaChunks,
+        at: Address,
+        changed: ChangedEdges,
+        options: &crate::options::ResolvedOptions,
+        templates: bool,
+        entries: crate::engine::AdmitEntry,
+        placed: Option<&std::cell::Cell<Option<crate::spacing::Placed>>>,
+    ) -> Result<Vec<u8>, RenderError> {
         let root = root_at::<G>(built, at, changed)?;
         let trees = crate::engine::SourceRecords::new(self, built, entries);
         let read = ReadSources::over(&trees);
         let through = crate::render::ThroughTemplates(&read);
         let sources: &dyn crate::render::SourceTable = if templates { &through } else { &read };
-        G::render_record(self.grammar(), root, Some(built), built, self.written(), &RenderContext::new(options, sources))
+        let ctx = RenderContext::new(options, sources);
+        let ctx = match placed {
+            Some(placed) => ctx.with_copies(placed),
+            None => ctx,
+        };
+        G::render_record(self.grammar(), root, Some(built), built, self.written(), &ctx)
     }
 
     /// The lone built leaf of `kind` whose `TextRef` is at `text` in the

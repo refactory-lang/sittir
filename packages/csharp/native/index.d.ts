@@ -173,6 +173,20 @@ export declare function arenaDrain(engine: object, budget: number): boolean
 export declare function arenaMemory(engine: object, builders: Float64Array): { chunks: number; counts: number; live: number }
 
 /**
+ * r" Moves onto the output at `to`, the one the last `arenaPublish`
+ * r" kept, the subtrees the records of `records` root and the
+ * r" leaves of the `TextRef`s of `leaves`, and gives each leaf
+ * r" that print wrote anew a `TextRef` of its bytes there:
+ * r" `written` holds three words for each, the address of the
+ * r" cell that names it and where its bytes start and end. All or
+ * r" none (`ArenaChunks::move_to_output`); then lets go of what
+ * r" that print copied. Answers, when they moved, where the own
+ * r" bytes of each changed record of `joined` start and end in the
+ * r" output, two words for each in turn; else nothing.
+ */
+export declare function arenaMoveToOutput(engine: object, to: number, records: number[], leaves: number[], written: number[], joined: number[]): number[] | null
+
+/**
  * r" `planHolds` for nodes a read left records of in the built
  * r" arena: `addresses` (a JSON array of `query::NamedAddress`)
  * r" names each past the call, all in `read`, the read their
@@ -182,6 +196,23 @@ export declare function arenaMemory(engine: object, builders: Float64Array): { c
  * r" compile.
  */
 export declare function arenaPlanHolds(engine: object, addresses: string, plan: string, read: readonly [number, number] | undefined): Array<boolean>
+
+/**
+ * r" `arenaRender` for the record at `address` of this engine's
+ * r" own arena, under the engine's options and with no read, whose
+ * r" output is also kept as a text of the arena's pool
+ * r" (`ArenaChunks::keep_output`): `[text, words, slots]`. `words`
+ * r" is empty for a print that keeps nothing. Else it starts with
+ * r" the output's entry, one hold of which is the caller's, how
+ * r" many records follow and the output's length in bytes: then
+ * r" three words for each record the
+ * r" print wrote through a frame of its own, its address and where
+ * r" its own bytes start and end in the output; then five for each
+ * r" value of a changed holder written anew, its holder's address,
+ * r" its slot as an index into `slots`, its item, and where its
+ * r" bytes start and end. Refuses as `arenaRender`.
+ */
+export declare function arenaPublish(engine: object, address: number, leading: boolean, trailing: boolean): [text: string, words: number[], slots: string[]]
 
 /**
  * r" Releases each entry `batch` names, as pairs of its address,

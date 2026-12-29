@@ -4541,3 +4541,37 @@ The words a side record's link and its leading, trailing and inner row take, one
 ### `packages/common/src/record-cell.ts::wordsFrom`
 
 A copy of `length` words from word `at`, which a later write to the chunk does not change.
+
+### `packages/common/src/built-arena.ts::publication`
+
+Whether a print publishes (`Arena.publish`). Off: publication is not complete, and only its own tests turn it on. Two cases are known to behave otherwise with it on: a changed record that holds an `ERROR` entry on a side loses that entry when it is copied after the print, and an `$update` of a list of a published root takes a new run where it kept the old one.
+
+### `packages/common/src/built-arena.ts::Arena::publish`
+
+Prints the root `node` through the native call that also keeps the output as a text of the pool, and moves the tree onto that text, so that it no longer needs the text it was read from: the text printed, or `undefined` where nothing is published and the caller prints as before. That is so while `publication` is off, during an edit, for a node that is not the root of its tree, and for a root no edit changed.
+
+What moves is all or nothing. Each changed record becomes a record that stands as a read left it, over its own bytes in the output; a built record one of them holds keeps its bytes there as the text it keeps, so its holder finds it and it is still written from its slots; each subtree no edit touched moves by the displacement of the copy that holds it; a leaf written anew gets a slice of the output. The tree stays as it is when the print cannot say where one of these stands: a changed record written through its holder's slice whose first or last byte was replaced, a leaf with a text of its own that the print did not write as a value, a record written twice.
+
+### `packages/common/src/built-arena.ts::ArenaRecords::publish`
+
+Bound to `NativeEngineLike.arenaPublish`. `undefined` on an addon without it, and then nothing is published.
+
+### `packages/common/src/built-arena.ts::ArenaRecords::moveToOutput`
+
+Bound to `NativeEngineLike.arenaMoveToOutput`.
+
+### `packages/common/src/engine.ts::NativeEngineLike::arenaPublish`
+
+`arenaRender` for a record of the engine's own arena under the engine's options, which also keeps the output as a text of the pool: `[text, words, slots]`. `words` is empty when nothing is kept, as for a print with a width set or one that wrote a line break inside a token it copied from no source. Else it holds the output's entry, of which one hold is the caller's to give back, how many records follow and the output's length in bytes; then three words for each record the print wrote through a frame of its own (its address, and where its own bytes start and end); then five for each value of a changed holder written anew (the holder's address, its slot as an index into `slots`, its item, and where its bytes start and end).
+
+### `packages/common/src/engine.ts::NativeEngineLike::arenaMoveToOutput`
+
+Moves onto the output `to`, the one the last `arenaPublish` kept: the subtrees that `records` root and the leaves of the TextRefs of `leaves`, each by the displacement of the copy that holds its bytes; and gives each leaf of `written`, three words for the address of the cell that names it and where its bytes start and end, a TextRef of those bytes. `joined` names changed records written through their holder's slice. The answer holds for each of them where its own bytes start and end, and is `null` when one of all these has no certain place: then nothing changed. Either way native code lets go of what the print copied.
+
+### `packages/common/src/record-cell.ts::BuiltSide::at`
+
+The bytes of a record that stands as a read left it: a span with neither a table nor the mark of a text the record keeps. Only publication writes one; a builder's copy of a read's record is written natively.
+
+### `packages/common/src/built-arena.ts::Publication`
+
+What a publication changes, found before any word is written (`Arena.publish`): `sides`, each changed record with its bytes in the output, `undefined` for one written through its holder's slice, whose bytes native code answers, and each built record one of them holds (`kept`); `records`, the roots of the subtrees no edit touched; `leaves`, the TextRefs of unchanged leaves of changed records; `written`, three words for each leaf written anew; `joined`, the changed records of `sides` without bytes yet, in the order native code answers them.

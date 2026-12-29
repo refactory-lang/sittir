@@ -245,6 +245,8 @@ export interface NativeEngineLike<TNode = unknown> {
 	arenaMemory?(builders: Float64Array): { chunks: number; counts: number; live: number };
 	/** Refuses, by name, a runtime that does not allow external array buffers. Present when the addon carries the record codec. */
 	externalBuffers?(): void;
+	arenaPublish?(address: number, leading: boolean, trailing: boolean): [text: string, words: number[], slots: string[]];
+	arenaMoveToOutput?(to: number, records: number[], leaves: number[], written: number[], joined: number[]): number[] | null;
 	/** Renders the record at `address` of the arena `owner` holds, a built one or, with `read`, the read its route starts at, one that read left. Present when the addon carries the record codec. */
 	arenaRender?(owner: object, address: number, leading: boolean, trailing: boolean, options: object | undefined, read: ReadIdentity | undefined): string;
 	renderBuiltLeaf?(
@@ -352,6 +354,8 @@ const ENGINE_FUNCTIONS = [
 	'renderAt',
 	'renderToFile',
 	'arenaRender',
+	'arenaPublish',
+	'arenaMoveToOutput',
 	'arenaRenderToFile',
 	'renderBuiltLeaf',
 	'renderBuiltLeafToFile',
@@ -814,7 +818,12 @@ export function createNativeEngine<
 						built.arena.writeReplacements();
 						return record;
 					};
-					const text = (): string => arenaRender.call(engine, built.arena.owner, live(), changed.leading, changed.trailing, perCall, built.arena.readOfView(node as object));
+					const text = (): string => {
+						const record = live();
+						const read = built.arena.readOfView(node as object);
+						const published = perCall === undefined && read === undefined && built.arena.owner === engine.handle ? built.arena.publish(node as object, changed.leading, changed.trailing) : undefined;
+						return published ?? arenaRender.call(engine, built.arena.owner, record, changed.leading, changed.trailing, perCall, read);
+					};
 					return createRenderHandle(
 						text,
 						(path, create) => arenaRenderToFile.call(engine, built.arena.owner, live(), changed.leading, changed.trailing, path, create, perCall, built.arena.readOfView(node as object)),
@@ -932,6 +941,7 @@ export function nativeArenaRecords(native: object): ArenaRecords | undefined {
 }
 
 function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: KindView): ArenaRecords {
+	const { arenaPublish, arenaMoveToOutput } = engine;
 	const { arenaWords, arenaTextRefs, arenaCopy, arenaCopiedChanged, arenaStanding, holdSaturated, arenaRelease, crossReleases, crossKeepingFailure, onFreed, drainLater: drain, parseRecords, readWords, readEntryText, arenaDescendants, arenaPlanHolds, arenaSnapshotLayouts, arenaSlotLayouts, arenaSlotSeparator } = engine;
 	const arenaBytes = builderBytes.get(engine);
 	const reserve = releaseRoom.get(engine);
@@ -973,6 +983,8 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 			textRefs: (least) => arenaTextRefs.call(engine, least),
 			copy: (batch) => arenaCopy.call(engine, batch),
 			copiedChanged: () => arenaCopiedChanged.call(engine),
+			publish: arenaPublish && ((at, leading, trailing) => arenaPublish.call(engine, at, leading, trailing)),
+			moveToOutput: arenaMoveToOutput && ((to, records, leaves, written, joined) => arenaMoveToOutput.call(engine, to, records, leaves, written, joined)),
 			standing: (at, values) => arenaStanding.call(engine, at, values),
 			bump: (at) => holdSaturated.call(engine, at),
 			release: (at, held) => arenaRelease.call(engine, at, held),

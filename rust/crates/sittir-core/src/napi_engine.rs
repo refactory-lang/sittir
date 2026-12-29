@@ -986,6 +986,54 @@ macro_rules! napi_engine {
                 Ok($crate::boundary::RenderedText(canonical))
             }
 
+            /// `arenaRender` for the record at `address` of this engine's
+            /// own arena, under the engine's options and with no read, whose
+            /// output is also kept as a text of the arena's pool
+            /// (`ArenaChunks::keep_output`): `[text, words, slots]`. `words`
+            /// is empty for a print that keeps nothing. Else it starts with
+            /// the output's entry, one hold of which is the caller's, how
+            /// many records follow and the output's length in bytes: then
+            /// three words for each record the
+            /// print wrote through a frame of its own, its address and where
+            /// its own bytes start and end in the output; then five for each
+            /// value of a changed holder written anew, its holder's address,
+            /// its slot as an index into `slots`, its item, and where its
+            /// bytes start and end. Refuses as `arenaRender`.
+            #[cfg(feature = "arena")]
+            #[::napi_derive::napi(ts_args_type = "engine: object, address: number, leading: boolean, trailing: boolean", ts_return_type = "[text: string, words: number[], slots: string[]]")]
+            pub fn arena_publish(engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env, address: f64, leading: bool, trailing: bool) -> ::napi::Result<($crate::boundary::RenderedText, Vec<u32>, Vec<String>)> {
+                let mut engine = engine.enter("arenaPublish")?;
+                let at = $crate::arena::Address($crate::napi_engine::checked_whole(address, "address")?);
+                let changed = $crate::slot::ChangedEdges { leading, trailing };
+                let (canonical, placed) = {
+                    let chunks = engine.built();
+                    let built = chunks.readable().map_err(|e| ::napi::Error::from_reason(e.to_string()))?;
+                    ::std::panic::catch_unwind(::std::panic::AssertUnwindSafe(|| engine.render_placed(built, at, changed, $crate::napi_engine::admit_entry::<$grammar>)))
+                        .map_err(|payload| ::napi::Error::from_reason($crate::panic_msg(&*payload, "arena_publish panicked")))?
+                        .map_err(|e| ::napi::Error::from_reason(format!("arena_render failed: {e}")))?
+                };
+                let (words, slots) = $crate::napi_engine::keep_published(&env, &mut engine, &canonical, placed)?;
+                Ok(($crate::boundary::RenderedText(canonical), words, slots))
+            }
+
+            /// Moves onto the output at `to`, the one the last `arenaPublish`
+            /// kept, the subtrees the records of `records` root and the
+            /// leaves of the `TextRef`s of `leaves`, and gives each leaf
+            /// that print wrote anew a `TextRef` of its bytes there:
+            /// `written` holds three words for each, the address of the
+            /// cell that names it and where its bytes start and end. All or
+            /// none (`ArenaChunks::move_to_output`); then lets go of what
+            /// that print copied. Answers, when they moved, where the own
+            /// bytes of each changed record of `joined` start and end in the
+            /// output, two words for each in turn; else nothing.
+            #[cfg(feature = "arena")]
+            #[::napi_derive::napi(ts_args_type = "engine: object, to: number, records: number[], leaves: number[], written: number[], joined: number[]", ts_return_type = "number[] | null")]
+            pub fn arena_move_to_output(engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env, to: f64, records: Vec<u32>, leaves: Vec<u32>, written: Vec<u32>, joined: Vec<u32>) -> ::napi::Result<Option<Vec<u32>>> {
+                let mut engine = engine.enter("arenaMoveToOutput")?;
+                let to = $crate::arena::Address($crate::napi_engine::checked_whole(to, "to")?);
+                $crate::napi_engine::move_to_output(&env, engine.arena_mut(), to, &records, &leaves, &written, &joined)
+            }
+
             /// Runs `f` on the node the key `node` names (`NodeId::key`) in
             /// the read its route starts at (`supplied_read`): the
             /// tree over the read's records, made for this call, and the id
@@ -2371,6 +2419,59 @@ pub fn released_entries(batch: &[f64]) -> napi::Result<Vec<(crate::arena::count:
             Ok((entry, form & held::DROPPED != 0))
         })
         .collect()
+}
+
+/// Keeps `out`, a print of `engine`'s own arena that left `placed`, as a
+/// text of that arena's pool (`ArenaChunks::keep_output`), and answers what
+/// `arenaPublish` does beside the text; nothing for a print that left
+/// nothing or keeps nothing.
+///
+/// # Errors
+///
+/// What the pool refuses a text, and what `settle` does.
+#[cfg(feature = "arena")]
+pub fn keep_published<G: crate::arena::RecordGrammar>(env: &napi::Env, engine: &mut crate::engine::Engine<G>, out: &[u8], placed: Option<crate::spacing::Placed>) -> napi::Result<(Vec<u32>, Vec<String>)> {
+    use crate::line_endings::BreakSpelling;
+    let Some(placed) = placed else { return Ok((Vec::new(), Vec::new())) };
+    let whole = |at: usize| u32::try_from(at).ok();
+    let length = u32::try_from(out.len()).map_err(|_| napi::Error::from_reason("an output past what an entry holds"))?;
+    let frames: Vec<[u32; 3]> = placed.frames.iter().filter_map(|frame| Some([frame.node.as_record()?, whole(frame.out.start)?, whole(frame.out.end)?])).collect();
+    let mut values = Vec::new();
+    let mut slots: Vec<String> = Vec::new();
+    for value in &placed.values {
+        let slot = slots.iter().position(|slot| **slot == *value.slot).unwrap_or_else(|| {
+            slots.push(value.slot.to_string());
+            slots.len() - 1
+        });
+        if let (Some(slot), Some(start), Some(end)) = (whole(slot), whole(value.out.start), whole(value.out.end)) {
+            values.extend([value.holder.address(), slot, u32::from(value.item), start, end]);
+        }
+    }
+    let spelling = match engine.options().newline.as_str() {
+        "\n" => BreakSpelling::Lf,
+        "\r\n" => BreakSpelling::Crlf,
+        _ => BreakSpelling::Other,
+    };
+    let kept = engine.built_mut().keep_output(out, placed, spelling).map_err(|e| napi::Error::from_reason(e.to_string()))?;
+    settle(env, engine.arena_mut())?;
+    let Some(entry) = kept else { return Ok((Vec::new(), Vec::new())) };
+    let answer = [entry.0, u32::try_from(frames.len()).map_err(|_| napi::Error::from_reason("more records than a word counts"))?, length];
+    Ok((answer.into_iter().chain(frames.into_iter().flatten()).chain(values).collect(), slots))
+}
+
+/// `arenaMoveToOutput` on `arena`.
+///
+/// # Errors
+///
+/// What `ArenaChunks::move_to_output` refuses, and what `settle` does.
+#[cfg(feature = "arena")]
+pub fn move_to_output(env: &napi::Env, arena: &mut crate::engine::BuiltArena, to: crate::arena::Address, records: &[u32], leaves: &[u32], written: &[u32], joined: &[u32]) -> napi::Result<Option<Vec<u32>>> {
+    let addresses = |words: &[u32]| words.iter().map(|&word| crate::arena::Address(word)).collect::<Vec<_>>();
+    let moved = arena.chunks.move_to_output(to, &addresses(records), &addresses(leaves), written.as_chunks().0, &addresses(joined));
+    arena.chunks.forget_output();
+    let moved = moved.map_err(|e| napi::Error::from_reason(e.to_string()))?;
+    settle(env, arena)?;
+    Ok(moved.map(|ends| ends.into_iter().flatten().collect()))
 }
 
 /// The changed records the last batch of copies copied, each one's address
