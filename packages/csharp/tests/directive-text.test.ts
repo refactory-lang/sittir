@@ -32,7 +32,7 @@ describe.each(['object', 'arena'] as const)('the text of a directive, in %s stor
 		engine.release(root);
 		const second = engine.parse('class C {}\n');
 		place(second, ...first.$trivia.leading(), ...first.$trivia.leading());
-		const edited = first.$with.topLevelItems(...second.topLevelItems());
+		const edited = first.$with.statements(...second.statements());
 		expect([first, second, edited].map(String)).toEqual([`${text}\nclass B {}\n`, `${text}\n${text}\nclass C {}\n`, `${text}\nclass C {}\n`]);
 		const [carried] = edited.$trivia.leading();
 		const [slot] = Object.keys(carried.$with);
@@ -52,7 +52,7 @@ describe.each(['object', 'arena'] as const)('the text of a directive, in %s stor
 			return String(root);
 		};
 		expect([
-			edit((directive) => directive.content().integerLiteral().$update((draft: any) => void (draft.text = '9'))),
+			edit((directive) => directive.content().integerLiteral().$update((draft: any) => void (draft.content = '9'))),
 			edit((directive) => directive.content().$update((draft: any) => void (draft.integerLiteral = '9'))),
 			edit((directive) => directive.$update((draft: any) => void (draft.content.integerLiteral = '9'))),
 			edit((directive) => directive.$update(() => {}))

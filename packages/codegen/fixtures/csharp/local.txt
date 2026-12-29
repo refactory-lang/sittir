@@ -31,3 +31,218 @@ for (;; a, b, c) { }
       update: (identifier)
       update: (identifier)
       body: (block))))
+
+================================================================================
+escapes in every kind of string
+================================================================================
+
+var a = "ab\"\t";
+var b = "\x22r\x00";
+var c = "\ub0d0ok \U0001F600";
+var d = $"ab\"\t{a}\\";
+var e = "\\"u8;
+
+--------------------------------------------------------------------------------
+
+(compilation_unit
+  statements: (global_statement
+    (local_declaration_statement
+      variable_declaration: (variable_declaration
+        type: (implicit_type)
+        declarators: (variable_declarator
+          name: (identifier)
+          expression: (string_literal
+            elements: (string_literal_content)
+            elements: (escape_sequence_simple)
+            elements: (escape_sequence_simple))))))
+  statements: (global_statement
+    (local_declaration_statement
+      variable_declaration: (variable_declaration
+        type: (implicit_type)
+        declarators: (variable_declarator
+          name: (identifier)
+          expression: (string_literal
+            elements: (escape_sequence_hex)
+            elements: (string_literal_content)
+            elements: (escape_sequence_hex))))))
+  statements: (global_statement
+    (local_declaration_statement
+      variable_declaration: (variable_declaration
+        type: (implicit_type)
+        declarators: (variable_declarator
+          name: (identifier)
+          expression: (string_literal
+            elements: (escape_sequence_unicode_fixed)
+            elements: (string_literal_content)
+            elements: (escape_sequence_unicode_wide))))))
+  statements: (global_statement
+    (local_declaration_statement
+      variable_declaration: (variable_declaration
+        type: (implicit_type)
+        declarators: (variable_declarator
+          name: (identifier)
+          expression: (interpolated_string_expression_regular
+            (interpolation_start)
+            elements: (string_content)
+            elements: (escape_sequence_simple)
+            elements: (escape_sequence_simple)
+            elements: (interpolation
+              (interpolation_brace)
+              expression: (identifier)
+              (interpolation_brace))
+            elements: (escape_sequence_simple))))))
+  statements: (global_statement
+    (local_declaration_statement
+      variable_declaration: (variable_declaration
+        type: (implicit_type)
+        declarators: (variable_declarator
+          name: (identifier)
+          expression: (string_literal
+            elements: (escape_sequence_simple)
+            string_literal_encoding: (string_literal_encoding)))))))
+
+================================================================================
+arrays whose brackets differ
+================================================================================
+
+int[][,] a = new int[3][,];
+int[]?[] b = new int[2, 3][];
+
+--------------------------------------------------------------------------------
+
+(compilation_unit
+  statements: (global_statement
+    (local_declaration_statement
+      variable_declaration: (variable_declaration
+        type: (array_type
+          element: (predefined_type)
+          rank: (array_rank_specifier)
+          dimensions: (array_rank_specifier))
+        declarators: (variable_declarator
+          name: (identifier)
+          expression: (array_creation_expression
+            type: (array_type
+              element: (predefined_type)
+              rank: (array_rank_specifier
+                lengths: (integer_literal_decimal))
+              dimensions: (array_rank_specifier)))))))
+  statements: (global_statement
+    (local_declaration_statement
+      variable_declaration: (variable_declaration
+        type: (array_type
+          element: (nullable_type
+            type: (array_type
+              element: (predefined_type)
+              rank: (array_rank_specifier)))
+          rank: (array_rank_specifier))
+        declarators: (variable_declarator
+          name: (identifier)
+          expression: (array_creation_expression
+            type: (array_type
+              element: (predefined_type)
+              rank: (array_rank_specifier
+                lengths: (integer_literal_decimal)
+                lengths: (integer_literal_decimal))
+              dimensions: (array_rank_specifier))))))))
+
+================================================================================
+an initializer with several indexes, and collections
+================================================================================
+
+var a = new T { ["x"] = 1, ["y"] = [1, 2] };
+var b = new() { [c] = d };
+
+--------------------------------------------------------------------------------
+
+(compilation_unit
+  statements: (global_statement
+    (local_declaration_statement
+      variable_declaration: (variable_declaration
+        type: (implicit_type)
+        declarators: (variable_declarator
+          name: (identifier)
+          expression: (object_creation_expression
+            callee: (identifier)
+            initializer: (initializer_expression
+              (expressions
+                item: (assignment_expression
+                  left: (element_binding_expression
+                    (arguments
+                      item: (string_literal
+                        elements: (string_literal_content))))
+                  right: (integer_literal_decimal))
+                item: (assignment_expression
+                  left: (element_binding_expression
+                    (arguments
+                      item: (string_literal
+                        elements: (string_literal_content))))
+                  right: (collection_expression
+                    (collection_elements
+                      item: (collection_element
+                        (expression_element
+                          (integer_literal_decimal)))
+                      item: (collection_element
+                        (expression_element
+                          (integer_literal_decimal)))))))))))))
+  statements: (global_statement
+    (local_declaration_statement
+      variable_declaration: (variable_declaration
+        type: (implicit_type)
+        declarators: (variable_declarator
+          name: (identifier)
+          expression: (implicit_object_creation_expression
+            argument_list: (argument_list)
+            initializer_expression: (initializer_expression
+              (expressions
+                item: (assignment_expression
+                  left: (element_binding_expression
+                    (arguments
+                      item: (identifier)))
+                  right: (identifier))))))))))
+
+================================================================================
+patterns joined by and and or
+================================================================================
+
+var a = b is 1 or 2 or 3;
+var c = b is not 1 and not 2 or > 3 and < 5;
+
+--------------------------------------------------------------------------------
+
+(compilation_unit
+  statements: (global_statement
+    (local_declaration_statement
+      variable_declaration: (variable_declaration
+        type: (implicit_type)
+        declarators: (variable_declarator
+          name: (identifier)
+          expression: (is_expression
+            left: (identifier)
+            right: (or_pattern
+              patterns: (constant_pattern
+                expression: (integer_literal_decimal))
+              patterns: (constant_pattern
+                expression: (integer_literal_decimal))
+              patterns: (constant_pattern
+                expression: (integer_literal_decimal))))))))
+  statements: (global_statement
+    (local_declaration_statement
+      variable_declaration: (variable_declaration
+        type: (implicit_type)
+        declarators: (variable_declarator
+          name: (identifier)
+          expression: (is_expression
+            left: (identifier)
+            right: (or_pattern
+              patterns: (and_pattern
+                patterns: (negated_pattern
+                  argument: (constant_pattern
+                    expression: (integer_literal_decimal)))
+                patterns: (negated_pattern
+                  argument: (constant_pattern
+                    expression: (integer_literal_decimal))))
+              patterns: (and_pattern
+                patterns: (relational_pattern
+                  right: (integer_literal_decimal))
+                patterns: (relational_pattern
+                  right: (integer_literal_decimal))))))))))

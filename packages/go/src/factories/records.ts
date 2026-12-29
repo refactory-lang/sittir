@@ -178,7 +178,7 @@ export function buildImportSpecList<V extends Admit<T.ImportSpecs>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildImportSpecList>;
 export function buildImportSpecList<
-	A extends NonEmptyArgs<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>
+	A extends NonEmptyArgs<Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>>
 >(
 	options: ListOptions<{
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
@@ -187,10 +187,10 @@ export function buildImportSpecList<
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildImportSpecList>;
 export function buildImportSpecList<
-	A extends NonEmptyArgs<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>
+	A extends NonEmptyArgs<Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>>
 >(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildImportSpecList>;
 export function buildImportSpecList<
-	V extends ListItems<NonEmptyArgs<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>>
+	V extends ListItems<NonEmptyArgs<Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>>>
 >(
 	options: ListOptions<{
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
@@ -199,13 +199,13 @@ export function buildImportSpecList<
 	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildImportSpecList>;
 export function buildImportSpecList<
-	V extends ListItems<NonEmptyArgs<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>>
+	V extends ListItems<NonEmptyArgs<Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>>>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildImportSpecList>;
-export function buildImportSpecList<A extends Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>[]>(
+export function buildImportSpecList<A extends Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>[]>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildImportSpecList>;
 export function buildImportSpecList<
-	V extends ListItems<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>[]>
+	V extends ListItems<Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>[]>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildImportSpecList>;
 export function buildImportSpecList(...args: unknown[]) {
 	if (
@@ -2764,13 +2764,13 @@ function leafInterpretedStringLiteralContent(
 }
 
 export function buildImportSpecs<
-	A extends NonEmptyArgs<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>
+	A extends NonEmptyArgs<Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>>
 >(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildImportSpecs>;
 export function buildImportSpecs<
-	V extends ListItems<NonEmptyArgs<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>>
+	V extends ListItems<NonEmptyArgs<Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>>>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildImportSpecs>;
 export function buildImportSpecs<
-	A extends NonEmptyArgs<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>
+	A extends NonEmptyArgs<Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>>
 >(
 	options: ListOptions<{
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
@@ -2779,7 +2779,7 @@ export function buildImportSpecs<
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildImportSpecs>;
 export function buildImportSpecs<
-	V extends ListItems<NonEmptyArgs<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>>
+	V extends ListItems<NonEmptyArgs<Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>>>
 >(
 	options: ListOptions<{
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
@@ -2800,12 +2800,12 @@ export function buildImportSpecs(...args: unknown[]) {
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
 	const elements = restItems(given) as unknown as NonEmptyArray<
-		Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>
+		Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>
 	>;
 	return _buildImportSpecs(elements, options);
 }
 function _buildImportSpecs(
-	elements: NonEmptyArray<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>,
+	elements: NonEmptyArray<Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>>,
 	options: {
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;

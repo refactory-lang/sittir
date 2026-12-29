@@ -4,6 +4,15 @@ import type { AnyBuilders, Routes } from './routes.js';
 import type * as Overlay from './routes.js';
 export type { Routes };
 export interface Groups<Builders extends AnyBuilders> {
+	readonly attributeArgument: {
+		readonly named: Builders['buildNamedAttributeArgument'];
+		readonly positional: Builders['buildPositionalAttributeArgument'];
+	};
+	readonly argument: {
+		readonly named: Builders['buildNamedArgument'];
+		readonly reference: Builders['buildReferenceArgument'];
+		readonly declaration: Builders['buildDeclarationExpression'];
+	};
 	readonly type: {
 		readonly implicit: typeof F.buildImplicitType;
 		readonly array: Builders['buildArrayType'];
@@ -31,7 +40,6 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly objectCreation: Builders['buildObjectCreationExpression'];
 		readonly parenthesized: Builders['buildParenthesizedExpression'];
 		readonly is: Builders['buildIsExpression'];
-		readonly isPattern: Builders['buildIsPatternExpression'];
 		readonly as: Builders['buildAsExpression'];
 		readonly cast: Builders['buildCastExpression'];
 		readonly checked: Overlay.Routes<Builders>['checkedExpression'];
@@ -56,7 +64,7 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly implicitObjectCreation: Builders['buildImplicitObjectCreationExpression'];
 		readonly implicitStackalloc: Builders['buildImplicitStackallocExpression'];
 		readonly initializer: Builders['buildInitializerExpression'];
-		readonly query: Overlay.Routes<Builders>['queryExpression'];
+		readonly query: Builders['buildQueryExpression'];
 		readonly preprocIfIn: Builders['buildPreprocIfInExpression'];
 	};
 	readonly lvalueExpression: {
@@ -74,8 +82,8 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly integer: Overlay.Routes<Builders>['integerLiteral'];
 		readonly real: Overlay.Routes<Builders>['realLiteral'];
 		readonly string: Builders['buildStringLiteral'];
-		readonly verbatimString: Builders['buildVerbatimStringLiteral'];
-		readonly rawString: Builders['buildRawStringLiteral'];
+		readonly verbatimString: Overlay.Routes<Builders>['verbatimStringLiteral'];
+		readonly rawString: Overlay.Routes<Builders>['rawStringLiteral'];
 	};
 	readonly layout: {
 		readonly tight: typeof F.buildTight;

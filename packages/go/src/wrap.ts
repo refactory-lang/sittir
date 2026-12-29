@@ -199,7 +199,7 @@ function viewImportSpec$name(this: RecordHandle) {
 	return viewSlot<TSKindId.Dot | TSKindId.BlankIdentifier | T.Identifier | undefined>(this, 2);
 }
 function viewImportSpec$module(this: RecordHandle) {
-	return viewSlot<T.RawStringLiteral | T.InterpretedStringLiteral>(this, 3);
+	return viewSlot<T.InterpretedStringLiteral | T.RawStringLiteral>(this, 3);
 }
 function viewImportSpec(data: RecordPosition, tree: TreeHandle): T.ImportSpec.Parsed {
 	const node = {
@@ -5790,7 +5790,7 @@ function viewFieldDeclarationNamed$type(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 3);
 }
 function viewFieldDeclarationNamed$tag(this: RecordHandle) {
-	return viewSlot<T.RawStringLiteral | T.InterpretedStringLiteral | undefined>(this, 4);
+	return viewSlot<T.InterpretedStringLiteral | T.RawStringLiteral | undefined>(this, 4);
 }
 function viewFieldDeclarationNamed(data: RecordPosition, tree: TreeHandle): T.FieldDeclarationNamed.Parsed {
 	const node = {
@@ -5871,7 +5871,7 @@ function viewFieldDeclarationEmbedded$type(this: RecordHandle) {
 	>(this, 2);
 }
 function viewFieldDeclarationEmbedded$tag(this: RecordHandle) {
-	return viewSlot<T.RawStringLiteral | T.InterpretedStringLiteral | undefined>(this, 3);
+	return viewSlot<T.InterpretedStringLiteral | T.RawStringLiteral | undefined>(this, 3);
 }
 function viewFieldDeclarationEmbedded(data: RecordPosition, tree: TreeHandle): T.FieldDeclarationEmbedded.Parsed {
 	const node = {

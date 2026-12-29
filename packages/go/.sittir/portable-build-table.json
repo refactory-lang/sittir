@@ -3395,7 +3395,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -3887,7 +3887,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -4395,7 +4395,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -6316,7 +6316,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -6843,7 +6843,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -7386,7 +7386,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -35446,11 +35446,14 @@
 		"ExplicitFallthrough",
 		"ExplicitReceivers",
 		"FieldsAndModifiers",
+		"FunctionExpressionParameters",
 		"FunctionExpressions",
 		"FunctionSignatures",
 		"FunctionTypes",
+		"GenericCalls",
 		"GenericFunctions",
 		"GenericSignatures",
+		"GenericTypeAliases",
 		"GoDeclarations",
 		"GoExpressions",
 		"GoStatements",
@@ -35496,6 +35499,7 @@
 		"Spreads",
 		"StaticTypes",
 		"StructLiterals",
+		"StructVisibility",
 		"Structs",
 		"TopLevelVisibility",
 		"TypeAliases",

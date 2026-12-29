@@ -62,7 +62,7 @@ import { type FieldLike } from '../../types/runtime-shapes.ts';
 import { droppedEmptyChoices, flattenedListBody, isArmChoice, isBlank, isEmptyChoice, isHiddenKind, lexesAsOneToken, mintAddsNodeLevel, matchesEmpty, mintedBodyPrecs, optionalContentOf, peelPrecs, unwrapPrec, withOptionalContent } from '../rule-patterns.ts';
 import { isParserHiddenName } from '@sittir/model/rule-patterns';
 import { nativeRuleFn } from '../enrich.ts';
-import { carriedLabel, relabelledArm, withAuthoredLabel, withoutAutomaticVariants } from '../automatic-variants.ts';
+import { carriedLabel, relabelledArm, withAuthoredLabel, withoutAutomaticVariants, withoutLabel } from '../automatic-variants.ts';
 
 function withVariantAnnotation(rule: unknown, variantName: string, parentKind: string, isDefault: boolean): RuntimeRule {
 	return withAuthoredLabel(rule as RuntimeRule, { variant: variantName, variantOf: parentKind, ...(isDefault ? { default: true } : {}) });
@@ -741,7 +741,7 @@ function planSiblingVariantHoist(
 	}
 	const placed = (arm: RuntimeRule): readonly RuntimeRule[] => {
 		if (isBlank(arm)) return [];
-		const member = place(arm);
+		const member = place(withoutLabel(arm));
 		return spliceSequences && isSeqType(member.type) ? membersOf(member) : [member];
 	};
 	const body = (arm: RuntimeRule): RuntimeRule => replaceAt(core, at, placed(arm));

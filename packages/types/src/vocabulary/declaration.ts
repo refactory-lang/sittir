@@ -9,6 +9,7 @@ export interface DeclarationSynonyms {
 	readonly constructor: 'initializer' | 'init';
 	readonly enum_member: 'variant' | 'enumerator';
 	readonly extension: 'impl';
+	readonly file: 'fileprivate';
 	readonly foreign: 'extern';
 	readonly index: 'indexer';
 	readonly internal: 'crate';

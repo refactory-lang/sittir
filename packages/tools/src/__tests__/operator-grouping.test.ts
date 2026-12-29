@@ -8,10 +8,9 @@ type Difference = readonly [example: string, kinds: string, count: number];
 type Listed = readonly [...Difference, reason: string];
 
 const TYPE = 'the operand is a type, and a type takes everything that can continue it';
-const NAME_AFTER_IS = 'the name after `is` also starts an expression, so what continues it makes the operand a pattern';
 const PARENTHESIZED_NAME = 'a name in parentheses is an operand as well as a cast, so the sign after it joins two operands';
 const RANGE_END = 'what follows the dots is the end of the range';
-const POSTFIX_AFTER_DOTS = 'a `!` after the dots starts the end of the range';
+const POSTFIX_AFTER_DOTS = 'a `!` or a `--` after the dots starts the end of the range';
 const UNARY_OPERAND = 'the operand is a unary expression, and an assignment is none';
 const ASSIGNED_OPERATOR = 'it assigns to the result of an operator, which no program can';
 const POSITIONS = 'a type with parentheses after `is` is a pattern with positions, and only a designation continues it';
@@ -19,25 +18,19 @@ const DESIGNATION = 'a type in parentheses with a name after it is a pattern tha
 const NEW_ARGUMENTS = 'the type arguments and the parentheses belong to the `new`';
 const CONSTRUCTED_NAME = '`await` or `yield` is the name of what `new` makes, and the angle brackets after it are comparisons';
 const TYPE_ARGUMENTS_END = 'the token after the `>` can start an expression, so both signs are comparisons';
-const DECREMENT_AFTER_TYPE = 'no `--` follows a pattern, as in javac, so the parser takes it as two minus signs';
+const DECREMENT_AFTER_TYPE = 'no `--` follows a type or a pattern, as in javac, so the parser takes it as two minus signs';
+const DECREMENT_AFTER_VALUE = 'no `--` follows what a `switch` or a `with` gives, so the parser takes it as two minus signs';
+const DECREMENTED_NAME = 'a name in parentheses is an operand as well as a cast, so the `--` after it is its own';
 
 const PAIRS: Readonly<Record<string, readonly Listed[]>> = {
 	csharp: [
 		['a < b >>= c', 'binary_expression · assignment_expression', 2, 'the first `>` closes the type arguments of `a<b>`'],
-		['a is T >> b', 'is_expression · binary_expression', 8, NAME_AFTER_IS],
-		['a is T ? . T', 'is_expression · conditional_access_expression', 2, NAME_AFTER_IS],
-		['a is T ( )', 'is_expression · invocation_expression', 1, NAME_AFTER_IS],
-		['a is T ++', 'is_expression · postfix_unary_expression', 3, NAME_AFTER_IS],
-		['a is T switch { }', 'is_expression · switch_expression', 1, NAME_AFTER_IS],
-		['a is T with { }', 'is_expression · with_expression', 1, NAME_AFTER_IS],
-		['a is T .. b', 'is_expression · range_expression', 2, NAME_AFTER_IS],
-		['a is T . T', 'is_expression · member_access_expression', 2, NAME_AFTER_IS],
-		['a is T [ T ]', 'is_expression · element_access_expression', 1, NAME_AFTER_IS],
-		['a is [ T ] = b', 'is_pattern_expression · assignment_expression', 13, 'the brackets after `is` are a list pattern, so the assignment is to the test'],
-		['a as T ? [ T ]', 'as_expression · conditional_access_expression', 1, TYPE],
+		['a is [ T ] = b', 'is_expression · assignment_expression', 13, 'the brackets after `is` are a list pattern, so the assignment is to the test'],
+		['a as T ? [ T ]', 'as_expression · conditional_access_expression_subscript', 1, TYPE],
 		['a as T . T', 'as_expression · member_access_expression', 1, TYPE],
 		['a as T [ T ]', 'as_expression · element_access_expression', 1, TYPE],
-		['( T ) + a', 'cast_expression · prefix_unary_expression', 4, PARENTHESIZED_NAME],
+		['( T ) + a', 'cast_expression · prefix_unary_expression_operator', 3, PARENTHESIZED_NAME],
+		['( T ) & a', 'cast_expression · prefix_unary_expression_reference', 1, PARENTHESIZED_NAME],
 		['( T ) .. a', 'cast_expression · range_expression', 1, PARENTHESIZED_NAME],
 		['( T ) * a', 'cast_expression · _pointer_indirection_expression', 1, PARENTHESIZED_NAME],
 		['a .. [ T ] = b', 'range_expression · assignment_expression', 26, UNARY_OPERAND],
@@ -87,18 +80,36 @@ const PAIRS: Readonly<Record<string, readonly Listed[]>> = {
 const RUNS: Readonly<Record<string, readonly Listed[]>> = {
 	csharp: [
 		['a && b << c ??= d', 'binary_expression · binary_expression · assignment_expression', 56, ASSIGNED_OPERATOR],
-		['a is b << c ??= d', 'is_pattern_expression · binary_expression · assignment_expression', 3, ASSIGNED_OPERATOR],
-		['a is b ( ) << c', 'is_pattern_expression · invocation_expression · binary_expression', 3, POSITIONS],
-		['a is b ( ) ( )', 'is_pattern_expression · invocation_expression · invocation_expression', 1, POSITIONS],
-		['a is b ( ) switch { }', 'is_pattern_expression · invocation_expression · switch_expression', 1, POSITIONS],
-		['a is b ( ) with { }', 'is_pattern_expression · invocation_expression · with_expression', 1, POSITIONS],
-		['a is b ( ) .. c', 'is_pattern_expression · invocation_expression · range_expression', 2, POSITIONS],
-		['a is ( T ) b switch { }', 'is_pattern_expression · cast_expression · switch_expression', 1, DESIGNATION],
-		['a is ( T ) b with { }', 'is_pattern_expression · cast_expression · with_expression', 1, DESIGNATION],
-		['a is ( T ) b .. c', 'is_pattern_expression · cast_expression · range_expression', 1, DESIGNATION],
-		['a .. ! && b', 'range_expression · postfix_unary_expression · binary_expression', 4, POSTFIX_AFTER_DOTS],
-		['a .. ! .. b', 'range_expression · postfix_unary_expression · range_expression', 2, POSTFIX_AFTER_DOTS],
-		['a .. ! [ T ]', 'range_expression · postfix_unary_expression · element_access_expression', 1, POSTFIX_AFTER_DOTS]
+		['a is b << c ??= d', 'is_expression · binary_expression · assignment_expression', 3, ASSIGNED_OPERATOR],
+		['a is b ( ) << c', 'is_expression · invocation_expression · binary_expression', 3, POSITIONS],
+		['a is b ( ) ( )', 'is_expression · invocation_expression · invocation_expression', 1, POSITIONS],
+		['a is b ( ) switch { }', 'is_expression · invocation_expression · switch_expression', 1, POSITIONS],
+		['a is b ( ) with { }', 'is_expression · invocation_expression · with_expression', 1, POSITIONS],
+		['a is b ( ) .. c', 'is_expression · invocation_expression · range_expression', 2, POSITIONS],
+		['a is ( T ) -- b', 'is_expression · cast_expression · prefix_unary_expression_update', 1, DECREMENT_AFTER_TYPE],
+		['a is ( T ) b switch { }', 'is_expression · cast_expression · switch_expression', 1, DESIGNATION],
+		['a is ( T ) b with { }', 'is_expression · cast_expression · with_expression', 1, DESIGNATION],
+		['a is ( T ) b .. c', 'is_expression · cast_expression · range_expression', 1, DESIGNATION],
+		['a as T -- && b', 'as_expression · postfix_unary_expression_update · binary_expression', 4, DECREMENT_AFTER_TYPE],
+		['a as T -- .. b', 'as_expression · postfix_unary_expression_update · range_expression', 2, DECREMENT_AFTER_TYPE],
+		['a as T -- [ T ]', 'as_expression · postfix_unary_expression_update · element_access_expression', 1, DECREMENT_AFTER_TYPE],
+		['( T ) -- [ T ] ??= a', 'cast_expression · prefix_unary_expression_update · assignment_expression', 1, DECREMENTED_NAME],
+		['( T ) -- ^ a', 'cast_expression · prefix_unary_expression_update · prefix_unary_expression_operator', 1, DECREMENTED_NAME],
+		['( T ) -- & a', 'cast_expression · prefix_unary_expression_update · prefix_unary_expression_reference', 1, DECREMENTED_NAME],
+		['( T ) -- .. a', 'cast_expression · prefix_unary_expression_update · range_expression', 1, DECREMENTED_NAME],
+		['( T ) -- * a', 'cast_expression · prefix_unary_expression_update · _pointer_indirection_expression', 1, DECREMENTED_NAME],
+		['a switch { } -- && b', 'switch_expression · postfix_unary_expression_update · binary_expression', 4, DECREMENT_AFTER_VALUE],
+		['a switch { } -- .. b', 'switch_expression · postfix_unary_expression_update · range_expression', 2, DECREMENT_AFTER_VALUE],
+		['a switch { } -- [ T ]', 'switch_expression · postfix_unary_expression_update · element_access_expression', 1, DECREMENT_AFTER_VALUE],
+		['a with { } -- && b', 'with_expression · postfix_unary_expression_update · binary_expression', 4, DECREMENT_AFTER_VALUE],
+		['a with { } -- .. b', 'with_expression · postfix_unary_expression_update · range_expression', 2, DECREMENT_AFTER_VALUE],
+		['a with { } -- [ T ]', 'with_expression · postfix_unary_expression_update · element_access_expression', 1, DECREMENT_AFTER_VALUE],
+		['a .. -- && b', 'range_expression · postfix_unary_expression_update · binary_expression', 2, POSTFIX_AFTER_DOTS],
+		['a .. -- ..', 'range_expression · postfix_unary_expression_update · range_expression', 1, POSTFIX_AFTER_DOTS],
+		['a .. -- [ T ]', 'range_expression · postfix_unary_expression_update · element_access_expression', 1, POSTFIX_AFTER_DOTS],
+		['a .. ! && b', 'range_expression · postfix_unary_expression_non_null · binary_expression', 4, POSTFIX_AFTER_DOTS],
+		['a .. ! .. b', 'range_expression · postfix_unary_expression_non_null · range_expression', 2, POSTFIX_AFTER_DOTS],
+		['a .. ! [ T ]', 'range_expression · postfix_unary_expression_non_null · element_access_expression', 1, POSTFIX_AFTER_DOTS]
 	],
 	java: [['a instanceof T ( ) -- - b', 'instanceof_expression · update_expression_postfix · binary_expression', 1, DECREMENT_AFTER_TYPE]],
 	typescript: [
@@ -152,7 +163,7 @@ const READ_APART: Readonly<Record<string, readonly (readonly [text: string, ours
 		['throw a ??= b', ['assignment_expression', 'a ??= b'], '(throw a) ??= b', NEVER_VALID],
 		['a && [b] = c', ['assignment_expression', '[b] = c'], '(a && [b]) = c', NEVER_VALID],
 		['a < b >>>= c', ['generic_name', 'a < b >'], '(a < b) >>>= c', NEVER_VALID],
-		['a is (b) c switch { }', ['is_pattern_expression', 'a is (b) c'], 'a is ((b)c switch { })', NEVER_VALID],
+		['a is (b) c switch { }', ['is_expression', 'a is (b) c'], 'a is ((b)c switch { })', NEVER_VALID],
 		['a is int * b', ['is_expression', 'a is int'], 'a is (int * b)', NEVER_VALID],
 		['a is b..c', ['range_expression', 'b..c'], '(a is b.)(.c)', NEVER_VALID]
 	],

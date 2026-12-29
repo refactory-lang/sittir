@@ -19,14 +19,18 @@ import { stageLeaf, stageNode } from '@sittir/common/utils';
 import * as D from './data.js';
 import * as R from './raw.js';
 
-import { type _ReservedWord_buildIdentifier, _delimited_buildCommentArm2 } from './data.js';
+import {
+	type _ReservedWord_buildIdentifier,
+	_delimited_buildCommentArm2,
+	_delimited_buildInterpolatedStringExpressionRegular,
+	_delimited_buildInterpolatedStringExpressionVerbatim,
+	_delimited_buildCharacterLiteralEscapedSimple,
+	_delimited_buildVerbatimStringLiteralText
+} from './data.js';
 
 export function buildCompilationUnit(config: Partial<T.CompilationUnit.Config> = {}): T.CompilationUnit.Bound {
-	const { _shebang_directive, _top_level_items } = D.buildCompilationUnit$data(config);
-	return stageNode(TSKindId.CompilationUnit as const, {
-		_shebang_directive,
-		_top_level_items
-	}) as unknown as T.CompilationUnit.Bound;
+	const { _shebang, _statements } = D.buildCompilationUnit$data(config);
+	return stageNode(TSKindId.CompilationUnit as const, { _shebang, _statements }) as unknown as T.CompilationUnit.Bound;
 }
 
 export function buildGlobalStatement(value: Admit<T.Statement>): T.GlobalStatement.Bound {
@@ -35,28 +39,23 @@ export function buildGlobalStatement(value: Admit<T.Statement>): T.GlobalStateme
 }
 
 export function buildExternAliasDirective(value: Admit<T.Identifier>): T.ExternAliasDirective.Bound {
-	const { _name } = D.buildExternAliasDirective$data(value);
-	return stageNode(TSKindId.ExternAliasDirective as const, { _name }) as unknown as T.ExternAliasDirective.Bound;
+	const { _module } = D.buildExternAliasDirective$data(value);
+	return stageNode(TSKindId.ExternAliasDirective as const, { _module }) as unknown as T.ExternAliasDirective.Bound;
 }
 
 export function buildUsingDirective(config: T.UsingDirective.Config): T.UsingDirective.Bound {
-	const { _global, _static, _unsafe, _content } = D.buildUsingDirective$data(config);
+	const { _global, _static, _unsafe, _argument } = D.buildUsingDirective$data(config);
 	return stageNode(TSKindId.UsingDirective as const, {
 		_global,
 		_static,
 		_unsafe,
-		_content
+		_argument
 	}) as unknown as T.UsingDirective.Bound;
 }
 
-export function buildGlobalAttribute(config: T.GlobalAttribute.Config): T.GlobalAttribute.Bound {
-	const { _operator, _attributes } = D.buildGlobalAttribute$data(config, buildAttributes);
-	return stageNode(TSKindId.GlobalAttribute as const, { _operator, _attributes }) as unknown as T.GlobalAttribute.Bound;
-}
-
 export function buildAttribute(config: T.Attribute.Config): T.Attribute.Bound {
-	const { _name, _attribute_argument_list } = D.buildAttribute$data(config);
-	return stageNode(TSKindId.Attribute as const, { _name, _attribute_argument_list }) as unknown as T.Attribute.Bound;
+	const { _path, _attribute_argument_list } = D.buildAttribute$data(config);
+	return stageNode(TSKindId.Attribute as const, { _path, _attribute_argument_list }) as unknown as T.Attribute.Bound;
 }
 
 export function buildAttributeArgumentList(...args: unknown[]): T.AttributeArgumentList.Bound {
@@ -67,37 +66,14 @@ export function buildAttributeArgumentList(...args: unknown[]): T.AttributeArgum
 	}) as unknown as T.AttributeArgumentList.Bound;
 }
 
-export function buildAttributeArgument(config: T.AttributeArgument.Config): T.AttributeArgument.Bound {
-	const { _attribute_argument_arm, _expression } = D.buildAttributeArgument$data(config);
-	return stageNode(TSKindId.AttributeArgument as const, {
-		_attribute_argument_arm,
-		_expression
-	}) as unknown as T.AttributeArgument.Bound;
-}
-
-export function buildAttributeList(config: T.AttributeList.Config): T.AttributeList.Bound {
-	const { _attribute_target_specifier, _attributes } = D.buildAttributeList$data(config, buildAttributes);
-	return stageNode(TSKindId.AttributeList as const, {
-		_attribute_target_specifier,
-		_attributes
-	}) as unknown as T.AttributeList.Bound;
-}
-
-export function buildAttributeTargetSpecifier(text: string): LeafLiteral<T.AttributeTargetSpecifier.Bound['$type']> {
-	return stageLeaf(
-		TSKindId.AttributeTargetSpecifier as const,
-		D.buildAttributeTargetSpecifier$text(text)
-	) as unknown as LeafLiteral<T.AttributeTargetSpecifier.Bound['$type']>;
-}
-
 export function buildNamespaceDeclaration(
 	config: T.NamespaceDeclaration.Config,
 	options?: T.NamespaceDeclaration.Options
 ): T.NamespaceDeclaration.Bound {
-	const { _name, _body, _terminator } = D.buildNamespaceDeclaration$data(config, options, buildDeclarationList);
+	const { _name, _statements, _terminator } = D.buildNamespaceDeclaration$data(config, options, buildDeclarationList);
 	return stageNode(TSKindId.NamespaceDeclaration as const, {
 		_name,
-		_body,
+		_statements,
 		_terminator
 	}) as unknown as T.NamespaceDeclaration.Bound;
 }
@@ -112,36 +88,33 @@ export function buildFileScopedNamespaceDeclaration(
 }
 
 export function buildClassDeclaration(config: T.ClassDeclaration.Config): T.ClassDeclaration.Bound {
-	const { _attribute_lists, _modifier, _name, _elements, _type_parameter_constraints_clause, _declaration_list_body } =
-		D.buildClassDeclaration$data(config);
+	const { _attributes, _modifiers, _name, _type_parameters, _parameters, _base_list, _bounds, _members } =
+		D.buildClassDeclaration$data(config, buildTypeParameterList, buildBaseList);
 	return stageNode(TSKindId.ClassDeclaration as const, {
-		_attribute_lists,
-		_modifier,
+		_attributes,
+		_modifiers,
 		_name,
-		_elements,
-		_type_parameter_constraints_clause,
-		_declaration_list_body
+		_type_parameters,
+		_parameters,
+		_base_list,
+		_bounds,
+		_members
 	}) as unknown as T.ClassDeclaration.Bound;
 }
 
 export function buildStructDeclaration(config: T.StructDeclaration.Config): T.StructDeclaration.Bound {
-	const {
-		_attribute_lists,
-		_modifier,
-		_ref,
-		_name,
-		_elements,
-		_type_parameter_constraints_clause,
-		_declaration_list_body
-	} = D.buildStructDeclaration$data(config);
+	const { _attributes, _modifiers, _by_ref_like, _name, _type_parameters, _parameters, _base_list, _bounds, _members } =
+		D.buildStructDeclaration$data(config, buildTypeParameterList, buildBaseList);
 	return stageNode(TSKindId.StructDeclaration as const, {
-		_attribute_lists,
-		_modifier,
-		_ref,
+		_attributes,
+		_modifiers,
+		_by_ref_like,
 		_name,
-		_elements,
-		_type_parameter_constraints_clause,
-		_declaration_list_body
+		_type_parameters,
+		_parameters,
+		_base_list,
+		_bounds,
+		_members
 	}) as unknown as T.StructDeclaration.Bound;
 }
 
@@ -191,85 +164,48 @@ function _buildEnumMemberDeclarationList(
 }
 
 export function buildEnumMemberDeclaration(config: T.EnumMemberDeclaration.Config): T.EnumMemberDeclaration.Bound {
-	const { _attribute_lists, _name, _value } = D.buildEnumMemberDeclaration$data(config);
+	const { _attributes, _name, _value } = D.buildEnumMemberDeclaration$data(config);
 	return stageNode(TSKindId.EnumMemberDeclaration as const, {
-		_attribute_lists,
+		_attributes,
 		_name,
 		_value
 	}) as unknown as T.EnumMemberDeclaration.Bound;
 }
 
 export function buildInterfaceDeclaration(config: T.InterfaceDeclaration.Config): T.InterfaceDeclaration.Bound {
-	const {
-		_attribute_lists,
-		_modifier,
-		_name,
-		_type_parameters,
-		_base_list,
-		_type_parameter_constraints_clause,
-		_declaration_list_body
-	} = D.buildInterfaceDeclaration$data(config, buildTypeParameterList, buildBaseList);
+	const { _attributes, _modifiers, _name, _type_parameters, _base_list, _bounds, _members } =
+		D.buildInterfaceDeclaration$data(config, buildTypeParameterList, buildBaseList);
 	return stageNode(TSKindId.InterfaceDeclaration as const, {
-		_attribute_lists,
-		_modifier,
+		_attributes,
+		_modifiers,
 		_name,
 		_type_parameters,
 		_base_list,
-		_type_parameter_constraints_clause,
-		_declaration_list_body
+		_bounds,
+		_members
 	}) as unknown as T.InterfaceDeclaration.Bound;
 }
 
 export function buildDelegateDeclaration(config: T.DelegateDeclaration.Config): T.DelegateDeclaration.Bound {
-	const {
-		_attribute_lists,
-		_modifier,
-		_type,
-		_name,
-		_type_parameters,
-		_parameters,
-		_type_parameter_constraints_clause
-	} = D.buildDelegateDeclaration$data(config, buildTypeParameterList, buildParameterList);
+	const { _attributes, _modifiers, _return_type, _name, _type_parameters, _parameters, _bounds } =
+		D.buildDelegateDeclaration$data(config, buildTypeParameterList, buildParameterList);
 	return stageNode(TSKindId.DelegateDeclaration as const, {
-		_attribute_lists,
-		_modifier,
-		_type,
+		_attributes,
+		_modifiers,
+		_return_type,
 		_name,
 		_type_parameters,
 		_parameters,
-		_type_parameter_constraints_clause
+		_bounds
 	}) as unknown as T.DelegateDeclaration.Bound;
-}
-
-export function buildRecordDeclaration(config: T.RecordDeclaration.Config): T.RecordDeclaration.Bound {
-	const {
-		_attribute_lists,
-		_modifier,
-		_operator,
-		_name,
-		_elements,
-		_record_base,
-		_type_parameter_constraints_clause,
-		_declaration_list_body
-	} = D.buildRecordDeclaration$data(config);
-	return stageNode(TSKindId.RecordDeclaration as const, {
-		_attribute_lists,
-		_modifier,
-		_operator,
-		_name,
-		_elements,
-		_record_base,
-		_type_parameter_constraints_clause,
-		_declaration_list_body
-	}) as unknown as T.RecordDeclaration.Bound;
 }
 
 export function buildPrimaryConstructorBaseType(
 	config: T.PrimaryConstructorBaseType.Config
 ): T.PrimaryConstructorBaseType.Bound {
-	const { _type, _argument_list } = D.buildPrimaryConstructorBaseType$data(config, buildArgumentList);
+	const { _callee, _argument_list } = D.buildPrimaryConstructorBaseType$data(config, buildArgumentList);
 	return stageNode(TSKindId.PrimaryConstructorBaseType as const, {
-		_type,
+		_callee,
 		_argument_list
 	}) as unknown as T.PrimaryConstructorBaseType.Bound;
 }
@@ -281,10 +217,11 @@ export function buildTypeParameterList(...args: unknown[]): T.TypeParameterList.
 }
 
 export function buildTypeParameter(config: T.TypeParameter.Config): T.TypeParameter.Bound {
-	const { _attribute_lists, _operator, _name } = D.buildTypeParameter$data(config);
+	const { _attributes, _contravariant, _covariant, _name } = D.buildTypeParameter$data(config);
 	return stageNode(TSKindId.TypeParameter as const, {
-		_attribute_lists,
-		_operator,
+		_attributes,
+		_contravariant,
+		_covariant,
 		_name
 	}) as unknown as T.TypeParameter.Bound;
 }
@@ -300,22 +237,30 @@ export function buildBaseList(...args: unknown[]): T.BaseList.Bound {
 export function buildTypeParameterConstraintsClause(
 	config: T.TypeParameterConstraintsClause.Config
 ): T.TypeParameterConstraintsClause.Bound {
-	const { _identifier, _type_parameter_constraint } = D.buildTypeParameterConstraintsClause$data(config);
+	const { _bounded, _bounds } = D.buildTypeParameterConstraintsClause$data(config);
 	return stageNode(TSKindId.TypeParameterConstraintsClause as const, {
-		_identifier,
-		_type_parameter_constraint
+		_bounded,
+		_bounds
 	}) as unknown as T.TypeParameterConstraintsClause.Bound;
 }
 
 export const buildConstructorConstraint: TSKindId.ConstructorConstraint = TSKindId.ConstructorConstraint;
 
 export function buildOperatorDeclaration(config: T.OperatorDeclaration.Config): T.OperatorDeclaration.Bound {
-	const { _attribute_lists, _modifier, _type, _explicit_interface_specifier, _checked, _operator, _parameters, _body } =
-		D.buildOperatorDeclaration$data(config, buildExplicitInterfaceSpecifier, buildParameterList);
+	const {
+		_attributes,
+		_modifiers,
+		_return_type,
+		_explicit_interface_specifier,
+		_checked,
+		_operator,
+		_parameters,
+		_body
+	} = D.buildOperatorDeclaration$data(config, buildExplicitInterfaceSpecifier, buildParameterList);
 	return stageNode(TSKindId.OperatorDeclaration as const, {
-		_attribute_lists,
-		_modifier,
-		_type,
+		_attributes,
+		_modifiers,
+		_return_type,
 		_explicit_interface_specifier,
 		_checked,
 		_operator,
@@ -327,14 +272,23 @@ export function buildOperatorDeclaration(config: T.OperatorDeclaration.Config): 
 export function buildConversionOperatorDeclaration(
 	config: T.ConversionOperatorDeclaration.Config
 ): T.ConversionOperatorDeclaration.Bound {
-	const { _attribute_lists, _modifier, _operator, _elements, _type, _parameters, _body } =
-		D.buildConversionOperatorDeclaration$data(config, buildParameterList);
-	return stageNode(TSKindId.ConversionOperatorDeclaration as const, {
-		_attribute_lists,
-		_modifier,
+	const {
+		_attributes,
+		_modifiers,
 		_operator,
-		_elements,
-		_type,
+		_explicit_interface_specifier,
+		_checked,
+		_return_type,
+		_parameters,
+		_body
+	} = D.buildConversionOperatorDeclaration$data(config, buildExplicitInterfaceSpecifier, buildParameterList);
+	return stageNode(TSKindId.ConversionOperatorDeclaration as const, {
+		_attributes,
+		_modifiers,
+		_operator,
+		_explicit_interface_specifier,
+		_checked,
+		_return_type,
 		_parameters,
 		_body
 	}) as unknown as T.ConversionOperatorDeclaration.Bound;
@@ -347,34 +301,36 @@ export function buildDeclarationList(...args: unknown[]): T.DeclarationList.Boun
 }
 
 export function buildFieldDeclaration(config: T.FieldDeclaration.Config): T.FieldDeclaration.Bound {
-	const { _attribute_lists, _modifier, _variable_declaration } = D.buildFieldDeclaration$data(config);
+	const { _attributes, _modifiers, _variable_declaration } = D.buildFieldDeclaration$data(config);
 	return stageNode(TSKindId.FieldDeclaration as const, {
-		_attribute_lists,
-		_modifier,
+		_attributes,
+		_modifiers,
 		_variable_declaration
 	}) as unknown as T.FieldDeclaration.Bound;
 }
 
 export function buildConstructorDeclaration(config: T.ConstructorDeclaration.Config): T.ConstructorDeclaration.Bound {
-	const { _attribute_lists, _modifier, _name, _parameters, _constructor_initializer, _body } =
-		D.buildConstructorDeclaration$data(config, buildParameterList);
+	const { _attributes, _modifiers, _name, _parameters, _initializer, _body } = D.buildConstructorDeclaration$data(
+		config,
+		buildParameterList
+	);
 	return stageNode(TSKindId.ConstructorDeclaration as const, {
-		_attribute_lists,
-		_modifier,
+		_attributes,
+		_modifiers,
 		_name,
 		_parameters,
-		_constructor_initializer,
+		_initializer,
 		_body
 	}) as unknown as T.ConstructorDeclaration.Bound;
 }
 
 export function buildDestructorDeclaration(config: T.DestructorDeclaration.Config): T.DestructorDeclaration.Bound {
-	const { _attribute_lists, _extern, _name, _parameters, _body } = D.buildDestructorDeclaration$data(
+	const { _attributes, _extern, _name, _parameters, _body } = D.buildDestructorDeclaration$data(
 		config,
 		buildParameterList
 	);
 	return stageNode(TSKindId.DestructorDeclaration as const, {
-		_attribute_lists,
+		_attributes,
 		_extern,
 		_name,
 		_parameters,
@@ -384,14 +340,14 @@ export function buildDestructorDeclaration(config: T.DestructorDeclaration.Confi
 
 export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.MethodDeclaration.Bound {
 	const {
-		_attribute_lists,
-		_modifier,
-		_returns,
+		_attributes,
+		_modifiers,
+		_return_type,
 		_explicit_interface_specifier,
 		_name,
 		_type_parameters,
 		_parameters,
-		_type_parameter_constraints_clause,
+		_bounds,
 		_body
 	} = D.buildMethodDeclaration$data(
 		config,
@@ -400,24 +356,24 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 		buildParameterList
 	);
 	return stageNode(TSKindId.MethodDeclaration as const, {
-		_attribute_lists,
-		_modifier,
-		_returns,
+		_attributes,
+		_modifiers,
+		_return_type,
 		_explicit_interface_specifier,
 		_name,
 		_type_parameters,
 		_parameters,
-		_type_parameter_constraints_clause,
+		_bounds,
 		_body
 	}) as unknown as T.MethodDeclaration.Bound;
 }
 
 export function buildEventDeclaration(config: T.EventDeclaration.Config): T.EventDeclaration.Bound {
-	const { _attribute_lists, _modifier, _type, _explicit_interface_specifier, _name, _accessors } =
-		D.buildEventDeclaration$data(config, buildExplicitInterfaceSpecifier);
+	const { _attributes, _modifiers, _type, _explicit_interface_specifier, _name, _accessors } =
+		D.buildEventDeclaration$data(config, buildExplicitInterfaceSpecifier, buildAccessorList);
 	return stageNode(TSKindId.EventDeclaration as const, {
-		_attribute_lists,
-		_modifier,
+		_attributes,
+		_modifiers,
 		_type,
 		_explicit_interface_specifier,
 		_name,
@@ -426,10 +382,10 @@ export function buildEventDeclaration(config: T.EventDeclaration.Config): T.Even
 }
 
 export function buildEventFieldDeclaration(config: T.EventFieldDeclaration.Config): T.EventFieldDeclaration.Bound {
-	const { _attribute_lists, _modifier, _variable_declaration } = D.buildEventFieldDeclaration$data(config);
+	const { _attributes, _modifiers, _variable_declaration } = D.buildEventFieldDeclaration$data(config);
 	return stageNode(TSKindId.EventFieldDeclaration as const, {
-		_attribute_lists,
-		_modifier,
+		_attributes,
+		_modifiers,
 		_variable_declaration
 	}) as unknown as T.EventFieldDeclaration.Bound;
 }
@@ -441,17 +397,17 @@ export function buildAccessorList(...args: unknown[]): T.AccessorList.Bound {
 }
 
 export function buildAccessorDeclaration(config: T.AccessorDeclaration.Config): T.AccessorDeclaration.Bound {
-	const { _attribute_lists, _modifier, _name, _body } = D.buildAccessorDeclaration$data(config);
+	const { _attributes, _modifiers, _name, _body } = D.buildAccessorDeclaration$data(config);
 	return stageNode(TSKindId.AccessorDeclaration as const, {
-		_attribute_lists,
-		_modifier,
+		_attributes,
+		_modifiers,
 		_name,
 		_body
 	}) as unknown as T.AccessorDeclaration.Bound;
 }
 
 export function buildIndexerDeclaration(config: T.IndexerDeclaration.Config): T.IndexerDeclaration.Bound {
-	const { _attribute_lists, _modifier, _type, _explicit_interface_specifier, _parameters, _accessors, _value } =
+	const { _attributes, _modifiers, _type, _explicit_interface_specifier, _parameters, _accessors, _value } =
 		D.buildIndexerDeclaration$data(
 			config,
 			buildExplicitInterfaceSpecifier,
@@ -459,8 +415,8 @@ export function buildIndexerDeclaration(config: T.IndexerDeclaration.Config): T.
 			buildArrowExpressionClause
 		);
 	return stageNode(TSKindId.IndexerDeclaration as const, {
-		_attribute_lists,
-		_modifier,
+		_attributes,
+		_modifiers,
 		_type,
 		_explicit_interface_specifier,
 		_parameters,
@@ -478,11 +434,11 @@ export function buildBracketedParameterList(...args: unknown[]): T.BracketedPara
 }
 
 export function buildPropertyDeclaration(config: T.PropertyDeclaration.Config): T.PropertyDeclaration.Bound {
-	const { _attribute_lists, _modifier, _type, _explicit_interface_specifier, _name, _content } =
+	const { _attributes, _modifiers, _type, _explicit_interface_specifier, _name, _content } =
 		D.buildPropertyDeclaration$data(config, buildExplicitInterfaceSpecifier);
 	return stageNode(TSKindId.PropertyDeclaration as const, {
-		_attribute_lists,
-		_modifier,
+		_attributes,
+		_modifiers,
 		_type,
 		_explicit_interface_specifier,
 		_name,
@@ -508,10 +464,10 @@ export function buildParameterList(...args: unknown[]): T.ParameterList.Bound {
 }
 
 export function buildParameter(config: T.Parameter.Config): T.Parameter.Bound {
-	const { _attribute_lists, _this, _scoped, _mode, _type, _name, _expression } = D.buildParameter$data(config);
+	const { _attributes, _extension, _scoped, _mode, _type, _name, _expression } = D.buildParameter$data(config);
 	return stageNode(TSKindId.Parameter as const, {
-		_attribute_lists,
-		_this,
+		_attributes,
+		_extension,
 		_scoped,
 		_mode,
 		_type,
@@ -547,13 +503,8 @@ export function buildTuplePattern(...args: unknown[]): T.TuplePattern.Bound {
 	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as NonEmptyArgs<
 		Admit<T.TuplePatternElement>
 	>;
-	const { _element } = D.buildTuplePattern$data(children);
-	return stageNode(TSKindId.TuplePattern as const, { _element }) as unknown as T.TuplePattern.Bound;
-}
-
-export function buildArgument(config: T.Argument.Config): T.Argument.Bound {
-	const { _name, _modifier, _content } = D.buildArgument$data(config);
-	return stageNode(TSKindId.Argument as const, { _name, _modifier, _content }) as unknown as T.Argument.Bound;
+	const { _elements } = D.buildTuplePattern$data(children);
+	return stageNode(TSKindId.TuplePattern as const, { _elements }) as unknown as T.TuplePattern.Bound;
 }
 
 export function buildBlock(...args: unknown[]): T.Block.Bound {
@@ -570,20 +521,20 @@ export function buildArrowExpressionClause(value: Admit<T.Expression>): T.ArrowE
 }
 
 export function buildVariableDeclaration(config: T.VariableDeclaration.Config): T.VariableDeclaration.Bound {
-	const { _type, _variable_declarator } = D.buildVariableDeclaration$data(config);
+	const { _type, _declarators } = D.buildVariableDeclaration$data(config);
 	return stageNode(TSKindId.VariableDeclaration as const, {
 		_type,
-		_variable_declarator
+		_declarators
 	}) as unknown as T.VariableDeclaration.Bound;
 }
 
 export function buildUsingVariableDeclaration(
 	config: T.UsingVariableDeclaration.Config
 ): T.UsingVariableDeclaration.Bound {
-	const { _type, _using_variable_declarator } = D.buildUsingVariableDeclaration$data(config);
+	const { _type, _declarators } = D.buildUsingVariableDeclaration$data(config);
 	return stageNode(TSKindId.UsingVariableDeclaration as const, {
 		_type,
-		_using_variable_declarator
+		_declarators
 	}) as unknown as T.UsingVariableDeclaration.Bound;
 }
 
@@ -644,8 +595,11 @@ function _buildBracketedArgumentList(value: Admit<T.Arguments>): T.BracketedArgu
 }
 
 export function buildAliasQualifiedName(config: T.AliasQualifiedName.Config): T.AliasQualifiedName.Bound {
-	const { _alias, _name } = D.buildAliasQualifiedName$data(config);
-	return stageNode(TSKindId.AliasQualifiedName as const, { _alias, _name }) as unknown as T.AliasQualifiedName.Bound;
+	const { _qualifier, _name } = D.buildAliasQualifiedName$data(config);
+	return stageNode(TSKindId.AliasQualifiedName as const, {
+		_qualifier,
+		_name
+	}) as unknown as T.AliasQualifiedName.Bound;
 }
 
 export function buildQualifiedName(config: T.QualifiedName.Config): T.QualifiedName.Bound {
@@ -654,24 +608,27 @@ export function buildQualifiedName(config: T.QualifiedName.Config): T.QualifiedN
 }
 
 export function buildGenericName(config: T.GenericName.Config): T.GenericName.Bound {
-	const { _identifier, _type_argument_list } = D.buildGenericName$data(config);
-	return stageNode(TSKindId.GenericName as const, {
-		_identifier,
-		_type_argument_list
-	}) as unknown as T.GenericName.Bound;
+	const { _type, _type_argument_list } = D.buildGenericName$data(config, buildTypeArgumentList);
+	return stageNode(TSKindId.GenericName as const, { _type, _type_argument_list }) as unknown as T.GenericName.Bound;
+}
+
+export function buildTypeArgumentList(...args: unknown[]): T.TypeArgumentList.Bound {
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as Admit<(T.Type | null)[]>;
+	const { _types } = D.buildTypeArgumentList$data(children);
+	return stageNode(TSKindId.TypeArgumentList as const, { _types }) as unknown as T.TypeArgumentList.Bound;
 }
 
 export const buildImplicitType: TSKindId.ImplicitType = TSKindId.ImplicitType;
 
 export function buildArrayType(config: T.ArrayType.Config): T.ArrayType.Bound {
-	const { _type, _rank } = D.buildArrayType$data(config, buildArrayRankSpecifier);
-	return stageNode(TSKindId.ArrayType as const, { _type, _rank }) as unknown as T.ArrayType.Bound;
+	const { _element, _rank, _dimensions } = D.buildArrayType$data(config, buildArrayRankSpecifier);
+	return stageNode(TSKindId.ArrayType as const, { _element, _rank, _dimensions }) as unknown as T.ArrayType.Bound;
 }
 
 export function buildArrayRankSpecifier(...args: unknown[]): T.ArrayRankSpecifier.Bound {
 	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as Admit<(T.Expression | null)[]>;
-	const { _expressions } = D.buildArrayRankSpecifier$data(children);
-	return stageNode(TSKindId.ArrayRankSpecifier as const, { _expressions }) as unknown as T.ArrayRankSpecifier.Bound;
+	const { _lengths } = D.buildArrayRankSpecifier$data(children);
+	return stageNode(TSKindId.ArrayRankSpecifier as const, { _lengths }) as unknown as T.ArrayRankSpecifier.Bound;
 }
 
 export function buildNullableType(
@@ -741,21 +698,19 @@ export function buildPointerType(
 }
 
 export function buildFunctionPointerType(config: T.FunctionPointerType.Config): T.FunctionPointerType.Bound {
-	const { _calling_convention, _function_pointer_parameter, _returns } = D.buildFunctionPointerType$data(config);
+	const { _calling_convention, _parameters, _return_type } = D.buildFunctionPointerType$data(config);
 	return stageNode(TSKindId.FunctionPointerType as const, {
 		_calling_convention,
-		_function_pointer_parameter,
-		_returns
+		_parameters,
+		_return_type
 	}) as unknown as T.FunctionPointerType.Bound;
 }
 
 export function buildCallingConvention(
 	value: Admit<TSKindId.ManagedKeyword | T.CallingConventionArm>
 ): T.CallingConvention.Bound {
-	const { _calling_convention_arm } = D.buildCallingConvention$data(value);
-	return stageNode(TSKindId.CallingConvention as const, {
-		_calling_convention_arm
-	}) as unknown as T.CallingConvention.Bound;
+	const { _convention } = D.buildCallingConvention$data(value);
+	return stageNode(TSKindId.CallingConvention as const, { _convention }) as unknown as T.CallingConvention.Bound;
 }
 
 export function buildFunctionPointerParameter(
@@ -782,8 +737,8 @@ export function buildScopedType(
 
 export function buildTupleType(...args: unknown[]): T.TupleType.Bound {
 	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as TwoOrMoreArgs<Admit<T.TupleElement>>;
-	const { _tuple_element } = D.buildTupleType$data(children);
-	return stageNode(TSKindId.TupleType as const, { _tuple_element }) as unknown as T.TupleType.Bound;
+	const { _elements } = D.buildTupleType$data(children);
+	return stageNode(TSKindId.TupleType as const, { _elements }) as unknown as T.TupleType.Bound;
 }
 
 export function buildTupleElement(config: T.TupleElement.Config): T.TupleElement.Bound {
@@ -825,22 +780,16 @@ export function buildExpressionStatement(
 }
 
 export function buildFixedStatement(config: T.FixedStatement.Config): T.FixedStatement.Bound {
-	const { _variable_declaration, _statement } = D.buildFixedStatement$data(config);
-	return stageNode(TSKindId.FixedStatement as const, {
-		_variable_declaration,
-		_statement
-	}) as unknown as T.FixedStatement.Bound;
+	const { _declaration, _statement } = D.buildFixedStatement$data(config);
+	return stageNode(TSKindId.FixedStatement as const, { _declaration, _statement }) as unknown as T.FixedStatement.Bound;
 }
 
 export function buildForStatement(config: T.ForStatement.Config): T.ForStatement.Bound {
-	const { _initializer, _condition, _update, _body } = D.buildForStatement$data(
-		config,
-		buildForStatementConditionsInitializer
-	);
+	const { _initializers, _condition, _increments, _body } = D.buildForStatement$data(config);
 	return stageNode(TSKindId.ForStatement as const, {
-		_initializer,
+		_initializers,
 		_condition,
-		_update,
+		_increments,
 		_body
 	}) as unknown as T.ForStatement.Bound;
 }
@@ -851,27 +800,14 @@ export function buildReturnStatement(value?: Admit<T.Expression>): T.ReturnState
 }
 
 export function buildLockStatement(config: T.LockStatement.Config): T.LockStatement.Bound {
-	const { _expression, _statement } = D.buildLockStatement$data(config);
-	return stageNode(TSKindId.LockStatement as const, { _expression, _statement }) as unknown as T.LockStatement.Bound;
-}
-
-export function buildYieldStatement(value?: Admit<T.Expression>): T.YieldStatement.Bound {
-	const { _expression } = D.buildYieldStatement$data(value);
-	return stageNode(TSKindId.YieldStatement as const, { _expression }) as unknown as T.YieldStatement.Bound;
+	const { _value, _statement } = D.buildLockStatement$data(config);
+	return stageNode(TSKindId.LockStatement as const, { _value, _statement }) as unknown as T.LockStatement.Bound;
 }
 
 export function buildSwitchBody(...args: unknown[]): T.SwitchBody.Bound {
 	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as Admit<T.SwitchSection[]>;
-	const { _switch_section } = D.buildSwitchBody$data(children);
-	return stageNode(TSKindId.SwitchBody as const, { _switch_section }) as unknown as T.SwitchBody.Bound;
-}
-
-export function buildSwitchSection(config: T.SwitchSection.Config): T.SwitchSection.Bound {
-	const { _switch_section_case, _statements } = D.buildSwitchSection$data(config);
-	return stageNode(TSKindId.SwitchSection as const, {
-		_switch_section_case,
-		_statements
-	}) as unknown as T.SwitchSection.Bound;
+	const { _cases } = D.buildSwitchBody$data(children);
+	return stageNode(TSKindId.SwitchBody as const, { _cases }) as unknown as T.SwitchBody.Bound;
 }
 
 export function buildThrowStatement(value?: Admit<T.Expression>): T.ThrowStatement.Bound {
@@ -880,17 +816,17 @@ export function buildThrowStatement(value?: Admit<T.Expression>): T.ThrowStateme
 }
 
 export function buildTryStatement(config: Partial<T.TryStatement.Config> = {}): T.TryStatement.Bound {
-	const { _body, _catch_clause, _finally_clause } = D.buildTryStatement$data(config, buildBlock);
+	const { _body, _handlers, _finally_clause } = D.buildTryStatement$data(config, buildBlock);
 	return stageNode(TSKindId.TryStatement as const, {
 		_body,
-		_catch_clause,
+		_handlers,
 		_finally_clause
 	}) as unknown as T.TryStatement.Bound;
 }
 
 export function buildCatchClause(config: Partial<T.CatchClause.Config> = {}): T.CatchClause.Bound {
-	const { _elements, _body } = D.buildCatchClause$data(config, buildBlock);
-	return stageNode(TSKindId.CatchClause as const, { _elements, _body }) as unknown as T.CatchClause.Bound;
+	const { _declaration, _filter, _body } = D.buildCatchClause$data(config, buildCatchFilterClause, buildBlock);
+	return stageNode(TSKindId.CatchClause as const, { _declaration, _filter, _body }) as unknown as T.CatchClause.Bound;
 }
 
 export function buildCatchDeclaration(config: T.CatchDeclaration.Config): T.CatchDeclaration.Bound {
@@ -976,31 +912,27 @@ function _buildUnsafeStatement(value?: Admit<T.Block>): T.UnsafeStatement.Bound 
 }
 
 export function buildUsingStatement(config: T.UsingStatement.Config): T.UsingStatement.Bound {
-	const { _await, _content, _body } = D.buildUsingStatement$data(config);
-	return stageNode(TSKindId.UsingStatement as const, { _await, _content, _body }) as unknown as T.UsingStatement.Bound;
+	const { _async, _resources, _body } = D.buildUsingStatement$data(config);
+	return stageNode(TSKindId.UsingStatement as const, {
+		_async,
+		_resources,
+		_body
+	}) as unknown as T.UsingStatement.Bound;
 }
 
 export function buildForeachStatement(config: T.ForeachStatement.Config): T.ForeachStatement.Bound {
-	const { _await, _content, _right, _body } = D.buildForeachStatement$data(config);
+	const { _async, _target, _iterable, _body } = D.buildForeachStatement$data(config);
 	return stageNode(TSKindId.ForeachStatement as const, {
-		_await,
-		_content,
-		_right,
+		_async,
+		_target,
+		_iterable,
 		_body
 	}) as unknown as T.ForeachStatement.Bound;
 }
 
-export function buildGotoStatement(config: Partial<T.GotoStatement.Config> = {}): T.GotoStatement.Bound {
-	const { _operator, _expression } = D.buildGotoStatement$data(config);
-	return stageNode(TSKindId.GotoStatement as const, { _operator, _expression }) as unknown as T.GotoStatement.Bound;
-}
-
 export function buildLabeledStatement(config: T.LabeledStatement.Config): T.LabeledStatement.Bound {
-	const { _identifier, _statement } = D.buildLabeledStatement$data(config);
-	return stageNode(TSKindId.LabeledStatement as const, {
-		_identifier,
-		_statement
-	}) as unknown as T.LabeledStatement.Bound;
+	const { _label, _body } = D.buildLabeledStatement$data(config);
+	return stageNode(TSKindId.LabeledStatement as const, { _label, _body }) as unknown as T.LabeledStatement.Bound;
 }
 
 export function buildIfStatement(config: T.IfStatement.Config): T.IfStatement.Bound {
@@ -1020,34 +952,26 @@ export function buildWhileStatement(config: T.WhileStatement.Config): T.WhileSta
 export function buildLocalDeclarationStatement(
 	config: T.LocalDeclarationStatement.Config
 ): T.LocalDeclarationStatement.Bound {
-	const { _await, _using, _modifier, _variable_declaration } = D.buildLocalDeclarationStatement$data(config);
+	const { _async, _disposable, _const, _variable_declaration } = D.buildLocalDeclarationStatement$data(config);
 	return stageNode(TSKindId.LocalDeclarationStatement as const, {
-		_await,
-		_using,
-		_modifier,
+		_async,
+		_disposable,
+		_const,
 		_variable_declaration
 	}) as unknown as T.LocalDeclarationStatement.Bound;
 }
 
 export function buildLocalFunctionStatement(config: T.LocalFunctionStatement.Config): T.LocalFunctionStatement.Bound {
-	const {
-		_attribute_lists,
-		_modifier,
-		_type,
-		_name,
-		_type_parameters,
-		_parameters,
-		_type_parameter_constraints_clause,
-		_body
-	} = D.buildLocalFunctionStatement$data(config, buildTypeParameterList, buildParameterList);
+	const { _attributes, _modifiers, _return_type, _name, _type_parameters, _parameters, _bounds, _body } =
+		D.buildLocalFunctionStatement$data(config, buildTypeParameterList, buildParameterList);
 	return stageNode(TSKindId.LocalFunctionStatement as const, {
-		_attribute_lists,
-		_modifier,
-		_type,
+		_attributes,
+		_modifiers,
+		_return_type,
 		_name,
 		_type_parameters,
 		_parameters,
-		_type_parameter_constraints_clause,
+		_bounds,
 		_body
 	}) as unknown as T.LocalFunctionStatement.Bound;
 }
@@ -1090,11 +1014,8 @@ export function buildTypePattern(value: Admit<T.Type>): T.TypePattern.Bound {
 }
 
 export function buildListPattern(config: Partial<T.ListPattern.Config> = {}): T.ListPattern.Bound {
-	const { _elements, _variable_designation } = D.buildListPattern$data(config, buildVariableDesignation);
-	return stageNode(TSKindId.ListPattern as const, {
-		_elements,
-		_variable_designation
-	}) as unknown as T.ListPattern.Bound;
+	const { _elements, _name } = D.buildListPattern$data(config, buildVariableDesignation);
+	return stageNode(TSKindId.ListPattern as const, { _elements, _name }) as unknown as T.ListPattern.Bound;
 }
 
 export function buildRecursivePattern(
@@ -1158,31 +1079,30 @@ function _buildPropertyPatternClause(value?: Admit<T.Subpatterns>): T.PropertyPa
 }
 
 export function buildSubpattern(config: T.Subpattern.Config): T.Subpattern.Bound {
-	const { _subpattern_arm, _pattern } = D.buildSubpattern$data(config);
-	return stageNode(TSKindId.Subpattern as const, { _subpattern_arm, _pattern }) as unknown as T.Subpattern.Bound;
+	const { _member, _pattern } = D.buildSubpattern$data(config);
+	return stageNode(TSKindId.Subpattern as const, { _member, _pattern }) as unknown as T.Subpattern.Bound;
 }
 
 export function buildRelationalPattern(config: T.RelationalPattern.Config): T.RelationalPattern.Bound {
-	const { _operator, _expression } = D.buildRelationalPattern$data(config);
-	return stageNode(TSKindId.RelationalPattern as const, {
-		_operator,
-		_expression
-	}) as unknown as T.RelationalPattern.Bound;
+	const { _operator, _right } = D.buildRelationalPattern$data(config);
+	return stageNode(TSKindId.RelationalPattern as const, { _operator, _right }) as unknown as T.RelationalPattern.Bound;
 }
 
 export function buildNegatedPattern(value: Admit<T.Pattern>): T.NegatedPattern.Bound {
-	const { _pattern } = D.buildNegatedPattern$data(value);
-	return stageNode(TSKindId.NegatedPattern as const, { _pattern }) as unknown as T.NegatedPattern.Bound;
+	const { _argument } = D.buildNegatedPattern$data(value);
+	return stageNode(TSKindId.NegatedPattern as const, { _argument }) as unknown as T.NegatedPattern.Bound;
 }
 
-export function buildAndPattern(config: T.AndPattern.Config): T.AndPattern.Bound {
-	const { _left, _right } = D.buildAndPattern$data(config);
-	return stageNode(TSKindId.AndPattern as const, { _left, _right }) as unknown as T.AndPattern.Bound;
+export function buildAndPattern(...args: unknown[]): T.AndPattern.Bound {
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as TwoOrMoreArgs<Admit<T.Pattern>>;
+	const { _patterns } = D.buildAndPattern$data(children);
+	return stageNode(TSKindId.AndPattern as const, { _patterns }) as unknown as T.AndPattern.Bound;
 }
 
-export function buildOrPattern(config: T.OrPattern.Config): T.OrPattern.Bound {
-	const { _left, _right } = D.buildOrPattern$data(config);
-	return stageNode(TSKindId.OrPattern as const, { _left, _right }) as unknown as T.OrPattern.Bound;
+export function buildOrPattern(...args: unknown[]): T.OrPattern.Bound {
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as TwoOrMoreArgs<Admit<T.Pattern>>;
+	const { _patterns } = D.buildOrPattern$data(children);
+	return stageNode(TSKindId.OrPattern as const, { _patterns }) as unknown as T.OrPattern.Bound;
 }
 
 export function buildDeclarationPattern(
@@ -1206,9 +1126,9 @@ export function buildParenthesizedVariableDesignation(...args: unknown[]): T.Par
 	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as Admit<
 		((TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier) | Admit<T.VariableDesignation>)[]
 	>;
-	const { _variable_designation } = D.buildParenthesizedVariableDesignation$data(children);
+	const { _elements } = D.buildParenthesizedVariableDesignation$data(children);
 	return stageNode(TSKindId.ParenthesizedVariableDesignation as const, {
-		_variable_designation
+		_elements
 	}) as unknown as T.ParenthesizedVariableDesignation.Bound;
 }
 
@@ -1228,22 +1148,6 @@ export function buildBinaryExpression(config: T.BinaryExpression.Config): T.Bina
 		_operator,
 		_right
 	}) as unknown as T.BinaryExpression.Bound;
-}
-
-export function buildPostfixUnaryExpression(config: T.PostfixUnaryExpression.Config): T.PostfixUnaryExpression.Bound {
-	const { _expression, _operator } = D.buildPostfixUnaryExpression$data(config);
-	return stageNode(TSKindId.PostfixUnaryExpression as const, {
-		_expression,
-		_operator
-	}) as unknown as T.PostfixUnaryExpression.Bound;
-}
-
-export function buildPrefixUnaryExpression(config: T.PrefixUnaryExpression.Config): T.PrefixUnaryExpression.Bound {
-	const { _operator, _expression } = D.buildPrefixUnaryExpression$data(config);
-	return stageNode(TSKindId.PrefixUnaryExpression as const, {
-		_operator,
-		_expression
-	}) as unknown as T.PrefixUnaryExpression.Bound;
 }
 
 export function buildPointerIndirectionExpression(
@@ -1291,27 +1195,25 @@ export function buildPointerIndirectionExpression(
 }
 
 export function buildQueryExpression(config: T.QueryExpression.Config): T.QueryExpression.Bound {
-	const { _from_clause, _query_clauses, _select_or_group_clause, _query_body_group } =
-		D.buildQueryExpression$data(config);
+	const { _clauses, _body, _continuations } = D.buildQueryExpression$data(config);
 	return stageNode(TSKindId.QueryExpression as const, {
-		_from_clause,
-		_query_clauses,
-		_select_or_group_clause,
-		_query_body_group
+		_clauses,
+		_body,
+		_continuations
 	}) as unknown as T.QueryExpression.Bound;
 }
 
 export function buildFromClause(config: T.FromClause.Config): T.FromClause.Bound {
-	const { _type, _name, _expression } = D.buildFromClause$data(config);
-	return stageNode(TSKindId.FromClause as const, { _type, _name, _expression }) as unknown as T.FromClause.Bound;
+	const { _type, _target, _iterable } = D.buildFromClause$data(config);
+	return stageNode(TSKindId.FromClause as const, { _type, _target, _iterable }) as unknown as T.FromClause.Bound;
 }
 
 export function buildJoinClause(config: T.JoinClause.Config): T.JoinClause.Bound {
-	const { _type, _name, _source, _left, _right, _join_into_clause } = D.buildJoinClause$data(config);
+	const { _type, _target, _iterable, _left, _right, _join_into_clause } = D.buildJoinClause$data(config);
 	return stageNode(TSKindId.JoinClause as const, {
 		_type,
-		_name,
-		_source,
+		_target,
+		_iterable,
 		_left,
 		_right,
 		_join_into_clause
@@ -1324,8 +1226,8 @@ export function buildJoinIntoClause(value: Admit<T.Identifier>): T.JoinIntoClaus
 }
 
 export function buildLetClause(config: T.LetClause.Config): T.LetClause.Bound {
-	const { _identifier, _expression } = D.buildLetClause$data(config);
-	return stageNode(TSKindId.LetClause as const, { _identifier, _expression }) as unknown as T.LetClause.Bound;
+	const { _name, _value } = D.buildLetClause$data(config);
+	return stageNode(TSKindId.LetClause as const, { _name, _value }) as unknown as T.LetClause.Bound;
 }
 
 export function buildOrderByClause(...args: unknown[]): T.OrderByClause.Bound {
@@ -1335,13 +1237,13 @@ export function buildOrderByClause(...args: unknown[]): T.OrderByClause.Bound {
 }
 
 export function buildWhereClause(value: Admit<T.Expression>): T.WhereClause.Bound {
-	const { _expression } = D.buildWhereClause$data(value);
-	return stageNode(TSKindId.WhereClause as const, { _expression }) as unknown as T.WhereClause.Bound;
+	const { _condition } = D.buildWhereClause$data(value);
+	return stageNode(TSKindId.WhereClause as const, { _condition }) as unknown as T.WhereClause.Bound;
 }
 
 export function buildGroupClause(config: T.GroupClause.Config): T.GroupClause.Bound {
-	const { _expression1, _expression2 } = D.buildGroupClause$data(config);
-	return stageNode(TSKindId.GroupClause as const, { _expression1, _expression2 }) as unknown as T.GroupClause.Bound;
+	const { _body, _key } = D.buildGroupClause$data(config);
+	return stageNode(TSKindId.GroupClause as const, { _body, _key }) as unknown as T.GroupClause.Bound;
 }
 
 export function buildSelectClause(value: Admit<T.Expression>): T.SelectClause.Bound {
@@ -1358,19 +1260,9 @@ export function buildConditionalExpression(config: T.ConditionalExpression.Confi
 	}) as unknown as T.ConditionalExpression.Bound;
 }
 
-export function buildConditionalAccessExpression(
-	config: T.ConditionalAccessExpression.Config
-): T.ConditionalAccessExpression.Bound {
-	const { _condition, _content } = D.buildConditionalAccessExpression$data(config);
-	return stageNode(TSKindId.ConditionalAccessExpression as const, {
-		_condition,
-		_content
-	}) as unknown as T.ConditionalAccessExpression.Bound;
-}
-
 export function buildAsExpression(config: T.AsExpression.Config): T.AsExpression.Bound {
-	const { _left, _right } = D.buildAsExpression$data(config);
-	return stageNode(TSKindId.AsExpression as const, { _left, _right }) as unknown as T.AsExpression.Bound;
+	const { _expression, _type } = D.buildAsExpression$data(config);
+	return stageNode(TSKindId.AsExpression as const, { _expression, _type }) as unknown as T.AsExpression.Bound;
 }
 
 export function buildIsExpression(config: T.IsExpression.Config): T.IsExpression.Bound {
@@ -1378,17 +1270,9 @@ export function buildIsExpression(config: T.IsExpression.Config): T.IsExpression
 	return stageNode(TSKindId.IsExpression as const, { _left, _right }) as unknown as T.IsExpression.Bound;
 }
 
-export function buildIsPatternExpression(config: T.IsPatternExpression.Config): T.IsPatternExpression.Bound {
-	const { _expression, _pattern } = D.buildIsPatternExpression$data(config);
-	return stageNode(TSKindId.IsPatternExpression as const, {
-		_expression,
-		_pattern
-	}) as unknown as T.IsPatternExpression.Bound;
-}
-
 export function buildCastExpression(config: T.CastExpression.Config): T.CastExpression.Bound {
-	const { _type, _value } = D.buildCastExpression$data(config);
-	return stageNode(TSKindId.CastExpression as const, { _type, _value }) as unknown as T.CastExpression.Bound;
+	const { _type, _expression } = D.buildCastExpression$data(config);
+	return stageNode(TSKindId.CastExpression as const, { _type, _expression }) as unknown as T.CastExpression.Bound;
 }
 
 export function buildCheckedExpression(config: T.CheckedExpression.Config): T.CheckedExpression.Bound {
@@ -1408,19 +1292,19 @@ export function buildInvocationExpression(config: T.InvocationExpression.Config)
 }
 
 export function buildSwitchExpression(config: T.SwitchExpression.Config): T.SwitchExpression.Bound {
-	const { _expression, _switch_expression_arms } = D.buildSwitchExpression$data(config, buildSwitchExpressionArms);
+	const { _value, _switch_expression_arms } = D.buildSwitchExpression$data(config, buildSwitchExpressionArms);
 	return stageNode(TSKindId.SwitchExpression as const, {
-		_expression,
+		_value,
 		_switch_expression_arms
 	}) as unknown as T.SwitchExpression.Bound;
 }
 
 export function buildSwitchExpressionArm(config: T.SwitchExpressionArm.Config): T.SwitchExpressionArm.Bound {
-	const { _pattern, _when_clause, _expression } = D.buildSwitchExpressionArm$data(config, buildWhenClause);
+	const { _pattern, _when_clause, _value } = D.buildSwitchExpressionArm$data(config, buildWhenClause);
 	return stageNode(TSKindId.SwitchExpressionArm as const, {
 		_pattern,
 		_when_clause,
-		_expression
+		_value
 	}) as unknown as T.SwitchExpressionArm.Bound;
 }
 
@@ -1442,40 +1326,15 @@ export function buildThrowExpression(value: Admit<T.Expression>): T.ThrowExpress
 export function buildElementAccessExpression(
 	config: T.ElementAccessExpression.Config
 ): T.ElementAccessExpression.Bound {
-	const { _expression, _subscript } = D.buildElementAccessExpression$data(
+	const { _object, _subscript } = D.buildElementAccessExpression$data(
 		config,
 		buildBracketedArgumentList,
 		buildArguments
 	);
 	return stageNode(TSKindId.ElementAccessExpression as const, {
-		_expression,
+		_object,
 		_subscript
 	}) as unknown as T.ElementAccessExpression.Bound;
-}
-
-export function buildInterpolatedStringExpression(
-	config: Partial<T.InterpolatedStringExpression.Config> = {}
-): T.InterpolatedStringExpression.Bound {
-	const {
-		_interpolated_string_contents,
-		_interpolated_verbatim_string_contents,
-		_interpolated_raw_string_contents,
-		_interpolation_regular_start,
-		_interpolation_verbatim_start,
-		_interpolation_raw_start,
-		_interpolation_start_quote,
-		_interpolation_end_quote
-	} = D.buildInterpolatedStringExpression$data(config);
-	return stageNode(TSKindId.InterpolatedStringExpression as const, {
-		_interpolated_string_contents,
-		_interpolated_verbatim_string_contents,
-		_interpolated_raw_string_contents,
-		_interpolation_regular_start,
-		_interpolation_verbatim_start,
-		_interpolation_raw_start,
-		_interpolation_start_quote,
-		_interpolation_end_quote
-	}) as unknown as T.InterpolatedStringExpression.Bound;
 }
 
 export function buildInterpolation(config: T.Interpolation.Config): T.Interpolation.Bound {
@@ -1483,14 +1342,19 @@ export function buildInterpolation(config: T.Interpolation.Config): T.Interpolat
 		_interpolation_open_brace,
 		_expression,
 		_interpolation_alignment_clause,
-		_interpolation_format_clause,
+		_format_spec,
 		_interpolation_close_brace
-	} = D.buildInterpolation$data(config, buildInterpolationAlignmentClause);
+	} = D.buildInterpolation$data(
+		config,
+		buildInterpolationOpenBrace,
+		buildInterpolationAlignmentClause,
+		buildInterpolationCloseBrace
+	);
 	return stageNode(TSKindId.Interpolation as const, {
 		_interpolation_open_brace,
 		_expression,
 		_interpolation_alignment_clause,
-		_interpolation_format_clause,
+		_format_spec,
 		_interpolation_close_brace
 	}) as unknown as T.Interpolation.Bound;
 }
@@ -1502,19 +1366,30 @@ export function buildInterpolationAlignmentClause(value: Admit<T.Expression>): T
 	}) as unknown as T.InterpolationAlignmentClause.Bound;
 }
 
-export function buildInterpolationFormatClause(text: string): LeafLiteral<T.InterpolationFormatClause.Bound['$type']> {
+export function buildInterpolationFormatClause(
+	value: Admit<T.InterpolationFormatClauseText>
+): T.InterpolationFormatClause.Bound {
+	const { _elements } = D.buildInterpolationFormatClause$data(value);
+	return stageNode(TSKindId.InterpolationFormatClause as const, {
+		_elements
+	}) as unknown as T.InterpolationFormatClause.Bound;
+}
+
+export function buildInterpolationFormatClauseText(
+	text: string
+): LeafLiteral<T.InterpolationFormatClauseText.Bound['$type']> {
 	return stageLeaf(
-		TSKindId.InterpolationFormatClause as const,
-		D.buildInterpolationFormatClause$text(text)
-	) as unknown as LeafLiteral<T.InterpolationFormatClause.Bound['$type']>;
+		TSKindId.InterpolationFormatClauseText as const,
+		D.buildInterpolationFormatClauseText$text(text)
+	) as unknown as LeafLiteral<T.InterpolationFormatClauseText.Bound['$type']>;
 }
 
 export function buildMemberAccessExpression(config: T.MemberAccessExpression.Config): T.MemberAccessExpression.Bound {
-	const { _expression, _operator, _name } = D.buildMemberAccessExpression$data(config);
+	const { _object, _operator, _property } = D.buildMemberAccessExpression$data(config);
 	return stageNode(TSKindId.MemberAccessExpression as const, {
-		_expression,
+		_object,
 		_operator,
-		_name
+		_property
 	}) as unknown as T.MemberAccessExpression.Bound;
 }
 
@@ -1528,18 +1403,18 @@ export function buildMemberBindingExpression(
 export function buildObjectCreationExpression(
 	config: T.ObjectCreationExpression.Config
 ): T.ObjectCreationExpression.Bound {
-	const { _type, _arguments, _initializer } = D.buildObjectCreationExpression$data(config);
+	const { _callee, _arguments, _initializer } = D.buildObjectCreationExpression$data(config);
 	return stageNode(TSKindId.ObjectCreationExpression as const, {
-		_type,
+		_callee,
 		_arguments,
 		_initializer
 	}) as unknown as T.ObjectCreationExpression.Bound;
 }
 
 export function buildParenthesizedExpression(value: Admit<T.NonLvalueExpression>): T.ParenthesizedExpression.Bound {
-	const { _non_lvalue_expression } = D.buildParenthesizedExpression$data(value);
+	const { _expression } = D.buildParenthesizedExpression$data(value);
 	return stageNode(TSKindId.ParenthesizedExpression as const, {
-		_non_lvalue_expression
+		_expression
 	}) as unknown as T.ParenthesizedExpression.Bound;
 }
 
@@ -1553,12 +1428,12 @@ export function buildParenthesizedLvalueExpression(
 }
 
 export function buildLambdaExpression(config: T.LambdaExpression.Config): T.LambdaExpression.Bound {
-	const { _attribute_lists, _static, _async, _type, _parameters, _body } = D.buildLambdaExpression$data(config);
+	const { _attributes, _static, _async, _return_type, _parameters, _body } = D.buildLambdaExpression$data(config);
 	return stageNode(TSKindId.LambdaExpression as const, {
-		_attribute_lists,
+		_attributes,
 		_static,
 		_async,
-		_type,
+		_return_type,
 		_parameters,
 		_body
 	}) as unknown as T.LambdaExpression.Bound;
@@ -1634,13 +1509,14 @@ function _buildAnonymousObjectCreationExpression(
 export function buildImplicitArrayCreationExpression(
 	config: Partial<T.ImplicitArrayCreationExpression.Config> = {}
 ): T.ImplicitArrayCreationExpression.Bound {
-	const { _comma, _initializer_expression } = D.buildImplicitArrayCreationExpression$data(
+	const { _rank, _initializer_expression } = D.buildImplicitArrayCreationExpression$data(
 		config,
+		buildArrayRankSpecifier,
 		buildInitializerExpression,
 		buildExpressions
 	);
 	return stageNode(TSKindId.ImplicitArrayCreationExpression as const, {
-		_comma,
+		_rank,
 		_initializer_expression
 	}) as unknown as T.ImplicitArrayCreationExpression.Bound;
 }
@@ -1813,24 +1689,21 @@ export function buildDefaultExpression(value?: Admit<T.Type>): T.DefaultExpressi
 }
 
 export function buildWithExpression(config: T.WithExpression.Config): T.WithExpression.Bound {
-	const { _expression, _with_initializers } = D.buildWithExpression$data(config, buildWithInitializers);
+	const { _object, _with_initializers } = D.buildWithExpression$data(config, buildWithInitializers);
 	return stageNode(TSKindId.WithExpression as const, {
-		_expression,
+		_object,
 		_with_initializers
 	}) as unknown as T.WithExpression.Bound;
 }
 
 export function buildWithInitializer(config: T.WithInitializer.Config): T.WithInitializer.Bound {
-	const { _identifier, _expression } = D.buildWithInitializer$data(config);
-	return stageNode(TSKindId.WithInitializer as const, {
-		_identifier,
-		_expression
-	}) as unknown as T.WithInitializer.Bound;
+	const { _name, _value } = D.buildWithInitializer$data(config);
+	return stageNode(TSKindId.WithInitializer as const, { _name, _value }) as unknown as T.WithInitializer.Bound;
 }
 
 export function buildSizeofExpression(value: Admit<T.Type>): T.SizeofExpression.Bound {
-	const { _type } = D.buildSizeofExpression$data(value);
-	return stageNode(TSKindId.SizeofExpression as const, { _type }) as unknown as T.SizeofExpression.Bound;
+	const { _argument } = D.buildSizeofExpression$data(value);
+	return stageNode(TSKindId.SizeofExpression as const, { _argument }) as unknown as T.SizeofExpression.Bound;
 }
 
 export function buildTypeofExpression(value: Admit<T.Type>): T.TypeofExpression.Bound {
@@ -1844,8 +1717,8 @@ export function buildMakerefExpression(value: Admit<T.Expression>): T.MakerefExp
 }
 
 export function buildRefExpression(value: Admit<T.Expression>): T.RefExpression.Bound {
-	const { _expression } = D.buildRefExpression$data(value);
-	return stageNode(TSKindId.RefExpression as const, { _expression }) as unknown as T.RefExpression.Bound;
+	const { _argument } = D.buildRefExpression$data(value);
+	return stageNode(TSKindId.RefExpression as const, { _argument }) as unknown as T.RefExpression.Bound;
 }
 
 export function buildReftypeExpression(value: Admit<T.Expression>): T.ReftypeExpression.Bound {
@@ -1867,34 +1740,19 @@ export function buildStackallocExpression(config: T.StackallocExpression.Config)
 }
 
 export function buildRangeExpression(config: Partial<T.RangeExpression.Config> = {}): T.RangeExpression.Bound {
-	const { _expression1, _expression2 } = D.buildRangeExpression$data(config);
-	return stageNode(TSKindId.RangeExpression as const, {
-		_expression1,
-		_expression2
-	}) as unknown as T.RangeExpression.Bound;
+	const { _start, _end } = D.buildRangeExpression$data(config);
+	return stageNode(TSKindId.RangeExpression as const, { _start, _end }) as unknown as T.RangeExpression.Bound;
 }
 
 export function buildTupleExpression(...args: unknown[]): T.TupleExpression.Bound {
-	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as TwoOrMoreArgs<Admit<T.Argument>>;
-	const { _argument } = D.buildTupleExpression$data(children);
-	return stageNode(TSKindId.TupleExpression as const, { _argument }) as unknown as T.TupleExpression.Bound;
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as TwoOrMoreArgs<
+		Admit<T.Argument | T.DeclarationExpression>
+	>;
+	const { _elements } = D.buildTupleExpression$data(children);
+	return stageNode(TSKindId.TupleExpression as const, { _elements }) as unknown as T.TupleExpression.Bound;
 }
 
 export const buildNullLiteral: TSKindId.NullLiteral = TSKindId.NullLiteral;
-
-export function buildCharacterLiteral(
-	value: Admit<T.CharacterLiteralContent | T.EscapeSequence>
-): T.CharacterLiteral.Bound {
-	const { _content } = D.buildCharacterLiteral$data(value);
-	return stageNode(TSKindId.CharacterLiteral as const, { _content }) as unknown as T.CharacterLiteral.Bound;
-}
-
-export function buildCharacterLiteralContent(text: string): LeafLiteral<T.CharacterLiteralContent.Bound['$type']> {
-	return stageLeaf(
-		TSKindId.CharacterLiteralContent as const,
-		D.buildCharacterLiteralContent$text(text)
-	) as unknown as LeafLiteral<T.CharacterLiteralContent.Bound['$type']>;
-}
 
 export function buildStringLiteral(config: Partial<T.StringLiteral.Config> = {}): T.StringLiteral.Bound {
 	const { _elements, _string_literal_encoding } = D.buildStringLiteral$data(config);
@@ -1911,24 +1769,17 @@ export function buildStringLiteralContent(text: string): LeafLiteral<T.StringLit
 	) as unknown as LeafLiteral<T.StringLiteralContent.Bound['$type']>;
 }
 
-export function buildStringLiteralEncoding(text: string): LeafLiteral<T.StringLiteralEncoding.Bound['$type']> {
-	return stageLeaf(
-		TSKindId.StringLiteralEncoding as const,
-		D.buildStringLiteralEncoding$text(text)
-	) as unknown as LeafLiteral<T.StringLiteralEncoding.Bound['$type']>;
-}
-
-export function buildVerbatimStringLiteral(config: T.VerbatimStringLiteral.Config): T.VerbatimStringLiteral.Bound {
-	const { _content, _content3 } = D.buildVerbatimStringLiteral$data(config);
-	return stageNode(TSKindId.VerbatimStringLiteral as const, {
-		_content,
-		_content3
-	}) as unknown as T.VerbatimStringLiteral.Bound;
+export function buildStringLiteralEncoding(
+	_config: Partial<T.StringLiteralEncoding.Config> = {},
+	options?: T.StringLiteralEncoding.Options
+): T.StringLiteralEncoding.Bound {
+	const { _suffix } = D.buildStringLiteralEncoding$data(options);
+	return stageNode(TSKindId.StringLiteralEncoding as const, { _suffix }) as unknown as T.StringLiteralEncoding.Bound;
 }
 
 export function buildRawStringLiteral(config: T.RawStringLiteral.Config): T.RawStringLiteral.Bound {
 	const { _raw_string_start, _raw_string_content, _raw_string_end, _raw_string_literal_text } =
-		D.buildRawStringLiteral$data(config);
+		D.buildRawStringLiteral$data(config, buildRawStringStart, buildRawStringEnd);
 	return stageNode(TSKindId.RawStringLiteral as const, {
 		_raw_string_start,
 		_raw_string_content,
@@ -1937,11 +1788,12 @@ export function buildRawStringLiteral(config: T.RawStringLiteral.Config): T.RawS
 	}) as unknown as T.RawStringLiteral.Bound;
 }
 
-export function buildRawStringLiteralText(text: string): LeafLiteral<T.RawStringLiteralText.Bound['$type']> {
-	return stageLeaf(
-		TSKindId.RawStringLiteralText as const,
-		D.buildRawStringLiteralText$text(text)
-	) as unknown as LeafLiteral<T.RawStringLiteralText.Bound['$type']>;
+export function buildRawStringLiteralText(
+	_config: Partial<T.RawStringLiteralText.Config> = {},
+	options?: T.RawStringLiteralText.Options
+): T.RawStringLiteralText.Bound {
+	const { _suffix } = D.buildRawStringLiteralText$data(options);
+	return stageNode(TSKindId.RawStringLiteralText as const, { _suffix }) as unknown as T.RawStringLiteralText.Bound;
 }
 
 export function buildIdentifier<const W extends string>(
@@ -2006,7 +1858,7 @@ export function buildPreprocElseInTopLevel(...args: unknown[]): T.PreprocElseInT
 		(
 			| T.ExternAliasDirective
 			| T.UsingDirective
-			| T.GlobalAttribute
+			| T.ListAttribute.Global
 			| T.PreprocIfInTopLevel
 			| T.NamespaceDeclaration
 			| T.TypeDeclaration
@@ -2136,37 +1988,7 @@ export function buildPreprocIfInAttributeList(
 	}) as unknown as T.PreprocIfInAttributeList.Bound;
 }
 
-export function buildPreprocElseInAttributeList(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildPreprocElseInAttributeList(
-			undefined as unknown as Parameters<typeof _buildPreprocElseInAttributeList>[0]
-		);
-	}
-	const built =
-		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.PreprocElseInAttributeList as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError(
-			'PreprocElseInAttributeList: a built node carries its own options; pass them when the node is built'
-		);
-	}
-	return built && args[1] === undefined
-		? _buildPreprocElseInAttributeList(args[0] as Parameters<typeof _buildPreprocElseInAttributeList>[0])
-		: _buildPreprocElseInAttributeList(
-				(buildAttributeList as (...a: unknown[]) => unknown)(...args) as Parameters<
-					typeof _buildPreprocElseInAttributeList
-				>[0]
-			);
-}
-function _buildPreprocElseInAttributeList(value?: Admit<T.AttributeList>): T.PreprocElseInAttributeList.Bound {
+export function buildPreprocElseInAttributeList(value?: Admit<T.AttributeList>): T.PreprocElseInAttributeList.Bound {
 	const { _attribute_list } = D.buildPreprocElseInAttributeList$data(value);
 	return stageNode(TSKindId.PreprocElseInAttributeList as const, {
 		_attribute_list
@@ -2312,121 +2134,6 @@ export function buildShebangDirective(input: string, affix: boolean = true): T.S
 	return stageNode(TSKindId.ShebangDirective as const, { _content }) as unknown as T.ShebangDirective.Bound;
 }
 
-export function buildIntegerLiteralArm1(
-	text: string | NumberBeside<TSKindId> | bigint
-): LeafLiteral<T.IntegerLiteralArm1.Bound['$type']> {
-	return stageLeaf(
-		TSKindId.IntegerLiteralArm1 as const,
-		D.buildIntegerLiteralArm1$text(text)
-	) as unknown as LeafLiteral<T.IntegerLiteralArm1.Bound['$type']>;
-}
-
-export function buildIntegerLiteralArm2(
-	text: string | NumberBeside<TSKindId> | bigint
-): LeafLiteral<T.IntegerLiteralArm2.Bound['$type']> {
-	return stageLeaf(
-		TSKindId.IntegerLiteralArm2 as const,
-		D.buildIntegerLiteralArm2$text(text)
-	) as unknown as LeafLiteral<T.IntegerLiteralArm2.Bound['$type']>;
-}
-
-export function buildIntegerLiteralArm3(
-	text: string | NumberBeside<TSKindId> | bigint
-): LeafLiteral<T.IntegerLiteralArm3.Bound['$type']> {
-	return stageLeaf(
-		TSKindId.IntegerLiteralArm3 as const,
-		D.buildIntegerLiteralArm3$text(text)
-	) as unknown as LeafLiteral<T.IntegerLiteralArm3.Bound['$type']>;
-}
-
-export function buildRealLiteralArm1(
-	config: WidenSlots<
-		T.RealLiteralArm1.Config,
-		{
-			integer: NumberBeside<TSKindId> | bigint;
-			fraction: NumberBeside<TSKindId> | bigint;
-			exponent: NumberBeside<TSKindId> | bigint;
-		}
-	>
-): T.RealLiteralArm1.Bound {
-	const { _integer, _fraction, _marker, _exponent_sign, _exponent, _content } = D.buildRealLiteralArm1$data(config);
-	return stageNode(TSKindId.RealLiteralArm1 as const, {
-		_integer,
-		_fraction,
-		_marker,
-		_exponent_sign,
-		_exponent,
-		_content
-	}) as unknown as T.RealLiteralArm1.Bound;
-}
-
-export function buildRealLiteralArm2(
-	config: WidenSlots<
-		T.RealLiteralArm2.Config,
-		{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
-	>
-): T.RealLiteralArm2.Bound {
-	const { _fraction, _marker, _exponent_sign, _exponent, _content } = D.buildRealLiteralArm2$data(config);
-	return stageNode(TSKindId.RealLiteralArm2 as const, {
-		_fraction,
-		_marker,
-		_exponent_sign,
-		_exponent,
-		_content
-	}) as unknown as T.RealLiteralArm2.Bound;
-}
-
-export function buildRealLiteralArm3(
-	config: WidenSlots<
-		T.RealLiteralArm3.Config,
-		{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
-	>
-): T.RealLiteralArm3.Bound {
-	const { _integer, _marker, _exponent_sign, _exponent, _content } = D.buildRealLiteralArm3$data(config);
-	return stageNode(TSKindId.RealLiteralArm3 as const, {
-		_integer,
-		_marker,
-		_exponent_sign,
-		_exponent,
-		_content
-	}) as unknown as T.RealLiteralArm3.Bound;
-}
-
-export function buildRealLiteralArm4(
-	config: WidenSlots<T.RealLiteralArm4.Config, { integer: NumberBeside<TSKindId> | bigint }>
-): T.RealLiteralArm4.Bound {
-	const { _integer, _content } = D.buildRealLiteralArm4$data(config);
-	return stageNode(TSKindId.RealLiteralArm4 as const, { _integer, _content }) as unknown as T.RealLiteralArm4.Bound;
-}
-
-export function buildEscapeSequenceArm1(text: string): LeafLiteral<T.EscapeSequenceArm1.Bound['$type']> {
-	return stageLeaf(
-		TSKindId.EscapeSequenceArm1 as const,
-		D.buildEscapeSequenceArm1$text(text)
-	) as unknown as LeafLiteral<T.EscapeSequenceArm1.Bound['$type']>;
-}
-
-export function buildEscapeSequenceArm2(text: string): LeafLiteral<T.EscapeSequenceArm2.Bound['$type']> {
-	return stageLeaf(
-		TSKindId.EscapeSequenceArm2 as const,
-		D.buildEscapeSequenceArm2$text(text)
-	) as unknown as LeafLiteral<T.EscapeSequenceArm2.Bound['$type']>;
-}
-
-export function buildEscapeSequenceArm3(text: string): LeafLiteral<T.EscapeSequenceArm3.Bound['$type']> {
-	return stageLeaf(
-		TSKindId.EscapeSequenceArm3 as const,
-		D.buildEscapeSequenceArm3$text(text)
-	) as unknown as LeafLiteral<T.EscapeSequenceArm3.Bound['$type']>;
-}
-
-export function buildEscapeSequenceArm4(text: string): LeafLiteral<T.EscapeSequenceArm4.Bound['$type']> {
-	return stageLeaf(
-		TSKindId.EscapeSequenceArm4 as const,
-		D.buildEscapeSequenceArm4$text(text)
-	) as unknown as LeafLiteral<T.EscapeSequenceArm4.Bound['$type']>;
-}
-
 export function buildCommentArm1(input: string, affix: boolean = true): T.CommentArm1.Bound {
 	const { _content } = D.buildCommentArm1$data(input, affix);
 	return stageNode(TSKindId.CommentArm1 as const, { _content }) as unknown as T.CommentArm1.Bound;
@@ -2435,30 +2142,6 @@ export function buildCommentArm1(input: string, affix: boolean = true): T.Commen
 export function buildCommentArm2(input: string, affix: boolean = true): T.CommentArm2.Bound {
 	const { _content } = D.buildCommentArm2$data(input, affix);
 	return stageNode(TSKindId.CommentArm2 as const, { _content }) as unknown as T.CommentArm2.Bound;
-}
-
-export function buildAttributes(...args: unknown[]) {
-	const _optsFirst =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		!Array.isArray(args[0]) &&
-		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((key) => key === 'delimiter');
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
-		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-	};
-	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
-		Admit<T.Attribute | T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>
-	>;
-	return _buildAttributes(elements, options);
-}
-function _buildAttributes(
-	elements: NonEmptyArray<Admit<T.Attribute | T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
-): T.Attributes.Bound {
-	const { _item, _delimiter } = D.buildAttributes$data(elements, options, buildAttribute);
-	return stageNode(TSKindId.Attributes as const, { _item, _delimiter }) as unknown as T.Attributes.Bound;
 }
 
 export function buildEnumMemberDeclarationListElements(...args: unknown[]) {
@@ -2499,27 +2182,15 @@ export function buildArguments(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
-		Admit<T.Argument | T.Expression | T.DeclarationExpression>
-	>;
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<Admit<T.Argument>>;
 	return _buildArguments(elements, options);
 }
 function _buildArguments(
-	elements: NonEmptyArray<Admit<T.Argument | T.Expression | T.DeclarationExpression>>,
+	elements: NonEmptyArray<Admit<T.Argument>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.Arguments.Bound {
-	const { _item, _delimiter } = D.buildArguments$data(elements, options, buildArgument);
+	const { _item, _delimiter } = D.buildArguments$data(elements, options);
 	return stageNode(TSKindId.Arguments as const, { _item, _delimiter }) as unknown as T.Arguments.Bound;
-}
-
-export function buildForStatementConditionsInitializer(...args: unknown[]): T.ForStatementConditionsInitializer.Bound {
-	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as NonEmptyArgs<
-		Admit<T.VariableDeclaration | T.Expression>
-	>;
-	const { _content } = D.buildForStatementConditionsInitializer$data(children);
-	return stageNode(TSKindId.ForStatementConditionsInitializer as const, {
-		_content
-	}) as unknown as T.ForStatementConditionsInitializer.Bound;
 }
 
 export function buildListPatternElements(...args: unknown[]) {
@@ -2738,14 +2409,6 @@ export function buildPreprocPragmaArm2(config: Partial<T.PreprocPragmaArm2.Confi
 	}) as unknown as T.PreprocPragmaArm2.Bound;
 }
 
-export function buildAttributeArgumentArm(config: T.AttributeArgumentArm.Config): T.AttributeArgumentArm.Bound {
-	const { _name, _operator } = D.buildAttributeArgumentArm$data(config);
-	return stageNode(TSKindId.AttributeArgumentArm as const, {
-		_name,
-		_operator
-	}) as unknown as T.AttributeArgumentArm.Bound;
-}
-
 export function buildPropertyDeclarationArm(
 	config: Partial<T.PropertyDeclarationArm.Config> = {}
 ): T.PropertyDeclarationArm.Bound {
@@ -2770,43 +2433,109 @@ export function buildCallingConventionArm(...args: unknown[]): T.CallingConventi
 	return stageNode(TSKindId.CallingConventionArm as const, { _element }) as unknown as T.CallingConventionArm.Bound;
 }
 
-export function buildForeachStatementInitializerArm(
-	config: T.ForeachStatementInitializerArm.Config
-): T.ForeachStatementInitializerArm.Bound {
-	const { _type, _left } = D.buildForeachStatementInitializerArm$data(config);
-	return stageNode(TSKindId.ForeachStatementInitializerArm as const, {
-		_type,
-		_left
-	}) as unknown as T.ForeachStatementInitializerArm.Bound;
-}
-
-export function buildSubpatternArm(config: Partial<T.SubpatternArm.Config> = {}): T.SubpatternArm.Bound {
-	const { _expression, _identifier } = D.buildSubpatternArm$data(config);
-	return stageNode(TSKindId.SubpatternArm as const, { _expression, _identifier }) as unknown as T.SubpatternArm.Bound;
-}
-
-export function buildQueryBodyGroup(config: T.QueryBodyGroup.Config): T.QueryBodyGroup.Bound {
-	const { _identifier, _query_clauses, _select_or_group_clause } = D.buildQueryBodyGroup$data(config);
-	return stageNode(TSKindId.QueryBodyGroup as const, {
-		_identifier,
-		_query_clauses,
-		_select_or_group_clause
-	}) as unknown as T.QueryBodyGroup.Bound;
-}
-
 export function buildAnonymousObjectMemberDeclaratorArm(
 	config: T.AnonymousObjectMemberDeclaratorArm.Config
 ): T.AnonymousObjectMemberDeclaratorArm.Bound {
-	const { _name, _value } = D.buildAnonymousObjectMemberDeclaratorArm$data(config);
+	const { _key, _value } = D.buildAnonymousObjectMemberDeclaratorArm$data(config);
 	return stageNode(TSKindId.AnonymousObjectMemberDeclaratorArm as const, {
-		_name,
+		_key,
 		_value
 	}) as unknown as T.AnonymousObjectMemberDeclaratorArm.Bound;
 }
 
+export const buildDefaultSwitchLabel: TSKindId.DefaultSwitchLabel = TSKindId.DefaultSwitchLabel;
+
 export function buildSlicePattern(value: Admit<T.Pattern>): T.SlicePattern.Bound {
 	const { _pattern } = D.buildSlicePattern$data(value);
 	return stageNode(TSKindId.SlicePattern as const, { _pattern }) as unknown as T.SlicePattern.Bound;
+}
+
+export function buildNamedArgument(config: T.NamedArgument.Config): T.NamedArgument.Bound {
+	const { _parameter, _value } = D.buildNamedArgument$data(config);
+	return stageNode(TSKindId.NamedArgument as const, { _parameter, _value }) as unknown as T.NamedArgument.Bound;
+}
+
+export function buildReferenceArgument(config: T.ReferenceArgument.Config): T.ReferenceArgument.Bound {
+	const { _mode, _value } = D.buildReferenceArgument$data(config);
+	return stageNode(TSKindId.ReferenceArgument as const, { _mode, _value }) as unknown as T.ReferenceArgument.Bound;
+}
+
+export function buildNamedAttributeArgument(config: T.NamedAttributeArgument.Config): T.NamedAttributeArgument.Bound {
+	const { _parameter, _value } = D.buildNamedAttributeArgument$data(config);
+	return stageNode(TSKindId.NamedAttributeArgument as const, {
+		_parameter,
+		_value
+	}) as unknown as T.NamedAttributeArgument.Bound;
+}
+
+export function buildPositionalAttributeArgument(
+	config: T.PositionalAttributeArgument.Config
+): T.PositionalAttributeArgument.Bound {
+	const { _parameter, _value } = D.buildPositionalAttributeArgument$data(config);
+	return stageNode(TSKindId.PositionalAttributeArgument as const, {
+		_parameter,
+		_value
+	}) as unknown as T.PositionalAttributeArgument.Bound;
+}
+
+export function buildModifiers(...args: unknown[]): T.Modifiers.Bound {
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as NonEmptyArgs<
+		Admit<
+			| TSKindId.PublicKeyword
+			| TSKindId.PrivateKeyword
+			| TSKindId.ProtectedKeyword
+			| TSKindId.InternalKeyword
+			| TSKindId.FileKeyword
+			| TSKindId.StaticKeyword
+			| TSKindId.ExternKeyword
+			| TSKindId.NewKeyword
+			| TSKindId.ConstKeyword
+			| TSKindId.VirtualKeyword
+			| TSKindId.AbstractKeyword
+			| TSKindId.SealedKeyword
+			| TSKindId.OverrideKeyword
+			| TSKindId.ReadonlyKeyword
+			| TSKindId.UnsafeKeyword
+			| TSKindId.FixedKeyword
+			| TSKindId.RequiredKeyword
+			| TSKindId.VolatileKeyword
+			| TSKindId.AsyncKeyword
+			| TSKindId.PartialKeyword
+		>
+	>;
+	const { _elements } = D.buildModifiers$data(children);
+	return stageNode(TSKindId.Modifiers as const, { _elements }) as unknown as T.Modifiers.Bound;
+}
+
+export function buildQueryContinuation(config: T.QueryContinuation.Config): T.QueryContinuation.Bound {
+	const { _target, _clauses, _body } = D.buildQueryContinuation$data(config);
+	return stageNode(TSKindId.QueryContinuation as const, {
+		_target,
+		_clauses,
+		_body
+	}) as unknown as T.QueryContinuation.Bound;
+}
+
+export function buildForeachVariableDeclaration(
+	config: T.ForeachVariableDeclaration.Config
+): T.ForeachVariableDeclaration.Bound {
+	const { _type, _name } = D.buildForeachVariableDeclaration$data(config);
+	return stageNode(TSKindId.ForeachVariableDeclaration as const, {
+		_type,
+		_name
+	}) as unknown as T.ForeachVariableDeclaration.Bound;
+}
+
+export function buildUsingDirectiveAlias(config: T.UsingDirectiveAlias.Config): T.UsingDirectiveAlias.Bound {
+	const { _name, _path } = D.buildUsingDirectiveAlias$data(config);
+	return stageNode(TSKindId.UsingDirectiveAlias as const, { _name, _path }) as unknown as T.UsingDirectiveAlias.Bound;
+}
+
+export function buildUsingDirectiveNamespace(
+	value: Admit<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>
+): T.UsingDirectiveNamespace.Bound {
+	const { _path } = D.buildUsingDirectiveNamespace$data(value);
+	return stageNode(TSKindId.UsingDirectiveNamespace as const, { _path }) as unknown as T.UsingDirectiveNamespace.Bound;
 }
 
 export const buildRefReadonly: TSKindId.RefReadonly = TSKindId.RefReadonly;
@@ -2835,12 +2564,12 @@ export function buildSwitchStatementTuple(config: T.SwitchStatementTuple.Config)
 }
 
 export function buildTypeParameterConstraintClass(
-	text: string
-): LeafLiteral<T.TypeParameterConstraintClass.Bound['$type']> {
-	return stageLeaf(
-		TSKindId.TypeParameterConstraintClass as const,
-		D.buildTypeParameterConstraintClass$text(text)
-	) as unknown as LeafLiteral<T.TypeParameterConstraintClass.Bound['$type']>;
+	config: Partial<T.TypeParameterConstraintClass.Config> = {}
+): T.TypeParameterConstraintClass.Bound {
+	const { _nullable } = D.buildTypeParameterConstraintClass$data(config);
+	return stageNode(TSKindId.TypeParameterConstraintClass as const, {
+		_nullable
+	}) as unknown as T.TypeParameterConstraintClass.Bound;
 }
 
 export const buildTypeParameterConstraintStruct: TSKindId.TypeParameterConstraintStruct =
@@ -2861,11 +2590,345 @@ export function buildTypeParameterConstraintDefault(
 	}) as unknown as T.TypeParameterConstraintDefault.Bound;
 }
 
+export function buildIntegerLiteralDecimal(
+	config: WidenSlots<T.IntegerLiteralDecimal.Config, { content: NumberBeside<TSKindId> | bigint }>
+): T.IntegerLiteralDecimal.Bound {
+	const { _content, _suffix } = D.buildIntegerLiteralDecimal$data(config);
+	return stageNode(TSKindId.IntegerLiteralDecimal as const, {
+		_content,
+		_suffix
+	}) as unknown as T.IntegerLiteralDecimal.Bound;
+}
+
+export function buildIntegerLiteralHex(
+	config: WidenSlots<T.IntegerLiteralHex.Config, { content: NumberBeside<TSKindId> | bigint }>
+): T.IntegerLiteralHex.Bound {
+	const { _radix_prefix, _content, _suffix } = D.buildIntegerLiteralHex$data(config);
+	return stageNode(TSKindId.IntegerLiteralHex as const, {
+		_radix_prefix,
+		_content,
+		_suffix
+	}) as unknown as T.IntegerLiteralHex.Bound;
+}
+
+export function buildIntegerLiteralBinary(
+	config: WidenSlots<T.IntegerLiteralBinary.Config, { content: NumberBeside<TSKindId> | bigint }>
+): T.IntegerLiteralBinary.Bound {
+	const { _radix_prefix, _content, _suffix } = D.buildIntegerLiteralBinary$data(config);
+	return stageNode(TSKindId.IntegerLiteralBinary as const, {
+		_radix_prefix,
+		_content,
+		_suffix
+	}) as unknown as T.IntegerLiteralBinary.Bound;
+}
+
+export function buildRealLiteralPoint(
+	config: WidenSlots<
+		T.RealLiteralPoint.Config,
+		{
+			integer: NumberBeside<TSKindId> | bigint;
+			fraction: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
+		}
+	>
+): T.RealLiteralPoint.Bound {
+	const { _integer, _fraction, _marker, _exponent_sign, _exponent, _suffix } = D.buildRealLiteralPoint$data(config);
+	return stageNode(TSKindId.RealLiteralPoint as const, {
+		_integer,
+		_fraction,
+		_marker,
+		_exponent_sign,
+		_exponent,
+		_suffix
+	}) as unknown as T.RealLiteralPoint.Bound;
+}
+
+export function buildRealLiteralLeadingPoint(
+	config: WidenSlots<
+		T.RealLiteralLeadingPoint.Config,
+		{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+	>
+): T.RealLiteralLeadingPoint.Bound {
+	const { _fraction, _marker, _exponent_sign, _exponent, _suffix } = D.buildRealLiteralLeadingPoint$data(config);
+	return stageNode(TSKindId.RealLiteralLeadingPoint as const, {
+		_fraction,
+		_marker,
+		_exponent_sign,
+		_exponent,
+		_suffix
+	}) as unknown as T.RealLiteralLeadingPoint.Bound;
+}
+
+export function buildRealLiteralScientific(
+	config: WidenSlots<
+		T.RealLiteralScientific.Config,
+		{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+	>
+): T.RealLiteralScientific.Bound {
+	const { _integer, _marker, _exponent_sign, _exponent, _suffix } = D.buildRealLiteralScientific$data(config);
+	return stageNode(TSKindId.RealLiteralScientific as const, {
+		_integer,
+		_marker,
+		_exponent_sign,
+		_exponent,
+		_suffix
+	}) as unknown as T.RealLiteralScientific.Bound;
+}
+
+export function buildRealLiteralSuffixed(
+	config: WidenSlots<T.RealLiteralSuffixed.Config, { content: NumberBeside<TSKindId> | bigint }>
+): T.RealLiteralSuffixed.Bound {
+	const { _content, _suffix } = D.buildRealLiteralSuffixed$data(config);
+	return stageNode(TSKindId.RealLiteralSuffixed as const, {
+		_content,
+		_suffix
+	}) as unknown as T.RealLiteralSuffixed.Bound;
+}
+
+export function buildInterpolatedStringExpressionRegular(
+	...args: unknown[]
+): T.InterpolatedStringExpressionRegular.Bound {
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as Admit<
+		(T.StringContent | T.EscapeSequence | T.Interpolation)[]
+	>;
+	const { _elements } = D.buildInterpolatedStringExpressionRegular$data(children);
+	return stageNode(TSKindId.InterpolatedStringExpressionRegular as const, {
+		_elements
+	}) as unknown as T.InterpolatedStringExpressionRegular.Bound;
+}
+
+export function buildInterpolatedStringExpressionVerbatim(
+	config: Partial<T.InterpolatedStringExpressionVerbatim.Config> = {}
+): T.InterpolatedStringExpressionVerbatim.Bound {
+	const { _interpolation_verbatim_start, _elements } = D.buildInterpolatedStringExpressionVerbatim$data(
+		config,
+		buildInterpolationVerbatimStart
+	);
+	return stageNode(TSKindId.InterpolatedStringExpressionVerbatim as const, {
+		_interpolation_verbatim_start,
+		_elements
+	}) as unknown as T.InterpolatedStringExpressionVerbatim.Bound;
+}
+
+export function buildInterpolatedStringExpressionRaw(
+	config: Partial<T.InterpolatedStringExpressionRaw.Config> = {}
+): T.InterpolatedStringExpressionRaw.Bound {
+	const { _interpolation_raw_start, _interpolation_start_quote, _elements, _interpolation_end_quote } =
+		D.buildInterpolatedStringExpressionRaw$data(
+			config,
+			buildInterpolationRawStart,
+			buildInterpolationStartQuote,
+			buildInterpolationEndQuote
+		);
+	return stageNode(TSKindId.InterpolatedStringExpressionRaw as const, {
+		_interpolation_raw_start,
+		_interpolation_start_quote,
+		_elements,
+		_interpolation_end_quote
+	}) as unknown as T.InterpolatedStringExpressionRaw.Bound;
+}
+
+export function buildPostfixUnaryExpressionUpdate(
+	config: ConfigOf<T.PostfixUnaryExpressionUpdate>
+): T.PostfixUnaryExpressionUpdate.Bound {
+	const { _argument, _operator } = D.buildPostfixUnaryExpressionUpdate$data(config);
+	return stageNode(TSKindId.PostfixUnaryExpressionUpdate as const, {
+		_argument,
+		_operator
+	}) as unknown as T.PostfixUnaryExpressionUpdate.Bound;
+}
+
+export function buildPostfixUnaryExpressionNonNull(
+	value: Admit<
+		| TSKindId.BaseKeyword
+		| TSKindId.ThisKeyword
+		| T.Identifier
+		| T.GenericName
+		| T.Literal
+		| T.InterpolatedStringExpression
+		| T.ParenthesizedExpression
+		| T.ParenthesizedLvalueExpression
+		| T.TupleExpression
+		| T.MemberAccessExpression
+		| T.ConditionalAccessExpression
+		| T.InvocationExpression
+		| T.ElementAccessExpression
+		| T.PostfixUnaryExpression
+		| T.ObjectCreationExpression
+		| T.ImplicitObjectCreationExpression
+		| T.AnonymousObjectCreationExpression
+		| T.ArrayCreationExpression
+		| T.ImplicitArrayCreationExpression
+		| T.StackallocExpression
+		| T.ImplicitStackallocExpression
+		| T.CollectionExpression
+		| T.AnonymousMethodExpression
+		| T.CheckedExpression
+		| T.DefaultExpression
+		| T.SizeofExpression
+		| T.TypeofExpression
+		| T.MakerefExpression
+		| T.ReftypeExpression
+		| T.RefvalueExpression
+	>
+): T.PostfixUnaryExpressionNonNull.Bound {
+	const { _expression } = D.buildPostfixUnaryExpressionNonNull$data(value);
+	return stageNode(TSKindId.PostfixUnaryExpressionNonNull as const, {
+		_expression
+	}) as unknown as T.PostfixUnaryExpressionNonNull.Bound;
+}
+
+export function buildPrefixUnaryExpressionOperator(
+	config: ConfigOf<T.PrefixUnaryExpressionOperator>
+): T.PrefixUnaryExpressionOperator.Bound {
+	const { _operator, _argument } = D.buildPrefixUnaryExpressionOperator$data(config);
+	return stageNode(TSKindId.PrefixUnaryExpressionOperator as const, {
+		_operator,
+		_argument
+	}) as unknown as T.PrefixUnaryExpressionOperator.Bound;
+}
+
+export function buildPrefixUnaryExpressionUpdate(
+	config: ConfigOf<T.PrefixUnaryExpressionUpdate>
+): T.PrefixUnaryExpressionUpdate.Bound {
+	const { _operator, _argument } = D.buildPrefixUnaryExpressionUpdate$data(config);
+	return stageNode(TSKindId.PrefixUnaryExpressionUpdate as const, {
+		_operator,
+		_argument
+	}) as unknown as T.PrefixUnaryExpressionUpdate.Bound;
+}
+
+export function buildPrefixUnaryExpressionReference(
+	value: Admit<T.Expression>
+): T.PrefixUnaryExpressionReference.Bound {
+	const { _argument } = D.buildPrefixUnaryExpressionReference$data(value);
+	return stageNode(TSKindId.PrefixUnaryExpressionReference as const, {
+		_argument
+	}) as unknown as T.PrefixUnaryExpressionReference.Bound;
+}
+
+export function buildAttributeListPlain(...args: unknown[]): T.AttributeListPlain.Bound {
+	const _optsFirst =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		!Array.isArray(args[0]) &&
+		!('$type' in (args[0] as object)) &&
+		Object.keys(args[0] as object).every((key) => key === 'trailingComma');
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as T.AttributeListPlain.Options;
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const children = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArgs<Admit<T.Attribute>>;
+	const { _attributes, _trailing_comma } = D.buildAttributeListPlain$data(children, options);
+	return stageNode(TSKindId.AttributeListPlain as const, {
+		_attributes,
+		_trailing_comma
+	}) as unknown as T.AttributeListPlain.Bound;
+}
+
+export function buildYieldStatementReturn(value: Admit<T.Expression>): T.YieldStatementReturn.Bound {
+	const { _expression } = D.buildYieldStatementReturn$data(value);
+	return stageNode(TSKindId.YieldStatementReturn as const, { _expression }) as unknown as T.YieldStatementReturn.Bound;
+}
+
+export const buildYieldStatementBreak: TSKindId.YieldStatementBreak = TSKindId.YieldStatementBreak;
+
+export function buildCharacterLiteralPlain(input: string, affix: boolean = true): T.CharacterLiteralPlain.Bound {
+	const { _content } = D.buildCharacterLiteralPlain$data(input, affix);
+	return stageNode(TSKindId.CharacterLiteralPlain as const, { _content }) as unknown as T.CharacterLiteralPlain.Bound;
+}
+
+export function buildCharacterLiteralEscapedSimple(
+	input: string,
+	affix: boolean = true
+): T.CharacterLiteralEscapedSimple.Bound {
+	const { _content } = D.buildCharacterLiteralEscapedSimple$data(input, affix);
+	return stageNode(TSKindId.CharacterLiteralEscapedSimple as const, {
+		_content
+	}) as unknown as T.CharacterLiteralEscapedSimple.Bound;
+}
+
+export function buildCharacterLiteralEscapedHex(
+	input: string,
+	affix: boolean = true
+): T.CharacterLiteralEscapedHex.Bound {
+	const { _content } = D.buildCharacterLiteralEscapedHex$data(input, affix);
+	return stageNode(TSKindId.CharacterLiteralEscapedHex as const, {
+		_content
+	}) as unknown as T.CharacterLiteralEscapedHex.Bound;
+}
+
+export function buildCharacterLiteralEscapedUnicodeFixed(
+	input: string,
+	affix: boolean = true
+): T.CharacterLiteralEscapedUnicodeFixed.Bound {
+	const { _content } = D.buildCharacterLiteralEscapedUnicodeFixed$data(input, affix);
+	return stageNode(TSKindId.CharacterLiteralEscapedUnicodeFixed as const, {
+		_content
+	}) as unknown as T.CharacterLiteralEscapedUnicodeFixed.Bound;
+}
+
+export function buildCharacterLiteralEscapedUnicodeWide(
+	input: string,
+	affix: boolean = true
+): T.CharacterLiteralEscapedUnicodeWide.Bound {
+	const { _content } = D.buildCharacterLiteralEscapedUnicodeWide$data(input, affix);
+	return stageNode(TSKindId.CharacterLiteralEscapedUnicodeWide as const, {
+		_content
+	}) as unknown as T.CharacterLiteralEscapedUnicodeWide.Bound;
+}
+
+export function buildEscapeSequenceSimple(input: string, affix: boolean = true): T.EscapeSequenceSimple.Bound {
+	const { _content } = D.buildEscapeSequenceSimple$data(input, affix);
+	return stageNode(TSKindId.EscapeSequenceSimple as const, { _content }) as unknown as T.EscapeSequenceSimple.Bound;
+}
+
+export function buildEscapeSequenceHex(input: string, affix: boolean = true): T.EscapeSequenceHex.Bound {
+	const { _content } = D.buildEscapeSequenceHex$data(input, affix);
+	return stageNode(TSKindId.EscapeSequenceHex as const, { _content }) as unknown as T.EscapeSequenceHex.Bound;
+}
+
+export function buildEscapeSequenceUnicodeFixed(
+	input: string,
+	affix: boolean = true
+): T.EscapeSequenceUnicodeFixed.Bound {
+	const { _content } = D.buildEscapeSequenceUnicodeFixed$data(input, affix);
+	return stageNode(TSKindId.EscapeSequenceUnicodeFixed as const, {
+		_content
+	}) as unknown as T.EscapeSequenceUnicodeFixed.Bound;
+}
+
+export function buildEscapeSequenceUnicodeWide(
+	input: string,
+	affix: boolean = true
+): T.EscapeSequenceUnicodeWide.Bound {
+	const { _content } = D.buildEscapeSequenceUnicodeWide$data(input, affix);
+	return stageNode(TSKindId.EscapeSequenceUnicodeWide as const, {
+		_content
+	}) as unknown as T.EscapeSequenceUnicodeWide.Bound;
+}
+
+export function buildVerbatimStringLiteralText(value?: Admit<string>): T.VerbatimStringLiteralText.Bound {
+	const { _content } = D.buildVerbatimStringLiteralText$data(value);
+	return stageNode(TSKindId.VerbatimStringLiteralText as const, {
+		_content
+	}) as unknown as T.VerbatimStringLiteralText.Bound;
+}
+
+export function buildVerbatimStringLiteralBytes(
+	value?: Admit<string>,
+	options?: T.VerbatimStringLiteralBytes.Options
+): T.VerbatimStringLiteralBytes.Bound {
+	const { _content, _encoding } = D.buildVerbatimStringLiteralBytes$data(value, options);
+	return stageNode(TSKindId.VerbatimStringLiteralBytes as const, {
+		_content,
+		_encoding
+	}) as unknown as T.VerbatimStringLiteralBytes.Bound;
+}
+
 export function buildEnumDeclarationWithBody(
 	config: T.EnumDeclarationWithBody.Config,
 	options?: T.EnumDeclarationWithBody.Options
 ): T.EnumDeclarationWithBody.Bound {
-	const { _attribute_lists, _modifier, _name, _base_list, _body, _terminator } = D.buildEnumDeclarationWithBody$data(
+	const { _attributes, _modifiers, _name, _base_list, _body, _terminator } = D.buildEnumDeclarationWithBody$data(
 		config,
 		options,
 		buildBaseList,
@@ -2873,8 +2936,8 @@ export function buildEnumDeclarationWithBody(
 		buildEnumMemberDeclarationListElements
 	);
 	return stageNode(TSKindId.EnumDeclarationWithBody as const, {
-		_attribute_lists,
-		_modifier,
+		_attributes,
+		_modifiers,
 		_name,
 		_base_list,
 		_body,
@@ -2885,13 +2948,10 @@ export function buildEnumDeclarationWithBody(
 export function buildEnumDeclarationWithoutBody(
 	config: T.EnumDeclarationWithoutBody.Config
 ): T.EnumDeclarationWithoutBody.Bound {
-	const { _attribute_lists, _modifier, _name, _base_list } = D.buildEnumDeclarationWithoutBody$data(
-		config,
-		buildBaseList
-	);
+	const { _attributes, _modifiers, _name, _base_list } = D.buildEnumDeclarationWithoutBody$data(config, buildBaseList);
 	return stageNode(TSKindId.EnumDeclarationWithoutBody as const, {
-		_attribute_lists,
-		_modifier,
+		_attributes,
+		_modifiers,
 		_name,
 		_base_list
 	}) as unknown as T.EnumDeclarationWithoutBody.Bound;
@@ -2950,99 +3010,145 @@ function _buildDeclarationListBodyWithBody(
 export const buildDeclarationListBodyWithoutBody: TSKindId.DeclarationListBodyWithoutBody =
 	TSKindId.DeclarationListBodyWithoutBody;
 
-export function buildTypeArgumentListUnbound(
-	config: Partial<T.TypeArgumentListUnbound.Config> = {}
-): T.TypeArgumentListUnbound.Bound {
-	const { _comma } = D.buildTypeArgumentListUnbound$data(config);
-	return stageNode(TSKindId.TypeArgumentListUnbound as const, { _comma }) as unknown as T.TypeArgumentListUnbound.Bound;
+export function buildRecordDeclarationClass(config: T.RecordDeclarationClass.Config): T.RecordDeclarationClass.Bound {
+	const { _attributes, _modifiers, _class, _name, _type_parameters, _parameters, _base_list, _bounds, _members } =
+		D.buildRecordDeclarationClass$data(config, buildTypeParameterList, buildBaseList);
+	return stageNode(TSKindId.RecordDeclarationClass as const, {
+		_attributes,
+		_modifiers,
+		_class,
+		_name,
+		_type_parameters,
+		_parameters,
+		_base_list,
+		_bounds,
+		_members
+	}) as unknown as T.RecordDeclarationClass.Bound;
 }
 
-export function buildTypeArgumentListBound(...args: unknown[]): T.TypeArgumentListBound.Bound {
-	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as NonEmptyArgs<Admit<T.Type>>;
-	const { _type } = D.buildTypeArgumentListBound$data(children);
-	return stageNode(TSKindId.TypeArgumentListBound as const, { _type }) as unknown as T.TypeArgumentListBound.Bound;
+export function buildRecordDeclarationStruct(
+	config: T.RecordDeclarationStruct.Config
+): T.RecordDeclarationStruct.Bound {
+	const { _attributes, _modifiers, _name, _type_parameters, _parameters, _base_list, _bounds, _members } =
+		D.buildRecordDeclarationStruct$data(config, buildTypeParameterList, buildBaseList);
+	return stageNode(TSKindId.RecordDeclarationStruct as const, {
+		_attributes,
+		_modifiers,
+		_name,
+		_type_parameters,
+		_parameters,
+		_base_list,
+		_bounds,
+		_members
+	}) as unknown as T.RecordDeclarationStruct.Bound;
 }
 
-export function buildRecordBaseNames(...args: unknown[]): T.RecordBaseNames.Bound {
-	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as NonEmptyArgs<
-		Admit<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>
-	>;
-	const { _name } = D.buildRecordBaseNames$data(children);
-	return stageNode(TSKindId.RecordBaseNames as const, { _name }) as unknown as T.RecordBaseNames.Bound;
+export function buildConditionalAccessExpressionMember(
+	config: T.ConditionalAccessExpressionMember.Config
+): T.ConditionalAccessExpressionMember.Bound {
+	const { _object, _member_binding_expression } = D.buildConditionalAccessExpressionMember$data(
+		config,
+		buildMemberBindingExpression
+	);
+	return stageNode(TSKindId.ConditionalAccessExpressionMember as const, {
+		_object,
+		_member_binding_expression
+	}) as unknown as T.ConditionalAccessExpressionMember.Bound;
 }
 
-export function buildRecordBasePrimaryConstructor(
-	config: T.RecordBasePrimaryConstructor.Config
-): T.RecordBasePrimaryConstructor.Bound {
-	const { _primary_constructor_base_type, _name } = D.buildRecordBasePrimaryConstructor$data(config);
-	return stageNode(TSKindId.RecordBasePrimaryConstructor as const, {
-		_primary_constructor_base_type,
-		_name
-	}) as unknown as T.RecordBasePrimaryConstructor.Bound;
-}
-
-export function buildUsingDirectiveAlias(config: T.UsingDirectiveAlias.Config): T.UsingDirectiveAlias.Bound {
-	const { _name, _type } = D.buildUsingDirectiveAlias$data(config);
-	return stageNode(TSKindId.UsingDirectiveAlias as const, { _name, _type }) as unknown as T.UsingDirectiveAlias.Bound;
+export function buildConditionalAccessExpressionSubscript(
+	config: T.ConditionalAccessExpressionSubscript.Config
+): T.ConditionalAccessExpressionSubscript.Bound {
+	const { _object, _element_binding_expression } = D.buildConditionalAccessExpressionSubscript$data(
+		config,
+		buildElementBindingExpression,
+		buildArguments
+	);
+	return stageNode(TSKindId.ConditionalAccessExpressionSubscript as const, {
+		_object,
+		_element_binding_expression
+	}) as unknown as T.ConditionalAccessExpressionSubscript.Bound;
 }
 
 export function buildSwitchSectionCase(config: T.SwitchSectionCase.Config): T.SwitchSectionCase.Bound {
-	const { _pattern, _when_clause } = D.buildSwitchSectionCase$data(config, buildWhenClause);
+	const { _pattern, _when_clause, _statements } = D.buildSwitchSectionCase$data(config, buildWhenClause);
 	return stageNode(TSKindId.SwitchSectionCase as const, {
 		_pattern,
-		_when_clause
+		_when_clause,
+		_statements
 	}) as unknown as T.SwitchSectionCase.Bound;
 }
 
-export function buildInterpolationRegularStart(text: string): LeafLiteral<T.InterpolationRegularStart.Bound['$type']> {
-	return stageLeaf(
-		TSKindId.InterpolationRegularStart as const,
-		D.buildInterpolationRegularStart$text(text)
-	) as unknown as LeafLiteral<T.InterpolationRegularStart.Bound['$type']>;
+export function buildSwitchSectionDefault(...args: unknown[]): T.SwitchSectionDefault.Bound {
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as Admit<T.Statement[]>;
+	const { _statements } = D.buildSwitchSectionDefault$data(children);
+	return stageNode(TSKindId.SwitchSectionDefault as const, { _statements }) as unknown as T.SwitchSectionDefault.Bound;
 }
+
+export function buildGotoStatementLabel(value: Admit<T.Identifier>): T.GotoStatementLabel.Bound {
+	const { _label } = D.buildGotoStatementLabel$data(value);
+	return stageNode(TSKindId.GotoStatementLabel as const, { _label }) as unknown as T.GotoStatementLabel.Bound;
+}
+
+export function buildGotoStatementCase(value: Admit<T.Expression>): T.GotoStatementCase.Bound {
+	const { _expression } = D.buildGotoStatementCase$data(value);
+	return stageNode(TSKindId.GotoStatementCase as const, { _expression }) as unknown as T.GotoStatementCase.Bound;
+}
+
+export const buildGotoStatementDefault: TSKindId.GotoStatementDefault = TSKindId.GotoStatementDefault;
+
+export const buildInterpolationRegularStart: TSKindId.InterpolationRegularStart = TSKindId.InterpolationRegularStart;
 
 export function buildInterpolationVerbatimStart(
-	text: string
-): LeafLiteral<T.InterpolationVerbatimStart.Bound['$type']> {
-	return stageLeaf(
-		TSKindId.InterpolationVerbatimStart as const,
-		D.buildInterpolationVerbatimStart$text(text)
-	) as unknown as LeafLiteral<T.InterpolationVerbatimStart.Bound['$type']>;
+	_config: Partial<T.InterpolationVerbatimStart.Config> = {},
+	options?: T.InterpolationVerbatimStart.Options
+): T.InterpolationVerbatimStart.Bound {
+	const { _mark } = D.buildInterpolationVerbatimStart$data(options);
+	return stageNode(TSKindId.InterpolationVerbatimStart as const, {
+		_mark
+	}) as unknown as T.InterpolationVerbatimStart.Bound;
 }
 
-export function buildInterpolationRawStart(text: string): LeafLiteral<T.InterpolationRawStart.Bound['$type']> {
-	return stageLeaf(
-		TSKindId.InterpolationRawStart as const,
-		D.buildInterpolationRawStart$text(text)
-	) as unknown as LeafLiteral<T.InterpolationRawStart.Bound['$type']>;
+export function buildInterpolationRawStart(value?: Admit<string>): T.InterpolationRawStart.Bound {
+	const { _dollars } = D.buildInterpolationRawStart$data(value);
+	return stageNode(TSKindId.InterpolationRawStart as const, { _dollars }) as unknown as T.InterpolationRawStart.Bound;
 }
 
-export function buildInterpolationStartQuote(text: string): LeafLiteral<T.InterpolationStartQuote.Bound['$type']> {
-	return stageLeaf(
-		TSKindId.InterpolationStartQuote as const,
-		D.buildInterpolationStartQuote$text(text)
-	) as unknown as LeafLiteral<T.InterpolationStartQuote.Bound['$type']>;
+export function buildInterpolationStartQuote(
+	_config: Partial<T.InterpolationStartQuote.Config> = {},
+	options?: T.InterpolationStartQuote.Options
+): T.InterpolationStartQuote.Bound {
+	const { _quotes } = D.buildInterpolationStartQuote$data(options);
+	return stageNode(TSKindId.InterpolationStartQuote as const, {
+		_quotes
+	}) as unknown as T.InterpolationStartQuote.Bound;
 }
 
-export function buildInterpolationEndQuote(text: string): LeafLiteral<T.InterpolationEndQuote.Bound['$type']> {
-	return stageLeaf(
-		TSKindId.InterpolationEndQuote as const,
-		D.buildInterpolationEndQuote$text(text)
-	) as unknown as LeafLiteral<T.InterpolationEndQuote.Bound['$type']>;
+export function buildInterpolationEndQuote(
+	_config: Partial<T.InterpolationEndQuote.Config> = {},
+	options?: T.InterpolationEndQuote.Options
+): T.InterpolationEndQuote.Bound {
+	const { _quotes } = D.buildInterpolationEndQuote$data(options);
+	return stageNode(TSKindId.InterpolationEndQuote as const, { _quotes }) as unknown as T.InterpolationEndQuote.Bound;
 }
 
-export function buildInterpolationOpenBrace(text: string): LeafLiteral<T.InterpolationOpenBrace.Bound['$type']> {
-	return stageLeaf(
-		TSKindId.InterpolationOpenBrace as const,
-		D.buildInterpolationOpenBrace$text(text)
-	) as unknown as LeafLiteral<T.InterpolationOpenBrace.Bound['$type']>;
+export function buildInterpolationOpenBrace(
+	_config: Partial<T.InterpolationOpenBrace.Config> = {},
+	options?: T.InterpolationOpenBrace.Options
+): T.InterpolationOpenBrace.Bound {
+	const { _braces } = D.buildInterpolationOpenBrace$data(options);
+	return stageNode(TSKindId.InterpolationOpenBrace as const, { _braces }) as unknown as T.InterpolationOpenBrace.Bound;
 }
 
-export function buildInterpolationCloseBrace(text: string): LeafLiteral<T.InterpolationCloseBrace.Bound['$type']> {
-	return stageLeaf(
-		TSKindId.InterpolationCloseBrace as const,
-		D.buildInterpolationCloseBrace$text(text)
-	) as unknown as LeafLiteral<T.InterpolationCloseBrace.Bound['$type']>;
+export function buildInterpolationCloseBrace(
+	_config: Partial<T.InterpolationCloseBrace.Config> = {},
+	options?: T.InterpolationCloseBrace.Options
+): T.InterpolationCloseBrace.Bound {
+	const { _whitespace, _braces } = D.buildInterpolationCloseBrace$data(options);
+	return stageNode(TSKindId.InterpolationCloseBrace as const, {
+		_whitespace,
+		_braces
+	}) as unknown as T.InterpolationCloseBrace.Bound;
 }
 
 export function buildStringContent(text: string): LeafLiteral<T.StringContent.Bound['$type']> {
@@ -3051,16 +3157,20 @@ export function buildStringContent(text: string): LeafLiteral<T.StringContent.Bo
 	>;
 }
 
-export function buildRawStringStart(text: string): LeafLiteral<T.RawStringStart.Bound['$type']> {
-	return stageLeaf(TSKindId.RawStringStart as const, D.buildRawStringStart$text(text)) as unknown as LeafLiteral<
-		T.RawStringStart.Bound['$type']
-	>;
+export function buildRawStringStart(
+	_config: Partial<T.RawStringStart.Config> = {},
+	options?: T.RawStringStart.Options
+): T.RawStringStart.Bound {
+	const { _quotes } = D.buildRawStringStart$data(options);
+	return stageNode(TSKindId.RawStringStart as const, { _quotes }) as unknown as T.RawStringStart.Bound;
 }
 
-export function buildRawStringEnd(text: string): LeafLiteral<T.RawStringEnd.Bound['$type']> {
-	return stageLeaf(TSKindId.RawStringEnd as const, D.buildRawStringEnd$text(text)) as unknown as LeafLiteral<
-		T.RawStringEnd.Bound['$type']
-	>;
+export function buildRawStringEnd(
+	_config: Partial<T.RawStringEnd.Config> = {},
+	options?: T.RawStringEnd.Options
+): T.RawStringEnd.Bound {
+	const { _quotes } = D.buildRawStringEnd$data(options);
+	return stageNode(TSKindId.RawStringEnd as const, { _quotes }) as unknown as T.RawStringEnd.Bound;
 }
 
 export function buildRawStringContent(text: string): LeafLiteral<T.RawStringContent.Bound['$type']> {
@@ -3084,6 +3194,15 @@ export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBla
 export const buildIndent: TSKindId.Indent = TSKindId.Indent;
 
 export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
+
+export function buildListAttribute(config: T.ListAttribute.Config): T.ListAttribute.Bound {
+	const { _target, _attributes, _trailing_comma } = D.buildListAttribute$data(config);
+	return stageNode(TSKindId.ListAttribute as const, {
+		_target,
+		_attributes,
+		_trailing_comma
+	}) as unknown as T.ListAttribute.Bound;
+}
 
 export function buildElementBindingExpression(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -3122,131 +3241,114 @@ function _buildElementBindingExpression(value: Admit<T.Arguments>): T.ElementBin
 	}) as unknown as T.ElementBindingExpression.Bound;
 }
 
+export function buildInterpolationQuote(
+	value: Admit<T.InterpolationStartQuote | T.InterpolationEndQuote>
+): T.InterpolationQuote.Bound {
+	const { _content } = D.buildInterpolationQuote$data(value);
+	return stageNode(TSKindId.InterpolationQuote as const, { _content }) as unknown as T.InterpolationQuote.Bound;
+}
+
 export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>, options: object): unknown {
 	switch (kind) {
-		case 253 /* CompilationUnit */:
-			return R.buildCompilationUnit({
-				shebangDirective: slots._shebang_directive,
-				topLevelItems: slots._top_level_items
-			} as never);
-		case 255 /* GlobalStatement */:
+		case 256 /* CompilationUnit */:
+			return R.buildCompilationUnit({ shebang: slots._shebang, statements: slots._statements } as never);
+		case 258 /* GlobalStatement */:
 			return R.buildGlobalStatement(slots._statement as never);
-		case 256 /* ExternAliasDirective */:
-			return R.buildExternAliasDirective(slots._name as never);
-		case 257 /* UsingDirective */:
+		case 259 /* ExternAliasDirective */:
+			return R.buildExternAliasDirective(slots._module as never);
+		case 260 /* UsingDirective */:
 			return R.buildUsingDirective({
 				global: slots._global,
 				static: slots._static,
 				unsafe: slots._unsafe,
-				content: slots._content
+				argument: slots._argument
 			} as never);
-		case 258 /* GlobalAttribute */:
-			return R.buildGlobalAttribute({ operator: slots._operator, attributes: slots._attributes } as never);
-		case 259 /* Attribute */:
-			return R.buildAttribute({ name: slots._name, attributeArgumentList: slots._attribute_argument_list } as never);
-		case 260 /* AttributeArgumentList */:
+		case 262 /* Attribute */:
+			return R.buildAttribute({ path: slots._path, attributeArgumentList: slots._attribute_argument_list } as never);
+		case 263 /* AttributeArgumentList */:
 			return R.buildAttributeArgumentList(
 				...((slots._attribute_argument ?? []) as unknown as Parameters<typeof R.buildAttributeArgumentList>)
 			);
-		case 261 /* AttributeArgument */:
-			return R.buildAttributeArgument({
-				attributeArgumentArm: slots._attribute_argument_arm,
-				expression: slots._expression
-			} as never);
-		case 262 /* AttributeList */:
-			return R.buildAttributeList({
-				attributeTargetSpecifier: slots._attribute_target_specifier,
-				attributes: slots._attributes
-			} as never);
-		case 265 /* NamespaceDeclaration */:
+		case 267 /* NamespaceDeclaration */:
 			return R.buildNamespaceDeclaration(
-				{ name: slots._name, body: slots._body } as never,
+				{ name: slots._name, statements: slots._statements } as never,
 				{ terminator: slots._terminator, ...options } as never
 			);
-		case 266 /* FileScopedNamespaceDeclaration */:
+		case 268 /* FileScopedNamespaceDeclaration */:
 			return R.buildFileScopedNamespaceDeclaration(slots._name as never);
-		case 268 /* ClassDeclaration */:
+		case 270 /* ClassDeclaration */:
 			return R.buildClassDeclaration({
-				attributeLists: slots._attribute_lists,
-				modifiers: slots._modifier,
-				name: slots._name,
-				elements: slots._elements,
-				typeParameterConstraintsClauses: slots._type_parameter_constraints_clause,
-				declarationListBody: slots._declaration_list_body
-			} as never);
-		case 270 /* StructDeclaration */:
-			return R.buildStructDeclaration({
-				attributeLists: slots._attribute_lists,
-				modifiers: slots._modifier,
-				ref: slots._ref,
-				name: slots._name,
-				elements: slots._elements,
-				typeParameterConstraintsClauses: slots._type_parameter_constraints_clause,
-				declarationListBody: slots._declaration_list_body
-			} as never);
-		case 274 /* EnumMemberDeclarationList */:
-			return R.buildEnumMemberDeclarationList(slots._elements as never);
-		case 275 /* EnumMemberDeclaration */:
-			return R.buildEnumMemberDeclaration({
-				attributeLists: slots._attribute_lists,
-				name: slots._name,
-				value: slots._value
-			} as never);
-		case 276 /* InterfaceDeclaration */:
-			return R.buildInterfaceDeclaration({
-				attributeLists: slots._attribute_lists,
-				modifiers: slots._modifier,
-				name: slots._name,
-				typeParameters: slots._type_parameters,
-				baseList: slots._base_list,
-				typeParameterConstraintsClauses: slots._type_parameter_constraints_clause,
-				declarationListBody: slots._declaration_list_body
-			} as never);
-		case 278 /* DelegateDeclaration */:
-			return R.buildDelegateDeclaration({
-				attributeLists: slots._attribute_lists,
-				modifiers: slots._modifier,
-				type: slots._type,
+				attributes: slots._attributes,
+				modifiers: slots._modifiers,
 				name: slots._name,
 				typeParameters: slots._type_parameters,
 				parameters: slots._parameters,
-				typeParameterConstraintsClauses: slots._type_parameter_constraints_clause
+				baseList: slots._base_list,
+				bounds: slots._bounds,
+				members: slots._members
 			} as never);
-		case 280 /* RecordDeclaration */:
-			return R.buildRecordDeclaration({
-				attributeLists: slots._attribute_lists,
-				modifiers: slots._modifier,
-				operator: slots._operator,
+		case 272 /* StructDeclaration */:
+			return R.buildStructDeclaration({
+				attributes: slots._attributes,
+				modifiers: slots._modifiers,
+				byRefLike: slots._by_ref_like,
 				name: slots._name,
-				elements: slots._elements,
-				recordBase: slots._record_base,
-				typeParameterConstraintsClauses: slots._type_parameter_constraints_clause,
-				declarationListBody: slots._declaration_list_body
+				typeParameters: slots._type_parameters,
+				parameters: slots._parameters,
+				baseList: slots._base_list,
+				bounds: slots._bounds,
+				members: slots._members
 			} as never);
-		case 284 /* PrimaryConstructorBaseType */:
-			return R.buildPrimaryConstructorBaseType({ type: slots._type, argumentList: slots._argument_list } as never);
+		case 276 /* EnumMemberDeclarationList */:
+			return R.buildEnumMemberDeclarationList(slots._elements as never);
+		case 277 /* EnumMemberDeclaration */:
+			return R.buildEnumMemberDeclaration({
+				attributes: slots._attributes,
+				name: slots._name,
+				value: slots._value
+			} as never);
+		case 278 /* InterfaceDeclaration */:
+			return R.buildInterfaceDeclaration({
+				attributes: slots._attributes,
+				modifiers: slots._modifiers,
+				name: slots._name,
+				typeParameters: slots._type_parameters,
+				baseList: slots._base_list,
+				bounds: slots._bounds,
+				members: slots._members
+			} as never);
+		case 280 /* DelegateDeclaration */:
+			return R.buildDelegateDeclaration({
+				attributes: slots._attributes,
+				modifiers: slots._modifiers,
+				returnType: slots._return_type,
+				name: slots._name,
+				typeParameters: slots._type_parameters,
+				parameters: slots._parameters,
+				bounds: slots._bounds
+			} as never);
+		case 285 /* PrimaryConstructorBaseType */:
+			return R.buildPrimaryConstructorBaseType({ callee: slots._callee, argumentList: slots._argument_list } as never);
 		case 286 /* TypeParameterList */:
 			return R.buildTypeParameterList(
 				...((slots._type_parameter ?? []) as unknown as Parameters<typeof R.buildTypeParameterList>)
 			);
 		case 287 /* TypeParameter */:
 			return R.buildTypeParameter({
-				attributeLists: slots._attribute_lists,
-				operator: slots._operator,
+				attributes: slots._attributes,
+				contravariant: slots._contravariant,
+				covariant: slots._covariant,
 				name: slots._name
 			} as never);
 		case 288 /* BaseList */:
 			return R.buildBaseList(...((slots._type ?? []) as unknown as Parameters<typeof R.buildBaseList>));
 		case 289 /* TypeParameterConstraintsClause */:
-			return R.buildTypeParameterConstraintsClause({
-				identifier: slots._identifier,
-				typeParameterConstraints: slots._type_parameter_constraint
-			} as never);
+			return R.buildTypeParameterConstraintsClause({ bounded: slots._bounded, bounds: slots._bounds } as never);
 		case 292 /* OperatorDeclaration */:
 			return R.buildOperatorDeclaration({
-				attributeLists: slots._attribute_lists,
-				modifiers: slots._modifier,
-				type: slots._type,
+				attributes: slots._attributes,
+				modifiers: slots._modifiers,
+				returnType: slots._return_type,
 				explicitInterfaceSpecifier: slots._explicit_interface_specifier,
 				checked: slots._checked,
 				operator: slots._operator,
@@ -3255,11 +3357,12 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 			} as never);
 		case 293 /* ConversionOperatorDeclaration */:
 			return R.buildConversionOperatorDeclaration({
-				attributeLists: slots._attribute_lists,
-				modifiers: slots._modifier,
+				attributes: slots._attributes,
+				modifiers: slots._modifiers,
 				operator: slots._operator,
-				elements: slots._elements,
-				type: slots._type,
+				explicitInterfaceSpecifier: slots._explicit_interface_specifier,
+				checked: slots._checked,
+				returnType: slots._return_type,
 				parameters: slots._parameters,
 				body: slots._body
 			} as never);
@@ -3269,22 +3372,22 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 			);
 		case 296 /* FieldDeclaration */:
 			return R.buildFieldDeclaration({
-				attributeLists: slots._attribute_lists,
-				modifiers: slots._modifier,
+				attributes: slots._attributes,
+				modifiers: slots._modifiers,
 				variableDeclaration: slots._variable_declaration
 			} as never);
 		case 297 /* ConstructorDeclaration */:
 			return R.buildConstructorDeclaration({
-				attributeLists: slots._attribute_lists,
-				modifiers: slots._modifier,
+				attributes: slots._attributes,
+				modifiers: slots._modifiers,
 				name: slots._name,
 				parameters: slots._parameters,
-				constructorInitializer: slots._constructor_initializer,
+				initializer: slots._initializer,
 				body: slots._body
 			} as never);
 		case 299 /* DestructorDeclaration */:
 			return R.buildDestructorDeclaration({
-				attributeLists: slots._attribute_lists,
+				attributes: slots._attributes,
 				extern: slots._extern,
 				name: slots._name,
 				parameters: slots._parameters,
@@ -3292,20 +3395,20 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 			} as never);
 		case 300 /* MethodDeclaration */:
 			return R.buildMethodDeclaration({
-				attributeLists: slots._attribute_lists,
-				modifiers: slots._modifier,
-				returns: slots._returns,
+				attributes: slots._attributes,
+				modifiers: slots._modifiers,
+				returnType: slots._return_type,
 				explicitInterfaceSpecifier: slots._explicit_interface_specifier,
 				name: slots._name,
 				typeParameters: slots._type_parameters,
 				parameters: slots._parameters,
-				typeParameterConstraintsClauses: slots._type_parameter_constraints_clause,
+				bounds: slots._bounds,
 				body: slots._body
 			} as never);
 		case 301 /* EventDeclaration */:
 			return R.buildEventDeclaration({
-				attributeLists: slots._attribute_lists,
-				modifiers: slots._modifier,
+				attributes: slots._attributes,
+				modifiers: slots._modifiers,
 				type: slots._type,
 				explicitInterfaceSpecifier: slots._explicit_interface_specifier,
 				name: slots._name,
@@ -3313,8 +3416,8 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 			} as never);
 		case 302 /* EventFieldDeclaration */:
 			return R.buildEventFieldDeclaration({
-				attributeLists: slots._attribute_lists,
-				modifiers: slots._modifier,
+				attributes: slots._attributes,
+				modifiers: slots._modifiers,
 				variableDeclaration: slots._variable_declaration
 			} as never);
 		case 303 /* AccessorList */:
@@ -3323,15 +3426,15 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 			);
 		case 304 /* AccessorDeclaration */:
 			return R.buildAccessorDeclaration({
-				attributeLists: slots._attribute_lists,
-				modifiers: slots._modifier,
+				attributes: slots._attributes,
+				modifiers: slots._modifiers,
 				name: slots._name,
 				body: slots._body
 			} as never);
 		case 305 /* IndexerDeclaration */:
 			return R.buildIndexerDeclaration({
-				attributeLists: slots._attribute_lists,
-				modifiers: slots._modifier,
+				attributes: slots._attributes,
+				modifiers: slots._modifiers,
 				type: slots._type,
 				explicitInterfaceSpecifier: slots._explicit_interface_specifier,
 				parameters: slots._parameters,
@@ -3344,8 +3447,8 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 			);
 		case 307 /* PropertyDeclaration */:
 			return R.buildPropertyDeclaration({
-				attributeLists: slots._attribute_lists,
-				modifiers: slots._modifier,
+				attributes: slots._attributes,
+				modifiers: slots._modifiers,
 				type: slots._type,
 				explicitInterfaceSpecifier: slots._explicit_interface_specifier,
 				name: slots._name,
@@ -3357,8 +3460,8 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 			return R.buildParameterList(...((slots._element ?? []) as unknown as Parameters<typeof R.buildParameterList>));
 		case 310 /* Parameter */:
 			return R.buildParameter({
-				attributeLists: slots._attribute_lists,
-				this: slots._this,
+				attributes: slots._attributes,
+				extension: slots._extension,
 				scoped: slots._scoped,
 				mode: slots._mode,
 				type: slots._type,
@@ -3376,23 +3479,15 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 		case 313 /* ArgumentList */:
 			return R.buildArgumentList(...((slots._argument ?? []) as unknown as Parameters<typeof R.buildArgumentList>));
 		case 314 /* TuplePattern */:
-			return R.buildTuplePattern(...((slots._element ?? []) as unknown as Parameters<typeof R.buildTuplePattern>));
-		case 315 /* Argument */:
-			return R.buildArgument({ name: slots._name, modifier: slots._modifier, content: slots._content } as never);
+			return R.buildTuplePattern(...((slots._elements ?? []) as unknown as Parameters<typeof R.buildTuplePattern>));
 		case 316 /* Block */:
 			return R.buildBlock(...((slots._statements ?? []) as unknown as Parameters<typeof R.buildBlock>));
 		case 317 /* ArrowExpressionClause */:
 			return R.buildArrowExpressionClause(slots._expression as never);
 		case 319 /* VariableDeclaration */:
-			return R.buildVariableDeclaration({
-				type: slots._type,
-				variableDeclarators: slots._variable_declarator
-			} as never);
+			return R.buildVariableDeclaration({ type: slots._type, declarators: slots._declarators } as never);
 		case 320 /* UsingVariableDeclaration */:
-			return R.buildUsingVariableDeclaration({
-				type: slots._type,
-				usingVariableDeclarators: slots._using_variable_declarator
-			} as never);
+			return R.buildUsingVariableDeclaration({ type: slots._type, declarators: slots._declarators } as never);
 		case 321 /* VariableDeclarator */:
 			return R.buildVariableDeclarator({
 				content: slots._content,
@@ -3404,19 +3499,20 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 		case 323 /* BracketedArgumentList */:
 			return R.buildBracketedArgumentList(slots._arguments as never);
 		case 325 /* AliasQualifiedName */:
-			return R.buildAliasQualifiedName({ alias: slots._alias, name: slots._name } as never);
+			return R.buildAliasQualifiedName({ qualifier: slots._qualifier, name: slots._name } as never);
 		case 327 /* QualifiedName */:
 			return R.buildQualifiedName({ qualifier: slots._qualifier, name: slots._name } as never);
 		case 328 /* GenericName */:
-			return R.buildGenericName({
-				identifier: slots._identifier,
-				typeArgumentList: slots._type_argument_list
-			} as never);
+			return R.buildGenericName({ type: slots._type, typeArgumentList: slots._type_argument_list } as never);
+		case 329 /* TypeArgumentList */:
+			return R.buildTypeArgumentList(
+				...((slots._types ?? []) as unknown as Parameters<typeof R.buildTypeArgumentList>)
+			);
 		case 332 /* ArrayType */:
-			return R.buildArrayType({ type: slots._type, rank: slots._rank } as never);
+			return R.buildArrayType({ element: slots._element, rank: slots._rank, dimensions: slots._dimensions } as never);
 		case 334 /* ArrayRankSpecifier */:
 			return R.buildArrayRankSpecifier(
-				...((slots._expressions ?? []) as unknown as Parameters<typeof R.buildArrayRankSpecifier>)
+				...((slots._lengths ?? []) as unknown as Parameters<typeof R.buildArrayRankSpecifier>)
 			);
 		case 335 /* NullableType */:
 			return R.buildNullableType(slots._type as never);
@@ -3425,11 +3521,11 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 		case 338 /* FunctionPointerType */:
 			return R.buildFunctionPointerType({
 				callingConvention: slots._calling_convention,
-				functionPointerParameters: slots._function_pointer_parameter,
-				returns: slots._returns
+				parameters: slots._parameters,
+				returnType: slots._return_type
 			} as never);
 		case 339 /* CallingConvention */:
-			return R.buildCallingConvention(slots._calling_convention_arm as never);
+			return R.buildCallingConvention(slots._convention as never);
 		case 340 /* FunctionPointerParameter */:
 			return R.buildFunctionPointerParameter({ operator: slots._operator, type: slots._type } as never);
 		case 342 /* RefType */:
@@ -3437,7 +3533,7 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 		case 344 /* ScopedType */:
 			return R.buildScopedType(slots._type as never);
 		case 346 /* TupleType */:
-			return R.buildTupleType(...((slots._tuple_element ?? []) as unknown as Parameters<typeof R.buildTupleType>));
+			return R.buildTupleType(...((slots._elements ?? []) as unknown as Parameters<typeof R.buildTupleType>));
 		case 347 /* TupleElement */:
 			return R.buildTupleElement({ type: slots._type, name: slots._name } as never);
 		case 350 /* CheckedStatement */:
@@ -3447,40 +3543,30 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 		case 354 /* ExpressionStatement */:
 			return R.buildExpressionStatement(slots._expression_statement_expression as never);
 		case 355 /* FixedStatement */:
-			return R.buildFixedStatement({
-				variableDeclaration: slots._variable_declaration,
-				statement: slots._statement
-			} as never);
+			return R.buildFixedStatement({ declaration: slots._declaration, statement: slots._statement } as never);
 		case 356 /* ForStatement */:
 			return R.buildForStatement({
-				initializer: slots._initializer,
+				initializers: slots._initializers,
 				condition: slots._condition,
-				updates: slots._update,
+				increments: slots._increments,
 				body: slots._body
 			} as never);
 		case 358 /* ReturnStatement */:
 			return R.buildReturnStatement(slots._expression as never);
 		case 359 /* LockStatement */:
-			return R.buildLockStatement({ expression: slots._expression, statement: slots._statement } as never);
-		case 360 /* YieldStatement */:
-			return R.buildYieldStatement(slots._expression as never);
+			return R.buildLockStatement({ value: slots._value, statement: slots._statement } as never);
 		case 362 /* SwitchBody */:
-			return R.buildSwitchBody(...((slots._switch_section ?? []) as unknown as Parameters<typeof R.buildSwitchBody>));
-		case 363 /* SwitchSection */:
-			return R.buildSwitchSection({
-				switchSectionCase: slots._switch_section_case,
-				statements: slots._statements
-			} as never);
+			return R.buildSwitchBody(...((slots._cases ?? []) as unknown as Parameters<typeof R.buildSwitchBody>));
 		case 364 /* ThrowStatement */:
 			return R.buildThrowStatement(slots._expression as never);
 		case 365 /* TryStatement */:
 			return R.buildTryStatement({
 				body: slots._body,
-				catchClauses: slots._catch_clause,
+				handlers: slots._handlers,
 				finallyClause: slots._finally_clause
 			} as never);
 		case 366 /* CatchClause */:
-			return R.buildCatchClause({ elements: slots._elements, body: slots._body } as never);
+			return R.buildCatchClause({ declaration: slots._declaration, filter: slots._filter, body: slots._body } as never);
 		case 367 /* CatchDeclaration */:
 			return R.buildCatchDeclaration({ type: slots._type, name: slots._name } as never);
 		case 368 /* CatchFilterClause */:
@@ -3490,18 +3576,16 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 		case 370 /* UnsafeStatement */:
 			return R.buildUnsafeStatement(slots._block as never);
 		case 371 /* UsingStatement */:
-			return R.buildUsingStatement({ await: slots._await, content: slots._content, body: slots._body } as never);
+			return R.buildUsingStatement({ async: slots._async, resources: slots._resources, body: slots._body } as never);
 		case 372 /* ForeachStatement */:
 			return R.buildForeachStatement({
-				await: slots._await,
-				content: slots._content,
-				right: slots._right,
+				async: slots._async,
+				target: slots._target,
+				iterable: slots._iterable,
 				body: slots._body
 			} as never);
-		case 374 /* GotoStatement */:
-			return R.buildGotoStatement({ operator: slots._operator, expression: slots._expression } as never);
 		case 375 /* LabeledStatement */:
-			return R.buildLabeledStatement({ identifier: slots._identifier, statement: slots._statement } as never);
+			return R.buildLabeledStatement({ label: slots._label, body: slots._body } as never);
 		case 376 /* IfStatement */:
 			return R.buildIfStatement({
 				condition: slots._condition,
@@ -3512,20 +3596,20 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 			return R.buildWhileStatement({ condition: slots._condition, body: slots._body } as never);
 		case 378 /* LocalDeclarationStatement */:
 			return R.buildLocalDeclarationStatement({
-				await: slots._await,
-				using: slots._using,
-				modifiers: slots._modifier,
+				async: slots._async,
+				disposable: slots._disposable,
+				const: slots._const,
 				variableDeclaration: slots._variable_declaration
 			} as never);
 		case 379 /* LocalFunctionStatement */:
 			return R.buildLocalFunctionStatement({
-				attributeLists: slots._attribute_lists,
-				modifiers: slots._modifier,
-				type: slots._type,
+				attributes: slots._attributes,
+				modifiers: slots._modifiers,
+				returnType: slots._return_type,
 				name: slots._name,
 				typeParameters: slots._type_parameters,
 				parameters: slots._parameters,
-				typeParameterConstraintsClauses: slots._type_parameter_constraints_clause,
+				bounds: slots._bounds,
 				body: slots._body
 			} as never);
 		case 382 /* ParenthesizedPatternWithDesignation */:
@@ -3542,10 +3626,7 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 		case 386 /* TypePattern */:
 			return R.buildTypePattern(slots._type as never);
 		case 387 /* ListPattern */:
-			return R.buildListPattern({
-				elements: slots._elements,
-				variableDesignation: slots._variable_designation
-			} as never);
+			return R.buildListPattern({ elements: slots._elements, name: slots._name } as never);
 		case 388 /* RecursivePattern */:
 			return R.buildRecursivePattern({
 				type: slots._type,
@@ -3560,15 +3641,15 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 		case 390 /* PropertyPatternClause */:
 			return R.buildPropertyPatternClause(slots._subpatterns as never);
 		case 391 /* Subpattern */:
-			return R.buildSubpattern({ subpatternArm: slots._subpattern_arm, pattern: slots._pattern } as never);
+			return R.buildSubpattern({ member: slots._member, pattern: slots._pattern } as never);
 		case 392 /* RelationalPattern */:
-			return R.buildRelationalPattern({ operator: slots._operator, expression: slots._expression } as never);
+			return R.buildRelationalPattern({ operator: slots._operator, right: slots._right } as never);
 		case 393 /* NegatedPattern */:
-			return R.buildNegatedPattern(slots._pattern as never);
+			return R.buildNegatedPattern(slots._argument as never);
 		case 394 /* AndPattern */:
-			return R.buildAndPattern({ left: slots._left, right: slots._right } as never);
+			return R.buildAndPattern(...((slots._patterns ?? []) as unknown as Parameters<typeof R.buildAndPattern>));
 		case 395 /* OrPattern */:
-			return R.buildOrPattern({ left: slots._left, right: slots._right } as never);
+			return R.buildOrPattern(...((slots._patterns ?? []) as unknown as Parameters<typeof R.buildOrPattern>));
 		case 396 /* DeclarationPattern */:
 			return R.buildDeclarationPattern({
 				type: slots._type,
@@ -3578,9 +3659,7 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 			return R.buildVariableDesignation(slots._content as never);
 		case 398 /* ParenthesizedVariableDesignation */:
 			return R.buildParenthesizedVariableDesignation(
-				...((slots._variable_designation ?? []) as unknown as Parameters<
-					typeof R.buildParenthesizedVariableDesignation
-				>)
+				...((slots._elements ?? []) as unknown as Parameters<typeof R.buildParenthesizedVariableDesignation>)
 			);
 		case 403 /* AssignmentExpression */:
 			return R.buildAssignmentExpression({
@@ -3590,413 +3669,359 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 			} as never);
 		case 404 /* BinaryExpression */:
 			return R.buildBinaryExpression({ left: slots._left, operator: slots._operator, right: slots._right } as never);
-		case 405 /* PostfixUnaryExpression */:
-			return R.buildPostfixUnaryExpression({ expression: slots._expression, operator: slots._operator } as never);
-		case 406 /* PrefixUnaryExpression */:
-			return R.buildPrefixUnaryExpression({ operator: slots._operator, expression: slots._expression } as never);
 		case 407 /* PointerIndirectionExpression */:
 			return R.buildPointerIndirectionExpression(slots._expression as never);
 		case 408 /* QueryExpression */:
 			return R.buildQueryExpression({
-				fromClause: slots._from_clause,
-				queryClauses: slots._query_clauses,
-				selectOrGroupClause: slots._select_or_group_clause,
-				queryBodyGroups: slots._query_body_group
+				clauses: slots._clauses,
+				body: slots._body,
+				continuations: slots._continuations
 			} as never);
 		case 409 /* FromClause */:
-			return R.buildFromClause({ type: slots._type, name: slots._name, expression: slots._expression } as never);
-		case 412 /* JoinClause */:
+			return R.buildFromClause({ type: slots._type, target: slots._target, iterable: slots._iterable } as never);
+		case 411 /* JoinClause */:
 			return R.buildJoinClause({
 				type: slots._type,
-				name: slots._name,
-				source: slots._source,
+				target: slots._target,
+				iterable: slots._iterable,
 				left: slots._left,
 				right: slots._right,
 				joinIntoClause: slots._join_into_clause
 			} as never);
-		case 415 /* JoinIntoClause */:
+		case 414 /* JoinIntoClause */:
 			return R.buildJoinIntoClause(slots._identifier as never);
-		case 416 /* LetClause */:
-			return R.buildLetClause({ identifier: slots._identifier, expression: slots._expression } as never);
-		case 417 /* OrderByClause */:
+		case 415 /* LetClause */:
+			return R.buildLetClause({ name: slots._name, value: slots._value } as never);
+		case 416 /* OrderByClause */:
 			return R.buildOrderByClause(...((slots._orderings ?? []) as unknown as Parameters<typeof R.buildOrderByClause>));
-		case 418 /* WhereClause */:
-			return R.buildWhereClause(slots._expression as never);
-		case 420 /* GroupClause */:
-			return R.buildGroupClause({ expression1: slots._expression1, expression2: slots._expression2 } as never);
-		case 421 /* SelectClause */:
+		case 417 /* WhereClause */:
+			return R.buildWhereClause(slots._condition as never);
+		case 419 /* GroupClause */:
+			return R.buildGroupClause({ body: slots._body, key: slots._key } as never);
+		case 420 /* SelectClause */:
 			return R.buildSelectClause(slots._expression as never);
-		case 422 /* ConditionalExpression */:
+		case 421 /* ConditionalExpression */:
 			return R.buildConditionalExpression({
 				condition: slots._condition,
 				consequence: slots._consequence,
 				alternative: slots._alternative
 			} as never);
-		case 423 /* ConditionalAccessExpression */:
-			return R.buildConditionalAccessExpression({ condition: slots._condition, content: slots._content } as never);
-		case 424 /* AsExpression */:
-			return R.buildAsExpression({ left: slots._left, right: slots._right } as never);
-		case 425 /* IsExpression */:
+		case 423 /* AsExpression */:
+			return R.buildAsExpression({ expression: slots._expression, type: slots._type } as never);
+		case 424 /* IsExpression */:
 			return R.buildIsExpression({ left: slots._left, right: slots._right } as never);
-		case 426 /* IsPatternExpression */:
-			return R.buildIsPatternExpression({ expression: slots._expression, pattern: slots._pattern } as never);
-		case 427 /* CastExpression */:
-			return R.buildCastExpression({ type: slots._type, value: slots._value } as never);
-		case 428 /* CheckedExpression */:
+		case 425 /* CastExpression */:
+			return R.buildCastExpression({ type: slots._type, expression: slots._expression } as never);
+		case 426 /* CheckedExpression */:
 			return R.buildCheckedExpression({ operator: slots._operator, expression: slots._expression } as never);
-		case 429 /* InvocationExpression */:
+		case 427 /* InvocationExpression */:
 			return R.buildInvocationExpression({ function: slots._function, arguments: slots._arguments } as never);
-		case 430 /* SwitchExpression */:
+		case 428 /* SwitchExpression */:
 			return R.buildSwitchExpression({
-				expression: slots._expression,
+				value: slots._value,
 				switchExpressionArms: slots._switch_expression_arms
 			} as never);
-		case 432 /* SwitchExpressionArm */:
+		case 430 /* SwitchExpressionArm */:
 			return R.buildSwitchExpressionArm({
 				pattern: slots._pattern,
 				whenClause: slots._when_clause,
-				expression: slots._expression
+				value: slots._value
 			} as never);
-		case 433 /* WhenClause */:
+		case 431 /* WhenClause */:
 			return R.buildWhenClause(slots._expression as never);
-		case 434 /* AwaitExpression */:
+		case 432 /* AwaitExpression */:
 			return R.buildAwaitExpression(slots._expression as never);
-		case 435 /* ThrowExpression */:
+		case 433 /* ThrowExpression */:
 			return R.buildThrowExpression(slots._expression as never);
-		case 436 /* ElementAccessExpression */:
-			return R.buildElementAccessExpression({ expression: slots._expression, subscript: slots._subscript } as never);
-		case 437 /* InterpolatedStringExpression */:
-			return R.buildInterpolatedStringExpression({
-				interpolatedStringContents: slots._interpolated_string_contents,
-				interpolatedVerbatimStringContents: slots._interpolated_verbatim_string_contents,
-				interpolatedRawStringContents: slots._interpolated_raw_string_contents,
-				interpolationRegularStart: slots._interpolation_regular_start,
-				interpolationVerbatimStart: slots._interpolation_verbatim_start,
-				interpolationRawStart: slots._interpolation_raw_start,
-				interpolationStartQuote: slots._interpolation_start_quote,
-				interpolationEndQuote: slots._interpolation_end_quote
-			} as never);
-		case 441 /* Interpolation */:
+		case 434 /* ElementAccessExpression */:
+			return R.buildElementAccessExpression({ object: slots._object, subscript: slots._subscript } as never);
+		case 439 /* Interpolation */:
 			return R.buildInterpolation({
 				interpolationOpenBrace: slots._interpolation_open_brace,
 				expression: slots._expression,
 				interpolationAlignmentClause: slots._interpolation_alignment_clause,
-				interpolationFormatClause: slots._interpolation_format_clause,
+				formatSpec: slots._format_spec,
 				interpolationCloseBrace: slots._interpolation_close_brace
 			} as never);
-		case 442 /* InterpolationAlignmentClause */:
+		case 440 /* InterpolationAlignmentClause */:
 			return R.buildInterpolationAlignmentClause(slots._expression as never);
-		case 444 /* MemberAccessExpression */:
+		case 441 /* InterpolationFormatClause */:
+			return R.buildInterpolationFormatClause(slots._elements as never);
+		case 442 /* MemberAccessExpression */:
 			return R.buildMemberAccessExpression({
-				expression: slots._expression,
+				object: slots._object,
 				operator: slots._operator,
-				name: slots._name
+				property: slots._property
 			} as never);
-		case 445 /* MemberBindingExpression */:
+		case 443 /* MemberBindingExpression */:
 			return R.buildMemberBindingExpression(slots._name as never);
-		case 446 /* ObjectCreationExpression */:
+		case 444 /* ObjectCreationExpression */:
 			return R.buildObjectCreationExpression({
-				type: slots._type,
+				callee: slots._callee,
 				arguments: slots._arguments,
 				initializer: slots._initializer
 			} as never);
-		case 447 /* ParenthesizedExpression */:
-			return R.buildParenthesizedExpression(slots._non_lvalue_expression as never);
-		case 448 /* ParenthesizedLvalueExpression */:
+		case 445 /* ParenthesizedExpression */:
+			return R.buildParenthesizedExpression(slots._expression as never);
+		case 446 /* ParenthesizedLvalueExpression */:
 			return R.buildParenthesizedLvalueExpression(slots._lvalue_expression as never);
-		case 449 /* LambdaExpression */:
+		case 447 /* LambdaExpression */:
 			return R.buildLambdaExpression({
-				attributeLists: slots._attribute_lists,
+				attributes: slots._attributes,
 				static: slots._static,
 				async: slots._async,
-				type: slots._type,
+				returnType: slots._return_type,
 				parameters: slots._parameters,
 				body: slots._body
 			} as never);
-		case 452 /* ArrayCreationExpression */:
+		case 450 /* ArrayCreationExpression */:
 			return R.buildArrayCreationExpression({
 				type: slots._type,
 				initializerExpression: slots._initializer_expression
 			} as never);
-		case 453 /* AnonymousMethodExpression */:
+		case 451 /* AnonymousMethodExpression */:
 			return R.buildAnonymousMethodExpression({
 				static: slots._static,
 				async: slots._async,
 				parameters: slots._parameters,
 				block: slots._block
 			} as never);
-		case 454 /* AnonymousObjectCreationExpression */:
+		case 452 /* AnonymousObjectCreationExpression */:
 			return R.buildAnonymousObjectCreationExpression(slots._anonymous_object_member_declarators as never);
-		case 456 /* ImplicitArrayCreationExpression */:
+		case 454 /* ImplicitArrayCreationExpression */:
 			return R.buildImplicitArrayCreationExpression({
-				commas: slots._comma,
+				rank: slots._rank,
 				initializerExpression: slots._initializer_expression
 			} as never);
-		case 457 /* ImplicitObjectCreationExpression */:
+		case 455 /* ImplicitObjectCreationExpression */:
 			return R.buildImplicitObjectCreationExpression({
 				argumentList: slots._argument_list,
 				initializerExpression: slots._initializer_expression
 			} as never);
-		case 458 /* ImplicitStackallocExpression */:
+		case 456 /* ImplicitStackallocExpression */:
 			return R.buildImplicitStackallocExpression(slots._initializer_expression as never);
-		case 459 /* CollectionExpression */:
+		case 457 /* CollectionExpression */:
 			return R.buildCollectionExpression(slots._collection_elements as never);
-		case 460 /* CollectionElement */:
+		case 458 /* CollectionElement */:
 			return R.buildCollectionElement(slots._content as never);
-		case 461 /* ExpressionElement */:
+		case 459 /* ExpressionElement */:
 			return R.buildExpressionElement(slots._expression as never);
-		case 462 /* SpreadElement */:
+		case 460 /* SpreadElement */:
 			return R.buildSpreadElement(slots._expression as never);
-		case 463 /* InitializerExpression */:
+		case 461 /* InitializerExpression */:
 			return R.buildInitializerExpression(slots._expressions as never);
-		case 464 /* DeclarationExpression */:
+		case 462 /* DeclarationExpression */:
 			return R.buildDeclarationExpression({ type: slots._type, name: slots._name } as never);
-		case 465 /* DefaultExpression */:
+		case 463 /* DefaultExpression */:
 			return R.buildDefaultExpression(slots._type as never);
-		case 466 /* WithExpression */:
-			return R.buildWithExpression({
-				expression: slots._expression,
-				withInitializers: slots._with_initializers
-			} as never);
-		case 468 /* WithInitializer */:
-			return R.buildWithInitializer({ identifier: slots._identifier, expression: slots._expression } as never);
-		case 469 /* SizeofExpression */:
-			return R.buildSizeofExpression(slots._type as never);
-		case 470 /* TypeofExpression */:
+		case 464 /* WithExpression */:
+			return R.buildWithExpression({ object: slots._object, withInitializers: slots._with_initializers } as never);
+		case 466 /* WithInitializer */:
+			return R.buildWithInitializer({ name: slots._name, value: slots._value } as never);
+		case 467 /* SizeofExpression */:
+			return R.buildSizeofExpression(slots._argument as never);
+		case 468 /* TypeofExpression */:
 			return R.buildTypeofExpression(slots._type as never);
-		case 471 /* MakerefExpression */:
+		case 469 /* MakerefExpression */:
 			return R.buildMakerefExpression(slots._expression as never);
-		case 472 /* RefExpression */:
-			return R.buildRefExpression(slots._expression as never);
-		case 473 /* ReftypeExpression */:
+		case 470 /* RefExpression */:
+			return R.buildRefExpression(slots._argument as never);
+		case 471 /* ReftypeExpression */:
 			return R.buildReftypeExpression(slots._expression as never);
-		case 474 /* RefvalueExpression */:
+		case 472 /* RefvalueExpression */:
 			return R.buildRefvalueExpression({ value: slots._value, type: slots._type } as never);
-		case 475 /* StackallocExpression */:
+		case 473 /* StackallocExpression */:
 			return R.buildStackallocExpression({
 				type: slots._type,
 				initializerExpression: slots._initializer_expression
 			} as never);
-		case 476 /* RangeExpression */:
-			return R.buildRangeExpression({ expression1: slots._expression1, expression2: slots._expression2 } as never);
-		case 477 /* TupleExpression */:
+		case 474 /* RangeExpression */:
+			return R.buildRangeExpression({ start: slots._start, end: slots._end } as never);
+		case 475 /* TupleExpression */:
 			return R.buildTupleExpression(
-				...((slots._argument ?? []) as unknown as Parameters<typeof R.buildTupleExpression>)
+				...((slots._elements ?? []) as unknown as Parameters<typeof R.buildTupleExpression>)
 			);
-		case 479 /* CharacterLiteral */:
-			return R.buildCharacterLiteral(slots._content as never);
-		case 482 /* StringLiteral */:
+		case 480 /* StringLiteral */:
 			return R.buildStringLiteral({
 				elements: slots._elements,
 				stringLiteralEncoding: slots._string_literal_encoding
 			} as never);
-		case 170 /* VerbatimStringLiteral */:
-			return R.buildVerbatimStringLiteral({ content: slots._content, content3: slots._content3 } as never);
-		case 484 /* RawStringLiteral */:
+		case 138 /* StringLiteralEncoding */:
+			return R.buildStringLiteralEncoding({} as never, { suffix: slots._suffix, ...options } as never);
+		case 483 /* RawStringLiteral */:
 			return R.buildRawStringLiteral({
 				rawStringStart: slots._raw_string_start,
 				rawStringContent: slots._raw_string_content,
 				rawStringEnd: slots._raw_string_end,
 				rawStringLiteralText: slots._raw_string_literal_text
 			} as never);
-		case 486 /* PreprocIf */:
+		case 139 /* RawStringLiteralText */:
+			return R.buildRawStringLiteralText({} as never, { suffix: slots._suffix, ...options } as never);
+		case 485 /* PreprocIf */:
 			return R.buildPreprocIf({
 				condition: slots._condition,
 				preprocIfText2: slots._preproc_if_text2,
 				declarations: slots._declarations,
 				alternative: slots._alternative
 			} as never);
-		case 487 /* PreprocElse */:
+		case 486 /* PreprocElse */:
 			return R.buildPreprocElse(...((slots._declarations ?? []) as unknown as Parameters<typeof R.buildPreprocElse>));
-		case 488 /* PreprocElif */:
+		case 487 /* PreprocElif */:
 			return R.buildPreprocElif({
 				condition: slots._condition,
 				preprocIfText2: slots._preproc_if_text2,
 				declarations: slots._declarations,
 				alternative: slots._alternative
 			} as never);
-		case 489 /* PreprocIfInTopLevel */:
+		case 488 /* PreprocIfInTopLevel */:
 			return R.buildPreprocIfInTopLevel({
 				condition: slots._condition,
 				preprocIfText2: slots._preproc_if_text2,
 				elements: slots._elements,
 				alternative: slots._alternative
 			} as never);
-		case 490 /* PreprocElseInTopLevel */:
+		case 489 /* PreprocElseInTopLevel */:
 			return R.buildPreprocElseInTopLevel(
 				...((slots._elements ?? []) as unknown as Parameters<typeof R.buildPreprocElseInTopLevel>)
 			);
-		case 491 /* PreprocElifInTopLevel */:
+		case 490 /* PreprocElifInTopLevel */:
 			return R.buildPreprocElifInTopLevel({
 				condition: slots._condition,
 				preprocIfText2: slots._preproc_if_text2,
 				elements: slots._elements,
 				alternative: slots._alternative
 			} as never);
-		case 492 /* PreprocIfInExpression */:
+		case 491 /* PreprocIfInExpression */:
 			return R.buildPreprocIfInExpression({
 				condition: slots._condition,
 				preprocIfText2: slots._preproc_if_text2,
 				expression: slots._expression,
 				alternative: slots._alternative
 			} as never);
-		case 493 /* PreprocElseInExpression */:
+		case 492 /* PreprocElseInExpression */:
 			return R.buildPreprocElseInExpression(slots._expression as never);
-		case 494 /* PreprocElifInExpression */:
+		case 493 /* PreprocElifInExpression */:
 			return R.buildPreprocElifInExpression({
 				condition: slots._condition,
 				preprocIfText2: slots._preproc_if_text2,
 				expression: slots._expression,
 				alternative: slots._alternative
 			} as never);
-		case 495 /* PreprocIfInEnumMemberDeclaration */:
+		case 494 /* PreprocIfInEnumMemberDeclaration */:
 			return R.buildPreprocIfInEnumMemberDeclaration({
 				condition: slots._condition,
 				preprocIfText2: slots._preproc_if_text2,
 				enumMemberDeclaration: slots._enum_member_declaration,
 				alternative: slots._alternative
 			} as never);
-		case 496 /* PreprocElseInEnumMemberDeclaration */:
+		case 495 /* PreprocElseInEnumMemberDeclaration */:
 			return R.buildPreprocElseInEnumMemberDeclaration(slots._enum_member_declaration as never);
-		case 497 /* PreprocElifInEnumMemberDeclaration */:
+		case 496 /* PreprocElifInEnumMemberDeclaration */:
 			return R.buildPreprocElifInEnumMemberDeclaration({
 				condition: slots._condition,
 				preprocIfText2: slots._preproc_if_text2,
 				enumMemberDeclaration: slots._enum_member_declaration,
 				alternative: slots._alternative
 			} as never);
-		case 498 /* PreprocIfInAttributeList */:
+		case 497 /* PreprocIfInAttributeList */:
 			return R.buildPreprocIfInAttributeList({
 				condition: slots._condition,
 				preprocIfText2: slots._preproc_if_text2,
 				attributeList: slots._attribute_list,
 				alternative: slots._alternative
 			} as never);
-		case 499 /* PreprocElseInAttributeList */:
+		case 498 /* PreprocElseInAttributeList */:
 			return R.buildPreprocElseInAttributeList(slots._attribute_list as never);
-		case 500 /* PreprocElifInAttributeList */:
+		case 499 /* PreprocElifInAttributeList */:
 			return R.buildPreprocElifInAttributeList({
 				condition: slots._condition,
 				preprocIfText2: slots._preproc_if_text2,
 				attributeList: slots._attribute_list,
 				alternative: slots._alternative
 			} as never);
-		case 502 /* PreprocParenthesizedExpression */:
+		case 501 /* PreprocParenthesizedExpression */:
 			return R.buildPreprocParenthesizedExpression(slots._preproc_expression as never);
-		case 503 /* UnaryExpression */:
+		case 502 /* UnaryExpression */:
 			return R.buildUnaryExpression(slots._argument as never);
-		case 504 /* PreprocBinaryExpression */:
+		case 503 /* PreprocBinaryExpression */:
 			return R.buildPreprocBinaryExpression({
 				left: slots._left,
 				operator: slots._operator,
 				right: slots._right
 			} as never);
-		case 505 /* PreprocRegion */:
+		case 504 /* PreprocRegion */:
 			return R.buildPreprocRegion({ content: slots._content, preprocIfText2: slots._preproc_if_text2 } as never);
-		case 506 /* PreprocEndregion */:
+		case 505 /* PreprocEndregion */:
 			return R.buildPreprocEndregion({ content: slots._content, preprocIfText2: slots._preproc_if_text2 } as never);
-		case 507 /* PreprocLine */:
+		case 506 /* PreprocLine */:
 			return R.buildPreprocLine({ content: slots._content, preprocIfText2: slots._preproc_if_text2 } as never);
-		case 508 /* PreprocPragma */:
+		case 507 /* PreprocPragma */:
 			return R.buildPreprocPragma({ content: slots._content, preprocIfText2: slots._preproc_if_text2 } as never);
-		case 509 /* PreprocNullable */:
+		case 508 /* PreprocNullable */:
 			return R.buildPreprocNullable({
 				setting: slots._setting,
 				target: slots._target,
 				preprocIfText2: slots._preproc_if_text2
 			} as never);
-		case 510 /* PreprocError */:
+		case 509 /* PreprocError */:
 			return R.buildPreprocError({ preprocArg: slots._preproc_arg, preprocIfText2: slots._preproc_if_text2 } as never);
-		case 511 /* PreprocWarning */:
+		case 510 /* PreprocWarning */:
 			return R.buildPreprocWarning({
 				preprocArg: slots._preproc_arg,
 				preprocIfText2: slots._preproc_if_text2
 			} as never);
-		case 512 /* PreprocDefine */:
+		case 511 /* PreprocDefine */:
 			return R.buildPreprocDefine({ preprocArg: slots._preproc_arg, preprocIfText2: slots._preproc_if_text2 } as never);
-		case 513 /* PreprocUndef */:
+		case 512 /* PreprocUndef */:
 			return R.buildPreprocUndef({ preprocArg: slots._preproc_arg, preprocIfText2: slots._preproc_if_text2 } as never);
-		case 195 /* ShebangDirective */:
+		case 164 /* ShebangDirective */:
 			return R.buildShebangDirective(slots._content as never);
-		case 200 /* RealLiteralArm1 */:
-			return R.buildRealLiteralArm1({
-				integer: slots._integer,
-				fraction: slots._fraction,
-				marker: slots._marker,
-				exponentSign: slots._exponent_sign,
-				exponent: slots._exponent,
-				content: slots._content
-			} as never);
-		case 201 /* RealLiteralArm2 */:
-			return R.buildRealLiteralArm2({
-				fraction: slots._fraction,
-				marker: slots._marker,
-				exponentSign: slots._exponent_sign,
-				exponent: slots._exponent,
-				content: slots._content
-			} as never);
-		case 202 /* RealLiteralArm3 */:
-			return R.buildRealLiteralArm3({
-				integer: slots._integer,
-				marker: slots._marker,
-				exponentSign: slots._exponent_sign,
-				exponent: slots._exponent,
-				content: slots._content
-			} as never);
-		case 203 /* RealLiteralArm4 */:
-			return R.buildRealLiteralArm4({ integer: slots._integer, content: slots._content } as never);
-		case 208 /* CommentArm1 */:
+		case 167 /* CommentArm1 */:
 			return R.buildCommentArm1(slots._content as never);
-		case 209 /* CommentArm2 */:
+		case 168 /* CommentArm2 */:
 			return R.buildCommentArm2(slots._content as never);
-		case 514 /* Attributes */:
-			return R.buildAttributes({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never);
-		case 515 /* EnumMemberDeclarationListElements */:
+		case 513 /* EnumMemberDeclarationListElements */:
 			return R.buildEnumMemberDeclarationListElements(
 				{ delimiter: slots._delimiter, ...options } as never,
 				(slots._item ?? []) as never
 			);
-		case 517 /* Arguments */:
+		case 515 /* Arguments */:
 			return R.buildArguments({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never);
-		case 518 /* ForStatementConditionsInitializer */:
-			return R.buildForStatementConditionsInitializer(
-				...((slots._content ?? []) as unknown as Parameters<typeof R.buildForStatementConditionsInitializer>)
-			);
-		case 519 /* ListPatternElements */:
+		case 516 /* ListPatternElements */:
 			return R.buildListPatternElements(
 				{ delimiter: slots._delimiter, ...options } as never,
 				(slots._item ?? []) as never
 			);
-		case 520 /* Subpatterns */:
+		case 517 /* Subpatterns */:
 			return R.buildSubpatterns({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never);
-		case 521 /* SwitchExpressionArms */:
+		case 518 /* SwitchExpressionArms */:
 			return R.buildSwitchExpressionArms(
 				{ delimiter: slots._delimiter, ...options } as never,
 				(slots._item ?? []) as never
 			);
-		case 522 /* AnonymousObjectMemberDeclarators */:
+		case 519 /* AnonymousObjectMemberDeclarators */:
 			return R.buildAnonymousObjectMemberDeclarators(
 				{ delimiter: slots._delimiter, ...options } as never,
 				(slots._item ?? []) as never
 			);
-		case 523 /* CollectionElements */:
+		case 520 /* CollectionElements */:
 			return R.buildCollectionElements(
 				{ delimiter: slots._delimiter, ...options } as never,
 				(slots._item ?? []) as never
 			);
-		case 524 /* Expressions */:
+		case 521 /* Expressions */:
 			return R.buildExpressions({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never);
-		case 525 /* WithInitializers */:
+		case 522 /* WithInitializers */:
 			return R.buildWithInitializers(
 				{ delimiter: slots._delimiter, ...options } as never,
 				(slots._item ?? []) as never
 			);
-		case 526 /* PreprocLineArm1 */:
+		case 523 /* PreprocLineArm1 */:
 			return R.buildPreprocLineArm1({
 				integerLiteral: slots._integer_literal,
 				stringLiteral: slots._string_literal
 			} as never);
-		case 527 /* PreprocLineArm2 */:
+		case 524 /* PreprocLineArm2 */:
 			return R.buildPreprocLineArm2({
 				startLine: slots._start_line,
 				startCharacter: slots._start_character,
@@ -4005,111 +4030,271 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				characterOffset: slots._character_offset,
 				stringLiteral: slots._string_literal
 			} as never);
-		case 528 /* PreprocPragmaArm1 */:
+		case 525 /* PreprocPragmaArm1 */:
 			return R.buildPreprocPragmaArm1({ operator: slots._operator, elements: slots._element } as never);
-		case 529 /* PreprocPragmaArm2 */:
+		case 526 /* PreprocPragmaArm2 */:
 			return R.buildPreprocPragmaArm2({
 				fileName: slots._file_name,
 				guid: slots._guid,
 				checksum: slots._checksum
 			} as never);
-		case 530 /* AttributeArgumentArm */:
-			return R.buildAttributeArgumentArm({ name: slots._name, operator: slots._operator } as never);
-		case 531 /* PropertyDeclarationArm */:
+		case 527 /* PropertyDeclarationArm */:
 			return R.buildPropertyDeclarationArm({ accessors: slots._accessors, value: slots._value } as never);
-		case 532 /* CallingConventionArm */:
+		case 528 /* CallingConventionArm */:
 			return R.buildCallingConventionArm(
 				...((slots._element ?? []) as unknown as Parameters<typeof R.buildCallingConventionArm>)
 			);
-		case 533 /* ForeachStatementInitializerArm */:
-			return R.buildForeachStatementInitializerArm({ type: slots._type, left: slots._left } as never);
-		case 534 /* SubpatternArm */:
-			return R.buildSubpatternArm({ expression: slots._expression, identifier: slots._identifier } as never);
-		case 535 /* QueryBodyGroup */:
-			return R.buildQueryBodyGroup({
-				identifier: slots._identifier,
-				queryClauses: slots._query_clauses,
-				selectOrGroupClause: slots._select_or_group_clause
-			} as never);
-		case 536 /* AnonymousObjectMemberDeclaratorArm */:
-			return R.buildAnonymousObjectMemberDeclaratorArm({ name: slots._name, value: slots._value } as never);
-		case 540 /* SlicePattern */:
+		case 529 /* AnonymousObjectMemberDeclaratorArm */:
+			return R.buildAnonymousObjectMemberDeclaratorArm({ key: slots._key, value: slots._value } as never);
+		case 536 /* SlicePattern */:
 			return R.buildSlicePattern(slots._pattern as never);
-		case 544 /* Ordering */:
+		case 539 /* NamedArgument */:
+			return R.buildNamedArgument({ parameter: slots._parameter, value: slots._value } as never);
+		case 540 /* ReferenceArgument */:
+			return R.buildReferenceArgument({ mode: slots._mode, value: slots._value } as never);
+		case 541 /* NamedAttributeArgument */:
+			return R.buildNamedAttributeArgument({ parameter: slots._parameter, value: slots._value } as never);
+		case 542 /* PositionalAttributeArgument */:
+			return R.buildPositionalAttributeArgument({ parameter: slots._parameter, value: slots._value } as never);
+		case 544 /* Modifiers */:
+			return R.buildModifiers(...((slots._elements ?? []) as unknown as Parameters<typeof R.buildModifiers>));
+		case 545 /* QueryContinuation */:
+			return R.buildQueryContinuation({ target: slots._target, clauses: slots._clauses, body: slots._body } as never);
+		case 546 /* ForeachVariableDeclaration */:
+			return R.buildForeachVariableDeclaration({ type: slots._type, name: slots._name } as never);
+		case 547 /* UsingDirectiveAlias */:
+			return R.buildUsingDirectiveAlias({ name: slots._name, path: slots._path } as never);
+		case 548 /* UsingDirectiveNamespace */:
+			return R.buildUsingDirectiveNamespace(slots._path as never);
+		case 550 /* Ordering */:
 			return R.buildOrdering({ expression: slots._expression, direction: slots._direction } as never);
-		case 545 /* SwitchStatementParenthesized */:
+		case 551 /* SwitchStatementParenthesized */:
 			return R.buildSwitchStatementParenthesized({ value: slots._value, body: slots._body } as never);
-		case 546 /* SwitchStatementTuple */:
+		case 552 /* SwitchStatementTuple */:
 			return R.buildSwitchStatementTuple({ value: slots._value, body: slots._body } as never);
-		case 551 /* TypeParameterConstraintDefault */:
+		case 553 /* TypeParameterConstraintClass */:
+			return R.buildTypeParameterConstraintClass({ nullable: slots._nullable } as never);
+		case 557 /* TypeParameterConstraintDefault */:
 			return R.buildTypeParameterConstraintDefault(slots._content as never);
-		case 552 /* EnumDeclarationWithBody */:
+		case 210 /* IntegerLiteralDecimal */:
+			return R.buildIntegerLiteralDecimal({ content: slots._content, suffix: slots._suffix } as never);
+		case 211 /* IntegerLiteralHex */:
+			return R.buildIntegerLiteralHex({
+				radixPrefix: slots._radix_prefix,
+				content: slots._content,
+				suffix: slots._suffix
+			} as never);
+		case 212 /* IntegerLiteralBinary */:
+			return R.buildIntegerLiteralBinary({
+				radixPrefix: slots._radix_prefix,
+				content: slots._content,
+				suffix: slots._suffix
+			} as never);
+		case 213 /* RealLiteralPoint */:
+			return R.buildRealLiteralPoint({
+				integer: slots._integer,
+				fraction: slots._fraction,
+				marker: slots._marker,
+				exponentSign: slots._exponent_sign,
+				exponent: slots._exponent,
+				suffix: slots._suffix
+			} as never);
+		case 214 /* RealLiteralLeadingPoint */:
+			return R.buildRealLiteralLeadingPoint({
+				fraction: slots._fraction,
+				marker: slots._marker,
+				exponentSign: slots._exponent_sign,
+				exponent: slots._exponent,
+				suffix: slots._suffix
+			} as never);
+		case 215 /* RealLiteralScientific */:
+			return R.buildRealLiteralScientific({
+				integer: slots._integer,
+				marker: slots._marker,
+				exponentSign: slots._exponent_sign,
+				exponent: slots._exponent,
+				suffix: slots._suffix
+			} as never);
+		case 216 /* RealLiteralSuffixed */:
+			return R.buildRealLiteralSuffixed({ content: slots._content, suffix: slots._suffix } as never);
+		case 558 /* InterpolatedStringExpressionRegular */:
+			return R.buildInterpolatedStringExpressionRegular(
+				...((slots._elements ?? []) as unknown as Parameters<typeof R.buildInterpolatedStringExpressionRegular>)
+			);
+		case 559 /* InterpolatedStringExpressionVerbatim */:
+			return R.buildInterpolatedStringExpressionVerbatim({
+				interpolationVerbatimStart: slots._interpolation_verbatim_start,
+				elements: slots._elements
+			} as never);
+		case 560 /* InterpolatedStringExpressionRaw */:
+			return R.buildInterpolatedStringExpressionRaw({
+				interpolationRawStart: slots._interpolation_raw_start,
+				interpolationStartQuote: slots._interpolation_start_quote,
+				elements: slots._elements,
+				interpolationEndQuote: slots._interpolation_end_quote
+			} as never);
+		case 561 /* PostfixUnaryExpressionUpdate */:
+			return R.buildPostfixUnaryExpressionUpdate({ argument: slots._argument, operator: slots._operator } as never);
+		case 562 /* PostfixUnaryExpressionNonNull */:
+			return R.buildPostfixUnaryExpressionNonNull(slots._expression as never);
+		case 563 /* PrefixUnaryExpressionOperator */:
+			return R.buildPrefixUnaryExpressionOperator({ operator: slots._operator, argument: slots._argument } as never);
+		case 564 /* PrefixUnaryExpressionUpdate */:
+			return R.buildPrefixUnaryExpressionUpdate({ operator: slots._operator, argument: slots._argument } as never);
+		case 565 /* PrefixUnaryExpressionReference */:
+			return R.buildPrefixUnaryExpressionReference(slots._argument as never);
+		case 566 /* AttributeListPlain */:
+			return R.buildAttributeListPlain(
+				{ trailingComma: slots._trailing_comma, ...options } as never,
+				(slots._attributes ?? []) as never
+			);
+		case 568 /* YieldStatementReturn */:
+			return R.buildYieldStatementReturn(slots._expression as never);
+		case 223 /* CharacterLiteralPlain */:
+			return R.buildCharacterLiteralPlain(slots._content as never);
+		case 224 /* CharacterLiteralEscapedSimple */:
+			return R.buildCharacterLiteralEscapedSimple(slots._content as never);
+		case 225 /* CharacterLiteralEscapedHex */:
+			return R.buildCharacterLiteralEscapedHex(slots._content as never);
+		case 226 /* CharacterLiteralEscapedUnicodeFixed */:
+			return R.buildCharacterLiteralEscapedUnicodeFixed(slots._content as never);
+		case 227 /* CharacterLiteralEscapedUnicodeWide */:
+			return R.buildCharacterLiteralEscapedUnicodeWide(slots._content as never);
+		case 228 /* EscapeSequenceSimple */:
+			return R.buildEscapeSequenceSimple(slots._content as never);
+		case 229 /* EscapeSequenceHex */:
+			return R.buildEscapeSequenceHex(slots._content as never);
+		case 230 /* EscapeSequenceUnicodeFixed */:
+			return R.buildEscapeSequenceUnicodeFixed(slots._content as never);
+		case 231 /* EscapeSequenceUnicodeWide */:
+			return R.buildEscapeSequenceUnicodeWide(slots._content as never);
+		case 232 /* VerbatimStringLiteralText */:
+			return R.buildVerbatimStringLiteralText(slots._content as never);
+		case 233 /* VerbatimStringLiteralBytes */:
+			return R.buildVerbatimStringLiteralBytes(
+				slots._content as never,
+				{ encoding: slots._encoding, ...options } as never
+			);
+		case 571 /* EnumDeclarationWithBody */:
 			return R.buildEnumDeclarationWithBody(
 				{
-					attributeLists: slots._attribute_lists,
-					modifiers: slots._modifier,
+					attributes: slots._attributes,
+					modifiers: slots._modifiers,
 					name: slots._name,
 					baseList: slots._base_list,
 					body: slots._body
 				} as never,
 				{ terminator: slots._terminator, ...options } as never
 			);
-		case 553 /* EnumDeclarationWithoutBody */:
+		case 572 /* EnumDeclarationWithoutBody */:
 			return R.buildEnumDeclarationWithoutBody({
-				attributeLists: slots._attribute_lists,
-				modifiers: slots._modifier,
+				attributes: slots._attributes,
+				modifiers: slots._modifiers,
 				name: slots._name,
 				baseList: slots._base_list
 			} as never);
-		case 554 /* DeclarationListBodyWithBody */:
+		case 573 /* DeclarationListBodyWithBody */:
 			return R.buildDeclarationListBodyWithBody(
 				slots._body as never,
 				{ terminator: slots._terminator, ...options } as never
 			);
-		case 556 /* TypeArgumentListUnbound */:
-			return R.buildTypeArgumentListUnbound({ commas: slots._comma } as never);
-		case 557 /* TypeArgumentListBound */:
-			return R.buildTypeArgumentListBound(
-				...((slots._type ?? []) as unknown as Parameters<typeof R.buildTypeArgumentListBound>)
-			);
-		case 558 /* RecordBaseNames */:
-			return R.buildRecordBaseNames(...((slots._name ?? []) as unknown as Parameters<typeof R.buildRecordBaseNames>));
-		case 559 /* RecordBasePrimaryConstructor */:
-			return R.buildRecordBasePrimaryConstructor({
-				primaryConstructorBaseType: slots._primary_constructor_base_type,
-				names: slots._name
+		case 575 /* RecordDeclarationClass */:
+			return R.buildRecordDeclarationClass({
+				attributes: slots._attributes,
+				modifiers: slots._modifiers,
+				class: slots._class,
+				name: slots._name,
+				typeParameters: slots._type_parameters,
+				parameters: slots._parameters,
+				baseList: slots._base_list,
+				bounds: slots._bounds,
+				members: slots._members
 			} as never);
-		case 560 /* UsingDirectiveAlias */:
-			return R.buildUsingDirectiveAlias({ name: slots._name, type: slots._type } as never);
-		case 561 /* SwitchSectionCase */:
-			return R.buildSwitchSectionCase({ pattern: slots._pattern, whenClause: slots._when_clause } as never);
-		case 616 /* ElementBindingExpression */:
+		case 576 /* RecordDeclarationStruct */:
+			return R.buildRecordDeclarationStruct({
+				attributes: slots._attributes,
+				modifiers: slots._modifiers,
+				name: slots._name,
+				typeParameters: slots._type_parameters,
+				parameters: slots._parameters,
+				baseList: slots._base_list,
+				bounds: slots._bounds,
+				members: slots._members
+			} as never);
+		case 577 /* ConditionalAccessExpressionMember */:
+			return R.buildConditionalAccessExpressionMember({
+				object: slots._object,
+				memberBindingExpression: slots._member_binding_expression
+			} as never);
+		case 578 /* ConditionalAccessExpressionSubscript */:
+			return R.buildConditionalAccessExpressionSubscript({
+				object: slots._object,
+				elementBindingExpression: slots._element_binding_expression
+			} as never);
+		case 579 /* SwitchSectionCase */:
+			return R.buildSwitchSectionCase({
+				pattern: slots._pattern,
+				whenClause: slots._when_clause,
+				statements: slots._statements
+			} as never);
+		case 580 /* SwitchSectionDefault */:
+			return R.buildSwitchSectionDefault(
+				...((slots._statements ?? []) as unknown as Parameters<typeof R.buildSwitchSectionDefault>)
+			);
+		case 581 /* GotoStatementLabel */:
+			return R.buildGotoStatementLabel(slots._label as never);
+		case 582 /* GotoStatementCase */:
+			return R.buildGotoStatementCase(slots._expression as never);
+		case 238 /* InterpolationVerbatimStart */:
+			return R.buildInterpolationVerbatimStart({} as never, { mark: slots._mark, ...options } as never);
+		case 239 /* InterpolationRawStart */:
+			return R.buildInterpolationRawStart(slots._dollars as never);
+		case 240 /* InterpolationStartQuote */:
+			return R.buildInterpolationStartQuote({} as never, { quotes: slots._quotes, ...options } as never);
+		case 241 /* InterpolationEndQuote */:
+			return R.buildInterpolationEndQuote({} as never, { quotes: slots._quotes, ...options } as never);
+		case 242 /* InterpolationOpenBrace */:
+			return R.buildInterpolationOpenBrace({} as never, { braces: slots._braces, ...options } as never);
+		case 243 /* InterpolationCloseBrace */:
+			return R.buildInterpolationCloseBrace(
+				{} as never,
+				{ whitespace: slots._whitespace, braces: slots._braces, ...options } as never
+			);
+		case 245 /* RawStringStart */:
+			return R.buildRawStringStart({} as never, { quotes: slots._quotes, ...options } as never);
+		case 246 /* RawStringEnd */:
+			return R.buildRawStringEnd({} as never, { quotes: slots._quotes, ...options } as never);
+		case 261 /* ListAttribute */:
+			return R.buildListAttribute({
+				target: slots._target,
+				attributes: slots._attributes,
+				trailingComma: slots._trailing_comma
+			} as never);
+		case 633 /* ElementBindingExpression */:
 			return R.buildElementBindingExpression(slots._arguments as never);
+		case 634 /* InterpolationQuote */:
+			return R.buildInterpolationQuote(slots._content as never);
 	}
 	return undefined;
 }
 
 export function hasDraft(kind: number): boolean {
 	switch (kind) {
-		case 253 /* CompilationUnit */:
-		case 255 /* GlobalStatement */:
-		case 256 /* ExternAliasDirective */:
-		case 257 /* UsingDirective */:
-		case 258 /* GlobalAttribute */:
-		case 259 /* Attribute */:
-		case 260 /* AttributeArgumentList */:
-		case 261 /* AttributeArgument */:
-		case 262 /* AttributeList */:
-		case 265 /* NamespaceDeclaration */:
-		case 266 /* FileScopedNamespaceDeclaration */:
-		case 268 /* ClassDeclaration */:
-		case 270 /* StructDeclaration */:
-		case 274 /* EnumMemberDeclarationList */:
-		case 275 /* EnumMemberDeclaration */:
-		case 276 /* InterfaceDeclaration */:
-		case 278 /* DelegateDeclaration */:
-		case 280 /* RecordDeclaration */:
-		case 284 /* PrimaryConstructorBaseType */:
+		case 256 /* CompilationUnit */:
+		case 258 /* GlobalStatement */:
+		case 259 /* ExternAliasDirective */:
+		case 260 /* UsingDirective */:
+		case 262 /* Attribute */:
+		case 263 /* AttributeArgumentList */:
+		case 267 /* NamespaceDeclaration */:
+		case 268 /* FileScopedNamespaceDeclaration */:
+		case 270 /* ClassDeclaration */:
+		case 272 /* StructDeclaration */:
+		case 276 /* EnumMemberDeclarationList */:
+		case 277 /* EnumMemberDeclaration */:
+		case 278 /* InterfaceDeclaration */:
+		case 280 /* DelegateDeclaration */:
+		case 285 /* PrimaryConstructorBaseType */:
 		case 286 /* TypeParameterList */:
 		case 287 /* TypeParameter */:
 		case 288 /* BaseList */:
@@ -4135,7 +4320,6 @@ export function hasDraft(kind: number): boolean {
 		case 312 /* ConstructorInitializer */:
 		case 313 /* ArgumentList */:
 		case 314 /* TuplePattern */:
-		case 315 /* Argument */:
 		case 316 /* Block */:
 		case 317 /* ArrowExpressionClause */:
 		case 319 /* VariableDeclaration */:
@@ -4146,6 +4330,7 @@ export function hasDraft(kind: number): boolean {
 		case 325 /* AliasQualifiedName */:
 		case 327 /* QualifiedName */:
 		case 328 /* GenericName */:
+		case 329 /* TypeArgumentList */:
 		case 332 /* ArrayType */:
 		case 334 /* ArrayRankSpecifier */:
 		case 335 /* NullableType */:
@@ -4164,9 +4349,7 @@ export function hasDraft(kind: number): boolean {
 		case 356 /* ForStatement */:
 		case 358 /* ReturnStatement */:
 		case 359 /* LockStatement */:
-		case 360 /* YieldStatement */:
 		case 362 /* SwitchBody */:
-		case 363 /* SwitchSection */:
 		case 364 /* ThrowStatement */:
 		case 365 /* TryStatement */:
 		case 366 /* CatchClause */:
@@ -4176,7 +4359,6 @@ export function hasDraft(kind: number): boolean {
 		case 370 /* UnsafeStatement */:
 		case 371 /* UsingStatement */:
 		case 372 /* ForeachStatement */:
-		case 374 /* GotoStatement */:
 		case 375 /* LabeledStatement */:
 		case 376 /* IfStatement */:
 		case 377 /* WhileStatement */:
@@ -4201,140 +4383,176 @@ export function hasDraft(kind: number): boolean {
 		case 398 /* ParenthesizedVariableDesignation */:
 		case 403 /* AssignmentExpression */:
 		case 404 /* BinaryExpression */:
-		case 405 /* PostfixUnaryExpression */:
-		case 406 /* PrefixUnaryExpression */:
 		case 407 /* PointerIndirectionExpression */:
 		case 408 /* QueryExpression */:
 		case 409 /* FromClause */:
-		case 412 /* JoinClause */:
-		case 415 /* JoinIntoClause */:
-		case 416 /* LetClause */:
-		case 417 /* OrderByClause */:
-		case 418 /* WhereClause */:
-		case 420 /* GroupClause */:
-		case 421 /* SelectClause */:
-		case 422 /* ConditionalExpression */:
-		case 423 /* ConditionalAccessExpression */:
-		case 424 /* AsExpression */:
-		case 425 /* IsExpression */:
-		case 426 /* IsPatternExpression */:
-		case 427 /* CastExpression */:
-		case 428 /* CheckedExpression */:
-		case 429 /* InvocationExpression */:
-		case 430 /* SwitchExpression */:
-		case 432 /* SwitchExpressionArm */:
-		case 433 /* WhenClause */:
-		case 434 /* AwaitExpression */:
-		case 435 /* ThrowExpression */:
-		case 436 /* ElementAccessExpression */:
-		case 437 /* InterpolatedStringExpression */:
-		case 441 /* Interpolation */:
-		case 442 /* InterpolationAlignmentClause */:
-		case 444 /* MemberAccessExpression */:
-		case 445 /* MemberBindingExpression */:
-		case 446 /* ObjectCreationExpression */:
-		case 447 /* ParenthesizedExpression */:
-		case 448 /* ParenthesizedLvalueExpression */:
-		case 449 /* LambdaExpression */:
-		case 452 /* ArrayCreationExpression */:
-		case 453 /* AnonymousMethodExpression */:
-		case 454 /* AnonymousObjectCreationExpression */:
-		case 456 /* ImplicitArrayCreationExpression */:
-		case 457 /* ImplicitObjectCreationExpression */:
-		case 458 /* ImplicitStackallocExpression */:
-		case 459 /* CollectionExpression */:
-		case 460 /* CollectionElement */:
-		case 461 /* ExpressionElement */:
-		case 462 /* SpreadElement */:
-		case 463 /* InitializerExpression */:
-		case 464 /* DeclarationExpression */:
-		case 465 /* DefaultExpression */:
-		case 466 /* WithExpression */:
-		case 468 /* WithInitializer */:
-		case 469 /* SizeofExpression */:
-		case 470 /* TypeofExpression */:
-		case 471 /* MakerefExpression */:
-		case 472 /* RefExpression */:
-		case 473 /* ReftypeExpression */:
-		case 474 /* RefvalueExpression */:
-		case 475 /* StackallocExpression */:
-		case 476 /* RangeExpression */:
-		case 477 /* TupleExpression */:
-		case 479 /* CharacterLiteral */:
-		case 482 /* StringLiteral */:
-		case 170 /* VerbatimStringLiteral */:
-		case 484 /* RawStringLiteral */:
-		case 486 /* PreprocIf */:
-		case 487 /* PreprocElse */:
-		case 488 /* PreprocElif */:
-		case 489 /* PreprocIfInTopLevel */:
-		case 490 /* PreprocElseInTopLevel */:
-		case 491 /* PreprocElifInTopLevel */:
-		case 492 /* PreprocIfInExpression */:
-		case 493 /* PreprocElseInExpression */:
-		case 494 /* PreprocElifInExpression */:
-		case 495 /* PreprocIfInEnumMemberDeclaration */:
-		case 496 /* PreprocElseInEnumMemberDeclaration */:
-		case 497 /* PreprocElifInEnumMemberDeclaration */:
-		case 498 /* PreprocIfInAttributeList */:
-		case 499 /* PreprocElseInAttributeList */:
-		case 500 /* PreprocElifInAttributeList */:
-		case 502 /* PreprocParenthesizedExpression */:
-		case 503 /* UnaryExpression */:
-		case 504 /* PreprocBinaryExpression */:
-		case 505 /* PreprocRegion */:
-		case 506 /* PreprocEndregion */:
-		case 507 /* PreprocLine */:
-		case 508 /* PreprocPragma */:
-		case 509 /* PreprocNullable */:
-		case 510 /* PreprocError */:
-		case 511 /* PreprocWarning */:
-		case 512 /* PreprocDefine */:
-		case 513 /* PreprocUndef */:
-		case 195 /* ShebangDirective */:
-		case 200 /* RealLiteralArm1 */:
-		case 201 /* RealLiteralArm2 */:
-		case 202 /* RealLiteralArm3 */:
-		case 203 /* RealLiteralArm4 */:
-		case 208 /* CommentArm1 */:
-		case 209 /* CommentArm2 */:
-		case 514 /* Attributes */:
-		case 515 /* EnumMemberDeclarationListElements */:
-		case 517 /* Arguments */:
-		case 518 /* ForStatementConditionsInitializer */:
-		case 519 /* ListPatternElements */:
-		case 520 /* Subpatterns */:
-		case 521 /* SwitchExpressionArms */:
-		case 522 /* AnonymousObjectMemberDeclarators */:
-		case 523 /* CollectionElements */:
-		case 524 /* Expressions */:
-		case 525 /* WithInitializers */:
-		case 526 /* PreprocLineArm1 */:
-		case 527 /* PreprocLineArm2 */:
-		case 528 /* PreprocPragmaArm1 */:
-		case 529 /* PreprocPragmaArm2 */:
-		case 530 /* AttributeArgumentArm */:
-		case 531 /* PropertyDeclarationArm */:
-		case 532 /* CallingConventionArm */:
-		case 533 /* ForeachStatementInitializerArm */:
-		case 534 /* SubpatternArm */:
-		case 535 /* QueryBodyGroup */:
-		case 536 /* AnonymousObjectMemberDeclaratorArm */:
-		case 540 /* SlicePattern */:
-		case 544 /* Ordering */:
-		case 545 /* SwitchStatementParenthesized */:
-		case 546 /* SwitchStatementTuple */:
-		case 551 /* TypeParameterConstraintDefault */:
-		case 552 /* EnumDeclarationWithBody */:
-		case 553 /* EnumDeclarationWithoutBody */:
-		case 554 /* DeclarationListBodyWithBody */:
-		case 556 /* TypeArgumentListUnbound */:
-		case 557 /* TypeArgumentListBound */:
-		case 558 /* RecordBaseNames */:
-		case 559 /* RecordBasePrimaryConstructor */:
-		case 560 /* UsingDirectiveAlias */:
-		case 561 /* SwitchSectionCase */:
-		case 616 /* ElementBindingExpression */:
+		case 411 /* JoinClause */:
+		case 414 /* JoinIntoClause */:
+		case 415 /* LetClause */:
+		case 416 /* OrderByClause */:
+		case 417 /* WhereClause */:
+		case 419 /* GroupClause */:
+		case 420 /* SelectClause */:
+		case 421 /* ConditionalExpression */:
+		case 423 /* AsExpression */:
+		case 424 /* IsExpression */:
+		case 425 /* CastExpression */:
+		case 426 /* CheckedExpression */:
+		case 427 /* InvocationExpression */:
+		case 428 /* SwitchExpression */:
+		case 430 /* SwitchExpressionArm */:
+		case 431 /* WhenClause */:
+		case 432 /* AwaitExpression */:
+		case 433 /* ThrowExpression */:
+		case 434 /* ElementAccessExpression */:
+		case 439 /* Interpolation */:
+		case 440 /* InterpolationAlignmentClause */:
+		case 441 /* InterpolationFormatClause */:
+		case 442 /* MemberAccessExpression */:
+		case 443 /* MemberBindingExpression */:
+		case 444 /* ObjectCreationExpression */:
+		case 445 /* ParenthesizedExpression */:
+		case 446 /* ParenthesizedLvalueExpression */:
+		case 447 /* LambdaExpression */:
+		case 450 /* ArrayCreationExpression */:
+		case 451 /* AnonymousMethodExpression */:
+		case 452 /* AnonymousObjectCreationExpression */:
+		case 454 /* ImplicitArrayCreationExpression */:
+		case 455 /* ImplicitObjectCreationExpression */:
+		case 456 /* ImplicitStackallocExpression */:
+		case 457 /* CollectionExpression */:
+		case 458 /* CollectionElement */:
+		case 459 /* ExpressionElement */:
+		case 460 /* SpreadElement */:
+		case 461 /* InitializerExpression */:
+		case 462 /* DeclarationExpression */:
+		case 463 /* DefaultExpression */:
+		case 464 /* WithExpression */:
+		case 466 /* WithInitializer */:
+		case 467 /* SizeofExpression */:
+		case 468 /* TypeofExpression */:
+		case 469 /* MakerefExpression */:
+		case 470 /* RefExpression */:
+		case 471 /* ReftypeExpression */:
+		case 472 /* RefvalueExpression */:
+		case 473 /* StackallocExpression */:
+		case 474 /* RangeExpression */:
+		case 475 /* TupleExpression */:
+		case 480 /* StringLiteral */:
+		case 138 /* StringLiteralEncoding */:
+		case 483 /* RawStringLiteral */:
+		case 139 /* RawStringLiteralText */:
+		case 485 /* PreprocIf */:
+		case 486 /* PreprocElse */:
+		case 487 /* PreprocElif */:
+		case 488 /* PreprocIfInTopLevel */:
+		case 489 /* PreprocElseInTopLevel */:
+		case 490 /* PreprocElifInTopLevel */:
+		case 491 /* PreprocIfInExpression */:
+		case 492 /* PreprocElseInExpression */:
+		case 493 /* PreprocElifInExpression */:
+		case 494 /* PreprocIfInEnumMemberDeclaration */:
+		case 495 /* PreprocElseInEnumMemberDeclaration */:
+		case 496 /* PreprocElifInEnumMemberDeclaration */:
+		case 497 /* PreprocIfInAttributeList */:
+		case 498 /* PreprocElseInAttributeList */:
+		case 499 /* PreprocElifInAttributeList */:
+		case 501 /* PreprocParenthesizedExpression */:
+		case 502 /* UnaryExpression */:
+		case 503 /* PreprocBinaryExpression */:
+		case 504 /* PreprocRegion */:
+		case 505 /* PreprocEndregion */:
+		case 506 /* PreprocLine */:
+		case 507 /* PreprocPragma */:
+		case 508 /* PreprocNullable */:
+		case 509 /* PreprocError */:
+		case 510 /* PreprocWarning */:
+		case 511 /* PreprocDefine */:
+		case 512 /* PreprocUndef */:
+		case 164 /* ShebangDirective */:
+		case 167 /* CommentArm1 */:
+		case 168 /* CommentArm2 */:
+		case 513 /* EnumMemberDeclarationListElements */:
+		case 515 /* Arguments */:
+		case 516 /* ListPatternElements */:
+		case 517 /* Subpatterns */:
+		case 518 /* SwitchExpressionArms */:
+		case 519 /* AnonymousObjectMemberDeclarators */:
+		case 520 /* CollectionElements */:
+		case 521 /* Expressions */:
+		case 522 /* WithInitializers */:
+		case 523 /* PreprocLineArm1 */:
+		case 524 /* PreprocLineArm2 */:
+		case 525 /* PreprocPragmaArm1 */:
+		case 526 /* PreprocPragmaArm2 */:
+		case 527 /* PropertyDeclarationArm */:
+		case 528 /* CallingConventionArm */:
+		case 529 /* AnonymousObjectMemberDeclaratorArm */:
+		case 536 /* SlicePattern */:
+		case 539 /* NamedArgument */:
+		case 540 /* ReferenceArgument */:
+		case 541 /* NamedAttributeArgument */:
+		case 542 /* PositionalAttributeArgument */:
+		case 544 /* Modifiers */:
+		case 545 /* QueryContinuation */:
+		case 546 /* ForeachVariableDeclaration */:
+		case 547 /* UsingDirectiveAlias */:
+		case 548 /* UsingDirectiveNamespace */:
+		case 550 /* Ordering */:
+		case 551 /* SwitchStatementParenthesized */:
+		case 552 /* SwitchStatementTuple */:
+		case 553 /* TypeParameterConstraintClass */:
+		case 557 /* TypeParameterConstraintDefault */:
+		case 210 /* IntegerLiteralDecimal */:
+		case 211 /* IntegerLiteralHex */:
+		case 212 /* IntegerLiteralBinary */:
+		case 213 /* RealLiteralPoint */:
+		case 214 /* RealLiteralLeadingPoint */:
+		case 215 /* RealLiteralScientific */:
+		case 216 /* RealLiteralSuffixed */:
+		case 558 /* InterpolatedStringExpressionRegular */:
+		case 559 /* InterpolatedStringExpressionVerbatim */:
+		case 560 /* InterpolatedStringExpressionRaw */:
+		case 561 /* PostfixUnaryExpressionUpdate */:
+		case 562 /* PostfixUnaryExpressionNonNull */:
+		case 563 /* PrefixUnaryExpressionOperator */:
+		case 564 /* PrefixUnaryExpressionUpdate */:
+		case 565 /* PrefixUnaryExpressionReference */:
+		case 566 /* AttributeListPlain */:
+		case 568 /* YieldStatementReturn */:
+		case 223 /* CharacterLiteralPlain */:
+		case 224 /* CharacterLiteralEscapedSimple */:
+		case 225 /* CharacterLiteralEscapedHex */:
+		case 226 /* CharacterLiteralEscapedUnicodeFixed */:
+		case 227 /* CharacterLiteralEscapedUnicodeWide */:
+		case 228 /* EscapeSequenceSimple */:
+		case 229 /* EscapeSequenceHex */:
+		case 230 /* EscapeSequenceUnicodeFixed */:
+		case 231 /* EscapeSequenceUnicodeWide */:
+		case 232 /* VerbatimStringLiteralText */:
+		case 233 /* VerbatimStringLiteralBytes */:
+		case 571 /* EnumDeclarationWithBody */:
+		case 572 /* EnumDeclarationWithoutBody */:
+		case 573 /* DeclarationListBodyWithBody */:
+		case 575 /* RecordDeclarationClass */:
+		case 576 /* RecordDeclarationStruct */:
+		case 577 /* ConditionalAccessExpressionMember */:
+		case 578 /* ConditionalAccessExpressionSubscript */:
+		case 579 /* SwitchSectionCase */:
+		case 580 /* SwitchSectionDefault */:
+		case 581 /* GotoStatementLabel */:
+		case 582 /* GotoStatementCase */:
+		case 238 /* InterpolationVerbatimStart */:
+		case 239 /* InterpolationRawStart */:
+		case 240 /* InterpolationStartQuote */:
+		case 241 /* InterpolationEndQuote */:
+		case 242 /* InterpolationOpenBrace */:
+		case 243 /* InterpolationCloseBrace */:
+		case 245 /* RawStringStart */:
+		case 246 /* RawStringEnd */:
+		case 261 /* ListAttribute */:
+		case 633 /* ElementBindingExpression */:
+		case 634 /* InterpolationQuote */:
 			return true;
 	}
 	return false;
@@ -4342,431 +4560,501 @@ export function hasDraft(kind: number): boolean {
 
 export function isRepeated(kind: number, slot: string): boolean {
 	switch (kind) {
-		case 253 /* CompilationUnit */:
-			return slot === 'topLevelItems';
-		case 260 /* AttributeArgumentList */:
+		case 256 /* CompilationUnit */:
+		case 316 /* Block */:
+		case 579 /* SwitchSectionCase */:
+		case 580 /* SwitchSectionDefault */:
+			return slot === 'statements';
+		case 263 /* AttributeArgumentList */:
 			return slot === 'attributeArguments';
-		case 268 /* ClassDeclaration */:
-		case 270 /* StructDeclaration */:
-		case 280 /* RecordDeclaration */:
-			return (
-				slot === 'attributeLists' ||
-				slot === 'modifiers' ||
-				slot === 'elements' ||
-				slot === 'typeParameterConstraintsClauses'
-			);
-		case 275 /* EnumMemberDeclaration */:
-		case 287 /* TypeParameter */:
-		case 299 /* DestructorDeclaration */:
-		case 310 /* Parameter */:
-		case 311 /* ParameterArray */:
-		case 449 /* LambdaExpression */:
-			return slot === 'attributeLists';
-		case 276 /* InterfaceDeclaration */:
-		case 278 /* DelegateDeclaration */:
+		case 270 /* ClassDeclaration */:
+		case 272 /* StructDeclaration */:
+		case 278 /* InterfaceDeclaration */:
+		case 280 /* DelegateDeclaration */:
 		case 300 /* MethodDeclaration */:
 		case 379 /* LocalFunctionStatement */:
-			return slot === 'attributeLists' || slot === 'modifiers' || slot === 'typeParameterConstraintsClauses';
-		case 286 /* TypeParameterList */:
-			return slot === 'typeParameters';
-		case 288 /* BaseList */:
-		case 557 /* TypeArgumentListBound */:
-			return slot === 'types';
-		case 289 /* TypeParameterConstraintsClause */:
-			return slot === 'typeParameterConstraints';
+		case 575 /* RecordDeclarationClass */:
+		case 576 /* RecordDeclarationStruct */:
+			return slot === 'attributes' || slot === 'bounds';
+		case 277 /* EnumMemberDeclaration */:
+		case 287 /* TypeParameter */:
 		case 292 /* OperatorDeclaration */:
+		case 293 /* ConversionOperatorDeclaration */:
 		case 296 /* FieldDeclaration */:
 		case 297 /* ConstructorDeclaration */:
+		case 299 /* DestructorDeclaration */:
 		case 301 /* EventDeclaration */:
 		case 302 /* EventFieldDeclaration */:
 		case 304 /* AccessorDeclaration */:
 		case 305 /* IndexerDeclaration */:
 		case 307 /* PropertyDeclaration */:
-		case 552 /* EnumDeclarationWithBody */:
-		case 553 /* EnumDeclarationWithoutBody */:
-			return slot === 'attributeLists' || slot === 'modifiers';
-		case 293 /* ConversionOperatorDeclaration */:
-			return slot === 'attributeLists' || slot === 'modifiers' || slot === 'elements';
+		case 310 /* Parameter */:
+		case 447 /* LambdaExpression */:
+		case 566 /* AttributeListPlain */:
+		case 571 /* EnumDeclarationWithBody */:
+		case 572 /* EnumDeclarationWithoutBody */:
+		case 261 /* ListAttribute */:
+			return slot === 'attributes';
+		case 286 /* TypeParameterList */:
+			return slot === 'typeParameters';
+		case 288 /* BaseList */:
+		case 329 /* TypeArgumentList */:
+			return slot === 'types';
+		case 289 /* TypeParameterConstraintsClause */:
+			return slot === 'bounds';
 		case 294 /* DeclarationList */:
-		case 486 /* PreprocIf */:
-		case 487 /* PreprocElse */:
-		case 488 /* PreprocElif */:
+		case 485 /* PreprocIf */:
+		case 486 /* PreprocElse */:
+		case 487 /* PreprocElif */:
 			return slot === 'declarations';
 		case 303 /* AccessorList */:
 			return slot === 'accessorDeclarations';
 		case 306 /* BracketedParameterList */:
 		case 309 /* ParameterList */:
 		case 314 /* TuplePattern */:
-		case 366 /* CatchClause */:
-		case 482 /* StringLiteral */:
-		case 489 /* PreprocIfInTopLevel */:
-		case 490 /* PreprocElseInTopLevel */:
-		case 491 /* PreprocElifInTopLevel */:
-		case 528 /* PreprocPragmaArm1 */:
-		case 532 /* CallingConventionArm */:
-			return slot === 'elements';
-		case 313 /* ArgumentList */:
-		case 477 /* TupleExpression */:
-			return slot === 'arguments';
-		case 316 /* Block */:
-		case 363 /* SwitchSection */:
-			return slot === 'statements';
-		case 319 /* VariableDeclaration */:
-			return slot === 'variableDeclarators';
-		case 320 /* UsingVariableDeclaration */:
-			return slot === 'usingVariableDeclarators';
-		case 334 /* ArrayRankSpecifier */:
-			return slot === 'expressions';
-		case 338 /* FunctionPointerType */:
-			return slot === 'functionPointerParameters';
 		case 346 /* TupleType */:
-			return slot === 'tupleElements';
+		case 398 /* ParenthesizedVariableDesignation */:
+		case 475 /* TupleExpression */:
+		case 480 /* StringLiteral */:
+		case 488 /* PreprocIfInTopLevel */:
+		case 489 /* PreprocElseInTopLevel */:
+		case 490 /* PreprocElifInTopLevel */:
+		case 525 /* PreprocPragmaArm1 */:
+		case 528 /* CallingConventionArm */:
+		case 544 /* Modifiers */:
+		case 558 /* InterpolatedStringExpressionRegular */:
+		case 559 /* InterpolatedStringExpressionVerbatim */:
+		case 560 /* InterpolatedStringExpressionRaw */:
+			return slot === 'elements';
+		case 311 /* ParameterArray */:
+			return slot === 'attributeLists';
+		case 313 /* ArgumentList */:
+			return slot === 'arguments';
+		case 319 /* VariableDeclaration */:
+		case 320 /* UsingVariableDeclaration */:
+			return slot === 'declarators';
+		case 332 /* ArrayType */:
+			return slot === 'dimensions';
+		case 334 /* ArrayRankSpecifier */:
+			return slot === 'lengths';
+		case 338 /* FunctionPointerType */:
+			return slot === 'parameters';
 		case 356 /* ForStatement */:
-			return slot === 'updates';
+			return slot === 'increments';
 		case 362 /* SwitchBody */:
-			return slot === 'switchSections';
+			return slot === 'cases';
 		case 365 /* TryStatement */:
-			return slot === 'catchClauses';
-		case 378 /* LocalDeclarationStatement */:
-			return slot === 'modifiers';
+			return slot === 'handlers';
 		case 389 /* PositionalPatternClause */:
 			return slot === 'subpatterns';
-		case 398 /* ParenthesizedVariableDesignation */:
-			return slot === 'variableDesignations';
+		case 394 /* AndPattern */:
+		case 395 /* OrPattern */:
+			return slot === 'patterns';
 		case 408 /* QueryExpression */:
-			return slot === 'queryClauses' || slot === 'queryBodyGroups';
-		case 417 /* OrderByClause */:
+			return slot === 'clauses' || slot === 'continuations';
+		case 416 /* OrderByClause */:
 			return slot === 'orderings';
-		case 437 /* InterpolatedStringExpression */:
-			return (
-				slot === 'interpolatedStringContents' ||
-				slot === 'interpolatedVerbatimStringContents' ||
-				slot === 'interpolatedRawStringContents'
-			);
-		case 514 /* Attributes */:
-		case 515 /* EnumMemberDeclarationListElements */:
-		case 517 /* Arguments */:
-		case 519 /* ListPatternElements */:
-		case 520 /* Subpatterns */:
-		case 521 /* SwitchExpressionArms */:
-		case 522 /* AnonymousObjectMemberDeclarators */:
-		case 523 /* CollectionElements */:
-		case 524 /* Expressions */:
-		case 525 /* WithInitializers */:
+		case 513 /* EnumMemberDeclarationListElements */:
+		case 515 /* Arguments */:
+		case 516 /* ListPatternElements */:
+		case 517 /* Subpatterns */:
+		case 518 /* SwitchExpressionArms */:
+		case 519 /* AnonymousObjectMemberDeclarators */:
+		case 520 /* CollectionElements */:
+		case 521 /* Expressions */:
+		case 522 /* WithInitializers */:
 			return slot === 'items';
-		case 518 /* ForStatementConditionsInitializer */:
-			return slot === 'contents';
-		case 535 /* QueryBodyGroup */:
-			return slot === 'queryClauses';
-		case 558 /* RecordBaseNames */:
-		case 559 /* RecordBasePrimaryConstructor */:
-			return slot === 'names';
+		case 545 /* QueryContinuation */:
+			return slot === 'clauses';
 	}
 	return false;
 }
 
 export function holdsUnits(kind: number, slot: string): boolean {
 	switch (kind) {
-		case 255 /* GlobalStatement */:
+		case 258 /* GlobalStatement */:
 		case 355 /* FixedStatement */:
-		case 375 /* LabeledStatement */:
 			return slot === 'statement';
-		case 261 /* AttributeArgument */:
-		case 317 /* ArrowExpressionClause */:
-		case 321 /* VariableDeclarator */:
-		case 322 /* UsingVariableDeclarator */:
-		case 358 /* ReturnStatement */:
-		case 360 /* YieldStatement */:
-		case 364 /* ThrowStatement */:
-		case 368 /* CatchFilterClause */:
-		case 374 /* GotoStatement */:
-		case 383 /* ConstantPattern */:
-		case 392 /* RelationalPattern */:
-		case 405 /* PostfixUnaryExpression */:
-		case 406 /* PrefixUnaryExpression */:
-		case 407 /* PointerIndirectionExpression */:
-		case 416 /* LetClause */:
-		case 418 /* WhereClause */:
-		case 421 /* SelectClause */:
-		case 428 /* CheckedExpression */:
-		case 430 /* SwitchExpression */:
-		case 433 /* WhenClause */:
-		case 434 /* AwaitExpression */:
-		case 435 /* ThrowExpression */:
-		case 436 /* ElementAccessExpression */:
-		case 441 /* Interpolation */:
-		case 442 /* InterpolationAlignmentClause */:
-		case 444 /* MemberAccessExpression */:
-		case 461 /* ExpressionElement */:
-		case 462 /* SpreadElement */:
-		case 466 /* WithExpression */:
-		case 468 /* WithInitializer */:
-		case 471 /* MakerefExpression */:
-		case 472 /* RefExpression */:
-		case 473 /* ReftypeExpression */:
-		case 493 /* PreprocElseInExpression */:
-		case 534 /* SubpatternArm */:
-		case 544 /* Ordering */:
-			return slot === 'expression';
-		case 268 /* ClassDeclaration */:
-		case 270 /* StructDeclaration */:
-		case 276 /* InterfaceDeclaration */:
-		case 280 /* RecordDeclaration */:
-			return slot === 'declarationListBody';
-		case 275 /* EnumMemberDeclaration */:
-		case 531 /* PropertyDeclarationArm */:
-		case 536 /* AnonymousObjectMemberDeclaratorArm */:
-		case 545 /* SwitchStatementParenthesized */:
+		case 263 /* AttributeArgumentList */:
+			return slot === 'attributeArguments';
+		case 270 /* ClassDeclaration */:
+		case 272 /* StructDeclaration */:
+		case 278 /* InterfaceDeclaration */:
+		case 575 /* RecordDeclarationClass */:
+		case 576 /* RecordDeclarationStruct */:
+			return slot === 'members';
+		case 277 /* EnumMemberDeclaration */:
+		case 415 /* LetClause */:
+		case 428 /* SwitchExpression */:
+		case 466 /* WithInitializer */:
+		case 527 /* PropertyDeclarationArm */:
+		case 529 /* AnonymousObjectMemberDeclaratorArm */:
+		case 539 /* NamedArgument */:
+		case 540 /* ReferenceArgument */:
+		case 541 /* NamedAttributeArgument */:
+		case 542 /* PositionalAttributeArgument */:
+		case 551 /* SwitchStatementParenthesized */:
 			return slot === 'value';
-		case 278 /* DelegateDeclaration */:
+		case 280 /* DelegateDeclaration */:
 		case 292 /* OperatorDeclaration */:
+		case 293 /* ConversionOperatorDeclaration */:
+		case 300 /* MethodDeclaration */:
+		case 338 /* FunctionPointerType */:
+		case 379 /* LocalFunctionStatement */:
+			return slot === 'returnType';
+		case 288 /* BaseList */:
+		case 329 /* TypeArgumentList */:
+			return slot === 'types';
+		case 289 /* TypeParameterConstraintsClause */:
+			return slot === 'bounds';
 		case 301 /* EventDeclaration */:
 		case 305 /* IndexerDeclaration */:
 		case 307 /* PropertyDeclaration */:
 		case 311 /* ParameterArray */:
 		case 319 /* VariableDeclaration */:
 		case 320 /* UsingVariableDeclaration */:
-		case 332 /* ArrayType */:
 		case 335 /* NullableType */:
 		case 336 /* PointerType */:
 		case 340 /* FunctionPointerParameter */:
 		case 342 /* RefType */:
 		case 347 /* TupleElement */:
 		case 367 /* CatchDeclaration */:
-		case 379 /* LocalFunctionStatement */:
 		case 386 /* TypePattern */:
-		case 446 /* ObjectCreationExpression */:
-		case 464 /* DeclarationExpression */:
-		case 465 /* DefaultExpression */:
-		case 469 /* SizeofExpression */:
-		case 470 /* TypeofExpression */:
-		case 533 /* ForeachStatementInitializerArm */:
-		case 560 /* UsingDirectiveAlias */:
+		case 462 /* DeclarationExpression */:
+		case 463 /* DefaultExpression */:
+		case 468 /* TypeofExpression */:
+		case 546 /* ForeachVariableDeclaration */:
 			return slot === 'type';
-		case 288 /* BaseList */:
-		case 557 /* TypeArgumentListBound */:
-			return slot === 'types';
-		case 289 /* TypeParameterConstraintsClause */:
-			return slot === 'typeParameterConstraints';
-		case 293 /* ConversionOperatorDeclaration */:
-			return slot === 'elements' || slot === 'type';
-		case 300 /* MethodDeclaration */:
-		case 338 /* FunctionPointerType */:
-			return slot === 'returns';
-		case 304 /* AccessorDeclaration */:
-			return slot === 'name';
 		case 310 /* Parameter */:
-		case 409 /* FromClause */:
+		case 425 /* CastExpression */:
 			return slot === 'type' || slot === 'expression';
+		case 313 /* ArgumentList */:
+			return slot === 'arguments';
 		case 314 /* TuplePattern */:
-		case 490 /* PreprocElseInTopLevel */:
-		case 532 /* CallingConventionArm */:
+		case 398 /* ParenthesizedVariableDesignation */:
+		case 475 /* TupleExpression */:
+		case 489 /* PreprocElseInTopLevel */:
+		case 528 /* CallingConventionArm */:
 			return slot === 'elements';
-		case 315 /* Argument */:
-		case 397 /* VariableDesignation */:
-		case 507 /* PreprocLine */:
-		case 551 /* TypeParameterConstraintDefault */:
-			return slot === 'content';
 		case 316 /* Block */:
+		case 580 /* SwitchSectionDefault */:
 			return slot === 'statements';
+		case 317 /* ArrowExpressionClause */:
+		case 321 /* VariableDeclarator */:
+		case 322 /* UsingVariableDeclarator */:
+		case 358 /* ReturnStatement */:
+		case 364 /* ThrowStatement */:
+		case 368 /* CatchFilterClause */:
+		case 383 /* ConstantPattern */:
+		case 407 /* PointerIndirectionExpression */:
+		case 420 /* SelectClause */:
+		case 426 /* CheckedExpression */:
+		case 431 /* WhenClause */:
+		case 432 /* AwaitExpression */:
+		case 433 /* ThrowExpression */:
+		case 439 /* Interpolation */:
+		case 440 /* InterpolationAlignmentClause */:
+		case 445 /* ParenthesizedExpression */:
+		case 459 /* ExpressionElement */:
+		case 460 /* SpreadElement */:
+		case 469 /* MakerefExpression */:
+		case 471 /* ReftypeExpression */:
+		case 492 /* PreprocElseInExpression */:
+		case 550 /* Ordering */:
+		case 562 /* PostfixUnaryExpressionNonNull */:
+		case 568 /* YieldStatementReturn */:
+		case 582 /* GotoStatementCase */:
+			return slot === 'expression';
+		case 332 /* ArrayType */:
+			return slot === 'element';
 		case 334 /* ArrayRankSpecifier */:
-			return slot === 'expressions';
+			return slot === 'lengths';
 		case 339 /* CallingConvention */:
-			return slot === 'callingConventionArm';
+			return slot === 'convention';
 		case 352 /* DoStatement */:
 			return slot === 'body' || slot === 'condition';
 		case 356 /* ForStatement */:
-			return slot === 'condition' || slot === 'updates' || slot === 'body';
+			return slot === 'condition' || slot === 'increments' || slot === 'body';
 		case 359 /* LockStatement */:
-			return slot === 'expression' || slot === 'statement';
-		case 363 /* SwitchSection */:
-			return slot === 'switchSectionCase' || slot === 'statements';
+			return slot === 'value' || slot === 'statement';
 		case 371 /* UsingStatement */:
-			return slot === 'content' || slot === 'body';
+			return slot === 'resources' || slot === 'body';
 		case 372 /* ForeachStatement */:
-			return slot === 'content' || slot === 'right' || slot === 'body';
+			return slot === 'target' || slot === 'iterable' || slot === 'body';
+		case 375 /* LabeledStatement */:
+			return slot === 'body';
 		case 376 /* IfStatement */:
-		case 422 /* ConditionalExpression */:
+		case 421 /* ConditionalExpression */:
 			return slot === 'condition' || slot === 'consequence' || slot === 'alternative';
 		case 377 /* WhileStatement */:
 			return slot === 'condition' || slot === 'body';
 		case 382 /* ParenthesizedPatternWithDesignation */:
 			return slot === 'pattern' || slot === 'variableDesignation';
 		case 384 /* ParenthesizedPattern */:
-		case 391 /* Subpattern */:
-		case 393 /* NegatedPattern */:
-		case 540 /* SlicePattern */:
-		case 561 /* SwitchSectionCase */:
+		case 536 /* SlicePattern */:
 			return slot === 'pattern';
 		case 385 /* VarPattern */:
 			return slot === 'variableDesignation';
 		case 388 /* RecursivePattern */:
 		case 396 /* DeclarationPattern */:
 			return slot === 'type' || slot === 'variableDesignation';
+		case 391 /* Subpattern */:
+			return slot === 'member' || slot === 'pattern';
+		case 392 /* RelationalPattern */:
+			return slot === 'right';
+		case 393 /* NegatedPattern */:
+		case 467 /* SizeofExpression */:
+		case 470 /* RefExpression */:
+		case 502 /* UnaryExpression */:
+		case 561 /* PostfixUnaryExpressionUpdate */:
+		case 563 /* PrefixUnaryExpressionOperator */:
+		case 564 /* PrefixUnaryExpressionUpdate */:
+		case 565 /* PrefixUnaryExpressionReference */:
+			return slot === 'argument';
 		case 394 /* AndPattern */:
 		case 395 /* OrPattern */:
+			return slot === 'patterns';
+		case 397 /* VariableDesignation */:
+		case 506 /* PreprocLine */:
+		case 557 /* TypeParameterConstraintDefault */:
+			return slot === 'content';
 		case 403 /* AssignmentExpression */:
 		case 404 /* BinaryExpression */:
-		case 424 /* AsExpression */:
-		case 425 /* IsExpression */:
-		case 504 /* PreprocBinaryExpression */:
+		case 424 /* IsExpression */:
+		case 503 /* PreprocBinaryExpression */:
 			return slot === 'left' || slot === 'right';
-		case 398 /* ParenthesizedVariableDesignation */:
-			return slot === 'variableDesignations';
-		case 412 /* JoinClause */:
-			return slot === 'type' || slot === 'source' || slot === 'left' || slot === 'right';
-		case 420 /* GroupClause */:
-		case 476 /* RangeExpression */:
-			return slot === 'expression1' || slot === 'expression2';
-		case 423 /* ConditionalAccessExpression */:
-		case 486 /* PreprocIf */:
-		case 488 /* PreprocElif */:
-		case 495 /* PreprocIfInEnumMemberDeclaration */:
-		case 497 /* PreprocElifInEnumMemberDeclaration */:
-		case 498 /* PreprocIfInAttributeList */:
-		case 500 /* PreprocElifInAttributeList */:
+		case 409 /* FromClause */:
+			return slot === 'type' || slot === 'iterable';
+		case 411 /* JoinClause */:
+			return slot === 'type' || slot === 'iterable' || slot === 'left' || slot === 'right';
+		case 417 /* WhereClause */:
+		case 485 /* PreprocIf */:
+		case 487 /* PreprocElif */:
+		case 494 /* PreprocIfInEnumMemberDeclaration */:
+		case 496 /* PreprocElifInEnumMemberDeclaration */:
+		case 497 /* PreprocIfInAttributeList */:
+		case 499 /* PreprocElifInAttributeList */:
 			return slot === 'condition';
-		case 426 /* IsPatternExpression */:
-			return slot === 'expression' || slot === 'pattern';
-		case 427 /* CastExpression */:
-			return slot === 'type' || slot === 'value';
-		case 429 /* InvocationExpression */:
+		case 419 /* GroupClause */:
+			return slot === 'body' || slot === 'key';
+		case 423 /* AsExpression */:
+			return slot === 'expression' || slot === 'type';
+		case 427 /* InvocationExpression */:
 			return slot === 'function';
-		case 432 /* SwitchExpressionArm */:
-			return slot === 'pattern' || slot === 'expression';
-		case 447 /* ParenthesizedExpression */:
-			return slot === 'nonLvalueExpression';
-		case 448 /* ParenthesizedLvalueExpression */:
+		case 430 /* SwitchExpressionArm */:
+			return slot === 'pattern' || slot === 'value';
+		case 434 /* ElementAccessExpression */:
+		case 442 /* MemberAccessExpression */:
+		case 464 /* WithExpression */:
+		case 577 /* ConditionalAccessExpressionMember */:
+		case 578 /* ConditionalAccessExpressionSubscript */:
+			return slot === 'object';
+		case 444 /* ObjectCreationExpression */:
+			return slot === 'callee';
+		case 446 /* ParenthesizedLvalueExpression */:
 			return slot === 'lvalueExpression';
-		case 449 /* LambdaExpression */:
-			return slot === 'type' || slot === 'body';
-		case 474 /* RefvalueExpression */:
+		case 447 /* LambdaExpression */:
+			return slot === 'returnType' || slot === 'body';
+		case 472 /* RefvalueExpression */:
 			return slot === 'value' || slot === 'type';
-		case 489 /* PreprocIfInTopLevel */:
-		case 491 /* PreprocElifInTopLevel */:
+		case 474 /* RangeExpression */:
+			return slot === 'start' || slot === 'end';
+		case 488 /* PreprocIfInTopLevel */:
+		case 490 /* PreprocElifInTopLevel */:
 			return slot === 'condition' || slot === 'elements';
-		case 492 /* PreprocIfInExpression */:
-		case 494 /* PreprocElifInExpression */:
+		case 491 /* PreprocIfInExpression */:
+		case 493 /* PreprocElifInExpression */:
 			return slot === 'condition' || slot === 'expression';
-		case 502 /* PreprocParenthesizedExpression */:
+		case 501 /* PreprocParenthesizedExpression */:
 			return slot === 'preprocExpression';
-		case 503 /* UnaryExpression */:
-			return slot === 'argument';
-		case 518 /* ForStatementConditionsInitializer */:
-			return slot === 'contents';
-		case 519 /* ListPatternElements */:
-		case 522 /* AnonymousObjectMemberDeclarators */:
-		case 524 /* Expressions */:
+		case 515 /* Arguments */:
+		case 516 /* ListPatternElements */:
+		case 519 /* AnonymousObjectMemberDeclarators */:
+		case 521 /* Expressions */:
 			return slot === 'items';
+		case 547 /* UsingDirectiveAlias */:
+			return slot === 'path';
+		case 579 /* SwitchSectionCase */:
+			return slot === 'pattern' || slot === 'statements';
 	}
 	return false;
 }
 
 export function holdsText(kind: number, slot: string): boolean {
 	switch (kind) {
-		case 170 /* VerbatimStringLiteral */:
-			return slot === 'content' || slot === 'content3';
-		case 195 /* ShebangDirective */:
-		case 208 /* CommentArm1 */:
-		case 209 /* CommentArm2 */:
+		case 138 /* StringLiteralEncoding */:
+		case 139 /* RawStringLiteralText */:
+			return slot === 'suffix';
+		case 164 /* ShebangDirective */:
+		case 167 /* CommentArm1 */:
+		case 168 /* CommentArm2 */:
+		case 223 /* CharacterLiteralPlain */:
+		case 224 /* CharacterLiteralEscapedSimple */:
+		case 225 /* CharacterLiteralEscapedHex */:
+		case 226 /* CharacterLiteralEscapedUnicodeFixed */:
+		case 227 /* CharacterLiteralEscapedUnicodeWide */:
+		case 228 /* EscapeSequenceSimple */:
+		case 229 /* EscapeSequenceHex */:
+		case 230 /* EscapeSequenceUnicodeFixed */:
+		case 231 /* EscapeSequenceUnicodeWide */:
+		case 232 /* VerbatimStringLiteralText */:
 			return slot === 'content';
-		case 200 /* RealLiteralArm1 */:
+		case 210 /* IntegerLiteralDecimal */:
+		case 216 /* RealLiteralSuffixed */:
+			return slot === 'content' || slot === 'suffix';
+		case 211 /* IntegerLiteralHex */:
+		case 212 /* IntegerLiteralBinary */:
+			return slot === 'radixPrefix' || slot === 'content' || slot === 'suffix';
+		case 213 /* RealLiteralPoint */:
 			return (
 				slot === 'integer' ||
 				slot === 'fraction' ||
 				slot === 'marker' ||
 				slot === 'exponentSign' ||
 				slot === 'exponent' ||
-				slot === 'content'
+				slot === 'suffix'
 			);
-		case 201 /* RealLiteralArm2 */:
+		case 214 /* RealLiteralLeadingPoint */:
 			return (
-				slot === 'fraction' || slot === 'marker' || slot === 'exponentSign' || slot === 'exponent' || slot === 'content'
+				slot === 'fraction' || slot === 'marker' || slot === 'exponentSign' || slot === 'exponent' || slot === 'suffix'
 			);
-		case 202 /* RealLiteralArm3 */:
+		case 215 /* RealLiteralScientific */:
 			return (
-				slot === 'integer' || slot === 'marker' || slot === 'exponentSign' || slot === 'exponent' || slot === 'content'
+				slot === 'integer' || slot === 'marker' || slot === 'exponentSign' || slot === 'exponent' || slot === 'suffix'
 			);
-		case 203 /* RealLiteralArm4 */:
-			return slot === 'integer' || slot === 'content';
+		case 233 /* VerbatimStringLiteralBytes */:
+			return slot === 'content' || slot === 'encoding';
+		case 238 /* InterpolationVerbatimStart */:
+			return slot === 'mark';
+		case 239 /* InterpolationRawStart */:
+			return slot === 'dollars';
+		case 240 /* InterpolationStartQuote */:
+		case 241 /* InterpolationEndQuote */:
+		case 245 /* RawStringStart */:
+		case 246 /* RawStringEnd */:
+			return slot === 'quotes';
+		case 242 /* InterpolationOpenBrace */:
+			return slot === 'braces';
+		case 243 /* InterpolationCloseBrace */:
+			return slot === 'whitespace' || slot === 'braces';
 	}
 	return false;
 }
 
 export function restaged(kind: number, again: (slot: string) => void): void {
 	switch (kind) {
-		case 170 /* VerbatimStringLiteral */:
-			again('content');
-			again('content3');
+		case 138 /* StringLiteralEncoding */:
+		case 139 /* RawStringLiteralText */:
+			again('suffix');
 			return;
-		case 195 /* ShebangDirective */:
-		case 208 /* CommentArm1 */:
-		case 209 /* CommentArm2 */:
+		case 164 /* ShebangDirective */:
+		case 167 /* CommentArm1 */:
+		case 168 /* CommentArm2 */:
+		case 223 /* CharacterLiteralPlain */:
+		case 224 /* CharacterLiteralEscapedSimple */:
+		case 225 /* CharacterLiteralEscapedHex */:
+		case 226 /* CharacterLiteralEscapedUnicodeFixed */:
+		case 227 /* CharacterLiteralEscapedUnicodeWide */:
+		case 228 /* EscapeSequenceSimple */:
+		case 229 /* EscapeSequenceHex */:
+		case 230 /* EscapeSequenceUnicodeFixed */:
+		case 231 /* EscapeSequenceUnicodeWide */:
+		case 232 /* VerbatimStringLiteralText */:
 			again('content');
 			return;
-		case 200 /* RealLiteralArm1 */:
+		case 210 /* IntegerLiteralDecimal */:
+		case 216 /* RealLiteralSuffixed */:
+			again('content');
+			again('suffix');
+			return;
+		case 211 /* IntegerLiteralHex */:
+		case 212 /* IntegerLiteralBinary */:
+			again('radixPrefix');
+			again('content');
+			again('suffix');
+			return;
+		case 213 /* RealLiteralPoint */:
 			again('integer');
 			again('fraction');
 			again('marker');
 			again('exponentSign');
 			again('exponent');
-			again('content');
+			again('suffix');
 			return;
-		case 201 /* RealLiteralArm2 */:
+		case 214 /* RealLiteralLeadingPoint */:
 			again('fraction');
 			again('marker');
 			again('exponentSign');
 			again('exponent');
-			again('content');
+			again('suffix');
 			return;
-		case 202 /* RealLiteralArm3 */:
+		case 215 /* RealLiteralScientific */:
 			again('integer');
 			again('marker');
 			again('exponentSign');
 			again('exponent');
-			again('content');
+			again('suffix');
 			return;
-		case 203 /* RealLiteralArm4 */:
-			again('integer');
+		case 233 /* VerbatimStringLiteralBytes */:
 			again('content');
+			again('encoding');
+			return;
+		case 238 /* InterpolationVerbatimStart */:
+			again('mark');
+			return;
+		case 239 /* InterpolationRawStart */:
+			again('dollars');
+			return;
+		case 240 /* InterpolationStartQuote */:
+		case 241 /* InterpolationEndQuote */:
+		case 245 /* RawStringStart */:
+		case 246 /* RawStringEnd */:
+			again('quotes');
+			return;
+		case 242 /* InterpolationOpenBrace */:
+			again('braces');
+			return;
+		case 243 /* InterpolationCloseBrace */:
+			again('whitespace');
+			again('braces');
 			return;
 	}
 }
 
 export function wrapperAt(kind: number, slot: string): number | undefined {
 	switch (kind) {
-		case 258 /* GlobalAttribute */:
-		case 262 /* AttributeList */:
-			return slot === 'attributes' ? 514 /* Attributes */ : undefined;
-		case 265 /* NamespaceDeclaration */:
-		case 554 /* DeclarationListBodyWithBody */:
-			return slot === 'body' ? 294 /* DeclarationList */ : undefined;
-		case 274 /* EnumMemberDeclarationList */:
-			return slot === 'elements' ? 515 /* EnumMemberDeclarationListElements */ : undefined;
-		case 276 /* InterfaceDeclaration */:
+		case 267 /* NamespaceDeclaration */:
+			return slot === 'statements' ? 294 /* DeclarationList */ : undefined;
+		case 270 /* ClassDeclaration */:
+		case 272 /* StructDeclaration */:
+		case 278 /* InterfaceDeclaration */:
+		case 575 /* RecordDeclarationClass */:
+		case 576 /* RecordDeclarationStruct */:
 			return slot === 'typeParameters'
 				? 286 /* TypeParameterList */
 				: slot === 'baseList'
 					? 288 /* BaseList */
 					: undefined;
-		case 278 /* DelegateDeclaration */:
+		case 276 /* EnumMemberDeclarationList */:
+			return slot === 'elements' ? 513 /* EnumMemberDeclarationListElements */ : undefined;
+		case 280 /* DelegateDeclaration */:
 		case 379 /* LocalFunctionStatement */:
 			return slot === 'typeParameters'
 				? 286 /* TypeParameterList */
 				: slot === 'parameters'
 					? 309 /* ParameterList */
 					: undefined;
-		case 284 /* PrimaryConstructorBaseType */:
+		case 285 /* PrimaryConstructorBaseType */:
 		case 312 /* ConstructorInitializer */:
-		case 457 /* ImplicitObjectCreationExpression */:
+		case 455 /* ImplicitObjectCreationExpression */:
 			return slot === 'argumentList' ? 313 /* ArgumentList */ : undefined;
 		case 292 /* OperatorDeclaration */:
+		case 293 /* ConversionOperatorDeclaration */:
 			return slot === 'explicitInterfaceSpecifier'
 				? 308 /* ExplicitInterfaceSpecifier */
 				: slot === 'parameters'
 					? 309 /* ParameterList */
 					: undefined;
-		case 293 /* ConversionOperatorDeclaration */:
 		case 297 /* ConstructorDeclaration */:
 		case 299 /* DestructorDeclaration */:
 			return slot === 'parameters' ? 309 /* ParameterList */ : undefined;
@@ -4779,8 +5067,11 @@ export function wrapperAt(kind: number, slot: string): number | undefined {
 						? 309 /* ParameterList */
 						: undefined;
 		case 301 /* EventDeclaration */:
-		case 307 /* PropertyDeclaration */:
-			return slot === 'explicitInterfaceSpecifier' ? 308 /* ExplicitInterfaceSpecifier */ : undefined;
+			return slot === 'explicitInterfaceSpecifier'
+				? 308 /* ExplicitInterfaceSpecifier */
+				: slot === 'accessors'
+					? 303 /* AccessorList */
+					: undefined;
 		case 305 /* IndexerDeclaration */:
 			return slot === 'explicitInterfaceSpecifier'
 				? 308 /* ExplicitInterfaceSpecifier */
@@ -4789,65 +5080,79 @@ export function wrapperAt(kind: number, slot: string): number | undefined {
 					: slot === 'value'
 						? 317 /* ArrowExpressionClause */
 						: undefined;
+		case 307 /* PropertyDeclaration */:
+			return slot === 'explicitInterfaceSpecifier' ? 308 /* ExplicitInterfaceSpecifier */ : undefined;
 		case 321 /* VariableDeclarator */:
 			return slot === 'bracketedArgumentList' ? 323 /* BracketedArgumentList */ : undefined;
 		case 323 /* BracketedArgumentList */:
-		case 616 /* ElementBindingExpression */:
-			return slot === 'arguments' ? 517 /* Arguments */ : undefined;
+		case 633 /* ElementBindingExpression */:
+			return slot === 'arguments' ? 515 /* Arguments */ : undefined;
+		case 328 /* GenericName */:
+			return slot === 'typeArgumentList' ? 329 /* TypeArgumentList */ : undefined;
 		case 332 /* ArrayType */:
 			return slot === 'rank' ? 334 /* ArrayRankSpecifier */ : undefined;
 		case 350 /* CheckedStatement */:
 		case 369 /* FinallyClause */:
 		case 370 /* UnsafeStatement */:
-		case 453 /* AnonymousMethodExpression */:
+		case 451 /* AnonymousMethodExpression */:
 			return slot === 'block' ? 316 /* Block */ : undefined;
-		case 356 /* ForStatement */:
-			return slot === 'initializer' ? 518 /* ForStatementConditionsInitializer */ : undefined;
 		case 365 /* TryStatement */:
-		case 366 /* CatchClause */:
 			return slot === 'body' ? 316 /* Block */ : undefined;
+		case 366 /* CatchClause */:
+			return slot === 'filter' ? 368 /* CatchFilterClause */ : slot === 'body' ? 316 /* Block */ : undefined;
 		case 387 /* ListPattern */:
-			return slot === 'variableDesignation' ? 397 /* VariableDesignation */ : undefined;
+			return slot === 'name' ? 397 /* VariableDesignation */ : undefined;
 		case 390 /* PropertyPatternClause */:
-			return slot === 'subpatterns' ? 520 /* Subpatterns */ : undefined;
-		case 429 /* InvocationExpression */:
+			return slot === 'subpatterns' ? 517 /* Subpatterns */ : undefined;
+		case 427 /* InvocationExpression */:
 			return slot === 'arguments' ? 313 /* ArgumentList */ : undefined;
-		case 430 /* SwitchExpression */:
-			return slot === 'switchExpressionArms' ? 521 /* SwitchExpressionArms */ : undefined;
-		case 432 /* SwitchExpressionArm */:
-		case 561 /* SwitchSectionCase */:
-			return slot === 'whenClause' ? 433 /* WhenClause */ : undefined;
-		case 436 /* ElementAccessExpression */:
+		case 428 /* SwitchExpression */:
+			return slot === 'switchExpressionArms' ? 518 /* SwitchExpressionArms */ : undefined;
+		case 430 /* SwitchExpressionArm */:
+		case 579 /* SwitchSectionCase */:
+			return slot === 'whenClause' ? 431 /* WhenClause */ : undefined;
+		case 434 /* ElementAccessExpression */:
 			return slot === 'subscript' ? 323 /* BracketedArgumentList */ : undefined;
-		case 441 /* Interpolation */:
-			return slot === 'interpolationAlignmentClause' ? 442 /* InterpolationAlignmentClause */ : undefined;
-		case 454 /* AnonymousObjectCreationExpression */:
-			return slot === 'anonymousObjectMemberDeclarators' ? 522 /* AnonymousObjectMemberDeclarators */ : undefined;
-		case 456 /* ImplicitArrayCreationExpression */:
-		case 458 /* ImplicitStackallocExpression */:
-			return slot === 'initializerExpression' ? 463 /* InitializerExpression */ : undefined;
-		case 459 /* CollectionExpression */:
-			return slot === 'collectionElements' ? 523 /* CollectionElements */ : undefined;
-		case 463 /* InitializerExpression */:
-			return slot === 'expressions' ? 524 /* Expressions */ : undefined;
-		case 466 /* WithExpression */:
-			return slot === 'withInitializers' ? 525 /* WithInitializers */ : undefined;
-		case 523 /* CollectionElements */:
-			return slot === 'items' ? 460 /* CollectionElement */ : undefined;
-		case 531 /* PropertyDeclarationArm */:
+		case 439 /* Interpolation */:
+			return slot === 'interpolationAlignmentClause' ? 440 /* InterpolationAlignmentClause */ : undefined;
+		case 452 /* AnonymousObjectCreationExpression */:
+			return slot === 'anonymousObjectMemberDeclarators' ? 519 /* AnonymousObjectMemberDeclarators */ : undefined;
+		case 454 /* ImplicitArrayCreationExpression */:
+			return slot === 'rank'
+				? 334 /* ArrayRankSpecifier */
+				: slot === 'initializerExpression'
+					? 461 /* InitializerExpression */
+					: undefined;
+		case 456 /* ImplicitStackallocExpression */:
+			return slot === 'initializerExpression' ? 461 /* InitializerExpression */ : undefined;
+		case 457 /* CollectionExpression */:
+			return slot === 'collectionElements' ? 520 /* CollectionElements */ : undefined;
+		case 461 /* InitializerExpression */:
+			return slot === 'expressions' ? 521 /* Expressions */ : undefined;
+		case 464 /* WithExpression */:
+			return slot === 'withInitializers' ? 522 /* WithInitializers */ : undefined;
+		case 520 /* CollectionElements */:
+			return slot === 'items' ? 458 /* CollectionElement */ : undefined;
+		case 527 /* PropertyDeclarationArm */:
 			return slot === 'accessors' ? 303 /* AccessorList */ : undefined;
-		case 545 /* SwitchStatementParenthesized */:
+		case 551 /* SwitchStatementParenthesized */:
 			return slot === 'body' ? 362 /* SwitchBody */ : undefined;
-		case 546 /* SwitchStatementTuple */:
-			return slot === 'value' ? 477 /* TupleExpression */ : slot === 'body' ? 362 /* SwitchBody */ : undefined;
-		case 552 /* EnumDeclarationWithBody */:
+		case 552 /* SwitchStatementTuple */:
+			return slot === 'value' ? 475 /* TupleExpression */ : slot === 'body' ? 362 /* SwitchBody */ : undefined;
+		case 571 /* EnumDeclarationWithBody */:
 			return slot === 'baseList'
 				? 288 /* BaseList */
 				: slot === 'body'
-					? 274 /* EnumMemberDeclarationList */
+					? 276 /* EnumMemberDeclarationList */
 					: undefined;
-		case 553 /* EnumDeclarationWithoutBody */:
+		case 572 /* EnumDeclarationWithoutBody */:
 			return slot === 'baseList' ? 288 /* BaseList */ : undefined;
+		case 573 /* DeclarationListBodyWithBody */:
+			return slot === 'body' ? 294 /* DeclarationList */ : undefined;
+		case 577 /* ConditionalAccessExpressionMember */:
+			return slot === 'memberBindingExpression' ? 443 /* MemberBindingExpression */ : undefined;
+		case 578 /* ConditionalAccessExpressionSubscript */:
+			return slot === 'elementBindingExpression' ? 633 /* ElementBindingExpression */ : undefined;
 	}
 	return undefined;
 }
@@ -4858,21 +5163,40 @@ export function groupAt(_kind: number, _slot: string): string | undefined {
 
 export function listAt(kind: number, slot: string): number | undefined {
 	switch (kind) {
-		case 259 /* Attribute */:
-			return slot === 'attributeArgumentList' ? 260 /* AttributeArgumentList */ : undefined;
+		case 262 /* Attribute */:
+			return slot === 'attributeArgumentList' ? 263 /* AttributeArgumentList */ : undefined;
+		case 270 /* ClassDeclaration */:
+		case 272 /* StructDeclaration */:
+		case 575 /* RecordDeclarationClass */:
+		case 576 /* RecordDeclarationStruct */:
+			return slot === 'modifiers' ? 544 /* Modifiers */ : slot === 'parameters' ? 309 /* ParameterList */ : undefined;
+		case 278 /* InterfaceDeclaration */:
+		case 280 /* DelegateDeclaration */:
+		case 292 /* OperatorDeclaration */:
+		case 293 /* ConversionOperatorDeclaration */:
+		case 296 /* FieldDeclaration */:
+		case 297 /* ConstructorDeclaration */:
+		case 300 /* MethodDeclaration */:
 		case 301 /* EventDeclaration */:
+		case 302 /* EventFieldDeclaration */:
+		case 304 /* AccessorDeclaration */:
+		case 307 /* PropertyDeclaration */:
+		case 379 /* LocalFunctionStatement */:
+		case 571 /* EnumDeclarationWithBody */:
+		case 572 /* EnumDeclarationWithoutBody */:
+			return slot === 'modifiers' ? 544 /* Modifiers */ : undefined;
 		case 305 /* IndexerDeclaration */:
-			return slot === 'accessors' ? 303 /* AccessorList */ : undefined;
+			return slot === 'modifiers' ? 544 /* Modifiers */ : slot === 'accessors' ? 303 /* AccessorList */ : undefined;
 		case 321 /* VariableDeclarator */:
 			return slot === 'content' ? 314 /* TuplePattern */ : undefined;
 		case 339 /* CallingConvention */:
-			return slot === 'callingConventionArm' ? 532 /* CallingConventionArm */ : undefined;
+			return slot === 'convention' ? 528 /* CallingConventionArm */ : undefined;
 		case 382 /* ParenthesizedPatternWithDesignation */:
 		case 385 /* VarPattern */:
 		case 396 /* DeclarationPattern */:
 			return slot === 'variableDesignation' ? 398 /* ParenthesizedVariableDesignation */ : undefined;
 		case 387 /* ListPattern */:
-			return slot === 'elements' ? 519 /* ListPatternElements */ : undefined;
+			return slot === 'elements' ? 516 /* ListPatternElements */ : undefined;
 		case 388 /* RecursivePattern */:
 			return slot === 'positionalPatternClause'
 				? 389 /* PositionalPatternClause */
@@ -4883,47 +5207,59 @@ export function listAt(kind: number, slot: string): number | undefined {
 						: undefined;
 		case 397 /* VariableDesignation */:
 			return slot === 'content' ? 398 /* ParenthesizedVariableDesignation */ : undefined;
-		case 446 /* ObjectCreationExpression */:
+		case 427 /* InvocationExpression */:
+			return slot === 'function' ? 558 /* InterpolatedStringExpressionRegular */ : undefined;
+		case 434 /* ElementAccessExpression */:
+		case 442 /* MemberAccessExpression */:
+		case 577 /* ConditionalAccessExpressionMember */:
+		case 578 /* ConditionalAccessExpressionSubscript */:
+			return slot === 'object' ? 558 /* InterpolatedStringExpressionRegular */ : undefined;
+		case 444 /* ObjectCreationExpression */:
 			return slot === 'arguments'
 				? 313 /* ArgumentList */
 				: slot === 'initializer'
-					? 463 /* InitializerExpression */
+					? 461 /* InitializerExpression */
 					: undefined;
-		case 449 /* LambdaExpression */:
-		case 453 /* AnonymousMethodExpression */:
+		case 447 /* LambdaExpression */:
+		case 451 /* AnonymousMethodExpression */:
 			return slot === 'parameters' ? 309 /* ParameterList */ : undefined;
-		case 452 /* ArrayCreationExpression */:
-		case 457 /* ImplicitObjectCreationExpression */:
-		case 475 /* StackallocExpression */:
-			return slot === 'initializerExpression' ? 463 /* InitializerExpression */ : undefined;
-		case 533 /* ForeachStatementInitializerArm */:
-			return slot === 'left' ? 314 /* TuplePattern */ : undefined;
+		case 450 /* ArrayCreationExpression */:
+		case 455 /* ImplicitObjectCreationExpression */:
+		case 473 /* StackallocExpression */:
+			return slot === 'initializerExpression' ? 461 /* InitializerExpression */ : undefined;
+		case 497 /* PreprocIfInAttributeList */:
+		case 498 /* PreprocElseInAttributeList */:
+		case 499 /* PreprocElifInAttributeList */:
+			return slot === 'attributeList' ? 566 /* AttributeListPlain */ : undefined;
+		case 546 /* ForeachVariableDeclaration */:
+			return slot === 'name' ? 314 /* TuplePattern */ : undefined;
+		case 561 /* PostfixUnaryExpressionUpdate */:
+			return slot === 'argument' ? 558 /* InterpolatedStringExpressionRegular */ : undefined;
+		case 562 /* PostfixUnaryExpressionNonNull */:
+			return slot === 'expression' ? 558 /* InterpolatedStringExpressionRegular */ : undefined;
 	}
 	return undefined;
 }
 
 export function readsAsList(kind: number, slot: string): boolean {
 	switch (kind) {
-		case 258 /* GlobalAttribute */:
-		case 262 /* AttributeList */:
-			return slot === 'attributes';
-		case 265 /* NamespaceDeclaration */:
-		case 365 /* TryStatement */:
-		case 366 /* CatchClause */:
-		case 545 /* SwitchStatementParenthesized */:
-		case 554 /* DeclarationListBodyWithBody */:
-			return slot === 'body';
-		case 274 /* EnumMemberDeclarationList */:
-			return slot === 'elements';
-		case 276 /* InterfaceDeclaration */:
+		case 267 /* NamespaceDeclaration */:
+			return slot === 'statements';
+		case 270 /* ClassDeclaration */:
+		case 272 /* StructDeclaration */:
+		case 278 /* InterfaceDeclaration */:
+		case 575 /* RecordDeclarationClass */:
+		case 576 /* RecordDeclarationStruct */:
 			return slot === 'typeParameters' || slot === 'baseList';
-		case 278 /* DelegateDeclaration */:
+		case 276 /* EnumMemberDeclarationList */:
+			return slot === 'elements';
+		case 280 /* DelegateDeclaration */:
 		case 300 /* MethodDeclaration */:
 		case 379 /* LocalFunctionStatement */:
 			return slot === 'typeParameters' || slot === 'parameters';
-		case 284 /* PrimaryConstructorBaseType */:
+		case 285 /* PrimaryConstructorBaseType */:
 		case 312 /* ConstructorInitializer */:
-		case 457 /* ImplicitObjectCreationExpression */:
+		case 455 /* ImplicitObjectCreationExpression */:
 			return slot === 'argumentList';
 		case 292 /* OperatorDeclaration */:
 		case 293 /* ConversionOperatorDeclaration */:
@@ -4931,46 +5267,55 @@ export function readsAsList(kind: number, slot: string): boolean {
 		case 299 /* DestructorDeclaration */:
 		case 305 /* IndexerDeclaration */:
 			return slot === 'parameters';
+		case 301 /* EventDeclaration */:
+		case 527 /* PropertyDeclarationArm */:
+			return slot === 'accessors';
 		case 321 /* VariableDeclarator */:
 			return slot === 'bracketedArgumentList';
 		case 323 /* BracketedArgumentList */:
-		case 429 /* InvocationExpression */:
-		case 616 /* ElementBindingExpression */:
+		case 427 /* InvocationExpression */:
+		case 633 /* ElementBindingExpression */:
 			return slot === 'arguments';
+		case 328 /* GenericName */:
+			return slot === 'typeArgumentList';
 		case 332 /* ArrayType */:
 			return slot === 'rank';
 		case 350 /* CheckedStatement */:
 		case 369 /* FinallyClause */:
 		case 370 /* UnsafeStatement */:
-		case 453 /* AnonymousMethodExpression */:
+		case 451 /* AnonymousMethodExpression */:
 			return slot === 'block';
-		case 356 /* ForStatement */:
-			return slot === 'initializer';
+		case 365 /* TryStatement */:
+		case 366 /* CatchClause */:
+		case 551 /* SwitchStatementParenthesized */:
+		case 573 /* DeclarationListBodyWithBody */:
+			return slot === 'body';
 		case 390 /* PropertyPatternClause */:
 			return slot === 'subpatterns';
-		case 430 /* SwitchExpression */:
+		case 428 /* SwitchExpression */:
 			return slot === 'switchExpressionArms';
-		case 436 /* ElementAccessExpression */:
+		case 434 /* ElementAccessExpression */:
 			return slot === 'subscript';
-		case 454 /* AnonymousObjectCreationExpression */:
+		case 452 /* AnonymousObjectCreationExpression */:
 			return slot === 'anonymousObjectMemberDeclarators';
-		case 456 /* ImplicitArrayCreationExpression */:
-		case 458 /* ImplicitStackallocExpression */:
+		case 454 /* ImplicitArrayCreationExpression */:
+			return slot === 'rank' || slot === 'initializerExpression';
+		case 456 /* ImplicitStackallocExpression */:
 			return slot === 'initializerExpression';
-		case 459 /* CollectionExpression */:
+		case 457 /* CollectionExpression */:
 			return slot === 'collectionElements';
-		case 463 /* InitializerExpression */:
+		case 461 /* InitializerExpression */:
 			return slot === 'expressions';
-		case 466 /* WithExpression */:
+		case 464 /* WithExpression */:
 			return slot === 'withInitializers';
-		case 531 /* PropertyDeclarationArm */:
-			return slot === 'accessors';
-		case 546 /* SwitchStatementTuple */:
+		case 552 /* SwitchStatementTuple */:
 			return slot === 'value' || slot === 'body';
-		case 552 /* EnumDeclarationWithBody */:
+		case 571 /* EnumDeclarationWithBody */:
 			return slot === 'baseList' || slot === 'body';
-		case 553 /* EnumDeclarationWithoutBody */:
+		case 572 /* EnumDeclarationWithoutBody */:
 			return slot === 'baseList';
+		case 578 /* ConditionalAccessExpressionSubscript */:
+			return slot === 'elementBindingExpression';
 	}
 	return false;
 }
@@ -4985,79 +5330,13 @@ export function clearCrossed(kind: number, slot: string, clear: (slot: string) =
 				clear('accessors');
 			}
 			return;
-		case 437 /* InterpolatedStringExpression */:
-			if (slot === 'interpolatedStringContents') {
-				clear('interpolatedVerbatimStringContents');
-				clear('interpolatedRawStringContents');
-				clear('interpolationVerbatimStart');
-				clear('interpolationRawStart');
-				clear('interpolationStartQuote');
-				clear('interpolationEndQuote');
-			}
-			if (slot === 'interpolatedVerbatimStringContents') {
-				clear('interpolatedStringContents');
-				clear('interpolatedRawStringContents');
-				clear('interpolationRegularStart');
-				clear('interpolationRawStart');
-				clear('interpolationStartQuote');
-				clear('interpolationEndQuote');
-			}
-			if (slot === 'interpolatedRawStringContents') {
-				clear('interpolatedStringContents');
-				clear('interpolatedVerbatimStringContents');
-				clear('interpolationRegularStart');
-				clear('interpolationVerbatimStart');
-			}
-			if (slot === 'interpolationRegularStart') {
-				clear('interpolatedVerbatimStringContents');
-				clear('interpolatedRawStringContents');
-				clear('interpolationVerbatimStart');
-				clear('interpolationRawStart');
-				clear('interpolationStartQuote');
-				clear('interpolationEndQuote');
-			}
-			if (slot === 'interpolationVerbatimStart') {
-				clear('interpolatedStringContents');
-				clear('interpolatedRawStringContents');
-				clear('interpolationRegularStart');
-				clear('interpolationRawStart');
-				clear('interpolationStartQuote');
-				clear('interpolationEndQuote');
-			}
-			if (slot === 'interpolationRawStart') {
-				clear('interpolatedStringContents');
-				clear('interpolatedVerbatimStringContents');
-				clear('interpolationRegularStart');
-				clear('interpolationVerbatimStart');
-			}
-			if (slot === 'interpolationStartQuote') {
-				clear('interpolatedStringContents');
-				clear('interpolatedVerbatimStringContents');
-				clear('interpolationRegularStart');
-				clear('interpolationVerbatimStart');
-			}
-			if (slot === 'interpolationEndQuote') {
-				clear('interpolatedStringContents');
-				clear('interpolatedVerbatimStringContents');
-				clear('interpolationRegularStart');
-				clear('interpolationVerbatimStart');
-			}
-			return;
-		case 534 /* SubpatternArm */:
-			if (slot === 'expression') {
-				clear('identifier');
-			}
-			if (slot === 'identifier') {
-				clear('expression');
-			}
-			return;
 	}
 }
 
 export function clearBranch(kind: number, slot: string, clear: (slot: string) => void): void {
 	switch (kind) {
-		case 200 /* RealLiteralArm1 */:
-		case 201 /* RealLiteralArm2 */:
+		case 213 /* RealLiteralPoint */:
+		case 214 /* RealLiteralLeadingPoint */:
 			if (slot === 'marker' || slot === 'exponent') {
 				clear('marker');
 				clear('exponentSign');
@@ -5069,8 +5348,8 @@ export function clearBranch(kind: number, slot: string, clear: (slot: string) =>
 
 export function branchSlots(kind: number): readonly string[] {
 	switch (kind) {
-		case 200 /* RealLiteralArm1 */:
-		case 201 /* RealLiteralArm2 */:
+		case 213 /* RealLiteralPoint */:
+		case 214 /* RealLiteralLeadingPoint */:
 			return ['marker', 'exponentSign', 'exponent'];
 	}
 	return [];
@@ -5078,16 +5357,15 @@ export function branchSlots(kind: number): readonly string[] {
 
 export function settingKey(kind: number, slot: string): string | undefined {
 	switch (kind) {
-		case 514 /* Attributes */:
-		case 515 /* EnumMemberDeclarationListElements */:
-		case 517 /* Arguments */:
-		case 519 /* ListPatternElements */:
-		case 520 /* Subpatterns */:
-		case 521 /* SwitchExpressionArms */:
-		case 522 /* AnonymousObjectMemberDeclarators */:
-		case 523 /* CollectionElements */:
-		case 524 /* Expressions */:
-		case 525 /* WithInitializers */:
+		case 513 /* EnumMemberDeclarationListElements */:
+		case 515 /* Arguments */:
+		case 516 /* ListPatternElements */:
+		case 517 /* Subpatterns */:
+		case 518 /* SwitchExpressionArms */:
+		case 519 /* AnonymousObjectMemberDeclarators */:
+		case 520 /* CollectionElements */:
+		case 521 /* Expressions */:
+		case 522 /* WithInitializers */:
 			return slot === 'delimiter' ? '_delimiter' : undefined;
 	}
 	return undefined;
@@ -5095,28 +5373,27 @@ export function settingKey(kind: number, slot: string): string | undefined {
 
 export function itemsSlot(kind: number): string | undefined {
 	switch (kind) {
-		case 274 /* EnumMemberDeclarationList */:
+		case 276 /* EnumMemberDeclarationList */:
 			return 'elements';
 		case 323 /* BracketedArgumentList */:
 			return 'arguments';
 		case 390 /* PropertyPatternClause */:
 			return 'subpatterns';
-		case 454 /* AnonymousObjectCreationExpression */:
+		case 452 /* AnonymousObjectCreationExpression */:
 			return 'anonymousObjectMemberDeclarators';
-		case 459 /* CollectionExpression */:
+		case 457 /* CollectionExpression */:
 			return 'collectionElements';
-		case 463 /* InitializerExpression */:
+		case 461 /* InitializerExpression */:
 			return 'expressions';
-		case 514 /* Attributes */:
-		case 515 /* EnumMemberDeclarationListElements */:
-		case 517 /* Arguments */:
-		case 519 /* ListPatternElements */:
-		case 520 /* Subpatterns */:
-		case 521 /* SwitchExpressionArms */:
-		case 522 /* AnonymousObjectMemberDeclarators */:
-		case 523 /* CollectionElements */:
-		case 524 /* Expressions */:
-		case 525 /* WithInitializers */:
+		case 513 /* EnumMemberDeclarationListElements */:
+		case 515 /* Arguments */:
+		case 516 /* ListPatternElements */:
+		case 517 /* Subpatterns */:
+		case 518 /* SwitchExpressionArms */:
+		case 519 /* AnonymousObjectMemberDeclarators */:
+		case 520 /* CollectionElements */:
+		case 521 /* Expressions */:
+		case 522 /* WithInitializers */:
 			return 'items';
 	}
 	return undefined;
@@ -5124,23 +5401,11 @@ export function itemsSlot(kind: number): string | undefined {
 
 export function itemWrapper(kind: number): ListViewWrapper | undefined {
 	switch (kind) {
-		case 514 /* Attributes */:
-			return {
-				kind: 259 /* Attribute */,
-				content: 'name',
-				decorated: (node, holds) => holds(node, 'attributeArgumentList', '_attribute_argument_list', false)
-			};
-		case 517 /* Arguments */:
-			return {
-				kind: 315 /* Argument */,
-				content: 'content',
-				decorated: (node, holds) => holds(node, 'name', '_name', false) || holds(node, 'modifier', '_modifier', false)
-			};
-		case 520 /* Subpatterns */:
+		case 517 /* Subpatterns */:
 			return {
 				kind: 391 /* Subpattern */,
 				content: 'pattern',
-				decorated: (node, holds) => holds(node, 'subpatternArm', '_subpattern_arm', false)
+				decorated: (node, holds) => holds(node, 'member', '_member', false)
 			};
 	}
 	return undefined;
@@ -5152,16 +5417,15 @@ export function loneDelimiter(_kind: number): readonly [itemsSlot: string, side:
 
 export function shownNames(kind: number): readonly string[] {
 	switch (kind) {
-		case 514 /* Attributes */:
-		case 515 /* EnumMemberDeclarationListElements */:
-		case 517 /* Arguments */:
-		case 519 /* ListPatternElements */:
-		case 520 /* Subpatterns */:
-		case 521 /* SwitchExpressionArms */:
-		case 522 /* AnonymousObjectMemberDeclarators */:
-		case 523 /* CollectionElements */:
-		case 524 /* Expressions */:
-		case 525 /* WithInitializers */:
+		case 513 /* EnumMemberDeclarationListElements */:
+		case 515 /* Arguments */:
+		case 516 /* ListPatternElements */:
+		case 517 /* Subpatterns */:
+		case 518 /* SwitchExpressionArms */:
+		case 519 /* AnonymousObjectMemberDeclarators */:
+		case 520 /* CollectionElements */:
+		case 521 /* Expressions */:
+		case 522 /* WithInitializers */:
 			return ['delimiter'];
 	}
 	return [];
@@ -5169,125 +5433,102 @@ export function shownNames(kind: number): readonly string[] {
 
 export function checkDraft(kind: number, node: Readonly<Record<string, () => unknown>>, handle: EngineHandle): void {
 	switch (kind) {
-		case 209 /* CommentArm2 */:
+		case 168 /* CommentArm2 */:
 			checkDelimited(handle, node, _delimited_buildCommentArm2, [node.content!()]);
+			return;
+		case 558 /* InterpolatedStringExpressionRegular */:
+			checkDelimited(handle, node, _delimited_buildInterpolatedStringExpressionRegular, [node.elements!()]);
+			return;
+		case 559 /* InterpolatedStringExpressionVerbatim */:
+			checkDelimited(handle, node, _delimited_buildInterpolatedStringExpressionVerbatim, [
+				node.interpolationVerbatimStart!(),
+				node.elements!()
+			]);
+			return;
+		case 224 /* CharacterLiteralEscapedSimple */:
+			checkDelimited(handle, node, _delimited_buildCharacterLiteralEscapedSimple, [node.content!()]);
+			return;
+		case 232 /* VerbatimStringLiteralText */:
+			checkDelimited(handle, node, _delimited_buildVerbatimStringLiteralText, [node.content!()]);
 			return;
 	}
 }
 
 export function contentSlot(kind: number): string | undefined {
 	switch (kind) {
-		case 514 /* Attributes */:
-		case 515 /* EnumMemberDeclarationListElements */:
-		case 517 /* Arguments */:
-		case 520 /* Subpatterns */:
-		case 521 /* SwitchExpressionArms */:
-		case 522 /* AnonymousObjectMemberDeclarators */:
-		case 524 /* Expressions */:
-		case 523 /* CollectionElements */:
-		case 525 /* WithInitializers */:
-			return 'items';
-		case 260 /* AttributeArgumentList */:
+		case 263 /* AttributeArgumentList */:
 			return 'attributeArguments';
 		case 294 /* DeclarationList */:
 			return 'declarations';
 		case 286 /* TypeParameterList */:
 			return 'typeParameters';
 		case 288 /* BaseList */:
+		case 329 /* TypeArgumentList */:
 			return 'types';
+		case 544 /* Modifiers */:
 		case 309 /* ParameterList */:
 		case 306 /* BracketedParameterList */:
-		case 274 /* EnumMemberDeclarationList */:
+		case 398 /* ParenthesizedVariableDesignation */:
+		case 475 /* TupleExpression */:
+		case 276 /* EnumMemberDeclarationList */:
 			return 'elements';
+		case 513 /* EnumMemberDeclarationListElements */:
+		case 515 /* Arguments */:
+		case 517 /* Subpatterns */:
+		case 518 /* SwitchExpressionArms */:
+		case 519 /* AnonymousObjectMemberDeclarators */:
+		case 521 /* Expressions */:
+		case 520 /* CollectionElements */:
+		case 522 /* WithInitializers */:
+			return 'items';
 		case 313 /* ArgumentList */:
 		case 323 /* BracketedArgumentList */:
-		case 477 /* TupleExpression */:
+		case 633 /* ElementBindingExpression */:
 			return 'arguments';
 		case 308 /* ExplicitInterfaceSpecifier */:
+		case 443 /* MemberBindingExpression */:
 			return 'name';
 		case 303 /* AccessorList */:
 			return 'accessorDeclarations';
 		case 317 /* ArrowExpressionClause */:
-		case 433 /* WhenClause */:
-		case 442 /* InterpolationAlignmentClause */:
+		case 368 /* CatchFilterClause */:
+		case 431 /* WhenClause */:
+		case 440 /* InterpolationAlignmentClause */:
 			return 'expression';
 		case 334 /* ArrayRankSpecifier */:
-		case 463 /* InitializerExpression */:
-			return 'expressions';
+			return 'lengths';
 		case 316 /* Block */:
 			return 'statements';
-		case 518 /* ForStatementConditionsInitializer */:
-			return 'contents';
 		case 397 /* VariableDesignation */:
-		case 460 /* CollectionElement */:
+		case 458 /* CollectionElement */:
 			return 'content';
 		case 389 /* PositionalPatternClause */:
 			return 'subpatterns';
-		case 398 /* ParenthesizedVariableDesignation */:
-			return 'variableDesignations';
+		case 461 /* InitializerExpression */:
+			return 'expressions';
+		case 566 /* AttributeListPlain */:
+			return 'attributes';
 		case 362 /* SwitchBody */:
-			return 'switchSections';
+			return 'cases';
 	}
 	return undefined;
 }
 
 export function leafText(kind: number, text: string): string | undefined {
 	switch (kind) {
-		case 264 /* AttributeTargetSpecifier */:
-			return D.buildAttributeTargetSpecifier$text(text);
-		case 443 /* InterpolationFormatClause */:
-			return D.buildInterpolationFormatClause$text(text);
-		case 166 /* CharacterLiteralContent */:
-			return D.buildCharacterLiteralContent$text(text);
-		case 168 /* StringLiteralContent */:
+		case 124 /* InterpolationFormatClauseText */:
+			return D.buildInterpolationFormatClauseText$text(text);
+		case 137 /* StringLiteralContent */:
 			return D.buildStringLiteralContent$text(text);
-		case 169 /* StringLiteralEncoding */:
-			return D.buildStringLiteralEncoding$text(text);
-		case 171 /* RawStringLiteralText */:
-			return D.buildRawStringLiteralText$text(text);
 		case 1 /* Identifier */:
 			return D.buildIdentifier$text(text);
-		case 175 /* PreprocIfText2 */:
+		case 143 /* PreprocIfText2 */:
 			return D.buildPreprocIfText2$text(text);
-		case 179 /* PreprocArg */:
+		case 147 /* PreprocArg */:
 			return D.buildPreprocArg$text(text);
-		case 197 /* IntegerLiteralArm1 */:
-			return D.buildIntegerLiteralArm1$text(text);
-		case 198 /* IntegerLiteralArm2 */:
-			return D.buildIntegerLiteralArm2$text(text);
-		case 199 /* IntegerLiteralArm3 */:
-			return D.buildIntegerLiteralArm3$text(text);
-		case 204 /* EscapeSequenceArm1 */:
-			return D.buildEscapeSequenceArm1$text(text);
-		case 205 /* EscapeSequenceArm2 */:
-			return D.buildEscapeSequenceArm2$text(text);
-		case 206 /* EscapeSequenceArm3 */:
-			return D.buildEscapeSequenceArm3$text(text);
-		case 207 /* EscapeSequenceArm4 */:
-			return D.buildEscapeSequenceArm4$text(text);
-		case 547 /* TypeParameterConstraintClass */:
-			return D.buildTypeParameterConstraintClass$text(text);
-		case 234 /* InterpolationRegularStart */:
-			return D.buildInterpolationRegularStart$text(text);
-		case 235 /* InterpolationVerbatimStart */:
-			return D.buildInterpolationVerbatimStart$text(text);
-		case 236 /* InterpolationRawStart */:
-			return D.buildInterpolationRawStart$text(text);
-		case 237 /* InterpolationStartQuote */:
-			return D.buildInterpolationStartQuote$text(text);
-		case 238 /* InterpolationEndQuote */:
-			return D.buildInterpolationEndQuote$text(text);
-		case 239 /* InterpolationOpenBrace */:
-			return D.buildInterpolationOpenBrace$text(text);
-		case 240 /* InterpolationCloseBrace */:
-			return D.buildInterpolationCloseBrace$text(text);
-		case 241 /* StringContent */:
+		case 244 /* StringContent */:
 			return D.buildStringContent$text(text);
-		case 242 /* RawStringStart */:
-			return D.buildRawStringStart$text(text);
-		case 243 /* RawStringEnd */:
-			return D.buildRawStringEnd$text(text);
-		case 244 /* RawStringContent */:
+		case 247 /* RawStringContent */:
 			return D.buildRawStringContent$text(text);
 	}
 	return undefined;
@@ -5295,22 +5536,22 @@ export function leafText(kind: number, text: string): string | undefined {
 
 export function triviaInterior(kind: number): boolean {
 	switch (kind) {
-		case 505 /* PreprocRegion */:
-		case 506 /* PreprocEndregion */:
-		case 507 /* PreprocLine */:
-		case 508 /* PreprocPragma */:
-		case 509 /* PreprocNullable */:
-		case 510 /* PreprocError */:
-		case 511 /* PreprocWarning */:
-		case 512 /* PreprocDefine */:
-		case 513 /* PreprocUndef */:
-		case 208 /* CommentArm1 */:
-		case 209 /* CommentArm2 */:
-		case 526 /* PreprocLineArm1 */:
-		case 527 /* PreprocLineArm2 */:
-		case 528 /* PreprocPragmaArm1 */:
-		case 529 /* PreprocPragmaArm2 */:
-		case 179 /* PreprocArg */:
+		case 504 /* PreprocRegion */:
+		case 505 /* PreprocEndregion */:
+		case 506 /* PreprocLine */:
+		case 507 /* PreprocPragma */:
+		case 508 /* PreprocNullable */:
+		case 509 /* PreprocError */:
+		case 510 /* PreprocWarning */:
+		case 511 /* PreprocDefine */:
+		case 512 /* PreprocUndef */:
+		case 167 /* CommentArm1 */:
+		case 168 /* CommentArm2 */:
+		case 523 /* PreprocLineArm1 */:
+		case 524 /* PreprocLineArm2 */:
+		case 525 /* PreprocPragmaArm1 */:
+		case 526 /* PreprocPragmaArm2 */:
+		case 147 /* PreprocArg */:
 			return true;
 	}
 	return false;

@@ -16,6 +16,8 @@ const engines = await Promise.all(
 	)
 );
 
+const bangOf = (build: Record<string, Builder>): ((...args: unknown[]) => object) => (build.prefixUnaryExpression!.operator as unknown as Builder).bang!;
+
 const text = (node: object): string => String(node).replace(/\s+/g, ' ').trim();
 
 describe.each(engines)('a form that leaves one slot takes its value ($nodeStorage storage, $verifyStructure)', ({ loose, strict, verifyStructure }) => {
@@ -23,11 +25,11 @@ describe.each(engines)('a form that leaves one slot takes its value ($nodeStorag
 	const untyped = build as unknown as Record<string, Builder>;
 
 	it('takes the operand of an operator form', () => {
-		expect(text(build.prefixUnaryExpression.bang('x'))).toBe('!x');
-		expect(text(build.prefixUnaryExpression.bang(build.identifier('x')))).toBe('!x');
-		expect(text(build.postfixUnaryExpression.plusPlus('x'))).toBe('x++');
+		expect(text(build.prefixUnaryExpression.operator.bang('x'))).toBe('!x');
+		expect(text(build.prefixUnaryExpression.operator.bang(build.identifier('x')))).toBe('!x');
+		expect(text(build.postfixUnaryExpression.update.plusPlus('x'))).toBe('x++');
 		expect(text(build.checkedExpression.checked('x'))).toBe('checked(x)');
-		expect(text(strict.build.prefixUnaryExpression.bang(strict.build.identifier('x')))).toBe('!x');
+		expect(text(strict.build.prefixUnaryExpression.operator.bang(strict.build.identifier('x')))).toBe('!x');
 	});
 
 	it('takes the operand of a declared form, as text too', () => {
@@ -37,18 +39,18 @@ describe.each(engines)('a form that leaves one slot takes its value ($nodeStorag
 	});
 
 	it('still takes the config where the builders take loose input, as a kind with one slot does', () => {
-		expect(text(build.prefixUnaryExpression.bang({ expression: 'x' }))).toBe('!x');
+		expect(text(build.prefixUnaryExpression.operator.bang({ argument: 'x' }))).toBe('!x');
 		expect(text(build.ordering.ascending({ expression: 'x' }))).toBe('x ascending');
 		expect(text(build.awaitExpression({ expression: 'x' }))).toBe('await x');
 	});
 
 	it('reads a tagged config as the value, of the form\'s own kind too', () => {
-		expect(text(build.prefixUnaryExpression.bang({ $type: kinds.PrefixUnaryExpression, operator: '-', expression: 'x' }))).toBe('!-x');
+		expect(text(build.prefixUnaryExpression.operator.bang({ $type: kinds.PrefixUnaryExpressionOperator, operator: '-', argument: 'x' }))).toBe('!-x');
 		expect(text(build.ordering.ascending({ $type: kinds.AwaitExpression, expression: 'x' }))).toBe('await x ascending');
 	});
 
 	it('leaves out an optional slot', () => {
-		expect(text(build.gotoStatement.default())).toBe('goto default;');
+		expect(text(build.block(build.gotoStatement.default))).toBe('{ goto default; }');
 		expect(text(build.gotoStatement.case('x'))).toBe('goto case x;');
 	});
 
@@ -85,19 +87,19 @@ describe.each(engines)('a form that leaves one slot takes its value ($nodeStorag
 	});
 
 	it('takes the arguments of a constructor initializer', () => {
-		const [a, b] = [build.argument({ content: 'a' }), build.argument({ content: 'b' })];
+		const [a, b] = [build.identifier('a'), build.identifier('b')];
 		expect(text(build.constructorInitializer.base(a, b))).toBe(': base(a, b)');
 		expect(text(build.constructorInitializer.this())).toBe(': this()');
 	});
 
 	it('takes the value through a parent that seats the form', () => {
-		expect(text(build.constantPattern(build.prefixUnaryExpression.dash('1')))).toBe('-1');
+		expect(text(build.constantPattern(build.prefixUnaryExpression.operator.dash('1')))).toBe('-1');
 		expect(text(build.globalStatement.checked.checked(kinds.BreakStatement))).toBe('checked { break; }');
 	});
 
 	it('writes the form again through a setter', () => {
 		expect(text(build.ordering.ascending('x').$with.expression(build.identifier('y')))).toBe('y ascending');
-		expect(text(build.prefixUnaryExpression.bang('x').$with.expression(build.identifier('y')))).toBe('!y');
+		expect(text(build.prefixUnaryExpression.operator.bang('x').$with.argument(build.identifier('y')))).toBe('!y');
 	});
 
 	it.runIf(verifyStructure === 'runtime')('refuses on a strict engine the config its types refuse, as a kind with one slot does', () => {
@@ -105,14 +107,14 @@ describe.each(engines)('a form that leaves one slot takes its value ($nodeStorag
 		const block = strict.build.block();
 		const refusal = 'a strict factory takes a built node, not a object';
 		expect(() => made.awaitExpression!({ expression: strict.build.identifier('x') })).toThrow(refusal);
-		expect(() => made.prefixUnaryExpression!.bang!({ expression: strict.build.identifier('x') })).toThrow(refusal);
+		expect(() => bangOf(made)({ argument: strict.build.identifier('x') })).toThrow(refusal);
 		expect(() => made.unsafeStatement!({ block })).toThrow(refusal);
 		expect(() => made.checkedStatement!.checked!({ block })).toThrow(refusal);
 		expect(() => made.switchSection!.default!({ statements: [] })).toThrow(refusal);
 	});
 
 	it.runIf(verifyStructure === 'runtime')('refuses a config that gives the slot the form sets', () => {
-		expect(() => untyped.prefixUnaryExpression!.bang!({ expression: 'x', operator: '-' })).toThrow("prefix_unary_expression: undeclared config key 'operator'");
+		expect(() => bangOf(untyped)({ argument: 'x', operator: '-' })).toThrow("prefix_unary_expression_operator: undeclared config key 'operator'");
 		expect(() => untyped.memberAccessExpression!.dot!({ expression: 'x', name: 'y', operator: '->' })).toThrow("member_access_expression: undeclared config key 'operator'");
 	});
 });

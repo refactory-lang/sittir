@@ -21,7 +21,7 @@ describe.each(Object.entries(engines))('a C# method with no body, in %s storage'
 			() => unknown
 		>;
 		expect(read.body!()).toBeUndefined();
-		const built = ir.methodDeclaration!({ returns: read.returns!(), name: 'M', parameters: read.parameters!() });
+		const built = ir.methodDeclaration!({ returnType: read.returnType!(), name: 'M', parameters: read.parameters!() });
 		expect(tokens(built)).toBe('intM(inta);');
 		expect(engine.parse(`abstract class C { abstract ${String(engine.render(built as never))} }`).$errors).toHaveLength(
 			0

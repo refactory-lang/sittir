@@ -60,6 +60,20 @@ describe('portablePathHasFacts', () => {
 		expect(portablePathHasFacts('expression.binary.arithmetic', 'expression.binary.comparison.equal')).toBe(false);
 	});
 
+	it('reads a value nested under another as one value, never as its last segment alone', () => {
+		const field = 'declaration.member.field';
+		for (const [guard, read, holds] of [
+			['.protected', '.private.protected', false],
+			['.static.protected', '.static.private.protected', false],
+			['.private', '.private.protected', true],
+			['.private.protected', '.private.protected', true],
+			['.private.protected', '.static.private.protected', true],
+			['.protected', '.protected.internal', true],
+			['.protected', '.extern.protected.internal', true]
+		] as const)
+			expect(portablePathHasFacts(`${field}${guard}`, `${field}${read}`), `${guard} for ${read}`).toBe(holds);
+	});
+
 	it('holds for no read path when there is none', () => {
 		expect(portablePathHasFacts('declaration', undefined)).toBe(false);
 	});

@@ -246,9 +246,17 @@ Where the vocabulary path list is written: `packages/common/src/portable/vocabul
 
 The source of the vocabulary path list: every kind path of the vocabulary (`readVocabulary`'s `kinds`, which includes the kinds features declare), sorted by code point, one quoted path per line, in a frozen `vocabularyPaths` array declared `as const`, so its element type (`VocabularyPath`) is the union of the paths. After it, the same way, `vocabularyNamespaces`: the vocabulary's namespaces (`Vocabulary::namespaces`). The text is already in the repository's format, so the committed file and this emitter's output compare byte for byte.
 
+### `packages/codegen/src/bindings/vocabulary-paths.ts::emitVocabularyNestedValues`
+
+The source of the module that lists the vocabulary's nested values (`Vocabulary::nestedValues`), sorted by code point, one to a line, in the frozen `vocabularyNestedValues`. It stands in codegen, not beside `vocabularyPaths`, since only generation compares paths by their parts.
+
+### `packages/codegen/src/bindings/vocabulary-paths.ts::VOCABULARY_NESTED_VALUES_FILE`
+
+The file `writeVocabularyPaths` keeps the nested values in, which `portablePathHasFacts` reads.
+
 ### `packages/codegen/src/bindings/vocabulary-paths.ts::writeVocabularyPaths`
 
-Reads the vocabulary and writes `emitVocabularyPaths`'s output to `VOCABULARY_PATHS_FILE`, leaving the file untouched when it already holds that text. Output holding a character past ASCII is refused (`assertAsciiSource`). The path list belongs to no grammar, so it has one writer, `regenerateGrammars`, which calls this once per run before any grammar generates; the per-grammar generations run in parallel and would otherwise race on the file.
+Reads the vocabulary and writes `emitVocabularyPaths`'s output to `VOCABULARY_PATHS_FILE` and `emitVocabularyNestedValues`'s to `VOCABULARY_NESTED_VALUES_FILE`, leaving a file untouched when it already holds that text. Output holding a character past ASCII is refused (`assertAsciiSource`). The path list belongs to no grammar, so it has one writer, `regenerateGrammars`, which calls this once per run before any grammar generates; the per-grammar generations run in parallel and would otherwise race on the file.
 
 ### `packages/codegen/src/bindings/vocabulary.ts::Declared`
 
@@ -1341,7 +1349,7 @@ One slot of `uncapturedKinds`: the read entry, the slot's holder and name, the n
 
 ### `packages/codegen/src/bindings/routes.ts::unreadTokens`
 
-The keywords a read would leave out without a word: for each kind and path, every slot that holds keywords beside other content, with the keywords no route, flag, test or `@dropped` capture of that path accounts for. A keyword's value in a node is its kind id, a number, which the read can't tell from an option's unless it is told which slots hold what. A slot that holds nothing but tokens is an option or a flag and is not listed: another claim's test of it is what makes it matter (`lostIn`). A claim that adds only a test of the keyword accounts for it at the path it refines, and so does a test of the slot's kind where the slot holds one value. The claim is not refused, since most of these keywords are ones the language itself refuses there, such as java's `private` on an interface's constant: the build table stamps them on the arm (`PortableBuildArm::unreadTokens`) and the read keeps the node when it meets one.
+The keywords a read would leave out without a word: for each kind and path, every slot that holds keywords beside other content, with the keywords no route, flag, test or `@dropped` capture of that path accounts for. A keyword's value in a node is its kind id, a number, which the read can't tell from an option's unless it is told which slots hold what. A single slot that holds nothing but tokens is an option or a flag and is not listed: another claim's test of it is what makes it matter (`lostIn`). A list of tokens is listed, since each of its words says something of its own (a modifier list's `extern`). A claim that adds only a test of the keyword accounts for it at the path it refines, and so does a test of the slot's kind where the slot holds one value. The claim is not refused, since most of these keywords are ones the language itself refuses there, such as java's `private` on an interface's constant: the build table stamps them on the arm (`PortableBuildArm::unreadTokens`) and the read keeps the node when it meets one.
 
 ### `packages/codegen/src/bindings/routes.ts::UnreadTokens`
 
@@ -2077,6 +2085,10 @@ The vocabulary the bindings read claims against. Its `namespaces` (`vocabularyNa
 
 `aliases` lists the aliases of the view: all of them in the whole vocabulary, and in a composition's view the base's and those its features own.
 
+### `packages/codegen/src/bindings/vocabulary.ts::Vocabulary::nestedValues`
+
+The values of a path's facts that stand under another value of the same fact, each as the two segments, such as `private.protected`. A guard takes such a pair as one value (`pathHasFacts`).
+
 ### `packages/codegen/src/bindings/vocabulary.ts::Vocabulary::synonyms`
 
 The synonyms the vocabulary resolves.
@@ -2535,7 +2547,7 @@ Whether a portable read entry's condition holds for a value: its plan, run by `h
 
 ### `packages/codegen/src/bindings/read-entries.ts::portablePathHasFacts`
 
-Whether a read path names every fact in a guard path (`pathHasFacts`), over the generated `vocabularyNamespaces`. Namespace kind admission and the paths each guard holds for ask it at generation; no guard compares paths by their parts at run time.
+Whether a read path names every fact in a guard path (`pathHasFacts`), over the generated `vocabularyNamespaces` and `vocabularyNestedValues`. Namespace kind admission and the paths each guard holds for ask it at generation; no guard compares paths by their parts at run time.
 
 ### `packages/codegen/src/bindings/read-entries.ts::portableRowHasFacts`
 

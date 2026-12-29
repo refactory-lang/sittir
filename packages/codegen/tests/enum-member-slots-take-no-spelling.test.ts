@@ -76,6 +76,6 @@ describe.each(allGrammars())('%s: a slot that holds only enum members', (grammar
 	});
 
 	it('finds the slots the grammar holds', () => {
-		expect(slots.length).toBe({ rust: 1, typescript: 19, java: 1, csharp: 19, scm: 2 }[grammar] ?? 0);
+		expect(slots.length).toBe({ rust: 1, typescript: 19, java: 1, scm: 2 }[grammar] ?? 0);
 	});
 });

@@ -9,71 +9,6 @@ See [AGENTS.md § Wave-style decomposition before commits](../../AGENTS.md).
 
 ---
 
-### `packages/codegen/src/emitters/consts.ts::collectBitflagBindings`
-
-```text
-/**
- * Walk the NodeMap and collect one BitflagBinding per bitflag-
- * classified field across all structural and group kinds. Resolves
- * the const name with collision disambiguation — fields whose name
- * collapses to the same PascalCase identifier across kinds get a
- * kind-prefixed name instead of the bare field-name form.
- */
-```
-
-#### body
-
-```text
-// Disambiguate collisions: a bare name used by more than one kind
-// gets the prefixed form for every occurrence.
-```
-
-### `packages/codegen/src/emitters/consts.ts::bitflagBareConstName`
-
-```text
-/**
- * Compute the const enum name for a bitflag field from its property
- * name alone (collision-free form).
- *
- * Examples: `modifiers` → `Modifiers`, `functionModifiers` → `FunctionModifiers`.
- */
-```
-
-### `packages/codegen/src/emitters/consts.ts::bitflagPrefixedConstName`
-
-```text
-/**
- * Compute the disambiguated const enum name by prefixing the parent
- * kind.
- *
- * Example: `class_declaration.modifiers` → `ClassDeclarationModifiers`.
- */
-```
-
-### `packages/codegen/src/emitters/consts.ts::resolveBitflagConstName`
-
-```text
-/**
- * Resolve the bitflag const name for a given kind + field pair.
- *
- * This must agree with {@link collectBitflagBindings} — callers in
- * other emitters (types / factories / from) use this to reference the
- * emitted name.
- */
-```
-
-#### body
-
-```text
-// Recompute the collision map so callers don't have to thread it.
-```
-
-#### body
-
-```text
-// Ignore k/n unused warning — bareCounts only cares about collisions.
-```
-
 ### `packages/codegen/src/emitters/emit.ts::emitAll`
 
 ```text
@@ -95,11 +30,11 @@ read the third pass's rules.
 
 ### `packages/codegen/src/emitters/consts.ts::constsEmitInput`
 
-What `src/consts.ts` depends on: the kinds with an inner side (`INNER_SITES`, sorted: `$trivia.inner` writes only to a node of one of them), and one enum per bitflag field (`bitflagEnumsOf`), read by the generated `wrap.ts`, `factories/coerce.ts`, `utils.ts` and, through the imports `types.ts` builds with `resolveBitflagConstName`, the types. Kind names and ids are not repeated: `KIND_NAMES` and `TSKindId` in `types.ts` are their one source.
+What `src/consts.ts` depends on: the kinds with an inner side (`INNER_SITES`, sorted: `$trivia.inner` writes only to a node of one of them). Kind names and ids are not repeated: `KIND_NAMES` and `TSKindId` in `types.ts` are their one source.
 
 ### `packages/codegen/src/emitters/pinned/consts.ts::emitConsts`
 
-Writes the generated `consts.ts` from the consts input through the pinned builders: the `INNER_SITES` set of kinds whose template renders an inner side, and one `export enum` per bitflag field (`None = 0` first when the set may be empty, then each member as `1 << shift`). Every string goes through `stringOf`, so a character past ASCII stays a `\u` escape in the written text.
+Writes the generated `consts.ts` from the consts input through the pinned builders: the `INNER_SITES` set of kinds whose template renders an inner side. Every string goes through `stringOf`, so a character past ASCII stays a `\u` escape in the written text.
 
 ### `packages/codegen/src/emitters/is.ts::isEmitInput`
 
@@ -183,25 +118,9 @@ Writes the generated `is.ts` from the guards input through the pinned builders: 
 
 A `_holds_*` function compares the kind with the runs of adjacent ids it holds for, split in half until at most three runs are left. A range would also take a fraction between two ids, so whoever calls a `_holds_*` function has checked that the kind is a whole number: `holdsKinds` for the guards, `isMember` for its own argument. A supertype's ids lie too far apart for a `switch` to become a jump table: it is compared case by case, which costs more than a set's lookup, where the split comparisons cost less.
 
-### `packages/codegen/src/emitters/consts.ts::BitflagBinding`
-
-A bitflag field of a kind, with the const name it takes (the bare name, or the kind-prefixed one when two fields share it) and its keyword values, in order.
-
-### `packages/codegen/src/emitters/consts.ts::bitflagEnumsOf`
-
-The enums of the bindings: sorted by const name, one per name when two fields collapse to the same name and carry the same keyword set, each member numbered by its place in the values and named by its punctuation mnemonic or its pascal case.
-
-### `packages/codegen/src/emitters/inputs/consts-options.ts::BitflagMemberInput`
-
-A member of a bitflag enum: its name and the bit it sets (`1 << shift`).
-
-### `packages/codegen/src/emitters/inputs/consts-options.ts::BitflagEnumInput`
-
-A bitflag enum: its name, the kind and field it is for, whether it has a `None` member, and its members.
-
 ### `packages/codegen/src/emitters/inputs/consts-options.ts::ConstsEmitInput`
 
-The emit input of `src/consts.ts`: the token interiors and the inner kinds, both sorted, and the bitflag enums, sorted and deduplicated by name.
+The emit input of `src/consts.ts`: the token interiors and the inner kinds, both sorted.
 
 ### `packages/codegen/src/emitters/pinned/engine-modules.ts::emitRenderEngine`
 
@@ -826,7 +745,7 @@ A list owner's storage expression passes through `hydrateStored` before the shar
  * and the `$with` block. Each convention resolves its own per-field
  * storage-value expression (`valueSourceFor`) up front — this is where the
  * three genuinely differ (raw `child`/`children` vs a bare param name vs
- * `config.<key>` routed through the boolean/bitflag/kindEnum coercion
+ * `config.<key>` routed through the boolean/kindEnum coercion
  * helpers), not in how storage/getters/the `withMethods` wrapper get built.
  */
 ```
@@ -2747,8 +2666,6 @@ The stored value of a caller's input to a slot with a blank arm: `null` is the b
  *   `AnyNode`'s existing kind_id branch already resolves it correctly,
  *   and redirecting it to `String` breaks it (converting a raw napi Number
  *   into a Rust `String` fails).
- * - `'bitflag'` — also NOT covered; a separate concern with no observed
- *   regression.
  *
  * Multiple/array-multiplicity slots are also excluded (`undefined`) — no
  * observed case needs a `Vec<String>` carrier yet; safer to fall through to
@@ -2757,7 +2674,7 @@ The stored value of a caller's input to a slot with a blank arm: `null` is the b
 ```
 
 ```text
-// hidden kindEnum / bitflag — existing per-slot/AnyNode path already handles these correctly.
+// hidden kindEnum — existing per-slot/AnyNode path already handles these correctly.
 ```
 
 #### token interior
@@ -3828,7 +3745,7 @@ Whether a dummy stub of `kind` can be built without re-entering `blocked` (the k
 
 ### `packages/codegen/src/emitters/test.ts::stubKindsOf`
 
-The kinds a field's dummy must build a stub from: none when `dummyValueForField` fills it without one (a pattern sample, a text enum, a boolean, a bitflag or a kind enum), otherwise its `slotKindNames`. `dummyValueForField` and `stubCloses` both read it.
+The kinds a field's dummy must build a stub from: none when `dummyValueForField` fills it without one (a pattern sample, a text enum, a boolean or a kind enum), otherwise its `slotKindNames`. `dummyValueForField` and `stubCloses` both read it.
 
 ### `packages/codegen/src/emitters/test.ts::dummyValueForField`
 
@@ -3841,7 +3758,7 @@ The kinds a field's dummy must build a stub from: none when `dummyValueForField`
  * Dispatches on the field's actual storage classification
  * ({@link resolveFieldStorageInfo}) before falling back to node-ref
  * resolution:
- *  - `boolean` / `bitflag` / `kindEnum` fields are terminal *text* fields at
+ *  - `boolean` / `kindEnum` fields are terminal *text* fields at
  *    the factory Config surface (coerced by the slot's function et al.)
  *    — the dummy is the bare literal text, never a `{ $type, $text }` stub.
  *  - Node-ref fields resolve to a concrete kind within the field's own
@@ -3854,9 +3771,9 @@ The kinds a field's dummy must build a stub from: none when `dummyValueForField`
 #### body
 
 ```text
-// `boolean` / `bitflag` / `kindEnum` bare-literal shortcuts are only valid
+// `boolean` / `kindEnum` bare-literal shortcuts are only valid
 // at depth 0 (the top-level Config object passed to `ir.<kind>(...)`) —
-// the FACTORY's `coerceBooleanKeywordStorage` / `coerceBitflagStorage` /
+// the FACTORY's `coerceBooleanKeywordStorage` /
 // slot-function calls are what turn those literals into the
 // numeric/node shape the native wire expects. At depth > 0 we are
 // splicing a RAW object literal directly (see {@link buildDummyStub}) —
@@ -4934,29 +4851,6 @@ The setter names of a kind, from the emitter that writes them (`FactoryEmitter::
 	 */
 ```
 
-### `packages/codegen/src/emitters/consts.ts::PUNCT_MNEMONIC`
-
-```text
-/**
- * Convert a keyword string to a valid PascalCase const-enum member.
- * Strips non-word characters and PascalCases each segment.
- *
- * Examples: `async` → `Async`, `pub(crate)` → `PubCrate`.
- *
- * Pure-punctuation literals (e.g. python comparison operators `<`,
- * `>=`, `!=`) all have zero word segments after the non-word strip;
- * routing them all through the `Unknown` fallback produced duplicate
- * enum members that `tsgo` / TS-native rejects with `Identifier X has
- * already been declared`. Map the most common operator punctuation
- * to mnemonic names so each literal produces a distinct identifier.
- * The table intentionally covers comparison + bitwise + logical +
- * assignment forms shared across rust / ts / python grammars; any
- * literal not in the table still falls through to the
- * char-code-based fallback below, which generates a unique name per
- * literal (prefixed `Op_<codepoints>`) so duplicates never collide.
- */
-```
-
 ### `packages/codegen/src/emitters/is.ts::RESERVED_GUARD_NAMES`
 
 ```text
@@ -5626,7 +5520,7 @@ The leaf shape of a kind's guard. A pattern leaf is `'text'` and is tested like 
 /** A non-empty repeated field: its loose resolver returns its resolved
  *  items as the storage's `NonEmptyArray`, which the loose input type
  *  proves, and its kind's structure row and non-empty proof list it.
- *  Keyword-presence fields (boolean / bitflag) are a brand rather than an
+ *  Keyword-presence fields (boolean / count) are a scalar rather than an
  *  array on the Config surface, so they are not one even when the
  *  underlying values are repeat1. */
 ```
@@ -6185,7 +6079,7 @@ The text of the types module's input, for callers that need only the public surf
 ```text
 // Placeholder for the @sittir/types import — patched in below once the
 // body is emitted so we only import names actually referenced (avoids
-// `no-unused-vars` on grammars that don't use ConfigOf / Bitflag).
+// `no-unused-vars` on grammars that don't use ConfigOf).
 ```
 
 #### body
@@ -6330,14 +6224,6 @@ The text of the types module's input, for callers that need only the public surf
 #### body
 
 ```text
-// Splice in the bitflag const-enum import after the main header imports.
-// Collected during emit so only consts actually referenced by `Bitflag<>`
-// expressions are imported — no dead identifiers.
-```
-
-#### body
-
-```text
 // Header layout: comment, blank, grammar import, sittir import, blank.
 // Insert the consts import after the sittir import.
 ```
@@ -6348,8 +6234,7 @@ The text of the types module's input, for callers that need only the public surf
 // Patch the @sittir/types import: include only names referenced in the
 // emitted body. Always-used: NodeNs/Terminal/NonEmptyArray/BooleanKeyword.
 // Optional: ConfigOf
-// (used by polymorph dispatcher signatures), Bitflag / KindEnum (used by
-// bitflag-typed fields). Empty grammars don't pull any of these, so emitting
+// (used by polymorph dispatcher signatures), KindEnum. Empty grammars don't pull any of these, so emitting
 // them unconditionally trips `no-unused-vars` on the generated package.
 ```
 
@@ -7510,29 +7395,6 @@ site, including the kind-derived literals the list then drops.
 Emits `consts.ts`: the runtime tables generated code reads from the grammar
 package itself. Consumes the NodeMap directly.
 
-### `packages/codegen/src/emitters/consts.ts::bitflagMemberName`
-
-#### body
-
-```text
-// Pure-punctuation mnemonic fast path — produces distinct names
-// for common operators without depending on word segmentation.
-```
-
-#### body
-
-```text
-// Unknown punctuation — hash the literal's char codes into a
-// stable suffix so repeated fallbacks don't collide. Prefixed
-// `Op_` to make it readable + obviously-a-fallback at a glance.
-```
-
-#### body
-
-```text
-// Prefix a leading digit so the name is a valid identifier.
-```
-
 ### `packages/codegen/src/emitters/kind-id-rust.ts::module`
 
 ```text
@@ -8439,7 +8301,7 @@ The block of a pattern leaf. The builder checks its pattern at run time, so the 
 #### body
 
 ```text
-// Keyword-presence brands (boolean / bitflag) take a number / scalar at
+// Keyword-presence fields (boolean / count) take a number / scalar at
 // the Config surface, not an UntypedNode / array. Pre-empt the generic
 // structural fallback below.
 ```
@@ -8597,9 +8459,9 @@ The element a spread kind's coercer resolves for its sole slot: the slot's eleme
 ### `packages/codegen/src/emitters/shared.ts::resolvesLooseInput`
 
 Whether a slot's `from()` coercer resolves loose input rather than passing it to the raw factory as it stands: always
-when the slot has no literal values, and also when it mixes literals with leaf or branch kinds, so a bare string
+when the slot is a list, whose words each become a kind id (`modifiers: ['static']`), or has no literal values, and also when it mixes literals with leaf or branch kinds, so a bare string
 still reaches the slot's node kinds (`object_pattern` properties beside the keyword arms a shorthand property
-admits). A slot of literals only passes its input through; the raw factory's literal coercion handles it.
+admits). A single slot of literals only passes its input through; the raw factory's literal coercion handles it.
 
 ### `packages/codegen/src/emitters/from.ts::emitChildrenFrom`
 
@@ -10577,7 +10439,8 @@ The delimiter a list takes when unset: its site, and whether its trailing delimi
 The facts a delimited kind's delimiters are chosen by when its content changes
 (`sittir_core::delimiters::fill`): the slots that hold them, the content slots the
 choice reads, and the kind's delimiter spec from its model facets. A facet kind
-with no kind id, or a run or escape that is not one character, fails codegen.
+with no kind id, or a run or escape that is not one character, fails codegen. A
+kind whose facets name neither arms nor a run chooses nothing, so it has none.
 
 ### `packages/codegen/src/emitters/render-module.ts::prepareFunctionOf`
 
@@ -10813,7 +10676,7 @@ The storage of one slot value, before the keyword-text rejection. A list slot (`
 
 ### `packages/codegen/src/emitters/factories.ts::slotStorageCoercion`
 
-The runtime helper one slot value is stored through, by the slot's storage encoding (`resolveFieldStorageInfo`): `strictBooleanStorage` or `coerceBooleanKeywordStorage`, `countStorage` with the slot's minimum and name, `coerceBitflagStorage` with the slot's texts, `kindIdStorage` for a strict kind-enum or mixed slot, and the option's own function (`optionSlotFunction`, marked `generated`) with the slot's name for an option that takes a text (`optionOf` names its owner); `undefined` for a verbatim slot, or an enum slot without kind entries. `typed` says whether the helper takes the slot's storage type. `storedSlotValueExpr` emits it and `collectStorageCoercionImports` imports it, so they cannot disagree.
+The runtime helper one slot value is stored through, by the slot's storage encoding (`resolveFieldStorageInfo`): `strictBooleanStorage` or `coerceBooleanKeywordStorage`, `countStorage` with the slot's minimum and name, `kindIdStorage` for a strict kind-enum or mixed slot, and the option's own function (`optionSlotFunction`, marked `generated`) with the slot's name for an option that takes a text (`optionOf` names its owner); `undefined` for a verbatim slot, or an enum slot without kind entries. `typed` says whether the helper takes the slot's storage type. `storedSlotValueExpr` emits it and `collectStorageCoercionImports` imports it, so they cannot disagree.
 
 ### `packages/codegen/src/emitters/factories.ts::storageCallExpr`
 
@@ -11262,13 +11125,13 @@ A refusing signature as a function type, printed from the shape `refusingParam` 
 
 ### `packages/codegen/src/emitters/node-projection.ts::SCALAR_STORAGE`
 
-The `FieldStorageKind`s whose value is not a node: `boolean` and `bitflag`
+The `FieldStorageKind`s whose value is not a node: `boolean`
 presence, and the `kindEnum` / `mixedEnum` kind ids. `verbatim` stores the
 node.
 
 ### `packages/codegen/src/emitters/node-projection.ts::isScalarStorage`
 
-Whether a slot stores what it holds as a scalar (a presence flag, a bit flag or a kind id) over a non-empty set of kinds. The reader's `scalar` slot attribute asks it, so a child a slot stores as a unit variant keeps no trivia, and the trivia view's owners come from the same placement (`EngineGrammar::sides_at`).
+Whether a slot stores what it holds as a scalar (a presence flag or a kind id) over a non-empty set of kinds. The reader's `scalar` slot attribute asks it, so a child a slot stores as a unit variant keeps no trivia, and the trivia view's owners come from the same placement (`EngineGrammar::sides_at`).
 
 ### `packages/codegen/src/emitters/node-projection.ts::ReadNames`
 
@@ -12010,7 +11873,7 @@ A fold table: the raw symbol ids each shown kind id takes.
 
 ### `packages/codegen/src/emitters/node-model-read.ts::isWrittenListStorage`
 
-Whether a slot of a written node-model record stores a list: it repeats (`multiple`) and its storage doesn't collapse the repeat into one value (`storageCollapsesMultiplicity`). The record keeps a count's `multiple: true`, the multiplicity of the tree; the factory metadata (`factorySlotMetaOf`) and the bindings' slot model (`slotModelOf`) both take `multiple` from here, so no reader of the record indexes a count, a flag or a bitflag as a list.
+Whether a slot of a written node-model record stores a list: it repeats (`multiple`) and its storage doesn't collapse the repeat into one value (`storageCollapsesMultiplicity`). The record keeps a count's `multiple: true`, the multiplicity of the tree; the factory metadata (`factorySlotMetaOf`) and the bindings' slot model (`slotModelOf`) both take `multiple` from here, so no reader of the record indexes a count or a flag as a list.
 
 ### `packages/codegen/src/emitters/node-projection.ts::displayClaimedIds`
 
@@ -12909,7 +12772,7 @@ Where the kinds of a path hold different slots, the ones that hold the same slot
 
 Of arms that meet in one place, a holder slot that takes them all or the root where none has a holder, and that no other test parts, the one that needs more slots and builds no slot the others don't build is tried first, tested by the slots it needs: a structure that gives them all is that form's, and any other falls through to the wider one. Arms that never stand in one place are left to their places, so the arm that covers the others still builds standing alone (typescript's type parameter against the `infer` form of a conditional type).
 
-A list whose container may be written empty is not needed by its arm: the read gives an empty list for it, and the build writes the empty container. Beside an arm of the same path that has no such slot, giving the list is what tells the arms apart, so there the arm needs it. The list may stand any number of containers down, as long as the first is always there: typescript's `export {} from "m"` holds its `names` in a specifier list its clause may leave out, and `export * from "m"` has no `names`.
+A list whose container may be written empty is not needed by its arm: the read gives an empty list for it, and the build writes the empty container. Beside an arm of the same path that has no such slot, giving the list is what tells the arms apart, so there the arm needs it. The list may stand any number of containers down, as long as the first is always there: typescript's `export {} from "m"` holds its `names` in a specifier list its clause may leave out, and `export * from "m"` has no `names`. A container the grammar may leave out counts as always there where the arm's claim says it stands: C#'s `x is ()` and `x is {}` are one kind, and `arguments: []` is what makes the first. Its list is needed only when nothing else the other arm needs tells the two apart; a list both arms hold does not, since either may read it empty.
 
 A route that takes one value out of a slot holding a list builds that item where it is given and leaves it out where it isn't, unless the claim's own test says the list holds such an item. A route reads every kind its slot shows but those another route of the claim takes. A kind that is shown for copies goes to the other routes where each copy it is shown for there is one they take, so java's typed parameter list, shown as `formal_parameters`, isn't read a second time as a whole. Where several routes, presets and flags fill one list, each carries the place its kinds have among those the slot names (`PortableSlotStep::order`), and the routes of one portable slot through different holders come in the order the grammar writes them, so a list builds in the grammar's order whichever order the claims are written in: java's `<T> @A int f()` holds its annotations before and after its type parameters.
 
@@ -13289,7 +13152,7 @@ The name prefix of a kind's shared object member functions (`object<TypeName>`):
 
 ### `packages/codegen/src/emitters/factories.ts::foldSlotsOf`
 
-The slots a fold's builder gives values for, in the order its config lists them: the config's slots, or a list's one item slot. Empty for a kind that is no fold. `foldBuiltType` and the emitted `FoldFacts` table both read it, so a builder names no slot the table lacks.
+The slots a fold's builder gives values for, in the order its config lists them: the config's slots that hold nodes, those whose values tell the folded kinds apart (a keyword slot that one folded kind gives fewer words than another, as C#'s attribute target), or a list's one item slot. Empty for a kind that is no fold. `foldBuiltType` and the emitted `FoldFacts` table both read it, so a builder names no slot the table lacks.
 
 ### `packages/codegen/src/emitters/factories.ts::FoldInput`
 

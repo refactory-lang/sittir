@@ -18,11 +18,11 @@ describe.each(['arena', 'object'] as const)('a declaration with modifiers, its s
 
 	it('takes its own modifiers back', () => {
 		const node = struct();
-		expect(String(cs.render(node.$with.modifiers(...node.modifiers()!)))).toBe('public struct F { }');
+		expect(String(cs.render(node.$with.modifiers(node.modifiers()!)))).toBe('public struct F { }');
 	});
 
 	it('refuses a list in a slot that holds one value', () => {
-		const parameter = cs.parse('interface I<in T> { }\n').$query().$descendants.ofType(cs.kinds.TypeParameter).at(0)!;
-		expect(() => parameter.$with.operator([parameter.operator()!] as never)).toThrow('TypeParameter.operator: holds one value, not a list');
+		const checked = cs.parse('int x = checked(y);\n').$query().$descendants.ofType(cs.kinds.CheckedExpression).at(0)!;
+		expect(() => checked.$with.operator([checked.operator()] as never)).toThrow('CheckedExpression.operator: holds one value, not a list');
 	});
 });

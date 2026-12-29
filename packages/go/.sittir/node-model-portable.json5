@@ -3456,17 +3456,6 @@
           ]
         },
         {
-          "name": "typeParameters",
-          "route": "slot",
-          "slot": "type_parameters",
-          "path": [
-            {
-              "owner": "function_declaration",
-              "slot": "type_parameters"
-            }
-          ]
-        },
-        {
           "name": "results",
           "route": "slot",
           "slot": "results",
@@ -4898,17 +4887,6 @@
             {
               "owner": "method_declaration",
               "slot": "name"
-            }
-          ]
-        },
-        {
-          "name": "typeParameters",
-          "route": "slot",
-          "slot": "type_parameters",
-          "path": [
-            {
-              "owner": "method_declaration",
-              "slot": "type_parameters"
             }
           ]
         },

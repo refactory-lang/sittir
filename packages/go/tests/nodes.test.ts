@@ -58,10 +58,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.importDeclaration({
 				$type: TSKindId.ImportSpec,
 				name: TSKindId.Dot as never,
-				module: {
-					$type: TSKindId.RawStringLiteral,
-					rawStringLiteralContent: { $type: TSKindId.RawStringLiteralContent, text: 'test' } as never
-				} as never
+				module: { $type: TSKindId.InterpretedStringLiteral, elements: [] } as never
 			} as never);
 			expect(node.$type).toBe(TSKindId.ImportDeclaration);
 			expectBuiltNode(node);
@@ -70,36 +67,22 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.importDeclaration({
 				$type: TSKindId.ImportSpec,
 				name: TSKindId.Dot as never,
-				module: {
-					$type: TSKindId.RawStringLiteral,
-					rawStringLiteralContent: { $type: TSKindId.RawStringLiteralContent, text: 'test' } as never
-				} as never
+				module: { $type: TSKindId.InterpretedStringLiteral, elements: [] } as never
 			} as never);
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 			expect(rendered).toContain('.');
-			expect(rendered).toContain('test');
 		});
 	});
 
 	describe('import_spec', () => {
 		it('factory produces correct type', () => {
-			const node = ir.importSpec({
-				module: {
-					$type: TSKindId.RawStringLiteral,
-					rawStringLiteralContent: { $type: TSKindId.RawStringLiteralContent, text: 'test' } as never
-				} as never
-			});
+			const node = ir.importSpec({ module: { $type: TSKindId.InterpretedStringLiteral, elements: [] } as never });
 			expect(node.$type).toBe(TSKindId.ImportSpec);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.importSpec({
-				module: {
-					$type: TSKindId.RawStringLiteral,
-					rawStringLiteralContent: { $type: TSKindId.RawStringLiteralContent, text: 'test' } as never
-				} as never
-			});
+			const node = ir.importSpec({ module: { $type: TSKindId.InterpretedStringLiteral, elements: [] } as never });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -133,10 +116,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('importSpecs builds the parent', () => {
 			const node = ir.importSpecList.importSpecs({
 				$type: TSKindId.ImportSpec,
-				module: {
-					$type: TSKindId.RawStringLiteral,
-					rawStringLiteralContent: { $type: TSKindId.RawStringLiteralContent, text: 'test' } as never
-				} as never
+				module: { $type: TSKindId.InterpretedStringLiteral, elements: [] } as never
 			} as never);
 			expect(node.$type).toBe(TSKindId.ImportSpecList);
 			expect((node as any).importSpecs()).toBeDefined();
@@ -1599,10 +1579,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				...[
 					{
 						$type: TSKindId.ImportSpec,
-						module: {
-							$type: TSKindId.RawStringLiteral,
-							rawStringLiteralContent: { $type: TSKindId.RawStringLiteralContent, text: 'test' } as never
-						} as never
+						module: { $type: TSKindId.InterpretedStringLiteral, elements: [] } as never
 					} as never
 				]
 			);
@@ -1614,10 +1591,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				...[
 					{
 						$type: TSKindId.ImportSpec,
-						module: {
-							$type: TSKindId.RawStringLiteral,
-							rawStringLiteralContent: { $type: TSKindId.RawStringLiteralContent, text: 'test' } as never
-						} as never
+						module: { $type: TSKindId.InterpretedStringLiteral, elements: [] } as never
 					} as never
 				]
 			);

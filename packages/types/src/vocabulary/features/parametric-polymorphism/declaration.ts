@@ -13,14 +13,6 @@ export namespace Declaration {
 			export interface Trait<G extends GrammarMap, K extends Under<'declaration.type.interface.trait'> = 'declaration.type.interface.trait'> {
 			}
 		}
-		export interface TypeAlias<G extends GrammarMap, K extends Under<'declaration.type.type_alias'> = 'declaration.type.type_alias'> {
-			readonly typeParameters?: Slot<
-				G,
-				K,
-				'typeParameters',
-				| V.Declaration.TypeParameter.Any<G>
-			>[];
-		}
 		export namespace TypeAlias {
 			export interface Associated<G extends GrammarMap, K extends Under<'declaration.type.type_alias.associated'> = 'declaration.type.type_alias.associated'> {
 			}
@@ -32,18 +24,7 @@ export namespace Declaration {
 		export interface Constructor<G extends GrammarMap, K extends Under<'declaration.member.constructor'> = 'declaration.member.constructor'> {
 		}
 		export interface Method<G extends GrammarMap, K extends Under<'declaration.member.method'> = 'declaration.member.method'> {
-			readonly typeParameters?:
-				Slot<
-				G,
-				K,
-				'typeParameters',
-				| V.Declaration.TypeParameter.Any<G>
-			> | Slot<
-				G,
-				K,
-				'typeParameters',
-				| V.Declaration.TypeParameter.Any<G>
-			>[];
+			readonly typeParameters?: Slot<G, K, 'typeParameters', V.Declaration.TypeParameter.Any<G>>[];
 		}
 		export namespace Method {
 			export interface Signature<G extends GrammarMap, K extends Under<'declaration.member.method.signature'> = 'declaration.member.method.signature'> {
