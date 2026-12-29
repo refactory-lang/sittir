@@ -10,11 +10,13 @@ type SegmentsMayMeet<A extends string, B extends string> = [A & B] extends [neve
 	? false
 	: A extends `${infer HeadA}.${infer RestA}`
 		? B extends `${infer HeadB}.${infer RestB}`
-			? string extends HeadA | HeadB
+			? {} extends Record<HeadA, 1>
 				? true
-				: [HeadA & HeadB] extends [never]
-					? false
-					: SegmentsMayMeet<RestA, RestB>
+				: {} extends Record<HeadB, 1>
+					? true
+					: [HeadA & HeadB] extends [never]
+						? false
+						: SegmentsMayMeet<RestA, RestB>
 			: true
 		: true;
 

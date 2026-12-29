@@ -87,6 +87,13 @@ describe('the portable surface', async () => {
 		void test;
 	});
 
+	it('compares no segment that an interpolation can stretch over a dot', () => {
+		const test = (value: { readonly $path: `declaration${string}.method.${string}`; readonly body: string }) => {
+			if (engine.is.declaration.member.method.class(value)) expectTypeOf(value.body).toEqualTypeOf<string>();
+		};
+		void test;
+	});
+
 	it("is the engine the language's own createEngine makes", async () => {
 		expectTypeOf(await python.createEngine({ api: 'portable' })).toEqualTypeOf<typeof engine>();
 		expectTypeOf(await python.createEngine({ api: 'strict' })).toEqualTypeOf<typeof strict>();
