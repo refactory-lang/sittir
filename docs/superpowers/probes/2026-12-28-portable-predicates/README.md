@@ -1,6 +1,6 @@
 # One portable query predicate across grammars
 
-**Audit and proposed design · 28 December 2026.** Make `identifier` the portable family and `identifier.simple` and `identifier.qualified` its concrete name-bearing children. Keep the low-level API intact. The [second part](read-lowerings.md) specifies the path migration, compiler changes, first shipped predicates and feature contributions. [Current query examples](read-rules.mjs) and [measured refusals](#what-the-recorder-accepts) show where the compiler needs help.
+**Audit and proposed design · 28 December 2026.** Make `identifier` the portable family and `identifier.simple` and `identifier.qualified` its concrete name-bearing children. Keep the low-level API intact. The [second part](read-lowerings.md) specifies the path migration, compiler changes, predicate compilation and feature contributions. The [shared-interface review](role-review.md) classifies all 74 repeated slot spellings and [tests native execution](role-review.md#what-actually-ran-natively). [Current query examples](read-rules.mjs) and [measured refusals](#what-the-recorder-accepts) show where the compiler needs help.
 
 ## Coverage
 
@@ -92,7 +92,7 @@ The rows are design witnesses based on the bindings. Only the cases in the two n
 
 ### Names, members and calls
 
-The [identifier vocabulary](https://github.com/refactory-lang/sittir/blob/0ffdba7030c0a9e023c5c0dbcd306fbc78e2d686/packages/types/src/vocabulary/identifier.ts) already makes dotted, nested, scoped and path synonyms of qualified. [Expression](https://github.com/refactory-lang/sittir/blob/0ffdba7030c0a9e023c5c0dbcd306fbc78e2d686/packages/types/src/vocabulary/expression.ts) gives a member an object and a property. A property may be numeric. An identifier's scalar value and a qualified identifier's name are distinct inputs. A qualifier is optional. Asking for the final name must not change whole-text equality or imply that a qualifier exists.
+The [identifier vocabulary](https://github.com/refactory-lang/sittir/blob/0ffdba7030c0a9e023c5c0dbcd306fbc78e2d686/packages/types/src/vocabulary/identifier.ts) already makes dotted, nested, scoped and path synonyms of qualified. [Expression](https://github.com/refactory-lang/sittir/blob/0ffdba7030c0a9e023c5c0dbcd306fbc78e2d686/packages/types/src/vocabulary/expression.ts) gives a member an object and a property. A property may be numeric. An identifier's scalar value and a qualified identifier's name are distinct inputs. A qualifier is optional. Keep identifier text comparisons exact and qualifier presence independent. The proposal broadens only portable call `callee.eq(text)` with a terminal-name alternative.
 
 | Language | Written example | Expected read |
 | --- | --- | --- |
@@ -135,23 +135,26 @@ The [base import](https://github.com/refactory-lang/sittir/blob/0ffdba7030c0a9e0
 
 For [generic instantiation](https://github.com/refactory-lang/sittir/blob/0ffdba7030c0a9e023c5c0dbcd306fbc78e2d686/packages/types/src/vocabulary/features/type-annotations/type.ts), test `Box<T>` and `Box[T]` in type positions. Ask for Box and one written entry. Contrast two entries, the Java diamond, C# open positions in `typeof(D<,>)`, and Rust lifetime or const arguments. Count positions and test type-valued items separately. A [nullable refinement](https://github.com/refactory-lang/sittir/blob/0ffdba7030c0a9e023c5c0dbcd306fbc78e2d686/packages/types/src/vocabulary/features/type-annotations/nullable-types/type.ts) can replace the meaning of `type` and remove `typeArguments`. Never report that slot as an empty list by default. A useful control is `type.primitive.boolean`, already shared across all six. A bare value called `bool` in an expression cannot establish a type claim.
 
-## Proposed shipped read lowerings
+## Proposed predicate wiring
 
-[Read the design](read-lowerings.md) for the identifier hierarchy, exact binding fixes, handwritten rules and acceptance criteria. Start with handwritten shared interfaces, then address the remaining differences in callee names, written arguments and parameter names. Add structural features for qualified calls and grouped parameters. Keep generic, method, import and type-specific contributions with their features. Ordinary grammar queries and builder lowerings remain independent.
+[Read the design](read-lowerings.md) for the identifier migration and exact binding fixes. The [role review](role-review.md#remaining-read-rules) puts universal rules in the portable predicate builder. It eliminates separate query helpers. Retain portable selector guards and compile them with the recorded condition. Preserve low-level grammar selection and builder behavior.
+
+The [native probe](pushdown.mjs) explicitly expands today's Python call predicate. The engine delivered four of nine calls to JavaScript, all matches. A guarded member selector still delivered nine candidates before filtering. A test-only guarded Rust plan distinguished generic calls from a call returning another function. See the [measurements and limits](role-review.md#what-actually-ran-natively). The proposed automatic expansion changes portable callee equality and its negation. Numeric grammar selectors keep exact equality.
 
 ## Reproduction and limits
-
 
 From this directory, use a built workspace with the native engines and Node 26. The type check below uses TypeScript 6.0.3 on PATH. Supply checkout roots for the static census. The optional C# argument to the recorder check points to a separate built preview checkout.
 
 ```sh
 node read-rules.mjs
 node methods.mjs
-tsc --ignoreConfig --noEmit --allowImportingTsExtensions --allowJs --checkJs --strict --exactOptionalPropertyTypes --target esnext --module nodenext --skipLibCheck --types node read-rules.mjs methods.mjs identifier-contract.ts
+node pushdown.mjs
+tsc --ignoreConfig --noEmit --allowImportingTsExtensions --allowJs --checkJs --strict --exactOptionalPropertyTypes --target esnext --module nodenext --skipLibCheck --types node read-rules.mjs methods.mjs identifier-contract.ts pushdown.mjs
 node audit.mjs /path/to/master /path/to/csharp-preview
+node roles.mjs /path/to/master /path/to/csharp-preview --check --json > roles.json
 node recorder-check.mjs /path/to/csharp-preview
 ```
 
-Verified with [the draft's CI build](https://github.com/refactory-lang/sittir/actions/runs/52411739380) and Node 26.15.1. The native scripts passed **28 source assertions** across `arena` and `object`. Each mode ran five method selections, five other Python queries and four TypeScript queries. The [recorder check](recorder-check.mjs) separately passed 35 Python fixture cases and reproduced all 18 matrix outcomes, including the six expected refusals.
+Verified with [the draft's CI build](https://github.com/refactory-lang/sittir/actions/runs/52411739380) and Node 26.15.1. The original two native scripts passed **28 source assertions** across `arena` and `object`. Each mode ran five method selections, five other Python queries and four TypeScript queries. The [recorder check](recorder-check.mjs) separately passed 35 Python fixture cases and reproduced all 18 matrix outcomes, including the six expected refusals.
 
-C# was checked at recording time only. The broader witness tables contain acceptance cases for future work. The [identifier type probe](identifier-contract.ts) checks the proposed hierarchy in isolation. No production interface, benchmark or edit-route result is implied by these checks.
+The role inventory uses the built vocabulary declarations and the workspace TypeScript 6 alias. The [extended inventory](role-review.md#shared-interface-inventory) and recorder were also checked with the newer C# preview linked there. C# coverage is static and recorder-only. The broader witness tables contain acceptance cases for future work. The [identifier type probe](identifier-contract.ts) checks the proposed hierarchy in isolation. No production interface, benchmark or edit-route result is implied by these checks.
