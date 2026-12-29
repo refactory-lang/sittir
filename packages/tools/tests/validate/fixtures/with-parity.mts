@@ -1,4 +1,6 @@
-// Run with `node --import tsx with-parity.mts <grammar> <default|runtime>`:
+// Run with `node --import tsx with-parity.mts <grammar> <default|runtime>`,
+// then optionally the occurrences per kind and, as JSON, the steps not to make,
+// each with the refusal to print for it:
 // runs one sequence of `$with` edits over the grammar's corpus in an arena
 // engine of the given structure checking, and prints one JSON line per step
 // with a digest of the built arena after it (the words and bytes of every
@@ -18,7 +20,7 @@ import { armsRequireSlot } from '@sittir/model/arms';
 import type { StructureTable } from '@sittir/types';
 import { loadCorpusEntries } from '../../../src/validate/common.ts';
 
-const [grammar, mode, occurrences = '3'] = process.argv.slice(2);
+const [grammar, mode, occurrences = '3', unmadeSteps = '{}'] = process.argv.slice(2);
 if (grammar === undefined || (mode !== 'default' && mode !== 'runtime')) throw new Error('usage: with-parity.mts <grammar> <default|runtime> [occurrences]');
 
 type Chunk = { readonly chunk: number; readonly data: ArrayBufferView; meta: Uint8Array; readonly freed: readonly number[]; readonly sealed?: { readonly chunk: number; readonly meta: Uint8Array } };
@@ -82,7 +84,14 @@ function arenaDigest(): string {
 const steps: { readonly step: string; readonly arena?: string; readonly render?: string; readonly refused?: string }[] = [];
 const held: object[] = [];
 
+const unmade = new Map(Object.entries(JSON.parse(unmadeSteps) as Record<string, string>));
+
 function step(label: string, op: () => unknown): Node | undefined {
+	const refused = unmade.get(label);
+	if (refused !== undefined) {
+		steps.push({ step: label, refused, arena: arenaDigest() });
+		return undefined;
+	}
 	let result: unknown;
 	try {
 		result = op();

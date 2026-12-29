@@ -15,6 +15,7 @@ import {
 import type { Admit, NonEmptyArgs, ConfigOf, NonEmptyArray, NumberBeside, OmitEach, WidenSlots } from '@sittir/types';
 import type { DelimitedSpec } from '@sittir/common/utils';
 import {
+	currentHandle,
 	wrapHoisted,
 	wrapHoistedEach,
 	isNodeOfKind,
@@ -45,6 +46,10 @@ export const _leafRe_buildNumberDecimal = /^(?:(?:[0-9](_?[0-9])*))$/u;
 export const _leafRe_buildHtmlComment = /^(?:(?:(<!--|-->)[^\n\u2028\u2029]*))$/u;
 export const _leafRe_buildJsxText = /^(?:(?:[^{}<>]+))$/u;
 export const _leafRe_buildTemplateChars = /^(?:(?:(?:[^`\\$]|\$+[^`\\${])+\$*|\$+))$/u;
+export const _leafRe_buildNumberFloatPoint =
+	/^(?<integer>(?:0|(?:0)?(?:[1-9])(?:(?:_)?(?:[0-9](?:_?[0-9])*))?))\.(?<fraction>(?:[0-9](?:_?[0-9])*))?(?:(?<marker>e|E)(?<exponent_sign>-|\+)?(?<exponent>(?:[0-9](?:_?[0-9])*)))?$/su;
+export const _leafRe_buildNumberFloatLeadingPoint =
+	/^\.(?<fraction>(?:[0-9](?:_?[0-9])*))(?:(?<marker>e|E)(?<exponent_sign>-|\+)?(?<exponent>(?:[0-9](?:_?[0-9])*)))?$/su;
 export const _slotRe_buildHashBangLine_content = /^(?:[^\x0A]*)$/u;
 export const _slotRe_buildEscapeSequence_content =
 	/^(?:(?:(?:[^xu0-7])|(?:[0-7]{1,3})|(?:x[0-9a-fA-F]{2})|(?:u[0-9a-fA-F]{4})|(?:u\{[0-9a-fA-F]+\})|(?:[\r?][\n\u2028\u2029])))$/u;
@@ -2375,6 +2380,14 @@ export function buildNumberFloatPoint$data(
 		throw new Error(`number_float_point.exponent: text must be a string: ${describeValue(_exponent)}`);
 	if (_exponent !== undefined && !_slotRe_buildNumberFloatPoint_exponent.test(_exponent))
 		throw new Error(`number_float_point.exponent: text does not match pattern: ${describeValue(_exponent)}`);
+	currentHandle()?.admitGroup?.(TSKindId.NumberFloatPoint, { marker: options?.marker, exponent: _exponent }, [
+		'exponent'
+	]);
+	currentHandle()?.admitText?.(
+		TSKindId.NumberFloatPoint,
+		_leafRe_buildNumberFloatPoint,
+		`${_integer}.${_fraction ?? ''}${_marker ?? ''}${_exponent_sign ?? ''}${_exponent ?? ''}`
+	);
 	return { _integer, _fraction, _marker, _exponent_sign, _exponent } as unknown as Pick<
 		T.NumberFloatPoint,
 		'_integer' | '_fraction' | '_marker' | '_exponent_sign' | '_exponent'
@@ -2413,6 +2426,14 @@ export function buildNumberFloatLeadingPoint$data(
 		throw new Error(`number_float_leading_point.exponent: text must be a string: ${describeValue(_exponent)}`);
 	if (_exponent !== undefined && !_slotRe_buildNumberFloatLeadingPoint_exponent.test(_exponent))
 		throw new Error(`number_float_leading_point.exponent: text does not match pattern: ${describeValue(_exponent)}`);
+	currentHandle()?.admitGroup?.(TSKindId.NumberFloatLeadingPoint, { marker: options?.marker, exponent: _exponent }, [
+		'exponent'
+	]);
+	currentHandle()?.admitText?.(
+		TSKindId.NumberFloatLeadingPoint,
+		_leafRe_buildNumberFloatLeadingPoint,
+		`.${_fraction}${_marker ?? ''}${_exponent_sign ?? ''}${_exponent ?? ''}`
+	);
 	return { _fraction, _marker, _exponent_sign, _exponent } as unknown as Pick<
 		T.NumberFloatLeadingPoint,
 		'_fraction' | '_marker' | '_exponent_sign' | '_exponent'

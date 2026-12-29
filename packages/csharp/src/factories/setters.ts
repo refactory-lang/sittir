@@ -20228,7 +20228,16 @@ function withRealLiteralPoint(node: object, setter: string, args: readonly unkno
 			);
 		case 'marker':
 			return applySetter(args, (value?: Admit<'e' | 'E'>) =>
-				rebuilt(node, handle, () => buildRealLiteralPoint$set(node, 'marker', { marker: value }))
+				rebuilt(node, handle, () =>
+					value === undefined
+						? buildRealLiteralPoint$patch(node, {
+								...(builtInputs(node).config as T.RealLiteralPoint.Config),
+								marker: undefined,
+								exponentSign: undefined,
+								exponent: undefined
+							})
+						: buildRealLiteralPoint$set(node, 'marker', { marker: value })
+				)
 			);
 		case 'exponentSign':
 			return applySetter(args, (value?: Admit<'-' | '+'>) =>
@@ -20236,7 +20245,16 @@ function withRealLiteralPoint(node: object, setter: string, args: readonly unkno
 			);
 		case 'exponent':
 			return applySetter(args, (value?: Admit<string | NumberBeside<TSKindId> | bigint>) =>
-				rebuilt(node, handle, () => buildRealLiteralPoint$set(node, 'exponent', { exponent: value }))
+				rebuilt(node, handle, () =>
+					value === undefined
+						? buildRealLiteralPoint$patch(node, {
+								...(builtInputs(node).config as T.RealLiteralPoint.Config),
+								marker: undefined,
+								exponentSign: undefined,
+								exponent: undefined
+							})
+						: buildRealLiteralPoint$set(node, 'exponent', { exponent: value })
+				)
 			);
 		case 'suffix':
 			return applySetter(args, (value?: Admit<'f' | 'F' | 'd' | 'D' | 'm' | 'M'>) =>
@@ -20408,7 +20426,16 @@ function withRealLiteralLeadingPoint(node: object, setter: string, args: readonl
 			);
 		case 'marker':
 			return applySetter(args, (value?: Admit<'e' | 'E'>) =>
-				rebuilt(node, handle, () => buildRealLiteralLeadingPoint$set(node, 'marker', { marker: value }))
+				rebuilt(node, handle, () =>
+					value === undefined
+						? buildRealLiteralLeadingPoint$patch(node, {
+								...(builtInputs(node).config as T.RealLiteralLeadingPoint.Config),
+								marker: undefined,
+								exponentSign: undefined,
+								exponent: undefined
+							})
+						: buildRealLiteralLeadingPoint$set(node, 'marker', { marker: value })
+				)
 			);
 		case 'exponentSign':
 			return applySetter(args, (value?: Admit<'-' | '+'>) =>
@@ -20416,7 +20443,16 @@ function withRealLiteralLeadingPoint(node: object, setter: string, args: readonl
 			);
 		case 'exponent':
 			return applySetter(args, (value?: Admit<string | NumberBeside<TSKindId> | bigint>) =>
-				rebuilt(node, handle, () => buildRealLiteralLeadingPoint$set(node, 'exponent', { exponent: value }))
+				rebuilt(node, handle, () =>
+					value === undefined
+						? buildRealLiteralLeadingPoint$patch(node, {
+								...(builtInputs(node).config as T.RealLiteralLeadingPoint.Config),
+								marker: undefined,
+								exponentSign: undefined,
+								exponent: undefined
+							})
+						: buildRealLiteralLeadingPoint$set(node, 'exponent', { exponent: value })
+				)
 			);
 		case 'suffix':
 			return applySetter(args, (value?: Admit<'f' | 'F' | 'd' | 'D' | 'm' | 'M'>) =>

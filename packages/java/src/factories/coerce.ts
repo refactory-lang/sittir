@@ -180,10 +180,8 @@ function _lexed_binary_integer_literal(text: string, options?: object): any {
 			);
 }
 
-const _pattern_decimal_floating_point_literal_point =
-	/^(?<integer>(?:[0-9]+(?:_+[0-9]+)*))\.(?<fraction>(?:[0-9]+(?:_+[0-9]+)*))?(?:(?<marker>e|E)?(?<exponent_sign>-|\+)?(?<exponent>(?:[0-9]+(?:_+[0-9]+)*))?)?(?<suffix>f|F|d|D)?$/su;
 function _lexed_decimal_floating_point_literal_point(text: string, options?: object): any {
-	const groups = _pattern_decimal_floating_point_literal_point.exec(text)?.groups;
+	const groups = F._leafRe_buildDecimalFloatingPointLiteralPoint.exec(text)?.groups;
 	return groups === undefined
 		? undefined
 		: F.buildDecimalFloatingPointLiteralPoint(
@@ -198,10 +196,8 @@ function _lexed_decimal_floating_point_literal_point(text: string, options?: obj
 			);
 }
 
-const _pattern_decimal_floating_point_literal_leading_point =
-	/^\.(?<fraction>(?:[0-9]+(?:_+[0-9]+)*))(?:(?<marker>e|E)?(?<exponent_sign>-|\+)?(?<exponent>(?:[0-9]+(?:_+[0-9]+)*))?)?(?<suffix>f|F|d|D)?$/su;
 function _lexed_decimal_floating_point_literal_leading_point(text: string, options?: object): any {
-	const groups = _pattern_decimal_floating_point_literal_leading_point.exec(text)?.groups;
+	const groups = F._leafRe_buildDecimalFloatingPointLiteralLeadingPoint.exec(text)?.groups;
 	return groups === undefined
 		? undefined
 		: F.buildDecimalFloatingPointLiteralLeadingPoint(

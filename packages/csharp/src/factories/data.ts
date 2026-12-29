@@ -15,6 +15,7 @@ import type {
 } from '@sittir/types';
 import type { DelimitedSpec } from '@sittir/common/utils';
 import {
+	currentHandle,
 	wrapHoisted,
 	isNodeOfKind,
 	hydrateStored,
@@ -201,6 +202,10 @@ export const _leafRe_buildPreprocIfText2 = /^(?:(?:\n+))$/u;
 export const _leafRe_buildPreprocArg = /^(?:(?:[^\x09-\x0D\x20]([^/\n]|\/[^*]|\\\r?\n)*))$/u;
 export const _leafRe_buildStringContent = /^(?:(?:[\x09-\x0D\x20\x00-\x08\x0E-\x1F\x21-\u{10FFFF}]+))$/u;
 export const _leafRe_buildRawStringContent = _leafRe_buildStringContent;
+export const _leafRe_buildRealLiteralPoint =
+	/^(?<integer>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))\.(?<fraction>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?:(?<marker>e|E)(?<exponent_sign>-|\+)?(?<exponent>(?:[0-9][0-9_]*)))?(?<suffix>f|F|d|D|m|M)?$/su;
+export const _leafRe_buildRealLiteralLeadingPoint =
+	/^\.(?<fraction>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?:(?<marker>e|E)(?<exponent_sign>-|\+)?(?<exponent>(?:[0-9][0-9_]*)))?(?<suffix>f|F|d|D|m|M)?$/su;
 export const _slotRe_buildStringLiteralEncoding_suffix = /^(?:u8|U8)$/u;
 export const _slotRe_buildRawStringLiteralText_suffix = _slotRe_buildStringLiteralEncoding_suffix;
 export const _slotRe_buildShebangDirective_content = /^(?:(?:[^\x0A]*))$/u;
@@ -3290,6 +3295,11 @@ export function buildRealLiteralPoint$data(
 		throw new Error(`real_literal_point.suffix: text must be a string: ${describeValue(_suffix)}`);
 	if (_suffix !== undefined && !_slotRe_buildRealLiteralPoint_suffix.test(_suffix))
 		throw new Error(`real_literal_point.suffix: text does not match pattern: ${describeValue(_suffix)}`);
+	currentHandle()?.admitText?.(
+		TSKindId.RealLiteralPoint,
+		_leafRe_buildRealLiteralPoint,
+		`${_integer}.${_fraction}${_marker ?? ''}${_exponent_sign ?? ''}${_exponent ?? ''}${_suffix ?? ''}`
+	);
 	return { _integer, _fraction, _marker, _exponent_sign, _exponent, _suffix } as unknown as Pick<
 		T.RealLiteralPoint,
 		'_integer' | '_fraction' | '_marker' | '_exponent_sign' | '_exponent' | '_suffix'
@@ -3331,6 +3341,11 @@ export function buildRealLiteralLeadingPoint$data(
 		throw new Error(`real_literal_leading_point.suffix: text must be a string: ${describeValue(_suffix)}`);
 	if (_suffix !== undefined && !_slotRe_buildRealLiteralLeadingPoint_suffix.test(_suffix))
 		throw new Error(`real_literal_leading_point.suffix: text does not match pattern: ${describeValue(_suffix)}`);
+	currentHandle()?.admitText?.(
+		TSKindId.RealLiteralLeadingPoint,
+		_leafRe_buildRealLiteralLeadingPoint,
+		`.${_fraction}${_marker ?? ''}${_exponent_sign ?? ''}${_exponent ?? ''}${_suffix ?? ''}`
+	);
 	return { _fraction, _marker, _exponent_sign, _exponent, _suffix } as unknown as Pick<
 		T.RealLiteralLeadingPoint,
 		'_fraction' | '_marker' | '_exponent_sign' | '_exponent' | '_suffix'
