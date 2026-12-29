@@ -275,7 +275,7 @@ The admission census (`tool portable-admission`) owns both counts. It already re
 **Interfaces:**
 - Produces: `WithFeatures<C>`, the portable surface over `Contract<C>`, reached by `engine.withFeatures<C>()` (the user, 2026-12-28; the [spec, section 6](../specs/2026-12-25-portable-api-design.md#6-the-types) has the rule). Plain assignment doesn't hold in either direction, by measurement on all five languages, so the earlier sentence that an engine is assignable exactly when its features include `C` is withdrawn. Where this task says `PortableEngine<C>`, read `WithFeatures<C>`.
 - Outside the composition, a value reads as its nearest ancestor inside it (the `SubKindOf` rule), else as its namespace's opaque member.
-- A contract's slots drop the kinds it lacks, and the level unions (`V.X.Any`) don't: the generic vocabulary can't gate them, since a plain kind doesn't relate to a deferred feature conditional and parent and child interfaces stop fitting. A contract never reads content outside its composition as a lacked kind.
+- The slots gate, not the level unions (design and tooling, 2026-12-29; a row for the user with this task's PR). Filtering `V.X.Any` by `C` stops an interface from extending its parent, by trial, so the union stays whole and each slot refuses a kind outside the composition where it is put. `X.Any<C>` as a whole doesn't fit a slot, as it already doesn't in python, TypeScript, Go and Java. A contract never reads content outside its composition as a lacked kind.
 
 - [x] **Step 1: The failing tests:**
   - under a contract without Structs, no slot holds a struct and a struct read from a grammar that has Structs keeps its path, typed by its namespace's open path;
