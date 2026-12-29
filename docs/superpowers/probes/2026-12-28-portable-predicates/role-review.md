@@ -17,16 +17,23 @@ const literal = nodes.ofType(py.kinds.Call).where(c => c.callee.eq('f'));
 
 All three views select `f(1)` and `f(6)`. The two orders of the selectors and a text test recorded before the portable selector give the same results. For `o.f(2)`, the getter gives `o.f`, so `callee.eq('o.f')` matches and `callee.eq('f')` fails.
 
-The [queries spec](../../specs/2026-12-25-queries-design.md#4-conditions) is where a separate condition for the name of an item belongs. Its working spelling, `isNamed`, is **proposed and unimplemented**. It would give the same answer about an item on Python's `callee`, Rust's `function` or a type slot. It would leave the meaning of `eq` and `match` alone.
+The planned [query condition](../../specs/2026-12-25-queries-design.md#4-conditions) is `isNamed`. An item has the same name on Python's `callee`, Rust's `function` or a type slot. The condition leaves `eq` and `match` unchanged. It has not shipped.
 
-| Callee | Exact text f | Proposed name f |
+| Slot item | Exact text f | Planned name test for f |
 | --- | --- | --- |
 | `f` | Yes | Yes |
 | `o.f`, `get().f`, `a::f::<T>` | No | Yes |
 | `f.g`, `o["f"]`, `o.0` | No | No |
 | `f(8)` as the outer callee in `f(8)(9)` | No | No |
+| `crate::f!(g)` as a macro invocation | No | Yes |
+| `f::g!(f)` as a macro invocation | No | No |
+| `super` as a keyword | No | No |
 
-The table describes the proposed answers. The following measurements used explicit conditions on existing slots. The hand-written OR demonstrates one fixture. It is insufficient as a general name test because a property need not be an identifier.
+A macro definition uses its declared `name`. An invocation uses the name of its `callee`. The [Rust bindings](../../../../packages/rust/bindings.scm) distinguish that callee from the token group. Actual keywords supply no name even where they have an identifier claim. A keyword qualifier leaves the final identifier eligible.
+
+The table describes the planned answers. A separate Rust check in both storage modes read `f` from the definition, `crate::f` from the callee of `crate::f![g]` and `f` from that callee's final name. The callee of `f::g!(f)` ended in `g`. Exact callee equality with f matched only the unqualified `f!()` in that expression fixture. The check exercised today's getters and equality.
+
+The following measurements used explicit conditions on existing slots. The hand-written OR demonstrates one fixture. It is insufficient as a general name test because a property need not be an identifier.
 
 ## What actually ran natively
 
@@ -113,7 +120,7 @@ Eight C# override spellings fall outside the baseline direct-member set. Keep `a
 
 | Question | What follows from the bindings |
 | --- | --- |
-| What is this item named? | An identifier has its text. A qualified identifier has its final name. A member can have an identifier property. An explicit generic application carries the name of its target. These are the cases for the proposed name condition. |
+| What is this item named? | An identifier has its text. A qualified identifier has its final name. A member can have an identifier property. An explicit generic application carries the name of its target. A macro definition has its declared name and an invocation uses its callee. Keywords supply none. |
 | Does this formal declare x with type T? | A bare identifier, a singular name and [grouped names](../../../../packages/types/src/vocabulary/features/go-declarations/declaration.ts) need their own tests. Keep name and type on the same formal. Leave arbitrary patterns and implicit bindings separate. |
 | How many arguments are written? | Read the items a getter supplies through its list wrapper. Count a scalar as one only when the feature says it is one argument. Preserve absent and empty lists and holes. |
 | Which name was imported or exported? | Preserve the written `name`, `local` and `export`. Only an unaliased named item can use the same spelling for both sides. Check the enclosing import, local export or re-export first. |

@@ -91,7 +91,7 @@ The rows are design witnesses based on the bindings. Only the cases in the two n
 
 ### Names, members and calls
 
-The [identifier vocabulary](https://github.com/refactory-lang/sittir/blob/0ffdba7030c0a9e023c5c0dbcd306fbc78e2d686/packages/types/src/vocabulary/identifier.ts) already makes dotted, nested, scoped and path synonyms of qualified. [Expression](https://github.com/refactory-lang/sittir/blob/0ffdba7030c0a9e023c5c0dbcd306fbc78e2d686/packages/types/src/vocabulary/expression.ts) gives a member an object and a property. A property may be numeric. An identifier's scalar value and a qualified identifier's name are distinct inputs. A qualifier is optional. Keep identifier text comparisons exact and qualifier presence independent. A separate proposed name condition examines the item's kind. Equality still compares exactly what the getter returns.
+The [identifier vocabulary](https://github.com/refactory-lang/sittir/blob/0ffdba7030c0a9e023c5c0dbcd306fbc78e2d686/packages/types/src/vocabulary/identifier.ts) already makes dotted, nested, scoped and path synonyms of qualified. [Expression](https://github.com/refactory-lang/sittir/blob/0ffdba7030c0a9e023c5c0dbcd306fbc78e2d686/packages/types/src/vocabulary/expression.ts) gives a member an object and a property. A property may be numeric. An identifier's scalar value and a qualified identifier's name are distinct inputs. A qualifier is optional. Keep identifier text comparisons exact and qualifier presence independent. The planned `isNamed` condition examines the item's kind. Equality still compares exactly what the getter returns.
 
 | Language | Written example | Expected read |
 | --- | --- | --- |

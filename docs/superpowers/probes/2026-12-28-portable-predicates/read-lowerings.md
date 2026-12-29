@@ -18,7 +18,7 @@ export function qualifiedNamed(py, root, name) {
 }
 ```
 
-Here `named(name)` is a local fixture returning a predicate on the literal `name` slot. It is independent of the proposed condition for testing the name of a slot item. The whole qualified occurrence is returned. Its qualifier and the location used for edits are preserved.
+Here `named(name)` is a local fixture returning a predicate on the literal `name` slot. It is independent of the planned `isNamed` condition for a slot item. The whole qualified occurrence is returned. Its qualifier and the location used for edits are preserved.
 
 ## Handwritten declaration interfaces
 
@@ -63,7 +63,7 @@ export function typescriptQueries(ts, root) {
 
 The [six recording refusals](README.md#six-recording-failures) show where a portable path and its grammar kinds differ. Rust's call has a `function` getter. TypeScript's dynamic import has no ordinary `callee` slot. A condition over several kinds currently requires a shared slot. A slot name unknown to all the items is still an error. A missing slot on one kind would fail a positive test across a mixed selection only once narrowing by the condition is supported.
 
-The proposed name test asks what an item is named, by its kind. It is independent of which selectors preceded the condition. Both the numeric and portable Python selections compare `o.f` as a whole. See the [checked comparisons](role-review.md#comparing-text-and-testing-a-name). A spelling such as Rust's `function` stays available as written. Exposing a common portable spelling on views would be separate work.
+The planned `isNamed` test asks what an item is named, by its kind. It is independent of which selectors preceded the condition. Both the numeric and portable Python selections compare `o.f` as a whole. See the [checked comparisons](role-review.md#comparing-text-and-testing-a-name). A spelling such as Rust's `function` stays available as written. Exposing a common portable spelling on views would be separate work.
 
 These [Python examples](read-rules.mjs) run today. The first explicitly asks for either an exact callee or a matching property, then tests the argument list. The second requires the same parameter to pass both tests.
 
@@ -99,4 +99,4 @@ The first query is a deliberately limited example. The explicit OR is a conditio
 
 - Reuse the [recorder matrix](recorder-check.mjs) and independent expected occurrences. A generated guard, its portable read and a native selection must agree on the chosen claim.
 - Preserve the grammar getter names, builder signatures, path inventory and stored shapes when extracting a shared interface.
-- Test the proposed name condition separately from the [explicit native conditions](pushdown.mjs), including rejection on a slot whose items cannot have names. No condition can recover a candidate that an incorrect enclosing test already discarded.
+- Test `isNamed` separately from the [explicit native conditions](pushdown.mjs), including rejection on a slot whose items cannot have names. No condition can recover a candidate that an incorrect enclosing test already discarded.
