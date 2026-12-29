@@ -4351,9 +4351,6 @@
 								"next": true,
 								"ends": ":"
 							}
-						},
-						{
-							"kind": "adjacent"
 						}
 					]
 				}
@@ -4385,6 +4382,10 @@
 				"next": true,
 				"ends": "+-"
 			}
+		},
+		{
+			"kind": "seam",
+			"field": "interpolation_alignment_clause_after"
 		}
 	],
 	"interpolation_close_brace": [
@@ -4440,6 +4441,10 @@
 				"previous": true,
 				"next": false
 			}
+		},
+		{
+			"kind": "seam",
+			"field": "interpolation_format_clause_after"
 		}
 	],
 	"interpolation_open_brace": [
