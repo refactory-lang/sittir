@@ -312,7 +312,7 @@ The path whose claims write a path: the kind that takes the value for a derived 
 
 ### `packages/codegen/src/bindings/vocabulary.ts::leavesOut`
 
-Whether a path has no member of a name because the nearest kind that declares it says `never`. A value leaves a modifier of its kind out this way (`PrivateName` and `computed`), and the bindings then give the path no route for it.
+Whether a path has no member of a name because the nearest kind that declares it says `never`. A value leaves a modifier of its kind out this way (`PrivateName` and `abstract`), and the bindings then give the path no route for it.
 
 ### `packages/codegen/src/bindings/path-facts.ts::pathFacts`
 

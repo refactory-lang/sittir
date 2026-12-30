@@ -1637,11 +1637,6 @@ declare module './declaration.ts' {
 						features.ExpressionBodiedMembers,
 						expressionBodiedMembers.Declaration.Member.Accessor.Getter<G, K>['body']
 					>;
-					readonly computed?: gate.In<
-						G,
-						features.ComputedKeys,
-						computedKeys.Declaration.Member.Accessor.Getter<G, K>['computed']
-					>;
 					readonly doc?: gate.In<
 						G,
 						features.PythonDeclarations,
@@ -2247,11 +2242,6 @@ declare module './declaration.ts' {
 						G,
 						features.ExpressionBodiedMembers,
 						expressionBodiedMembers.Declaration.Member.Accessor.Setter<G, K>['body']
-					>;
-					readonly computed?: gate.In<
-						G,
-						features.ComputedKeys,
-						computedKeys.Declaration.Member.Accessor.Setter<G, K>['computed']
 					>;
 					readonly doc?: gate.In<
 						G,
@@ -4333,7 +4323,6 @@ declare module './declaration.ts' {
 					features.FieldAttributes,
 					fieldAttributes.Declaration.Member.Field<G, K>['attributes']
 				>;
-				readonly computed?: gate.In<G, features.ComputedKeys, computedKeys.Declaration.Member.Field<G, K>['computed']>;
 				readonly declarators?: gate.In<
 					G,
 					features.FieldDeclaratorLists,
@@ -5548,7 +5537,6 @@ declare module './declaration.ts' {
 					expressionBodiedMembers.Declaration.Member.Method<G, K>['body']
 				>;
 				readonly bounds?: gate.In<G, features.WhereClauses, whereClauses.Declaration.Member.Method<G, K>['bounds']>;
-				readonly computed?: gate.In<G, features.ComputedKeys, computedKeys.Declaration.Member.Method<G, K>['computed']>;
 				readonly const?: gate.In<
 					G,
 					features.CompileTimeEvaluation,
@@ -8713,11 +8701,6 @@ declare module './declaration.ts' {
 					G,
 					features.ExpressionBodiedMembers,
 					expressionBodiedMembers.Declaration.Member.Property<G, K>['body']
-				>;
-				readonly computed?: gate.In<
-					G,
-					features.ComputedKeys,
-					computedKeys.Declaration.Member.Property<G, K>['computed']
 				>;
 				readonly final?: gate.In<
 					G,
@@ -13747,9 +13730,7 @@ declare module './element.ts' {
 				| V.Element.Ordering.Descending<G>;
 		}
 		interface Pair<G extends GrammarMap, K extends gate.Under<'element.pair'> = 'element.pair'> extends keyValuePairs
-			.Element.Pair<G, K> {
-			readonly computed?: gate.In<G, features.ComputedKeys, computedKeys.Element.Pair<G, K>['computed']>;
-		}
+			.Element.Pair<G, K> {}
 		interface Predicate<
 			G extends GrammarMap,
 			K extends gate.Under<'element.predicate'> = 'element.predicate'
@@ -14865,6 +14846,10 @@ declare module './file.ts' {
 
 declare module './identifier.ts' {
 	namespace Identifier {
+		interface Computed<
+			G extends GrammarMap,
+			K extends gate.Under<'identifier.computed'> = 'identifier.computed'
+		> extends computedKeys.Identifier.Computed<G, K> {}
 		type Instantiation<G extends GrammarMap> = gate.In<
 			G,
 			features.CsharpExpressions,
@@ -14889,6 +14874,7 @@ declare module './identifier.ts' {
 		type Super<G extends GrammarMap> = superclassReferences.Identifier.Super<G>;
 		type Any<G extends GrammarMap> =
 			| V.Identifier<G>
+			| V.Identifier.Computed<G>
 			| V.Identifier.Instantiation<G>
 			| V.Identifier.Label<G>
 			| V.Identifier.Lifetime<G>
@@ -15607,9 +15593,7 @@ declare module './pattern.ts' {
 			interface Pair<
 				G extends GrammarMap,
 				K extends gate.Under<'pattern.element.pair'> = 'pattern.element.pair'
-			> extends keyValuePatterns.Pattern.Element.Pair<G, K> {
-				readonly computed?: gate.In<G, features.ComputedKeys, computedKeys.Pattern.Element.Pair<G, K>['computed']>;
-			}
+			> extends keyValuePatterns.Pattern.Element.Pair<G, K> {}
 			interface Spread<
 				G extends GrammarMap,
 				K extends gate.Under<'pattern.element.spread'> = 'pattern.element.spread'
@@ -21338,6 +21322,7 @@ declare module './map.ts' {
 		readonly 'expression.yield.delegate': gate.In<G, features.Generators, V.Expression.Yield.Delegate<G>>;
 		readonly file: V.File<G>;
 		readonly identifier: V.Identifier<G>;
+		readonly 'identifier.computed': gate.In<G, features.ComputedKeys, V.Identifier.Computed<G>>;
 		readonly 'identifier.label': gate.In<G, features.Lifetimes, V.Identifier.Label<G>>;
 		readonly 'identifier.lifetime': gate.In<G, features.Lifetimes, V.Identifier.Lifetime<G>>;
 		readonly 'identifier.qualified': V.Identifier.Qualified<G>;
@@ -22229,19 +22214,16 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.import.specifier': { readonly typeOnly: features.TypeOnlyImports };
 		readonly 'declaration.member.accessor.getter': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.getter.private': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.getter.private.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
@@ -22252,97 +22234,81 @@ declare module './utils.ts' {
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.getter.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.getter.protected.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.getter.public': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.getter.public.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.getter.public.restricted': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.getter.signature': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.getter.signature.abstract': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.getter.signature.abstract.private': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.getter.signature.abstract.private.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.getter.signature.abstract.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.getter.signature.abstract.protected.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.getter.signature.abstract.public': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.getter.signature.abstract.public.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.getter.signature.abstract.public.restricted': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.getter.signature.private': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.getter.signature.private.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
@@ -22353,55 +22319,46 @@ declare module './utils.ts' {
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.getter.signature.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.getter.signature.protected.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.getter.signature.public': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.getter.signature.public.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.getter.signature.public.restricted': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.init': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.init.private': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.init.private.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
@@ -22412,49 +22369,41 @@ declare module './utils.ts' {
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.init.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.init.protected.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.init.public': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.init.public.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.init.public.restricted': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.init.signature': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.init.signature.private': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.init.signature.private.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
@@ -22465,43 +22414,36 @@ declare module './utils.ts' {
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.init.signature.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.init.signature.protected.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.init.signature.public': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.init.signature.public.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.init.signature.public.restricted': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.private': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.private.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
@@ -22512,97 +22454,81 @@ declare module './utils.ts' {
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.protected.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.public': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.public.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.public.restricted': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.signature': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.signature.abstract': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.signature.abstract.private': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.signature.abstract.private.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.signature.abstract.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.signature.abstract.protected.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.signature.abstract.public': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.signature.abstract.public.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.signature.abstract.public.restricted': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.signature.private': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.signature.private.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
@@ -22613,31 +22539,26 @@ declare module './utils.ts' {
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.signature.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.signature.protected.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.signature.public': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.signature.public.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
 		};
 		readonly 'declaration.member.accessor.setter.signature.public.restricted': {
-			readonly computed: features.ComputedKeys;
 			readonly override: features.AccessorOverrides;
 			readonly readonly: features.CsharpDeclarations;
 			readonly static: features.StaticAccessors;
@@ -23205,7 +23126,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.MemberOverrides;
@@ -23219,7 +23139,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.definite': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.MemberOverrides;
@@ -23233,7 +23152,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.definite.private': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.MemberOverrides;
@@ -23247,7 +23165,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.definite.private.protected': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.MemberOverrides;
@@ -23272,7 +23189,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.definite.protected': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.MemberOverrides;
@@ -23286,7 +23202,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.definite.protected.internal': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.MemberOverrides;
@@ -23300,7 +23215,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.definite.public': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.MemberOverrides;
@@ -23314,7 +23228,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.definite.public.internal': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.MemberOverrides;
@@ -23328,7 +23241,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.definite.public.restricted': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.MemberOverrides;
@@ -23342,7 +23254,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.event': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
@@ -23359,7 +23270,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.event.extern': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
@@ -23376,7 +23286,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.event.extern.private': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
@@ -23393,7 +23302,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.event.extern.private.protected': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
@@ -23424,7 +23332,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.event.extern.protected': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
@@ -23441,7 +23348,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.event.extern.protected.internal': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
@@ -23458,7 +23364,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.event.extern.public': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
@@ -23475,7 +23380,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.event.extern.public.internal': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
@@ -23492,7 +23396,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.event.extern.public.restricted': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
@@ -23509,7 +23412,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.event.private': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
@@ -23526,7 +23428,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.event.private.protected': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
@@ -23557,7 +23458,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.event.protected': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
@@ -23574,7 +23474,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.event.protected.internal': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
@@ -23591,7 +23490,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.event.public': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
@@ -23608,7 +23506,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.event.public.internal': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
@@ -23625,7 +23522,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.event.public.restricted': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
@@ -23642,7 +23538,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.optional': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.MemberOverrides;
@@ -23656,7 +23551,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.optional.private': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.MemberOverrides;
@@ -23670,7 +23564,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.optional.private.protected': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.MemberOverrides;
@@ -23695,7 +23588,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.optional.protected': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.MemberOverrides;
@@ -23709,7 +23601,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.optional.protected.internal': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.MemberOverrides;
@@ -23723,7 +23614,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.optional.public': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.MemberOverrides;
@@ -23737,7 +23627,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.optional.public.internal': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.MemberOverrides;
@@ -23751,7 +23640,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.optional.public.restricted': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.MemberOverrides;
@@ -23765,7 +23653,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.private': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.MemberOverrides;
@@ -23779,7 +23666,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.private.protected': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.MemberOverrides;
@@ -23804,7 +23690,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.protected': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.MemberOverrides;
@@ -23818,7 +23703,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.protected.internal': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.MemberOverrides;
@@ -23832,7 +23716,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.public': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.MemberOverrides;
@@ -23846,7 +23729,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.public.internal': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.MemberOverrides;
@@ -23860,7 +23742,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.public.restricted': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.MemberOverrides;
@@ -23874,7 +23755,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.signature': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly optional: features.OptionalMembers;
@@ -23889,7 +23769,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.signature.private': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly optional: features.OptionalMembers;
@@ -23904,7 +23783,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.signature.private.protected': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly optional: features.OptionalMembers;
@@ -23931,7 +23809,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.signature.protected': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly optional: features.OptionalMembers;
@@ -23946,7 +23823,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.signature.protected.internal': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly optional: features.OptionalMembers;
@@ -23961,7 +23837,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.signature.public': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly optional: features.OptionalMembers;
@@ -23976,7 +23851,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.signature.public.internal': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly optional: features.OptionalMembers;
@@ -23991,7 +23865,6 @@ declare module './utils.ts' {
 		readonly 'declaration.member.field.signature.public.restricted': {
 			readonly abstract: features.AbstractFields;
 			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
 			readonly fixed: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly optional: features.OptionalMembers;
@@ -24293,7 +24166,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24310,7 +24182,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.class': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24327,7 +24198,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.class.private': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24344,7 +24214,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.class.private.protected': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24377,7 +24246,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.class.protected': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24394,7 +24262,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.class.protected.internal': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24411,7 +24278,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.class.public': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24428,7 +24294,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.class.public.internal': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24445,7 +24310,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.class.public.restricted': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24462,7 +24326,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.extern': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24479,7 +24342,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.extern.private': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24496,7 +24358,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.extern.private.protected': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24529,7 +24390,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.extern.protected': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24546,7 +24406,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.extern.protected.internal': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24563,7 +24422,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.extern.public': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24580,7 +24438,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.extern.public.internal': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24597,7 +24454,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.extern.public.restricted': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24614,7 +24470,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.private': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24631,7 +24486,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.private.protected': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24664,7 +24518,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.protected': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24681,7 +24534,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.protected.internal': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24698,7 +24550,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.public': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24715,7 +24566,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.public.internal': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24732,7 +24582,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.public.restricted': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24749,7 +24598,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24767,7 +24615,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.abstract': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24785,7 +24632,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.abstract.private': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24803,7 +24649,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.abstract.private.protected': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24821,7 +24666,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.abstract.protected': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24839,7 +24683,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.abstract.protected.internal': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24857,7 +24700,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.abstract.public': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24875,7 +24717,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.abstract.public.internal': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24893,7 +24734,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.abstract.public.restricted': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24911,7 +24751,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.extern': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24929,7 +24768,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.extern.private': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24947,7 +24785,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.extern.private.protected': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -24982,7 +24819,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.extern.protected': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25000,7 +24836,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.extern.protected.internal': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25018,7 +24853,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.extern.public': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25036,7 +24870,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.extern.public.internal': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25054,7 +24887,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.extern.public.restricted': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25072,7 +24904,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.private': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25090,7 +24921,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.private.protected': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25125,7 +24955,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.protected': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25143,7 +24972,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.protected.internal': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25161,7 +24989,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.public': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25179,7 +25006,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.public.internal': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25197,7 +25023,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.public.restricted': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25215,7 +25040,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.static': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25233,7 +25057,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.static.extern': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25251,7 +25074,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.static.extern.private': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25269,7 +25091,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.static.extern.private.protected': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25304,7 +25125,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.static.extern.protected': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25322,7 +25142,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.static.extern.protected.internal': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25340,7 +25159,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.static.extern.public': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25358,7 +25176,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.static.extern.public.internal': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25376,7 +25193,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.static.extern.public.restricted': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25394,7 +25210,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.static.private': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25412,7 +25227,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.static.private.protected': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25447,7 +25261,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.static.protected': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25465,7 +25278,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.static.protected.internal': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25483,7 +25295,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.static.public': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25501,7 +25312,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.static.public.internal': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25519,7 +25329,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.signature.static.public.restricted': {
 			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25537,7 +25346,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.special': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25554,7 +25362,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.static': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25571,7 +25378,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.static.extern': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25588,7 +25394,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.static.extern.private': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25605,7 +25410,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.static.extern.private.protected': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25638,7 +25442,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.static.extern.protected': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25655,7 +25458,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.static.extern.protected.internal': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25672,7 +25474,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.static.extern.public': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25689,7 +25490,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.static.extern.public.internal': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25706,7 +25506,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.static.extern.public.restricted': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25723,7 +25522,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.static.private': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25740,7 +25538,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.static.private.protected': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25773,7 +25570,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.static.protected': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25790,7 +25586,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.static.protected.internal': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25807,7 +25602,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.static.public': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25824,7 +25618,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.static.public.internal': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -25841,7 +25634,6 @@ declare module './utils.ts' {
 		};
 		readonly 'declaration.member.method.static.public.restricted': {
 			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
@@ -27072,7 +26864,6 @@ declare module './utils.ts' {
 			readonly virtual: features.CsharpDeclarations;
 		};
 		readonly 'declaration.member.property': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27084,7 +26875,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.definite': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27096,7 +26886,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.definite.extern': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27108,7 +26897,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.definite.extern.private': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27120,7 +26908,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.definite.extern.private.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27143,7 +26930,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.definite.extern.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27155,7 +26941,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.definite.extern.protected.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27167,7 +26952,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.definite.extern.public': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27179,7 +26963,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.definite.extern.public.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27191,7 +26974,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.definite.extern.public.restricted': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27203,7 +26985,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.definite.private': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27215,7 +26996,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.definite.private.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27238,7 +27018,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.definite.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27250,7 +27029,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.definite.protected.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27262,7 +27040,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.definite.public': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27274,7 +27051,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.definite.public.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27286,7 +27062,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.definite.public.restricted': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27298,7 +27073,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.extern': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27310,7 +27084,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.extern.private': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27322,7 +27095,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.extern.private.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27345,7 +27117,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.extern.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27357,7 +27128,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.extern.protected.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27369,7 +27139,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.extern.public': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27381,7 +27150,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.extern.public.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27393,7 +27161,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.extern.public.restricted': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27405,7 +27172,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.private': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27417,7 +27183,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.private.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27440,7 +27205,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27452,7 +27216,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.protected.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27464,7 +27227,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.public': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27476,7 +27238,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.public.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27488,7 +27249,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.public.restricted': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27500,7 +27260,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27512,7 +27271,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.abstract': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27524,7 +27282,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.abstract.extern': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27536,7 +27293,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.abstract.extern.private': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27548,7 +27304,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.abstract.extern.private.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27560,7 +27315,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.abstract.extern.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27572,7 +27326,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.abstract.extern.protected.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27584,7 +27337,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.abstract.extern.public': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27596,7 +27348,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.abstract.extern.public.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27608,7 +27359,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.abstract.extern.public.restricted': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27620,7 +27370,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.abstract.private': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27632,7 +27381,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.abstract.private.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27644,7 +27392,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.abstract.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27656,7 +27403,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.abstract.protected.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27668,7 +27414,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.abstract.public': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27680,7 +27425,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.abstract.public.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27692,7 +27436,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.abstract.public.restricted': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27704,7 +27447,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.extern': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27716,7 +27458,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.extern.private': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27728,7 +27469,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.extern.private.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27751,7 +27491,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.extern.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27763,7 +27502,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.extern.protected.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27775,7 +27513,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.extern.public': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27787,7 +27524,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.extern.public.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27799,7 +27535,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.extern.public.restricted': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27811,7 +27546,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.private': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27823,7 +27557,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.private.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27846,7 +27579,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.protected': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27858,7 +27590,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.protected.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27870,7 +27601,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.public': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27882,7 +27612,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.public.internal': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -27894,7 +27623,6 @@ declare module './utils.ts' {
 			readonly virtual: features.VirtualMembers;
 		};
 		readonly 'declaration.member.property.signature.public.restricted': {
-			readonly computed: features.ComputedKeys;
 			readonly final: features.CsharpDeclarations;
 			readonly hiding: features.CsharpDeclarations;
 			readonly override: features.ExplicitOverrides;
@@ -29213,7 +28941,6 @@ declare module './utils.ts' {
 			readonly static: features.StaticStorage;
 			readonly unsafe: features.RustDeclarations;
 		};
-		readonly 'element.pair': { readonly computed: features.ComputedKeys };
 		readonly 'expression.call': { readonly optionalChain: features.OptionalCalls };
 		readonly 'expression.call.construct': { readonly optionalChain: features.OptionalCalls };
 		readonly 'expression.call.construct.bare': { readonly optionalChain: features.OptionalCalls };
@@ -29266,7 +28993,6 @@ declare module './utils.ts' {
 			readonly exclusive: features.RustDeclarations;
 			readonly mutable: features.RustDeclarations;
 		};
-		readonly 'pattern.element.pair': { readonly computed: features.ComputedKeys };
 		readonly 'pattern.element.struct.field': { readonly byReference: object; readonly mutable: object };
 		readonly 'pattern.expression.binary.arithmetic': { readonly negative: object };
 		readonly 'pattern.expression.binary.arithmetic.add': { readonly negative: object };
@@ -36553,6 +36279,7 @@ declare module './contract.ts' {
 			M,
 			'identifier' | `identifier.${string}` | `type.expression.${string}`
 		> & {
+			readonly computed: PathAt<G, 'identifier.computed', M, 'identifier.computed' | `identifier.computed.${string}`>;
 			readonly instantiation: gate.In<
 				G,
 				features.CsharpExpressions,

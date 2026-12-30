@@ -400,6 +400,7 @@ export interface PortableIds {
 		| TSKindId.CallExpressionMember
 		| TSKindId.CallExpressionTemplateCall
 		| TSKindId.Class
+		| TSKindId.ComputedPropertyName
 		| TSKindId.DefaultKeyword
 		| TSKindId.EscapeSequence
 		| TSKindId.False
@@ -536,6 +537,7 @@ export interface PortableIds {
 		| 483
 		| 475
 		| 482
+		| TSKindId.ComputedPropertyName
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.QualifiedIdentifier
@@ -598,6 +600,7 @@ export interface PortableIds {
 		| 483
 		| 475
 		| 482
+		| TSKindId.ComputedPropertyName
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.QualifiedIdentifier
@@ -606,6 +609,7 @@ export interface PortableIds {
 		| TSKindId.Super
 		| TSKindId.This
 		| TSKindId.TypeQueryMemberExpression;
+	'identifier.computed': TSKindId.ComputedPropertyName;
 	'identifier.qualified':
 		| 483
 		| 475
@@ -712,6 +716,7 @@ export interface PortableIds {
 		| 482
 		| TSKindId.ArrayPattern
 		| TSKindId.AssignmentPattern
+		| TSKindId.ComputedPropertyName
 		| TSKindId.DefaultKeyword
 		| TSKindId.EscapeSequence
 		| TSKindId.False
@@ -766,6 +771,7 @@ export interface PortableIds {
 		| 483
 		| 475
 		| 482
+		| TSKindId.ComputedPropertyName
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.QualifiedIdentifier
@@ -829,6 +835,7 @@ export interface PortableIds {
 		| TSKindId.Class
 		| TSKindId.ClassDeclaration
 		| TSKindId.ClassStaticBlock
+		| TSKindId.ComputedPropertyName
 		| TSKindId.ConstructSignature
 		| TSKindId.ConstructorDeclaration
 		| TSKindId.ConstructorSignature
@@ -1057,6 +1064,7 @@ export interface PortableIds {
 		| TSKindId.CallExpressionMember
 		| TSKindId.CallExpressionTemplateCall
 		| TSKindId.Class
+		| TSKindId.ComputedPropertyName
 		| TSKindId.DefaultKeyword
 		| TSKindId.EscapeSequence
 		| TSKindId.False
@@ -1137,6 +1145,7 @@ export interface PortableIds {
 		| TSKindId.Asserts
 		| TSKindId.BigintKeyword
 		| TSKindId.BooleanKeyword
+		| TSKindId.ComputedPropertyName
 		| TSKindId.ConditionalType
 		| TSKindId.ConstructorType
 		| TSKindId.DefaultKeyword
@@ -1275,6 +1284,7 @@ export interface PortableIds {
 		| 483
 		| 475
 		| 482
+		| TSKindId.ComputedPropertyName
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.QualifiedIdentifier
@@ -1595,6 +1605,7 @@ export interface PortableTexts {
 	'expression.yield.delegate': never;
 	file: never;
 	identifier: 'default' | 'super' | 'this';
+	'identifier.computed': never;
 	'identifier.qualified': never;
 	'identifier.receiver': 'this';
 	'identifier.simple': 'default';
@@ -2693,6 +2704,7 @@ export interface PortableStructurePaths {
 	'expression.yield.delegate': 'expression.yield.delegate' | `expression.yield.delegate.${string}`;
 	file: 'file' | `file.${string}`;
 	identifier: 'identifier' | `identifier.${string}`;
+	'identifier.computed': 'identifier.computed' | `identifier.computed.${string}`;
 	'identifier.qualified': 'identifier.qualified' | `identifier.qualified.${string}`;
 	'identifier.receiver': 'identifier.receiver' | `identifier.receiver.${string}`;
 	'identifier.simple': 'identifier.simple' | `identifier.simple.${string}`;
@@ -3600,11 +3612,13 @@ export interface PortableKindsAt {
 	file: { readonly $path: 'file' };
 	identifier: {
 		readonly $path: 'identifier';
+		readonly computed: PortableKindsAt['identifier.computed'];
 		readonly qualified: PortableKindsAt['identifier.qualified'];
 		readonly receiver: PortableKindsAt['identifier.receiver'];
 		readonly simple: PortableKindsAt['identifier.simple'];
 		readonly super: PortableKindsAt['identifier.super'];
 	};
+	'identifier.computed': { readonly $path: 'identifier.computed' };
 	'identifier.qualified': { readonly $path: 'identifier.qualified' };
 	'identifier.receiver': { readonly $path: 'identifier.receiver' };
 	'identifier.simple': { readonly $path: 'identifier.simple' };
@@ -5670,11 +5684,18 @@ export interface PortableIsAt {
 	> & {};
 	file: PortableGuard<PortableIds['file'], TypescriptNode, TSKindId, PortableTexts['file']> & {};
 	identifier: PortableGuard<PortableIds['identifier'], TypescriptNode, TSKindId, PortableTexts['identifier']> & {
+		readonly computed: PortableIsAt['identifier.computed'];
 		readonly qualified: PortableIsAt['identifier.qualified'];
 		readonly receiver: PortableIsAt['identifier.receiver'];
 		readonly simple: PortableIsAt['identifier.simple'];
 		readonly super: PortableIsAt['identifier.super'];
 	};
+	'identifier.computed': PortableGuard<
+		PortableIds['identifier.computed'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['identifier.computed']
+	> & {};
 	'identifier.qualified': PortableGuard<
 		PortableIds['identifier.qualified'],
 		TypescriptNode,
@@ -6569,13 +6590,13 @@ declare module '../types.js' {
 		readonly __modifiers__?: 'abstract';
 	}
 	interface AbstractMethodSignatureGetter {
-		readonly __modifiers__?: 'override' | 'computed';
+		readonly __modifiers__?: 'override';
 	}
 	interface AbstractMethodSignaturePlain {
-		readonly __modifiers__?: 'override' | 'optional' | 'generator' | 'computed';
+		readonly __modifiers__?: 'override' | 'optional' | 'generator';
 	}
 	interface AbstractMethodSignatureSetter {
-		readonly __modifiers__?: 'override' | 'computed';
+		readonly __modifiers__?: 'override';
 	}
 	interface ArrowFunction {
 		readonly __modifiers__?: 'async';
@@ -6653,43 +6674,37 @@ declare module '../types.js' {
 		readonly __modifiers__?: 'optionalChain' | 'privateName';
 	}
 	interface MethodDefinitionGetter {
-		readonly __modifiers__?: 'static' | 'override' | 'computed';
+		readonly __modifiers__?: 'static' | 'override';
 	}
 	interface MethodDefinitionPlain {
-		readonly __modifiers__?: 'override' | 'readonly' | 'async' | 'optional' | 'generator' | 'computed';
+		readonly __modifiers__?: 'override' | 'readonly' | 'async' | 'optional' | 'generator';
 	}
 	interface MethodDefinitionSetter {
-		readonly __modifiers__?: 'static' | 'override' | 'computed';
+		readonly __modifiers__?: 'static' | 'override';
 	}
 	interface MethodSignatureGetter {
-		readonly __modifiers__?: 'static' | 'override' | 'computed';
+		readonly __modifiers__?: 'static' | 'override';
 	}
 	interface MethodSignaturePlain {
-		readonly __modifiers__?: 'override' | 'readonly' | 'async' | 'optional' | 'generator' | 'computed';
+		readonly __modifiers__?: 'override' | 'readonly' | 'async' | 'optional' | 'generator';
 	}
 	interface MethodSignatureSetter {
-		readonly __modifiers__?: 'static' | 'override' | 'computed';
+		readonly __modifiers__?: 'static' | 'override';
 	}
 	interface OptionalParameter {
 		readonly __modifiers__?: 'override' | 'readonly' | 'optional';
 	}
-	interface Pair {
-		readonly __modifiers__?: 'computed';
-	}
-	interface PairPattern {
-		readonly __modifiers__?: 'computed';
-	}
 	interface PropertySignature {
-		readonly __modifiers__?: 'static' | 'override' | 'readonly' | 'optional' | 'computed';
+		readonly __modifiers__?: 'static' | 'override' | 'readonly' | 'optional';
 	}
 	interface PublicFieldDefinitionAccessor {
-		readonly __modifiers__?: 'static' | 'override' | 'computed';
+		readonly __modifiers__?: 'static' | 'override';
 	}
 	interface PublicFieldDefinitionAccessorDefinite {
-		readonly __modifiers__?: 'override' | 'computed';
+		readonly __modifiers__?: 'override';
 	}
 	interface PublicFieldDefinitionPlain {
-		readonly __modifiers__?: 'static' | 'abstract' | 'override' | 'readonly' | 'ambient' | 'computed';
+		readonly __modifiers__?: 'static' | 'abstract' | 'override' | 'readonly' | 'ambient';
 	}
 	interface ReceiverParameterDeclaration {
 		readonly __modifiers__?: 'override' | 'readonly';
@@ -6725,9 +6740,6 @@ declare module '../types.js' {
 	}
 	interface NamedImports {
 		readonly __slotModifiers__?: { readonly importSpecifiers: 'typeOnly' };
-	}
-	interface ImportAttribute {
-		readonly __slotModifiers__?: { readonly elements: 'computed' };
 	}
 	interface ExpressionStatement {
 		readonly __slotModifiers__?: {
@@ -6828,11 +6840,8 @@ declare module '../types.js' {
 	}
 	interface Object {
 		readonly __slotModifiers__?: {
-			readonly properties: 'async' | 'computed' | 'generator' | 'optional' | 'override' | 'readonly' | 'static';
+			readonly properties: 'async' | 'generator' | 'optional' | 'override' | 'readonly' | 'static';
 		};
-	}
-	interface ObjectPattern {
-		readonly __slotModifiers__?: { readonly properties: 'computed' };
 	}
 	interface AssignmentPattern {
 		readonly __slotModifiers__?: {
@@ -6999,7 +7008,7 @@ declare module '../types.js' {
 	interface InterfaceDeclaration {
 		readonly __slotModifiers__?: {
 			readonly typeParameters: 'const' | 'contravariant' | 'covariant';
-			readonly body: 'abstract' | 'async' | 'computed' | 'generator' | 'optional' | 'override' | 'readonly' | 'static';
+			readonly body: 'abstract' | 'async' | 'generator' | 'optional' | 'override' | 'readonly' | 'static';
 		};
 	}
 	interface EnumAssignment {
@@ -7081,15 +7090,7 @@ declare module '../types.js' {
 	}
 	interface ObjectType {
 		readonly __slotModifiers__?: {
-			readonly members:
-				| 'abstract'
-				| 'async'
-				| 'computed'
-				| 'generator'
-				| 'optional'
-				| 'override'
-				| 'readonly'
-				| 'static';
+			readonly members: 'abstract' | 'async' | 'generator' | 'optional' | 'override' | 'readonly' | 'static';
 		};
 	}
 	interface CallSignature {
@@ -7154,17 +7155,11 @@ declare module '../types.js' {
 			readonly statements: 'abstract' | 'async' | 'const' | 'disposable' | 'equals' | 'generator' | 'typeOnly';
 		};
 	}
-	interface ImportAttributeElements {
-		readonly __slotModifiers__?: { readonly items: 'computed' };
-	}
 	interface ReexportSpecifiers {
 		readonly __slotModifiers__?: { readonly items: 'typeOnly' };
 	}
 	interface ReexportClause {
 		readonly __slotModifiers__?: { readonly specifiers: 'typeOnly' };
-	}
-	interface ImportTypeAttributes {
-		readonly __slotModifiers__?: { readonly elements: 'computed' };
 	}
 	interface ImportType {
 		readonly __slotModifiers__?: { readonly typeArguments: 'abstract' };
@@ -7176,20 +7171,12 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: {
 			readonly nameType: 'abstract';
 			readonly type: 'abstract';
-			readonly members:
-				| 'abstract'
-				| 'async'
-				| 'computed'
-				| 'generator'
-				| 'optional'
-				| 'override'
-				| 'readonly'
-				| 'static';
+			readonly members: 'abstract' | 'async' | 'generator' | 'optional' | 'override' | 'readonly' | 'static';
 		};
 	}
 	interface ObjectTypeContent {
 		readonly __slotModifiers__?: {
-			readonly items: 'abstract' | 'async' | 'computed' | 'generator' | 'optional' | 'override' | 'readonly' | 'static';
+			readonly items: 'abstract' | 'async' | 'generator' | 'optional' | 'override' | 'readonly' | 'static';
 		};
 	}
 	interface BinaryExpressionIn {
@@ -7206,26 +7193,17 @@ declare module '../types.js' {
 	}
 	interface ClassBodyMemberMethod {
 		readonly __slotModifiers__?: {
-			readonly methodDefinition: 'async' | 'computed' | 'generator' | 'optional' | 'override' | 'readonly' | 'static';
+			readonly methodDefinition: 'async' | 'generator' | 'optional' | 'override' | 'readonly' | 'static';
 		};
 	}
 	interface ClassBodyMemberMethodSig {
 		readonly __slotModifiers__?: {
-			readonly methodSignature: 'async' | 'computed' | 'generator' | 'optional' | 'override' | 'readonly' | 'static';
+			readonly methodSignature: 'async' | 'generator' | 'optional' | 'override' | 'readonly' | 'static';
 		};
 	}
 	interface ClassBodyMemberDeclaration {
 		readonly __slotModifiers__?: {
-			readonly member:
-				| 'abstract'
-				| 'ambient'
-				| 'async'
-				| 'computed'
-				| 'generator'
-				| 'optional'
-				| 'override'
-				| 'readonly'
-				| 'static';
+			readonly member: 'abstract' | 'ambient' | 'async' | 'generator' | 'optional' | 'override' | 'readonly' | 'static';
 		};
 	}
 	interface YieldExpressionDelegate {
@@ -7322,11 +7300,8 @@ declare module '../types.js' {
 	}
 	interface ObjectProperties {
 		readonly __slotModifiers__?: {
-			readonly items: 'async' | 'computed' | 'generator' | 'optional' | 'override' | 'readonly' | 'static';
+			readonly items: 'async' | 'generator' | 'optional' | 'override' | 'readonly' | 'static';
 		};
-	}
-	interface ObjectPatternProperties {
-		readonly __slotModifiers__?: { readonly items: 'computed' };
 	}
 	interface ExportDeclarationNamed {
 		readonly __slotModifiers__?: { readonly exportClause: 'typeOnly' };
@@ -7360,15 +7335,7 @@ declare module '../types.js' {
 	}
 	interface InterfaceBody {
 		readonly __slotModifiers__?: {
-			readonly members:
-				| 'abstract'
-				| 'async'
-				| 'computed'
-				| 'generator'
-				| 'optional'
-				| 'override'
-				| 'readonly'
-				| 'static';
+			readonly members: 'abstract' | 'async' | 'generator' | 'optional' | 'override' | 'readonly' | 'static';
 		};
 	}
 }

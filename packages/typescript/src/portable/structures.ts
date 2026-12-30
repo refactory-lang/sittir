@@ -4468,6 +4468,7 @@ export const portableStructures = (is: any, kinds: any) =>
 			),
 			file: structureGuard(is.file, pathsUnder('file')),
 			identifier: structureGuard(is.identifier, pathsUnder('identifier'), {
+				computed: structureGuard(is.identifier.computed, pathsUnder('identifier.computed')),
 				qualified: structureGuard(is.identifier.qualified, pathsUnder('identifier.qualified'), {
 					alias: unreadGuard(pathsUnder('identifier.qualified.alias'))
 				}),

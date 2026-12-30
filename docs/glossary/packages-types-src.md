@@ -560,7 +560,7 @@ The facts a path keeps rather than a slot or a modifier, in the order the path w
 
 ### `packages/types/src/vocabulary/utils.ts::RefinedBy`
 
-A kind that takes one value of a fact its path keeps: the kind's own members, and the value's in place of those the value declares. A value adds a member (`Restricted` adds `path`), or leaves one out by declaring it `never` (`PrivateName` leaves `computed` out). Only the generated augmentation writes it.
+A kind that takes one value of a fact its path keeps: the kind's own members, and the value's in place of those the value declares. A value adds a member (`Restricted` adds `path`), or leaves one out by declaring it `never` (`PrivateName` leaves `abstract` out). Only the generated augmentation writes it.
 
 ### `packages/types/src/keyword-presence.ts::BooleanKeyword`
 
@@ -3088,7 +3088,7 @@ The access levels every language with visibility has: `Public` and `Private`. A 
 
 ### `packages/types/src/vocabulary/features/encapsulation/access-level.ts::AccessLevel`
 
-The `AccessLevel` namespace of encapsulation: the value `PrivateName`, a member whose name itself hides it from code outside the class. TypeScript writes `#x` and Python `__x`, and the member reads as `declaration.member.field.private_name` with the name `x`. Its `K` leaves the abstract members out, which no language lets have such a name, and its members `abstract`, `ambient` and `computed` are `never`, so its paths have none of the three.
+The `AccessLevel` namespace of encapsulation: the value `PrivateName`, a member whose name itself hides it from code outside the class. TypeScript writes `#x` and Python `__x`, and the member reads as `declaration.member.field.private_name` with the name `x`. Its `K` leaves the abstract members out, which no language lets have such a name, and its members `abstract` and `ambient` are `never`, so its paths have neither.
 
 ### `packages/types/src/vocabulary/features/foreign-function-interface/extern.ts::Extern`
 

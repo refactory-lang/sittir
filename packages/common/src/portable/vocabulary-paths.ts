@@ -1059,6 +1059,7 @@ export const vocabularyPaths = /* @__PURE__ */ Object.freeze([
 	'expression.yield.delegate',
 	'file',
 	'identifier',
+	'identifier.computed',
 	'identifier.label',
 	'identifier.lifetime',
 	'identifier.qualified',

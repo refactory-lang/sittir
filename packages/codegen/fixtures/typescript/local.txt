@@ -2594,3 +2594,122 @@ abstract class A {
           (identifier)
           (type_annotation
             (predefined_type)))))))
+
+================================================================================
+Computed keys
+================================================================================
+
+const o = { [k]: 1, [f(a)]: 2, ["b"]: 3 };
+const { [k]: v } = o;
+class C {
+  [k] = 1;
+  [m]() {}
+  get x() { return 1; }
+  set [g](v) {}
+}
+abstract class A {
+  abstract [m](): void;
+}
+interface I {
+  [Symbol.iterator](): T;
+  [k]: number;
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (lexical_declaration
+    (variable_declarator_plain
+      (identifier)
+      (object
+        (object_properties
+          (pair
+            (computed_property_name
+              (identifier))
+            (number_decimal))
+          (pair
+            (computed_property_name
+              (call_expression_call
+                (identifier)
+                (arguments
+                  (identifier))))
+            (number_decimal))
+          (pair
+            (computed_property_name
+              (string_double
+                (string_fragment)))
+            (number_decimal))))))
+  (lexical_declaration
+    (variable_declarator_plain
+      (object_pattern
+        (object_pattern_properties
+          (pair_pattern
+            (computed_property_name
+              (identifier))
+            (lhs_expression
+              (identifier)))))
+      (identifier)))
+  (class_declaration
+    (identifier)
+    (class_body
+      (class_body_member_declaration
+        (public_field_definition_plain
+          (computed_property_name
+            (identifier))
+          (number_decimal)))
+      (class_body_member_method
+        (method_definition_plain
+          (computed_property_name
+            (identifier))
+          (formal_parameters)
+          (statement_block
+            (automatic_semicolon)))
+        (automatic_semicolon))
+      (class_body_member_method
+        (method_definition_getter
+          (identifier)
+          (formal_parameters)
+          (statement_block
+            (return_statement
+              (number_decimal))
+            (automatic_semicolon)))
+        (automatic_semicolon))
+      (class_body_member_method
+        (method_definition_setter
+          (computed_property_name
+            (identifier))
+          (setter_parameters
+            (setter_parameter
+              (lhs_expression
+                (identifier))))
+          (statement_block
+            (automatic_semicolon)))
+        (automatic_semicolon)))
+    (automatic_semicolon))
+  (abstract_class_declaration
+    (identifier)
+    (class_body
+      (class_body_member_declaration
+        (abstract_method_signature_plain
+          (computed_property_name
+            (identifier))
+          (formal_parameters)
+          (type_annotation
+            (predefined_type))))))
+  (interface_declaration
+    (identifier)
+    (interface_body
+      (object_type_content
+        (method_signature_plain
+          (computed_property_name
+            (member_expression
+              (identifier)
+              (identifier)))
+          (formal_parameters)
+          (type_annotation
+            (identifier)))
+        (property_signature
+          (computed_property_name
+            (identifier))
+          (type_annotation
+            (predefined_type)))))))
