@@ -193,6 +193,8 @@ The review baseline has 21 passing draft tests. Its table model exercises 1,884 
 
 ## 5. Stage edits by occurrence
 
+- [x] Expose structural groups through list drafts. Verify forwarding and collisions on built and parsed lists, preserve the group across moves and test access to the content’s own comments. See [builders §7](../specs/2026-12-25-builders-design.md#reading-and-editing-a-list).
+
 **Files** — Add common `draft.ts` and `draft-list.ts` for the session and sequence order. Update common `utils.ts` and `node-data.ts`, types `node-surface.ts`, emitters `node-members.ts`, `wrap.ts` and `types.ts`. Add JS `with-draft.test.ts` and `with-draft.test-d.ts`.
 
 **Interface** — Give every node with slots `$withEdits`, one method that all views share, beside `$with`, which stays an object of setters. Give `$update` the same callback and a `void` result; a leaf has `$update` alone. Type the `$withEdits` result against the ordinary receiver kind, permitting a no-write identity without promising read capabilities from the callback return type. Keep precise destination checks. Omit `$update.slot` and the proposed `$edit` namespace. Reject stale or ambiguous borrowed routes before invoking a callback. Use the following examples on separate fixtures.

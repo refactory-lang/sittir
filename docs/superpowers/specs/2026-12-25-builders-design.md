@@ -323,11 +323,30 @@ The model decides the rule once per holder slot and stamps the slot with its cha
 
 Use `xs.length`, `xs[i]` and iteration on the list itself, for built and parsed nodes alike. Where an item sits in a group, the list shows the content of a bare group and keeps a group that carries extra syntax. For example, a Rust parameter with an attribute keeps its wrapper.
 
-Use `xs.$update` to edit in place or `xs.$withEdits` to make a copy. The draft supports list operations such as `draft.reverse()`. To edit the stored group itself, use its slot, for example `draft.items[0]!.attributes.push(attribute)` on a nonempty Rust parameter list.
+Use `xs.$update` to edit in place or `xs.$withEdits` to make a copy. Index or iterate the draft itself. For a group that can carry extra syntax, a draft always exposes the stored group, even when the corresponding read shows just the content. This lets an edit add the first decoration without changing which object it edits. For a nonempty Rust parameter list, `draft[0]!.attributes.push(attribute)` adds an attribute. Operations such as `draft.reverse()` move whole groups. Transparent wrappers with no decoration keep their ordinary projection.
+
+Group fields take precedence. Reads, writes and `in` checks forward other draft fields one level to the current content. A Rust parameter group with a name supports `if ('name' in group) group.name = build.identifier('renamed')`. Replacing the content changes which fields are available. The group owns `$type` and `$trivia`. Use `group.content.$trivia` for comments on the parameter itself.
+
+The eight grammars have 156 list views. Of those, 27 reach the following 14 groups directly or through an outer list. The collision column gives the path to the shadowed field on the content when present.
+
+| Grammar | Group | Content slot | Shadowed field |
+| --- | --- | --- | --- |
+| Go | `ImportSpec` | `module` | — |
+| Java | `EnumConstant` | `name` | — |
+| TypeScript | `ImportSpecifier`, `ExportSpecifier`, `ReexportSpecifier`, `TypeParameter` | `name` | — |
+| Rust | `AttributedEnumVariant` | `enumVariant` | — |
+| Rust | `AttributedFieldDeclaration` | `fieldDeclaration` | — |
+| Rust | `AttributedParameter`, `AttributedTypeParameter` | `content` | — |
+| Rust | `AttributedOrderedField` | `type` | `type.type` |
+| Rust | `TypeArgument` | `content` | `content.content` |
+| Rust | `Argument` | `expression` | `expression.expression` |
+| C# | `Subpattern` | `pattern` | `pattern.pattern` |
+
+Python, regex and SCM have no such groups.
 
 A builder can use the exact tuple of arguments to check where a list fits. A live list can change through another handle, so its length and the length of its stored items read as `number`. The same rule applies after forwarding the list or calling `$with.items`.
 
-The structural `xs.items()` accessor on lists is deprecated. Keep it for read-only inspection of bare groups until built nodes support equivalent query traversal. This leaves ordinary slots named `items`, named grammar accessors, `$with.items` and `draft.items` in place.
+The structural `xs.items()` accessor on lists is deprecated. Keep it for read-only inspection of bare groups until built nodes support equivalent query traversal. A list draft has no separate `items` property. Ordinary slots named `items` on other kinds, named grammar accessors and `$with.items` stay available.
 
 ### Slots that read something else
 

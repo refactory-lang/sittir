@@ -1,7 +1,7 @@
 import type { ArgsOf } from './index.ts';
 import type { GrammarTriviaEntry, TriviaItem } from './core-types.ts';
 import type { Admit, NodeMarker, Seat } from './node-surface.ts';
-import type { ClearedBy, FlatHint, FlatKeyNames, FlatOf, IntersectionOf, IsBroadNumber, ListViewHint, SlotHintsOf, SlotInput, SlotOptional, SlotRest } from './slot-hints.ts';
+import type { ClearedBy, FlatHint, FlatKeyNames, FlatOf, IntersectionOf, IsBroadNumber, ListSlotsOf, ListViewHint, SlotHintsOf, SlotInput, SlotOptional, SlotRest } from './slot-hints.ts';
 
 declare const DraftMember: unique symbol;
 declare const DraftUnitMember: unique symbol;
@@ -102,24 +102,44 @@ interface DraftUnit<Kind extends number> extends DraftKind<Kind> {
 	readonly [DraftUnitMember]: true;
 }
 
-type DraftSlotsOf<N, S = SlotsHint<N>> = [S] extends [never]
+type ListKey<N> = [ListItem<N>] extends [never] ? never : {
+	[K in keyof SlotHintsOf<N>]: SlotRest<N, K> extends true ? K : K extends keyof ListSlotsOf<N> ? K : never;
+}[keyof SlotHintsOf<N>];
+
+type DraftSlotsOf<N, OmitKeys = never, S = SlotsHint<N>> = [S] extends [never]
 	? N extends { $text(): string }
-		? { text: string }
+		? 'text' extends OmitKeys
+			? unknown
+			: { text: string }
 		: unknown
-	: IntersectionOf<S[Extract<keyof S, SlotNames<N> | keyof SlotHintsOf<N> | FlatKeyNames<N>>]>;
+	: IntersectionOf<S[Exclude<Extract<keyof S, SlotNames<N> | keyof SlotHintsOf<N> | FlatKeyNames<N>>, OmitKeys>]>;
+
+type ForwardedFields<C, Group> = C extends object ? DraftSlotsOf<C, keyof Group | Extract<ListKey<C>, 'items'>> & {} : {};
+type GroupItem<Stored, Logical, Content = Exclude<Logical, Stored>> = [Content] extends [never]
+	? DraftItem<Stored>
+	: [Stored] extends [never]
+		? DraftItem<Logical>
+		: [keyof SlotHintsOf<Stored>] extends [never]
+			? DraftItem<Stored>
+			: DraftItem<Stored> & ForwardedFields<Content, DraftItem<Stored>>;
+type DraftListItem<N> = GroupItem<Lists<SlotRead<N, ListKey<N>>>[number], ListItem<N>>;
 
 type DraftOfKind<N> = N extends number
 	? DraftUnit<N>
 	: N extends { readonly $type: infer Kind extends number }
 		? [ListItem<N>] extends [never]
 			? DraftKind<Kind> & DraftSlotsOf<N>
-			: DraftKind<Kind> & DraftSlotsOf<N> & DraftArray<ListItem<N>, ListGiven<N>>
+			: DraftKind<Kind> & DraftSlotsOf<N, Extract<ListKey<N>, 'items'>> & DraftArray<ListItem<N>, ListGiven<N>, DraftListItem<N>>
 		: never;
 
 /**
  * A part of a draft: what a callback's `draft` is, and what every node read from it is.
  *
- * Each slot of the node is a property under the name of the node's accessor. Reading it gives the part or parts the slot
+ * Index a list draft or iterate it to edit its stored items. A group exposes its own fields and forwards fields of the
+ * current content that do not collide. Its `$type` and `$trivia` belong to the group. Use the content slot to reach a
+ * shadowed field or to edit the content's own trivia.
+ *
+ * Each ordinary slot of the node is a property under the name of the node's accessor. Reading it gives the part or parts the slot
  * holds, assigning it replaces them, and assigning `undefined` clears a slot that may be empty. A repeated slot is an
  * array of its items ({@link DraftArray}). A leaf has its `text`; assigning another keeps the comments beside it, and a
  * text the leaf's kind can't have is refused. A property takes what the default builder's config takes for the slot: a node
@@ -156,13 +176,14 @@ type ItemInput<E, Given> = DraftItem<E> | ValueInput<E> | WithDrafts<Given>;
  *
  * @typeParam E - the list's item type, as the node's accessor gives it.
  * @typeParam Given - what the list's config takes as an item besides the items themselves.
+ * @typeParam Read - the structural item returned by indexing or iteration.
  */
-export interface DraftArray<E, Given = never> extends Array<DraftItem<E>> {
-	push(...items: ItemInput<E, Given>[]): number;
-	unshift(...items: ItemInput<E, Given>[]): number;
-	splice(start: number, deleteCount?: number): DraftItem<E>[];
-	splice(start: number, deleteCount: number, ...items: ItemInput<E, Given>[]): DraftItem<E>[];
-	fill(value: ItemInput<E, Given>, start?: number, end?: number): this;
+export interface DraftArray<E, Given = never, Read = DraftItem<E>> extends Array<Read> {
+	push(...items: (Read | ItemInput<E, Given>)[]): number;
+	unshift(...items: (Read | ItemInput<E, Given>)[]): number;
+	splice(start: number, deleteCount?: number): Read[];
+	splice(start: number, deleteCount: number, ...items: (Read | ItemInput<E, Given>)[]): Read[];
+	fill(value: Read | ItemInput<E, Given>, start?: number, end?: number): this;
 }
 
 type Lists<V> = V extends readonly unknown[] ? V : never;
@@ -177,12 +198,20 @@ type SlotRead<N, K> = K extends keyof N
 		? SlotInput<N, K> | (SlotOptional<N, K> extends true ? undefined : never)
 		: never;
 
-type Shown<R, Given> = [Lists<R>] extends [never]
+type ListElementsOf<Input, Kinds> = Input extends { readonly $type: infer Id extends keyof Kinds }
+	? Kinds[Id] extends { readonly Node: infer N }
+		? ListItem<N>
+		: never
+	: never;
+type SlotElements<N, K> = K extends keyof ListSlotsOf<N> & keyof SlotHintsOf<N>
+	? ListElementsOf<SlotInput<N, K>, KindsOf<N>>
+	: never;
+type Shown<R, Given, Logical = never> = [Lists<R>] extends [never]
 	? DraftItem<R>
 	: [Singles<R>] extends [never]
-		? DraftArray<ItemOf<Lists<R>>, Given> | Exclude<R, object | number>
+		? DraftArray<ItemOf<Lists<R>>, Given, GroupItem<ItemOf<Lists<R>>, Logical>> | Exclude<R, object | number>
 		: [ListItem<R>] extends [never]
-			? DraftArray<ItemOf<Lists<R>>, Given> | Draft<Singles<R>> | Exclude<R, object | number>
+			? DraftArray<ItemOf<Lists<R>>, Given, GroupItem<ItemOf<Lists<R>>, Logical>> | Draft<Singles<R>> | Exclude<R, object | number>
 			: Draft<Singles<R>> | Exclude<R, object | number>;
 
 type Taken<Config, R> =
@@ -220,8 +249,8 @@ type IsRequiredList<N, K> = K extends keyof SlotHintsOf<N>
 export type DraftRead<N, K> = K extends FlatKeyNames<N>
 	? FlatRead<FlatOf<N>, K, KindsOf<N>>
 	: IsRequiredList<N, K> extends true
-		? Shown<NonNullable<SlotRead<N, K>>, ItemGiven<N, K>>
-		: Shown<SlotRead<N, K>, ItemGiven<N, K>>;
+		? Shown<NonNullable<SlotRead<N, K>>, ItemGiven<N, K>, SlotElements<N, K>>
+		: Shown<SlotRead<N, K>, ItemGiven<N, K>, SlotElements<N, K>>;
 
 /**
  * What the property `K` of a draft of `N` takes. The generated declarations of a grammar use it.

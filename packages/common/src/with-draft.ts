@@ -194,6 +194,23 @@ function viewClassOf(names: ReadonlySet<string>): new (token: DraftToken) => Dra
 	return KindView;
 }
 
+function groupView(group: DraftView, slot: string): DraftView {
+	function owner(key: PropertyKey): object {
+		if (typeof key !== 'string' || key.startsWith('$') || key in group) return group;
+		const content: unknown = Reflect.get(group, slot);
+		if (content instanceof DraftView || (Array.isArray(content) && !(key in Array.prototype) && !/^\d+$/.test(key))) {
+			if (key in content) return content;
+		}
+		return group;
+	}
+
+	return new Proxy(group, {
+		get: (_, key) => Reflect.get(owner(key), key),
+		set: (_, key, value) => Reflect.set(owner(key), key, value),
+		has: (_, key) => key in owner(key)
+	});
+}
+
 function storedOf(base: HolderBase): StoredNode {
 	return base.form === 'node' ? base.stored : storedNodeOf(base.node);
 }
@@ -843,9 +860,13 @@ export class DraftEdit implements PartEdit {
 		return (value.view ??= this.#viewOf(value));
 	}
 
-	#viewOf(item: DraftItem): object {
+	#viewOf(item: DraftItem, content?: string): object {
 		const plain = this.#plainView(item);
-		const view = this.#showsItems(item.kind) ? this.#proxied(this.#itemsOf(item), plain) : plain;
+		const view = content !== undefined
+			? groupView(plain, content)
+			: this.#showsItems(item.kind)
+				? this.#proxied(this.#itemsOf(item), plain)
+				: plain;
 		this.#session.show(plain, item);
 		this.#session.show(view, item);
 		return view;
@@ -857,8 +878,13 @@ export class DraftEdit implements PartEdit {
 		const table = this.#handle.querySlots;
 		const classes = viewClasses.get(table) ?? new Map<number, new (token: DraftToken) => DraftView>();
 		viewClasses.set(table, classes);
-		const View = classes.get(item.kind) ?? viewClassOf(new Set([...rows.map(([accessor]) => accessor), ...this.#kinds.shownNames(item.kind)]));
-		classes.set(item.kind, View);
+		let View = classes.get(item.kind);
+		if (View === undefined) {
+			const names = new Set([...rows.map(([accessor]) => accessor), ...this.#kinds.shownNames(item.kind)]);
+			if (this.#kinds.itemsSlot(item.kind) === 'items') names.delete('items');
+			View = viewClassOf(names);
+			classes.set(item.kind, View);
+		}
 		return Object.preventExtensions(new View(this.#token));
 	}
 
@@ -869,8 +895,14 @@ export class DraftEdit implements PartEdit {
 	}
 
 	#proxied(list: DraftList, members?: object): unknown[] {
+		const { wrapper } = this.#sites.get(list)!;
 		const { proxy, revoke } = draftArray(list, {
-			expose: (item) => this.#exposed(this.#content(list, item, members !== undefined)),
+			expose: (item) => {
+				if (wrapper !== undefined && item instanceof DraftItem && item.kind === wrapper.kind) {
+					return (item.view ??= this.#viewOf(item, wrapper.content));
+				}
+				return this.#exposed(this.#content(list, item, false));
+			},
 			admit: (value, at) => {
 				const own = at !== undefined && this.#isOutside(value) ? list.at(at) : undefined;
 				return this.#isOwn(this.#content(list, own, members !== undefined), value) ? own : this.#listed(list, value);

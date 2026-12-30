@@ -3554,6 +3554,10 @@ The updating editor itself, on a draft opened by the engine: what the entry of `
 
 A leaf built on its own is told apart first (`updateLeaf`). When it was placed, the way starts at the place it noted (the storage's `leafRoute`), and a place that is gone is refused with the text of `PLACE_GONE` before the callback, whatever the storage's own reason, which stays as the error's cause. Once the tree is published the new text is written into the leaf too, and the leaf notes the same place under the changed tree's start, so it can be updated again where a view of that place would have expired. A leaf that was never placed is its own tree: the callback edits a draft of it, a comment is refused as on any leaf without a holder (`DraftEdit::published`), and a leaf that a call inside the callback placed is refused, as a root is. Whether it was placed or not, the leaf is noted as changed (`noteChange`), so a draft that was given it before refuses it.
 
+### `packages/common/src/with-draft.ts::groupView`
+
+A draft of a list group keeps the group’s kind, trivia and slots. Reads, writes and `in` checks for other fields consult the current content through the ordinary draft view. Replacing the content redirects later accesses. A saved view retains only the callback token and follows the usual expiry rules.
+
 ### `packages/common/src/with-draft.ts::DraftEdit`
 
 One callback's edit of one node: the one it is opened on, or the one its steps lead to from there, for an edit of a whole tree through one of its views. Everything the callback can reach is a view over an item, and an item is a kind, what it started from (a stored node or a construction) and the slots written or read since. Views reach the edit through one token, which the end of the callback empties, so a view kept past it is refused and holds neither the edit nor the engine.

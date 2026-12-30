@@ -174,15 +174,22 @@ describe.each(['object', 'arena'] as const)('parameter list edits in %s storage'
 			expect(kindsOf()).toEqual([kinds.Parameter, kinds.Parameter]);
 			const attribute = build.attributeItem(build.attribute({ path: build.identifier('test') }));
 			const copy = list.$withEdits((draft) => {
-				draft.items[0]!.attributes.push(attribute);
+				draft[0]!.attributes.push(attribute);
 			});
 			expect(copy.$render()).toBe('#[test] a: T, b: T');
 			expect(kindsOf()).toEqual([kinds.Parameter, kinds.Parameter]);
 			list.$update((draft) => {
-				draft.items[0]!.attributes.push(attribute);
+				expect('items' in draft).toBe(false);
+				const [first] = draft;
+				expect(first).toBe(draft[0]);
+				if (!first || !('name' in first)) throw new Error('expected a named parameter');
+				expect(first.$type).toBe(kinds.AttributedParameter);
+				expect(first.content.$type).toBe(kinds.Parameter);
+				first.attributes.push(attribute);
+				first.name = build.identifier('renamed');
 				draft.reverse();
 			});
-			expect(root.$render()).toBe('fn f(b: T, #[test] a: T) {}\n');
+			expect(root.$render()).toBe('fn f(b: T, #[test] renamed: T) {}\n');
 			expect(kindsOf()).toEqual([kinds.Parameter, kinds.AttributedParameter]);
 		}
 	);

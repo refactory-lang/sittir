@@ -1300,7 +1300,7 @@ What a slot's read says of an empty slot: `undefined`, or the empty list an acce
 
 ### `packages/types/src/node-surface.ts::FoldThrough`
 
-What a slot that reads through a wrapper reads from the wrapper passed whole: what the wrapper's own accessor gives, so a list built one step before keeps what it was given. `Slot.through` names that accessor by the wrapper's kind id. Any other value reads as `Otherwise`.
+When a builder takes a wrapper whole, a slot that reads through it uses the original input recorded on a narrowed list for placement. The live accessor can already have a wider type. Other wrappers use the accessor directly. `Slot.through` names that accessor by the wrapper's kind id. Any other value reads as `Otherwise`.
 
 ### `packages/types/src/node-surface.ts::FoldList`
 
@@ -1386,8 +1386,8 @@ A node of the fold handed back by its own builder. A bound node keeps its exact 
 
 `Admit`'s collapse of one node type to what an input checks: `{ readonly $type: Id } & NodeMarker`, plus each read the type narrows (`NarrowedKeys`), admitted in turn. A plain node type declares no narrowed reads and collapses to its kind alone; a narrowing record (rust's `ScopedTypeIdentifier`, a `qualified_identifier` whose `name()` is an identifier) keeps the reads it narrows, so the position that names it still refuses a fold whose reads do not fit. Arrays and tuples map item by item, and any other value passes unchanged.
 
-
 A position that constrains `items` also accepts a list whose `NarrowingMember` carries all the required reads. The marker must be present for that check, so a list of unknown length cannot pass as a singleton.
+
 ### `packages/types/src/node-surface.ts::NarrowedList`
 
 The kind and exact admitted reads of a list narrowed through `items`, or `never` for other narrowings. A builder or a setter knows the tuple it was given. A caller holding the resulting list can observe a later edit through another handle.
@@ -1398,8 +1398,8 @@ The surface of a kind where something narrower than the kind is known. A slot th
 
 A node typed as its whole kind is not one of these. Setting a slot on it gives the whole kind back, whatever the value.
 
-
 A narrowed list keeps the ordinary list signature for `items()`. The exact tuple participates in input checking through `NarrowingMember`.
+
 ### `packages/types/src/node-surface.ts::NarrowedSetters`
 
 The setters of a `Narrowed` node. Each takes what the kind's own setter takes, because the edited node may go anywhere the kind goes; the place it is put into decides whether it fits. A slot that takes a list keeps both of its forms, items given apart and items in one array. A slot that holds a list node (`$listSlots`) also takes that list's builder arguments, with or without its leading options, so every form the kind's own setter accepts returns the narrowed node.
@@ -1422,8 +1422,8 @@ What a slot reads as once a value of type `V` was given to it, where the kind's 
 
 `Narrowed` sets it on the surface of a fold's narrowed kind, holding the narrowing as `Admit` gives it. `Resolve` follows it to map such a node through another surface map by its narrowing rather than by its `$type`, which names the fold, and `Admit` keeps a node that carries it whole, so the narrowing's reads survive a second admission.
 
-
 For a list narrowed through `items`, this type-only member is required and records the admitted input. It gives no length guarantee on the live list.
+
 ### `packages/types/src/node-surface.ts::FoldGiven`
 
 A builder over one slot takes that slot's value bare or in a config under the slot's name. This puts both as the config, by the generated builder's own test: a value with a `$type` or a text is the slot's value, and an object holding the slot's key is the config. A config with no keys leaves the slot out, as the builder does. A node or config of the fold itself is given as it is.
@@ -4802,6 +4802,30 @@ What a part is before its slots: a `$type`, and the member that lets it go where
 
 A part for a value the accessor gives as a kind id, in a slot that can hold nodes too: an object with `$type` and `$trivia`, as the draft gives it. Its own member lets a slot that takes any kind id take such a part while it refuses a part for a node.
 
+### `packages/types/src/draft-surface.ts::ListKey`
+
+The repeated slot or list-bearing slot that supplies the list view. A draft uses its stored item type and suppresses the redundant `items` property only on a list.
+
+### `packages/types/src/draft-surface.ts::ForwardedFields`
+
+The fields a group can borrow from each kind of content. Keeps each slot’s read and write types together, omits the group’s keys and leaves the content’s identity and comments on the content.
+
+### `packages/types/src/draft-surface.ts::GroupItem`
+
+A list can show both a group and its bare content. In a draft the stored group remains present, with fields of the current content available where they do not collide. Lists without such a group retain the ordinary draft item.
+
+### `packages/types/src/draft-surface.ts::DraftListItem`
+
+The structural element used by the array interface of a list draft, obtained from the list slot and the list view’s element type.
+
+### `packages/types/src/draft-surface.ts::ListElementsOf`
+
+Looks up a list kind in the grammar’s namespace map to recover the element types available through its public list view, even when a config specifies only a kind id.
+
+### `packages/types/src/draft-surface.ts::SlotElements`
+
+The logical element types of a slot that reads through a list. This keeps forwarding consistent between a list draft and an array reached through a containing node.
+
 ### `packages/types/src/draft-surface.ts::DraftSlotsOf`
 
 The properties of a part of one kind: the grammar's pairs for the kind's own slots, its setters and the members of the groups it seats. A kind with none is a leaf when it has a text, and has no properties otherwise.
@@ -4812,7 +4836,7 @@ One value a draft gives, by what the accessor gives: a part for a node, and for 
 
 ### `packages/types/src/draft-surface.ts::DraftArray`
 
-A list of a draft. It is JavaScript's own array type with the methods that add items widened to what a builder takes for an item, since an array gives parts and takes nodes and constructions as well. `Given` carries what one item of the config's array may be, such as a text or what a wrapper holds.
+A list of a draft. It is JavaScript's own array type with the methods that add items widened to what a builder takes for an item, since an array gives parts and takes nodes and constructions as well. `Given` carries what one item of the config's array may be, such as a text or what a wrapper holds. `Read` gives the item that indexing, iteration and removal return, including any group fields.
 
 ### `packages/types/src/draft-surface.ts::DraftArray::push`
 
