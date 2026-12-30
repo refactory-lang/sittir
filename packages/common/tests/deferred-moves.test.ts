@@ -266,6 +266,22 @@ describe('what a published print left unchanged', () => {
 		}
 	});
 
+	it('moves for a list of copies only the parts that are copied, asked for together', async () => {
+		const finishes = vi.spyOn(native, 'arenaFinishMoves');
+		using engine = await opened();
+		const { root, source } = printed(engine);
+		const on = (node: any): number => textEntriesOf(node).get(source) ?? 0;
+		const taken = (tree: any): any[] => [...tree.statements()].slice(0, COUNT / 2);
+		const [before, own] = [on(root), taken(root).reduce((sum, item) => sum + on(item), 0)];
+		expect(own).toBeGreaterThan(0);
+		finishes.mockClear();
+		const made = engine.build.sourceFile({ statements: taken(root) });
+		expect(finishes).toHaveBeenCalledTimes(1);
+		expect([on(made), on(root)]).toEqual([0, before - own]);
+		expect(String(made)).toBe(String(engine.build.sourceFile({ statements: taken(engine.parse(RENAMED)) })));
+		expect(String(root)).toBe(RENAMED);
+	});
+
 	it('holds no more texts however many edits and prints one turn makes', async () => {
 		using engine = await opened();
 		const { root } = printed(engine);

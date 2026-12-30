@@ -1062,17 +1062,18 @@ macro_rules! napi_engine {
             }
 
             /// Finishes the moves the tree whose root is at `owner` waits
-            /// for since `arenaMoveToOutput`, or with `part`, the address
-            /// of a record of it, those of what lies in that record and of
-            /// the subtree it lies in, and no other, and answers whether the
-            /// tree waits for none any more (`ArenaChunks::finish_moves`).
+            /// for since `arenaMoveToOutput`, or with `parts`, the addresses
+            /// of records of it, those of what lies in those records and of
+            /// the subtrees they lie in, and no other, and answers whether
+            /// the tree waits for none any more
+            /// (`ArenaChunks::finish_moves`).
             #[cfg(feature = "arena")]
-            #[::napi_derive::napi(ts_args_type = "engine: object, owner: number, part?: number")]
-            pub fn arena_finish_moves(engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env, owner: f64, part: Option<f64>) -> ::napi::Result<bool> {
+            #[::napi_derive::napi(ts_args_type = "engine: object, owner: number, parts?: number[]")]
+            pub fn arena_finish_moves(engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env, owner: f64, parts: Option<Vec<u32>>) -> ::napi::Result<bool> {
                 let mut engine = engine.enter("arenaFinishMoves")?;
                 let owner = $crate::arena::Address($crate::napi_engine::checked_whole(owner, "owner")?);
-                let part = part.map(|part| $crate::napi_engine::checked_whole(part, "part")).transpose()?.map($crate::arena::Address);
-                $crate::napi_engine::finish_moves(&env, engine.arena_mut(), owner, part)
+                let parts: Option<Vec<$crate::arena::Address>> = parts.map(|parts| parts.into_iter().map($crate::arena::Address).collect());
+                $crate::napi_engine::finish_moves(&env, engine.arena_mut(), owner, parts.as_deref())
             }
 
             /// Runs `f` on the node the key `node` names (`NodeId::key`) in
@@ -2631,8 +2632,8 @@ pub fn move_to_output(env: &napi::Env, arena: &mut crate::engine::BuiltArena, ow
 ///
 /// What `ArenaChunks::finish_moves` refuses.
 #[cfg(feature = "arena")]
-pub fn finish_moves(env: &napi::Env, arena: &mut crate::engine::BuiltArena, owner: crate::arena::Address, part: Option<crate::arena::Address>) -> napi::Result<bool> {
-    let finished = arena.chunks.finish_moves(owner, part);
+pub fn finish_moves(env: &napi::Env, arena: &mut crate::engine::BuiltArena, owner: crate::arena::Address, parts: Option<&[crate::arena::Address]>) -> napi::Result<bool> {
+    let finished = arena.chunks.finish_moves(owner, parts);
     settle_done(*env, arena);
     finished.map_err(|e| napi::Error::from_reason(e.to_string()))
 }

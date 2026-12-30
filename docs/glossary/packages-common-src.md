@@ -1735,7 +1735,7 @@ Notes the cell a leaf literal of this engine is written to as the leaf's first p
 
 ### `packages/common/src/built-arena.ts::Arena::placeCopy`
 
-The address of a copy of the record at `at`, parsed or built, made with everything below it, for a cell or a root that is to own it: the next of those `copyingAhead` made, if it is that record's and nothing was released since, else one made now.
+The address of a copy of the record at `at`, parsed or built, made with everything below it, for a cell or a root that is to own it: the next of those `copyingAhead` made, if it is that record's and nothing was released since, else one made now, after the moves that `node`, the view of the record, waits for (`finishMoves`).
 
 ### `packages/common/src/built-arena.ts::Arena::copyingAhead`
 
@@ -4634,7 +4634,7 @@ The tree stays as it is when the print can't say where one of its parts stands: 
 
 ### `packages/common/src/built-arena.ts::Arena::finishMoves`
 
-Finishes the moves that `node` waits for since the print of its tree was published: those of what it holds and of the unchanged subtree it lies in. The rest of the tree goes on waiting, a subtree some of whose cells were visited too. A built node has no bytes to tell this by, so native code walks what it holds. Called before a copy of `node` and a print of it with options of its own; an edit of a tree and its placement in a holder finish those of the whole tree. Each of them finds a part by the bytes its holder names, so without this what they give would depend on whether the event loop had turned. A failure is thrown before the caller changes anything, and the moves left wait for the next call or turn. Costs a look-up when no tree waits.
+Finishes the moves that `node` waits for since the print of its tree was published: those of what it holds and of the unchanged subtree it lies in. The rest of the tree goes on waiting, a subtree some of whose cells were visited too. A built node has no bytes to tell this by, so native code walks what it holds. Called before a copy of `node` (`placeCopy`) and a print of it with options of its own; `copyingAhead` asks for all the nodes of a list at once; an edit of a tree and its placement in a holder finish those of the whole tree. Each of them finds a part by the bytes its holder names, so without this what they give would depend on whether the event loop had turned. A failure is thrown before the caller changes anything, and the moves left wait for the next call or turn. Costs a look-up when no tree waits.
 
 ### `packages/common/src/built-arena.ts::ArenaRecords::publish`
 
@@ -4674,7 +4674,7 @@ Has the tree whose root is at `owner` stand in the output `to`, the one the last
 
 ### `packages/common/src/engine.ts::NativeEngineLike::arenaFinishMoves`
 
-Finishes the moves the tree whose root is at `owner` waits for since `arenaMoveToOutput`, or with `part`, the address of a record of the tree, those of what lies in that record and of the subtree it lies in. Answers whether the tree waits for none any more. The release of the tree drops them.
+Finishes the moves the tree whose root is at `owner` waits for since `arenaMoveToOutput`, or with `parts`, the addresses of records of the tree, those of what lies in those records and of the subtrees they lie in. Answers whether the tree waits for none any more. The release of the tree drops them.
 
 ### `packages/common/src/record-cell.ts::BuiltSide::at`
 

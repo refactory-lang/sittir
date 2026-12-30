@@ -588,8 +588,8 @@ fn a_part_finishes_the_moves_of_what_it_holds_and_of_the_subtree_it_lies_in_alon
     let read = [texts(&arena, copies[0]), texts(&arena, copies[1])];
     let stands_on = |arena: &ArenaChunks| [copies[0], copies[1]].map(|at| super::side::record_bytes(arena, at).expect("its bytes").entry);
     assert_eq!(arena.move_to_output(owner, to, whole(&copies), &[]), Ok(true));
-    assert_eq!((arena.finish_moves(owner, Some(copies[1])), stands_on(&arena)), (Ok(false), [source, to]));
-    assert_eq!((arena.finish_moves(owner, Some(copies[1])), stands_on(&arena)), (Ok(false), [source, to]), "moved already");
+    assert_eq!((arena.finish_moves(owner, Some(&[copies[1]])), stands_on(&arena)), (Ok(false), [source, to]));
+    assert_eq!((arena.finish_moves(owner, Some(&[copies[1]])), stands_on(&arena)), (Ok(false), [source, to]), "moved already");
     let mut inside = Vec::new();
     let shape = arena.record_layout(copies[0], arena.header_kind(copies[0]).expect("a kind")).expect("a layout").expect("a shape");
     super::cell::record_cells(&arena, copies[0], shape, super::cell::Lists::Items, |_, _, word| {
@@ -599,7 +599,7 @@ fn a_part_finishes_the_moves_of_what_it_holds_and_of_the_subtree_it_lies_in_alon
         Ok(())
     })
     .expect("its cells");
-    assert_eq!((arena.finish_moves(owner, inside.first().copied()), stands_on(&arena), arena.moves_wait()), (Ok(true), [to, to], false), "the subtree it lies in");
+    assert_eq!((arena.finish_moves(owner, Some(&inside[..1])), stands_on(&arena), arena.moves_wait()), (Ok(true), [to, to], false), "the subtree it lies in");
     assert_eq!([texts(&arena, copies[0]), texts(&arena, copies[1])], read);
 }
 

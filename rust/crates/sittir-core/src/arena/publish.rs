@@ -420,16 +420,16 @@ impl ArenaChunks {
     }
 
     /// Finishes the moves the tree whose root is at `owner` waits for, or
-    /// with `part`, the address of a record of it, those of what lies in
-    /// that record and of the subtree it lies in, and no other, begun or
+    /// with `parts`, the addresses of records of it, those of what lies in
+    /// those records and of the subtrees they lie in, and no other, begun or
     /// not. Answers whether the tree waits for none any more.
     ///
     /// # Errors
     ///
     /// As `move_on`.
-    pub fn finish_moves(&mut self, owner: Address, part: Option<Address>) -> Result<bool, ArenaError> {
+    pub fn finish_moves(&mut self, owner: Address, parts: Option<&[Address]>) -> Result<bool, ArenaError> {
         let Some(at) = self.moves.iter().position(|moves| moves.owner == owner) else { return Ok(true) };
-        let concerned = part.filter(|part| *part != owner).map(|part| self.concerned(&self.moves[at], part)).transpose()?;
+        let concerned = parts.filter(|parts| !parts.contains(&owner)).map(|parts| self.concerned(&self.moves[at], parts)).transpose()?;
         let Some(mut moves) = self.moves.remove(at) else { return Ok(true) };
         let left = concerned.map(|concerned| moves.set_aside(&concerned));
         let mut moved = Ok(());
@@ -446,24 +446,31 @@ impl ArenaChunks {
         moved.map(|()| ended)
     }
 
-    /// Which of the subtrees and leaves `moves` waits with concern the record
-    /// at `part`, in the order of their addresses: those whose bytes hold
-    /// the record's own, where they stood or, once begun, where they moved
-    /// to, and those a walk of the record meets. A record on a text nothing
-    /// moves to that lies in one of them holds none.
-    fn concerned(&self, moves: &Moves, part: Address) -> Result<Vec<Address>, ArenaError> {
+    /// Which of the subtrees and leaves `moves` waits with concern the
+    /// records at `parts`, in the order of their addresses: those that are
+    /// one of them, those whose bytes hold one's own, where they stood or,
+    /// once begun, where they moved to, and those a walk of one meets. A
+    /// record on a text nothing moves to that lies in one of them holds
+    /// none.
+    fn concerned(&self, moves: &Moves, parts: &[Address]) -> Result<Vec<Address>, ArenaError> {
         let begun = || moves.begun.iter().map(|begun| &begun.root);
-        let mut met = Vec::new();
-        if let Some(bytes) = span_place(self, super::side_of(self, part)?)?.filter(|(_, _, changed)| !changed).and_then(|(_, text, _)| Stood::of(&text)) {
-            met.extend(moves.roots.iter().chain(begun()).filter(|root| root.bytes.holds(&bytes)).chain(begun().filter(|root| root.moved().holds(&bytes))).map(|root| root.kept.at()));
-            if !met.is_empty() && !moves.held.contains(&bytes.entry) {
-                met.sort_unstable();
-                return Ok(met);
-            }
-        }
         let mut waiting: Vec<Address> = moves.roots.iter().chain(begun()).map(|root| root.kept.at()).collect();
         waiting.sort_unstable();
-        let mut left = vec![part];
+        let (mut met, mut left) = (Vec::new(), Vec::new());
+        for &part in parts {
+            if waiting.binary_search(&part).is_ok() {
+                met.push(part);
+                continue;
+            }
+            if let Some(bytes) = span_place(self, super::side_of(self, part)?)?.filter(|(_, _, changed)| !changed).and_then(|(_, text, _)| Stood::of(&text)) {
+                let known = met.len();
+                met.extend(moves.roots.iter().chain(begun()).filter(|root| root.bytes.holds(&bytes)).chain(begun().filter(|root| root.moved().holds(&bytes))).map(|root| root.kept.at()));
+                if met.len() > known && !moves.held.contains(&bytes.entry) {
+                    continue;
+                }
+            }
+            left.push(part);
+        }
         while let Some(at) = left.pop() {
             if waiting.binary_search(&at).is_ok() {
                 met.push(at);
@@ -853,9 +860,9 @@ mod tests {
             arena.move_on(turns).expect("moved");
             let left = arena.moves[0].begun[0].left.clone();
             assert_ne!(left, []);
-            assert_eq!((arena.finish_moves(copies[0], Some(copies[1])), entry_of(&arena, copies[1])), (Ok(false), to));
+            assert_eq!((arena.finish_moves(copies[0], Some(&[copies[1]])), entry_of(&arena, copies[1])), (Ok(false), to));
             assert_eq!((arena.moves[0].begun.len(), &arena.moves[0].begun[0].left, arena.moves[0].roots.len()), (1, &left, 0));
-            assert_eq!(arena.finish_moves(copies[0], Some(inside[turns % inside.len()])), Ok(true));
+            assert_eq!(arena.finish_moves(copies[0], Some(&[inside[turns % inside.len()]])), Ok(true));
             assert_eq!(([0, 1].map(|n| texts(&arena, copies[n])), arena.moves_wait()), (read, false));
         }
     }
@@ -873,10 +880,10 @@ mod tests {
             arena.hold(copies[1]).expect("held by the list");
             arena.move_on(begun).expect("moved");
             let on_output = |arena: &ArenaChunks| arena.moves.iter().map(|moves| moves.roots.len() + moves.begun.iter().filter(|begun| !begun.left.is_empty()).count()).sum::<usize>();
-            assert_eq!((arena.finish_moves(copies[0], Some(empty)), on_output(&arena)), (Ok(false), 2), "{begun}");
-            assert_eq!((arena.finish_moves(copies[0], Some(part)), on_output(&arena)), (Ok(false), 1), "{begun}");
+            assert_eq!((arena.finish_moves(copies[0], Some(&[empty])), on_output(&arena)), (Ok(false), 2), "{begun}");
+            assert_eq!((arena.finish_moves(copies[0], Some(&[part])), on_output(&arena)), (Ok(false), 1), "{begun}");
             assert_eq!(entry_of(&arena, copies[1]), to);
-            assert_eq!(arena.finish_moves(copies[0], Some(copies[0])), Ok(true));
+            assert_eq!(arena.finish_moves(copies[0], Some(&[empty, copies[1], copies[0]])), Ok(true), "several at once, one of them moved already");
         }
     }
 }

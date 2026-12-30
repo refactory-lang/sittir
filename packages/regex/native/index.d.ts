@@ -177,12 +177,13 @@ export declare function arenaDrain(engine: object, budget: number, told?: number
 
 /**
  * r" Finishes the moves the tree whose root is at `owner` waits
- * r" for since `arenaMoveToOutput`, or with `part`, the address
- * r" of a record of it, those of what lies in that record and of
- * r" the subtree it lies in, and no other, and answers whether the
- * r" tree waits for none any more (`ArenaChunks::finish_moves`).
+ * r" for since `arenaMoveToOutput`, or with `parts`, the addresses
+ * r" of records of it, those of what lies in those records and of
+ * r" the subtrees they lie in, and no other, and answers whether
+ * r" the tree waits for none any more
+ * r" (`ArenaChunks::finish_moves`).
  */
-export declare function arenaFinishMoves(engine: object, owner: number, part?: number): boolean
+export declare function arenaFinishMoves(engine: object, owner: number, parts?: number[]): boolean
 
 /**
  * r" The bytes the built arena's chunks take, of them the bytes

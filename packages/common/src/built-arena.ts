@@ -107,7 +107,7 @@ export interface ArenaRecords extends Required<Pick<TreeHandle, 'snapshotLayouts
 	readonly publish?: ((at: number, leading: boolean, trailing: boolean) => Published<string>) | undefined;
 	readonly publishToFile?: ((at: number, leading: boolean, trailing: boolean, path: string, create: boolean) => Published<boolean>) | undefined;
 	readonly moveToOutput?: ((owner: number, to: number, unchanged: Unchanged, written: number[]) => boolean) | undefined;
-	readonly finishMoves?: ((owner: number, part?: number) => boolean) | undefined;
+	readonly finishMoves?: ((owner: number, parts?: number[]) => boolean) | undefined;
 	standing(at: number, values: boolean): readonly number[];
 	release(at: number, held: number): void;
 	reserve(releases: number): void;
@@ -960,8 +960,7 @@ export class Arena {
 		const errors = this.isRoot(at) ? this.errorsOf(readOfLink(link)) : undefined;
 		const made = built.$cellWord === OWN_LINK && link!.link === null ? this.#mintedAt(at, mark.minted) : -1;
 		if (made < 0) {
-			this.finishMoves(built);
-			const own = this.placeCopy(at);
+			const own = this.placeCopy(at, built);
 			this.#untake(own);
 			return this.#ownRoot(own, BUILT_OWNER, errors) as T;
 		}
@@ -1085,8 +1084,7 @@ export class Arena {
 			return at;
 		}
 		if (this.#survives(node)) return this.#placeSurvivor(node, record, word, item);
-		this.finishMoves(node);
-		const own = this.placeCopy(at);
+		const own = this.placeCopy(at, node);
 		if (this.#placedHere(node)) this.#claim(node, this.#placeOf(own, this.#startIn(record), word, item));
 		return own;
 	}
@@ -1196,9 +1194,12 @@ export class Arena {
 		return this.#pairs[pair]!.live!;
 	}
 
-	placeCopy(at: number): number {
+	placeCopy(at: number, node?: object): number {
 		const ahead = this.#ahead;
-		if (ahead === undefined || ahead.asked[ahead.next] !== builtCell(at) || ahead.releases !== this.#releaseCount) return this.#ownCell(builtCell(at), false) >>> 2;
+		if (ahead === undefined || ahead.asked[ahead.next] !== builtCell(at) || ahead.releases !== this.#releaseCount) {
+			if (node !== undefined) this.finishMoves(node);
+			return this.#ownCell(builtCell(at), false) >>> 2;
+		}
 		ahead.next += 2;
 		return ahead.made[ahead.next - 2]! >>> 2;
 	}
@@ -1206,7 +1207,10 @@ export class Arena {
 	copyingAhead<T>(items: readonly unknown[], place: (items: readonly unknown[]) => T): T {
 		const copies = this.#copiesOf(items);
 		if (copies === undefined) return place(items);
-		const { read, asked } = copies;
+		const { read, copied } = copies;
+		if (this.#moving.size > 0) this.#finishMovesOf(copied);
+		const { record } = this.format.held;
+		const asked = copied.flatMap(({ $at: at }) => [builtCell(at), record]);
 		const outer = this.#ahead;
 		const ahead = (this.#ahead = { asked, made: this.#ownCells(asked).slice(COPIED_AT), next: 0, releases: this.#releaseCount });
 		try {
@@ -1217,20 +1221,19 @@ export class Arena {
 		}
 	}
 
-	/** `items`, each read once by its place, and the cell and the form of each record among them that `place` copies, in order; `undefined` for a list too short to gain from it, one whose ends are no such record, and one with a value whose reading can run a caller's code. */
-	#copiesOf(items: readonly unknown[]): { readonly read: readonly unknown[]; readonly asked: readonly number[] } | undefined {
+	/** `items`, each read once by its place, and the records among them that `place` copies, in order; `undefined` for a list too short to gain from it, one whose ends are no such record, and one with a value whose reading can run a caller's code. */
+	#copiesOf(items: readonly unknown[]): { readonly read: readonly unknown[]; readonly copied: readonly RecordHandle[] } | undefined {
 		const { length } = items;
 		if (length < COPIES_AHEAD || !(this.#isCopied(items[0]) || this.#isCopied(items[length - 1]))) return undefined;
 		const read: unknown[] = [];
 		for (let n = 0; n < length; n++) read.push(items[n]);
-		const { record } = this.format.held;
-		const asked: number[] = [];
+		const copied: RecordHandle[] = [];
 		for (let n = 0; n < length; n++) {
 			const item = read[n];
 			if (typeof item === 'object' && item !== null && arenaRefOf(item)?.arena !== this) return undefined;
-			if (this.#isCopied(item)) asked.push(builtCell((item as RecordHandle).$at), record);
+			if (this.#isCopied(item)) copied.push(item as RecordHandle);
 		}
-		return { read, asked };
+		return { read, copied };
 	}
 
 	#isCopied(item: unknown): boolean {
@@ -2288,8 +2291,7 @@ export class Arena {
 		}
 		if (node !== undefined && this.#take(node)) return { cell: builtCell(at), counted: true, taken: node };
 		this.refuseReleased(at);
-		if (node !== undefined) this.finishMoves(node);
-		return { cell: builtCell(this.placeCopy(at)), counted: true, claimed: node !== undefined && this.#placedHere(node) ? node : undefined };
+		return { cell: builtCell(this.placeCopy(at, node)), counted: true, claimed: node !== undefined && this.#placedHere(node) ? node : undefined };
 	};
 
 	#heldOrPlaced(replaced: number | undefined): (entry: KeptRecord) => KeptEntry {
@@ -2860,13 +2862,23 @@ export class Arena {
 	}
 
 	finishMoves(node: object): void {
-		if (this.#moving.size === 0) return;
-		const root = this.rootOfView(node);
-		if (root !== undefined) this.#finishMovesAt(root.at, (node as RecordHandle).$at);
+		if (this.#moving.size > 0) this.#finishMovesOf([node]);
 	}
 
-	#finishMovesAt(root: number, part?: number): void {
-		if (this.#moving.has(root) && this.#finish!(root, part)) this.#moving.delete(root);
+	#finishMovesOf(nodes: readonly object[]): void {
+		const parts = new Map<number, number[]>();
+		for (const node of nodes) {
+			const root = this.rootOfView(node)?.at;
+			if (root === undefined || !this.#moving.has(root)) continue;
+			const known = parts.get(root);
+			if (known === undefined) parts.set(root, [(node as RecordHandle).$at]);
+			else known.push((node as RecordHandle).$at);
+		}
+		for (const [root, held] of parts) this.#finishMovesAt(root, held);
+	}
+
+	#finishMovesAt(root: number, parts?: number[]): void {
+		if (this.#moving.has(root) && this.#finish!(root, parts)) this.#moving.delete(root);
 	}
 
 	#publicationOf(root: number, file: boolean, words: readonly number[], slots: readonly string[], within: number[] | undefined): Publication | undefined {
