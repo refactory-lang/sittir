@@ -175,6 +175,11 @@ const BREAK_OPERAND_MISREAD = [
 	{ text: 'fn f() { loop { break (1); } }\n', form: ['(', { symbol: 'integer_literal' }, ')'], kind: 'parenthesized_expression', read: 'call_expression' }
 ] as const;
 
+const BREAK_CLOSURE_MISREAD = [
+	{ text: 'fn f() { loop { break || b; } }\n', form: [{ symbol: 'closure_parameters' }, { symbol: 'identifier' }], kind: 'closure_expression', read: 'binary_expression' },
+	{ text: "fn f() { 'a: loop { break 'a || b; } }\n", form: [{ symbol: 'closure_parameters' }, { symbol: 'identifier' }], kind: 'closure_expression', read: 'binary_expression' }
+] as const;
+
 const PARENTHESIZED_PATTERN_GAP = [
 	{
 		text: 'fn f() { let (a) = t; }\n',
@@ -489,7 +494,20 @@ const COMPOUND_ASSIGNMENT_MISREAD = [
 
 const RETURN_OPERAND_MISREAD = [
 	{ text: 'fn f() { return a = b; }\n', form: [{ symbol: 'identifier' }, '=', { symbol: 'identifier' }], kind: 'assignment_expression', nodeText: 'a = b' },
-	{ text: 'fn f() { return a += b; }\n', form: [{ symbol: 'identifier' }, '+=', { symbol: 'identifier' }], kind: 'compound_assignment_expr', nodeText: 'a += b' }
+	{ text: 'fn f() { return a += b; }\n', form: [{ symbol: 'identifier' }, '+=', { symbol: 'identifier' }], kind: 'compound_assignment_expr', nodeText: 'a += b' },
+	{ text: 'fn f() { return || b; }\n', form: [{ symbol: 'closure_parameters' }, { symbol: 'identifier' }], kind: 'closure_expression', read: 'binary_expression' }
+] as const;
+
+const ASYNC_BLOCK_OPERAND_MISREAD = [
+	{ text: 'fn f() { async { a } * c; }\n', form: [{ symbol: 'async_block' }, '*', { symbol: 'identifier' }], kind: 'binary_expression', read: 'unary_expression' },
+	{ text: 'fn f() { gen { a } - c; }\n', form: [{ symbol: 'gen_block' }, '-', { symbol: 'identifier' }], kind: 'binary_expression', read: 'unary_expression' }
+] as const;
+
+const STATEMENT_END_MISREAD = [
+	{ text: 'fn f() { {} || b; }\n', form: [{ symbol: 'closure_parameters' }, { symbol: 'identifier' }], kind: 'closure_expression', read: 'binary_expression' },
+	{ text: 'fn f() { if a {} || b; }\n', form: [{ symbol: 'closure_parameters' }, { symbol: 'identifier' }], kind: 'closure_expression', read: 'binary_expression' },
+	{ text: 'fn f() { m! { a } *c; }\n', form: ['*', { symbol: 'identifier' }], kind: 'unary_expression', read: 'binary_expression' },
+	{ text: 'fn f() { m! { a } - c; }\n', form: ['-', { symbol: 'identifier' }], kind: 'unary_expression', read: 'binary_expression' }
 ] as const;
 
 const YIELD_OPERAND_MISREAD = [
@@ -505,6 +523,20 @@ const itemSafety = () => optional(choice(field('unsafe', 'unsafe'), field('safe'
 
 const fnPointerQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>, safety: AuthoringRule = optional(field('unsafe', 'unsafe'))) =>
 	[safety, optional(field('extern', $.extern_modifier))] as const;
+
+// What `return`, `yield` or `break` gives back begins right after it, also
+// where the first token could be an operator.
+const operand = ($: Record<string, SymbolRule>) => seq(optional($._before_operand), $._expression);
+
+// A block that stands as a statement ends it, and so does a macro call in
+// braces, unless a `.` or a `?` goes on with it: what follows begins the next
+// statement, also where it could be an operator.
+const listedStatement = ($: Record<string, SymbolRule>) =>
+	choice(
+		$._statement,
+		seq($.expression_statement, $._before_operand),
+		seq(alias(edit(copy('macro_invocation', { name: '_macro_statement' }), { 'arguments:': field('arguments', $.delim_token_tree_brace) }), $.macro_invocation), $._before_operand)
+	);
 
 const functionQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>, safety?: AuthoringRule) =>
 	[optional(field('defaultness', 'default')), optional(field('const', 'const')), optional(field('async', 'async')), ...fnPointerQualifiers($, safety)] as const;
@@ -558,7 +590,7 @@ export default grammar(enrich(base), wire({
 		match_block_arms: ($) => seq(field('arms', repeat($.match_arm)), field('arms', $.last_match_arm))
 	},
 	layout: { newline: 'lists' },
-	externals: ($, previous) => previous.concat([role($._range_before_operand, 'sentinel')]),
+	externals: ($, previous) => previous.concat([role($._before_operand, 'lookahead')]),
 	options: {
 		indent: preference('    '),
 		body: { before: preference('indent'), after: preference('dedent') },
@@ -1410,8 +1442,12 @@ export default grammar(enrich(base), wire({
 			($) => seq('|', optional(field('parameters', alias($._closure_parameters_elements, $.closure_parameters_elements))), '|')
 		),
 
-		block: reauthored('accepts-invalid-syntax', BLOCK_LABEL_WITNESSES, ($) =>
-			seq('{', field('statements', repeat($._statement)), field('trailing_expression', optional($._expression)), '}')
+		block: reauthored(
+			[
+				['accepts-invalid-syntax', BLOCK_LABEL_WITNESSES],
+				['misreads-valid-syntax', STATEMENT_END_MISREAD]
+			],
+			($) => seq('{', field('statements', repeat(listedStatement($))), field('trailing_expression', optional($._expression)), '}')
 		),
 		labeled_block: vocabulary({ serves: 'block' }, ($) => seq($._while_expression_optional1, field('body', $.block))),
 
@@ -1422,16 +1458,29 @@ export default grammar(enrich(base), wire({
 		// back takes one whole.
 		assignment_expression: reauthored('misreads-valid-syntax', ASSIGNMENT_MISREAD, ($, original) => prec.right(original.content)),
 		compound_assignment_expr: reauthored('misreads-valid-syntax', COMPOUND_ASSIGNMENT_MISREAD, ($, original) => prec.right(original.content)),
-		return_expression: reauthored('misreads-valid-syntax', RETURN_OPERAND_MISREAD, ($) => choice(prec.right(seq('return', field('expression', $._expression))), prec(-1, 'return'))),
-		yield_expression: reauthored('misreads-valid-syntax', YIELD_OPERAND_MISREAD, ($) => choice(prec.right(seq('yield', field('expression', $._expression))), prec(-1, 'yield'))),
-		break_expression: reauthored('misreads-valid-syntax', BREAK_OPERAND_MISREAD, ($) => prec.right(seq('break', optional(field('label', $.label)), optional($._expression)))),
+		return_expression: reauthored('misreads-valid-syntax', RETURN_OPERAND_MISREAD, ($) =>
+			choice(prec.right(seq('return', field('expression', operand($)))), prec(-1, 'return'))
+		),
+		yield_expression: reauthored('misreads-valid-syntax', YIELD_OPERAND_MISREAD, ($) =>
+			choice(prec.right(seq('yield', field('expression', operand($)))), prec(-1, 'yield'))
+		),
+		break_expression: reauthored('misreads-valid-syntax', [...BREAK_OPERAND_MISREAD, ...BREAK_CLOSURE_MISREAD], ($) =>
+			prec.right(seq('break', optional(field('label', $.label)), optional(field('expression', operand($)))))
+		),
+
+		// The block of an `async` or a `gen` is an operand as any other: it does
+		// not end the statement that begins with it.
+		_expression_ending_with_block: reauthored('misreads-valid-syntax', ASYNC_BLOCK_OPERAND_MISREAD, ($, original) =>
+			edit(original, { '.': narrow.except(match('async_block'), match('gen_block')) })
+		),
+		source_file: reauthored('misreads-valid-syntax', STATEMENT_END_MISREAD, ($, original) => seq(original.members[0], field('statements', repeat(listedStatement($))))),
 
 		// What follows the dots is the range's end wherever it can begin an
 		// expression. The scanner says so before an operand that starts like an
 		// operator, and the arm that starts with the dots gives way before `{`,
 		// so a bare `..` stands before a block.
 		range_expression: reauthored('misreads-valid-syntax', RANGE_END_MISREAD, ($) => {
-			const beforeOperand = optional($._range_before_operand);
+			const beforeOperand = optional($._before_operand);
 			return choice(
 				prec.left(1, seq($._expression, choice('..', '...', '..='), beforeOperand, $._expression)),
 				prec.left(1, seq($._expression, '..')),
@@ -1483,7 +1532,9 @@ export default grammar(enrich(base), wire({
 			],
 			($, original) => choice(...edit(original, { '.': narrow.except(match('metavariable'), match('removed_trait_bound')) }).members, $.slice_type, $.parenthesized_type)
 		),
-		_expression_except_range: reauthored('accepts-invalid-syntax', EXPRESSION_METAVARIABLE_WITNESSES, ($, original) => edit(original, { '.': narrow.except(match('metavariable')) })),
+		_expression_except_range: reauthored('accepts-invalid-syntax', EXPRESSION_METAVARIABLE_WITNESSES, ($, original) =>
+			choice(...edit(original, { '.': narrow.except(match('metavariable')) }).members, $.async_block, $.gen_block)
+		),
 		_path: reauthored('accepts-invalid-syntax', PATH_METAVARIABLE_WITNESSES, ($, original) => edit(original, { '.': narrow.except(match('metavariable')) })),
 		_fn_signature: vocabulary(() =>
 			edit(copy.base('function_signature_item', { name: '_fn_signature' }), { 0: blank(), 1: blank(), '-1': blank(), 'name:': narrow.except(match('metavariable')) })

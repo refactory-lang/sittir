@@ -1220,9 +1220,13 @@ Why a kind without a host is excluded from a rendering row: `hidden-kind` when t
 
 The reparsed node of a kind at the splice offset. The kind is a grammar id wherever the source node is known, since a named rule and the keyword token it wraps share a name and a range but not an id; a name stands in only where there is no source node. Lookups run in order: past the candidate's own leading trivia (mapped through the indentation the host added to the lines before it), at the splice offset itself (a list kind's leading trivia belongs to its first element), and last at a node of the kind that starts inside the whitespace run just before the hole and spans it (a block node starts at the line break before its first line). Each requires the kind.
 
+### `packages/tools/src/validate/common.ts::LoadedNodeModel::besideSourceKindIds`
+
+The kind ids of the copies the node model marks `standsBesideSource`: copies shown as their source that stand beside it in every place that holds them. A node the parser reads by such a rule is a node of its source, as the engine's `decided_kind` has it, so `read-render-parse.ts::readIdentityOf` gives it its display id. Rust's brace macro that ends a statement is one: built and printed alone, it is read back by the source's rule.
+
 ### `packages/tools/src/validate/read-render-parse.ts::readIdentityOf`
 
-The id a parsed node reads as: its display id where the model's relaxation table says the node is a relaxed keyword or is shown as an alias of the word rule, else its grammar id. Host derivation, the reparse lookup and the structural AST compare use it, so a relaxed keyword equals its target and two spellings of one name share a host.
+The id a parsed node reads as: its display id where the model's relaxation table says the node is a relaxed keyword or is shown as an alias of the word rule, where its display is a fold, or where its grammar kind is a copy that stands beside its source (`common.ts::LoadedNodeModel::besideSourceKindIds`), else its grammar id. Host derivation, the reparse lookup and the structural AST compare use it, so a relaxed keyword equals its target and two spellings of one name share a host.
 
 ### `packages/tools/src/validate/common.ts::relaxesOf`
 

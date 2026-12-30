@@ -403,6 +403,9 @@ name (or the grammar authored one standing in for the variant's body). The
 annotation alone is not enough: an unmaterializable variant arm keeps the
 original shared symbol (`implements_clause`, `crate`) with the annotation,
 and flattening over a shared kind would make an unrelated node a subtype.
+A hidden rule is no variant either, also where the grammar reauthors it (rust's
+`_expression_ending_with_block`): it stands for several kinds, and a parent
+flattened over it would lose the node it makes around them.
 The minted names of the current patch set are not enough either: a parent
 patched by several sets (rust's `range_pattern`) mints its variants across
 calls.

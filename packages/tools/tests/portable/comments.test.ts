@@ -1,5 +1,7 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { createEngine } from '@sittir/common';
+import { getActiveBackend } from '../../../typescript/src/backend.ts';
+import { sideOwnersOf } from '../../../common/src/node-data.ts';
 import { languageByName } from '../../src/languages.ts';
 
 interface Built {
@@ -369,5 +371,20 @@ describe('a comment carried into another language leaves the code meaning what i
 	it.fails('does not end a Go line after an operand the next line continues', () => {
 		const { out } = carried('rust', 'go', 'fn f() {\n    g(a // n\n        + b);\n}\n');
 		expect(out).not.toMatch(/\ba \/\/ n\n/);
+	});
+});
+
+describe.each(['arena', 'object'] as const)('a parsed tree names its commented nodes once, in %s storage', (nodeStorage) => {
+	it('however many of its parts are projected', async () => {
+		const status = getActiveBackend();
+		if (status.name !== 'native') throw new Error(status.reason);
+		using listed = vi.spyOn(status.native as unknown as Record<'arenaSideOwners' | 'sideOwners', () => unknown>, nodeStorage === 'arena' ? 'arenaSideOwners' : 'sideOwners');
+		const typescript = await languageByName('typescript');
+		using direct = (await createEngine(typescript, { nodeStorage })) as unknown as { parse(source: string): { statements(): readonly object[] } } & Disposable;
+		using portable = (await createEngine(typescript, { api: 'portable' as 'strict', nodeStorage })) as unknown as Engine;
+		const parts = direct.parse(Array.from({ length: 1000 }, (_, at) => `// ${at}\nfunction f${at}() {}\n`).join('')).statements();
+		for (const [at, part] of parts.entries()) expect(portable.project(part as Built)).toMatchObject({ $trivia: { leading: [{ $path: 'comment.line', $value: ` ${at}` }] } });
+		expect(sideOwnersOf(parts.at(-1)!)).toHaveLength(2000);
+		expect(listed).toHaveBeenCalledTimes(1);
 	});
 });

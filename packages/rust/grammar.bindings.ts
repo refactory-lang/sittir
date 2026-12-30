@@ -118,6 +118,7 @@ export default grammar(
 		generated: true,
 		edits: {
 			_function_type_parameter: { '0': field('attributes') },
+			_macro_statement: { '0': field('callee') },
 			attributed_element: { '0': field('attributes') },
 			attributed_parameter: { '0': field('attributes') },
 			const_parameter: { '4/0/1': field('default') },

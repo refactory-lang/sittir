@@ -329,6 +329,7 @@ const READ_ARGUMENT: Readonly<Record<string, number>> = {
 	arenaRender: 6,
 	arenaRenderAt: 6,
 	arenaRenderToFile: 8,
+	arenaSideOwners: 2,
 	arenaSlotLayouts: 2,
 	arenaSlotSeparator: 2,
 	arenaSnapshotLayouts: 3,
