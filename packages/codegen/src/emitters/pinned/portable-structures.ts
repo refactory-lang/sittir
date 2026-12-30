@@ -1,5 +1,5 @@
 import type { PortableStructuresEmitInput } from '../inputs/portable-structures.ts';
-import type { B, Expression } from './code.ts';
+import type { B, Expression, Primary } from './code.ts';
 import type { PinnedKinds } from './engine.ts';
 import type { EmitBuilt } from './index.ts';
 import { readKitOf } from './portable-read-kit.ts';
@@ -25,7 +25,7 @@ export function emitPortableStructures(builders: B, input: PortableStructuresEmi
 			? call(value('pathsUnder'), str(path))
 			: lambda(or([...under.map((root) => call(value('liesUnder'), id('path'), str(root))), ...also.map((read) => binary(id('path'), '===', str(read)))]), 'path');
 
-	const anyOf = (reads: readonly string[]): Expression => lambda(or(reads.map((read) => call(read.split('.').reduce<Expression>((at, segment) => dot(at, segment), id('is')), id('value')))), 'value');
+	const anyOf = (reads: readonly string[]): Expression => lambda(or(reads.map((read) => call(read.split('.').reduce<Primary>((at, segment) => dot(at, segment), id('is')), id('value')))), 'value');
 
 	const root: PathNode = { children: new Map() };
 	const nodeAt = (path: string): PathNode => {
@@ -35,7 +35,7 @@ export function emitPortableStructures(builders: B, input: PortableStructuresEmi
 	};
 	for (const held of input.paths) nodeAt(held.path).path = held;
 	for (const unread of input.unread) nodeAt(unread.path).unread = unread;
-	const nested = ({ children }: PathNode, guards: Expression): Expression =>
+	const nested = ({ children }: PathNode, guards: Primary): Expression =>
 		object(
 			...[...children].map(([segment, node]) => {
 				const guard = dot(guards, segment);
@@ -48,7 +48,7 @@ export function emitPortableStructures(builders: B, input: PortableStructuresEmi
 
 	type Member = Parameters<typeof object>[number];
 	const frozen = (...members: Member[]): Expression => call(dot(id('Object'), 'freeze'), object(...members));
-	const kindsAt = ({ children }: PathNode, source: Expression): Member[] =>
+	const kindsAt = ({ children }: PathNode, source: Primary): Member[] =>
 		[...children]
 			.filter(([, node]) => holdsUnread(node))
 			.map(([segment, node]) => {
