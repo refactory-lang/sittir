@@ -702,6 +702,7 @@ export function createNativeEngine<
 		const discardTree = (parsed: NativeParseResult) => status.native.disposeTree(parsed.treeId);
 		const treeOn = (token: TreeToken, errors: TreeHandle['errors']): TreeHandle => {
 			const { treeId } = token;
+			let extras: boolean | undefined;
 			const readObjectAt = (index: number, depth: number): WireNode<ReadOutput> => {
 				const node = engine.read(treeId, index, depth);
 				if (typeof node === 'object') holdParsedTree(node, token);
@@ -726,7 +727,7 @@ export function createNativeEngine<
 					};
 				},
 				slotSeparator: (index) => engine.slotSeparator(treeId, index) ?? undefined,
-				holdsExtras: () => engine.holdsExtras(treeId),
+				holdsExtras: () => (extras ??= engine.holdsExtras(treeId)),
 				query: queryOver(engine.descendants, engine.planHolds),
 				copied: (copy) => {
 					const other = treeOn(copy, errors);

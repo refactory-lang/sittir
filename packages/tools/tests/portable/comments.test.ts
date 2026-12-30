@@ -97,3 +97,49 @@ describe('a portable build writes the comments a structure carries', () => {
 		expect(String(python.render(built))).toBe('# a\n# b \nf()\n');
 	});
 });
+
+describe.each(['arena', 'object'] as const)('a portable read of a parsed node edited since, in %s storage', (nodeStorage) => {
+	interface Node {
+		$update(change: (draft: { readonly $trivia: { with(sides: { readonly leading: readonly string[] }): void }; readonly statements: unknown[] }) => void): void;
+		readonly $trivia: { with(sides: { readonly leading: readonly string[] }): Node };
+		$query(): { readonly $descendants: { ofType(kind: number): { at(index: number): Node } } };
+		statements(): readonly Node[];
+	}
+	interface Direct extends Disposable {
+		readonly kinds: Readonly<Record<string, number>>;
+		parse(source: string): Node;
+	}
+	let direct: Direct;
+	let portable: Engine;
+	beforeAll(async () => {
+		const typescript = await languageByName('typescript');
+		direct = (await createEngine(typescript, { nodeStorage })) as unknown as Direct;
+		portable = (await createEngine(typescript, { api: 'portable' as 'strict', nodeStorage })) as unknown as Engine;
+	});
+	afterAll(() => {
+		portable[Symbol.dispose]();
+		direct[Symbol.dispose]();
+	});
+
+	const source = 'function f() {\n  a();\n}\n';
+	const added = { leading: [{ $path: 'comment.line', $value: ' added' }] };
+
+	it('finds a comment added to one of its descendants', () => {
+		const file = direct.parse(source);
+		const inside = file.$query().$descendants.ofType(direct.kinds['ExpressionStatement']!).at(0);
+		inside.$update((draft) => void draft.$trivia.with({ leading: ['// added'] }));
+		expect(portable.project(file as unknown as Built)).toMatchObject({ statements: [{ statements: [{ $trivia: added }] }] });
+	});
+
+	it('finds a comment on a node of another tree pushed into it', () => {
+		const file = direct.parse(source);
+		const other = direct.parse('// added\nb();\n').statements()[0]!;
+		file.$update((draft) => void draft.statements.push(other));
+		expect(portable.project(file as unknown as Built)).toMatchObject({ statements: [{}, { $trivia: added }] });
+	});
+
+	it('finds a comment on the copy an edit of it returns', () => {
+		const statement = direct.parse(source).statements()[0]!;
+		expect(portable.project(statement.$trivia.with({ leading: ['// added'] }) as unknown as Built)).toMatchObject({ $trivia: added });
+	});
+});

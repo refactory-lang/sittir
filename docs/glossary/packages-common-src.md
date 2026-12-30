@@ -2219,7 +2219,7 @@ A node's layout as it crosses to native code as `$_layout`: the trivia that cros
 
 ### `packages/common/src/node-data.ts::mayHoldExtras`
 
-Whether the source a parsed node came from may hold an extra, such as a comment, as its parse recorded: an arena read keeps the fact for each read, and a tree in object storage is asked. `true` where nothing says otherwise, so a built node and a read given back answer `true`. It says nothing about comments written onto a node after the parse.
+Whether the source a parsed node came from may hold an extra, such as a comment, as its parse recorded: an arena read keeps the fact for each read, and a tree in object storage is asked once and remembers, since its source does not change. `true` where nothing says otherwise, so a built node and a read given back answer `true`. A node an edit has changed, directly or under it, holds no parsed tree and answers `true` too, which is what lets a reader skip comment work on a `false`.
 
 ### `packages/common/src/record-cell.ts::unpackedSite`
 
@@ -3255,7 +3255,7 @@ It also takes the comments of the nodes this read consumed, the ones it did not 
 
 ### `packages/common/src/portable/project-values.ts::readFresh`
 
-Runs a projection of a tree that was just parsed, told whether its source may hold a comment. Where it can hold none, `commented` returns at once, so a read of a file without comments does no work for them. Only the portable `parse` calls it: a tree a caller holds may have had a comment written onto one of its nodes since its parse, so `project` of a node always looks.
+Runs a projection told whether the node it reads may hold a comment, which `mayHoldExtras` answers. Where it can hold none, `commented` returns at once, so reading a parsed file without comments does no work for them: asking is what keeps `portable.project` of such a node as fast as a reader with no comment hooks.
 
 ### `packages/common/src/portable/project-values.ts::rowsOf`
 

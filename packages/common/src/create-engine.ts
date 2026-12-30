@@ -624,13 +624,13 @@ async function assemblePortableSurface<API extends PortableLanguageAPI>(language
 	const projected: PortableSurface<API>['project'] = (node, carried) => {
 		const foreign = foreignEngine(node, engine);
 		if (foreign !== undefined) throw new Error(`cannot project a ${foreign.language.name} node through a ${language.name} engine`);
-		return project(node, carried) as ReturnType<PortableSurface<API>['project']>;
+		return readFresh(mayHoldExtras(node), () => project(node, carried)) as ReturnType<PortableSurface<API>['project']>;
 	};
 	const parse: PortableSurface<API>['parse'] = (source, parseOptions) => {
 		const root = engine.parse(source, parseOptions);
 		let keeps = false;
 		try {
-			const file = readFresh(mayHoldExtras(root), () => projected(root, () => void (keeps = true)));
+			const file = projected(root, () => void (keeps = true));
 			if (file === root) throw new ParseErrors(root.$errors, noFile(language.name, source, root.$errors));
 			return file as ReturnType<PortableSurface<API>['parse']>;
 		} catch (cause) {
