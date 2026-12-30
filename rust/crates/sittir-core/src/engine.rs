@@ -3729,7 +3729,7 @@ mod tests {
                             found.push(node.utf8_text(FNS.as_bytes()).expect("text").to_string());
                         }
                         hits += part.items.len() + usize::from(part.own);
-                        found.extend(texts(&tree, &part.items).into_iter().map(|text| text.to_string()));
+                        found.extend(texts(&tree, &part.items));
                     }
                     assert!(hits <= limit as usize);
                     resume = batch.resume;
