@@ -2,7 +2,7 @@
 import * as F from './raw.js';
 import * as K from './overlays/routes.js';
 import type { Seat } from '@sittir/types';
-import type * as T from '../types.js';
+import type * as T from '../types-internal.js';
 export {
 	buildProgram,
 	buildEscapeSequence,

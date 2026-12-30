@@ -14,6 +14,8 @@ describe("a match arm's attributes", () => {
 		expect(rs.build.lastMatchArm({ attributes: ['x'], ...arm }).$render()).toBe(built);
 		expect(rs.build.lastMatchArm({ attributes: 'x', ...arm }).$render()).toBe(built);
 		expect(rs.build.lastMatchArm({ attributes: [rs.build.identifier('x')], ...arm }).$render()).toBe(built);
+		const path = rs.build.qualifiedIdentifier({ qualifier: 'a', name: 'b' });
+		expect(rs.build.lastMatchArm({ attributes: [path], ...arm }).$render()).toBe('#[a::b] y => z');
 		expect(rs.build.matchArm.block({ attributes: ['x'], pattern: 'y', body: rs.build.block({}) }).$render()).toBe('#[x] y => {}');
 	});
 
