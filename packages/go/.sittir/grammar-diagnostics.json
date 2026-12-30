@@ -6,12 +6,12 @@
     "canProceed": true,
     "grammar": "go",
     "ownerKind": "comment",
-    "message": "edits: 'comment' at '1/0/1': regex() rewrites the pattern /[^*]*\\*+([^/*][^*]*\\*+)*/ as /([^*]|\\*+[^*\\/])*\\**/, which changes more than its groups; tree-sitter lexes the new pattern",
+    "message": "edits: 'comment' at '1/0/1': regex() rewrites the pattern /[^*]*\\*+([^/*][^*]*\\*+)*/ as /([^*]|\\*+[^*/])*\\**/, which changes more than its groups; tree-sitter lexes the new pattern",
     "details": {
       "kind": "comment",
       "path": "1/0/1",
       "was": "[^*]*\\*+([^/*][^*]*\\*+)*",
-      "now": "([^*]|\\*+[^*\\/])*\\**"
+      "now": "([^*]|\\*+[^*/])*\\**"
     }
   },
   {

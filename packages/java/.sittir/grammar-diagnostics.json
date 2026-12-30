@@ -6,12 +6,12 @@
     "canProceed": true,
     "grammar": "java",
     "ownerKind": "block_comment",
-    "message": "edits: 'block_comment' at '0/1': regex() rewrites the pattern /[^*]*\\*+([^/*][^*]*\\*+)*/ as /([^*]|\\*+[^*\\/])*\\**/, which changes more than its groups; tree-sitter lexes the new pattern",
+    "message": "edits: 'block_comment' at '0/1': regex() rewrites the pattern /[^*]*\\*+([^/*][^*]*\\*+)*/ as /([^*]|\\*+[^*/])*\\**/, which changes more than its groups; tree-sitter lexes the new pattern",
     "details": {
       "kind": "block_comment",
       "path": "0/1",
       "was": "[^*]*\\*+([^/*][^*]*\\*+)*",
-      "now": "([^*]|\\*+[^*\\/])*\\**"
+      "now": "([^*]|\\*+[^*/])*\\**"
     }
   },
   {
