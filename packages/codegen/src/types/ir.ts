@@ -1,1 +1,1 @@
-export type ExternalRole = { role: 'indent' | 'dedent' | 'newline' | 'sentinel' };
+export type ExternalRole = { role: 'indent' | 'dedent' | 'newline' | 'sentinel' | 'lookahead' };
