@@ -234,6 +234,16 @@ describe.each(['arena', 'object'] as const)('comments stay with the value they b
 		expect(() => typescript.render(typescript.build.file(file))).toThrow('program is not empty');
 	});
 
+	it("builds a function's inner comment back into its empty parameters though its body has statements", () => {
+		const source = 'fn f(/* c */) { a(); }\n';
+		expect(rebuilt(rust, source)).toBe('fn f(/* c */) {\n    a();\n}\n');
+	});
+
+	it('builds an inner comment its read put beside a list with content, rather than refusing the read', async () => {
+		using csharp = (await createEngine(await languageByName('csharp'), { api: 'portable' as 'strict', nodeStorage })) as unknown as Engine;
+		expect(rebuilt(csharp, 'var z = stackalloc int[ /* c */ ] { 1, 2, 3 };\n')).toBe('var z = /* c */ stackalloc int[] { 1, 2, 3 };\n');
+	});
+
 	it("keeps a comment through a build another engine's build interrupts", () => {
 		const call = {
 			$path: 'expression.call',
