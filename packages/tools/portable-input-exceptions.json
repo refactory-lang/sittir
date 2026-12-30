@@ -854,9 +854,6 @@
 				]
 			},
 			"a number that isn't whole, or a text the grammar's pattern refuses: the type says number or string": {
-				"comment.block.$value, only a string": [
-					"block_comment.content: text does not match pattern: a"
-				],
 				"comment.block.doc.$value, only a string": [
 					"portable build: the block_comment built for comment.block.doc does not read as comment.block.doc"
 				],
@@ -1181,9 +1178,6 @@
 				]
 			},
 			"a number that isn't whole, or a text the grammar's pattern refuses: the type says number or string": {
-				"comment.block.$value, only a string": [
-					"comment_block.content: text does not match pattern: a"
-				],
 				"literal.character.content, the bare $value of literal.string.escape": [
 					"literal.character.content has no route that seats the text \"'\""
 				],
@@ -1645,9 +1639,6 @@
 				]
 			},
 			"a number that isn't whole, or a text the grammar's pattern refuses: the type says number or string": {
-				"comment.block.$value, only a string": [
-					"comment_arm2.content: text does not match pattern: a"
-				],
 				"comment.block.doc.$value, only a string": [
 					"portable build: the comment_arm2 built for comment.block.doc does not read as comment.block.doc"
 				],

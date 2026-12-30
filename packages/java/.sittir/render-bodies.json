@@ -830,7 +830,7 @@
 		},
 		{
 			"kind": "text",
-			"text": "/"
+			"text": "*/"
 		}
 	],
 	"break_statement": [

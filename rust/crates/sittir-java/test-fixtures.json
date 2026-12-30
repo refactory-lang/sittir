@@ -69075,24 +69075,24 @@
                 },
                 {
                   "$type": 118,
-                  "_content": " This is also a comment *"
+                  "_content": " This is also a comment "
                 },
                 151,
                 {
                   "$type": 118,
-                  "_content": " this comment /* // /** ends here: *"
+                  "_content": " this comment /* // /** ends here: "
                 },
                 151,
                 {
                   "$type": 118,
-                  "_content": "*"
+                  "_content": ""
                 },
                 152
               ],
               "trailing": [
                 {
                   "$type": 118,
-                  "_content": " ***** *"
+                  "_content": " ***** "
                 }
               ]
             }
@@ -69113,7 +69113,7 @@
                     "trailing": [
                       {
                         "$type": 118,
-                        "_content": " dkjfhsdf + *"
+                        "_content": " dkjfhsdf + "
                       }
                     ]
                   }
@@ -69166,7 +69166,7 @@
                 "trailing": [
                   {
                     "$type": 118,
-                    "_content": " dkjfhsdf + *"
+                    "_content": " dkjfhsdf + "
                   }
                 ]
               }
@@ -69215,7 +69215,7 @@
               "trailing": [
                 {
                   "$type": 118,
-                  "_content": " dkjfhsdf + *"
+                  "_content": " dkjfhsdf + "
                 }
               ]
             }
@@ -69256,7 +69256,7 @@
             "trailing": [
               {
                 "$type": 118,
-                "_content": " dkjfhsdf + *"
+                "_content": " dkjfhsdf + "
               }
             ]
           }
