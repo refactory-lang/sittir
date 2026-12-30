@@ -528,7 +528,7 @@ A slot's function belongs to one route. Where an arm has several routes for a sl
 
 A route with `reads` places only what its read keeps. Before a route's steps become the containers it is wrapped in, each seat not inside a container of its own keeps only the kinds, leaf and tokens the route reads: the read walks the steps to the value itself. So python's docstring places a string and refuses a text, a number or another node. A seat inside a container narrows the same way unless the route reads its outer container whole (`readsWhole`): python's `statement.if` refuses a block on its elif route's else seat.
 
-After each path's function it marks it with one argument, under its path as the name (`counted`). The function itself is unchanged by the mark.
+After each path's function it marks it as taking one argument (`counted`), which is what its type declares. The mark is made by the module itself, as it loads, so a table any engine scopes carries it (`scopeBuilders` hands the table to a strict engine that never loads the portable surface); the mark costs a property per path, and only code that loads the module pays it. The function itself is unchanged by it.
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::RouteParent`
 

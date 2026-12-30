@@ -72,13 +72,13 @@ The handle's `admitOwn`, chosen once at assembly: `undefined` in the default mod
 
 ### `packages/common/src/create-engine.ts::HeldMembers`
 
-The wrappers one holder keeps for the members read under it, when `scopedBuild` keeps one per path.
+The wrappers one holder keeps for the members read under it, each with the member it wraps, when `scopedBuild` keeps one per path.
 
 ### `packages/common/src/create-engine.ts::scopedBuild`
 
 The builder namespace with every call made through `call` (`BuilderCall`): for the engine's own `build` that runs it, including its build middleware, inside the engine's handle (`engineCall`), and for a callback's `build` inside the callback's own (`DraftSession.build`). Each function and namespace it reaches through an own property is wrapped, so nested variant builders and their `strict` and `coerce` flavours are scoped like the top-level ones, and a builder that calls another builder keeps the same handle. The result of each call, after its middleware, passes through the handle's `settle`.
 
-A wrapper is made when its path is first read and kept, so the same path returns the same one. It tells `call` that path, as the caller writes it (`build.string`), which a callback's session names when it refuses an option later and a refusal of extra arguments names. Without `perPath` one wrapper is kept per value, so two names of one builder share it. With `perPath`, which an engine under `verifyStructure: 'runtime'` asks for, each holder keeps its own, so two paths to one builder are two functions and each knows its own path. The first read of a path then also makes a map for the members read under it.
+A wrapper is made when its path is first read and kept while that path holds the same member, so the same path returns the same one, and a member replaced in the table is wrapped anew. It tells `call` that path, as the caller writes it (`build.string`), which a callback's session names when it refuses an option later and a refusal of extra arguments names. Without `perPath` one wrapper is kept per value, so two names of one builder share it. With `perPath`, which an engine under `verifyStructure: 'runtime'` asks for, each holder keeps its own, so two paths to one builder are two functions and each knows its own path. The first read of a path then also makes a map for the members read under it.
 
 ### `packages/common/src/create-engine.ts::Builder`
 
@@ -2302,14 +2302,6 @@ The name a refusal gives the builder at `path`: the kind of the table member the
 ### `packages/common/src/create-engine.ts::countingTrivia`
 
 The engine's `trivia` with its builders refusing a second argument, each type declaring one text. Under the default mode it is `trivia` itself. The names are the paths a caller takes (`trivia.comment`, `trivia.spelled`).
-
-### `packages/common/src/create-engine.ts::countedPortableTables`
-
-The portable build tables already marked.
-
-### `packages/common/src/create-engine.ts::countPortableBuilders`
-
-Marks every function of a portable build table as taking one argument, which is what a portable builder's type declares: the fact is stated here once, and `portable/build.ts` marks nothing. It runs when a portable engine under `verifyStructure: 'runtime'` is made, once for a table.
 
 ### `packages/common/src/create-engine.ts::countingCall`
 

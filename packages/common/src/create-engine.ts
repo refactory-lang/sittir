@@ -30,7 +30,7 @@ import type {
 } from '@sittir/types';
 import { engineClosed, engineOpened } from './engine-census.ts';
 import { ParseErrors } from './parse-errors.ts';
-import { bindTree, builderCountOf, counted, rootKindOf, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
+import { bindTree, builderCountOf, rootKindOf, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
 import { DraftSession, type TextCheck } from './draft.ts';
 import { draftCopy, draftUpdate } from './with-draft.ts';
 import { keepLayout, layoutShell } from './exemplars.ts';
@@ -193,7 +193,7 @@ function countingTrivia<T extends LanguageHooks<LanguageAPI>['trivia']>(trivia: 
 	});
 }
 
-type HeldMembers = Map<string | symbol, unknown>;
+type HeldMembers = Map<string | symbol, { readonly member: unknown; readonly wrapper: unknown }>;
 
 /** `build` with every builder under it run through `call`. With `perPath`, each path hands out its own function, so two paths to one builder can be told apart. */
 function scopedBuild<B>(build: B, call: BuilderCall, perPath: boolean): B {
@@ -233,8 +233,10 @@ function scopedBuild<B>(build: B, call: BuilderCall, perPath: boolean): B {
 		return proxy;
 	};
 	const heldIn = (held: HeldMembers, member: unknown, key: string | symbol, path: string): unknown => {
-		let wrapper = held.get(key);
-		if (wrapper === undefined) held.set(key, (wrapper = scope(member, key, path)));
+		const known = held.get(key);
+		if (known !== undefined && known.member === member) return known.wrapper;
+		const wrapper = scope(member, key, path);
+		held.set(key, { member, wrapper });
 		return wrapper;
 	};
 	return scope(build, 'build') as B;
@@ -681,24 +683,11 @@ function noFile(language: string, source: string | Uint8Array, errors: readonly 
 	return `the source does not read as a ${language} file: ${count}, the first at line ${lines.length}, column ${lines.at(-1)!.length + 1}`;
 }
 
-const countedPortableTables = new WeakSet<object>();
-
-/** Marks every builder of a portable build table, each of which takes one structure; a table is walked once however many engines hand it out. */
-function countPortableBuilders(table: object): void {
-	if (countedPortableTables.has(table)) return;
-	countedPortableTables.add(table);
-	for (const member of Object.values(table) as readonly unknown[]) {
-		if (typeof member === 'function') counted(member as Builder, 1);
-		if (typeof member === 'function' || (typeof member === 'object' && member !== null)) countPortableBuilders(member);
-	}
-}
-
 async function assemblePortableSurface<API extends PortableLanguageAPI>(language: Language<API>, options: PortableSurfaceOptions<API>): Promise<PortableSurface<API>> {
 	const hooks = await loadLanguage(language);
 	if (hooks.portableModules === undefined) throw new Error(`language "${language.name}" has no portable surface: its grammar has no bindings`);
 	const storage = nodeStorageOf(options);
 	const [[build, project, structures], modules] = await Promise.all([loadPortableModules(language, hooks.portableModules), loadModules(language, hooks, storage, 'strict', options.verifyStructure)]);
-	if (options.verifyStructure === 'runtime') countPortableBuilders(build as object);
 	const engine = assembleEngine(language, hooks, 'strict', build as API['build']['strict'], options, storage, modules);
 	const projected: PortableSurface<API>['project'] = (node, carried) => {
 		const foreign = foreignEngine(node, engine);
