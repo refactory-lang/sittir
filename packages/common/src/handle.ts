@@ -107,6 +107,10 @@ export function endRoot<S extends { owner?: TreeOwner<S> | undefined }>(last: S,
 	rootsEnded++;
 }
 
+export function rootChanges(): number {
+	return rootsReplaced + rootsEnded;
+}
+
 function isReplaced(root: AnyRoot): boolean {
 	const start = root.owner?.start;
 	return start !== undefined && start !== root;

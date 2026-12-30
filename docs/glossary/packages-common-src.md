@@ -2929,6 +2929,10 @@ Refuses a route of object storage once an edit replaced the root it leads to, an
 
 Refuses a view reached by `link` once its tree changed, or ended, in the words its owner has for that (`TreeOwner`). An arena read asks it where it already checks for a release, and only when the release count moved, which an update makes it do, so a read with nothing released since costs nothing more. An object-storage read never asks it: such a view reads on from the data it holds, and only an edit refuses it.
 
+### `packages/common/src/handle.ts::rootChanges`
+
+How many roots an edit has replaced and how many have ended since the process started, over all trees. It never falls. A walk that saw no change of it since its last check knows that its own tree has not been edited, so a hit costs one comparison (`query.ts::hydrated`).
+
 ### `packages/common/src/handle.ts::refuseExpired`
 
 `refuseExpiredLink` for a view in hand. A root handle catches up with its owner first (`resolveRoot`), so it is never refused.

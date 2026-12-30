@@ -26,7 +26,7 @@ import { inTreeEngine, treeEngineHandle, type ViewNode } from './engine-scope.ts
 import type { CellSite } from './record-cell.ts';
 import { readNode, type ReadIdentity, type TreeHandle } from './read.ts';
 import type { Arena } from './built-arena.ts';
-import { isObjectNode, refuseEditedLink, refuseExpiredLink, type Link, type ObjectLink } from './handle.ts';
+import { isObjectNode, refuseEditedLink, refuseExpiredLink, rootChanges, type Link, type ObjectLink } from './handle.ts';
 import { childView, linked, linkOf } from './stored-slot.ts';
 import { treeOf } from './tree-token.ts';
 import { handleArenaOf } from './built-ref.ts';
@@ -649,9 +649,13 @@ function routeLinks<L>(start: L, prefixes: readonly number[], next: (link: L, st
 }
 
 function* hydrated(batches: Iterable<readonly Entry[]>, start: Start): Iterable<unknown> {
+	let checked = -1;
 	for (const batch of batches)
 		for (const entry of batch) {
-			refuseEnded(start);
+			if (rootChanges() !== checked) {
+				refuseEnded(start);
+				checked = rootChanges();
+			}
 			yield entry.hydrate();
 		}
 }
