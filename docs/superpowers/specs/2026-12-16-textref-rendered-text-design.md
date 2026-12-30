@@ -280,6 +280,8 @@ Only `$update(callback)` takes this path. Slot, list and trivia writes in either
 | Change the length of a flat list | Prepare the new run, transfer surviving edges, retire the old run and destroy only removals | Surviving item records and their descendants |
 | Edit a comment or explicit layout | Replace the affected binding, retire displaced private side data and update affected base slices | Unaffected children and sibling records |
 
+**A record as its read left it.** An edit also writes over a record that stands as its read left it, in a parsed file or in a published print, when that record has one holder. The record keeps its address, a list keeps its run while its length stays the same, and the record gets a side of its own over the bytes it stood in. `$withEdits` still copies such a record, so the tree it was read from never changes with the result. This ships only with publication switched on. The user, 2026-12-29: "Approve, but only together with publication".
+
 An ownership transfer inside a tree has exactly one destination. When replacing a run, stage a non-owning list of surviving source indices. For overlapping moves, prepare the entire permutation first. At the commit point transfer each selected edge once, preserving its source until it has been taken. The retiring run no longer owns the moved children. A second placement of the same source needs a copy. Apply [first placement](#first-placement) to separate inputs. The old run must never release transferred children.
 
 **Commit protocol**

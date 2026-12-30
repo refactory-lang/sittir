@@ -88,13 +88,14 @@ class Twin {
 	constructor(rs: any, setup: Setup = LIST) {
 		this.#rs = rs;
 		this.#setup = setup;
-		this.#edits = [setup.prime];
+		this.#edits = [];
 	}
 
 	edit(callback: Callback): any {
 		if (this.#root !== undefined) this.#rs.release(this.#root);
 		this.#edits.push(callback);
 		this.#root = parsedFile(this.#rs, this.#setup.read);
+		update(this.#root, this.#setup.prime);
 		update(this.#root, (draft, build) => {
 			for (const edit of this.#edits) edit(draft, build);
 		});
@@ -151,27 +152,18 @@ const STEPS: readonly (readonly [title: string, edit: Callback, expected: (was: 
 	]
 ];
 
-const changedIn = (was: readonly Fn[], now: readonly Fn[]): ReadonlySet<string> => {
-	const before = new Map(was.map((fn) => [fn.id, fn]));
-	return new Set(now.flatMap((fn) => (before.has(fn.id) && before.get(fn.id) !== fn ? [fn.id] : [])));
-};
-
 describe.each(['built', 'parsed'] as const)('an $update of a list in arena storage, on a tree %s', (origin) => {
-	const keepsAddress = (id: string, changed: ReadonlySet<string>, parsed: ReadonlySet<string>): boolean => !changed.has(id) || !parsed.has(id);
-
 	it.each(STEPS)('that %s keeps the address of each item that stays, and its run while its length does', async (_, edit, expected) => {
 		using rs = await opened();
 		const { root, fns: start } = grown(rs, origin);
-		const parsed = new Set(origin === 'parsed' ? START.map(({ id }) => id) : []);
 		const kept = new Map<string, number>(root.statements().map((fn: any, n: number) => [start[n]!.id, addressOf(fn)]));
 		const [run, at] = [runOf(root), addressOf(root)];
 		update(root, edit);
 		const fns = expected(start);
-		const changed = changedIn(start, fns);
 		const items = root.statements();
 		expect(items.map(nameOf)).toEqual(fns.map(({ name }) => name));
 		expect([addressOf(root), runOf(root) === run]).toEqual([at, fns.length === start.length]);
-		const stays = fns.flatMap(({ id }, n) => (kept.has(id) && keepsAddress(id, changed, parsed) ? [[id, n] as const] : []));
+		const stays = fns.flatMap(({ id }, n) => (kept.has(id) ? [[id, n] as const] : []));
 		expect(stays.map(([id, n]) => [id, addressOf(items[n])])).toEqual(stays.map(([id]) => [id, kept.get(id)]));
 		const wanted = await made(origin, edit, (b) => fileOf(b, fns));
 		expect(String(rs.render(root))).toBe(wanted.text);
@@ -186,7 +178,6 @@ describe.each(['built', 'parsed'] as const)('an $update of a list in arena stora
 		const random = numbers(origin === 'built' ? 11 : 12);
 		const { root, fns: start } = grown(rs, origin);
 		const twin = origin === 'parsed' ? new Twin(fresh) : undefined;
-		const parsed = new Set(origin === 'parsed' ? START.map(({ id }) => id) : []);
 		const addresses = new Map<string, number>(root.statements().map((fn: any, n: number) => [start[n]!.id, addressOf(fn)]));
 		let fns = start;
 		let count = 0;
@@ -219,16 +210,14 @@ describe.each(['built', 'parsed'] as const)('an $update of a list in arena stora
 			update(root, edit);
 			const before = fns;
 			fns = next(before);
-			const changed = changedIn(before, fns);
 			const items = root.statements();
 			const about = `step ${step}, edit ${pick}`;
 			expect(items.map(nameOf), about).toEqual(fns.map(({ name }) => name));
 			expect(runOf(root) === run, about).toBe(fns.length === before.length);
 			for (const [n, fn] of fns.entries()) {
 				const known = addresses.get(fn.id);
-				if (known !== undefined && keepsAddress(fn.id, changed, parsed)) expect(addressOf(items[n]), `${about}: ${fn.name}`).toBe(known);
+				if (known !== undefined) expect(addressOf(items[n]), `${about}: ${fn.name}`).toBe(known);
 				else addresses.set(fn.id, addressOf(items[n]));
-				if (changed.has(fn.id)) parsed.delete(fn.id);
 			}
 			const same = twin === undefined ? fileOf(fresh.build, fns) : twin.edit(edit);
 			expect(String(rs.render(root)), about).toBe(String(fresh.render(same)));
@@ -264,7 +253,7 @@ const holders: readonly (readonly [from: Path, to: Path])[] = [
 interface Move {
 	readonly edit: Callback;
 	readonly made: (b: any) => any;
-	readonly kept: readonly (readonly [from: Path, to: Path, changed?: true])[];
+	readonly kept: readonly (readonly [from: Path, to: Path])[];
 	readonly copied?: readonly (readonly [from: Path, to: Path])[];
 }
 
@@ -286,7 +275,7 @@ const MOVES: readonly (readonly [title: string, move: Move])[] = [
 				draft.statements[1].body.statements.push(moved);
 			},
 			made: (build) => fileOf(build, [{ ...a, calls: ['a1', 'a2'] }, { ...b, calls: ['b0', 'b1', 'x0'] }, c]),
-			kept: [...holders, [[0, 'body', 0], [1, 'body', 2], true], [[0, 'body', 2], [0, 'body', 1]]]
+			kept: [...holders, [[0, 'body', 0], [1, 'body', 2]], [[0, 'body', 2], [0, 'body', 1]]]
 		}
 	],
 	[
@@ -448,16 +437,14 @@ describe.each(['built', 'parsed'] as const)('an $update that moves a node in are
 	it.each(MOVES)('moves it %s', async (_, { edit, made: fresh, kept, copied = [] }) => {
 		using rs = await opened();
 		const { root } = grown(rs, origin, NESTED_SETUP);
-		const stays = kept.filter(([, , changed]) => origin === 'built' || changed !== true);
-		const before = [addressOf(root), ...stays.map(([from]) => addressOf(reach(root, from)))];
+		const before = [addressOf(root), ...kept.map(([from]) => addressOf(reach(root, from)))];
 		const sources = copied.map(([from]) => addressOf(reach(root, from)));
 		update(root, edit);
-		expect([addressOf(root), ...stays.map(([, to]) => addressOf(reach(root, to)))]).toEqual(before);
+		expect([addressOf(root), ...kept.map(([, to]) => addressOf(reach(root, to)))]).toEqual(before);
 		expect(copied.map(([, to], n) => addressOf(reach(root, to)) === sources[n])).toEqual(copied.map(() => false));
 		const wanted = await made(origin, edit, fresh, NESTED_SETUP, copied.length > 0);
 		expect(String(rs.render(root))).toBe(wanted.text);
-		if (origin === 'parsed' && copied.length > 0) expect(censusOf(root).entries, 'one edit that also changes the node it puts in two places keeps none of its parts').toBeLessThan((wanted.census as { entries: number }).entries);
-		else expect(comparable(origin, root, copied.length > 0)).toEqual(wanted.census);
+		expect(comparable(origin, root, copied.length > 0)).toEqual(wanted.census);
 		if (origin === 'built') expect(snapshotOf(root)).toEqual(wanted.snapshot);
 		expect(released(rs, root)).toEqual(EMPTY);
 	});
@@ -588,7 +575,7 @@ describe.each(['built', 'parsed'] as const)('the views an $update in arena stora
 		const [at, childAt] = [addressOf(root), addressOf(child)];
 		update(child, (draft) => void (draft.name = 'q'));
 		expect(() => nameOf(child)).toThrow(EXPIRED);
-		expect([nameOf(root.statements()[4]), addressOf(root), addressOf(root.statements()[4]) === childAt]).toEqual(['q', at, origin === 'built']);
+		expect([nameOf(root.statements()[4]), addressOf(root), addressOf(root.statements()[4]) === childAt]).toEqual(['q', at, true]);
 	});
 });
 
@@ -865,5 +852,39 @@ describe.each(['object', 'arena'] as const)('an $update of a list that is its ow
 		update(list, (draft) => void draft.reverse());
 		const reversed = items.toReversed();
 		expect(read()).toEqual([`(${reversed.join(', ')})`, [...reversed, undefined], reversed]);
+	});
+});
+
+describe('an $update in arena storage that writes over a record of a parsed tree', () => {
+	const commented = (rs: any, node: any): void => {
+		const note = rs.parse('/* n */').$trivia.inner()[0];
+		update(node, (draft) => void draft.$trivia.with({ leading: [note, ...draft.$trivia.leading()] }));
+	};
+	const callIn = (root: any): any => root.statements()[0].body().statements()[0].content().expression();
+	const second = (root: any): any => callIn(root).arguments()[1];
+
+	it('leaves a $withEdits of that record a copy, in a changed holder parsed after a chunk of built records was opened', async () => {
+		using rs = await opened();
+		fnOf(rs.build, named('first'));
+		const root = rs.parse('fn f() { g(y, z); }');
+		commented(rs, callIn(root));
+		commented(rs, second(root));
+		const source = addressOf(second(root));
+		const copy = edited(second(root), (draft) => void (draft.expression = second(root).expression()));
+		expect(addressOf(copy)).not.toBe(source);
+		expect(addressOf(second(root))).toBe(source);
+		commented(rs, second(root));
+		expect(String(copy)).toBe('/* n */ z');
+		expect(String(root)).toBe('fn f() { /* n */ g(y, /* n */ /* n */ z); }');
+	});
+
+	it('copies what a second holder reaches, and leaves that holder as it was', async () => {
+		using rs = await opened();
+		const root = rs.parse('fn f() { g(y, z); }');
+		const other = edited(root, (draft, build) => void draft.statements.push(fnOf(build, named('h'))));
+		const before = String(other);
+		commented(rs, second(root));
+		expect(String(other)).toBe(before);
+		expect(String(root)).toBe('fn f() { g(y, /* n */ z); }');
 	});
 });

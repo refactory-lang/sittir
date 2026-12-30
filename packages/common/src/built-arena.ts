@@ -1052,9 +1052,9 @@ export class Arena {
 		return this.#updated !== undefined && link != null && word !== undefined && word >= 0 && !this.#isKept(link.at, link) && heldRootOf(link) === this.#updated;
 	}
 
-	/** Whether no edit writes over the record at `at` on the route `link`: it is a parsed tree's, or it stands as its read left it. */
+	/** Whether no edit writes over the record at `at` on the route `link`: it is a parsed tree's, or it stands as its read left it and has more than one holder. */
 	#isKept(at: number, link: Link | null | undefined): boolean {
-		return readOfLink(link) !== undefined || this.standsAsRead(at);
+		return readOfLink(link) !== undefined || (this.standsAsRead(at) && this.#countOf(at) !== 1);
 	}
 
 	/** Whether the record at `at` stands as its read left it, itself or in a copy: it names the bytes it was read from, and nothing in them was replaced (Rust's `stands_as_read`). */
@@ -1445,9 +1445,9 @@ export class Arena {
 
 	#placedHere(node: RecordHandle): boolean {
 		const { $at: at, $link: link, $cellWord: word } = node;
-		if (this.#scopes === 0 || this.#isKept(at, link)) return false;
+		if (this.#scopes === 0 || readOfLink(link) !== undefined || this.standsAsRead(at)) return false;
 		const holder = word === OWN_LINK ? link?.link : link;
-		return holder != null && holder.at !== UNREAD && !this.standsAsRead(holder.at) && this.#mintedHere(holder.at);
+		return holder != null && holder.at !== UNREAD && !this.standsAsRead(holder.at) && this.#words.has(chunkOf(holder.at, this.format)) && this.#mintedHere(holder.at);
 	}
 
 	#placeOf(at: number, holder: Link, word: number, item: number): RouteRoot {
@@ -1762,7 +1762,7 @@ export class Arena {
 		const record = this.#copyOf(at, kind, cacheOf(node), over);
 		const under = over === undefined ? 0 : this.#sideUnder(at);
 		const base = this.#baseFor(record, at);
-		const renewed = over === undefined || (changed && this.#spanIn(under)?.kept === true);
+		const renewed = over === undefined || this.standsAsRead(at) || (changed && this.#spanIn(under)?.kept === true);
 		record.data[record.base + 1] = renewed ? this.#sideOf({ ...this.#builtSideOf(at), base, ...(changed ? undefined : this.#keptText(at)) }) : under;
 		const moves = rewrites && !survives && this.#movable(node) !== undefined;
 		if (moves || (rewrites && !survives && this.#placedHere(node))) record.claim = this.#claim(node, this.#startIn(record));
