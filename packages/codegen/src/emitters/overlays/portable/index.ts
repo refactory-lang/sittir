@@ -25,7 +25,7 @@ import type { PortableReadTable } from '@sittir/model/portable-read-table';
 import { emitPortableMap, type PortableMapOutput } from './portable-map.ts';
 import { grammarMapName, scalarInputsOf, VOCABULARY_MODULE } from './grammar-map.ts';
 import type { ExactSlots } from './exact.ts';
-import { type PortableBuildArm, type PortableBuildTable, readsEmptyWhenAbsent, tableSeats, writtenModifiers } from '@sittir/model/portable-table';
+import { builtSlots, type PortableBuildArm, type PortableBuildTable, readsEmptyWhenAbsent, tableSeats, writtenModifiers } from '@sittir/model/portable-table';
 import type { PortableEmitInput, PortableEmitSlot } from '../../inputs/portable-build.ts';
 import { foldNarrowingNameOf, foldNarrowingsOf } from '../../types.ts';
 
@@ -43,6 +43,23 @@ const withHeldSlots = (table: PortableBuildTable, exact: ExactSlots): PortableBu
 			})
 		)
 	};
+};
+
+const lackedListsOf = ({ grammar, vocabulary }: GrammarInput, table: PortableBuildTable): Readonly<Record<string, Readonly<Record<string, string | null>>>> => {
+	const composed = vocabulary.featuresOf(compositionOf(grammar));
+	const whyItemsAreRefused = ({ features }: VocabularySlot): string | null =>
+		features === undefined || features.some((feature) => composed.has(feature)) ? null : `${grammar} lacks the feature${features.length > 1 ? 's' : ''} ${features.join(', ')}`;
+	return Object.fromEntries(
+		Object.entries(table.paths).flatMap(([path, row]) => {
+			if (!vocabulary.kinds.has(path)) return [];
+			const held = new Set([...(row.heldSlots ?? []), ...row.arms.flatMap((arm) => [...builtSlots(arm), ...(arm.readOnly ?? [])].map((route) => route.name))]);
+			const apart = vocabulary.emptyListsKeptApart.get(path) ?? [];
+			const lacked = [...vocabulary.slotsOfEveryComposition(path)].flatMap(([name, slot]) =>
+				slot.arity === undefined || slot.modifier || held.has(name) || apart.includes(name) ? [] : [[name, whyItemsAreRefused(slot)] as const]
+			);
+			return lacked.length === 0 ? [] : [[path, Object.fromEntries(lacked.sort(([a], [b]) => byCodepoint(a, b)))] as const];
+		})
+	);
 };
 
 export interface PortableOutputs {
@@ -126,13 +143,15 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 		throw new Error(`portable: a preset whose route crosses a list is never one value to a read, so a claim or fact has to test what it writes; none does for ${uncovered.join('; ')}`);
 	const coverage = familyCoverageOf({ routes, nodeMap, table: build.table, readTest, kindEntries });
 	const map = emitPortableMap({ routes, input, nodeMap, kindEntries, readTest, table: build.table, claims: build.claims, holes: build.holes, presetCarried: build.presetCarried, covered: new Set([...coverage.map(({ entry }) => entry), ...[...routes.readEntries].flatMap(([kind, list]) => list.filter((entry) => !holdsChildTests(input.model, kind, entry.claim)))]), totalIntegerReads: build.totalIntegerReads, freeTextClosedBy: build.freeTextClosedBy, modifiers: new Map([...plansByKind].map(([kind, plans]) => [kind, [...plans.keys()]])) });
+	const table = withHeldSlots(build.table, map.slots);
 	return {
 		emit: {
 			grammar: input.grammar,
 			map: grammarMapName(input.grammar),
 			node: grammarNodeTypeName(input.grammar),
 			imports: { vocabulary: VOCABULARY_MODULE, builders: moduleSpecifier(PORTABLE_BUILD_FILE, 'ir-strict.ts'), map: moduleSpecifier(PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE), utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: moduleSpecifier(PORTABLE_BUILD_FILE, 'types.ts'), internal: moduleSpecifier(PORTABLE_BUILD_FILE, 'types-internal.ts'), surface: '@sittir/types', words: moduleSpecifier(PORTABLE_BUILD_FILE, REFUSED_WORDS_FILE) },
-			table: withHeldSlots(build.table, map.slots),
+			table,
+			lackedLists: lackedListsOf(input, table),
 			slots: emitSlotsOf(map, build.table, (path, slot) => input.vocabulary.slots(path).get(slot)),
 			viewed: map.reads.viewed,
 			textPaths: map.reads.textPaths,

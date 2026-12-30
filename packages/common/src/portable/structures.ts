@@ -68,8 +68,8 @@ export const noFormBuildsError = (language: string, path: string, given: object 
 	return new Error(`portable build: no ${language} form of ${path} builds this structure (${stated.join(', ')})${needed.length === 0 ? '' : `; it needs ${needed.join(', or ')}`}`);
 };
 
-export const unrouted = (owner: string, slot: string): never => {
-	throw new Error(`${owner} has no slot ${slot}`);
+export const unrouted = (owner: string, slot: string, why?: string): never => {
+	throw new Error(`${owner} has no slot ${slot}${why === undefined ? '' : `: ${why}`}`);
 };
 
 export const unbuilt = (owner: string, value: { readonly $path?: string } | null | undefined): never => {
@@ -87,7 +87,14 @@ export const unset = (owner: string, fact: string): never => {
 	throw new Error(`${owner}: $at names ${fact}, which it does not set`);
 };
 
-export function refuseUnheld(owner: string, structure: unknown, slots: readonly string[] = [], modifiers: readonly string[] = [], facts: readonly string[] = []): void {
+export function refuseUnheld(
+	owner: string,
+	structure: unknown,
+	slots: readonly string[] = [],
+	modifiers: readonly string[] = [],
+	facts: readonly string[] = [],
+	lacked?: (slot: string) => string | null | undefined
+): void {
 	if (typeof structure !== 'object' || structure === null) return;
 	for (const key in structure) {
 		const value = (structure as Readonly<Record<string, unknown>>)[key];
@@ -98,7 +105,10 @@ export function refuseUnheld(owner: string, structure: unknown, slots: readonly 
 			if (modifier !== undefined) throw new Error(`${owner} builds no modifier ${modifier}`);
 		} else if (key === '$at') {
 			for (const fact in value) if ((value as Readonly<Record<string, unknown>>)[fact] !== undefined && !facts.includes(fact)) unset(owner, fact);
-		} else if (!slots.includes(key)) unrouted(owner, key);
+		} else if (!slots.includes(key)) {
+			const why = lacked?.(key);
+			if (why === undefined || !(Array.isArray(value) && value.length === 0)) unrouted(owner, key, why ?? undefined);
+		}
 	}
 }
 
