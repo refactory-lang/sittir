@@ -174,10 +174,11 @@ export function nodePlacementsAt(slot: AssembledNonterminal, nodeMap: NodeMap, e
 					...(arms.list === undefined ? [] : formsOf(arms.list)).flatMap((form) => [...kindsTakenAsItem(form, nodeMap)])
 				]
 	);
+	const insideDefault = new Set(sole === undefined ? kindsPlacedByDefault(arms, nodeMap, entered) : []);
 	const itemsOnNewLine = new Set(sole !== undefined || arms.list === undefined ? [] : formsOf(arms.list).flatMap((form) => (opensOnNewLine(form, nodeMap) ? [...kindsTakenAsItem(form, nodeMap)] : [])));
-	const placed = [...reached].flatMap((kind) => {
-		if (own.has(kind)) return [];
-		const taker = sole ?? takerOf(kind, arms, nodeMap);
+	const placed = [...reached, ...insideDefault].flatMap((kind, at, all) => {
+		if (own.has(kind) || all.indexOf(kind) !== at) return [];
+		const taker = sole ?? takerOf(kind, arms, nodeMap) ?? (insideDefault.has(kind) && !reached.has(kind) ? arms.defaultArm : undefined);
 		if (taker === undefined || !formsOf(taker).some((form) => placesNode(form, kind, nodeMap, new Set()))) return [];
 		return [taker !== arms.list && itemsOnNewLine.has(kind) ? { kind, taker, takerWithLeading: arms.list! } : { kind, taker }];
 	});
@@ -195,6 +196,11 @@ export function formsPlacing({ forms }: ResolvedArms, taker: string, kind: strin
 	const held = forms.get(taker) ?? [taker];
 	const placing = held.length === 1 ? held : held.filter((form) => placesNode(form, kind, nodeMap, new Set()));
 	return placing.length === 0 ? held : placing;
+}
+
+function kindsPlacedByDefault({ defaultArm, forms }: ResolvedArms, nodeMap: NodeMap, entered: ReadonlySet<string>): readonly string[] {
+	if (defaultArm === undefined || holdsList(nodeMap.nodes.get(defaultArm)!, nodeMap)) return [];
+	return (forms.get(defaultArm) ?? [defaultArm]).flatMap((form) => placedInside(form, nodeMap, entered));
 }
 
 function placedInside(kind: string, nodeMap: NodeMap, entered: ReadonlySet<string>): readonly string[] {
