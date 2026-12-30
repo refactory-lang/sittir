@@ -374,7 +374,7 @@ Whether a path relative to the vocabulary directory is a source the reader reads
 
 ### `packages/codegen/src/bindings/vocabulary.ts::vocabularySources`
 
-Every vocabulary source (`isVocabularySource`), as posix paths relative to the directory, in codepoint order. The reader, the bindings hash and the generated-output manifest all take the vocabulary from this one list, so the staleness stamp covers exactly what the reader reads.
+Every vocabulary source (`isVocabularySource`), as posix paths relative to the directory, in codepoint order. The reader, the bindings hash and the generated-output manifest all take the vocabulary's sources from this one list, so the staleness stamp covers exactly what the reader reads. The manifest adds `EMPTY_LISTS_KEPT_APART`.
 
 ### `packages/codegen/src/bindings/vocabulary.ts::modifierSegment`
 
@@ -2093,6 +2093,18 @@ The values of a path's facts that stand under another value of the same fact, ea
 
 The synonyms the vocabulary resolves.
 
+### `packages/codegen/src/bindings/vocabulary.ts::Vocabulary::slotsOfEveryComposition`
+
+The slots of a path with no composition applied, which a composed view keeps beside its own `slots`. A language's build needs it to name a slot another language's structure states and it lacks.
+
+### `packages/codegen/src/bindings/vocabulary.ts::Vocabulary::emptyListsKeptApart`
+
+By path, the list slots whose `[]` some grammar tells apart from no slot, as `vocabulary/empty-lists-kept-apart.json` lists them. A vocabulary directory without the file has none.
+
+### `packages/codegen/src/bindings/vocabulary.ts::EMPTY_LISTS_KEPT_APART`
+
+The vocabulary file that states `Vocabulary::emptyListsKeptApart`. `tool vocabulary-features --write` generates it from every grammar's build table, and `--check` fails when it is out of date, so a grammar change that adds or removes an empty form is followed by the tool and one more codegen. Codegen output depends on it, so the generated-output manifest counts it as a source of every bound grammar. `grammar.bindings.ts` does not, so the bindings hash leaves it out.
+
 ### `packages/codegen/src/bindings/vocabulary.ts::VocabularyKind`
 
 The kind of a vocabulary entry.
@@ -2664,6 +2676,10 @@ The paths no kind reads as, which build by their `$value` alone: for an integer,
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitInput::readsEmptyWhenAbsent`
 
 Each path's slots that read empty when absent (`readsEmptyWhenAbsent`), worked out in codegen's process: the pinned emitter imports nothing from `@sittir/common`. The emitter's presence tests and its root refusal leave these slots out of what a form needs.
+
+### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitInput::lackedLists`
+
+By path, the list slots the vocabulary gives the path that this language's build holds in no arm and that no grammar tells apart from no slot (`Vocabulary::emptyListsKeptApart`), each with why a list with items is refused: the features the language lacks, or `null` where the language has the feature but not the slot at this path. An arm takes `[]` at one as nothing and refuses anything else (`unrouted`).
 
 ### `packages/codegen/src/bindings/input.ts::ResolvedModelNode`
 

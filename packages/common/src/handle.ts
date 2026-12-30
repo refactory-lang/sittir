@@ -107,6 +107,10 @@ export function endRoot<S extends { owner?: TreeOwner<S> | undefined }>(last: S,
 	rootsEnded++;
 }
 
+export function rootChanges(): number {
+	return rootsReplaced + rootsEnded;
+}
+
 function isReplaced(root: AnyRoot): boolean {
 	const start = root.owner?.start;
 	return start !== undefined && start !== root;
@@ -202,6 +206,11 @@ export function hasHolder(view: object): boolean {
 export function refuseExpiredLink(link: AnyLink | null | undefined): void {
 	const root = link == null ? undefined : replacedRootOf(link);
 	if (root !== undefined) throw new Error(root.owner!.refusal ?? EXPIRED_VIEW);
+}
+
+export function refuseEditedLink(link: ObjectLink | null): void {
+	const root = link === null ? undefined : (replacedRootOf(link) as ObjectRoot | undefined);
+	if (root !== undefined && root.born >= 0) throw new Error(EXPIRED_VIEW);
 }
 
 export function refuseExpired(view: object): void {
