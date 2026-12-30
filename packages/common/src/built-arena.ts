@@ -2736,7 +2736,7 @@ export class Arena {
 				const [word, list] = place;
 				const cell = record[from + word]!;
 				const cells = list ? this.#rowCells(cell) : [cell];
-				const first = list ? decodeListCell(this.#reader, cell).run : at + word;
+				const [run, first] = list ? [decodeListCell(this.#reader, cell).run, 0] : [at, word];
 				for (let item = 0; item < cells.length; item++) {
 					const held = decodeCell(this.#reader, cells[item]!);
 					if (held.form === 'child') {
@@ -2746,7 +2746,7 @@ export class Arena {
 					} else if (held.form === 'leaf' || held.form === 'text') {
 						const { entry, length } = this.textRefFields(held.text);
 						const own = written.get(`${at}:${word}:${item}`);
-						if (own !== undefined) plan.written.push(first + item, own.start, own.end);
+						if (own !== undefined) plan.written.push(run, first + item, own.start, own.end);
 						else if (entry === base.entry && length !== undefined) plan.leaves.push(held.text);
 						else return undefined;
 					}

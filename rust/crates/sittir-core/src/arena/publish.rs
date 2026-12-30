@@ -69,9 +69,10 @@ impl ArenaChunks {
     /// its root names, by the displacement of the copy that holds the root's
     /// bytes, each giving up its hold of the text it named for one of the
     /// output. Each of `written` is a leaf the print wrote anew, by the
-    /// address of the cell that names it and the bytes of the output that
-    /// are its own: the cell gets a `TextRef` of those bytes in place of the
-    /// one it named. False, and nothing changed, when `to` is not that
+    /// record or the run that holds the cell that names it, how many words
+    /// past its first that cell is, which can be more than an address counts,
+    /// and the bytes of the output that are its own: the cell gets a
+    /// `TextRef` of those bytes in place of the one it named. False, and nothing changed, when `to` is not that
     /// output, when the print copied one of the first in more than one
     /// piece, in no piece or in two places, and for a cell that names no
     /// leaf or bytes past the output.
@@ -80,12 +81,14 @@ impl ArenaChunks {
     ///
     /// What reading the records refuses, before anything changes, and what
     /// the arena refuses a new `TextRef`.
-    pub fn move_to_output(&mut self, to: Address, records: &[Address], leaves: &[Address], written: &[[u32; 3]]) -> Result<bool, ArenaError> {
+    pub fn move_to_output(&mut self, to: Address, records: &[Address], leaves: &[Address], written: &[[u32; 4]]) -> Result<bool, ArenaError> {
         let Some((_, placed)) = self.placed.as_ref().filter(|(entry, _)| *entry == to) else { return Ok(false) };
         let len = u32::try_from(self.entry_text(to)?.len()).map_err(|_| ArenaError::Full)?;
         let mut named = Vec::with_capacity(written.len());
-        for &[cell, start, end] in written {
-            let (kind, text, changed) = match Cell::decode(super::CellWord(self.word(Address(cell))?), self)? {
+        for &[holder, at, start, end] in written {
+            let (holder, cells) = (Address(holder), at.saturating_add(1));
+            let cell = self.words(holder, cells)?[at as usize];
+            let (kind, text, changed) = match Cell::decode(super::CellWord(cell), self)? {
                 Cell::Leaf { kind, text, changed } => (kind, text, changed),
                 Cell::Text { text } => (crate::types::KindId::BLANK, text, crate::slot::ChangedEdges::default()),
                 _ => return Ok(false),
@@ -93,7 +96,7 @@ impl ArenaChunks {
             if start > end || end > len {
                 return Ok(false);
             }
-            named.push((Address(cell), text, changed, TextRef::Slice { kind, entry: to, offset: start, len: end - start }));
+            named.push(((holder, cells), text, changed, TextRef::Slice { kind, entry: to, offset: start, len: end - start }));
         }
         let mut moves = Vec::new();
         for &root in records {
@@ -111,10 +114,10 @@ impl ArenaChunks {
             let gone = self.rewrite_text_ref(at, &text)?;
             self.release(Held::Text(gone.entry()), false)?;
         }
-        for (cell, old, changed, text) in named {
+        for ((holder, cells), old, changed, text) in named {
             let new = self.write_text_ref(&text)?;
             let word = super::CellWord::of(new, changed).map_err(|_| ArenaError::Malformed { what: "leaf TextRef address", word: new.0 })?;
-            self.words_mut(cell, 1)?[0] = word.0;
+            self.words_mut(holder, cells)?[cells as usize - 1] = word.0;
             self.release(Held::Text(old), false)?;
         }
         Ok(true)

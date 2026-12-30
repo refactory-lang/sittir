@@ -1021,8 +1021,9 @@ macro_rules! napi_engine {
             /// kept, the subtrees the records of `records` root and the
             /// leaves of the `TextRef`s of `leaves`, and gives each leaf
             /// that print wrote anew a `TextRef` of its bytes there:
-            /// `written` holds three words for each, the address of the
-            /// cell that names it and where its bytes start and end. All or
+            /// `written` holds four words for each, the address of the record
+            /// or the run its cell is in, how many words past that address
+            /// the cell is, and where its bytes start and end. All or
             /// none, which it answers (`ArenaChunks::move_to_output`); then
             /// lets go of what that print copied.
             #[cfg(feature = "arena")]

@@ -77,6 +77,18 @@ describe('a tree whose print was published', () => {
 		});
 	});
 
+	it('holds a new item past as many as one address counts words', async () => {
+		using engine = await opened('typescript');
+		const root = engine.parse(`const a = [${Array.from({ length: 70_000 }, (_, n) => n).join(', ')}];\n`);
+		const list = (): any => root.statements()[0].declarators()[0].value();
+		const put = (text: string): void => list().$update((draft: any) => void (draft.elements[69_999] = engine.build.number(text)));
+		put('7');
+		expect(String(root).endsWith(' 69998, 7];\n')).toBe(true);
+		expect(standsAsRead(root)).toBe(true);
+		put('8');
+		expect(String(root).endsWith(' 69998, 8];\n')).toBe(true);
+	});
+
 	it('that is a file prints a comment of its own once', async () => {
 		using engine = await opened('rust');
 		const root = engine.parse('\nfn f() {}\n');

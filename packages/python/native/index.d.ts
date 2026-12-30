@@ -188,8 +188,9 @@ export declare function arenaMemory(engine: object, builders: Float64Array): { c
  * r" kept, the subtrees the records of `records` root and the
  * r" leaves of the `TextRef`s of `leaves`, and gives each leaf
  * r" that print wrote anew a `TextRef` of its bytes there:
- * r" `written` holds three words for each, the address of the
- * r" cell that names it and where its bytes start and end. All or
+ * r" `written` holds four words for each, the address of the record
+ * r" or the run its cell is in, how many words past that address
+ * r" the cell is, and where its bytes start and end. All or
  * r" none, which it answers (`ArenaChunks::move_to_output`); then
  * r" lets go of what that print copied.
  */

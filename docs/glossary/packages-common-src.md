@@ -4640,4 +4640,4 @@ The bytes of a record that stands as a read left it: a span with neither a table
 
 ### `packages/common/src/built-arena.ts::Publication`
 
-What a publication changes, found before any word is written (`Arena.publish`): `sides`, each changed record with its bytes in the output, and each built record one of them holds, in a slot or as a comment, with the built comments beside that one (`kept`); `records`, the roots of the subtrees no edit touched; `leaves`, the TextRefs of unchanged leaves of changed records; `written`, three words for each leaf written anew.
+What a publication changes, found before any word is written (`Arena.publish`): `sides`, each changed record with its bytes in the output, and each built record one of them holds, in a slot or as a comment, with the built comments beside that one (`kept`); `records`, the roots of the subtrees no edit touched; `leaves`, the TextRefs of unchanged leaves of changed records; `written`, four words for each leaf written anew: the record or the run its cell is in, how many words past that one's first the cell is, and where its bytes start and end.
