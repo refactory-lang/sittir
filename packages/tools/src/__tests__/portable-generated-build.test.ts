@@ -85,7 +85,7 @@ describe('a path with no kind of its own, built by its value', () => {
 		expect(() => build({ $path: 'literal.number', $value: 42, name: 'x' })).toThrow('literal.number has no slot name');
 	});
 
-	it('python: identifier holds no value, and builds a text as the one path under it that holds one', async () => {
+	it('python: identifier holds no value, and builds a text as its default form', async () => {
 		using engine = await createEngine(await languageByName('python'), { api: 'strict' });
 		const identifier = functionAt(scopeBuilders(engine, await portableFunctions('python')), 'identifier') as (input: unknown) => unknown;
 		const built = (input: unknown): string => textOrRefused(engine.render, () => identifier(input));
@@ -94,11 +94,11 @@ describe('a path with no kind of its own, built by its value', () => {
 		expect(() => identifier({ $value: 'x', name: 'y' })).toThrow('identifier has no slot name');
 	});
 
-	it("typescript: a slot takes a plain name by its own path, and refuses the path of its family", async () => {
+	it("typescript: a slot takes a plain name by its own path, and by the path of the family it is the default form of", async () => {
 		using engine = await createEngine(await languageByName('typescript'), { api: 'strict' });
 		const { build } = await portableOn(engine);
 		const named = ($path: string): string => textOrRefused(engine.render, () => build({ $path: 'declaration.export.namespace', name: { $path, $value: 'x' } }));
-		expect([named('identifier.simple'), named('identifier')]).toEqual(['* as x', 'refused']);
+		expect([named('identifier.simple'), named('identifier'), named('identifier.qualified')]).toEqual(['* as x', '* as x', 'refused']);
 	});
 });
 

@@ -2774,7 +2774,7 @@ A read type's members as inputs with `$path` left out or set to `H`, the path ab
 
 ### `packages/types/src/vocabulary/input.ts::HeadInput`
 
-What the function of the path `H` takes where `H` holds no value and builds as the path `P` under it: `P`'s text, or `P`'s members with `$path` left out or set to `H`. `P`'s own path is refused there, as a path's function refuses every path but its own. `build.identifier` takes `'x'`, `{ $value: 'x' }` and `{ $path: 'identifier', $value: 'x' }`. A slot takes no `H`: it takes `P` by its full path or its tail.
+What the function of the path `H` takes where `H` holds no value and builds as the path `P` under it: `P`'s text, or `P`'s members with `$path` left out or set to `H`. `P`'s own path is refused there, as a path's function refuses every path but its own. `build.identifier` takes `'x'`, `{ $value: 'x' }` and `{ $path: 'identifier', $value: 'x' }`. A slot takes `P` by `H` too, as one of its `tails`.
 
 ### `packages/types/src/vocabulary/input.ts::Tails`
 

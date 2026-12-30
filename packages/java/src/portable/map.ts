@@ -19171,6 +19171,7 @@ export interface JavaMap extends V.GrammarMap {
 	readonly wrappers: {};
 	readonly tails: {
 		readonly 'argument.named': {
+			readonly parameter: { readonly 'identifier.simple': 'identifier' };
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -19222,7 +19223,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -19293,7 +19294,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -19310,7 +19311,10 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 			};
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 		};
 		readonly 'clause.case.switch': {
 			readonly guard: {
@@ -19364,7 +19368,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -19431,7 +19435,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -19562,7 +19566,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -19630,7 +19634,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -19697,7 +19701,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -19777,7 +19781,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly 'clause.catch': {
-			readonly name: { readonly 'identifier.simple': 'simple' };
+			readonly name: { readonly 'identifier.simple': 'simple' | 'identifier' };
 			readonly statements: {
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
@@ -19839,37 +19843,64 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'clause.import.wildcard': {
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 		};
 		readonly 'clause.module.exports': {
-			readonly modules: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
-			readonly package: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly modules: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
+			readonly package: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 		};
 		readonly 'clause.module.opens': {
-			readonly modules: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
-			readonly package: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly modules: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
+			readonly package: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 		};
 		readonly 'clause.module.provides': {
-			readonly providers: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
-			readonly service: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly providers: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
+			readonly service: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 		};
 		readonly 'clause.module.requires': {
-			readonly module: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly module: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 		};
 		readonly 'clause.module.uses': {
-			readonly service: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly service: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 		};
 		readonly 'declaration.constant': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -19877,7 +19908,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.constant.private': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -19885,12 +19916,13 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.constant.public': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.member.constructor': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -19958,13 +19990,14 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.member.constructor.compact': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly statements: {
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
@@ -20026,6 +20059,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.constructor.compact.private': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly statements: {
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
@@ -20087,6 +20121,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.constructor.compact.protected.internal': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly statements: {
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
@@ -20148,6 +20183,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.constructor.compact.public': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly statements: {
 				readonly 'declaration.type.class': 'class';
 				readonly 'declaration.type.class.private': 'class.private';
@@ -20209,6 +20245,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.constructor.private': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -20276,13 +20313,14 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.member.constructor.protected.internal': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -20350,13 +20388,14 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.member.constructor.public': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -20424,7 +20463,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -20482,7 +20521,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -20562,11 +20601,12 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.public': 'interface.public';
 				readonly 'statement.block': 'block';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'declaration.member.field': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -20574,7 +20614,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.member.field.private': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -20582,7 +20622,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.member.field.protected.internal': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -20590,12 +20630,13 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.member.field.public': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.member.method': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -20604,7 +20645,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -20669,13 +20710,14 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.member.method.private': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -20684,7 +20726,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -20749,13 +20791,14 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.member.method.protected.internal': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -20764,7 +20807,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -20829,13 +20872,14 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.member.method.public': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -20844,7 +20888,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -20909,7 +20953,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -20967,7 +21011,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -20984,6 +21028,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -20992,7 +21037,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -21057,7 +21102,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -21115,7 +21160,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -21132,6 +21177,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -21140,7 +21186,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -21205,13 +21251,14 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.member.method.signature.abstract.protected.internal': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -21220,7 +21267,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -21285,7 +21332,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -21343,7 +21390,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -21360,6 +21407,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -21368,7 +21416,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -21433,13 +21481,14 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.member.method.signature.extern': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -21448,7 +21497,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -21513,13 +21562,14 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.member.method.signature.extern.private': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -21528,7 +21578,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -21593,13 +21643,14 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.member.method.signature.extern.protected.internal': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -21608,7 +21659,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -21673,13 +21724,14 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.member.method.signature.extern.public': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -21688,7 +21740,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -21753,13 +21805,14 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.member.method.signature.private': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -21768,7 +21821,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -21833,13 +21886,14 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.member.method.signature.protected.internal': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -21848,7 +21902,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -21913,7 +21967,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -21971,7 +22025,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -21988,6 +22042,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -21996,7 +22051,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -22061,13 +22116,14 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.member.method.signature.static': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -22076,7 +22132,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -22141,13 +22197,14 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.member.method.signature.static.extern': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -22156,7 +22213,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -22221,13 +22278,14 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.member.method.signature.static.extern.private': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -22236,7 +22294,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -22301,13 +22359,14 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.member.method.signature.static.extern.protected.internal': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -22316,7 +22375,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -22381,13 +22440,14 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.member.method.signature.static.extern.public': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -22396,7 +22456,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -22461,13 +22521,14 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.member.method.signature.static.private': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -22476,7 +22537,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -22541,13 +22602,14 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.member.method.signature.static.protected.internal': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -22556,7 +22618,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -22621,13 +22683,14 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.member.method.signature.static.public': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -22636,7 +22699,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -22701,13 +22764,14 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.member.method.static': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -22716,7 +22780,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -22781,13 +22845,14 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.member.method.static.private': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -22796,7 +22861,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -22861,13 +22926,14 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.member.method.static.protected.internal': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -22876,7 +22942,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -22941,13 +23007,14 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.member.method.static.public': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -22956,7 +23023,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -23021,7 +23088,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly thrown: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -23089,7 +23156,10 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.module': {
-			readonly name: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly name: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly statements: {
 				readonly 'clause.module.exports': 'exports';
 				readonly 'clause.module.opens': 'opens';
@@ -23099,44 +23169,49 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.parameter': {
-			readonly name: { readonly 'identifier.simple': 'simple' };
+			readonly name: { readonly 'identifier.simple': 'simple' | 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.parameter.constant': {
-			readonly name: { readonly 'identifier.simple': 'simple' };
+			readonly name: { readonly 'identifier.simple': 'simple' | 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.parameter.receiver': {
-			readonly qualifier: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly qualifier: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.parameter.variadic': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.parameter.variadic.constant': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -23144,14 +23219,14 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.type.class': {
 			readonly extends: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly implements: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -23219,9 +23294,10 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.public': 'interface.public';
 				readonly 'statement.block': 'block';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly permitting: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -23230,14 +23306,14 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.type.class.private': {
 			readonly extends: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly implements: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -23305,9 +23381,10 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.public': 'interface.public';
 				readonly 'statement.block': 'block';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly permitting: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -23316,14 +23393,14 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.type.class.protected.internal': {
 			readonly extends: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly implements: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -23391,9 +23468,10 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.public': 'interface.public';
 				readonly 'statement.block': 'block';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly permitting: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -23402,14 +23480,14 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.type.class.public': {
 			readonly extends: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly implements: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -23477,9 +23555,10 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.public': 'interface.public';
 				readonly 'statement.block': 'block';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly permitting: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -23488,7 +23567,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.type.class.record': {
 			readonly implements: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -23556,6 +23635,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.public': 'interface.public';
 				readonly 'statement.block': 'block';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -23566,7 +23646,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.type.class.record.private': {
 			readonly implements: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -23634,6 +23714,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.public': 'interface.public';
 				readonly 'statement.block': 'block';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -23644,7 +23725,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.type.class.record.protected.internal': {
 			readonly implements: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -23712,6 +23793,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.public': 'interface.public';
 				readonly 'statement.block': 'block';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -23722,7 +23804,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.type.class.record.public': {
 			readonly implements: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -23790,6 +23872,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.public': 'interface.public';
 				readonly 'statement.block': 'block';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -23800,7 +23883,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.type.enum': {
 			readonly implements: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -23869,11 +23952,12 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.public': 'interface.public';
 				readonly 'statement.block': 'block';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'declaration.type.enum.private': {
 			readonly implements: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -23942,11 +24026,12 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.public': 'interface.public';
 				readonly 'statement.block': 'block';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'declaration.type.enum.protected.internal': {
 			readonly implements: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -24015,11 +24100,12 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.public': 'interface.public';
 				readonly 'statement.block': 'block';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'declaration.type.enum.public': {
 			readonly implements: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -24088,11 +24174,12 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.public': 'interface.public';
 				readonly 'statement.block': 'block';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'declaration.type.interface': {
 			readonly extends: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -24149,9 +24236,10 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.protected.internal': 'interface.protected.internal';
 				readonly 'declaration.type.interface.public': 'interface.public';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly permitting: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -24183,6 +24271,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.protected.internal': 'interface.protected.internal';
 				readonly 'declaration.type.interface.public': 'interface.public';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'declaration.type.interface.annotation.private': {
 			readonly members: {
@@ -24210,6 +24299,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.protected.internal': 'interface.protected.internal';
 				readonly 'declaration.type.interface.public': 'interface.public';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'declaration.type.interface.annotation.protected.internal': {
 			readonly members: {
@@ -24237,6 +24327,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.protected.internal': 'interface.protected.internal';
 				readonly 'declaration.type.interface.public': 'interface.public';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'declaration.type.interface.annotation.public': {
 			readonly members: {
@@ -24264,11 +24355,12 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.protected.internal': 'interface.protected.internal';
 				readonly 'declaration.type.interface.public': 'interface.public';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'declaration.type.interface.private': {
 			readonly extends: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -24325,9 +24417,10 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.protected.internal': 'interface.protected.internal';
 				readonly 'declaration.type.interface.public': 'interface.public';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly permitting: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -24336,7 +24429,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.type.interface.protected.internal': {
 			readonly extends: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -24393,9 +24486,10 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.protected.internal': 'interface.protected.internal';
 				readonly 'declaration.type.interface.public': 'interface.public';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly permitting: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -24404,7 +24498,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.type.interface.public': {
 			readonly extends: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -24461,9 +24555,10 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.type.interface.protected.internal': 'interface.protected.internal';
 				readonly 'declaration.type.interface.public': 'interface.public';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly permitting: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -24472,17 +24567,18 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.type_parameter': {
 			readonly bounds: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'declaration.variable': {
-			readonly name: { readonly 'identifier.simple': 'simple' };
+			readonly name: { readonly 'identifier.simple': 'simple' | 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -24537,7 +24633,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24556,10 +24652,10 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.variable.constant': {
-			readonly name: { readonly 'identifier.simple': 'simple' };
+			readonly name: { readonly 'identifier.simple': 'simple' | 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -24614,7 +24710,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24637,7 +24733,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -24690,7 +24786,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24713,7 +24809,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -24766,7 +24862,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24789,7 +24885,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -24842,7 +24938,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24865,7 +24961,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -24918,7 +25014,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24941,7 +25037,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -24994,7 +25090,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25017,7 +25113,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -25070,7 +25166,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25093,7 +25189,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -25146,7 +25242,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25169,7 +25265,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -25222,7 +25318,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25245,7 +25341,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -25298,7 +25394,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25321,7 +25417,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -25374,7 +25470,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25397,7 +25493,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -25450,7 +25546,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25473,7 +25569,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -25526,7 +25622,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25596,7 +25692,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25664,7 +25760,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25734,7 +25830,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25802,7 +25898,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25872,7 +25968,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25940,7 +26036,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -26010,7 +26106,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -26078,7 +26174,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -26148,7 +26244,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -26216,7 +26312,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -26286,7 +26382,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -26354,7 +26450,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -26424,7 +26520,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -26492,7 +26588,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -26562,7 +26658,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -26630,7 +26726,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -26700,7 +26796,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -26768,7 +26864,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -26838,7 +26934,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -26906,7 +27002,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -26976,7 +27072,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -27044,7 +27140,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -27114,7 +27210,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -27182,7 +27278,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -27252,7 +27348,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -27320,7 +27416,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -27390,7 +27486,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -27458,7 +27554,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -27528,7 +27624,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -27596,7 +27692,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -27666,7 +27762,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -27734,7 +27830,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -27804,7 +27900,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -27872,7 +27968,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -27942,7 +28038,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -27961,7 +28057,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly right: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'pattern.declaration.variable': 'variable';
 				readonly 'pattern.declaration.variable.constant': 'constant';
 				readonly 'pattern.expression.call.construct': 'construct';
@@ -28022,7 +28118,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -28090,7 +28186,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -28160,7 +28256,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -28228,7 +28324,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -28298,7 +28394,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -28366,7 +28462,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -28436,7 +28532,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -28453,10 +28549,10 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 			};
-			readonly callee: { readonly 'identifier.simple': 'simple' };
+			readonly callee: { readonly 'identifier.simple': 'simple' | 'identifier' };
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -28515,7 +28611,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -28534,7 +28630,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly callee: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly members: {
@@ -28609,7 +28705,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -28628,7 +28724,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -28687,7 +28783,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -28706,7 +28802,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -28724,7 +28820,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -28761,7 +28857,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -28780,7 +28876,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.binary.logical.and': 'and';
 				readonly 'type.expression.collection.list': 'list';
@@ -28839,7 +28935,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -28907,7 +29003,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -28927,7 +29023,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
@@ -28983,7 +29079,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -29051,7 +29147,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -29119,7 +29215,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -29189,7 +29285,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -29259,7 +29355,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -29281,7 +29377,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.parameter.constant': 'parameter.constant';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'declaration.parameter.variadic.constant': 'variadic.constant';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly statements: {
 				readonly 'declaration.type.class': 'class';
@@ -29354,7 +29450,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -29371,9 +29467,10 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 			};
-			readonly property: { readonly 'identifier.simple': 'simple' };
+			readonly property: { readonly 'identifier.simple': 'simple' | 'identifier' };
 		};
 		readonly 'expression.member_reference': {
+			readonly method: { readonly 'identifier.simple': 'identifier' };
 			readonly object: {
 				readonly 'expression.call': 'call';
 				readonly 'expression.call.construct': 'construct';
@@ -29383,7 +29480,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -29404,7 +29501,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -29463,7 +29560,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -29533,7 +29630,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -29559,7 +29656,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.member_reference': 'member_reference';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -29630,7 +29727,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -29700,7 +29797,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -29770,7 +29867,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -29840,7 +29937,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -29910,7 +30007,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -29980,7 +30077,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -30050,7 +30147,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -30120,7 +30217,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -30190,7 +30287,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -30209,7 +30306,10 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly file: {
-			readonly package: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly package: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly statements: {
 				readonly 'declaration.member.method': 'method';
 				readonly 'declaration.member.method.private': 'method.private';
@@ -30298,17 +30398,20 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly 'identifier.qualified': {
-			readonly name: { readonly 'identifier.simple': 'simple'; readonly 'type.element.attributed': 'attributed' };
+			readonly name: {
+				readonly 'identifier.simple': 'simple' | 'identifier';
+				readonly 'type.element.attributed': 'attributed';
+			};
 			readonly qualifier: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'literal.class': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -30328,18 +30431,20 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly 'pattern.declaration.variable': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'pattern.declaration.variable.constant': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -30352,7 +30457,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'pattern.expression.call.construct': 'construct';
 			};
 			readonly type: {
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
@@ -30408,7 +30513,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -30476,7 +30581,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -30607,7 +30712,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -30624,7 +30729,9 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 			};
+			readonly label: { readonly 'identifier.simple': 'identifier' };
 		};
+		readonly 'statement.continue': { readonly label: { readonly 'identifier.simple': 'identifier' } };
 		readonly 'statement.if': {
 			readonly alternative: {
 				readonly 'declaration.type.class': 'class';
@@ -30749,11 +30856,14 @@ export interface JavaMap extends V.GrammarMap {
 			readonly argument: {
 				readonly 'clause.import.wildcard': 'wildcard';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 		};
 		readonly 'statement.import.module': {
-			readonly argument: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly argument: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 		};
 		readonly 'statement.labeled': {
 			readonly body: {
@@ -30815,6 +30925,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.throw': 'throw';
 				readonly 'statement.try': 'try';
 			};
+			readonly label: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'statement.lock': {
 			readonly statements: {
@@ -30927,7 +31038,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -30997,7 +31108,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -31227,7 +31338,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -31433,7 +31544,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.variable': 'variable';
 				readonly 'declaration.variable.constant': 'constant';
 				readonly 'expression.member': 'member';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly statements: {
 				readonly 'declaration.type.class': 'class';
@@ -31547,7 +31658,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -31618,7 +31729,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -31688,7 +31799,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -31829,7 +31940,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'type.element.attributed': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -31886,7 +31997,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -31907,7 +32018,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'type.expression.binary.logical.and': {
 			readonly types: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -31916,7 +32027,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'type.expression.binary.logical.or': {
 			readonly types: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -31924,16 +32035,19 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'type.expression.collection.list': {
 			readonly element: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'type.expression.instantiation': {
-			readonly type: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly type: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -31943,14 +32057,14 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'type.wildcard': {
 			readonly lowerBound: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly upperBound: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.attributed': 'attributed';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';

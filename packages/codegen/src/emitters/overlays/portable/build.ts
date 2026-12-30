@@ -84,7 +84,7 @@ export interface PortableBuildInput {
 	readonly modifiersOf: (path: string) => readonly string[];
 	readonly valueScalarOf: (path: string) => VocabularyScalar | undefined;
 	readonly readsText: (path: string) => boolean;
-	readonly holdsText: (path: string) => boolean;
+	readonly headOf: (path: string) => string | undefined;
 	readonly declares: (path: string, slot: string) => boolean;
 	readonly bodies: ReadonlyMap<string, Body>;
 }
@@ -359,7 +359,7 @@ const sortedIds = (ids: Iterable<number>): readonly number[] => [...new Set(ids)
 const disjoint = (sets: readonly ReadonlySet<number>[]): boolean =>
 	sets.every((a, i) => sets.every((b, j) => i === j || [...a].every((id) => !b.has(id))));
 
-export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifierPlans: flagPlans, unreadTokens, features, factOf, readTest, modifiersOf: flagsOf, valueScalarOf, readsText, holdsText, declares, bodies }: PortableBuildInput): PortableBuildOutput {
+export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifierPlans: flagPlans, unreadTokens, features, factOf, readTest, modifiersOf: flagsOf, valueScalarOf, readsText, headOf, declares, bodies }: PortableBuildInput): PortableBuildOutput {
 	const typeOf = (kind: string): number | undefined => findKindEntry(kindEntries, kind)?.id;
 	const subjectOf = slotSubjectOf(nodeMap);
 	const tableEntries = tableReadEntries(routes.readEntries, factOf, typeOf);
@@ -2162,7 +2162,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			...(flagsOf(path).length === 0 ? {} : { modifiers: flagsOf(path) })
 		};
 	}
-	const values = valueBuilds(paths, decided, (kinds) => grammarDefault(kinds)?.kind, (path) => declares(path, VALUE), holdsText, diagnostics);
+	const values = valueBuilds(paths, decided, (kinds) => grammarDefault(kinds)?.kind, headOf, diagnostics);
 	const renderOnly = (kind: string): boolean => {
 		const token = storageNodeOf(nodeOf(kind));
 		return token instanceof AssembledLexedPattern && token.renderOnly;
@@ -2317,8 +2317,7 @@ function valueBuilds(
 	paths: Readonly<Record<string, PortableBuildPath>>,
 	decided: ReadonlyMap<string, Record<ScalarKey, string | undefined>>,
 	defaultAmong: (kinds: readonly string[]) => string | undefined,
-	holdsValue: (path: string) => boolean,
-	holdsText: (path: string) => boolean,
+	headOf: (path: string) => string | undefined,
 	diagnostics: PickDiagnostic[]
 ): Record<string, PortableValueBuild> {
 	type Target = { readonly path: string; readonly kind: string };
@@ -2348,9 +2347,9 @@ function valueBuilds(
 		return found;
 	};
 	const textOf = (path: string): string | undefined => {
-		if (holdsValue(path)) return undefined;
-		const taking = childrenOf(path).filter((child) => paths[child]?.root === true && holdsText(child));
-		return taking.length === 1 ? taking[0] : undefined;
+		const forms = childrenOf(path).filter((child) => headOf(child) === path);
+		if (forms.length > 1) throw emitShapeFailure({ code: 'portable-default-form-twice', message: `${path} has two default forms, ${forms.join(' and ')}`, details: { path, forms } });
+		return forms.find((form) => paths[form]?.root === true);
 	};
 	return Object.fromEntries(
 		[...named].sort().flatMap((path) => {

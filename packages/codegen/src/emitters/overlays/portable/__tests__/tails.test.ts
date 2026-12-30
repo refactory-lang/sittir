@@ -31,6 +31,19 @@ describe("a slot's tails", () => {
 		expect(mapTailsOf(slots, new Set(['identifier']), stated)).toEqual([['declaration.variable', [['type', [['literal.string', 'string']]]]]]);
 	});
 
+	it("takes a family's default form by the head's path too, also where the slot takes nothing else, and not where the slot takes the head itself", () => {
+		const headOf = (path: string): string | undefined => (path === 'identifier.simple' ? 'identifier' : undefined);
+		const named = (...paths: string[]) => mapTailsOf(new Map([['declaration.constant', new Map([['name', set(paths)]])]]), new Set(), new Set(paths), headOf);
+		expect(named('identifier.simple', 'identifier.qualified')).toEqual([
+			['declaration.constant', [['name', [['identifier.simple', 'simple'], ['identifier.qualified', 'qualified'], ['identifier.simple', 'identifier']]]]]
+		]);
+		expect(named('identifier.simple')).toEqual([['declaration.constant', [['name', [['identifier.simple', 'identifier']]]]]]);
+		expect(named('identifier.simple', 'identifier')).toEqual([['declaration.constant', [['name', [['identifier.simple', 'simple']]]]]]);
+		expect(named('identifier.simple', 'macro.variable.identifier')).toEqual([
+			['declaration.constant', [['name', [['identifier.simple', 'simple'], ['macro.variable.identifier', 'variable.identifier'], ['identifier.simple', 'identifier']]]]]
+		]);
+	});
+
 	it('fails generation when a tail is the full name of another path in the grammar', () => {
 		const slots = new Map([['statement.return', new Map([['expression', set(['expression.member', 'expression.call'])]])]]);
 		expect(mapTailsOf(slots, new Set(['statement.return', 'expression.member', 'expression.call']), new Set(['expression.member', 'expression.call']))).toEqual([

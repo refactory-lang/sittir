@@ -44,7 +44,7 @@ export interface PortableEmitInput<Table> {
 	readonly narrowings: Readonly<Record<number, string>>;
 	readonly copies?: readonly string[];
 	readonly folds?: Readonly<Record<number, string>>;
-	readonly tails?: Readonly<Record<string, Readonly<Record<string, Readonly<Record<string, string>>>>>>;
+	readonly tails?: Readonly<Record<string, Readonly<Record<string, Readonly<Record<string, readonly string[]>>>>>>;
 }
 
 export type PortableEmitCode = 'portable-emit-unplaced-path' | 'portable-emit-unplaced-arm' | 'portable-emit-unfit-slot' | 'emit-pinned-gap' | 'portable-emit-type' | 'portable-emit-tail-is-path' | 'portable-emit-ungenerated-read' | 'portable-emit-no-root-arm';

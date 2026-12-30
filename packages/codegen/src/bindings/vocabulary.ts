@@ -141,6 +141,7 @@ export interface VocabularyKind {
 	readonly own: ReadonlyMap<string, VocabularySlot>;
 	readonly parent: string | undefined;
 	readonly text?: true;
+	readonly defaultForm?: true;
 	readonly feature?: string;
 	readonly owner?: string;
 }
@@ -295,6 +296,12 @@ export function pathChildren(paths: Iterable<string>): ReadonlyMap<string, Reado
 }
 
 export const takesLists = (slot: Pick<VocabularySlot, 'arity'> | undefined): boolean => slot?.arity === 'list' || slot?.arity === 'either';
+
+const DEFAULT_FORM = 'DefaultForm';
+
+const TEXT_VALUE: VocabularySlot = { optional: false, modifier: false, text: true };
+
+export const headOf = (vocabulary: Pick<Vocabulary, 'kinds'>, path: string): string | undefined => (vocabulary.kinds.get(path)?.defaultForm === true ? path.slice(0, path.lastIndexOf('.')) : undefined);
 
 export const textKind = (vocabulary: Vocabulary, path: string): boolean => vocabulary.kinds.get(path)?.text === true;
 
@@ -461,8 +468,9 @@ export async function readVocabulary(dir: string): Promise<Vocabulary> {
 	for (const d of declared) {
 		const feature = featureOf.get(d.qname);
 		const owner = ownerOf.get(d.path);
-		kinds.set(d.path, { name: d.qname, own: own.get(d.qname) ?? new Map(), parent: pathOf(d.parent), ...(d.text === true ? { text: true as const } : {}), ...(feature === undefined ? {} : { feature }), ...(owner === undefined ? {} : { owner }) });
+		kinds.set(d.path, { name: d.qname, own: own.get(d.qname) ?? new Map(), parent: pathOf(d.parent), ...(d.text === true ? { text: true as const } : {}), ...(d.heritage.includes(DEFAULT_FORM) ? { defaultForm: true as const } : {}), ...(feature === undefined ? {} : { feature }), ...(owner === undefined ? {} : { owner }) });
 	}
+	const textFamilies = new Set([...kinds].flatMap(([path, kind]) => (kind.own.get('$value')?.text === true ? (headOf({ kinds }, path) ?? []) : [])));
 	const slotsWithin = (composed: ReadonlySet<string> | undefined) => (path: string): ReadonlyMap<string, VocabularySlot> => {
 		const all = new Map<string, VocabularySlot>();
 		const seen = new Set<string>();
@@ -473,6 +481,8 @@ export async function readVocabulary(dir: string): Promise<Vocabulary> {
 				if (slot.excluded === true || (composed !== undefined && slot.features !== undefined && !slot.features.some((feature) => composed.has(feature)))) continue;
 				all.set(name, slot);
 			}
+		const kind = kinds.get(path);
+		if (kind?.text === true && textFamilies.has(kind.parent ?? '')) all.set('$value', TEXT_VALUE);
 		return all;
 	};
 	const flags = new Set([...kinds.values()].flatMap((kind) => [...kind.own].flatMap(([name, slot]) => (slot.modifier ? [name] : []))));

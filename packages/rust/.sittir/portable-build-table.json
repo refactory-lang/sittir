@@ -113271,7 +113271,7 @@
 					"presets": [],
 					"modifiers": {},
 					"when": [],
-					"valueless": true
+					"fixedText": "self"
 				}
 			]
 		},
@@ -135130,9 +135130,6 @@
 		"literal.number": {
 			"integer": "literal.number.integer",
 			"float": "literal.number.float"
-		},
-		"macro.identifier": {
-			"text": "macro.identifier.metavariable"
 		}
 	},
 	"tokens": {

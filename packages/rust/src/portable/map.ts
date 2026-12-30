@@ -46794,7 +46794,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -46826,7 +46826,10 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly attribute: {
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly tokens: {
 				readonly 'macro.group.brace': 'brace';
 				readonly 'macro.group.bracket': 'bracket';
@@ -46885,7 +46888,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -46919,7 +46922,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'clause.bounds.higher_ranked': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -46932,7 +46935,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'clause.bounds.removed': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.expression.call.macro': 'macro';
@@ -46947,7 +46950,10 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'clause.bounds.use': {
-			readonly bounds: { readonly 'identifier.lifetime': 'lifetime'; readonly 'identifier.simple': 'simple' };
+			readonly bounds: {
+				readonly 'identifier.lifetime': 'lifetime';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 		};
 		readonly 'clause.case.match': {
 			readonly body: {
@@ -47003,7 +47009,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -47088,7 +47094,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -47120,7 +47126,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly pattern: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -47158,19 +47164,25 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'clause.import.wildcard': 'wildcard';
 				readonly 'declaration.import.specifier': 'specifier';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 		};
 		readonly 'clause.import.list.scoped': {
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 		};
 		readonly 'clause.import.wildcard': {
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 		};
 		readonly 'clause.let': {
 			readonly pattern: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -47253,7 +47265,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -47340,7 +47352,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -47424,7 +47436,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -47456,9 +47468,10 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.constant': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -47526,7 +47539,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -47558,9 +47571,10 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.constant.private': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -47628,7 +47642,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -47660,9 +47674,10 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.constant.public': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -47730,7 +47745,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -47762,9 +47777,10 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.constant.public.internal': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -47832,7 +47848,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -47864,10 +47880,14 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.constant.public.restricted': {
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -47935,7 +47955,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -47970,7 +47990,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
 			readonly implements: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly members: {
@@ -48074,7 +48094,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -48097,11 +48117,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.function': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -48118,7 +48139,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -48267,7 +48288,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -48355,7 +48376,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -48398,11 +48419,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -48419,7 +48441,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -48568,7 +48590,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -48656,7 +48678,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -48699,11 +48721,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -48720,7 +48743,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -48869,7 +48892,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -48957,7 +48980,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -49000,11 +49023,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -49021,7 +49045,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -49170,7 +49194,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -49258,7 +49282,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -49301,11 +49325,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -49322,7 +49347,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -49471,7 +49496,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -49559,7 +49584,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -49602,11 +49627,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -49621,10 +49647,13 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 			};
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -49773,7 +49802,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -49861,7 +49890,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -49899,11 +49928,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.function.private': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -49920,7 +49950,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -50069,7 +50099,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -50157,7 +50187,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -50195,11 +50225,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.function.public': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -50216,7 +50247,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -50365,7 +50396,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -50453,7 +50484,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -50491,11 +50522,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.function.public.internal': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -50512,7 +50544,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -50661,7 +50693,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -50749,7 +50781,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -50787,11 +50819,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.function.public.restricted': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -50806,10 +50839,13 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 			};
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -50958,7 +50994,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -51046,7 +51082,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -51084,11 +51120,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.function.signature': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -51105,7 +51142,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -51133,11 +51170,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -51154,7 +51192,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -51182,11 +51220,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -51203,7 +51242,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -51231,11 +51270,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -51252,7 +51292,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -51280,11 +51320,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -51301,7 +51342,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -51329,11 +51370,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -51348,10 +51390,13 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 			};
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -51374,11 +51419,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.function.signature.private': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -51395,7 +51441,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -51418,11 +51464,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.function.signature.public': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -51439,7 +51486,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -51462,11 +51509,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.function.signature.public.internal': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -51483,7 +51531,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -51506,11 +51554,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.function.signature.public.restricted': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -51525,10 +51574,13 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 			};
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -51549,20 +51601,43 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type_parameter.value': 'value';
 			};
 		};
-		readonly 'declaration.import.package': { readonly module: { readonly 'identifier.simple': 'simple' } };
-		readonly 'declaration.import.package.private': { readonly module: { readonly 'identifier.simple': 'simple' } };
-		readonly 'declaration.import.package.public': { readonly module: { readonly 'identifier.simple': 'simple' } };
+		readonly 'declaration.import.package': {
+			readonly module: { readonly 'identifier.simple': 'simple' | 'identifier' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
+		};
+		readonly 'declaration.import.package.private': {
+			readonly module: { readonly 'identifier.simple': 'simple' | 'identifier' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
+		};
+		readonly 'declaration.import.package.public': {
+			readonly module: { readonly 'identifier.simple': 'simple' | 'identifier' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
+		};
 		readonly 'declaration.import.package.public.internal': {
-			readonly module: { readonly 'identifier.simple': 'simple' };
+			readonly module: { readonly 'identifier.simple': 'simple' | 'identifier' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'declaration.import.package.public.restricted': {
-			readonly module: { readonly 'identifier.simple': 'simple' };
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly module: { readonly 'identifier.simple': 'simple' | 'identifier' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 		};
 		readonly 'declaration.import.specifier': {
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 		};
+		readonly 'declaration.macro': { readonly name: { readonly 'identifier.simple': 'identifier' } };
+		readonly 'declaration.macro.brace': { readonly name: { readonly 'identifier.simple': 'identifier' } };
+		readonly 'declaration.macro.bracket': { readonly name: { readonly 'identifier.simple': 'identifier' } };
+		readonly 'declaration.macro.paren': { readonly name: { readonly 'identifier.simple': 'identifier' } };
 		readonly 'declaration.member.enum_member': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -51616,7 +51691,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -51648,6 +51723,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.enum_member.private': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -51701,7 +51777,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -51733,6 +51809,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.enum_member.public': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -51786,7 +51863,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -51818,6 +51895,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.enum_member.public.internal': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -51871,7 +51949,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -51903,7 +51981,11 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.enum_member.public.restricted': {
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -51957,7 +52039,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -51996,6 +52078,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.internal': 'internal';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -52049,7 +52132,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -52088,6 +52171,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.internal': 'internal';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -52141,7 +52225,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -52180,6 +52264,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.internal': 'internal';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -52233,7 +52318,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -52272,6 +52357,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.internal': 'internal';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -52325,7 +52411,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -52364,7 +52450,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.internal': 'internal';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -52418,7 +52508,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -52457,6 +52547,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.internal': 'internal';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -52510,7 +52601,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -52549,6 +52640,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.internal': 'internal';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -52602,7 +52694,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -52641,6 +52733,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.internal': 'internal';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -52694,7 +52787,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -52733,6 +52826,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.internal': 'internal';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -52786,7 +52880,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -52825,7 +52919,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.internal': 'internal';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -52879,7 +52977,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -52911,9 +53009,10 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.field': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -52930,9 +53029,10 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.field.private': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -52949,9 +53049,10 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.field.public': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -52968,9 +53069,10 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.field.public.internal': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -52987,10 +53089,14 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.field.public.restricted': {
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -53008,11 +53114,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -53029,7 +53136,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -53178,7 +53285,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -53266,7 +53373,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -53309,11 +53416,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -53330,7 +53438,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -53479,7 +53587,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -53567,7 +53675,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -53610,11 +53718,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -53631,7 +53740,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -53780,7 +53889,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -53868,7 +53977,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -53911,11 +54020,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -53932,7 +54042,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -54081,7 +54191,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -54169,7 +54279,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -54212,11 +54322,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -54233,7 +54344,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -54382,7 +54493,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -54470,7 +54581,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -54513,11 +54624,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -54532,10 +54644,13 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 			};
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -54684,7 +54799,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -54772,7 +54887,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -54810,11 +54925,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.private': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -54831,7 +54947,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -54980,7 +55096,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -55068,7 +55184,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -55106,11 +55222,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.public': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -55127,7 +55244,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -55276,7 +55393,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -55364,7 +55481,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -55402,11 +55519,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.public.internal': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -55423,7 +55541,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -55572,7 +55690,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -55660,7 +55778,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -55698,11 +55816,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.public.restricted': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -55717,10 +55836,13 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 			};
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -55869,7 +55991,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -55957,7 +56079,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -55995,11 +56117,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.signature': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56016,7 +56139,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56044,11 +56167,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56065,7 +56189,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56093,11 +56217,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56114,7 +56239,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56142,11 +56267,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56163,7 +56289,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56191,11 +56317,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56212,7 +56339,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56240,11 +56367,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56259,10 +56387,13 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 			};
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56285,11 +56416,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.signature.private': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56306,7 +56438,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56329,11 +56461,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.signature.public': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56350,7 +56483,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56373,11 +56506,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.signature.public.internal': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56394,7 +56528,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56417,11 +56551,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.signature.public.restricted': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56436,10 +56571,13 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 			};
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56462,11 +56600,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.signature.static': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56483,7 +56622,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56511,11 +56650,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56532,7 +56672,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56560,11 +56700,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56581,7 +56722,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56609,11 +56750,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56630,7 +56772,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56658,11 +56800,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56679,7 +56822,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56707,11 +56850,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56726,10 +56870,13 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 			};
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56752,11 +56899,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.signature.static.private': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56773,7 +56921,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56796,11 +56944,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.signature.static.public': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56817,7 +56966,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56840,11 +56989,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.signature.static.public.internal': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56861,7 +57011,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56884,11 +57034,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.signature.static.public.restricted': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56903,10 +57054,13 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 			};
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56929,11 +57083,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.static': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -56950,7 +57105,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -57099,7 +57254,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -57187,7 +57342,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -57230,11 +57385,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -57251,7 +57407,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -57400,7 +57556,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -57488,7 +57644,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -57531,11 +57687,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -57552,7 +57709,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -57701,7 +57858,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -57789,7 +57946,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -57832,11 +57989,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -57853,7 +58011,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -58002,7 +58160,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -58090,7 +58248,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -58133,11 +58291,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -58154,7 +58313,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -58303,7 +58462,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -58391,7 +58550,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -58434,11 +58593,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c': 'c';
 			};
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -58453,10 +58613,13 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 			};
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -58605,7 +58768,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -58693,7 +58856,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -58731,11 +58894,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.static.private': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -58752,7 +58916,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -58901,7 +59065,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -58989,7 +59153,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -59027,11 +59191,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.static.public': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -59048,7 +59213,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -59197,7 +59362,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -59285,7 +59450,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -59323,11 +59488,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.static.public.internal': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -59344,7 +59510,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -59493,7 +59659,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -59581,7 +59747,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -59619,11 +59785,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.static.public.restricted': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -59638,10 +59805,13 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 			};
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -59790,7 +59960,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -59878,7 +60048,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -59915,6 +60085,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.module': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.constant.private': 'constant.private';
@@ -60102,6 +60273,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.module.private': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.constant.private': 'constant.private';
@@ -60193,6 +60365,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.module.public': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.constant.private': 'constant.private';
@@ -60284,6 +60457,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.module.public.internal': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.constant.private': 'constant.private';
@@ -60375,7 +60549,11 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.module.public.restricted': {
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.constant.private': 'constant.private';
@@ -60469,7 +60647,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.parameter': {
 			readonly name: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -60500,7 +60678,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -60519,7 +60697,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.parameter.receiver': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -60538,7 +60716,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.parameter.variadic': {
 			readonly pattern: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -60587,6 +60765,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.enum_member.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.member.enum_member.tuple.public.restricted': 'tuple.public.restricted';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -60612,6 +60791,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.enum_member.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.member.enum_member.tuple.public.restricted': 'tuple.public.restricted';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -60637,6 +60817,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.enum_member.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.member.enum_member.tuple.public.restricted': 'tuple.public.restricted';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -60662,6 +60843,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.enum_member.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.member.enum_member.tuple.public.restricted': 'tuple.public.restricted';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -60687,7 +60869,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.enum_member.tuple.public.internal': 'tuple.public.internal';
 				readonly 'declaration.member.enum_member.tuple.public.restricted': 'tuple.public.restricted';
 			};
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -60701,7 +60887,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.lifetime': 'lifetime';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.expression.call.macro': 'macro';
@@ -60823,6 +61009,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.import.public.internal': 'import.public.internal';
 				readonly 'statement.import.public.restricted': 'import.public.restricted';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -60836,7 +61023,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.lifetime': 'lifetime';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.expression.call.macro': 'macro';
@@ -60958,6 +61145,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.import.public.internal': 'import.public.internal';
 				readonly 'statement.import.public.restricted': 'import.public.restricted';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -60971,7 +61159,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.lifetime': 'lifetime';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.expression.call.macro': 'macro';
@@ -61093,6 +61281,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.import.public.internal': 'import.public.internal';
 				readonly 'statement.import.public.restricted': 'import.public.restricted';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -61106,7 +61295,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.lifetime': 'lifetime';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.expression.call.macro': 'macro';
@@ -61228,6 +61417,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.import.public.internal': 'import.public.internal';
 				readonly 'statement.import.public.restricted': 'import.public.restricted';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -61241,7 +61431,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.lifetime': 'lifetime';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.expression.call.macro': 'macro';
@@ -61363,7 +61553,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.import.public.internal': 'import.public.internal';
 				readonly 'statement.import.public.restricted': 'import.public.restricted';
 			};
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -61379,6 +61573,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.internal': 'internal';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -61394,6 +61589,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.internal': 'internal';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -61409,6 +61605,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.internal': 'internal';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -61424,6 +61621,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.internal': 'internal';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -61439,7 +61637,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.internal': 'internal';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -61455,6 +61657,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.internal': 'internal';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -61470,6 +61673,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.internal': 'internal';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -61485,6 +61689,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.internal': 'internal';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -61500,6 +61705,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.internal': 'internal';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -61515,7 +61721,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.internal': 'internal';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -61524,6 +61734,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.struct.unit': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -61532,6 +61743,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.struct.unit.private': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -61540,6 +61752,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.struct.unit.public': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -61548,6 +61761,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.struct.unit.public.internal': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -61556,7 +61770,11 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.struct.unit.public.restricted': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -61565,6 +61783,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.type_alias': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -61572,7 +61791,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly value: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -61595,7 +61814,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'element.predicate': 'predicate';
 				readonly 'element.predicate.lifetime': 'predicate.lifetime';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.expression.call.macro': 'macro';
@@ -61608,6 +61827,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -61616,6 +61836,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.type_alias.private': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -61623,7 +61844,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly value: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -61641,6 +61862,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.type_alias.public': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -61648,7 +61870,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly value: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -61666,6 +61888,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.type_alias.public.internal': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -61673,7 +61896,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly value: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -61691,7 +61914,11 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.type_alias.public.restricted': {
 			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -61699,7 +61926,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly value: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -61724,6 +61951,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.internal': 'internal';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -61739,6 +61967,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.internal': 'internal';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -61754,6 +61983,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.internal': 'internal';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -61769,6 +61999,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.internal': 'internal';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -61784,7 +62015,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.member.field.public.internal': 'internal';
 				readonly 'declaration.member.field.public.restricted': 'restricted';
 			};
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -61797,7 +62032,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.lifetime': 'lifetime';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.expression.call.macro': 'macro';
@@ -61812,7 +62047,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly default: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -61827,6 +62062,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'declaration.type_parameter.lifetime': {
 			readonly bounds: {
@@ -61834,7 +62070,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.lifetime': 'lifetime';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.expression.call.macro': 'macro';
@@ -61850,7 +62086,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type_parameter.value': {
 			readonly default: {
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -61868,9 +62104,10 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'statement.block': 'block';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -61889,7 +62126,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.variable': {
 			readonly name: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -61921,7 +62158,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -61989,7 +62226,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -62021,9 +62258,10 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.variable.private': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -62091,7 +62329,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -62123,9 +62361,10 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.variable.public': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -62193,7 +62432,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -62225,9 +62464,10 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.variable.public.internal': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -62295,7 +62535,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -62327,10 +62567,14 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.variable.public.restricted': {
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -62398,7 +62642,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -62483,7 +62727,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -62517,7 +62761,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'element.predicate': {
 			readonly bounded: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -62537,7 +62781,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.lifetime': 'lifetime';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.expression.call.macro': 'macro';
@@ -62562,7 +62806,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.lifetime': 'lifetime';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.expression.call.macro': 'macro';
@@ -62630,7 +62874,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -62663,7 +62907,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'element.struct.field': {
 			readonly name: {
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.number.integer': 'integer';
 				readonly 'literal.number.integer.binary': 'binary';
 				readonly 'literal.number.integer.hex': 'hex';
@@ -62722,7 +62966,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -62758,7 +63002,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'element.type_binding': 'type_binding';
 				readonly 'identifier.lifetime': 'lifetime';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -62793,7 +63037,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'clause.bounds.removed': 'removed';
 				readonly 'identifier.lifetime': 'lifetime';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.expression.call.macro': 'macro';
@@ -62808,9 +63052,10 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'element.type_binding': {
+			readonly associatedType: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -62880,7 +63125,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -62963,7 +63208,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -63048,7 +63293,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -63131,7 +63376,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -63216,7 +63461,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -63299,7 +63544,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -63384,7 +63629,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -63467,7 +63712,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -63552,7 +63797,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -63635,7 +63880,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -63720,7 +63965,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -63803,7 +64048,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -63888,7 +64133,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -63971,7 +64216,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -64056,7 +64301,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -64139,7 +64384,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -64224,7 +64469,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -64307,7 +64552,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -64392,7 +64637,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -64475,7 +64720,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -64560,7 +64805,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -64643,7 +64888,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -64728,7 +64973,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -64811,7 +65056,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -64896,7 +65141,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -64981,7 +65226,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -65064,7 +65309,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -65149,7 +65394,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -65232,7 +65477,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -65317,7 +65562,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -65400,7 +65645,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -65485,7 +65730,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -65568,7 +65813,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -65653,7 +65898,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -65736,7 +65981,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -65821,7 +66066,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -65904,7 +66149,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -65989,7 +66234,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -66072,7 +66317,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -66157,7 +66402,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -66240,7 +66485,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -66325,7 +66570,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -66408,7 +66653,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -66493,7 +66738,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -66576,7 +66821,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -66661,7 +66906,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -66744,7 +66989,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -66829,7 +67074,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -66912,7 +67157,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -66997,7 +67242,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -67080,7 +67325,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -67165,7 +67410,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -67248,7 +67493,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -67333,7 +67578,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -67416,7 +67661,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -67501,7 +67746,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -67584,7 +67829,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -67669,7 +67914,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -67752,7 +67997,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -67837,7 +68082,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -67920,7 +68165,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -68005,7 +68250,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -68088,7 +68333,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -68173,7 +68418,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -68252,7 +68497,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -68289,7 +68534,10 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'macro.group.bracket': 'bracket';
 				readonly 'macro.group.paren': 'paren';
 			};
-			readonly callee: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly callee: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 		};
 		readonly 'expression.call.member': {
 			readonly arguments: {
@@ -68345,7 +68593,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -68430,7 +68678,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -68515,7 +68763,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -68547,7 +68795,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -68618,7 +68866,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -68703,7 +68951,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -68786,7 +69034,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -68821,7 +69069,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly fields: { readonly 'element.struct.base': 'base'; readonly 'element.struct.field': 'field' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation.turbofish': 'turbofish';
 			};
 		};
@@ -68880,7 +69128,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -68915,7 +69163,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly function: {
 				readonly 'expression.member': 'member';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 		};
 		readonly 'expression.lambda': {
@@ -68972,7 +69220,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -69004,7 +69252,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -69153,7 +69401,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -69241,7 +69489,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -69326,7 +69574,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -69357,7 +69605,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.return': 'return';
 			};
 			readonly property: {
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.number.integer': 'integer';
 				readonly 'literal.number.integer.binary': 'binary';
 				readonly 'literal.number.integer.hex': 'hex';
@@ -69418,7 +69666,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -69503,7 +69751,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -69588,7 +69836,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -69671,7 +69919,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -69756,7 +70004,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -69839,7 +70087,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -69924,7 +70172,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -70007,7 +70255,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -70092,7 +70340,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -70175,7 +70423,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -70260,7 +70508,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -70345,7 +70593,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -70428,7 +70676,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -70513,7 +70761,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -70598,7 +70846,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -70683,7 +70931,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -70768,7 +71016,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -70853,7 +71101,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -71019,7 +71267,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -71055,10 +71303,13 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.return': 'return';
 			};
 		};
+		readonly 'identifier.label': { readonly name: { readonly 'identifier.simple': 'identifier' } };
+		readonly 'identifier.lifetime': { readonly name: { readonly 'identifier.simple': 'identifier' } };
 		readonly 'identifier.qualified': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly qualifier: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.expression.instantiation.turbofish': 'turbofish';
 				readonly 'type.expression.member': 'member';
@@ -71096,7 +71347,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.group': {
 			readonly tokens: {
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -71118,7 +71369,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.group.brace': {
 			readonly tokens: {
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -71140,7 +71391,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.group.bracket': {
 			readonly tokens: {
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -71162,7 +71413,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.group.paren': {
 			readonly tokens: {
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -71184,7 +71435,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.repetition.one_or_more': {
 			readonly tokens: {
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -71203,7 +71454,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'macro.identifier.metavariable.block': 'block';
 				readonly 'macro.identifier.metavariable.expression': 'expression';
 				readonly 'macro.identifier.metavariable.expression.edition_2021': 'edition_2021';
-				readonly 'macro.identifier.metavariable.identifier': 'identifier';
+				readonly 'macro.identifier.metavariable.identifier': 'metavariable.identifier';
 				readonly 'macro.identifier.metavariable.item': 'item';
 				readonly 'macro.identifier.metavariable.lifetime': 'lifetime';
 				readonly 'macro.identifier.metavariable.literal': 'literal';
@@ -71225,7 +71476,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.repetition.zero_or_more': {
 			readonly tokens: {
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -71244,7 +71495,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'macro.identifier.metavariable.block': 'block';
 				readonly 'macro.identifier.metavariable.expression': 'expression';
 				readonly 'macro.identifier.metavariable.expression.edition_2021': 'edition_2021';
-				readonly 'macro.identifier.metavariable.identifier': 'identifier';
+				readonly 'macro.identifier.metavariable.identifier': 'metavariable.identifier';
 				readonly 'macro.identifier.metavariable.item': 'item';
 				readonly 'macro.identifier.metavariable.lifetime': 'lifetime';
 				readonly 'macro.identifier.metavariable.literal': 'literal';
@@ -71266,7 +71517,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.repetition.zero_or_one': {
 			readonly tokens: {
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -71285,7 +71536,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'macro.identifier.metavariable.block': 'block';
 				readonly 'macro.identifier.metavariable.expression': 'expression';
 				readonly 'macro.identifier.metavariable.expression.edition_2021': 'edition_2021';
-				readonly 'macro.identifier.metavariable.identifier': 'identifier';
+				readonly 'macro.identifier.metavariable.identifier': 'metavariable.identifier';
 				readonly 'macro.identifier.metavariable.item': 'item';
 				readonly 'macro.identifier.metavariable.lifetime': 'lifetime';
 				readonly 'macro.identifier.metavariable.literal': 'literal';
@@ -71307,7 +71558,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.token_tree': {
 			readonly tokens: {
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -71326,7 +71577,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'macro.identifier.metavariable.block': 'block';
 				readonly 'macro.identifier.metavariable.expression': 'expression';
 				readonly 'macro.identifier.metavariable.expression.edition_2021': 'edition_2021';
-				readonly 'macro.identifier.metavariable.identifier': 'identifier';
+				readonly 'macro.identifier.metavariable.identifier': 'metavariable.identifier';
 				readonly 'macro.identifier.metavariable.item': 'item';
 				readonly 'macro.identifier.metavariable.lifetime': 'lifetime';
 				readonly 'macro.identifier.metavariable.literal': 'literal';
@@ -71348,7 +71599,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.token_tree.brace': {
 			readonly tokens: {
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -71367,7 +71618,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'macro.identifier.metavariable.block': 'block';
 				readonly 'macro.identifier.metavariable.expression': 'expression';
 				readonly 'macro.identifier.metavariable.expression.edition_2021': 'edition_2021';
-				readonly 'macro.identifier.metavariable.identifier': 'identifier';
+				readonly 'macro.identifier.metavariable.identifier': 'metavariable.identifier';
 				readonly 'macro.identifier.metavariable.item': 'item';
 				readonly 'macro.identifier.metavariable.lifetime': 'lifetime';
 				readonly 'macro.identifier.metavariable.literal': 'literal';
@@ -71389,7 +71640,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.token_tree.bracket': {
 			readonly tokens: {
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -71408,7 +71659,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'macro.identifier.metavariable.block': 'block';
 				readonly 'macro.identifier.metavariable.expression': 'expression';
 				readonly 'macro.identifier.metavariable.expression.edition_2021': 'edition_2021';
-				readonly 'macro.identifier.metavariable.identifier': 'identifier';
+				readonly 'macro.identifier.metavariable.identifier': 'metavariable.identifier';
 				readonly 'macro.identifier.metavariable.item': 'item';
 				readonly 'macro.identifier.metavariable.lifetime': 'lifetime';
 				readonly 'macro.identifier.metavariable.literal': 'literal';
@@ -71430,7 +71681,7 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'macro.token_tree.paren': {
 			readonly tokens: {
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -71449,7 +71700,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'macro.identifier.metavariable.block': 'block';
 				readonly 'macro.identifier.metavariable.expression': 'expression';
 				readonly 'macro.identifier.metavariable.expression.edition_2021': 'edition_2021';
-				readonly 'macro.identifier.metavariable.identifier': 'identifier';
+				readonly 'macro.identifier.metavariable.identifier': 'metavariable.identifier';
 				readonly 'macro.identifier.metavariable.item': 'item';
 				readonly 'macro.identifier.metavariable.lifetime': 'lifetime';
 				readonly 'macro.identifier.metavariable.literal': 'literal';
@@ -71470,9 +71721,10 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'pattern.declaration.variable': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly pattern: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -71503,9 +71755,10 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'pattern.element.struct.field': {
+			readonly member: { readonly 'identifier.simple': 'identifier' };
 			readonly pattern: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -71539,7 +71792,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'pattern.expression.binary.logical.or': {
 			readonly patterns: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -71572,7 +71825,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'pattern.expression.call.construct': {
 			readonly arguments: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -71605,7 +71858,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly fields: { readonly 'pattern.element.struct.field': 'field' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation.turbofish': 'turbofish';
 			};
 		};
@@ -71615,12 +71868,15 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'macro.group.bracket': 'bracket';
 				readonly 'macro.group.paren': 'paren';
 			};
-			readonly callee: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly callee: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 		};
 		readonly 'pattern.expression.collection.list': {
 			readonly elements: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -71654,7 +71910,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'pattern.expression.collection.tuple': {
 			readonly elements: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -71686,12 +71942,15 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'pattern.expression.instantiation': {
-			readonly type: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly type: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 		};
 		readonly 'pattern.expression.parenthesized': {
 			readonly pattern: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -71725,7 +71984,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'pattern.expression.range': {
 			readonly end: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -71744,7 +72003,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly start: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -71765,7 +72024,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'pattern.expression.range.exclusive': {
 			readonly end: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -71784,7 +72043,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly start: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -71805,7 +72064,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'pattern.expression.range.inclusive': {
 			readonly end: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -71824,7 +72083,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly start: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -71845,7 +72104,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'pattern.expression.range.inclusive.legacy': {
 			readonly end: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -71864,7 +72123,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly start: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -71885,7 +72144,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'pattern.expression.reference': {
 			readonly pattern: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -72047,7 +72306,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -72135,7 +72394,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -72301,7 +72560,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -72389,7 +72648,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -72555,7 +72814,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -72643,7 +72902,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -72809,7 +73068,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -72897,7 +73156,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -73063,7 +73322,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -73151,7 +73410,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -73317,7 +73576,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -73405,7 +73664,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -73571,7 +73830,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -73659,7 +73918,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -73744,7 +74003,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -73832,7 +74091,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -73996,7 +74255,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -74084,7 +74343,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -74122,7 +74381,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'clause.import.wildcard': 'wildcard';
 				readonly 'declaration.import.specifier': 'specifier';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 		};
 		readonly 'statement.import.private': {
@@ -74132,7 +74391,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'clause.import.wildcard': 'wildcard';
 				readonly 'declaration.import.specifier': 'specifier';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 		};
 		readonly 'statement.import.public': {
@@ -74142,7 +74401,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'clause.import.wildcard': 'wildcard';
 				readonly 'declaration.import.specifier': 'specifier';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 		};
 		readonly 'statement.import.public.internal': {
@@ -74152,7 +74411,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'clause.import.wildcard': 'wildcard';
 				readonly 'declaration.import.specifier': 'specifier';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 		};
 		readonly 'statement.import.public.restricted': {
@@ -74162,9 +74421,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'clause.import.wildcard': 'wildcard';
 				readonly 'declaration.import.specifier': 'specifier';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 		};
 		readonly 'statement.loop': {
 			readonly statements: {
@@ -74301,7 +74563,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -74389,7 +74651,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -74474,7 +74736,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -74638,7 +74900,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -74675,7 +74937,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly target: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -74758,7 +75020,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -74845,7 +75107,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -75009,7 +75271,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -75097,7 +75359,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -75182,7 +75444,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -75267,7 +75529,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -75305,7 +75567,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'clause.bounds.use': 'use';
 				readonly 'identifier.lifetime': 'lifetime';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.expression.parenthesized': 'parenthesized';
@@ -75318,7 +75580,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'clause.bounds.use': 'use';
 				readonly 'identifier.lifetime': 'lifetime';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.expression.parenthesized': 'parenthesized';
@@ -75331,7 +75593,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'clause.bounds.use': 'use';
 				readonly 'identifier.lifetime': 'lifetime';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.expression.parenthesized': 'parenthesized';
@@ -75343,12 +75605,15 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'macro.group.bracket': 'bracket';
 				readonly 'macro.group.paren': 'paren';
 			};
-			readonly callee: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly callee: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 		};
 		readonly 'type.expression.collection.list': {
 			readonly element: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -75367,7 +75632,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'type.expression.collection.list.sized': {
 			readonly element: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -75435,7 +75700,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.yield': 'yield';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -75469,7 +75734,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'type.expression.collection.tuple': {
 			readonly elements: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -75490,7 +75755,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -75507,7 +75772,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -75522,7 +75787,10 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 			};
-			readonly trait: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly trait: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly typeParameters: {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
@@ -75539,7 +75807,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -75556,7 +75824,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -75578,15 +75846,21 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'type.expression.instantiation': {
-			readonly type: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly type: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 		};
 		readonly 'type.expression.instantiation.turbofish': {
-			readonly type: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly type: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 		};
 		readonly 'type.expression.member': {
 			readonly trait: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.expression.call.macro': 'macro';
@@ -75601,7 +75875,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -75620,7 +75894,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'type.expression.parenthesized': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -75639,7 +75913,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'type.expression.reference': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';
@@ -75658,7 +75932,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'type.expression.reference.raw': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.abstract': 'abstract';
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.dynamic.bare': 'bare';

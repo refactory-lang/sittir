@@ -106893,7 +106893,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -106994,7 +106994,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -107020,6 +107020,7 @@ export interface CsharpMap extends V.GrammarMap {
 			};
 		};
 		readonly 'argument.named': {
+			readonly parameter: { readonly 'identifier.simple': 'identifier' };
 			readonly value: {
 				readonly 'argument.input': 'input';
 				readonly 'argument.input_output': 'input_output';
@@ -107098,7 +107099,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -107199,7 +107200,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -107225,6 +107226,7 @@ export interface CsharpMap extends V.GrammarMap {
 			};
 		};
 		readonly 'argument.positional': {
+			readonly parameter: { readonly 'identifier.simple': 'identifier' };
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -107299,7 +107301,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -107401,7 +107403,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -107428,7 +107430,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly path: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
@@ -107507,7 +107509,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -107595,7 +107597,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -107694,7 +107696,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -107794,7 +107796,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -107882,7 +107884,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -108037,7 +108039,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -108061,6 +108063,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly statements: {
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.signature': 'signature';
@@ -108118,7 +108121,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -108204,7 +108207,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -108228,10 +108231,11 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly target: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -108317,7 +108321,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -108415,7 +108419,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -108515,7 +108519,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -108616,7 +108620,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -108647,8 +108651,10 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'clause.comprehension.let': 'let';
 				readonly 'clause.comprehension.sort': 'sort';
 			};
+			readonly target: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'clause.comprehension.join': {
+			readonly into: { readonly 'identifier.simple': 'identifier' };
 			readonly iterable: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -108723,7 +108729,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -108821,7 +108827,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -108919,7 +108925,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -108943,10 +108949,11 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly target: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -108958,6 +108965,7 @@ export interface CsharpMap extends V.GrammarMap {
 			};
 		};
 		readonly 'clause.comprehension.let': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -109032,7 +109040,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -109068,7 +109076,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly path: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
@@ -109077,7 +109085,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -109093,7 +109101,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -109109,7 +109117,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -109125,7 +109133,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -109141,7 +109149,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -109157,7 +109165,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -109173,7 +109181,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -109260,7 +109268,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -109284,6 +109292,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -109295,7 +109304,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -109436,7 +109445,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -109460,6 +109469,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -109471,7 +109481,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -109612,7 +109622,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -109636,6 +109646,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -109647,7 +109658,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -109712,11 +109723,13 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'statement.try': 'try';
 			};
 		};
+		readonly 'declaration.import.package': { readonly module: { readonly 'identifier.simple': 'identifier' } };
 		readonly 'declaration.import.specifier': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly path: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -109803,7 +109816,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -109958,7 +109971,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -110113,7 +110126,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -110268,7 +110281,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -110423,7 +110436,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -110578,7 +110591,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -110733,7 +110746,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -110888,7 +110901,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -111043,7 +111056,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -111198,7 +111211,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -111353,7 +111366,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -111508,7 +111521,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -111663,7 +111676,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -111818,7 +111831,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -111973,7 +111986,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -112128,7 +112141,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -112283,7 +112296,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -112438,7 +112451,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -112593,7 +112606,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -112748,7 +112761,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -112903,7 +112916,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -113058,7 +113071,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -113213,7 +113226,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -113368,7 +113381,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -113523,7 +113536,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -113678,7 +113691,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -113833,7 +113846,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -113988,7 +114001,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -114143,7 +114156,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -114298,7 +114311,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -114453,7 +114466,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -114608,7 +114621,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -114763,7 +114776,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -114918,7 +114931,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -115073,7 +115086,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -115228,7 +115241,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -115383,7 +115396,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -115538,7 +115551,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -115693,7 +115706,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -115848,7 +115861,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -116003,7 +116016,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -116158,7 +116171,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -116313,7 +116326,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -116468,7 +116481,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -116623,7 +116636,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -116778,7 +116791,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -116933,7 +116946,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -117088,7 +117101,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -117243,7 +117256,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -117398,7 +117411,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -117553,7 +117566,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -117708,7 +117721,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -117863,7 +117876,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -118018,7 +118031,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -118173,7 +118186,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -118328,7 +118341,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -118483,7 +118496,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -118638,7 +118651,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -118793,7 +118806,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -118948,7 +118961,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -119103,7 +119116,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -119127,6 +119140,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -119266,7 +119280,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -119290,6 +119304,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -119429,7 +119444,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -119453,6 +119468,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -119592,7 +119608,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -119616,6 +119632,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -119755,7 +119772,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -119779,6 +119796,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -119918,7 +119936,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -119942,6 +119960,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -120081,7 +120100,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -120105,6 +120124,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -120244,7 +120264,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -120268,6 +120288,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -120407,7 +120428,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -120431,6 +120452,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -120570,7 +120592,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -120594,6 +120616,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -120733,7 +120756,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -120757,6 +120780,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -120896,7 +120920,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -120920,6 +120944,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -120985,6 +121010,7 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.constructor.signature.extern.protected.internal': {
 			readonly attributes: { readonly 'attribute.list': 'list' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -121070,7 +121096,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -121094,6 +121120,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -121233,7 +121260,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -121257,6 +121284,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -121396,7 +121424,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -121420,6 +121448,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -121559,7 +121588,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -121583,6 +121612,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -121722,7 +121752,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -121746,6 +121776,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -121811,6 +121842,7 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.constructor.signature.protected.internal': {
 			readonly attributes: { readonly 'attribute.list': 'list' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -121896,7 +121928,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -121920,6 +121952,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -122059,7 +122092,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -122083,6 +122116,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -122222,7 +122256,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -122246,6 +122280,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly statements: {
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.signature': 'signature';
@@ -122377,7 +122412,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -122401,6 +122436,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly statements: {
 				readonly 'declaration.function': 'function';
 				readonly 'declaration.function.signature': 'signature';
@@ -122458,6 +122494,7 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.enum_member': {
 			readonly attributes: { readonly 'attribute.list': 'list' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -122532,7 +122569,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -122624,13 +122661,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -122708,13 +122746,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -122792,13 +122831,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -122876,13 +122916,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -122960,13 +123001,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -123044,13 +123086,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -123128,13 +123171,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -123212,13 +123256,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -123296,13 +123341,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -123380,13 +123426,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -123464,13 +123511,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -123548,13 +123596,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -123632,13 +123681,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -123716,13 +123766,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -123800,13 +123851,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -123884,13 +123936,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -123968,13 +124021,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -124052,13 +124106,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -124136,13 +124191,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -124220,13 +124276,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -124304,13 +124361,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -124326,7 +124384,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -124342,7 +124400,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -124358,7 +124416,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -124374,7 +124432,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -124390,7 +124448,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -124406,7 +124464,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -124422,7 +124480,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -124438,7 +124496,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -124454,7 +124512,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -124470,7 +124528,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -124486,7 +124544,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -124502,7 +124560,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -124518,7 +124576,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -124534,7 +124592,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -124550,7 +124608,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -124566,7 +124624,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -124582,7 +124640,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -124598,7 +124656,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -124614,7 +124672,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -124630,7 +124688,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -124646,7 +124704,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -124795,7 +124853,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -124822,7 +124880,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -124836,7 +124894,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -124985,7 +125043,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -125012,7 +125070,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -125026,7 +125084,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -125175,7 +125233,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -125202,7 +125260,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -125216,7 +125274,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -125365,7 +125423,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -125392,7 +125450,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -125406,7 +125464,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -125555,7 +125613,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -125582,7 +125640,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -125596,7 +125654,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -125745,7 +125803,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -125772,7 +125830,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -125786,7 +125844,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -125935,7 +125993,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -125962,7 +126020,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -125976,7 +126034,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -126125,7 +126183,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -126152,7 +126210,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -126166,7 +126224,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -126315,7 +126373,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -126342,7 +126400,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -126356,7 +126414,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -126505,7 +126563,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -126532,7 +126590,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -126546,7 +126604,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -126695,7 +126753,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -126722,7 +126780,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -126736,7 +126794,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -126885,7 +126943,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -126912,7 +126970,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -126926,7 +126984,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -127075,7 +127133,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -127102,7 +127160,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -127116,7 +127174,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -127265,7 +127323,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -127292,7 +127350,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -127306,7 +127364,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -127455,7 +127513,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -127482,7 +127540,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -127496,7 +127554,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -127645,7 +127703,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -127672,7 +127730,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -127686,7 +127744,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -127835,7 +127893,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -127862,7 +127920,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -127876,7 +127934,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -128025,7 +128083,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -128052,7 +128110,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -128066,7 +128124,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -128215,7 +128273,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -128242,7 +128300,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -128256,7 +128314,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -128405,7 +128463,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -128432,7 +128490,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -128446,7 +128504,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -128595,7 +128653,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -128622,7 +128680,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -128636,7 +128694,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -128723,7 +128781,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -128750,9 +128808,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -128764,7 +128823,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -128905,7 +128964,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -128932,9 +128991,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -128946,7 +129006,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -129087,7 +129147,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -129114,9 +129174,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -129128,7 +129189,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -129269,7 +129330,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -129296,9 +129357,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -129310,7 +129372,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -129451,7 +129513,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -129478,9 +129540,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -129492,7 +129555,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -129633,7 +129696,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -129660,9 +129723,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -129674,7 +129738,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -129815,7 +129879,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -129842,9 +129906,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -129856,7 +129921,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -129997,7 +130062,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -130024,9 +130089,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -130038,7 +130104,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -130179,7 +130245,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -130206,9 +130272,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -130220,7 +130287,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -130361,7 +130428,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -130388,9 +130455,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -130402,7 +130470,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -130543,7 +130611,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -130570,9 +130638,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -130584,7 +130653,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -130725,7 +130794,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -130752,9 +130821,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -130766,7 +130836,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -130836,9 +130906,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -130850,7 +130921,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -130937,7 +131008,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -130964,9 +131035,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -130978,7 +131050,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -131119,7 +131191,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -131146,9 +131218,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -131160,7 +131233,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -131301,7 +131374,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -131328,9 +131401,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -131342,7 +131416,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -131483,7 +131557,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -131510,9 +131584,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -131524,7 +131599,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -131665,7 +131740,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -131692,9 +131767,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -131706,7 +131782,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -131847,7 +131923,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -131874,9 +131950,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -131888,7 +131965,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -131958,9 +132035,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -131972,7 +132050,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -132059,7 +132137,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -132086,9 +132164,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -132100,7 +132179,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -132241,7 +132320,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -132268,9 +132347,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -132282,7 +132362,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -132423,7 +132503,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -132450,9 +132530,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -132464,7 +132545,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -132605,7 +132686,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -132632,9 +132713,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -132646,7 +132728,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -132787,7 +132869,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -132814,9 +132896,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -132828,7 +132911,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -132898,9 +132981,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -132912,7 +132996,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -132999,7 +133083,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -133026,9 +133110,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -133040,7 +133125,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -133181,7 +133266,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -133208,9 +133293,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -133222,7 +133308,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -133363,7 +133449,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -133390,9 +133476,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -133404,7 +133491,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -133545,7 +133632,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -133572,9 +133659,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -133586,7 +133674,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -133727,7 +133815,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -133754,9 +133842,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -133768,7 +133857,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -133909,7 +133998,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -133936,9 +134025,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -133950,7 +134040,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -134091,7 +134181,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -134118,9 +134208,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -134132,7 +134223,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -134202,9 +134293,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -134216,7 +134308,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -134303,7 +134395,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -134330,9 +134422,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -134344,7 +134437,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -134485,7 +134578,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -134512,9 +134605,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -134526,7 +134620,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -134667,7 +134761,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -134694,9 +134788,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -134708,7 +134803,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -134849,7 +134944,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -134876,9 +134971,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -134890,7 +134986,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -135031,7 +135127,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -135058,9 +135154,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -135072,7 +135169,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -135142,9 +135239,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -135156,7 +135254,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -135243,7 +135341,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -135270,9 +135368,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -135284,7 +135383,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -135425,7 +135524,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -135452,9 +135551,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -135466,7 +135566,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -135607,7 +135707,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -135634,9 +135734,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -135648,7 +135749,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -135789,7 +135890,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -135816,9 +135917,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -135830,7 +135932,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -135971,7 +136073,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -135998,9 +136100,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -136012,7 +136115,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -136153,7 +136256,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -136180,9 +136283,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -136194,7 +136298,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -136335,7 +136439,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -136362,9 +136466,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -136376,7 +136481,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -136517,7 +136622,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -136544,9 +136649,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -136558,7 +136664,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -136699,7 +136805,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -136726,9 +136832,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -136740,7 +136847,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -136881,7 +136988,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -136908,7 +137015,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -136922,7 +137029,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -137063,7 +137170,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -137090,7 +137197,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -137104,7 +137211,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -137245,7 +137352,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -137272,7 +137379,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -137286,7 +137393,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -137427,7 +137534,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -137454,7 +137561,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -137468,7 +137575,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -137609,7 +137716,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -137636,7 +137743,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -137650,7 +137757,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -137791,7 +137898,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -137818,7 +137925,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -137832,7 +137939,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -137973,7 +138080,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -138000,7 +138107,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -138014,7 +138121,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -138155,7 +138262,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -138182,7 +138289,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -138196,7 +138303,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -138337,7 +138444,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -138364,7 +138471,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -138378,7 +138485,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -138519,7 +138626,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -138546,7 +138653,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -138560,7 +138667,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -138701,7 +138808,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -138728,7 +138835,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -138742,7 +138849,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -138883,7 +138990,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -138910,7 +139017,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -138924,7 +139031,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -139065,7 +139172,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -139092,7 +139199,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -139106,7 +139213,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -139247,7 +139354,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -139274,7 +139381,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -139288,7 +139395,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -139429,7 +139536,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -139456,7 +139563,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -139470,7 +139577,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -139611,7 +139718,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -139638,7 +139745,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -139652,7 +139759,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -139793,7 +139900,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -139820,7 +139927,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -139834,7 +139941,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -139975,7 +140082,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -140002,7 +140109,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -140016,7 +140123,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -140157,7 +140264,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -140184,7 +140291,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -140198,7 +140305,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -140339,7 +140446,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -140366,7 +140473,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -140380,7 +140487,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -140521,7 +140628,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -140548,7 +140655,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -140562,7 +140669,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -140703,7 +140810,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -140730,7 +140837,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -140744,7 +140851,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -140885,7 +140992,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -140912,7 +141019,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -140926,7 +141033,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -141067,7 +141174,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -141094,7 +141201,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -141108,7 +141215,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -141249,7 +141356,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -141276,7 +141383,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -141290,7 +141397,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -141431,7 +141538,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -141458,7 +141565,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -141472,7 +141579,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -141613,7 +141720,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -141640,7 +141747,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -141654,7 +141761,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -141795,7 +141902,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -141822,7 +141929,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -141836,7 +141943,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -141977,7 +142084,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -142004,7 +142111,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -142018,7 +142125,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -142159,7 +142266,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -142186,7 +142293,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -142200,7 +142307,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -142341,7 +142448,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -142368,7 +142475,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -142382,7 +142489,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -142523,7 +142630,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -142550,7 +142657,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -142564,7 +142671,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -142705,7 +142812,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -142732,7 +142839,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -142746,7 +142853,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -142887,7 +142994,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -142914,7 +143021,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -142928,7 +143035,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -143069,7 +143176,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -143096,7 +143203,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -143110,7 +143217,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -143251,7 +143358,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -143278,7 +143385,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -143292,7 +143399,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -143433,7 +143540,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -143460,7 +143567,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -143474,7 +143581,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -143615,7 +143722,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -143642,7 +143749,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -143656,7 +143763,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -143797,7 +143904,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -143824,7 +143931,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -143838,7 +143945,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -143979,7 +144086,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -144006,7 +144113,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -144020,7 +144127,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -144161,7 +144268,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -144188,7 +144295,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -144202,7 +144309,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -144343,7 +144450,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -144370,7 +144477,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -144384,7 +144491,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -144525,7 +144632,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -144552,7 +144659,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -144566,7 +144673,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -144707,7 +144814,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -144734,7 +144841,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -144748,7 +144855,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -144889,7 +144996,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -144916,7 +145023,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -144930,7 +145037,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -145071,7 +145178,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -145098,7 +145205,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -145112,7 +145219,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -145253,7 +145360,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -145280,7 +145387,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -145294,7 +145401,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -145435,7 +145542,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -145462,7 +145569,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -145476,7 +145583,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -145617,7 +145724,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -145644,7 +145751,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -145658,7 +145765,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -145799,7 +145906,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -145826,7 +145933,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -145840,7 +145947,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -145981,7 +146088,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -146008,7 +146115,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -146022,7 +146129,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -146163,7 +146270,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -146190,7 +146297,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly parameters: {
@@ -146204,7 +146311,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -146407,7 +146514,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -146434,13 +146541,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -146524,7 +146632,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -146687,7 +146795,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -146714,13 +146822,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -146804,7 +146913,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -146967,7 +147076,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -146994,13 +147103,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -147084,7 +147194,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -147247,7 +147357,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -147274,13 +147384,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -147364,7 +147475,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -147527,7 +147638,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -147554,13 +147665,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -147644,7 +147756,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -147807,7 +147919,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -147834,13 +147946,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -147924,7 +148037,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -148087,7 +148200,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -148114,13 +148227,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -148204,7 +148318,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -148367,7 +148481,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -148394,13 +148508,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -148484,7 +148599,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -148647,7 +148762,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -148674,13 +148789,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -148764,7 +148880,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -148927,7 +149043,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -148954,13 +149070,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -149044,7 +149161,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -149207,7 +149324,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -149234,13 +149351,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -149324,7 +149442,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -149487,7 +149605,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -149514,13 +149632,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -149604,7 +149723,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -149767,7 +149886,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -149794,13 +149913,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -149884,7 +150004,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -150047,7 +150167,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -150074,13 +150194,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -150164,7 +150285,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -150327,7 +150448,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -150354,13 +150475,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -150444,7 +150566,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -150607,7 +150729,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -150634,13 +150756,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -150724,7 +150847,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -150887,7 +151010,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -150914,13 +151037,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -151004,7 +151128,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -151167,7 +151291,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -151194,13 +151318,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -151284,7 +151409,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -151447,7 +151572,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -151474,13 +151599,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -151564,7 +151690,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -151727,7 +151853,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -151754,13 +151880,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -151844,7 +151971,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -152007,7 +152134,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -152034,13 +152161,14 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -152124,7 +152252,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -152153,7 +152281,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly name: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly statements: {
@@ -152434,7 +152562,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly name: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
@@ -152514,7 +152642,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -152538,10 +152666,11 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -152628,7 +152757,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -152652,10 +152781,11 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -152742,7 +152872,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -152766,10 +152896,11 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -152856,7 +152987,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -152880,10 +153011,11 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -152970,7 +153102,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -152994,10 +153126,11 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -153010,10 +153143,11 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'declaration.parameter.variadic': {
 			readonly attributes: { readonly 'attribute.list': 'list' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -153030,7 +153164,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -153313,6 +153447,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -153328,7 +153463,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -153611,6 +153746,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -153626,7 +153762,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -153909,6 +154045,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -153924,7 +154061,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -154207,6 +154344,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -154222,7 +154360,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -154505,6 +154643,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -154520,7 +154659,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -154803,6 +154942,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -154818,7 +154958,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -155101,6 +155241,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -155116,7 +155257,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -155399,6 +155540,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -155414,7 +155556,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -155697,6 +155839,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -155712,7 +155855,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -155995,6 +156138,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -156010,7 +156154,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -156293,6 +156437,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -156308,7 +156453,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -156591,6 +156736,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -156606,7 +156752,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -156889,6 +157035,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -156904,7 +157051,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -157187,6 +157334,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -157202,7 +157350,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -157485,6 +157633,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -157500,7 +157649,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -157783,6 +157932,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -157794,6 +157944,7 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.delegate': {
 			readonly attributes: { readonly 'attribute.list': 'list' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -157805,7 +157956,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -157818,6 +157969,7 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.delegate.private': {
 			readonly attributes: { readonly 'attribute.list': 'list' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -157829,7 +157981,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -157842,6 +157994,7 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.delegate.private.file': {
 			readonly attributes: { readonly 'attribute.list': 'list' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -157853,7 +158006,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -157866,6 +158019,7 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.delegate.private.protected': {
 			readonly attributes: { readonly 'attribute.list': 'list' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -157877,7 +158031,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -157890,6 +158044,7 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.delegate.protected': {
 			readonly attributes: { readonly 'attribute.list': 'list' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -157901,7 +158056,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -157914,6 +158069,7 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.delegate.protected.internal': {
 			readonly attributes: { readonly 'attribute.list': 'list' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -157925,7 +158081,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -157938,6 +158094,7 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.delegate.public': {
 			readonly attributes: { readonly 'attribute.list': 'list' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -157949,7 +158106,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -157962,6 +158119,7 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.delegate.public.internal': {
 			readonly attributes: { readonly 'attribute.list': 'list' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -157973,7 +158131,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -157986,11 +158144,12 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.enum': {
 			readonly attributes: { readonly 'attribute.list': 'list' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly underlyingType: {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -158003,11 +158162,12 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.enum.private': {
 			readonly attributes: { readonly 'attribute.list': 'list' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly underlyingType: {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -158020,11 +158180,12 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.enum.private.file': {
 			readonly attributes: { readonly 'attribute.list': 'list' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly underlyingType: {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -158037,11 +158198,12 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.enum.private.protected': {
 			readonly attributes: { readonly 'attribute.list': 'list' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly underlyingType: {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -158054,11 +158216,12 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.enum.protected': {
 			readonly attributes: { readonly 'attribute.list': 'list' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly underlyingType: {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -158071,11 +158234,12 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.enum.protected.internal': {
 			readonly attributes: { readonly 'attribute.list': 'list' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly underlyingType: {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -158088,11 +158252,12 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.enum.public': {
 			readonly attributes: { readonly 'attribute.list': 'list' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly underlyingType: {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -158105,11 +158270,12 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.enum.public.internal': {
 			readonly attributes: { readonly 'attribute.list': 'list' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly underlyingType: {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -158126,7 +158292,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -158409,6 +158575,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'declaration.type.interface.private': {
 			readonly attributes: { readonly 'attribute.list': 'list' };
@@ -158416,7 +158583,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -158699,6 +158866,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'declaration.type.interface.private.file': {
 			readonly attributes: { readonly 'attribute.list': 'list' };
@@ -158706,7 +158874,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -158989,6 +159157,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'declaration.type.interface.private.protected': {
 			readonly attributes: { readonly 'attribute.list': 'list' };
@@ -158996,7 +159165,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -159279,6 +159448,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'declaration.type.interface.protected': {
 			readonly attributes: { readonly 'attribute.list': 'list' };
@@ -159286,7 +159456,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -159569,6 +159739,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'declaration.type.interface.protected.internal': {
 			readonly attributes: { readonly 'attribute.list': 'list' };
@@ -159576,7 +159747,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -159859,6 +160030,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'declaration.type.interface.public': {
 			readonly attributes: { readonly 'attribute.list': 'list' };
@@ -159866,7 +160038,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -160149,6 +160321,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'declaration.type.interface.public.internal': {
 			readonly attributes: { readonly 'attribute.list': 'list' };
@@ -160156,7 +160329,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -160439,6 +160612,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'declaration.type.struct': {
 			readonly attributes: { readonly 'attribute.list': 'list' };
@@ -160446,7 +160620,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -160729,6 +160903,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -160744,7 +160919,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -161027,6 +161202,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -161042,7 +161218,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -161325,6 +161501,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -161340,7 +161517,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -161623,6 +161800,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -161638,7 +161816,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -161921,6 +162099,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -161936,7 +162115,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -162219,6 +162398,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -162234,7 +162414,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -162517,6 +162697,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -162532,7 +162713,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -162815,6 +162996,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -162830,7 +163012,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -163113,6 +163295,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -163128,7 +163311,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -163411,6 +163594,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -163426,7 +163610,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -163709,6 +163893,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -163724,7 +163909,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -164007,6 +164192,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -164022,7 +164208,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -164305,6 +164491,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -164320,7 +164507,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -164603,6 +164790,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -164618,7 +164806,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -164901,6 +165089,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -164916,7 +165105,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.call.construct': 'construct';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -165199,6 +165388,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.record.public.internal': 'struct.record.public.internal';
 				readonly 'statement.import': 'import';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -165208,7 +165398,10 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.parameter.variadic': 'variadic';
 			};
 		};
-		readonly 'declaration.type_parameter': { readonly attributes: { readonly 'attribute.list': 'list' } };
+		readonly 'declaration.type_parameter': {
+			readonly attributes: { readonly 'attribute.list': 'list' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
+		};
 		readonly 'declaration.variable': {
 			readonly length: {
 				readonly 'argument.input': 'input';
@@ -165289,7 +165482,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -165314,13 +165507,13 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly name: {
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -165404,7 +165597,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -165433,7 +165626,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -165519,7 +165712,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -165619,7 +165812,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -165719,7 +165912,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -165745,6 +165938,7 @@ export interface CsharpMap extends V.GrammarMap {
 			};
 		};
 		readonly 'element.pair': {
+			readonly key: { readonly 'identifier.simple': 'identifier' };
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -165819,7 +166013,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -165845,11 +166039,12 @@ export interface CsharpMap extends V.GrammarMap {
 			};
 		};
 		readonly 'element.predicate': {
+			readonly bounded: { readonly 'identifier.simple': 'identifier' };
 			readonly bounds: {
 				readonly 'clause.bounds.reference_type': 'reference_type';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -165935,7 +166130,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -165961,6 +166156,7 @@ export interface CsharpMap extends V.GrammarMap {
 			};
 		};
 		readonly 'element.struct.field': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly value: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -166035,7 +166231,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -166136,7 +166332,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -166234,7 +166430,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -166335,7 +166531,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -166433,7 +166629,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -166534,7 +166730,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -166632,7 +166828,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -166733,7 +166929,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -166831,7 +167027,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -166932,7 +167128,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -167030,7 +167226,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -167131,7 +167327,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -167229,7 +167425,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -167330,7 +167526,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -167428,7 +167624,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -167529,7 +167725,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -167627,7 +167823,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -167728,7 +167924,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -167826,7 +168022,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -167927,7 +168123,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -168025,7 +168221,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -168126,7 +168322,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -168224,7 +168420,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -168325,7 +168521,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -168423,7 +168619,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -168524,7 +168720,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -168622,7 +168818,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -168722,7 +168918,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -168822,7 +169018,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -168920,7 +169116,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -169020,7 +169216,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -169118,7 +169314,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -169218,7 +169414,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -169316,7 +169512,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -169416,7 +169612,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -169514,7 +169710,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -169614,7 +169810,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -169712,7 +169908,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -169812,7 +170008,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -169910,7 +170106,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -170010,7 +170206,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -170108,7 +170304,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -170208,7 +170404,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -170306,7 +170502,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -170406,7 +170602,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -170504,7 +170700,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -170604,7 +170800,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -170702,7 +170898,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -170802,7 +170998,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -170900,7 +171096,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -171000,7 +171196,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -171098,7 +171294,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -171198,7 +171394,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -171296,7 +171492,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -171396,7 +171592,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -171494,7 +171690,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -171594,7 +171790,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -171692,7 +171888,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -171792,7 +171988,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -171890,7 +172086,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -171990,7 +172186,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -172088,7 +172284,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -172188,7 +172384,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -172286,7 +172482,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -172386,7 +172582,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -172474,7 +172670,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.with': 'with';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -172579,7 +172775,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -172677,7 +172873,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -172777,7 +172973,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -172875,7 +173071,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -172975,7 +173171,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -173073,7 +173269,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -173178,7 +173374,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -173224,7 +173420,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.unchecked': 'unchecked';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -173250,7 +173446,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -173341,7 +173537,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -173368,7 +173564,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly callee: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -173452,7 +173648,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -173557,7 +173753,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -173655,7 +173851,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -173760,7 +173956,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -173861,7 +174057,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -173888,7 +174084,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -173974,7 +174170,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -174001,7 +174197,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -174036,7 +174232,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.unchecked': 'unchecked';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -174136,7 +174332,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -174237,7 +174433,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -174335,7 +174531,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -174362,7 +174558,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -174445,7 +174641,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -174545,7 +174741,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -174643,7 +174839,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -174743,7 +174939,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -174841,7 +175037,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -174868,7 +175064,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -174952,7 +175148,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -175057,7 +175253,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -175158,7 +175354,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -175265,7 +175461,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -175363,7 +175559,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -175461,7 +175657,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -175487,10 +175683,11 @@ export interface CsharpMap extends V.GrammarMap {
 			};
 		};
 		readonly 'expression.declaration': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -175640,7 +175837,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -175738,7 +175935,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -175839,7 +176036,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -175870,12 +176067,12 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.parameter.input_output': 'input_output';
 				readonly 'declaration.parameter.output': 'output';
 				readonly 'declaration.parameter.variadic': 'variadic';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -176015,7 +176212,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -176065,7 +176262,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -176090,7 +176287,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly property: {
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
@@ -176119,7 +176316,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -176144,7 +176341,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly property: {
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
@@ -176223,7 +176420,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -176281,7 +176478,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.unchecked': 'unchecked';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -176379,7 +176576,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -176479,7 +176676,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -176579,7 +176776,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -176608,7 +176805,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -176692,7 +176889,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -176797,7 +176994,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -176844,7 +177041,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.unchecked': 'unchecked';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -176949,7 +177146,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -177049,7 +177246,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -177149,7 +177346,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -177249,7 +177446,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -177349,7 +177546,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -177407,7 +177604,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.unchecked': 'unchecked';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -177507,7 +177704,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -177607,7 +177804,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -177707,7 +177904,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -177807,7 +178004,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -177836,7 +178033,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly argument: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -177922,7 +178119,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -178022,7 +178219,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -178122,7 +178319,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -178222,7 +178419,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -178322,7 +178519,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -178422,7 +178619,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -178566,27 +178763,28 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'identifier.qualified': {
 			readonly name: {
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly qualifier: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'identifier.qualified.alias': {
 			readonly name: {
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
+			readonly qualifier: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'literal.class': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -178601,7 +178799,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -178639,13 +178837,13 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'pattern.declaration.variable': {
 			readonly name: {
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -178717,7 +178915,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -178818,7 +179016,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -178906,7 +179104,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -179007,7 +179205,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -179107,7 +179305,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -179207,7 +179405,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -179307,7 +179505,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -179397,7 +179595,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -179488,7 +179686,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -179579,7 +179777,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -179669,7 +179867,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -179696,13 +179894,13 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly name: {
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -179774,7 +179972,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -179801,13 +179999,13 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly name: {
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
 			};
 		};
 		readonly 'pattern.expression.collection.tuple': {
 			readonly elements: {
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
 			};
 		};
@@ -179876,7 +180074,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -179967,7 +180165,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -179997,7 +180195,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -180288,6 +180486,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'statement.try': 'try';
 			};
 		};
+		readonly 'statement.goto': { readonly label: { readonly 'identifier.simple': 'identifier' } };
 		readonly 'statement.goto.case': {
 			readonly expression: {
 				readonly 'expression.assignment': 'assignment';
@@ -180363,7 +180562,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -180517,7 +180716,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -180657,6 +180856,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'statement.throw': 'throw';
 				readonly 'statement.try': 'try';
 			};
+			readonly label: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'statement.lock': {
 			readonly statements: {
@@ -180787,7 +180987,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -180887,7 +181087,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -180985,7 +181185,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -181084,7 +181284,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -181238,7 +181438,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -181392,7 +181592,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -181545,7 +181745,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -181645,7 +181845,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -181800,7 +182000,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -181954,7 +182154,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -182054,7 +182254,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -182154,7 +182354,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -182364,7 +182564,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -182390,10 +182590,11 @@ export interface CsharpMap extends V.GrammarMap {
 			};
 		};
 		readonly 'type.element.tuple.member': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -182408,7 +182609,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly element: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -182489,7 +182690,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.with': 'with';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -182518,7 +182719,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly elements: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.element.tuple.member': 'member';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
@@ -182531,6 +182732,7 @@ export interface CsharpMap extends V.GrammarMap {
 			};
 		};
 		readonly 'type.expression.function.pointer': {
+			readonly callingConvention: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -182540,7 +182742,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -182552,10 +182754,11 @@ export interface CsharpMap extends V.GrammarMap {
 			};
 		};
 		readonly 'type.expression.instantiation': {
+			readonly type: { readonly 'identifier.simple': 'identifier' };
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -182570,7 +182773,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -182580,7 +182783,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
@@ -182595,7 +182798,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -182607,7 +182810,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.expression.reference': 'reference';
 			};

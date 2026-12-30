@@ -253,7 +253,7 @@ type _I0 =
 	| ArmInput<TailInput<GoMap, 'expression.unary.receive', 'receive'>, expression_unary_receive$Slots>
 	| GoMap['nodes']['expression.unary.receive']
 	| BuildInput<GoMap, 'identifier.simple'>
-	| TailInput<GoMap, 'identifier.simple', 'simple'>
+	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
 	| GoMap['nodes']['identifier.simple']
 	| BuildInput<GoMap, 'literal.boolean.false'>
 	| TailInput<GoMap, 'literal.boolean.false', 'false'>
@@ -596,7 +596,7 @@ type _I1 =
 	| ArmInput<TailInput<GoMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
 	| GoMap['nodes']['expression.update.increment']
 	| BuildInput<GoMap, 'identifier.simple'>
-	| TailInput<GoMap, 'identifier.simple', 'simple'>
+	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
 	| GoMap['nodes']['identifier.simple']
 	| BuildInput<GoMap, 'literal.boolean.false'>
 	| TailInput<GoMap, 'literal.boolean.false', 'false'>
@@ -881,7 +881,7 @@ type _I2 =
 	| ArmInput<TailInput<GoMap, 'expression.unary.receive', 'receive'>, expression_unary_receive$Slots>
 	| GoMap['nodes']['expression.unary.receive']
 	| BuildInput<GoMap, 'identifier.simple'>
-	| TailInput<GoMap, 'identifier.simple', 'simple'>
+	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
 	| GoMap['nodes']['identifier.simple']
 	| BuildInput<GoMap, 'literal.boolean.false'>
 	| TailInput<GoMap, 'literal.boolean.false', 'false'>
@@ -978,7 +978,7 @@ type _I3 =
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
 	| GoMap['nodes']['identifier.qualified']
 	| BuildInput<GoMap, 'identifier.simple'>
-	| TailInput<GoMap, 'identifier.simple', 'simple'>
+	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
 	| GoMap['nodes']['identifier.simple']
 	| ArmInput<BuildInput<GoMap, 'type.channel'>, type_channel$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel', 'channel'>, type_channel$Slots>
@@ -1087,6 +1087,7 @@ type _I5 =
 type _I6 =
 	| Text<GoMap, 'identifier.simple'>
 	| BuildInput<GoMap, 'identifier.simple'>
+	| TailInput<GoMap, 'identifier.simple', 'identifier'>
 	| GoMap['nodes']['identifier.simple'];
 type _I7 =
 	| 'bool'
@@ -1121,7 +1122,7 @@ type _I7 =
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
 	| GoMap['nodes']['identifier.qualified']
 	| BuildInput<GoMap, 'identifier.simple'>
-	| TailInput<GoMap, 'identifier.simple', 'simple'>
+	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
 	| GoMap['nodes']['identifier.simple']
 	| ArmInput<BuildInput<GoMap, 'type.channel'>, type_channel$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel', 'channel'>, type_channel$Slots>
@@ -1326,7 +1327,7 @@ type _I8 =
 	| ArmInput<TailInput<GoMap, 'expression.unary.receive', 'receive'>, expression_unary_receive$Slots>
 	| GoMap['nodes']['expression.unary.receive']
 	| BuildInput<GoMap, 'identifier.simple'>
-	| TailInput<GoMap, 'identifier.simple', 'simple'>
+	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
 	| GoMap['nodes']['identifier.simple']
 	| BuildInput<GoMap, 'literal.boolean.false'>
 	| TailInput<GoMap, 'literal.boolean.false', 'false'>
@@ -1400,7 +1401,7 @@ type _I11 =
 	| Text<GoMap, 'identifier.simple'>
 	| Text<GoMap, 'pattern.wildcard'>
 	| BuildInput<GoMap, 'identifier.simple'>
-	| TailInput<GoMap, 'identifier.simple', 'simple'>
+	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
 	| GoMap['nodes']['identifier.simple'];
 type _I12 =
 	| 'bool'
@@ -1435,7 +1436,7 @@ type _I12 =
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
 	| GoMap['nodes']['identifier.qualified']
 	| BuildInput<GoMap, 'identifier.simple'>
-	| TailInput<GoMap, 'identifier.simple', 'simple'>
+	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
 	| GoMap['nodes']['identifier.simple']
 	| ArmInput<BuildInput<GoMap, 'type.channel'>, type_channel$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel', 'channel'>, type_channel$Slots>
@@ -1528,7 +1529,7 @@ type _I13 =
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
 	| GoMap['nodes']['identifier.qualified']
 	| BuildInput<GoMap, 'identifier.simple'>
-	| TailInput<GoMap, 'identifier.simple', 'simple'>
+	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
 	| GoMap['nodes']['identifier.simple']
 	| ArmInput<BuildInput<GoMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
@@ -1585,7 +1586,7 @@ type _I15 =
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
 	| GoMap['nodes']['identifier.qualified']
 	| BuildInput<GoMap, 'identifier.simple'>
-	| TailInput<GoMap, 'identifier.simple', 'simple'>
+	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
 	| GoMap['nodes']['identifier.simple']
 	| ArmInput<BuildInput<GoMap, 'type.channel'>, type_channel$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel', 'channel'>, type_channel$Slots>
@@ -1665,7 +1666,7 @@ type _I16 =
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
 	| GoMap['nodes']['identifier.qualified']
 	| BuildInput<GoMap, 'identifier.simple'>
-	| TailInput<GoMap, 'identifier.simple', 'simple'>
+	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
 	| GoMap['nodes']['identifier.simple']
 	| ArmInput<BuildInput<GoMap, 'type.channel'>, type_channel$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel', 'channel'>, type_channel$Slots>
@@ -1742,7 +1743,7 @@ type _I17 =
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
 	| GoMap['nodes']['identifier.qualified']
 	| BuildInput<GoMap, 'identifier.simple'>
-	| TailInput<GoMap, 'identifier.simple', 'simple'>
+	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
 	| GoMap['nodes']['identifier.simple']
 	| ArmInput<BuildInput<GoMap, 'type.channel'>, type_channel$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel', 'channel'>, type_channel$Slots>
@@ -1917,7 +1918,7 @@ type _I20 =
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
 	| GoMap['nodes']['identifier.qualified']
 	| BuildInput<GoMap, 'identifier.simple'>
-	| TailInput<GoMap, 'identifier.simple', 'simple'>
+	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
 	| GoMap['nodes']['identifier.simple']
 	| ArmInput<BuildInput<GoMap, 'type.channel'>, type_channel$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel', 'channel'>, type_channel$Slots>
@@ -2165,7 +2166,7 @@ type _I23 =
 	| ArmInput<TailInput<GoMap, 'expression.unary.receive', 'receive'>, expression_unary_receive$Slots>
 	| GoMap['nodes']['expression.unary.receive']
 	| BuildInput<GoMap, 'identifier.simple'>
-	| TailInput<GoMap, 'identifier.simple', 'simple'>
+	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
 	| GoMap['nodes']['identifier.simple']
 	| BuildInput<GoMap, 'literal.boolean.false'>
 	| TailInput<GoMap, 'literal.boolean.false', 'false'>
@@ -2400,7 +2401,7 @@ type _I24 =
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
 	| GoMap['nodes']['identifier.qualified']
 	| BuildInput<GoMap, 'identifier.simple'>
-	| TailInput<GoMap, 'identifier.simple', 'simple'>
+	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
 	| GoMap['nodes']['identifier.simple']
 	| BuildInput<GoMap, 'literal.boolean.false'>
 	| TailInput<GoMap, 'literal.boolean.false', 'false'>
@@ -2504,7 +2505,7 @@ type _I25 =
 	| number
 	| true
 	| BuildInput<GoMap, 'identifier.simple'>
-	| TailInput<GoMap, 'identifier.simple', 'simple'>
+	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
 	| GoMap['nodes']['identifier.simple']
 	| {
 			readonly $path: 'literal.boolean.false';
@@ -2719,7 +2720,7 @@ type _I26 =
 	| ArmInput<TailInput<GoMap, 'expression.unary.receive', 'receive'>, expression_unary_receive$Slots>
 	| GoMap['nodes']['expression.unary.receive']
 	| BuildInput<GoMap, 'identifier.simple'>
-	| TailInput<GoMap, 'identifier.simple', 'simple'>
+	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
 	| GoMap['nodes']['identifier.simple']
 	| BuildInput<GoMap, 'literal.boolean.false'>
 	| TailInput<GoMap, 'literal.boolean.false', 'false'>
@@ -2928,7 +2929,7 @@ type _I27 =
 	| ArmInput<TailInput<GoMap, 'expression.unary.receive', 'receive'>, expression_unary_receive$Slots>
 	| GoMap['nodes']['expression.unary.receive']
 	| BuildInput<GoMap, 'identifier.simple'>
-	| TailInput<GoMap, 'identifier.simple', 'simple'>
+	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
 	| GoMap['nodes']['identifier.simple']
 	| BuildInput<GoMap, 'literal.boolean.false'>
 	| TailInput<GoMap, 'literal.boolean.false', 'false'>
@@ -3142,7 +3143,7 @@ type _I28 =
 	| ArmInput<TailInput<GoMap, 'expression.unary.receive', 'receive'>, expression_unary_receive$Slots>
 	| GoMap['nodes']['expression.unary.receive']
 	| BuildInput<GoMap, 'identifier.simple'>
-	| TailInput<GoMap, 'identifier.simple', 'simple'>
+	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
 	| GoMap['nodes']['identifier.simple']
 	| BuildInput<GoMap, 'literal.boolean.false'>
 	| TailInput<GoMap, 'literal.boolean.false', 'false'>
@@ -3207,7 +3208,7 @@ type _I30 =
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
 	| GoMap['nodes']['identifier.qualified']
 	| BuildInput<GoMap, 'identifier.simple'>
-	| TailInput<GoMap, 'identifier.simple', 'simple'>
+	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
 	| GoMap['nodes']['identifier.simple']
 	| ArmInput<BuildInput<GoMap, 'type.channel'>, type_channel$Slots>
 	| ArmInput<TailInput<GoMap, 'type.channel', 'channel'>, type_channel$Slots>
@@ -3409,7 +3410,7 @@ type _I31 =
 	| ArmInput<TailInput<GoMap, 'expression.unary.receive', 'receive'>, expression_unary_receive$Slots>
 	| GoMap['nodes']['expression.unary.receive']
 	| BuildInput<GoMap, 'identifier.simple'>
-	| TailInput<GoMap, 'identifier.simple', 'simple'>
+	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
 	| GoMap['nodes']['identifier.simple']
 	| BuildInput<GoMap, 'literal.boolean.false'>
 	| TailInput<GoMap, 'literal.boolean.false', 'false'>
@@ -3484,7 +3485,7 @@ type _I34 =
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
 	| GoMap['nodes']['identifier.qualified']
 	| BuildInput<GoMap, 'identifier.simple'>
-	| TailInput<GoMap, 'identifier.simple', 'simple'>
+	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
 	| GoMap['nodes']['identifier.simple']
 	| ArmInput<BuildInput<GoMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.collection.object', 'object'>, type_expression_collection_object$Slots>
@@ -3840,7 +3841,7 @@ type _I35 =
 	| ArmInput<TailInput<GoMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
 	| GoMap['nodes']['expression.update.increment']
 	| BuildInput<GoMap, 'identifier.simple'>
-	| TailInput<GoMap, 'identifier.simple', 'simple'>
+	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
 	| GoMap['nodes']['identifier.simple']
 	| BuildInput<GoMap, 'literal.boolean.false'>
 	| TailInput<GoMap, 'literal.boolean.false', 'false'>
@@ -4237,7 +4238,7 @@ type _I38 =
 	| ArmInput<TailInput<GoMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
 	| GoMap['nodes']['expression.update.increment']
 	| BuildInput<GoMap, 'identifier.simple'>
-	| TailInput<GoMap, 'identifier.simple', 'simple'>
+	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
 	| GoMap['nodes']['identifier.simple']
 	| BuildInput<GoMap, 'literal.boolean.false'>
 	| TailInput<GoMap, 'literal.boolean.false', 'false'>
@@ -4587,7 +4588,7 @@ type _I40 =
 	| ArmInput<TailInput<GoMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
 	| GoMap['nodes']['expression.update.increment']
 	| BuildInput<GoMap, 'identifier.simple'>
-	| TailInput<GoMap, 'identifier.simple', 'simple'>
+	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
 	| GoMap['nodes']['identifier.simple']
 	| BuildInput<GoMap, 'literal.boolean.false'>
 	| TailInput<GoMap, 'literal.boolean.false', 'false'>
@@ -4717,7 +4718,7 @@ type _I44 =
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
 	| GoMap['nodes']['identifier.qualified']
 	| BuildInput<GoMap, 'identifier.simple'>
-	| TailInput<GoMap, 'identifier.simple', 'simple'>
+	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
 	| GoMap['nodes']['identifier.simple'];
 type _I45 =
 	| 'bool'
@@ -4752,7 +4753,7 @@ type _I45 =
 	| TailInput<GoMap, 'identifier.qualified', 'qualified'>
 	| GoMap['nodes']['identifier.qualified']
 	| BuildInput<GoMap, 'identifier.simple'>
-	| TailInput<GoMap, 'identifier.simple', 'simple'>
+	| TailInput<GoMap, 'identifier.simple', 'simple' | 'identifier'>
 	| GoMap['nodes']['identifier.simple']
 	| ArmInput<BuildInput<GoMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
@@ -5637,6 +5638,7 @@ const clause_case_select$218_communication = (value: clause_case_select$Slots['c
 		case 'expression.unary.receive':
 			return b.receiveStatement(expression_unary_receive$236(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.receiveStatement(identifier_simple$249(value));
 			return b.receiveStatement(
@@ -6056,6 +6058,7 @@ const clause_case_select$218_statements$item = (value: clause_case_select$Slots[
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -6523,6 +6526,7 @@ const clause_case_select$218_statements$last = (value: clause_case_select$Slots[
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -6991,6 +6995,7 @@ const clause_case_select$301_statements$item = (value: clause_case_select$Slots[
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -7458,6 +7463,7 @@ const clause_case_select$301_statements$last = (value: clause_case_select$Slots[
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -7828,6 +7834,7 @@ const clause_case_switch$212_labels$item = (value: clause_case_switch$213_212_21
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionList.expressions'));
@@ -8239,6 +8246,7 @@ const clause_case_switch$212_statements$item = (value: clause_case_switch$213_21
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -8706,6 +8714,7 @@ const clause_case_switch$212_statements$last = (value: clause_case_switch$213_21
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -9174,6 +9183,7 @@ const clause_case_switch$213_statements$item = (value: clause_case_switch$213_21
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -9641,6 +9651,7 @@ const clause_case_switch$213_statements$last = (value: clause_case_switch$213_21
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -9861,6 +9872,7 @@ const clause_case_switch$216_labels = (value: clause_case_switch$213_212_216$Slo
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeCase.labels'));
 		case 'channel':
@@ -10215,6 +10227,7 @@ const clause_case_switch$216_statements$item = (value: clause_case_switch$213_21
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -10682,6 +10695,7 @@ const clause_case_switch$216_statements$last = (value: clause_case_switch$213_21
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -11078,6 +11092,7 @@ const declaration_constant$277_names = (value: declaration_constant$277_names$It
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.names', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConstSpecImplicit.names'));
 		default:
@@ -11100,6 +11115,7 @@ const declaration_constant$278_names = (value: declaration_constant$278_names$It
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.names', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConstSpecExplicit.names'));
 		default:
@@ -11170,6 +11186,7 @@ const declaration_constant$278_type = (value: declaration_constant$277_278$Slots
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConstSpecExplicit.type'));
 		case 'channel':
@@ -11438,6 +11455,7 @@ const declaration_constant$278_values = (value: declaration_constant$277_278$Slo
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionList.expressions'));
@@ -11550,6 +11568,7 @@ const declaration_constant_private$277_names = (value: declaration_constant_priv
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.private.names', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConstSpecImplicit.names'));
 		default:
@@ -11572,6 +11591,7 @@ const declaration_constant_private$278_names = (value: declaration_constant_priv
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.private.names', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConstSpecExplicit.names'));
 		default:
@@ -11642,6 +11662,7 @@ const declaration_constant_private$278_type = (value: declaration_constant_priva
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConstSpecExplicit.type'));
 		case 'channel':
@@ -11910,6 +11931,7 @@ const declaration_constant_private$278_values = (value: declaration_constant_pri
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionList.expressions'));
@@ -12022,6 +12044,7 @@ const declaration_constant_public$277_names = (value: declaration_constant_publi
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.public.names', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConstSpecImplicit.names'));
 		default:
@@ -12044,6 +12067,7 @@ const declaration_constant_public$278_names = (value: declaration_constant_publi
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.public.names', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConstSpecExplicit.names'));
 		default:
@@ -12114,6 +12138,7 @@ const declaration_constant_public$278_type = (value: declaration_constant_public
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConstSpecExplicit.type'));
 		case 'channel':
@@ -12382,6 +12407,7 @@ const declaration_constant_public$278_values = (value: declaration_constant_publ
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionList.expressions'));
@@ -12494,6 +12520,7 @@ const declaration_function$157_name = (value: declaration_function$157_name$Item
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionDeclaration.name'));
 		default:
@@ -12923,6 +12950,7 @@ const declaration_function$157_statements = (value: declaration_function$Slots['
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -13390,6 +13418,7 @@ const declaration_function$157_statements$last = (value: declaration_function$Sl
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -13581,6 +13610,7 @@ const declaration_function_private$157_name = (value: declaration_function_priva
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionDeclaration.name'));
 		default:
@@ -14013,6 +14043,7 @@ const declaration_function_private$157_statements = (value: declaration_function
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -14480,6 +14511,7 @@ const declaration_function_private$157_statements$last = (value: declaration_fun
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -14673,6 +14705,7 @@ const declaration_function_public$157_name = (value: declaration_function_public
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionDeclaration.name'));
 		default:
@@ -15105,6 +15138,7 @@ const declaration_function_public$157_statements = (value: declaration_function_
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -15572,6 +15606,7 @@ const declaration_function_public$157_statements$last = (value: declaration_func
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -15765,6 +15800,7 @@ const declaration_function_signature$157_name = (value: declaration_function_sig
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.signature.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionDeclaration.name'));
 		default:
@@ -15930,6 +15966,7 @@ const declaration_function_signature_private$157_name = (
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.signature.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionDeclaration.name'));
 		default:
@@ -16109,6 +16146,7 @@ const declaration_function_signature_public$157_name = (value: declaration_funct
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.signature.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionDeclaration.name'));
 		default:
@@ -16323,6 +16361,7 @@ const declaration_import_namespace$148_name = (value: declaration_import_namespa
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.namespace.name', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 7
@@ -16347,6 +16386,7 @@ const declaration_member_field$280_names = (value: declaration_member_field$280_
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.names', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FieldDeclarationNamed.names'));
 		default:
@@ -16445,6 +16485,7 @@ const declaration_member_field$280_type = (value: declaration_member_field$Slots
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FieldDeclarationNamed.type'));
 		case 'channel':
@@ -16543,6 +16584,7 @@ const declaration_member_field$280_type$kind = (value: declaration_member_field$
 		case 'identifier.qualified':
 			return 238;
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return 1;
 		case 'channel':
@@ -16714,6 +16756,7 @@ const declaration_member_field$281_type = (value: declaration_member_field$Slots
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, 'bool')
 				? 15
@@ -16776,6 +16819,7 @@ const declaration_member_field_private$280_names = (value: declaration_member_fi
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.private.names', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FieldDeclarationNamed.names'));
 		default:
@@ -16872,6 +16916,7 @@ const declaration_member_field_private$280_type = (value: declaration_member_fie
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FieldDeclarationNamed.type'));
 		case 'channel':
@@ -16933,6 +16978,7 @@ const declaration_member_field_public$280_names = (value: declaration_member_fie
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.public.names', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FieldDeclarationNamed.names'));
 		default:
@@ -17029,6 +17075,7 @@ const declaration_member_field_public$280_type = (value: declaration_member_fiel
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FieldDeclarationNamed.type'));
 		case 'channel':
@@ -17090,6 +17137,7 @@ const declaration_member_method$158_name = (value: declaration_member_method$158
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
@@ -17541,6 +17589,7 @@ const declaration_member_method$158_statements = (value: declaration_member_meth
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -18008,6 +18057,7 @@ const declaration_member_method$158_statements$last = (value: declaration_member
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -18201,6 +18251,7 @@ const declaration_member_method_private$158_name = (value: declaration_member_me
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
@@ -18670,6 +18721,7 @@ const declaration_member_method_private$158_statements = (
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -19140,6 +19192,7 @@ const declaration_member_method_private$158_statements$last = (
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -19337,6 +19390,7 @@ const declaration_member_method_public$158_name = (value: declaration_member_met
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
@@ -19797,6 +19851,7 @@ const declaration_member_method_public$158_statements = (
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -20266,6 +20321,7 @@ const declaration_member_method_public$158_statements$last = (
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -20463,6 +20519,7 @@ const declaration_member_method_signature$158_name = (value: declaration_member_
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.signature.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
@@ -20666,6 +20723,7 @@ const declaration_member_method_signature$181_name = (value: declaration_member_
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.signature.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodElem.name'));
 		default:
@@ -20819,6 +20877,7 @@ const declaration_member_method_signature_private$158_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
@@ -21032,6 +21091,7 @@ const declaration_member_method_signature_private$181_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodElem.name'));
 		default:
@@ -21189,6 +21249,7 @@ const declaration_member_method_signature_public$158_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
@@ -21402,6 +21463,7 @@ const declaration_member_method_signature_public$181_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodElem.name'));
 		default:
@@ -21553,6 +21615,7 @@ const declaration_parameter$162_names = (value: declaration_parameter$162_names$
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.names', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ParameterDeclaration.names'));
 		default:
@@ -21623,6 +21686,7 @@ const declaration_parameter$162_type = (value: declaration_parameter$297_162$Slo
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ParameterDeclaration.type'));
 		case 'channel':
@@ -21732,6 +21796,7 @@ const declaration_parameter$297_type = (value: declaration_parameter$297_162$Slo
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ParameterDeclaration.type'));
 		case 'channel':
@@ -21827,6 +21892,7 @@ const declaration_parameter$297_type$kind = (
 		case 'identifier.qualified':
 			return 238;
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return 1;
 		case 'channel':
@@ -21894,6 +21960,7 @@ const declaration_parameter_variadic$163_name = (value: declaration_parameter_va
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.variadic.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'VariadicParameterDeclaration.name'));
 		default:
@@ -21964,6 +22031,7 @@ const declaration_parameter_variadic$163_type = (value: declaration_parameter_va
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'VariadicParameterDeclaration.type'));
 		case 'channel':
@@ -22025,6 +22093,7 @@ const declaration_type_definition$166_name = (value: declaration_type_definition
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.definition.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeSpec.name'));
 		default:
@@ -22119,6 +22188,7 @@ const declaration_type_definition$166_value = (value: declaration_type_definitio
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeSpec.value'));
 		case 'channel':
@@ -22174,6 +22244,7 @@ const declaration_type_definition_private$166_name = (value: declaration_type_de
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.definition.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeSpec.name'));
 		default:
@@ -22272,6 +22343,7 @@ const declaration_type_definition_private$166_value = (value: declaration_type_d
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeSpec.value'));
 		case 'channel':
@@ -22327,6 +22399,7 @@ const declaration_type_definition_public$166_name = (value: declaration_type_def
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.definition.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeSpec.name'));
 		default:
@@ -22425,6 +22498,7 @@ const declaration_type_definition_public$166_value = (value: declaration_type_de
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeSpec.value'));
 		case 'channel':
@@ -22528,6 +22602,7 @@ const declaration_type_interface$166_extends = (value: declaration_type_interfac
 		case 'identifier.qualified':
 			return b.typeElem(identifier_qualified$238(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.typeElem(identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeElem.content')));
 		case 'channel':
@@ -22619,6 +22694,7 @@ const declaration_type_interface$166_name = (value: declaration_type_interface$1
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.interface.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeSpec.name'));
 		default:
@@ -22713,6 +22789,7 @@ const declaration_type_interface_private$166_extends = (value: declaration_type_
 		case 'identifier.qualified':
 			return b.typeElem(identifier_qualified$238(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.typeElem(identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeElem.content')));
 		case 'channel':
@@ -22804,6 +22881,7 @@ const declaration_type_interface_private$166_name = (value: declaration_type_int
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.interface.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeSpec.name'));
 		default:
@@ -22902,6 +22980,7 @@ const declaration_type_interface_public$166_extends = (value: declaration_type_i
 		case 'identifier.qualified':
 			return b.typeElem(identifier_qualified$238(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.typeElem(identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeElem.content')));
 		case 'channel':
@@ -22993,6 +23072,7 @@ const declaration_type_interface_public$166_name = (value: declaration_type_inte
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.interface.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeSpec.name'));
 		default:
@@ -23196,6 +23276,7 @@ const declaration_type_parameter$160_bounds = (value: declaration_type_parameter
 		case 'identifier.qualified':
 			return b.typeConstraint(identifier_qualified$238(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.typeConstraint(identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeConstraint.content')));
 		case 'channel':
@@ -23268,6 +23349,7 @@ const declaration_type_parameter$160_names = (value: declaration_type_parameter$
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type_parameter.names', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeParameterDeclaration.names'));
 		default:
@@ -23351,6 +23433,7 @@ const declaration_type_struct$166_name = (value: declaration_type_struct$166_nam
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeSpec.name'));
 		default:
@@ -23456,6 +23539,7 @@ const declaration_type_struct_private$166_name = (value: declaration_type_struct
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeSpec.name'));
 		default:
@@ -23567,6 +23651,7 @@ const declaration_type_struct_public$166_name = (value: declaration_type_struct_
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeSpec.name'));
 		default:
@@ -23617,6 +23702,7 @@ const declaration_type_type_alias$164_name = (value: declaration_type_type_alias
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeAlias.name'));
 		default:
@@ -23711,6 +23797,7 @@ const declaration_type_type_alias$164_value = (value: declaration_type_type_alia
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeAlias.value'));
 		case 'channel':
@@ -23772,6 +23859,7 @@ const declaration_type_type_alias_private$164_name = (value: declaration_type_ty
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeAlias.name'));
 		default:
@@ -23870,6 +23958,7 @@ const declaration_type_type_alias_private$164_value = (value: declaration_type_t
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeAlias.value'));
 		case 'channel':
@@ -23931,6 +24020,7 @@ const declaration_type_type_alias_public$164_name = (value: declaration_type_typ
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeAlias.name'));
 		default:
@@ -24029,6 +24119,7 @@ const declaration_type_type_alias_public$164_value = (value: declaration_type_ty
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeAlias.value'));
 		case 'channel':
@@ -24294,6 +24385,7 @@ const declaration_variable$197_names = (value: declaration_variable$197_names$It
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.names', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'IdentifierList.identifiers'));
 		default:
@@ -24523,6 +24615,7 @@ const declaration_variable$197_values$item = (value: declaration_variable$154_19
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionList.expressions'));
@@ -24635,6 +24728,7 @@ const declaration_variable$293_names = (value: declaration_variable$293_names$It
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.names', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'VarSpecTyped.names'));
 		default:
@@ -24705,6 +24799,7 @@ const declaration_variable$293_type = (value: declaration_variable$294_293$Slots
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'VarSpecTyped.type'));
 		case 'channel':
@@ -24973,6 +25068,7 @@ const declaration_variable$293_values = (value: declaration_variable$294_293$Slo
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionList.expressions'));
@@ -25085,6 +25181,7 @@ const declaration_variable$294_names = (value: declaration_variable$294_names$It
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.names', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'VarSpecInferred.names'));
 		default:
@@ -25314,6 +25411,7 @@ const declaration_variable$294_values = (value: declaration_variable$294_293$Slo
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionList.expressions'));
@@ -25426,6 +25524,7 @@ const declaration_variable$300$193_names = (value: declaration_variable$300$193_
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.names', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'IdentifierList.identifiers'));
 		default:
@@ -25655,6 +25754,7 @@ const declaration_variable$300$193_values = (value: declaration_variable$300$193
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ReceiveStatementDefine.values'));
@@ -25775,6 +25875,7 @@ const declaration_variable_private$293_names = (value: declaration_variable_priv
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.private.names', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'VarSpecTyped.names'));
 		default:
@@ -25845,6 +25946,7 @@ const declaration_variable_private$293_type = (value: declaration_variable_priva
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'VarSpecTyped.type'));
 		case 'channel':
@@ -26113,6 +26215,7 @@ const declaration_variable_private$293_values = (value: declaration_variable_pri
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionList.expressions'));
@@ -26225,6 +26328,7 @@ const declaration_variable_private$294_names = (value: declaration_variable_priv
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.private.names', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'VarSpecInferred.names'));
 		default:
@@ -26454,6 +26558,7 @@ const declaration_variable_private$294_values = (value: declaration_variable_pri
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionList.expressions'));
@@ -26566,6 +26671,7 @@ const declaration_variable_public$293_names = (value: declaration_variable_publi
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.public.names', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'VarSpecTyped.names'));
 		default:
@@ -26636,6 +26742,7 @@ const declaration_variable_public$293_type = (value: declaration_variable_public
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'VarSpecTyped.type'));
 		case 'channel':
@@ -26904,6 +27011,7 @@ const declaration_variable_public$293_values = (value: declaration_variable_publ
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionList.expressions'));
@@ -27016,6 +27124,7 @@ const declaration_variable_public$294_names = (value: declaration_variable_publi
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.public.names', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'VarSpecInferred.names'));
 		default:
@@ -27245,6 +27354,7 @@ const declaration_variable_public$294_values = (value: declaration_variable_publ
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionList.expressions'));
@@ -27569,6 +27679,7 @@ const element_pair$234_key = (value: element_pair$Slots['key']) => {
 		case 'expression.unary.receive':
 			return b.literalElement(expression_unary_receive$236(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.literalElement(identifier_simple$249(value));
 			return b.literalElement(identifier_simple$1(admittedStructure(value, refusedWords0, 'LiteralElement.content')));
@@ -27895,6 +28006,7 @@ const element_pair$234_value = (value: element_pair$Slots['value']) => {
 		case 'expression.unary.receive':
 			return b.literalElement(expression_unary_receive$236(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.literalElement(identifier_simple$249(value));
 			return b.literalElement(identifier_simple$1(admittedStructure(value, refusedWords0, 'LiteralElement.content')));
@@ -28216,6 +28328,7 @@ const element_spread$222_expression = (value: element_spread$Slots['expression']
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'VariadicArgument.expression'));
@@ -28535,6 +28648,7 @@ const expression_assignment$270_targets$item = (value: expression_assignment$Slo
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionList.expressions'));
@@ -28854,6 +28968,7 @@ const expression_assignment$270_values$item = (value: expression_assignment$Slot
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionList.expressions'));
@@ -29173,6 +29288,7 @@ const expression_assignment$299$193_targets$item = (value: expression_assignment
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionList.expressions'));
@@ -29492,6 +29608,7 @@ const expression_assignment$299$193_values = (value: expression_assignment$299$1
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ReceiveStatementAssign.values'));
@@ -29822,6 +29939,7 @@ const expression_assignment_compound_add$271_left = (value: expression_assignmen
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssignmentStatementCompound.left'));
@@ -30141,6 +30259,7 @@ const expression_assignment_compound_add$271_right = (value: expression_assignme
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssignmentStatementCompound.right'));
@@ -30463,6 +30582,7 @@ const expression_assignment_compound_bitwise_and$271_left = (
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssignmentStatementCompound.left'));
@@ -30785,6 +30905,7 @@ const expression_assignment_compound_bitwise_and$271_right = (
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssignmentStatementCompound.right'));
@@ -31107,6 +31228,7 @@ const expression_assignment_compound_bitwise_and_not$271_left = (
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssignmentStatementCompound.left'));
@@ -31429,6 +31551,7 @@ const expression_assignment_compound_bitwise_and_not$271_right = (
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssignmentStatementCompound.right'));
@@ -31751,6 +31874,7 @@ const expression_assignment_compound_bitwise_or$271_left = (
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssignmentStatementCompound.left'));
@@ -32073,6 +32197,7 @@ const expression_assignment_compound_bitwise_or$271_right = (
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssignmentStatementCompound.right'));
@@ -32395,6 +32520,7 @@ const expression_assignment_compound_bitwise_xor$271_left = (
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssignmentStatementCompound.left'));
@@ -32717,6 +32843,7 @@ const expression_assignment_compound_bitwise_xor$271_right = (
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssignmentStatementCompound.right'));
@@ -33036,6 +33163,7 @@ const expression_assignment_compound_divide$271_left = (value: expression_assign
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssignmentStatementCompound.left'));
@@ -33357,6 +33485,7 @@ const expression_assignment_compound_divide$271_right = (
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssignmentStatementCompound.right'));
@@ -33676,6 +33805,7 @@ const expression_assignment_compound_modulo$271_left = (value: expression_assign
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssignmentStatementCompound.left'));
@@ -33997,6 +34127,7 @@ const expression_assignment_compound_modulo$271_right = (
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssignmentStatementCompound.right'));
@@ -34319,6 +34450,7 @@ const expression_assignment_compound_multiply$271_left = (
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssignmentStatementCompound.left'));
@@ -34641,6 +34773,7 @@ const expression_assignment_compound_multiply$271_right = (
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssignmentStatementCompound.right'));
@@ -34963,6 +35096,7 @@ const expression_assignment_compound_shift_left$271_left = (
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssignmentStatementCompound.left'));
@@ -35285,6 +35419,7 @@ const expression_assignment_compound_shift_left$271_right = (
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssignmentStatementCompound.right'));
@@ -35607,6 +35742,7 @@ const expression_assignment_compound_shift_right$271_left = (
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssignmentStatementCompound.left'));
@@ -35929,6 +36065,7 @@ const expression_assignment_compound_shift_right$271_right = (
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssignmentStatementCompound.right'));
@@ -36251,6 +36388,7 @@ const expression_assignment_compound_subtract$271_left = (
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssignmentStatementCompound.left'));
@@ -36573,6 +36711,7 @@ const expression_assignment_compound_subtract$271_right = (
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssignmentStatementCompound.right'));
@@ -36892,6 +37031,7 @@ const expression_binary_arithmetic_add$237_left = (value: expression_binary_arit
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
@@ -37211,6 +37351,7 @@ const expression_binary_arithmetic_add$237_right = (value: expression_binary_ari
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
@@ -37530,6 +37671,7 @@ const expression_binary_arithmetic_divide$237_left = (value: expression_binary_a
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
@@ -37849,6 +37991,7 @@ const expression_binary_arithmetic_divide$237_right = (value: expression_binary_
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
@@ -38168,6 +38311,7 @@ const expression_binary_arithmetic_modulo$237_left = (value: expression_binary_a
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
@@ -38487,6 +38631,7 @@ const expression_binary_arithmetic_modulo$237_right = (value: expression_binary_
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
@@ -38806,6 +38951,7 @@ const expression_binary_arithmetic_multiply$237_left = (value: expression_binary
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
@@ -39127,6 +39273,7 @@ const expression_binary_arithmetic_multiply$237_right = (
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
@@ -39446,6 +39593,7 @@ const expression_binary_arithmetic_subtract$237_left = (value: expression_binary
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
@@ -39767,6 +39915,7 @@ const expression_binary_arithmetic_subtract$237_right = (
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
@@ -40086,6 +40235,7 @@ const expression_binary_bitwise_and$237_left = (value: expression_binary_bitwise
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
@@ -40405,6 +40555,7 @@ const expression_binary_bitwise_and$237_right = (value: expression_binary_bitwis
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
@@ -40724,6 +40875,7 @@ const expression_binary_bitwise_and_not$237_left = (value: expression_binary_bit
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
@@ -41043,6 +41195,7 @@ const expression_binary_bitwise_and_not$237_right = (value: expression_binary_bi
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
@@ -41362,6 +41515,7 @@ const expression_binary_bitwise_or$237_left = (value: expression_binary_bitwise_
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
@@ -41681,6 +41835,7 @@ const expression_binary_bitwise_or$237_right = (value: expression_binary_bitwise
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
@@ -42000,6 +42155,7 @@ const expression_binary_bitwise_xor$237_left = (value: expression_binary_bitwise
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
@@ -42319,6 +42475,7 @@ const expression_binary_bitwise_xor$237_right = (value: expression_binary_bitwis
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
@@ -42638,6 +42795,7 @@ const expression_binary_comparison_equal$237_left = (value: expression_binary_co
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
@@ -42957,6 +43115,7 @@ const expression_binary_comparison_equal$237_right = (value: expression_binary_c
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
@@ -43276,6 +43435,7 @@ const expression_binary_comparison_greater$237_left = (value: expression_binary_
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
@@ -43595,6 +43755,7 @@ const expression_binary_comparison_greater$237_right = (value: expression_binary
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
@@ -43917,6 +44078,7 @@ const expression_binary_comparison_greater_equal$237_left = (
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
@@ -44239,6 +44401,7 @@ const expression_binary_comparison_greater_equal$237_right = (
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
@@ -44558,6 +44721,7 @@ const expression_binary_comparison_less$237_left = (value: expression_binary_com
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
@@ -44877,6 +45041,7 @@ const expression_binary_comparison_less$237_right = (value: expression_binary_co
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
@@ -45199,6 +45364,7 @@ const expression_binary_comparison_less_equal$237_left = (
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
@@ -45521,6 +45687,7 @@ const expression_binary_comparison_less_equal$237_right = (
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
@@ -45842,6 +46009,7 @@ const expression_binary_comparison_not_equal$237_left = (
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
@@ -46164,6 +46332,7 @@ const expression_binary_comparison_not_equal$237_right = (
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
@@ -46483,6 +46652,7 @@ const expression_binary_logical_and$237_left = (value: expression_binary_logical
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
@@ -46802,6 +46972,7 @@ const expression_binary_logical_and$237_right = (value: expression_binary_logica
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
@@ -47121,6 +47292,7 @@ const expression_binary_logical_or$237_left = (value: expression_binary_logical_
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
@@ -47440,6 +47612,7 @@ const expression_binary_logical_or$237_right = (value: expression_binary_logical
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
@@ -47759,6 +47932,7 @@ const expression_binary_shift_left$237_count = (value: expression_binary_shift_l
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
@@ -48078,6 +48252,7 @@ const expression_binary_shift_left$237_operand = (value: expression_binary_shift
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
@@ -48397,6 +48572,7 @@ const expression_binary_shift_right$237_count = (value: expression_binary_shift_
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
@@ -48716,6 +48892,7 @@ const expression_binary_shift_right$237_operand = (value: expression_binary_shif
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
@@ -48989,6 +49166,7 @@ const expression_call$272_arguments = (value: expression_call$Slots['arguments']
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SpecialArgumentListGroup.type'));
 		case 'false':
@@ -49302,6 +49480,7 @@ const expression_call$272_arguments$1 = (value: expression_call$Slots['arguments
 		case 'identifier.qualified':
 			return unbuilt('expression.call.arguments', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SpecialArgumentListGroup.sizes'));
@@ -49451,6 +49630,7 @@ const expression_call$272_callee = (value: expression_call$Slots['callee']) => {
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.callee', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'CallExpressionAllocation.callee'));
 		default:
@@ -49663,6 +49843,7 @@ const expression_call$273_arguments$kind = (value: expression_call$Slots['argume
 		case 'expression.unary.receive':
 			return 236;
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return 249;
 			return 1;
@@ -49979,6 +50160,7 @@ const expression_call$273_arguments$list = (value: expression_call$Slots['argume
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ArgumentListElements.items'));
@@ -50296,6 +50478,7 @@ const expression_call$273_callee = (value: expression_call$Slots['callee']) => {
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'CallExpressionCall.callee'));
@@ -50456,6 +50639,7 @@ const expression_call$273_typeArguments$item = (value: expression_call$Slots['ty
 		case 'identifier.qualified':
 			return b.typeElem(identifier_qualified$238(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.typeElem(identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeElem.content')));
 		case 'channel':
@@ -50730,6 +50914,7 @@ const expression_call_member$273_arguments$list = (value: expression_call_member
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ArgumentListElements.items'));
@@ -50912,6 +51097,7 @@ const expression_call_member$273_typeArguments$item = (value: expression_call_me
 		case 'identifier.qualified':
 			return b.typeElem(identifier_qualified$238(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.typeElem(identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeElem.content')));
 		case 'channel':
@@ -51183,6 +51369,7 @@ const expression_cast_assertion$228_expression = (value: expression_cast_asserti
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeAssertionExpression.expression'));
@@ -51343,6 +51530,7 @@ const expression_cast_assertion$228_type = (value: expression_cast_assertion$Slo
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeAssertionExpression.type'));
 		case 'channel':
@@ -51611,6 +51799,7 @@ const expression_cast_conversion$229_expression = (value: expression_cast_conver
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeConversionExpression.expression'));
@@ -51727,6 +51916,7 @@ const expression_cast_conversion$229_type = (value: expression_cast_conversion$S
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeConversionExpression.type'));
 		case 'channel':
@@ -51998,6 +52188,7 @@ const expression_collection_elided$298_elements = (value: expression_collection_
 		case 'expression.unary.receive':
 			return b.literalElement(expression_unary_receive$236(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.literalElement(identifier_simple$249(value));
 			return b.literalElement(identifier_simple$1(admittedStructure(value, refusedWords0, 'LiteralElement.content')));
@@ -52328,6 +52519,7 @@ const expression_collection_list$231_elements = (value: expression_collection_li
 		case 'expression.unary.receive':
 			return b.literalElement(expression_unary_receive$236(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.literalElement(identifier_simple$249(value));
 			return b.literalElement(identifier_simple$1(admittedStructure(value, refusedWords0, 'LiteralElement.content')));
@@ -52684,6 +52876,7 @@ const expression_collection_map$231_elements = (value: expression_collection_map
 		case 'expression.unary.receive':
 			return b.literalElement(expression_unary_receive$236(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.literalElement(identifier_simple$249(value));
 			return b.literalElement(identifier_simple$1(admittedStructure(value, refusedWords0, 'LiteralElement.content')));
@@ -53036,6 +53229,7 @@ const expression_collection_struct$231_fields = (value: expression_collection_st
 		case 'expression.unary.receive':
 			return b.literalElement(expression_unary_receive$236(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.literalElement(identifier_simple$249(value));
 			return b.literalElement(identifier_simple$1(admittedStructure(value, refusedWords0, 'LiteralElement.content')));
@@ -53154,6 +53348,7 @@ const expression_collection_struct$231_type = (value: expression_collection_stru
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'CompositeLiteral.type'));
 		case 'object':
@@ -53589,6 +53784,7 @@ const expression_function$235_statements = (value: expression_function$Slots['st
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -54056,6 +54252,7 @@ const expression_function$235_statements$last = (value: expression_function$Slot
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -54273,6 +54470,7 @@ const expression_instantiation$230_function = (value: expression_instantiation$S
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeInstantiationExpression.function'));
 		case 'channel':
@@ -54382,6 +54580,7 @@ const expression_instantiation$230_typeArguments$item = (value: expression_insta
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Types.items'));
 		case 'channel':
@@ -54650,6 +54849,7 @@ const expression_member$225_object = (value: expression_member$Slots['object']) 
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SelectorExpression.object'));
@@ -54762,6 +54962,7 @@ const expression_member$225_property = (value: expression_member$225_property$It
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.member.property', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SelectorExpression.property'));
 		default:
@@ -54991,6 +55192,7 @@ const expression_parenthesized$220_expression = (value: expression_parenthesized
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ParenthesizedExpression.expression'));
@@ -55310,6 +55512,7 @@ const expression_reference$236_argument = (value: expression_reference$Slots['ar
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'UnaryExpression.argument'));
@@ -55629,6 +55832,7 @@ const expression_slice$291_object = (value: expression_slice$Slots['object']) =>
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SliceExpressionSimple.object'));
@@ -55948,6 +56152,7 @@ const expression_slice$291_start = (value: expression_slice$Slots['start']) => {
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SliceExpressionSimple.start'));
@@ -56267,6 +56472,7 @@ const expression_slice$291_stop = (value: expression_slice$Slots['stop']) => {
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SliceExpressionSimple.stop'));
@@ -56586,6 +56792,7 @@ const expression_slice$292_capacity = (value: expression_slice$Slots['capacity']
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SliceExpressionFull.capacity'));
@@ -56905,6 +57112,7 @@ const expression_slice$292_object = (value: expression_slice$Slots['object']) =>
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SliceExpressionFull.object'));
@@ -57224,6 +57432,7 @@ const expression_slice$292_start = (value: expression_slice$Slots['start']) => {
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SliceExpressionFull.start'));
@@ -57543,6 +57752,7 @@ const expression_slice$292_stop = (value: expression_slice$Slots['stop']) => {
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SliceExpressionFull.stop'));
@@ -57862,6 +58072,7 @@ const expression_subscript$226_index = (value: expression_subscript$Slots['index
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'IndexExpression.index'));
@@ -58181,6 +58392,7 @@ const expression_subscript$226_object = (value: expression_subscript$Slots['obje
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'IndexExpression.object'));
@@ -58500,6 +58712,7 @@ const expression_unary_bitwise_not$236_argument = (value: expression_unary_bitwi
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'UnaryExpression.argument'));
@@ -58819,6 +59032,7 @@ const expression_unary_deref$236_argument = (value: expression_unary_deref$Slots
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'UnaryExpression.argument'));
@@ -59138,6 +59352,7 @@ const expression_unary_negation$236_argument = (value: expression_unary_negation
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'UnaryExpression.argument'));
@@ -59457,6 +59672,7 @@ const expression_unary_not$236_argument = (value: expression_unary_not$Slots['ar
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'UnaryExpression.argument'));
@@ -59776,6 +59992,7 @@ const expression_unary_plus$236_argument = (value: expression_unary_plus$Slots['
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'UnaryExpression.argument'));
@@ -60095,6 +60312,7 @@ const expression_unary_receive$236_argument = (value: expression_unary_receive$S
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'UnaryExpression.argument'));
@@ -60414,6 +60632,7 @@ const expression_update_decrement$195_argument = (value: expression_update_decre
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'DecStatement.argument'));
@@ -60733,6 +60952,7 @@ const expression_update_increment$194_argument = (value: expression_update_incre
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'IncStatement.argument'));
@@ -60845,6 +61065,7 @@ const file$145_package = (value: file$145_package$Item) => {
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('file.package', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'PackageClause.name'));
 		default:
@@ -61200,6 +61421,7 @@ const file$145_statements$item = (value: file$Slots['statements']) => {
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -61371,6 +61593,7 @@ const identifier_qualified$238_name = (value: identifier_qualified$238_name$Item
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'QualifiedType.name'));
 		default:
@@ -61393,6 +61616,7 @@ const identifier_qualified$238_qualifier = (value: identifier_qualified$238_qual
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.qualifier', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'QualifiedType.qualifier'));
 		default:
@@ -61859,6 +62083,7 @@ const statement_block$186_statements$item = (value: statement_block$Slots['state
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -62326,6 +62551,7 @@ const statement_block$186_statements$last = (value: statement_block$Slots['state
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -62495,6 +62721,7 @@ const statement_break$201_label = (value: statement_break$201_label$Item) => {
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.break.label', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BreakStatement.label'));
 		default:
@@ -62517,6 +62744,7 @@ const statement_continue$202_label = (value: statement_continue$202_label$Item) 
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.continue.label', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ContinueStatement.label'));
 		default:
@@ -62746,6 +62974,7 @@ const statement_defer$206_call = (value: statement_defer$Slots['call']) => {
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'DeferStatement.call'));
@@ -63065,6 +63294,7 @@ const statement_go$205_call = (value: statement_go$Slots['call']) => {
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'GoStatement.call'));
@@ -63177,6 +63407,7 @@ const statement_goto$203_label = (value: statement_goto$203_label$Item) => {
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.goto.label', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'GotoStatement.label'));
 		default:
@@ -63498,6 +63729,7 @@ const statement_if$207_alternative$1 = (value: statement_if$Slots['alternative']
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -63965,6 +64197,7 @@ const statement_if$207_alternative$1$last = (value: statement_if$Slots['alternat
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -64359,6 +64592,7 @@ const statement_if$207_condition = (value: statement_if$Slots['condition']) => {
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'IfStatement.condition'));
@@ -64737,6 +64971,7 @@ const statement_if$207_initializer = (value: statement_if$Slots['initializer']) 
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -65156,6 +65391,7 @@ const statement_if$207_statements = (value: statement_if$Slots['statements']) =>
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -65623,6 +65859,7 @@ const statement_if$207_statements$last = (value: statement_if$Slots['statements'
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -66134,6 +66371,7 @@ const statement_labeled$198_body = (value: statement_labeled$Slots['body']) => {
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -66302,6 +66540,7 @@ const statement_labeled$198_label = (value: statement_labeled$198_label$Item) =>
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.labeled.label', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'LabeledStatement.label'));
 		default:
@@ -66324,6 +66563,7 @@ const statement_labeled$199_label = (value: statement_labeled$199_label$Item) =>
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.labeled.label', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EmptyLabeledStatement.label'));
 		default:
@@ -66645,6 +66885,7 @@ const statement_loop$282_statements = (value: statement_loop$Slots['statements']
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -67112,6 +67353,7 @@ const statement_loop$282_statements$last = (value: statement_loop$Slots['stateme
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -67488,6 +67730,7 @@ const statement_loop_counted$284_condition = (value: statement_loop_counted$Slot
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ForClause.condition'));
@@ -67866,6 +68109,7 @@ const statement_loop_counted$284_increment = (value: statement_loop_counted$Slot
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -68252,6 +68496,7 @@ const statement_loop_counted$284_initializer = (value: statement_loop_counted$Sl
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -68671,6 +68916,7 @@ const statement_loop_counted$284_statements = (value: statement_loop_counted$Slo
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -69138,6 +69384,7 @@ const statement_loop_counted$284_statements$last = (value: statement_loop_counte
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -69514,6 +69761,7 @@ const statement_loop_for_each$285_iterable = (value: statement_loop_for_each$Slo
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'RangeClauseBare.iterable'));
@@ -69833,6 +70081,7 @@ const statement_loop_for_each$285_iterable$1 = (value: statement_loop_for_each$S
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'RangeClauseAssign.iterable'));
@@ -70152,6 +70401,7 @@ const statement_loop_for_each$285_iterable$2 = (value: statement_loop_for_each$S
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'RangeClauseDefine.iterable'));
@@ -70471,6 +70721,7 @@ const statement_loop_for_each$285_key = (value: statement_loop_for_each$Slots['k
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'RangeClauseAssign.key'));
@@ -70703,6 +70954,7 @@ const statement_loop_for_each$285_key$1 = (value: statement_loop_for_each$Slots[
 		case 'expression.unary.receive':
 			return unbuilt('statement.loop.for_each.key', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'RangeClauseDefine.key'));
 		case 'false':
@@ -71078,6 +71330,7 @@ const statement_loop_for_each$285_statements = (value: statement_loop_for_each$S
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -71545,6 +71798,7 @@ const statement_loop_for_each$285_statements$last = (value: statement_loop_for_e
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -71921,6 +72175,7 @@ const statement_loop_for_each$285_value = (value: statement_loop_for_each$Slots[
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'RangeClauseAssign.value'));
@@ -72153,6 +72408,7 @@ const statement_loop_for_each$285_value$1 = (value: statement_loop_for_each$Slot
 		case 'expression.unary.receive':
 			return unbuilt('statement.loop.for_each.value', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'RangeClauseDefine.value'));
 		case 'false':
@@ -72436,6 +72692,7 @@ const statement_loop_while$283_condition = (value: statement_loop_while$Slots['c
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ForStatementCondition.condition'));
@@ -72847,6 +73104,7 @@ const statement_loop_while$283_statements = (value: statement_loop_while$Slots['
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -73314,6 +73572,7 @@ const statement_loop_while$283_statements$last = (value: statement_loop_while$Sl
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -73690,6 +73949,7 @@ const statement_return$204_values$item = (value: statement_return$Slots['values'
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionList.expressions'));
@@ -74032,6 +74292,7 @@ const statement_send$192_channel = (value: statement_send$Slots['channel']) => {
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SendStatement.channel'));
@@ -74351,6 +74612,7 @@ const statement_send$192_value = (value: statement_send$Slots['value']) => {
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SendStatement.value'));
@@ -74752,6 +75014,7 @@ const statement_switch$211_initializer = (value: statement_switch$Slots['initial
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -75079,6 +75342,7 @@ const statement_switch$211_value = (value: statement_switch$Slots['value']) => {
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionSwitchStatement.value'));
@@ -75480,6 +75744,7 @@ const statement_switch_type$214_initializer = (value: statement_switch_type$Slot
 		case 'expression.update.increment':
 			return expression_update_increment$194(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return b.expressionStatement(identifier_simple$249(value));
 			return b.expressionStatement(
@@ -75600,6 +75865,7 @@ const statement_switch_type$214_name = (value: statement_switch_type$214_name$It
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.switch.type.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeSwitchStatement.name'));
 		default:
@@ -75829,6 +76095,7 @@ const statement_switch_type$214_value = (value: statement_switch_type$Slots['val
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeSwitchStatement.value'));
@@ -75989,6 +76256,7 @@ const type_channel$274_element = (value: type_channel$Slots['element']) => {
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ChannelTypeBidirectional.element'));
 		case 'channel':
@@ -76098,6 +76366,7 @@ const type_channel_receive_only$276_element = (value: type_channel_receive_only$
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ChannelTypeReceiveOnly.element'));
 		case 'channel':
@@ -76207,6 +76476,7 @@ const type_channel_send_only$275_element = (value: type_channel_send_only$Slots[
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ChannelTypeSendOnly.element'));
 		case 'channel':
@@ -76316,6 +76586,7 @@ const type_declaration_interface$180_extends = (value: type_declaration_interfac
 		case 'identifier.qualified':
 			return b.typeElem(identifier_qualified$238(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.typeElem(identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeElem.content')));
 		case 'channel':
@@ -76457,6 +76728,7 @@ const type_expression_binary_logical_or$302$182_types = (
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeElemUnion.types'));
 		case 'channel':
@@ -76568,6 +76840,7 @@ const type_expression_binary_logical_or$302$331_types = (
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeElemUnion.types'));
 		case 'channel':
@@ -76677,6 +76950,7 @@ const type_expression_collection_list$175_element = (value: type_expression_coll
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SliceType.element'));
 		case 'channel':
@@ -76792,6 +77066,7 @@ const type_expression_collection_list_sized$173_element = (
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ArrayType.element'));
 		case 'channel':
@@ -77063,6 +77338,7 @@ const type_expression_collection_list_sized$173_length = (
 		case 'expression.unary.receive':
 			return expression_unary_receive$236(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'iota') return identifier_simple$249(value);
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ArrayType.length'));
@@ -77229,6 +77505,7 @@ const type_expression_collection_list_sized$174_element = (
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ImplicitLengthArrayType.element'));
 		case 'channel':
@@ -77338,6 +77615,7 @@ const type_expression_collection_map$183_key = (value: type_expression_collectio
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MapType.key'));
 		case 'channel':
@@ -77447,6 +77725,7 @@ const type_expression_collection_map$183_value = (value: type_expression_collect
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MapType.value'));
 		case 'channel':
@@ -77683,6 +77962,7 @@ const type_expression_instantiation$170_type = (value: type_expression_instantia
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'GenericType.type'));
 		default:
@@ -77755,6 +78035,7 @@ const type_expression_instantiation$170_typeArguments$item = (
 		case 'identifier.qualified':
 			return b.typeElem(identifier_qualified$238(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.typeElem(identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeElem.content')));
 		case 'channel':
@@ -77867,6 +78148,7 @@ const type_expression_parenthesized$168_type = (value: type_expression_parenthes
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ParenthesizedType.type'));
 		case 'channel':
@@ -77976,6 +78258,7 @@ const type_expression_reference$172_type = (value: type_expression_reference$303
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'PointerType.type'));
 		case 'channel':
@@ -78074,6 +78357,7 @@ const type_expression_reference$172_type$kind = (
 		case 'identifier.qualified':
 			return 238;
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return 1;
 		case 'channel':
@@ -78216,6 +78500,7 @@ const type_expression_reference$303_type = (value: type_expression_reference$303
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, 'bool')
 				? 15
@@ -78323,6 +78608,7 @@ const type_expression_unary_underlying$177_type = (value: type_expression_unary_
 		case 'identifier.qualified':
 			return identifier_qualified$238(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'NegatedType.type'));
 		case 'channel':
@@ -82537,12 +82823,12 @@ const identifier_qualified$238 = (
 	});
 };
 const identifier_simple$1 = (
-	input: PathInput<GoMap, 'identifier.simple', 'simple'>
+	input: PathInput<GoMap, 'identifier.simple', 'identifier' | 'simple'>
 ): ReturnType<typeof b.identifier> => {
 	refuseUnheld('identifier.simple', input, ['$value']);
 	return b.identifier(typeof input === 'string' ? input : input.$value);
 };
-const identifier_simple$249 = (input: PathInput<GoMap, 'identifier.simple', 'simple'>) => {
+const identifier_simple$249 = (input: PathInput<GoMap, 'identifier.simple', 'identifier' | 'simple'>) => {
 	refuseUnheld('identifier.simple', input, ['$value']);
 	return 249;
 };

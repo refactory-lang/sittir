@@ -44706,6 +44706,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly typeParameters: 'declaration.type_parameter';
 		};
 		readonly 'expression.lambda': { readonly typeParameters: 'declaration.type_parameter' };
+		readonly 'identifier.qualified': { readonly qualifier: 'identifier.qualified' };
 		readonly 'literal.string.interpolated': { readonly elements: 'expression.interpolation' };
 		readonly 'statement.export': { readonly attributes: 'attribute'; readonly module: 'literal.string' };
 		readonly 'statement.export.assignment': { readonly attributes: 'attribute' };
@@ -45073,7 +45074,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -45166,7 +45167,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -45186,10 +45187,13 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.interpolated': 'interpolated';
 			};
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -45309,7 +45313,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -45412,7 +45416,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -45451,7 +45455,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'clause.catch': {
 			readonly name: {
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'pattern.expression.collection.list': 'list';
 				readonly 'pattern.expression.collection.object': 'object';
 			};
@@ -45538,7 +45542,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -45580,7 +45584,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -45629,14 +45633,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'clause.extends.type': {
 			readonly types: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'clause.implements': {
 			readonly types: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -45683,14 +45687,15 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.export.namespace': {
-			readonly name: { readonly 'identifier.simple': 'simple'; readonly 'literal.string': 'string' };
+			readonly name: { readonly 'identifier.simple': 'simple' | 'identifier'; readonly 'literal.string': 'string' };
 		};
 		readonly 'declaration.export.specifier': {
-			readonly export: { readonly 'identifier.simple': 'simple'; readonly 'literal.string': 'string' };
-			readonly local: { readonly 'identifier.simple': 'simple'; readonly 'literal.string': 'string' };
-			readonly name: { readonly 'identifier.simple': 'simple'; readonly 'literal.string': 'string' };
+			readonly export: { readonly 'identifier.simple': 'simple' | 'identifier'; readonly 'literal.string': 'string' };
+			readonly local: { readonly 'identifier.simple': 'simple' | 'identifier'; readonly 'literal.string': 'string' };
+			readonly name: { readonly 'identifier.simple': 'simple' | 'identifier'; readonly 'literal.string': 'string' };
 		};
 		readonly 'declaration.function': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.private': 'private';
@@ -45699,7 +45704,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -45828,7 +45833,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -45870,6 +45875,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.function.signature': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.private': 'private';
@@ -45878,7 +45884,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -45926,16 +45932,23 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.import.alias': {
-			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 		};
 		readonly 'declaration.import.clause': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly specifiers: {
 				readonly 'declaration.import.namespace': 'namespace';
 				readonly 'declaration.import.specifier': 'specifier';
 			};
 		};
+		readonly 'declaration.import.namespace': { readonly name: { readonly 'identifier.simple': 'identifier' } };
 		readonly 'declaration.import.specifier': {
-			readonly export: { readonly 'identifier.simple': 'simple'; readonly 'literal.string': 'string' };
+			readonly export: { readonly 'identifier.simple': 'simple' | 'identifier'; readonly 'literal.string': 'string' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'declaration.member.accessor.getter': {
 			readonly name: {
@@ -46010,7 +46023,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -46113,7 +46126,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -46155,7 +46168,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -46275,7 +46288,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -46378,7 +46391,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -46420,7 +46433,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -46551,7 +46564,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -46593,7 +46606,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -46713,7 +46726,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -46816,7 +46829,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -46858,7 +46871,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -46978,7 +46991,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -47081,7 +47094,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -47123,7 +47136,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -47243,7 +47256,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -47265,7 +47278,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -47385,7 +47398,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -47407,7 +47420,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -47527,7 +47540,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -47549,7 +47562,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -47669,7 +47682,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -47691,7 +47704,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -47811,7 +47824,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -47833,7 +47846,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -47953,7 +47966,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -47975,7 +47988,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -48025,7 +48038,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.member.accessor.getter.signature.private_name': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -48145,7 +48158,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -48167,7 +48180,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -48287,7 +48300,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -48309,7 +48322,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -48429,7 +48442,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -48538,7 +48551,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -48652,7 +48665,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -48761,7 +48774,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -48892,7 +48905,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -49006,7 +49019,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -49115,7 +49128,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -49229,7 +49242,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -49338,7 +49351,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -49452,7 +49465,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -49552,7 +49565,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -49652,7 +49665,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -49752,7 +49765,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -49852,7 +49865,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -49952,7 +49965,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -50060,7 +50073,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -50160,7 +50173,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -50277,7 +50290,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -50408,7 +50421,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -50539,7 +50552,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -50670,7 +50683,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -50816,7 +50829,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -50908,7 +50921,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -51002,7 +51015,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -51024,7 +51037,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -51141,7 +51154,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -51235,7 +51248,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -51257,7 +51270,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -51374,7 +51387,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -51468,7 +51481,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -51490,7 +51503,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -51607,7 +51620,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -51631,7 +51644,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.member.field.definite.private_name': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -51748,7 +51761,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -51842,7 +51855,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -51864,7 +51877,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -51981,7 +51994,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -52075,7 +52088,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -52097,7 +52110,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -52214,7 +52227,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -52308,7 +52321,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -52330,7 +52343,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -52447,7 +52460,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -52541,7 +52554,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -52563,7 +52576,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -52680,7 +52693,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -52704,7 +52717,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.member.field.optional.private_name': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -52821,7 +52834,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -52915,7 +52928,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -52937,7 +52950,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -53054,7 +53067,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -53148,7 +53161,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -53170,7 +53183,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -53287,7 +53300,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -53381,7 +53394,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -53403,7 +53416,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -53520,7 +53533,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -53544,7 +53557,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.member.field.private_name': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -53661,7 +53674,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -53755,7 +53768,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -53777,7 +53790,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -53894,7 +53907,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -53988,7 +54001,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -54010,7 +54023,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -54127,7 +54140,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -54221,7 +54234,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -54243,7 +54256,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -54362,7 +54375,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -54384,7 +54397,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -54433,7 +54446,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.member.field.signature.private_name': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -54552,7 +54565,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -54574,7 +54587,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -54693,7 +54706,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -54715,7 +54728,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -54834,7 +54847,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -54862,7 +54875,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -54991,7 +55004,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -55105,7 +55118,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -55133,7 +55146,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -55262,7 +55275,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -55312,7 +55325,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -55441,7 +55454,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -55555,7 +55568,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -55583,7 +55596,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -55712,7 +55725,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -55826,7 +55839,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -55854,7 +55867,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -55983,7 +55996,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -56097,7 +56110,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -56125,7 +56138,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -56245,7 +56258,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -56273,7 +56286,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -56393,7 +56406,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -56421,7 +56434,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -56541,7 +56554,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -56569,7 +56582,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -56689,7 +56702,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -56717,7 +56730,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -56837,7 +56850,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -56865,7 +56878,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -56921,7 +56934,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -57041,7 +57054,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -57069,7 +57082,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -57189,7 +57202,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -57217,7 +57230,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -57337,7 +57350,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -57365,7 +57378,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -57485,7 +57498,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -57513,7 +57526,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -57569,7 +57582,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -57689,7 +57702,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -57717,7 +57730,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -57837,7 +57850,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -57865,7 +57878,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -57985,7 +57998,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -58013,7 +58026,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -58142,7 +58155,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -58256,7 +58269,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -58284,7 +58297,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -58413,7 +58426,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -58463,7 +58476,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -58592,7 +58605,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -58706,7 +58719,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -58734,7 +58747,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -58863,7 +58876,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -58977,7 +58990,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -59005,7 +59018,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -59134,7 +59147,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -59248,7 +59261,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -59270,7 +59283,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -59387,7 +59400,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -59481,7 +59494,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -59503,7 +59516,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -59622,7 +59635,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -59644,7 +59657,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -59693,7 +59706,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.member.property.definite.private_name': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -59812,7 +59825,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -59834,7 +59847,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -59953,7 +59966,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -59975,7 +59988,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -60094,7 +60107,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -60116,7 +60129,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -60233,7 +60246,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -60257,7 +60270,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.member.property.private_name': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -60374,7 +60387,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -60468,7 +60481,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -60490,7 +60503,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -60607,7 +60620,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -60701,7 +60714,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -60723,7 +60736,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -60840,7 +60853,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -60934,7 +60947,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -60956,7 +60969,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -61073,7 +61086,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -61167,7 +61180,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -61189,7 +61202,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -61306,7 +61319,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -61400,7 +61413,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -61422,7 +61435,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -61539,7 +61552,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -61633,7 +61646,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -61655,7 +61668,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -61772,7 +61785,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -61802,7 +61815,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -61858,7 +61871,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -61907,7 +61920,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.member.signature.index': {
 			readonly indexType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -61952,9 +61965,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.template': 'template';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -62084,7 +62098,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -62128,7 +62142,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.module': {
 			readonly name: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.string': 'string';
 			};
 			readonly statements: {
@@ -62214,7 +62228,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -62258,7 +62272,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.module.external': {
 			readonly name: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.string': 'string';
 			};
 			readonly statements: {
@@ -62344,7 +62358,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -62469,7 +62483,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -62583,7 +62597,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -62607,7 +62621,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.cast.non_null': 'non_null';
 				readonly 'expression.member': 'member';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.null.undefined': 'undefined';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.expression.collection.list': 'list';
@@ -62615,7 +62629,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -62734,7 +62748,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -62758,7 +62772,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.cast.non_null': 'non_null';
 				readonly 'expression.member': 'member';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.null.undefined': 'undefined';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.expression.collection.list': 'list';
@@ -62766,7 +62780,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -62885,7 +62899,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -62909,7 +62923,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.cast.non_null': 'non_null';
 				readonly 'expression.member': 'member';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.null.undefined': 'undefined';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.expression.collection.list': 'list';
@@ -62917,7 +62931,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -63036,7 +63050,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -63060,7 +63074,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.cast.non_null': 'non_null';
 				readonly 'expression.member': 'member';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.null.undefined': 'undefined';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.expression.collection.list': 'list';
@@ -63068,7 +63082,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -63187,7 +63201,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -63209,7 +63223,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -63258,7 +63272,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.type.class': {
 			readonly implements: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -63396,11 +63410,13 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.member.signature.index': 'index';
 				readonly 'declaration.member.static_block': 'static_block';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 		};
+		readonly 'declaration.type.enum': { readonly name: { readonly 'identifier.simple': 'identifier' } };
 		readonly 'declaration.type.interface': {
 			readonly extends: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly members: {
@@ -63433,11 +63449,13 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.member.signature.construct': 'construct';
 				readonly 'declaration.member.signature.index': 'index';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'declaration.type.type_alias': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly value: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -63486,7 +63504,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.type_parameter': {
 			readonly bounds: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -63533,7 +63551,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly default: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -63578,15 +63596,17 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.template': 'template';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'declaration.variable': {
 			readonly declarators: {
 				readonly 'declaration.variable': 'variable';
 				readonly 'declaration.variable.pattern': 'pattern';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -63703,7 +63723,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -63737,7 +63757,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -63854,7 +63874,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -63960,7 +63980,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -64052,7 +64072,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -64146,7 +64166,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -64170,7 +64190,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'element.template.substitution': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -64222,7 +64242,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.null.undefined': 'undefined';
 				readonly 'pattern.expression.collection.list': 'list';
 				readonly 'pattern.expression.collection.object': 'object';
@@ -64299,7 +64319,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -64326,7 +64346,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -64400,7 +64420,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -64427,7 +64447,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -64501,7 +64521,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -64528,7 +64548,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -64602,7 +64622,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -64629,7 +64649,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -64703,7 +64723,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -64730,7 +64750,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -64804,7 +64824,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -64831,7 +64851,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -64905,7 +64925,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -64932,7 +64952,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -65006,7 +65026,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -65033,7 +65053,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -65107,7 +65127,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -65134,7 +65154,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -65208,7 +65228,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -65235,7 +65255,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -65309,7 +65329,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -65336,7 +65356,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -65410,7 +65430,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -65437,7 +65457,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -65511,7 +65531,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -65538,7 +65558,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -65612,7 +65632,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -65639,7 +65659,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -65713,7 +65733,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -65740,7 +65760,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -65814,7 +65834,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -65841,7 +65861,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly right: {
 				readonly 'expression.assignment': 'assignment';
@@ -65915,7 +65935,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -66009,7 +66029,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -66103,7 +66123,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -66195,7 +66215,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -66289,7 +66309,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -66381,7 +66401,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -66475,7 +66495,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -66567,7 +66587,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -66661,7 +66681,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -66753,7 +66773,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -66847,7 +66867,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -66939,7 +66959,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -67033,7 +67053,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -67125,7 +67145,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -67219,7 +67239,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -67311,7 +67331,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -67405,7 +67425,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -67497,7 +67517,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -67591,7 +67611,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -67683,7 +67703,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -67777,7 +67797,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -67869,7 +67889,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -67963,7 +67983,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -68055,7 +68075,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -68149,7 +68169,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -68241,7 +68261,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -68335,7 +68355,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -68427,7 +68447,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -68521,7 +68541,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -68613,7 +68633,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -68707,7 +68727,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -68799,7 +68819,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -68893,7 +68913,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -68985,7 +69005,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -69079,7 +69099,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -69171,7 +69191,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -69265,7 +69285,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -69357,7 +69377,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -69451,7 +69471,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -69543,7 +69563,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -69637,7 +69657,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -69729,7 +69749,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -69823,7 +69843,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -69915,7 +69935,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -70009,7 +70029,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -70101,7 +70121,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -70195,7 +70215,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -70287,7 +70307,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -70381,7 +70401,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -70473,7 +70493,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -70567,7 +70587,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -70659,7 +70679,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -70753,7 +70773,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -70845,7 +70865,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -70940,7 +70960,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -70973,7 +70993,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.function': 'function';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -70995,7 +71015,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -71115,7 +71135,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -71148,7 +71168,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.function': 'function';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -71170,7 +71190,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -71230,7 +71250,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.function': 'function';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -71252,7 +71272,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -71372,7 +71392,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -71394,7 +71414,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -71454,7 +71474,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.function': 'function';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -71548,7 +71568,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -71570,7 +71590,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -71689,7 +71709,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -71711,7 +71731,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -71772,7 +71792,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.instantiation': 'instantiation';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -71866,7 +71886,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -71888,7 +71908,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -71937,7 +71957,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'expression.class': {
 			readonly implements: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -72075,6 +72095,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.member.signature.index': 'index';
 				readonly 'declaration.member.static_block': 'static_block';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'expression.collection.list': {
 			readonly elements: {
@@ -72150,7 +72171,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -72195,7 +72216,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.member.method.static.public': 'static.public';
 				readonly 'element.pair': 'pair';
 				readonly 'element.spread': 'spread';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 		};
 		readonly 'expression.conditional': {
@@ -72271,7 +72292,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -72363,7 +72384,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -72455,7 +72476,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -72477,6 +72498,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 		};
 		readonly 'expression.function': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.private': 'private';
@@ -72485,7 +72507,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -72614,7 +72636,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -72670,7 +72692,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -72692,7 +72714,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -72812,7 +72834,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -72906,7 +72928,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -72931,11 +72953,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.parameter.private': 'private';
 				readonly 'declaration.parameter.protected': 'protected';
 				readonly 'declaration.parameter.public': 'public';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -73064,7 +73086,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -73119,7 +73141,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.function': 'function';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -73139,6 +73161,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.interpolated': 'interpolated';
 			};
+			readonly property: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'expression.parenthesized': {
 			readonly expression: {
@@ -73214,7 +73237,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -73308,7 +73331,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -73403,7 +73426,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -73436,7 +73459,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.function': 'function';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -73530,7 +73553,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -73624,7 +73647,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -73718,7 +73741,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -73812,7 +73835,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -73906,7 +73929,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -74000,7 +74023,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -74094,7 +74117,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -74188,7 +74211,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -74282,7 +74305,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -74376,7 +74399,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -74470,7 +74493,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -74564,7 +74587,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -74658,7 +74681,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -74763,7 +74786,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -74805,7 +74828,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 		};
 		readonly 'identifier.qualified': {
-			readonly qualifier: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
+			readonly qualifier: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 		};
 		readonly 'literal.number.negative': {
 			readonly value: {
@@ -74905,7 +74932,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -74929,7 +74956,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.cast.non_null': 'non_null';
 				readonly 'expression.member': 'member';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.null.undefined': 'undefined';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.expression.assignment': 'assignment';
@@ -74942,7 +74969,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.cast.non_null': 'non_null';
 				readonly 'expression.member': 'member';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.null.undefined': 'undefined';
 				readonly 'pattern.expression.collection.list': 'list';
 				readonly 'pattern.expression.collection.object': 'object';
@@ -75021,7 +75048,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -75045,7 +75072,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.cast.non_null': 'non_null';
 				readonly 'expression.member': 'member';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.null.undefined': 'undefined';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.expression.collection.list': 'list';
@@ -75057,7 +75084,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.cast.non_null': 'non_null';
 				readonly 'expression.member': 'member';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.null.undefined': 'undefined';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.expression.assignment': 'assignment';
@@ -75067,13 +75094,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'pattern.expression.collection.object': {
 			readonly properties: {
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'pattern.element.pair': 'pair';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.expression.assignment': 'assignment';
 			};
 		};
 		readonly 'statement.block': {
+			readonly label: { readonly 'identifier.simple': 'identifier' };
 			readonly statements: {
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.import.alias': 'alias';
@@ -75157,7 +75185,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -75198,6 +75226,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.try': 'try';
 			};
 		};
+		readonly 'statement.break': { readonly label: { readonly 'identifier.simple': 'identifier' } };
+		readonly 'statement.continue': { readonly label: { readonly 'identifier.simple': 'identifier' } };
 		readonly 'statement.export': {
 			readonly declaration: {
 				readonly 'declaration.function': 'function';
@@ -75214,6 +75244,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.variable.reassignable': 'reassignable';
 				readonly 'declaration.variable.reassignable.function_scoped': 'function_scoped';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly names: {
 				readonly 'declaration.export.namespace': 'namespace';
 				readonly 'declaration.export.specifier': 'specifier';
@@ -75292,7 +75323,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -75405,7 +75436,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -75528,7 +75559,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -75649,7 +75680,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -75685,6 +75716,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.throw': 'throw';
 				readonly 'statement.try': 'try';
 			};
+			readonly label: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'statement.loop.counted': {
 			readonly condition: {
@@ -75760,7 +75792,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -75853,7 +75885,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -75950,7 +75982,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -75970,6 +76002,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.interpolated': 'interpolated';
 			};
+			readonly label: { readonly 'identifier.simple': 'identifier' };
 			readonly statements: {
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.import.alias': 'alias';
@@ -76053,7 +76086,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -76095,6 +76128,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 		};
 		readonly 'statement.loop.do_while': {
+			readonly label: { readonly 'identifier.simple': 'identifier' };
 			readonly statements: {
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.import.alias': 'alias';
@@ -76178,7 +76212,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -76293,7 +76327,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -76313,6 +76347,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.interpolated': 'interpolated';
 			};
+			readonly label: { readonly 'identifier.simple': 'identifier' };
 			readonly statements: {
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.import.alias': 'alias';
@@ -76396,7 +76431,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -76445,7 +76480,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.null.undefined': 'undefined';
 				readonly 'pattern.expression.collection.list': 'list';
 				readonly 'pattern.expression.collection.object': 'object';
@@ -76525,7 +76560,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -76545,6 +76580,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.interpolated': 'interpolated';
 			};
+			readonly label: { readonly 'identifier.simple': 'identifier' };
 			readonly statements: {
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.import.alias': 'alias';
@@ -76628,7 +76664,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -76677,13 +76713,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.null.undefined': 'undefined';
 				readonly 'pattern.expression.collection.list': 'list';
 				readonly 'pattern.expression.collection.object': 'object';
 			};
 		};
 		readonly 'statement.loop.while': {
+			readonly label: { readonly 'identifier.simple': 'identifier' };
 			readonly statements: {
 				readonly 'declaration.function.signature': 'signature';
 				readonly 'declaration.import.alias': 'alias';
@@ -76767,7 +76804,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -76882,7 +76919,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -76979,7 +77016,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -77090,7 +77127,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -77195,7 +77232,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -77318,7 +77355,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.update.increment': 'increment';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -77362,7 +77399,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.declaration.type_parameter': {
 			readonly bounds: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -77407,11 +77444,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.template': 'template';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'type.element.spread': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -77458,10 +77496,13 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 		};
 		readonly 'type.element.tuple.member': {
-			readonly name: { readonly 'identifier.simple': 'simple'; readonly 'pattern.element.spread': 'spread' };
+			readonly name: {
+				readonly 'identifier.simple': 'simple' | 'identifier';
+				readonly 'pattern.element.spread': 'spread';
+			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -77508,9 +77549,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 		};
 		readonly 'type.element.tuple.member.optional': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -77559,7 +77601,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.expression.binary.logical.and': {
 			readonly types: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -77603,7 +77645,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.expression.binary.logical.or': {
 			readonly types: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -77646,10 +77688,13 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 		};
 		readonly 'type.expression.call.import': {
-			readonly qualifier: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly qualifier: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -77698,7 +77743,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.expression.collection.list': {
 			readonly element: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -77772,7 +77817,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.expression.collection.tuple': {
 			readonly elements: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -77824,7 +77869,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.expression.comprehension.map': {
 			readonly nameType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -77871,7 +77916,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -77920,7 +77965,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.expression.comprehension.map.mutable': {
 			readonly nameType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -77967,7 +78012,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -78016,7 +78061,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.expression.comprehension.map.mutable.optional': {
 			readonly nameType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -78063,7 +78108,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -78112,7 +78157,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.expression.comprehension.map.mutable.required': {
 			readonly nameType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -78159,7 +78204,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -78208,7 +78253,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.expression.comprehension.map.optional': {
 			readonly nameType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -78255,7 +78300,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -78304,7 +78349,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.expression.comprehension.map.readonly': {
 			readonly nameType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -78351,7 +78396,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -78400,7 +78445,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.expression.comprehension.map.readonly.optional': {
 			readonly nameType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -78447,7 +78492,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -78496,7 +78541,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.expression.comprehension.map.readonly.required': {
 			readonly nameType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -78543,7 +78588,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -78592,7 +78637,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.expression.comprehension.map.required': {
 			readonly nameType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -78639,7 +78684,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -78688,7 +78733,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.expression.conditional': {
 			readonly alternative: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -78735,7 +78780,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly checkType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -78782,7 +78827,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly consequence: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -78829,7 +78874,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly extendsType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -78884,7 +78929,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly returnType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -78940,7 +78985,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -78987,10 +79032,13 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 		};
 		readonly 'type.expression.instantiation': {
-			readonly type: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
+			readonly type: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -79039,7 +79087,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.expression.parenthesized': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -79088,7 +79136,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.expression.subscript': {
 			readonly indexType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -79135,7 +79183,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 			readonly objectType: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -79177,7 +79225,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.expression.unary.keyof': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -79221,7 +79269,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.expression.unary.readonly': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -79266,15 +79314,15 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly expression: {
 				readonly 'expression.instantiation': 'instantiation';
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'type.expression.call.import': 'import';
 			};
 		};
 		readonly 'type.predicate': {
-			readonly parameter: { readonly 'identifier.simple': 'simple' };
+			readonly parameter: { readonly 'identifier.simple': 'simple' | 'identifier' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple';
+				readonly 'identifier.simple': 'simple' | 'identifier';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';

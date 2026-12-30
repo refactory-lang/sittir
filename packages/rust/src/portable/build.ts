@@ -393,7 +393,7 @@ type _I1 =
 	| RustMap['nodes']['expression.yield']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$263$Slots>
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
@@ -490,7 +490,7 @@ type _I2 =
 			identifier_qualified$263$Slots
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple'];
 type _I3 =
 	| BuildInput<RustMap, 'macro.group.brace'>
@@ -510,7 +510,7 @@ type _I4 =
 			identifier_qualified$265$Slots
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| ArmInput<BuildInput<RustMap, 'type.expression.function', 'function_type_trait'>, type_expression_function$Slots>
 	| ArmInput<
@@ -574,7 +574,7 @@ type _I6 =
 			identifier_qualified$265$Slots
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| ArmInput<BuildInput<RustMap, 'type.abstract'>, type_abstract$Slots>
 	| ArmInput<TailInput<RustMap, 'type.abstract', 'abstract'>, type_abstract$Slots>
@@ -627,7 +627,7 @@ type _I7 =
 	| TailInput<RustMap, 'identifier.lifetime', 'lifetime'>
 	| RustMap['nodes']['identifier.lifetime']
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple'];
 type _I8 =
 	| '()'
@@ -897,7 +897,7 @@ type _I8 =
 	| RustMap['nodes']['expression.yield']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$263$Slots>
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
@@ -1001,7 +1001,7 @@ type _I9 =
 			identifier_qualified$263$Slots
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
@@ -1214,7 +1214,7 @@ type _I11 =
 			identifier_qualified$263$Slots
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple'];
 type _I12 =
 	| ArmInput<PathInput<RustMap, 'clause.import.list'>, clause_import_list$Slots>
@@ -1484,7 +1484,7 @@ type _I13 =
 	| RustMap['nodes']['expression.yield']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$263$Slots>
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
@@ -1573,6 +1573,7 @@ type _I13 =
 type _I14 =
 	| Text<RustMap, 'identifier.simple'>
 	| BuildInput<RustMap, 'identifier.simple'>
+	| TailInput<RustMap, 'identifier.simple', 'identifier'>
 	| RustMap['nodes']['identifier.simple'];
 type _I15 =
 	| '!'
@@ -1614,7 +1615,7 @@ type _I15 =
 			identifier_qualified$265$Slots
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| ArmInput<BuildInput<RustMap, 'type.abstract'>, type_abstract$Slots>
 	| ArmInput<TailInput<RustMap, 'type.abstract', 'abstract'>, type_abstract$Slots>
@@ -1679,7 +1680,7 @@ type _I17 =
 			identifier_qualified$265$Slots
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
@@ -2358,7 +2359,7 @@ type _I19 =
 			identifier_qualified$265$Slots
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| ArmInput<BuildInput<RustMap, 'type.abstract'>, type_abstract$Slots>
 	| ArmInput<TailInput<RustMap, 'type.abstract', 'abstract'>, type_abstract$Slots>
@@ -3158,7 +3159,7 @@ type _I21 =
 	| RustMap['nodes']['expression.yield']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$263$Slots>
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
@@ -3280,7 +3281,7 @@ type _I23 =
 	| Text<RustMap, 'identifier.receiver'>
 	| Text<RustMap, 'identifier.simple'>
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple'];
 type _I24 =
 	| ArmInput<PathInput<RustMap, 'macro.clause.case.match'>, macro_clause_case_match$Slots>
@@ -3899,7 +3900,7 @@ type _I28 =
 			identifier_qualified$263$Slots
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
@@ -4047,7 +4048,7 @@ type _I29 =
 			identifier_qualified$265$Slots
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| ArmInput<BuildInput<RustMap, 'type.abstract'>, type_abstract$Slots>
 	| ArmInput<TailInput<RustMap, 'type.abstract', 'abstract'>, type_abstract$Slots>
@@ -4268,7 +4269,7 @@ type _I32 =
 			identifier_qualified$265$Slots
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| ArmInput<BuildInput<RustMap, 'type.abstract'>, type_abstract$Slots>
 	| ArmInput<TailInput<RustMap, 'type.abstract', 'abstract'>, type_abstract$Slots>
@@ -5067,7 +5068,7 @@ type _I34 =
 	| number
 	| true
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
@@ -5251,7 +5252,7 @@ type _I36 =
 			identifier_qualified$265$Slots
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| ArmInput<BuildInput<RustMap, 'type.abstract'>, type_abstract$Slots>
 	| ArmInput<TailInput<RustMap, 'type.abstract', 'abstract'>, type_abstract$Slots>
@@ -5311,7 +5312,7 @@ type _I37 =
 	| number
 	| true
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| {
 			readonly $path: 'literal.boolean.false';
@@ -5352,7 +5353,7 @@ type _I39 =
 	| Text<RustMap, 'identifier.simple'>
 	| number
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| BuildInput<RustMap, 'literal.number.integer'>
 	| TailInput<RustMap, 'literal.number.integer', 'integer'>
@@ -5418,7 +5419,7 @@ type _I40 =
 			identifier_qualified$265$Slots
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
@@ -5780,7 +5781,7 @@ type _I42 =
 	| RustMap['nodes']['expression.yield']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$263$Slots>
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
@@ -6113,7 +6114,7 @@ type _I43 =
 	| ArmInput<TailInput<RustMap, 'expression.yield', 'yield'>, expression_yield$Slots>
 	| RustMap['nodes']['expression.yield']
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
@@ -6207,7 +6208,7 @@ type _I44 =
 			identifier_qualified$263$Slots
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple'];
 type _I45 =
 	| ArmInput<PathInput<RustMap, 'expression.member'>, expression_member$Slots>
@@ -6477,7 +6478,7 @@ type _I46 =
 	| RustMap['nodes']['expression.yield']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$263$Slots>
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
@@ -6581,7 +6582,7 @@ type _I48 =
 			identifier_qualified$264$Slots
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| ArmInput<
 			BuildInput<RustMap, 'type.expression.instantiation.turbofish'>,
@@ -6603,7 +6604,7 @@ type _I49 =
 			identifier_qualified$263$Slots
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple'];
 type _I50 =
 	| string
@@ -6879,7 +6880,7 @@ type _I51 =
 	| RustMap['nodes']['expression.yield']
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$263$Slots>
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
@@ -6969,6 +6970,7 @@ type _I52 =
 	| 'super'
 	| Text<RustMap, 'identifier.simple'>
 	| BuildInput<RustMap, 'identifier.simple'>
+	| TailInput<RustMap, 'identifier.simple', 'identifier'>
 	| RustMap['nodes']['identifier.simple'];
 type _I53 =
 	| 'crate'
@@ -6981,7 +6983,7 @@ type _I53 =
 			identifier_qualified$263$Slots
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| ArmInput<
 			BuildInput<RustMap, 'type.expression.instantiation.turbofish'>,
@@ -7006,7 +7008,7 @@ type _I54 =
 			identifier_qualified$263$Slots
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
@@ -7182,7 +7184,7 @@ type _I61 =
 	| number
 	| true
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
@@ -7324,7 +7326,7 @@ type _I63 =
 	| number
 	| true
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
@@ -7381,7 +7383,7 @@ type _I63 =
 	| TailInput<RustMap, 'macro.identifier.metavariable.expression.edition_2021', 'edition_2021'>
 	| RustMap['nodes']['macro.identifier.metavariable.expression.edition_2021']
 	| BuildInput<RustMap, 'macro.identifier.metavariable.identifier'>
-	| TailInput<RustMap, 'macro.identifier.metavariable.identifier', 'identifier'>
+	| TailInput<RustMap, 'macro.identifier.metavariable.identifier', 'metavariable.identifier'>
 	| RustMap['nodes']['macro.identifier.metavariable.identifier']
 	| BuildInput<RustMap, 'macro.identifier.metavariable.item'>
 	| TailInput<RustMap, 'macro.identifier.metavariable.item', 'item'>
@@ -7519,7 +7521,7 @@ type _I64 =
 	| number
 	| true
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
@@ -7621,7 +7623,7 @@ type _I65 =
 			identifier_qualified$264$Slots
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| ArmInput<
 			BuildInput<RustMap, 'type.expression.instantiation.turbofish'>,
@@ -7655,7 +7657,7 @@ type _I67 =
 			identifier_qualified$263$Slots
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
@@ -7720,7 +7722,7 @@ type _I68 =
 			identifier_qualified$263$Slots
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| BuildInput<RustMap, 'literal.boolean.false'>
 	| TailInput<RustMap, 'literal.boolean.false', 'false'>
@@ -7844,7 +7846,7 @@ type _I72 =
 			identifier_qualified$265$Slots
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| ArmInput<BuildInput<RustMap, 'type.expression.function', 'function_type_trait'>, type_expression_function$Slots>
 	| ArmInput<
@@ -7925,7 +7927,7 @@ type _I73 =
 			identifier_qualified$265$Slots
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| ArmInput<BuildInput<RustMap, 'type.abstract'>, type_abstract$Slots>
 	| ArmInput<TailInput<RustMap, 'type.abstract', 'abstract'>, type_abstract$Slots>
@@ -7986,7 +7988,7 @@ type _I74 =
 			identifier_qualified$265$Slots
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple'];
 type _I75 =
 	| '!'
@@ -8028,7 +8030,7 @@ type _I75 =
 			identifier_qualified$265$Slots
 	  >
 	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
 	| RustMap['nodes']['identifier.simple']
 	| ArmInput<BuildInput<RustMap, 'type.dynamic.bare'>, type_dynamic_bare$Slots>
 	| ArmInput<TailInput<RustMap, 'type.dynamic.bare', 'bare'>, type_dynamic_bare$Slots>
@@ -10016,6 +10018,7 @@ const argument$433_value = (value: argument$Slots['value']) => {
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Argument.expression'));
 		case 'false':
@@ -10176,6 +10179,7 @@ const attribute$195_path = (value: attribute$Slots['path']) => {
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			if (value.$value === 'crate') return identifier_simple$130(value);
@@ -10463,6 +10467,7 @@ const attribute$195_value = (value: attribute$Slots['value']) => {
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AttributeInput.value'));
 		case 'false':
@@ -10607,6 +10612,7 @@ const clause_bounds_higher_ranked$219_type = (value: clause_bounds_higher_ranked
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'HigherRankedTraitBound.type'));
 		case 'function':
@@ -10747,6 +10753,7 @@ const clause_bounds_removed$220_type = (value: clause_bounds_removed$Slots['type
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'RemovedTraitBound.type'));
 		case 'abstract':
@@ -10810,6 +10817,7 @@ const clause_bounds_use$249_bounds$item = (value: clause_bounds_use$249_bounds$i
 		case 'identifier.lifetime':
 			return identifier_lifetime$240(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'UseBoundsElements.items'));
 		default:
@@ -11088,6 +11096,7 @@ const clause_case_match$295_body = (value: clause_case_match$407_406_295$Slots['
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'LastMatchArm.body'));
 		case 'false':
@@ -11463,6 +11472,7 @@ const clause_case_match$295_guard = (value: clause_case_match$407_406_295$Slots[
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MatchPattern.condition'));
 		case 'false':
@@ -11633,6 +11643,7 @@ const clause_case_match$295_pattern = (value: clause_case_match$407_406_295$Slot
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MatchPattern.pattern'));
 		case 'false':
@@ -12041,6 +12052,7 @@ const clause_case_match$406_body = (value: clause_case_match$407_406_295$Slots['
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MatchArmExpression.body'));
 		case 'false':
@@ -12416,6 +12428,7 @@ const clause_case_match$406_guard = (value: clause_case_match$407_406_295$Slots[
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MatchPattern.condition'));
 		case 'false':
@@ -12586,6 +12599,7 @@ const clause_case_match$406_pattern = (value: clause_case_match$407_406_295$Slot
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MatchPattern.pattern'));
 		case 'false':
@@ -13109,6 +13123,7 @@ const clause_case_match$407_guard = (value: clause_case_match$407_406_295$Slots[
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MatchPattern.condition'));
 		case 'false':
@@ -13279,6 +13294,7 @@ const clause_case_match$407_pattern = (value: clause_case_match$407_406_295$Slot
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MatchPattern.pattern'));
 		case 'false':
@@ -13465,6 +13481,7 @@ const clause_import_list$229_items = (value: clause_import_list$Slots['items']) 
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			if (value.$value === 'crate') return identifier_simple$130(value);
@@ -13542,6 +13559,7 @@ const clause_import_list_scoped$228_path = (value: clause_import_list_scoped$Slo
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			if (value.$value === 'crate') return identifier_simple$130(value);
@@ -13597,6 +13615,7 @@ const clause_import_wildcard$231_path = (value: clause_import_wildcard$Slots['pa
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			if (value.$value === 'crate') return identifier_simple$130(value);
@@ -13658,6 +13677,7 @@ const clause_let$288_pattern = (value: clause_let$Slots['pattern']) => {
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'LetCondition.pattern'));
 		case 'false':
@@ -14039,6 +14059,7 @@ const clause_let$288_value = (value: clause_let$Slots['value']) => {
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'LetCondition.value'));
 		case 'false':
@@ -14412,6 +14433,7 @@ const clause_let_chain$289_left = (value: clause_let_chain$Slots['left']) => {
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'LetChain.left'));
 		case 'false':
@@ -14784,6 +14806,7 @@ const clause_let_chain$289_rights = (value: clause_let_chain$Slots['rights']) =>
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'LetChain.rights'));
 		case 'false':
@@ -14922,6 +14945,7 @@ const declaration_constant$208_name = (value: declaration_constant$208_name$Item
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConstItem.name'));
 		default:
@@ -15000,6 +15024,7 @@ const declaration_constant$208_type = (value: declaration_constant$Slots['type']
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConstItem.type'));
 		case 'abstract':
@@ -15295,6 +15320,7 @@ const declaration_constant$208_value = (value: declaration_constant$Slots['value
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConstItem.value'));
 		case 'false':
@@ -15433,6 +15459,7 @@ const declaration_constant_private$208_name = (value: declaration_constant_priva
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConstItem.name'));
 		default:
@@ -15511,6 +15538,7 @@ const declaration_constant_private$208_type = (value: declaration_constant_priva
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConstItem.type'));
 		case 'abstract':
@@ -15806,6 +15834,7 @@ const declaration_constant_private$208_value = (value: declaration_constant_priv
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConstItem.value'));
 		case 'false':
@@ -15944,6 +15973,7 @@ const declaration_constant_public$208_name = (value: declaration_constant_public
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConstItem.name'));
 		default:
@@ -16022,6 +16052,7 @@ const declaration_constant_public$208_type = (value: declaration_constant_public
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConstItem.type'));
 		case 'abstract':
@@ -16317,6 +16348,7 @@ const declaration_constant_public$208_value = (value: declaration_constant_publi
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConstItem.value'));
 		case 'false':
@@ -16455,6 +16487,7 @@ const declaration_constant_public_internal$208_name = (value: declaration_consta
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.public.internal.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConstItem.name'));
 		default:
@@ -16533,6 +16566,7 @@ const declaration_constant_public_internal$208_type = (value: declaration_consta
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConstItem.type'));
 		case 'abstract':
@@ -16828,6 +16862,7 @@ const declaration_constant_public_internal$208_value = (value: declaration_const
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConstItem.value'));
 		case 'false':
@@ -16968,6 +17003,7 @@ const declaration_constant_public_restricted$208_name = (
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.public.restricted.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConstItem.name'));
 		default:
@@ -17003,6 +17039,7 @@ const declaration_constant_public_restricted$208_path = (
 		case 'identifier.qualified':
 			return unbuilt('declaration.constant.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('declaration.constant.public.restricted.path', value);
@@ -17050,6 +17087,7 @@ const declaration_constant_public_restricted$208_path$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -17138,6 +17176,7 @@ const declaration_constant_public_restricted$208_type = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConstItem.type'));
 		case 'abstract':
@@ -17436,6 +17475,7 @@ const declaration_constant_public_restricted$208_value = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConstItem.value'));
 		case 'false':
@@ -17604,6 +17644,7 @@ const declaration_extension$215_implements = (value: declaration_extension$Slots
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ImplItemPositiveClause.trait'));
 		case 'instantiation':
@@ -17635,6 +17676,7 @@ const declaration_extension$215_implements$1 = (value: declaration_extension$Slo
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ImplItemNegativeClause.trait'));
 		case 'instantiation':
@@ -18082,6 +18124,7 @@ const declaration_extension$215_type = (value: declaration_extension$Slots['type
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ImplItem.type'));
 		case 'abstract':
@@ -18224,6 +18267,7 @@ const declaration_function$211_name = (value: declaration_function$211_name$Item
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionItem.name'));
 		default:
@@ -18338,6 +18382,7 @@ const declaration_function$211_parameters = (value: declaration_function$Slots['
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -18496,6 +18541,7 @@ const declaration_function$211_parameters$1 = (value: declaration_function$Slots
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -18655,6 +18701,7 @@ const declaration_function$211_returnType = (value: declaration_function$Slots['
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionItem.returnType'));
 		case 'abstract':
@@ -19270,6 +19317,7 @@ const declaration_function$211_statements = (value: declaration_function$Slots['
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -19656,6 +19704,7 @@ const declaration_function$211_trailingExpression = (value: declaration_function
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -19899,6 +19948,7 @@ const declaration_function_extern$211_name = (value: declaration_function_extern
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.extern.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionItem.name'));
 		default:
@@ -20013,6 +20063,7 @@ const declaration_function_extern$211_parameters = (value: declaration_function_
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -20171,6 +20222,7 @@ const declaration_function_extern$211_parameters$1 = (value: declaration_functio
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -20332,6 +20384,7 @@ const declaration_function_extern$211_returnType = (value: declaration_function_
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionItem.returnType'));
 		case 'abstract':
@@ -20947,6 +21000,7 @@ const declaration_function_extern$211_statements = (value: declaration_function_
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -21336,6 +21390,7 @@ const declaration_function_extern$211_trailingExpression = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -21581,6 +21636,7 @@ const declaration_function_extern_private$211_name = (value: declaration_functio
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.extern.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionItem.name'));
 		default:
@@ -21701,6 +21757,7 @@ const declaration_function_extern_private$211_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -21865,6 +21922,7 @@ const declaration_function_extern_private$211_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -22038,6 +22096,7 @@ const declaration_function_extern_private$211_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionItem.returnType'));
 		case 'abstract':
@@ -22656,6 +22715,7 @@ const declaration_function_extern_private$211_statements = (
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -23045,6 +23105,7 @@ const declaration_function_extern_private$211_trailingExpression = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -23294,6 +23355,7 @@ const declaration_function_extern_public$211_name = (value: declaration_function
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.extern.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionItem.name'));
 		default:
@@ -23414,6 +23476,7 @@ const declaration_function_extern_public$211_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -23578,6 +23641,7 @@ const declaration_function_extern_public$211_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -23747,6 +23811,7 @@ const declaration_function_extern_public$211_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionItem.returnType'));
 		case 'abstract':
@@ -24365,6 +24430,7 @@ const declaration_function_extern_public$211_statements = (
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -24754,6 +24820,7 @@ const declaration_function_extern_public$211_trailingExpression = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -25021,6 +25088,7 @@ const declaration_function_extern_public_internal$211_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.extern.public.internal.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionItem.name'));
 		default:
@@ -25141,6 +25209,7 @@ const declaration_function_extern_public_internal$211_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -25305,6 +25374,7 @@ const declaration_function_extern_public_internal$211_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -25478,6 +25548,7 @@ const declaration_function_extern_public_internal$211_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionItem.returnType'));
 		case 'abstract':
@@ -26096,6 +26167,7 @@ const declaration_function_extern_public_internal$211_statements = (
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -26485,6 +26557,7 @@ const declaration_function_extern_public_internal$211_trailingExpression = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -26752,6 +26825,7 @@ const declaration_function_extern_public_restricted$211_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.extern.public.restricted.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionItem.name'));
 		default:
@@ -26872,6 +26946,7 @@ const declaration_function_extern_public_restricted$211_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -27036,6 +27111,7 @@ const declaration_function_extern_public_restricted$211_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -27119,6 +27195,7 @@ const declaration_function_extern_public_restricted$211_path = (
 		case 'identifier.qualified':
 			return unbuilt('declaration.function.extern.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('declaration.function.extern.public.restricted.path', value);
@@ -27170,6 +27247,7 @@ const declaration_function_extern_public_restricted$211_path$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -27307,6 +27385,7 @@ const declaration_function_extern_public_restricted$211_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionItem.returnType'));
 		case 'abstract':
@@ -27925,6 +28004,7 @@ const declaration_function_extern_public_restricted$211_statements = (
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -28314,6 +28394,7 @@ const declaration_function_extern_public_restricted$211_trailingExpression = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -28536,6 +28617,7 @@ const declaration_function_private$211_name = (value: declaration_function_priva
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionItem.name'));
 		default:
@@ -28650,6 +28732,7 @@ const declaration_function_private$211_parameters = (value: declaration_function
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -28808,6 +28891,7 @@ const declaration_function_private$211_parameters$1 = (value: declaration_functi
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -28969,6 +29053,7 @@ const declaration_function_private$211_returnType = (value: declaration_function
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionItem.returnType'));
 		case 'abstract':
@@ -29584,6 +29669,7 @@ const declaration_function_private$211_statements = (value: declaration_function
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -29973,6 +30059,7 @@ const declaration_function_private$211_trailingExpression = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -30191,6 +30278,7 @@ const declaration_function_public$211_name = (value: declaration_function_public
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionItem.name'));
 		default:
@@ -30305,6 +30393,7 @@ const declaration_function_public$211_parameters = (value: declaration_function_
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -30463,6 +30552,7 @@ const declaration_function_public$211_parameters$1 = (value: declaration_functio
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -30624,6 +30714,7 @@ const declaration_function_public$211_returnType = (value: declaration_function_
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionItem.returnType'));
 		case 'abstract':
@@ -31239,6 +31330,7 @@ const declaration_function_public$211_statements = (value: declaration_function_
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -31628,6 +31720,7 @@ const declaration_function_public$211_trailingExpression = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -31848,6 +31941,7 @@ const declaration_function_public_internal$211_name = (value: declaration_functi
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.internal.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionItem.name'));
 		default:
@@ -31968,6 +32062,7 @@ const declaration_function_public_internal$211_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -32132,6 +32227,7 @@ const declaration_function_public_internal$211_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -32305,6 +32401,7 @@ const declaration_function_public_internal$211_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionItem.returnType'));
 		case 'abstract':
@@ -32923,6 +33020,7 @@ const declaration_function_public_internal$211_statements = (
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -33312,6 +33410,7 @@ const declaration_function_public_internal$211_trailingExpression = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -33542,6 +33641,7 @@ const declaration_function_public_restricted$211_name = (
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.restricted.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionItem.name'));
 		default:
@@ -33662,6 +33762,7 @@ const declaration_function_public_restricted$211_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -33826,6 +33927,7 @@ const declaration_function_public_restricted$211_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -33905,6 +34007,7 @@ const declaration_function_public_restricted$211_path = (
 		case 'identifier.qualified':
 			return unbuilt('declaration.function.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('declaration.function.public.restricted.path', value);
@@ -33952,6 +34055,7 @@ const declaration_function_public_restricted$211_path$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -34089,6 +34193,7 @@ const declaration_function_public_restricted$211_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionItem.returnType'));
 		case 'abstract':
@@ -34707,6 +34812,7 @@ const declaration_function_public_restricted$211_statements = (
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -35096,6 +35202,7 @@ const declaration_function_public_restricted$211_trailingExpression = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -35318,6 +35425,7 @@ const declaration_function_signature$212_name = (value: declaration_function_sig
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.signature.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionSignatureItem.name'));
 		default:
@@ -35432,6 +35540,7 @@ const declaration_function_signature$212_parameters = (value: declaration_functi
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -35590,6 +35699,7 @@ const declaration_function_signature$212_parameters$1 = (value: declaration_func
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -35751,6 +35861,7 @@ const declaration_function_signature$212_returnType = (value: declaration_functi
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionSignatureItem.returnType'));
 		case 'abstract':
@@ -35932,6 +36043,7 @@ const declaration_function_signature_extern$212_name = (value: declaration_funct
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.signature.extern.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionSignatureItem.name'));
 		default:
@@ -36052,6 +36164,7 @@ const declaration_function_signature_extern$212_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -36216,6 +36329,7 @@ const declaration_function_signature_extern$212_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -36389,6 +36503,7 @@ const declaration_function_signature_extern$212_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionSignatureItem.returnType'));
 		case 'abstract':
@@ -36582,6 +36697,7 @@ const declaration_function_signature_extern_private$212_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.extern.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionSignatureItem.name'));
 		default:
@@ -36702,6 +36818,7 @@ const declaration_function_signature_extern_private$212_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -36866,6 +36983,7 @@ const declaration_function_signature_extern_private$212_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -37039,6 +37157,7 @@ const declaration_function_signature_extern_private$212_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionSignatureItem.returnType'));
 		case 'abstract':
@@ -37232,6 +37351,7 @@ const declaration_function_signature_extern_public$212_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.extern.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionSignatureItem.name'));
 		default:
@@ -37352,6 +37472,7 @@ const declaration_function_signature_extern_public$212_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -37516,6 +37637,7 @@ const declaration_function_signature_extern_public$212_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -37689,6 +37811,7 @@ const declaration_function_signature_extern_public$212_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionSignatureItem.returnType'));
 		case 'abstract':
@@ -37882,6 +38005,7 @@ const declaration_function_signature_extern_public_internal$212_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.extern.public.internal.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionSignatureItem.name'));
 		default:
@@ -38002,6 +38126,7 @@ const declaration_function_signature_extern_public_internal$212_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -38166,6 +38291,7 @@ const declaration_function_signature_extern_public_internal$212_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -38339,6 +38465,7 @@ const declaration_function_signature_extern_public_internal$212_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionSignatureItem.returnType'));
 		case 'abstract':
@@ -38532,6 +38659,7 @@ const declaration_function_signature_extern_public_restricted$212_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.extern.public.restricted.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionSignatureItem.name'));
 		default:
@@ -38652,6 +38780,7 @@ const declaration_function_signature_extern_public_restricted$212_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -38816,6 +38945,7 @@ const declaration_function_signature_extern_public_restricted$212_parameters$1 =
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -38899,6 +39029,7 @@ const declaration_function_signature_extern_public_restricted$212_path = (
 		case 'identifier.qualified':
 			return unbuilt('declaration.function.signature.extern.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('declaration.function.signature.extern.public.restricted.path', value);
@@ -38950,6 +39081,7 @@ const declaration_function_signature_extern_public_restricted$212_path$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -39088,6 +39220,7 @@ const declaration_function_signature_extern_public_restricted$212_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionSignatureItem.returnType'));
 		case 'abstract':
@@ -39244,6 +39377,7 @@ const declaration_function_signature_private$212_name = (
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.signature.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionSignatureItem.name'));
 		default:
@@ -39364,6 +39498,7 @@ const declaration_function_signature_private$212_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -39528,6 +39663,7 @@ const declaration_function_signature_private$212_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -39701,6 +39837,7 @@ const declaration_function_signature_private$212_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionSignatureItem.returnType'));
 		case 'abstract':
@@ -39855,6 +39992,7 @@ const declaration_function_signature_public$212_name = (value: declaration_funct
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.signature.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionSignatureItem.name'));
 		default:
@@ -39975,6 +40113,7 @@ const declaration_function_signature_public$212_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -40139,6 +40278,7 @@ const declaration_function_signature_public$212_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -40312,6 +40452,7 @@ const declaration_function_signature_public$212_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionSignatureItem.returnType'));
 		case 'abstract':
@@ -40472,6 +40613,7 @@ const declaration_function_signature_public_internal$212_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.public.internal.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionSignatureItem.name'));
 		default:
@@ -40592,6 +40734,7 @@ const declaration_function_signature_public_internal$212_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -40756,6 +40899,7 @@ const declaration_function_signature_public_internal$212_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -40929,6 +41073,7 @@ const declaration_function_signature_public_internal$212_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionSignatureItem.returnType'));
 		case 'abstract':
@@ -41089,6 +41234,7 @@ const declaration_function_signature_public_restricted$212_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.signature.public.restricted.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionSignatureItem.name'));
 		default:
@@ -41209,6 +41355,7 @@ const declaration_function_signature_public_restricted$212_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -41373,6 +41520,7 @@ const declaration_function_signature_public_restricted$212_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -41456,6 +41604,7 @@ const declaration_function_signature_public_restricted$212_path = (
 		case 'identifier.qualified':
 			return unbuilt('declaration.function.signature.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('declaration.function.signature.public.restricted.path', value);
@@ -41507,6 +41656,7 @@ const declaration_function_signature_public_restricted$212_path$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -41644,6 +41794,7 @@ const declaration_function_signature_public_restricted$212_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionSignatureItem.returnType'));
 		case 'abstract':
@@ -41777,6 +41928,7 @@ const declaration_import_package$207_module = (value: declaration_import_package
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.package.module', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, 'self')
 				? 128
@@ -41801,6 +41953,7 @@ const declaration_import_package$207_name = (value: declaration_import_package$2
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.package.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ExternCrateDeclaration.name'));
 		default:
@@ -41832,6 +41985,7 @@ const declaration_import_package_private$207_module = (value: declaration_import
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.package.private.module', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, 'self')
 				? 128
@@ -41856,6 +42010,7 @@ const declaration_import_package_private$207_name = (value: declaration_import_p
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.package.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ExternCrateDeclaration.name'));
 		default:
@@ -41887,6 +42042,7 @@ const declaration_import_package_public$207_module = (value: declaration_import_
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.package.public.module', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, 'self')
 				? 128
@@ -41911,6 +42067,7 @@ const declaration_import_package_public$207_name = (value: declaration_import_pa
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.package.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ExternCrateDeclaration.name'));
 		default:
@@ -41948,6 +42105,7 @@ const declaration_import_package_public_internal$207_module = (
 		return unbuilt('declaration.import.package.public.internal.module', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, 'self')
 				? 128
@@ -41978,6 +42136,7 @@ const declaration_import_package_public_internal$207_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.import.package.public.internal.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ExternCrateDeclaration.name'));
 		default:
@@ -42015,6 +42174,7 @@ const declaration_import_package_public_restricted$207_module = (
 		return unbuilt('declaration.import.package.public.restricted.module', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, 'self')
 				? 128
@@ -42045,6 +42205,7 @@ const declaration_import_package_public_restricted$207_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.import.package.public.restricted.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ExternCrateDeclaration.name'));
 		default:
@@ -42084,6 +42245,7 @@ const declaration_import_package_public_restricted$207_path = (
 		case 'identifier.qualified':
 			return unbuilt('declaration.import.package.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('declaration.import.package.public.restricted.path', value);
@@ -42135,6 +42297,7 @@ const declaration_import_package_public_restricted$207_path$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -42165,6 +42328,7 @@ const declaration_import_specifier$230_name = (value: declaration_import_specifi
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.specifier.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'UseAsClause.name'));
 		default:
@@ -42211,6 +42375,7 @@ const declaration_import_specifier$230_path = (value: declaration_import_specifi
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			if (value.$value === 'crate') return identifier_simple$130(value);
@@ -42242,6 +42407,7 @@ const declaration_macro$425_name = (value: declaration_macro$425_name$Item) => {
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.macro.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MacroDefinitionParen.name'));
 		default:
@@ -42286,6 +42452,7 @@ const declaration_macro$426_name = (value: declaration_macro$426_name$Item) => {
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.macro.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MacroDefinitionBracket.name'));
 		default:
@@ -42330,6 +42497,7 @@ const declaration_macro$427_name = (value: declaration_macro$427_name$Item) => {
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.macro.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MacroDefinitionBrace.name'));
 		default:
@@ -42374,6 +42542,7 @@ const declaration_macro_brace$427_name = (value: declaration_macro_brace$427_nam
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.macro.brace.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MacroDefinitionBrace.name'));
 		default:
@@ -42418,6 +42587,7 @@ const declaration_macro_bracket$426_name = (value: declaration_macro_bracket$426
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.macro.bracket.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MacroDefinitionBracket.name'));
 		default:
@@ -42462,6 +42632,7 @@ const declaration_macro_paren$425_name = (value: declaration_macro_paren$425_nam
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.macro.paren.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MacroDefinitionParen.name'));
 		default:
@@ -42528,6 +42699,7 @@ const declaration_member_enum_member$203_name = (value: declaration_member_enum_
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.enum_member.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.name'));
 		default:
@@ -42781,6 +42953,7 @@ const declaration_member_enum_member$203_value = (value: declaration_member_enum
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.value'));
 		case 'false':
@@ -42949,6 +43122,7 @@ const declaration_member_enum_member_private$203_name = (
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.enum_member.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.name'));
 		default:
@@ -43205,6 +43379,7 @@ const declaration_member_enum_member_private$203_value = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.value'));
 		case 'false':
@@ -43371,6 +43546,7 @@ const declaration_member_enum_member_public$203_name = (value: declaration_membe
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.enum_member.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.name'));
 		default:
@@ -43626,6 +43802,7 @@ const declaration_member_enum_member_public$203_value = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.value'));
 		case 'false':
@@ -43798,6 +43975,7 @@ const declaration_member_enum_member_public_internal$203_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.public.internal.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.name'));
 		default:
@@ -44054,6 +44232,7 @@ const declaration_member_enum_member_public_internal$203_value = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.value'));
 		case 'false':
@@ -44226,6 +44405,7 @@ const declaration_member_enum_member_public_restricted$203_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.public.restricted.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.name'));
 		default:
@@ -44265,6 +44445,7 @@ const declaration_member_enum_member_public_restricted$203_path = (
 		case 'identifier.qualified':
 			return unbuilt('declaration.member.enum_member.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('declaration.member.enum_member.public.restricted.path', value);
@@ -44316,6 +44497,7 @@ const declaration_member_enum_member_public_restricted$203_path$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -44580,6 +44762,7 @@ const declaration_member_enum_member_public_restricted$203_value = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.value'));
 		case 'false':
@@ -44828,6 +45011,7 @@ const declaration_member_enum_member_struct$203_name = (value: declaration_membe
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.enum_member.struct.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.name'));
 		default:
@@ -45083,6 +45267,7 @@ const declaration_member_enum_member_struct$203_value = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.value'));
 		case 'false':
@@ -45337,6 +45522,7 @@ const declaration_member_enum_member_struct_private$203_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.struct.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.name'));
 		default:
@@ -45593,6 +45779,7 @@ const declaration_member_enum_member_struct_private$203_value = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.value'));
 		case 'false':
@@ -45847,6 +46034,7 @@ const declaration_member_enum_member_struct_public$203_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.struct.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.name'));
 		default:
@@ -46103,6 +46291,7 @@ const declaration_member_enum_member_struct_public$203_value = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.value'));
 		case 'false':
@@ -46358,6 +46547,7 @@ const declaration_member_enum_member_struct_public_internal$203_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.struct.public.internal.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.name'));
 		default:
@@ -46614,6 +46804,7 @@ const declaration_member_enum_member_struct_public_internal$203_value = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.value'));
 		case 'false':
@@ -46869,6 +47060,7 @@ const declaration_member_enum_member_struct_public_restricted$203_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.struct.public.restricted.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.name'));
 		default:
@@ -46908,6 +47100,7 @@ const declaration_member_enum_member_struct_public_restricted$203_path = (
 		case 'identifier.qualified':
 			return unbuilt('declaration.member.enum_member.struct.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('declaration.member.enum_member.struct.public.restricted.path', value);
@@ -46959,6 +47152,7 @@ const declaration_member_enum_member_struct_public_restricted$203_path$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -47223,6 +47417,7 @@ const declaration_member_enum_member_struct_public_restricted$203_value = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.value'));
 		case 'false':
@@ -47424,6 +47619,7 @@ const declaration_member_enum_member_tuple$203_name = (value: declaration_member
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.enum_member.tuple.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.name'));
 		default:
@@ -47677,6 +47873,7 @@ const declaration_member_enum_member_tuple$203_value = (value: declaration_membe
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.value'));
 		case 'false':
@@ -47888,6 +48085,7 @@ const declaration_member_enum_member_tuple_private$203_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.tuple.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.name'));
 		default:
@@ -48144,6 +48342,7 @@ const declaration_member_enum_member_tuple_private$203_value = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.value'));
 		case 'false':
@@ -48355,6 +48554,7 @@ const declaration_member_enum_member_tuple_public$203_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.tuple.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.name'));
 		default:
@@ -48611,6 +48811,7 @@ const declaration_member_enum_member_tuple_public$203_value = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.value'));
 		case 'false':
@@ -48823,6 +49024,7 @@ const declaration_member_enum_member_tuple_public_internal$203_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.tuple.public.internal.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.name'));
 		default:
@@ -49079,6 +49281,7 @@ const declaration_member_enum_member_tuple_public_internal$203_value = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.value'));
 		case 'false':
@@ -49291,6 +49494,7 @@ const declaration_member_enum_member_tuple_public_restricted$203_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.enum_member.tuple.public.restricted.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.name'));
 		default:
@@ -49330,6 +49534,7 @@ const declaration_member_enum_member_tuple_public_restricted$203_path = (
 		case 'identifier.qualified':
 			return unbuilt('declaration.member.enum_member.tuple.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('declaration.member.enum_member.tuple.public.restricted.path', value);
@@ -49381,6 +49586,7 @@ const declaration_member_enum_member_tuple_public_restricted$203_path$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -49645,6 +49851,7 @@ const declaration_member_enum_member_tuple_public_restricted$203_value = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumVariant.value'));
 		case 'false':
@@ -49805,6 +50012,7 @@ const declaration_member_field$205_name = (value: declaration_member_field$205_n
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.name'));
 		default:
@@ -49883,6 +50091,7 @@ const declaration_member_field$205_type = (value: declaration_member_field$205_4
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.type'));
 		case 'abstract':
@@ -50025,6 +50234,7 @@ const declaration_member_field$434_type = (value: declaration_member_field$205_4
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AttributedOrderedField.type'));
 		case 'abstract':
@@ -50113,6 +50323,7 @@ const declaration_member_field_private$205_name = (value: declaration_member_fie
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.name'));
 		default:
@@ -50191,6 +50402,7 @@ const declaration_member_field_private$205_type = (value: declaration_member_fie
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.type'));
 		case 'abstract':
@@ -50335,6 +50547,7 @@ const declaration_member_field_private$434_type = (value: declaration_member_fie
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AttributedOrderedField.type'));
 		case 'abstract':
@@ -50423,6 +50636,7 @@ const declaration_member_field_public$205_name = (value: declaration_member_fiel
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.name'));
 		default:
@@ -50501,6 +50715,7 @@ const declaration_member_field_public$205_type = (value: declaration_member_fiel
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.type'));
 		case 'abstract':
@@ -50645,6 +50860,7 @@ const declaration_member_field_public$434_type = (value: declaration_member_fiel
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AttributedOrderedField.type'));
 		case 'abstract':
@@ -50743,6 +50959,7 @@ const declaration_member_field_public_internal$205_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.field.public.internal.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.name'));
 		default:
@@ -50827,6 +51044,7 @@ const declaration_member_field_public_internal$205_type = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.type'));
 		case 'abstract':
@@ -50981,6 +51199,7 @@ const declaration_member_field_public_internal$434_type = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AttributedOrderedField.type'));
 		case 'abstract':
@@ -51079,6 +51298,7 @@ const declaration_member_field_public_restricted$205_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.field.public.restricted.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.name'));
 		default:
@@ -51118,6 +51338,7 @@ const declaration_member_field_public_restricted$205_path = (
 		case 'identifier.qualified':
 			return unbuilt('declaration.member.field.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('declaration.member.field.public.restricted.path', value);
@@ -51169,6 +51390,7 @@ const declaration_member_field_public_restricted$205_path$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -51261,6 +51483,7 @@ const declaration_member_field_public_restricted$205_type = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FieldDeclaration.type'));
 		case 'abstract':
@@ -51370,6 +51593,7 @@ const declaration_member_field_public_restricted$434_path = (
 		case 'identifier.qualified':
 			return unbuilt('declaration.member.field.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('declaration.member.field.public.restricted.path', value);
@@ -51421,6 +51645,7 @@ const declaration_member_field_public_restricted$434_path$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -51513,6 +51738,7 @@ const declaration_member_field_public_restricted$434_type = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AttributedOrderedField.type'));
 		case 'abstract':
@@ -51601,6 +51827,7 @@ const declaration_member_method$502_name = (value: declaration_member_method$502
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
@@ -51715,6 +51942,7 @@ const declaration_member_method$502_parameters = (value: declaration_member_meth
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -51874,6 +52102,7 @@ const declaration_member_method$502_returnType = (value: declaration_member_meth
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.returnType'));
 		case 'abstract':
@@ -52489,6 +52718,7 @@ const declaration_member_method$502_statements = (value: declaration_member_meth
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -52878,6 +53108,7 @@ const declaration_member_method$502_trailingExpression = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -53123,6 +53354,7 @@ const declaration_member_method_extern$502_name = (value: declaration_member_met
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.extern.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
@@ -53239,6 +53471,7 @@ const declaration_member_method_extern$502_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -53399,6 +53632,7 @@ const declaration_member_method_extern$502_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -53562,6 +53796,7 @@ const declaration_member_method_extern$502_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.returnType'));
 		case 'abstract':
@@ -54179,6 +54414,7 @@ const declaration_member_method_extern$502_statements = (
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -54568,6 +54804,7 @@ const declaration_member_method_extern$502_trailingExpression = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -54835,6 +55072,7 @@ const declaration_member_method_extern_private$502_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.extern.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
@@ -54955,6 +55193,7 @@ const declaration_member_method_extern_private$502_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -55119,6 +55358,7 @@ const declaration_member_method_extern_private$502_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -55292,6 +55532,7 @@ const declaration_member_method_extern_private$502_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.returnType'));
 		case 'abstract':
@@ -55910,6 +56151,7 @@ const declaration_member_method_extern_private$502_statements = (
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -56299,6 +56541,7 @@ const declaration_member_method_extern_private$502_trailingExpression = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -56562,6 +56805,7 @@ const declaration_member_method_extern_public$502_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.extern.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
@@ -56682,6 +56926,7 @@ const declaration_member_method_extern_public$502_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -56846,6 +57091,7 @@ const declaration_member_method_extern_public$502_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -57019,6 +57265,7 @@ const declaration_member_method_extern_public$502_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.returnType'));
 		case 'abstract':
@@ -57637,6 +57884,7 @@ const declaration_member_method_extern_public$502_statements = (
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -58026,6 +58274,7 @@ const declaration_member_method_extern_public$502_trailingExpression = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -58293,6 +58542,7 @@ const declaration_member_method_extern_public_internal$502_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.extern.public.internal.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
@@ -58413,6 +58663,7 @@ const declaration_member_method_extern_public_internal$502_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -58577,6 +58828,7 @@ const declaration_member_method_extern_public_internal$502_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -58750,6 +59002,7 @@ const declaration_member_method_extern_public_internal$502_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.returnType'));
 		case 'abstract':
@@ -59368,6 +59621,7 @@ const declaration_member_method_extern_public_internal$502_statements = (
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -59757,6 +60011,7 @@ const declaration_member_method_extern_public_internal$502_trailingExpression = 
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -60024,6 +60279,7 @@ const declaration_member_method_extern_public_restricted$502_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.extern.public.restricted.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
@@ -60144,6 +60400,7 @@ const declaration_member_method_extern_public_restricted$502_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -60308,6 +60565,7 @@ const declaration_member_method_extern_public_restricted$502_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -60391,6 +60649,7 @@ const declaration_member_method_extern_public_restricted$502_path = (
 		case 'identifier.qualified':
 			return unbuilt('declaration.member.method.extern.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('declaration.member.method.extern.public.restricted.path', value);
@@ -60442,6 +60701,7 @@ const declaration_member_method_extern_public_restricted$502_path$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -60579,6 +60839,7 @@ const declaration_member_method_extern_public_restricted$502_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.returnType'));
 		case 'abstract':
@@ -61197,6 +61458,7 @@ const declaration_member_method_extern_public_restricted$502_statements = (
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -61586,6 +61848,7 @@ const declaration_member_method_extern_public_restricted$502_trailingExpression 
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -61808,6 +62071,7 @@ const declaration_member_method_private$502_name = (value: declaration_member_me
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
@@ -61928,6 +62192,7 @@ const declaration_member_method_private$502_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -62092,6 +62357,7 @@ const declaration_member_method_private$502_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -62259,6 +62525,7 @@ const declaration_member_method_private$502_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.returnType'));
 		case 'abstract':
@@ -62877,6 +63144,7 @@ const declaration_member_method_private$502_statements = (
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -63266,6 +63534,7 @@ const declaration_member_method_private$502_trailingExpression = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -63488,6 +63757,7 @@ const declaration_member_method_public$502_name = (value: declaration_member_met
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
@@ -63604,6 +63874,7 @@ const declaration_member_method_public$502_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -63764,6 +64035,7 @@ const declaration_member_method_public$502_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -63927,6 +64199,7 @@ const declaration_member_method_public$502_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.returnType'));
 		case 'abstract':
@@ -64544,6 +64817,7 @@ const declaration_member_method_public$502_statements = (
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -64933,6 +65207,7 @@ const declaration_member_method_public$502_trailingExpression = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -65167,6 +65442,7 @@ const declaration_member_method_public_internal$502_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.internal.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
@@ -65287,6 +65563,7 @@ const declaration_member_method_public_internal$502_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -65451,6 +65728,7 @@ const declaration_member_method_public_internal$502_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -65624,6 +65902,7 @@ const declaration_member_method_public_internal$502_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.returnType'));
 		case 'abstract':
@@ -66242,6 +66521,7 @@ const declaration_member_method_public_internal$502_statements = (
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -66631,6 +66911,7 @@ const declaration_member_method_public_internal$502_trailingExpression = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -66865,6 +67146,7 @@ const declaration_member_method_public_restricted$502_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.restricted.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
@@ -66985,6 +67267,7 @@ const declaration_member_method_public_restricted$502_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -67149,6 +67432,7 @@ const declaration_member_method_public_restricted$502_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -67232,6 +67516,7 @@ const declaration_member_method_public_restricted$502_path = (
 		case 'identifier.qualified':
 			return unbuilt('declaration.member.method.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('declaration.member.method.public.restricted.path', value);
@@ -67283,6 +67568,7 @@ const declaration_member_method_public_restricted$502_path$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -67420,6 +67706,7 @@ const declaration_member_method_public_restricted$502_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.returnType'));
 		case 'abstract':
@@ -68038,6 +68325,7 @@ const declaration_member_method_public_restricted$502_statements = (
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -68427,6 +68715,7 @@ const declaration_member_method_public_restricted$502_trailingExpression = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -68649,6 +68938,7 @@ const declaration_member_method_signature$504_name = (value: declaration_member_
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.signature.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.name'));
 		default:
@@ -68769,6 +69059,7 @@ const declaration_member_method_signature$504_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -68933,6 +69224,7 @@ const declaration_member_method_signature$504_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -69106,6 +69398,7 @@ const declaration_member_method_signature$504_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.returnType'));
 		case 'abstract':
@@ -69299,6 +69592,7 @@ const declaration_member_method_signature_extern$504_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.extern.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.name'));
 		default:
@@ -69419,6 +69713,7 @@ const declaration_member_method_signature_extern$504_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -69583,6 +69878,7 @@ const declaration_member_method_signature_extern$504_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -69756,6 +70052,7 @@ const declaration_member_method_signature_extern$504_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.returnType'));
 		case 'abstract':
@@ -69949,6 +70246,7 @@ const declaration_member_method_signature_extern_private$504_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.extern.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.name'));
 		default:
@@ -70069,6 +70367,7 @@ const declaration_member_method_signature_extern_private$504_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -70233,6 +70532,7 @@ const declaration_member_method_signature_extern_private$504_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -70406,6 +70706,7 @@ const declaration_member_method_signature_extern_private$504_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.returnType'));
 		case 'abstract':
@@ -70599,6 +70900,7 @@ const declaration_member_method_signature_extern_public$504_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.extern.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.name'));
 		default:
@@ -70719,6 +71021,7 @@ const declaration_member_method_signature_extern_public$504_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -70883,6 +71186,7 @@ const declaration_member_method_signature_extern_public$504_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -71056,6 +71360,7 @@ const declaration_member_method_signature_extern_public$504_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.returnType'));
 		case 'abstract':
@@ -71249,6 +71554,7 @@ const declaration_member_method_signature_extern_public_internal$504_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.extern.public.internal.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.name'));
 		default:
@@ -71369,6 +71675,7 @@ const declaration_member_method_signature_extern_public_internal$504_parameters 
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -71533,6 +71840,7 @@ const declaration_member_method_signature_extern_public_internal$504_parameters$
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -71707,6 +72015,7 @@ const declaration_member_method_signature_extern_public_internal$504_returnType 
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.returnType'));
 		case 'abstract':
@@ -71900,6 +72209,7 @@ const declaration_member_method_signature_extern_public_restricted$504_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.extern.public.restricted.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.name'));
 		default:
@@ -72020,6 +72330,7 @@ const declaration_member_method_signature_extern_public_restricted$504_parameter
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -72184,6 +72495,7 @@ const declaration_member_method_signature_extern_public_restricted$504_parameter
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -72268,6 +72580,7 @@ const declaration_member_method_signature_extern_public_restricted$504_path = (
 		case 'identifier.qualified':
 			return unbuilt('declaration.member.method.signature.extern.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('declaration.member.method.signature.extern.public.restricted.path', value);
@@ -72320,6 +72633,7 @@ const declaration_member_method_signature_extern_public_restricted$504_path$1 = 
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -72458,6 +72772,7 @@ const declaration_member_method_signature_extern_public_restricted$504_returnTyp
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.returnType'));
 		case 'abstract':
@@ -72618,6 +72933,7 @@ const declaration_member_method_signature_private$504_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.name'));
 		default:
@@ -72738,6 +73054,7 @@ const declaration_member_method_signature_private$504_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -72902,6 +73219,7 @@ const declaration_member_method_signature_private$504_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -73075,6 +73393,7 @@ const declaration_member_method_signature_private$504_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.returnType'));
 		case 'abstract':
@@ -73235,6 +73554,7 @@ const declaration_member_method_signature_public$504_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.name'));
 		default:
@@ -73355,6 +73675,7 @@ const declaration_member_method_signature_public$504_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -73519,6 +73840,7 @@ const declaration_member_method_signature_public$504_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -73692,6 +74014,7 @@ const declaration_member_method_signature_public$504_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.returnType'));
 		case 'abstract':
@@ -73852,6 +74175,7 @@ const declaration_member_method_signature_public_internal$504_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.internal.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.name'));
 		default:
@@ -73972,6 +74296,7 @@ const declaration_member_method_signature_public_internal$504_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -74136,6 +74461,7 @@ const declaration_member_method_signature_public_internal$504_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -74309,6 +74635,7 @@ const declaration_member_method_signature_public_internal$504_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.returnType'));
 		case 'abstract':
@@ -74469,6 +74796,7 @@ const declaration_member_method_signature_public_restricted$504_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.public.restricted.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.name'));
 		default:
@@ -74589,6 +74917,7 @@ const declaration_member_method_signature_public_restricted$504_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -74753,6 +75082,7 @@ const declaration_member_method_signature_public_restricted$504_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -74836,6 +75166,7 @@ const declaration_member_method_signature_public_restricted$504_path = (
 		case 'identifier.qualified':
 			return unbuilt('declaration.member.method.signature.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('declaration.member.method.signature.public.restricted.path', value);
@@ -74887,6 +75218,7 @@ const declaration_member_method_signature_public_restricted$504_path$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -75024,6 +75356,7 @@ const declaration_member_method_signature_public_restricted$504_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.returnType'));
 		case 'abstract':
@@ -75184,6 +75517,7 @@ const declaration_member_method_signature_static$504_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.name'));
 		default:
@@ -75304,6 +75638,7 @@ const declaration_member_method_signature_static$504_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -75468,6 +75803,7 @@ const declaration_member_method_signature_static$504_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -75641,6 +75977,7 @@ const declaration_member_method_signature_static$504_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.returnType'));
 		case 'abstract':
@@ -75834,6 +76171,7 @@ const declaration_member_method_signature_static_extern$504_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.extern.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.name'));
 		default:
@@ -75954,6 +76292,7 @@ const declaration_member_method_signature_static_extern$504_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -76118,6 +76457,7 @@ const declaration_member_method_signature_static_extern$504_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -76291,6 +76631,7 @@ const declaration_member_method_signature_static_extern$504_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.returnType'));
 		case 'abstract':
@@ -76484,6 +76825,7 @@ const declaration_member_method_signature_static_extern_private$504_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.extern.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.name'));
 		default:
@@ -76604,6 +76946,7 @@ const declaration_member_method_signature_static_extern_private$504_parameters =
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -76768,6 +77111,7 @@ const declaration_member_method_signature_static_extern_private$504_parameters$1
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -76942,6 +77286,7 @@ const declaration_member_method_signature_static_extern_private$504_returnType =
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.returnType'));
 		case 'abstract':
@@ -77135,6 +77480,7 @@ const declaration_member_method_signature_static_extern_public$504_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.extern.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.name'));
 		default:
@@ -77255,6 +77601,7 @@ const declaration_member_method_signature_static_extern_public$504_parameters = 
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -77419,6 +77766,7 @@ const declaration_member_method_signature_static_extern_public$504_parameters$1 
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -77593,6 +77941,7 @@ const declaration_member_method_signature_static_extern_public$504_returnType = 
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.returnType'));
 		case 'abstract':
@@ -77786,6 +78135,7 @@ const declaration_member_method_signature_static_extern_public_internal$504_name
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.extern.public.internal.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.name'));
 		default:
@@ -77906,6 +78256,7 @@ const declaration_member_method_signature_static_extern_public_internal$504_para
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -78070,6 +78421,7 @@ const declaration_member_method_signature_static_extern_public_internal$504_para
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -78244,6 +78596,7 @@ const declaration_member_method_signature_static_extern_public_internal$504_retu
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.returnType'));
 		case 'abstract':
@@ -78437,6 +78790,7 @@ const declaration_member_method_signature_static_extern_public_restricted$504_na
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.extern.public.restricted.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.name'));
 		default:
@@ -78557,6 +78911,7 @@ const declaration_member_method_signature_static_extern_public_restricted$504_pa
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -78721,6 +79076,7 @@ const declaration_member_method_signature_static_extern_public_restricted$504_pa
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -78805,6 +79161,7 @@ const declaration_member_method_signature_static_extern_public_restricted$504_pa
 		case 'identifier.qualified':
 			return unbuilt('declaration.member.method.signature.static.extern.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('declaration.member.method.signature.static.extern.public.restricted.path', value);
@@ -78857,6 +79214,7 @@ const declaration_member_method_signature_static_extern_public_restricted$504_pa
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -78995,6 +79353,7 @@ const declaration_member_method_signature_static_extern_public_restricted$504_re
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.returnType'));
 		case 'abstract':
@@ -79155,6 +79514,7 @@ const declaration_member_method_signature_static_private$504_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.name'));
 		default:
@@ -79275,6 +79635,7 @@ const declaration_member_method_signature_static_private$504_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -79439,6 +79800,7 @@ const declaration_member_method_signature_static_private$504_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -79612,6 +79974,7 @@ const declaration_member_method_signature_static_private$504_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.returnType'));
 		case 'abstract':
@@ -79772,6 +80135,7 @@ const declaration_member_method_signature_static_public$504_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.name'));
 		default:
@@ -79892,6 +80256,7 @@ const declaration_member_method_signature_static_public$504_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -80056,6 +80421,7 @@ const declaration_member_method_signature_static_public$504_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -80229,6 +80595,7 @@ const declaration_member_method_signature_static_public$504_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.returnType'));
 		case 'abstract':
@@ -80389,6 +80756,7 @@ const declaration_member_method_signature_static_public_internal$504_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.internal.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.name'));
 		default:
@@ -80509,6 +80877,7 @@ const declaration_member_method_signature_static_public_internal$504_parameters 
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -80673,6 +81042,7 @@ const declaration_member_method_signature_static_public_internal$504_parameters$
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -80847,6 +81217,7 @@ const declaration_member_method_signature_static_public_internal$504_returnType 
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.returnType'));
 		case 'abstract':
@@ -81007,6 +81378,7 @@ const declaration_member_method_signature_static_public_restricted$504_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.signature.static.public.restricted.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.name'));
 		default:
@@ -81127,6 +81499,7 @@ const declaration_member_method_signature_static_public_restricted$504_parameter
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -81291,6 +81664,7 @@ const declaration_member_method_signature_static_public_restricted$504_parameter
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -81375,6 +81749,7 @@ const declaration_member_method_signature_static_public_restricted$504_path = (
 		case 'identifier.qualified':
 			return unbuilt('declaration.member.method.signature.static.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('declaration.member.method.signature.static.public.restricted.path', value);
@@ -81427,6 +81802,7 @@ const declaration_member_method_signature_static_public_restricted$504_path$1 = 
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -81565,6 +81941,7 @@ const declaration_member_method_signature_static_public_restricted$504_returnTyp
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SignatureMethodDeclaration.returnType'));
 		case 'abstract':
@@ -81713,6 +82090,7 @@ const declaration_member_method_static$502_name = (value: declaration_member_met
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.static.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
@@ -81829,6 +82207,7 @@ const declaration_member_method_static$502_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -81989,6 +82368,7 @@ const declaration_member_method_static$502_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -82152,6 +82532,7 @@ const declaration_member_method_static$502_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.returnType'));
 		case 'abstract':
@@ -82769,6 +83150,7 @@ const declaration_member_method_static$502_statements = (
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -83158,6 +83540,7 @@ const declaration_member_method_static$502_trailingExpression = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -83421,6 +83804,7 @@ const declaration_member_method_static_extern$502_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.extern.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
@@ -83541,6 +83925,7 @@ const declaration_member_method_static_extern$502_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -83705,6 +84090,7 @@ const declaration_member_method_static_extern$502_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -83878,6 +84264,7 @@ const declaration_member_method_static_extern$502_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.returnType'));
 		case 'abstract':
@@ -84496,6 +84883,7 @@ const declaration_member_method_static_extern$502_statements = (
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -84885,6 +85273,7 @@ const declaration_member_method_static_extern$502_trailingExpression = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -85152,6 +85541,7 @@ const declaration_member_method_static_extern_private$502_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.extern.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
@@ -85272,6 +85662,7 @@ const declaration_member_method_static_extern_private$502_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -85436,6 +85827,7 @@ const declaration_member_method_static_extern_private$502_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -85609,6 +86001,7 @@ const declaration_member_method_static_extern_private$502_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.returnType'));
 		case 'abstract':
@@ -86227,6 +86620,7 @@ const declaration_member_method_static_extern_private$502_statements = (
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -86616,6 +87010,7 @@ const declaration_member_method_static_extern_private$502_trailingExpression = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -86883,6 +87278,7 @@ const declaration_member_method_static_extern_public$502_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.extern.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
@@ -87003,6 +87399,7 @@ const declaration_member_method_static_extern_public$502_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -87167,6 +87564,7 @@ const declaration_member_method_static_extern_public$502_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -87340,6 +87738,7 @@ const declaration_member_method_static_extern_public$502_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.returnType'));
 		case 'abstract':
@@ -87958,6 +88357,7 @@ const declaration_member_method_static_extern_public$502_statements = (
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -88347,6 +88747,7 @@ const declaration_member_method_static_extern_public$502_trailingExpression = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -88614,6 +89015,7 @@ const declaration_member_method_static_extern_public_internal$502_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.extern.public.internal.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
@@ -88734,6 +89136,7 @@ const declaration_member_method_static_extern_public_internal$502_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -88898,6 +89301,7 @@ const declaration_member_method_static_extern_public_internal$502_parameters$1 =
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -89072,6 +89476,7 @@ const declaration_member_method_static_extern_public_internal$502_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.returnType'));
 		case 'abstract':
@@ -89690,6 +90095,7 @@ const declaration_member_method_static_extern_public_internal$502_statements = (
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -90079,6 +90485,7 @@ const declaration_member_method_static_extern_public_internal$502_trailingExpres
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -90346,6 +90753,7 @@ const declaration_member_method_static_extern_public_restricted$502_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.extern.public.restricted.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
@@ -90466,6 +90874,7 @@ const declaration_member_method_static_extern_public_restricted$502_parameters =
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -90630,6 +91039,7 @@ const declaration_member_method_static_extern_public_restricted$502_parameters$1
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -90713,6 +91123,7 @@ const declaration_member_method_static_extern_public_restricted$502_path = (
 		case 'identifier.qualified':
 			return unbuilt('declaration.member.method.static.extern.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('declaration.member.method.static.extern.public.restricted.path', value);
@@ -90764,6 +91175,7 @@ const declaration_member_method_static_extern_public_restricted$502_path$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -90902,6 +91314,7 @@ const declaration_member_method_static_extern_public_restricted$502_returnType =
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.returnType'));
 		case 'abstract':
@@ -91520,6 +91933,7 @@ const declaration_member_method_static_extern_public_restricted$502_statements =
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -91909,6 +92323,7 @@ const declaration_member_method_static_extern_public_restricted$502_trailingExpr
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -92143,6 +92558,7 @@ const declaration_member_method_static_private$502_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
@@ -92263,6 +92679,7 @@ const declaration_member_method_static_private$502_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -92427,6 +92844,7 @@ const declaration_member_method_static_private$502_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -92600,6 +93018,7 @@ const declaration_member_method_static_private$502_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.returnType'));
 		case 'abstract':
@@ -93218,6 +93637,7 @@ const declaration_member_method_static_private$502_statements = (
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -93607,6 +94027,7 @@ const declaration_member_method_static_private$502_trailingExpression = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -93841,6 +94262,7 @@ const declaration_member_method_static_public$502_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
@@ -93961,6 +94383,7 @@ const declaration_member_method_static_public$502_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -94125,6 +94548,7 @@ const declaration_member_method_static_public$502_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -94298,6 +94722,7 @@ const declaration_member_method_static_public$502_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.returnType'));
 		case 'abstract':
@@ -94916,6 +95341,7 @@ const declaration_member_method_static_public$502_statements = (
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -95305,6 +95731,7 @@ const declaration_member_method_static_public$502_trailingExpression = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -95539,6 +95966,7 @@ const declaration_member_method_static_public_internal$502_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.internal.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
@@ -95659,6 +96087,7 @@ const declaration_member_method_static_public_internal$502_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -95823,6 +96252,7 @@ const declaration_member_method_static_public_internal$502_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -95996,6 +96426,7 @@ const declaration_member_method_static_public_internal$502_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.returnType'));
 		case 'abstract':
@@ -96614,6 +97045,7 @@ const declaration_member_method_static_public_internal$502_statements = (
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -97003,6 +97435,7 @@ const declaration_member_method_static_public_internal$502_trailingExpression = 
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -97237,6 +97670,7 @@ const declaration_member_method_static_public_restricted$502_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.restricted.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.name'));
 		default:
@@ -97357,6 +97791,7 @@ const declaration_member_method_static_public_restricted$502_parameters = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -97521,6 +97956,7 @@ const declaration_member_method_static_public_restricted$502_parameters$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -97604,6 +98040,7 @@ const declaration_member_method_static_public_restricted$502_path = (
 		case 'identifier.qualified':
 			return unbuilt('declaration.member.method.static.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('declaration.member.method.static.public.restricted.path', value);
@@ -97655,6 +98092,7 @@ const declaration_member_method_static_public_restricted$502_path$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -97792,6 +98230,7 @@ const declaration_member_method_static_public_restricted$502_returnType = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MethodDeclaration.returnType'));
 		case 'abstract':
@@ -98410,6 +98849,7 @@ const declaration_member_method_static_public_restricted$502_statements = (
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -98799,6 +99239,7 @@ const declaration_member_method_static_public_restricted$502_trailingExpression 
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -98997,6 +99438,7 @@ const declaration_module$396_name = (value: declaration_module$396_name$Item) =>
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ModItemExternal.name'));
 		default:
@@ -99019,6 +99461,7 @@ const declaration_module$397_name = (value: declaration_module$397_name$Item) =>
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ModItemInline.name'));
 		default:
@@ -99742,6 +100185,7 @@ const declaration_module_private$396_name = (value: declaration_module_private$3
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ModItemExternal.name'));
 		default:
@@ -99764,6 +100208,7 @@ const declaration_module_private$397_name = (value: declaration_module_private$3
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ModItemInline.name'));
 		default:
@@ -100124,6 +100569,7 @@ const declaration_module_public$396_name = (value: declaration_module_public$396
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ModItemExternal.name'));
 		default:
@@ -100146,6 +100592,7 @@ const declaration_module_public$397_name = (value: declaration_module_public$397
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ModItemInline.name'));
 		default:
@@ -100506,6 +100953,7 @@ const declaration_module_public_internal$396_name = (value: declaration_module_p
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.public.internal.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ModItemExternal.name'));
 		default:
@@ -100528,6 +100976,7 @@ const declaration_module_public_internal$397_name = (value: declaration_module_p
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.public.internal.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ModItemInline.name'));
 		default:
@@ -100894,6 +101343,7 @@ const declaration_module_public_restricted$396_name = (value: declaration_module
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.public.restricted.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ModItemExternal.name'));
 		default:
@@ -100927,6 +101377,7 @@ const declaration_module_public_restricted$396_path = (value: declaration_module
 		case 'identifier.qualified':
 			return unbuilt('declaration.module.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('declaration.module.public.restricted.path', value);
@@ -100972,6 +101423,7 @@ const declaration_module_public_restricted$396_path$1 = (value: declaration_modu
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -101002,6 +101454,7 @@ const declaration_module_public_restricted$397_name = (value: declaration_module
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.module.public.restricted.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ModItemInline.name'));
 		default:
@@ -101035,6 +101488,7 @@ const declaration_module_public_restricted$397_path = (value: declaration_module
 		case 'identifier.qualified':
 			return unbuilt('declaration.module.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('declaration.module.public.restricted.path', value);
@@ -101080,6 +101534,7 @@ const declaration_module_public_restricted$397_path$1 = (value: declaration_modu
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -101527,6 +101982,7 @@ const declaration_parameter$235_name = (value: declaration_parameter$496_235_377
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Parameter.name'));
 		case 'false':
@@ -101732,6 +102188,7 @@ const declaration_parameter$235_type = (value: declaration_parameter$496_235_377
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Parameter.type'));
 		case 'abstract':
@@ -101879,6 +102336,7 @@ const declaration_parameter$377_type = (value: declaration_parameter$496_235_377
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -102028,6 +102486,7 @@ const declaration_parameter$449_type = (value: declaration_parameter$496_235_377
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -102123,6 +102582,7 @@ const declaration_parameter$496_name = (value: declaration_parameter$496_235_377
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ClosureParameter.content'));
 		case 'false':
@@ -102394,6 +102854,7 @@ const declaration_parameter_receiver$458_type = (value: declaration_parameter_re
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ReceiverParameterDeclaration.type'));
 		case 'abstract':
@@ -102531,6 +102992,7 @@ const declaration_parameter_variadic$234_pattern = (value: declaration_parameter
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'VariadicParameter.pattern'));
 		case 'false':
@@ -102888,6 +103350,7 @@ const declaration_type_enum$201_name = (value: declaration_type_enum$201_name$It
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumItem.name'));
 		default:
@@ -103174,6 +103637,7 @@ const declaration_type_enum_private$201_name = (value: declaration_type_enum_pri
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumItem.name'));
 		default:
@@ -103466,6 +103930,7 @@ const declaration_type_enum_public$201_name = (value: declaration_type_enum_publ
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumItem.name'));
 		default:
@@ -103766,6 +104231,7 @@ const declaration_type_enum_public_internal$201_name = (value: declaration_type_
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.public.internal.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumItem.name'));
 		default:
@@ -104076,6 +104542,7 @@ const declaration_type_enum_public_restricted$201_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.enum.public.restricted.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'EnumItem.name'));
 		default:
@@ -104115,6 +104582,7 @@ const declaration_type_enum_public_restricted$201_path = (
 		case 'identifier.qualified':
 			return unbuilt('declaration.type.enum.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('declaration.type.enum.public.restricted.path', value);
@@ -104166,6 +104634,7 @@ const declaration_type_enum_public_restricted$201_path$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -104347,6 +104816,7 @@ const declaration_type_interface_trait$216_extends$item = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TraitBounds.bounds'));
 		case 'abstract':
@@ -104804,6 +105274,7 @@ const declaration_type_interface_trait$216_name = (value: declaration_type_inter
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.interface.trait.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TraitItem.name'));
 		default:
@@ -104987,6 +105458,7 @@ const declaration_type_interface_trait_private$216_extends$item = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TraitBounds.bounds'));
 		case 'abstract':
@@ -105454,6 +105926,7 @@ const declaration_type_interface_trait_private$216_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.interface.trait.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TraitItem.name'));
 		default:
@@ -105637,6 +106110,7 @@ const declaration_type_interface_trait_public$216_extends$item = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TraitBounds.bounds'));
 		case 'abstract':
@@ -106104,6 +106578,7 @@ const declaration_type_interface_trait_public$216_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.interface.trait.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TraitItem.name'));
 		default:
@@ -106287,6 +106762,7 @@ const declaration_type_interface_trait_public_internal$216_extends$item = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TraitBounds.bounds'));
 		case 'abstract':
@@ -106754,6 +107230,7 @@ const declaration_type_interface_trait_public_internal$216_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.interface.trait.public.internal.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TraitItem.name'));
 		default:
@@ -106937,6 +107414,7 @@ const declaration_type_interface_trait_public_restricted$216_extends$item = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TraitBounds.bounds'));
 		case 'abstract':
@@ -107404,6 +107882,7 @@ const declaration_type_interface_trait_public_restricted$216_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.interface.trait.public.restricted.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TraitItem.name'));
 		default:
@@ -107443,6 +107922,7 @@ const declaration_type_interface_trait_public_restricted$216_path = (
 		case 'identifier.qualified':
 			return unbuilt('declaration.type.interface.trait.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('declaration.type.interface.trait.public.restricted.path', value);
@@ -107494,6 +107974,7 @@ const declaration_type_interface_trait_public_restricted$216_path$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -107671,6 +108152,7 @@ const declaration_type_parameter$223_bounds$item = (value: declaration_type_para
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TraitBounds.bounds'));
 		case 'abstract':
@@ -107784,6 +108266,7 @@ const declaration_type_parameter$223_default = (value: declaration_type_paramete
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeParameter.default'));
 		case 'abstract':
@@ -107848,6 +108331,7 @@ const declaration_type_parameter$223_name = (value: declaration_type_parameter$2
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type_parameter.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeParameter.name'));
 		default:
@@ -107965,6 +108449,7 @@ const declaration_type_parameter_lifetime$224_bounds$item = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TraitBounds.bounds'));
 		case 'abstract':
@@ -108085,6 +108570,7 @@ const declaration_type_parameter_value$222_default = (value: declaration_type_pa
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type_parameter.value.default', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConstParameter.default'));
 		case 'false':
@@ -108187,6 +108673,7 @@ const declaration_type_parameter_value$222_name = (value: declaration_type_param
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type_parameter.value.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConstParameter.name'));
 		default:
@@ -108265,6 +108752,7 @@ const declaration_type_parameter_value$222_type = (value: declaration_type_param
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ConstParameter.type'));
 		case 'abstract':
@@ -108456,6 +108944,7 @@ const declaration_type_struct$452_name = (value: declaration_type_struct$452_nam
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StructItemNamed.name'));
 		default:
@@ -108618,6 +109107,7 @@ const declaration_type_struct$453_name = (value: declaration_type_struct$453_nam
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StructItemTuple.name'));
 		default:
@@ -108718,6 +109208,7 @@ const declaration_type_struct$454_name = (value: declaration_type_struct$454_nam
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StructItemUnit.name'));
 		default:
@@ -108894,6 +109385,7 @@ const declaration_type_struct_private$452_name = (value: declaration_type_struct
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StructItemNamed.name'));
 		default:
@@ -109076,6 +109568,7 @@ const declaration_type_struct_public$452_name = (value: declaration_type_struct_
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StructItemNamed.name'));
 		default:
@@ -109276,6 +109769,7 @@ const declaration_type_struct_public_internal$452_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.public.internal.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StructItemNamed.name'));
 		default:
@@ -109476,6 +109970,7 @@ const declaration_type_struct_public_restricted$452_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.public.restricted.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StructItemNamed.name'));
 		default:
@@ -109515,6 +110010,7 @@ const declaration_type_struct_public_restricted$452_path = (
 		case 'identifier.qualified':
 			return unbuilt('declaration.type.struct.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('declaration.type.struct.public.restricted.path', value);
@@ -109566,6 +110062,7 @@ const declaration_type_struct_public_restricted$452_path$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -109713,6 +110210,7 @@ const declaration_type_struct_tuple$453_name = (value: declaration_type_struct_t
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.tuple.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StructItemTuple.name'));
 		default:
@@ -109864,6 +110362,7 @@ const declaration_type_struct_tuple_private$453_name = (value: declaration_type_
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.tuple.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StructItemTuple.name'));
 		default:
@@ -110007,6 +110506,7 @@ const declaration_type_struct_tuple_public$453_name = (value: declaration_type_s
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.tuple.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StructItemTuple.name'));
 		default:
@@ -110164,6 +110664,7 @@ const declaration_type_struct_tuple_public_internal$453_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.tuple.public.internal.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StructItemTuple.name'));
 		default:
@@ -110321,6 +110822,7 @@ const declaration_type_struct_tuple_public_restricted$453_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.tuple.public.restricted.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StructItemTuple.name'));
 		default:
@@ -110360,6 +110862,7 @@ const declaration_type_struct_tuple_public_restricted$453_path = (
 		case 'identifier.qualified':
 			return unbuilt('declaration.type.struct.tuple.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('declaration.type.struct.tuple.public.restricted.path', value);
@@ -110411,6 +110914,7 @@ const declaration_type_struct_tuple_public_restricted$453_path$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -110525,6 +111029,7 @@ const declaration_type_struct_unit$454_name = (value: declaration_type_struct_un
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.unit.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StructItemUnit.name'));
 		default:
@@ -110629,6 +111134,7 @@ const declaration_type_struct_unit_private$454_name = (value: declaration_type_s
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.unit.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StructItemUnit.name'));
 		default:
@@ -110735,6 +111241,7 @@ const declaration_type_struct_unit_public$454_name = (value: declaration_type_st
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.struct.unit.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StructItemUnit.name'));
 		default:
@@ -110853,6 +111360,7 @@ const declaration_type_struct_unit_public_internal$454_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.unit.public.internal.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StructItemUnit.name'));
 		default:
@@ -110971,6 +111479,7 @@ const declaration_type_struct_unit_public_restricted$454_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.struct.unit.public.restricted.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StructItemUnit.name'));
 		default:
@@ -111010,6 +111519,7 @@ const declaration_type_struct_unit_public_restricted$454_path = (
 		case 'identifier.qualified':
 			return unbuilt('declaration.type.struct.unit.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('declaration.type.struct.unit.public.restricted.path', value);
@@ -111061,6 +111571,7 @@ const declaration_type_struct_unit_public_restricted$454_path$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -111199,6 +111710,7 @@ const declaration_type_type_alias$210_name = (value: declaration_type_type_alias
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.name'));
 		default:
@@ -111333,6 +111845,7 @@ const declaration_type_type_alias$210_value = (value: declaration_type_type_alia
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.value'));
 		case 'abstract':
@@ -111421,6 +111934,7 @@ const declaration_type_type_alias_associated$217_bounds$1 = (
 		case 'identifier.qualified':
 			return unbuilt('declaration.type.type_alias.associated.bounds', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return unbuilt('declaration.type.type_alias.associated.bounds', value);
 		case 'abstract':
@@ -111552,6 +112066,7 @@ const declaration_type_type_alias_associated$217_bounds$item = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TraitBounds.bounds'));
 		case 'abstract':
@@ -111611,6 +112126,7 @@ const declaration_type_type_alias_associated$217_name = (
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.associated.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssociatedType.name'));
 		default:
@@ -111743,6 +112259,7 @@ const declaration_type_type_alias_private$210_name = (value: declaration_type_ty
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.name'));
 		default:
@@ -111881,6 +112398,7 @@ const declaration_type_type_alias_private$210_value = (value: declaration_type_t
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.value'));
 		case 'abstract':
@@ -111993,6 +112511,7 @@ const declaration_type_type_alias_public$210_name = (value: declaration_type_typ
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.name'));
 		default:
@@ -112131,6 +112650,7 @@ const declaration_type_type_alias_public$210_value = (value: declaration_type_ty
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.value'));
 		case 'abstract':
@@ -112261,6 +112781,7 @@ const declaration_type_type_alias_public_internal$210_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.type_alias.public.internal.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.name'));
 		default:
@@ -112405,6 +112926,7 @@ const declaration_type_type_alias_public_internal$210_value = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.value'));
 		case 'abstract':
@@ -112535,6 +113057,7 @@ const declaration_type_type_alias_public_restricted$210_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.type_alias.public.restricted.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.name'));
 		default:
@@ -112574,6 +113097,7 @@ const declaration_type_type_alias_public_restricted$210_path = (
 		case 'identifier.qualified':
 			return unbuilt('declaration.type.type_alias.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('declaration.type.type_alias.public.restricted.path', value);
@@ -112625,6 +113149,7 @@ const declaration_type_type_alias_public_restricted$210_path$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -112777,6 +113302,7 @@ const declaration_type_type_alias_public_restricted$210_value = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.value'));
 		case 'abstract':
@@ -112939,6 +113465,7 @@ const declaration_type_union$200_name = (value: declaration_type_union$200_name$
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.union.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'UnionItem.name'));
 		default:
@@ -113115,6 +113642,7 @@ const declaration_type_union_private$200_name = (value: declaration_type_union_p
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.union.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'UnionItem.name'));
 		default:
@@ -113297,6 +113825,7 @@ const declaration_type_union_public$200_name = (value: declaration_type_union_pu
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.union.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'UnionItem.name'));
 		default:
@@ -113493,6 +114022,7 @@ const declaration_type_union_public_internal$200_name = (
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.union.public.internal.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'UnionItem.name'));
 		default:
@@ -113693,6 +114223,7 @@ const declaration_type_union_public_restricted$200_name = (
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.type.union.public.restricted.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'UnionItem.name'));
 		default:
@@ -113732,6 +114263,7 @@ const declaration_type_union_public_restricted$200_path = (
 		case 'identifier.qualified':
 			return unbuilt('declaration.type.union.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('declaration.type.union.public.restricted.path', value);
@@ -113783,6 +114315,7 @@ const declaration_type_union_public_restricted$200_path$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -113877,6 +114410,7 @@ const declaration_variable$209_name = (value: declaration_variable$Slots['name']
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.name', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StaticItem.name'));
 		default:
@@ -113955,6 +114489,7 @@ const declaration_variable$209_type = (value: declaration_variable$Slots['type']
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StaticItem.type'));
 		case 'abstract':
@@ -114250,6 +114785,7 @@ const declaration_variable$209_value = (value: declaration_variable$Slots['value
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StaticItem.value'));
 		case 'false':
@@ -114442,6 +114978,7 @@ const declaration_variable$225_name = (value: declaration_variable$Slots['name']
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'LetDeclaration.name'));
 		case 'false':
@@ -114650,6 +115187,7 @@ const declaration_variable$225_type = (value: declaration_variable$Slots['type']
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'LetDeclaration.type'));
 		case 'abstract':
@@ -114945,6 +115483,7 @@ const declaration_variable$225_value = (value: declaration_variable$Slots['value
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'LetDeclaration.value'));
 		case 'false':
@@ -115083,6 +115622,7 @@ const declaration_variable_private$209_name = (value: declaration_variable_priva
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.private.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StaticItem.name'));
 		default:
@@ -115161,6 +115701,7 @@ const declaration_variable_private$209_type = (value: declaration_variable_priva
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StaticItem.type'));
 		case 'abstract':
@@ -115456,6 +115997,7 @@ const declaration_variable_private$209_value = (value: declaration_variable_priv
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StaticItem.value'));
 		case 'false':
@@ -115594,6 +116136,7 @@ const declaration_variable_public$209_name = (value: declaration_variable_public
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.public.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StaticItem.name'));
 		default:
@@ -115672,6 +116215,7 @@ const declaration_variable_public$209_type = (value: declaration_variable_public
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StaticItem.type'));
 		case 'abstract':
@@ -115967,6 +116511,7 @@ const declaration_variable_public$209_value = (value: declaration_variable_publi
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StaticItem.value'));
 		case 'false':
@@ -116105,6 +116650,7 @@ const declaration_variable_public_internal$209_name = (value: declaration_variab
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.public.internal.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StaticItem.name'));
 		default:
@@ -116183,6 +116729,7 @@ const declaration_variable_public_internal$209_type = (value: declaration_variab
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StaticItem.type'));
 		case 'abstract':
@@ -116478,6 +117025,7 @@ const declaration_variable_public_internal$209_value = (value: declaration_varia
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StaticItem.value'));
 		case 'false':
@@ -116618,6 +117166,7 @@ const declaration_variable_public_restricted$209_name = (
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.public.restricted.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StaticItem.name'));
 		default:
@@ -116653,6 +117202,7 @@ const declaration_variable_public_restricted$209_path = (
 		case 'identifier.qualified':
 			return unbuilt('declaration.variable.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('declaration.variable.public.restricted.path', value);
@@ -116700,6 +117250,7 @@ const declaration_variable_public_restricted$209_path$1 = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -116788,6 +117339,7 @@ const declaration_variable_public_restricted$209_type = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StaticItem.type'));
 		case 'abstract':
@@ -117086,6 +117638,7 @@ const declaration_variable_public_restricted$209_value = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StaticItem.value'));
 		case 'false':
@@ -117477,6 +118030,7 @@ const element_attributed$374_value = (value: element_attributed$Slots['value']) 
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AttributedElement.expression'));
 		case 'false':
@@ -117671,6 +118225,7 @@ const element_predicate$395_bounded = (value: element_predicate$Slots['bounded']
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'WherePredicateTypeBound.bounded'));
 		case 'abstract':
@@ -117800,6 +118355,7 @@ const element_predicate$395_bounds$item = (value: element_predicate$Slots['bound
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TraitBounds.bounds'));
 		case 'abstract':
@@ -117996,6 +118552,7 @@ const element_predicate_lifetime$394_bounds$item = (value: element_predicate_lif
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TraitBounds.bounds'));
 		case 'abstract':
@@ -118284,6 +118841,7 @@ const element_struct_base$286_value = (value: element_struct_base$Slots['value']
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BaseFieldInitializer.value'));
 		case 'false':
@@ -118445,6 +119003,7 @@ const element_struct_field$284_name = (value: element_struct_field$284_name$Item
 	if (value === null || typeof value !== 'object') return unbuilt('element.struct.field.name', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ShorthandFieldInitializer.name'));
 		case 'integer':
@@ -118505,6 +119064,7 @@ const element_struct_field$285_name = (value: element_struct_field$285_name$Item
 	if (value === null || typeof value !== 'object') return unbuilt('element.struct.field.name', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FieldInitializer.name'));
 		case 'integer':
@@ -118770,6 +119330,7 @@ const element_struct_field$285_value = (value: element_struct_field$Slots['value
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FieldInitializer.value'));
 		case 'false':
@@ -118978,6 +119539,7 @@ const element_type_argument$435_argument = (value: element_type_argument$Slots['
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeArgument.content'));
 		case 'false':
@@ -119183,6 +119745,7 @@ const element_type_argument$435_bounds = (value: element_type_argument$Slots['bo
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TraitBounds.bounds'));
 		case 'abstract':
@@ -119240,6 +119803,7 @@ const element_type_binding$251_associatedType = (value: element_type_binding$251
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('element.type_binding.associatedType', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeBinding.associatedType'));
 		default:
@@ -119318,6 +119882,7 @@ const element_type_binding$251_type = (value: element_type_binding$Slots['type']
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeBinding.type'));
 		case 'abstract':
@@ -119635,6 +120200,7 @@ const expression_assignment$271_left = (value: expression_assignment$Slots['left
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssignmentExpression.left'));
 		case 'false':
@@ -120004,6 +120570,7 @@ const expression_assignment$271_right = (value: expression_assignment$Slots['rig
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssignmentExpression.right'));
 		case 'false':
@@ -120373,6 +120940,7 @@ const expression_assignment_compound_add$272_left = (value: expression_assignmen
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'CompoundAssignmentExpr.left'));
 		case 'false':
@@ -120742,6 +121310,7 @@ const expression_assignment_compound_add$272_right = (value: expression_assignme
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'CompoundAssignmentExpr.right'));
 		case 'false':
@@ -121114,6 +121683,7 @@ const expression_assignment_compound_bitwise_and$272_left = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'CompoundAssignmentExpr.left'));
 		case 'false':
@@ -121486,6 +122056,7 @@ const expression_assignment_compound_bitwise_and$272_right = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'CompoundAssignmentExpr.right'));
 		case 'false':
@@ -121858,6 +122429,7 @@ const expression_assignment_compound_bitwise_or$272_left = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'CompoundAssignmentExpr.left'));
 		case 'false':
@@ -122230,6 +122802,7 @@ const expression_assignment_compound_bitwise_or$272_right = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'CompoundAssignmentExpr.right'));
 		case 'false':
@@ -122602,6 +123175,7 @@ const expression_assignment_compound_bitwise_xor$272_left = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'CompoundAssignmentExpr.left'));
 		case 'false':
@@ -122974,6 +123548,7 @@ const expression_assignment_compound_bitwise_xor$272_right = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'CompoundAssignmentExpr.right'));
 		case 'false':
@@ -123343,6 +123918,7 @@ const expression_assignment_compound_divide$272_left = (value: expression_assign
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'CompoundAssignmentExpr.left'));
 		case 'false':
@@ -123714,6 +124290,7 @@ const expression_assignment_compound_divide$272_right = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'CompoundAssignmentExpr.right'));
 		case 'false':
@@ -124083,6 +124660,7 @@ const expression_assignment_compound_modulo$272_left = (value: expression_assign
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'CompoundAssignmentExpr.left'));
 		case 'false':
@@ -124454,6 +125032,7 @@ const expression_assignment_compound_modulo$272_right = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'CompoundAssignmentExpr.right'));
 		case 'false':
@@ -124826,6 +125405,7 @@ const expression_assignment_compound_multiply$272_left = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'CompoundAssignmentExpr.left'));
 		case 'false':
@@ -125198,6 +125778,7 @@ const expression_assignment_compound_multiply$272_right = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'CompoundAssignmentExpr.right'));
 		case 'false':
@@ -125570,6 +126151,7 @@ const expression_assignment_compound_shift_left$272_left = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'CompoundAssignmentExpr.left'));
 		case 'false':
@@ -125942,6 +126524,7 @@ const expression_assignment_compound_shift_left$272_right = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'CompoundAssignmentExpr.right'));
 		case 'false':
@@ -126314,6 +126897,7 @@ const expression_assignment_compound_shift_right$272_left = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'CompoundAssignmentExpr.left'));
 		case 'false':
@@ -126686,6 +127270,7 @@ const expression_assignment_compound_shift_right$272_right = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'CompoundAssignmentExpr.right'));
 		case 'false':
@@ -127058,6 +127643,7 @@ const expression_assignment_compound_subtract$272_left = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'CompoundAssignmentExpr.left'));
 		case 'false':
@@ -127430,6 +128016,7 @@ const expression_assignment_compound_subtract$272_right = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'CompoundAssignmentExpr.right'));
 		case 'false':
@@ -127799,6 +128386,7 @@ const expression_await$307_expression = (value: expression_await$Slots['expressi
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AwaitExpression.expression'));
 		case 'false':
@@ -128168,6 +128756,7 @@ const expression_binary_arithmetic_add$270_left = (value: expression_binary_arit
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
@@ -128537,6 +129126,7 @@ const expression_binary_arithmetic_add$270_right = (value: expression_binary_ari
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
@@ -128906,6 +129496,7 @@ const expression_binary_arithmetic_divide$270_left = (value: expression_binary_a
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
@@ -129275,6 +129866,7 @@ const expression_binary_arithmetic_divide$270_right = (value: expression_binary_
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
@@ -129644,6 +130236,7 @@ const expression_binary_arithmetic_modulo$270_left = (value: expression_binary_a
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
@@ -130013,6 +130606,7 @@ const expression_binary_arithmetic_modulo$270_right = (value: expression_binary_
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
@@ -130382,6 +130976,7 @@ const expression_binary_arithmetic_multiply$270_left = (value: expression_binary
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
@@ -130753,6 +131348,7 @@ const expression_binary_arithmetic_multiply$270_right = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
@@ -131122,6 +131718,7 @@ const expression_binary_arithmetic_subtract$270_left = (value: expression_binary
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
@@ -131493,6 +132090,7 @@ const expression_binary_arithmetic_subtract$270_right = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
@@ -131862,6 +132460,7 @@ const expression_binary_bitwise_and$270_left = (value: expression_binary_bitwise
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
@@ -132231,6 +132830,7 @@ const expression_binary_bitwise_and$270_right = (value: expression_binary_bitwis
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
@@ -132600,6 +133200,7 @@ const expression_binary_bitwise_or$270_left = (value: expression_binary_bitwise_
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
@@ -132969,6 +133570,7 @@ const expression_binary_bitwise_or$270_right = (value: expression_binary_bitwise
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
@@ -133338,6 +133940,7 @@ const expression_binary_bitwise_xor$270_left = (value: expression_binary_bitwise
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
@@ -133707,6 +134310,7 @@ const expression_binary_bitwise_xor$270_right = (value: expression_binary_bitwis
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
@@ -134076,6 +134680,7 @@ const expression_binary_comparison_equal$270_left = (value: expression_binary_co
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
@@ -134445,6 +135050,7 @@ const expression_binary_comparison_equal$270_right = (value: expression_binary_c
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
@@ -134814,6 +135420,7 @@ const expression_binary_comparison_greater$270_left = (value: expression_binary_
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
@@ -135183,6 +135790,7 @@ const expression_binary_comparison_greater$270_right = (value: expression_binary
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
@@ -135555,6 +136163,7 @@ const expression_binary_comparison_greater_equal$270_left = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
@@ -135927,6 +136536,7 @@ const expression_binary_comparison_greater_equal$270_right = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
@@ -136296,6 +136906,7 @@ const expression_binary_comparison_less$270_left = (value: expression_binary_com
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
@@ -136665,6 +137276,7 @@ const expression_binary_comparison_less$270_right = (value: expression_binary_co
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
@@ -137037,6 +137649,7 @@ const expression_binary_comparison_less_equal$270_left = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
@@ -137409,6 +138022,7 @@ const expression_binary_comparison_less_equal$270_right = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
@@ -137780,6 +138394,7 @@ const expression_binary_comparison_not_equal$270_left = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
@@ -138152,6 +138767,7 @@ const expression_binary_comparison_not_equal$270_right = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
@@ -138521,6 +139137,7 @@ const expression_binary_logical_and$270_left = (value: expression_binary_logical
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
@@ -138890,6 +139507,7 @@ const expression_binary_logical_and$270_right = (value: expression_binary_logica
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
@@ -139259,6 +139877,7 @@ const expression_binary_logical_or$270_left = (value: expression_binary_logical_
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
@@ -139628,6 +140247,7 @@ const expression_binary_logical_or$270_right = (value: expression_binary_logical
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
@@ -139997,6 +140617,7 @@ const expression_binary_shift_left$270_count = (value: expression_binary_shift_l
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
@@ -140366,6 +140987,7 @@ const expression_binary_shift_left$270_operand = (value: expression_binary_shift
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
@@ -140735,6 +141357,7 @@ const expression_binary_shift_right$270_count = (value: expression_binary_shift_
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.right'));
 		case 'false':
@@ -141104,6 +141727,7 @@ const expression_binary_shift_right$270_operand = (value: expression_binary_shif
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BinaryExpression.left'));
 		case 'false':
@@ -141492,6 +142116,7 @@ const expression_call$276_arguments = (value: expression_call$Slots['arguments']
 		case 'identifier.qualified':
 			return b.arguments(b.argumentsElements(identifier_qualified$263(value)));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.arguments(
 				b.argumentsElements(identifier_simple$1(admittedStructure(value, refusedWords0, 'Argument.expression')))
@@ -141866,6 +142491,7 @@ const expression_call$276_arguments$item = (value: expression_call$Slots['argume
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Argument.expression'));
 		case 'false':
@@ -142215,6 +142841,7 @@ const expression_call$276_callee = (value: expression_call$Slots['callee']) => {
 		case 'expression.yield':
 			return expression_yield$275(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, 'self')
 				? 128
@@ -142503,6 +143130,7 @@ const expression_call$276_callee$1 = (value: expression_call$Slots['callee']) =>
 		case 'expression.yield':
 			return unbuilt('expression.call.callee', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'GenericFunction.function'));
 		case 'false':
@@ -142666,6 +143294,7 @@ const expression_call_macro$259_callee = (value: expression_call_macro$Slots['ca
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MacroInvocation.callee'));
 		default:
@@ -142938,6 +143567,7 @@ const expression_call_member$276_arguments = (value: expression_call_member$Slot
 		case 'identifier.qualified':
 			return b.arguments(b.argumentsElements(identifier_qualified$263(value)));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.arguments(
 				b.argumentsElements(identifier_simple$1(admittedStructure(value, refusedWords0, 'Argument.expression')))
@@ -143312,6 +143942,7 @@ const expression_call_member$276_arguments$item = (value: expression_call_member
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Argument.expression'));
 		case 'false':
@@ -143750,6 +144381,7 @@ const expression_call_qualified$276_arguments$item = (value: expression_call_qua
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Argument.expression'));
 		case 'false':
@@ -144189,6 +144821,7 @@ const expression_cast_conversion$273_expression = (value: expression_cast_conver
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeCastExpression.expression'));
 		case 'false':
@@ -144383,6 +145016,7 @@ const expression_cast_conversion$273_type = (value: expression_cast_conversion$S
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeCastExpression.type'));
 		case 'abstract':
@@ -144681,6 +145315,7 @@ const expression_collection_list$451_elements$item = (value: expression_collecti
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ArrayExpressionListElements.items'));
 		case 'false':
@@ -145050,6 +145685,7 @@ const expression_collection_list_repeat$450_element = (value: expression_collect
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ArrayExpressionRepeat.element'));
 		case 'false':
@@ -145419,6 +146055,7 @@ const expression_collection_list_repeat$450_length = (value: expression_collecti
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ArrayExpressionRepeat.length'));
 		case 'false':
@@ -145588,6 +146225,7 @@ const expression_collection_struct$282_type = (value: expression_collection_stru
 		case 'identifier.qualified':
 			return identifier_qualified$264(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StructExpression.type'));
 		case 'turbofish':
@@ -145847,6 +146485,7 @@ const expression_collection_tuple$280_elements$item = (value: expression_collect
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TupleExpressionElements.items'));
 		case 'false':
@@ -145994,6 +146633,7 @@ const expression_instantiation$245_function = (value: expression_instantiation$S
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'GenericFunction.function'));
 		default:
@@ -146169,6 +146809,7 @@ const expression_lambda$381_returnType = (value: expression_lambda$Slots['return
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ClosureExpressionBlock.returnType'));
 		case 'abstract':
@@ -146784,6 +147425,7 @@ const expression_lambda$381_statements = (value: expression_lambda$Slots['statem
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -147170,6 +147812,7 @@ const expression_lambda$381_trailingExpression = (value: expression_lambda$Slots
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -147543,6 +148186,7 @@ const expression_lambda$382_body = (value: expression_lambda$Slots['body']) => {
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -148308,6 +148952,7 @@ const expression_lambda$382_statements = (value: expression_lambda$Slots['statem
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -148694,6 +149339,7 @@ const expression_lambda$382_trailingExpression = (value: expression_lambda$Slots
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -149063,6 +149709,7 @@ const expression_member$308_object = (value: expression_member$Slots['object']) 
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FieldExpression.object'));
 		case 'false':
@@ -149205,6 +149852,7 @@ const expression_member$308_property = (value: expression_member$308_property$It
 	if (value === null || typeof value !== 'object') return unbuilt('expression.member.property', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FieldExpression.property'));
 		case 'integer':
@@ -149470,6 +150118,7 @@ const expression_parenthesized$279_expression = (value: expression_parenthesized
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ParenthesizedExpression.expression'));
 		case 'false':
@@ -149839,6 +150488,7 @@ const expression_propagate$268_argument = (value: expression_propagate$Slots['ar
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TryExpression.argument'));
 		case 'false':
@@ -150206,6 +150856,7 @@ const expression_range$402_start = (value: expression_range$Slots['start']) => {
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'RangeExpressionLowerBounded.start'));
 		case 'false':
@@ -150575,6 +151226,7 @@ const expression_range_exclusive$401_end = (value: expression_range_exclusive$Sl
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'RangeExpressionBounded.end'));
 		case 'false':
@@ -150944,6 +151596,7 @@ const expression_range_exclusive$401_start = (value: expression_range_exclusive$
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'RangeExpressionBounded.start'));
 		case 'false':
@@ -151313,6 +151966,7 @@ const expression_range_exclusive$402_start = (value: expression_range_exclusive$
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'RangeExpressionLowerBounded.start'));
 		case 'false':
@@ -151682,6 +152336,7 @@ const expression_range_exclusive$403_end = (value: expression_range_exclusive$Sl
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'RangeExpressionUpperBounded.end'));
 		case 'false':
@@ -152051,6 +152706,7 @@ const expression_range_inclusive$401_end = (value: expression_range_inclusive$Sl
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'RangeExpressionBounded.end'));
 		case 'false':
@@ -152420,6 +153076,7 @@ const expression_range_inclusive$401_start = (value: expression_range_inclusive$
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'RangeExpressionBounded.start'));
 		case 'false':
@@ -152789,6 +153446,7 @@ const expression_range_inclusive$403_end = (value: expression_range_inclusive$Sl
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'RangeExpressionUpperBounded.end'));
 		case 'false':
@@ -153158,6 +153816,7 @@ const expression_range_inclusive_legacy$401_end = (value: expression_range_inclu
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'RangeExpressionBounded.end'));
 		case 'false':
@@ -153527,6 +154186,7 @@ const expression_range_inclusive_legacy$401_start = (value: expression_range_inc
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'RangeExpressionBounded.start'));
 		case 'false':
@@ -153896,6 +154556,7 @@ const expression_reference$383_argument = (value: expression_reference$Slots['ar
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ReferenceExpressionRaw.argument'));
 		case 'false':
@@ -154265,6 +154926,7 @@ const expression_reference$384_argument = (value: expression_reference$Slots['ar
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ReferenceExpressionRawMutable.argument'));
 		case 'false':
@@ -154634,6 +155296,7 @@ const expression_reference$385_argument = (value: expression_reference$Slots['ar
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ReferenceExpressionMutable.argument'));
 		case 'false':
@@ -155003,6 +155666,7 @@ const expression_reference$386_argument = (value: expression_reference$Slots['ar
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ReferenceExpressionBare.argument'));
 		case 'false':
@@ -155372,6 +156036,7 @@ const expression_subscript$306_index = (value: expression_subscript$Slots['index
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'IndexExpression.index'));
 		case 'false':
@@ -155741,6 +156406,7 @@ const expression_subscript$306_object = (value: expression_subscript$Slots['obje
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'IndexExpression.object'));
 		case 'false':
@@ -156110,6 +156776,7 @@ const expression_unary_deref$267_argument = (value: expression_unary_deref$Slots
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'UnaryExpression.argument'));
 		case 'false':
@@ -156479,6 +157146,7 @@ const expression_unary_negation$267_argument = (value: expression_unary_negation
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'UnaryExpression.argument'));
 		case 'false':
@@ -156848,6 +157516,7 @@ const expression_unary_not$267_argument = (value: expression_unary_not$Slots['ar
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'UnaryExpression.argument'));
 		case 'false':
@@ -157217,6 +157886,7 @@ const expression_yield$275_expression = (value: expression_yield$Slots['expressi
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'YieldExpression.expression'));
 		case 'false':
@@ -157920,6 +158590,7 @@ const file$179_statements = (value: file$Slots['statements']) => {
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -158075,6 +158746,7 @@ const identifier_label$303_name = (value: identifier_label$303_name$Item) => {
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.label.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Label.name'));
 		default:
@@ -158097,6 +158769,7 @@ const identifier_lifetime$240_name = (value: identifier_lifetime$240_name$Item) 
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.lifetime.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords4, 'Lifetime.name'));
 		default:
@@ -158127,6 +158800,7 @@ const identifier_qualified$263_name = (value: identifier_qualified$263_name$Item
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return statesOnly(value, 'super')
@@ -158174,6 +158848,7 @@ const identifier_qualified$263_qualifier = (value: identifier_qualified$263_264$
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			if (value.$value === 'crate') return identifier_simple$130(value);
@@ -158211,6 +158886,7 @@ const identifier_qualified$264_name = (value: identifier_qualified$264_name$Item
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'QualifiedIdentifier.name'));
 		default:
@@ -158255,6 +158931,7 @@ const identifier_qualified$264_qualifier = (value: identifier_qualified$263_264$
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			if (value.$value === 'crate') return identifier_simple$130(value);
@@ -158292,6 +158969,7 @@ const identifier_qualified$265_name = (value: identifier_qualified$265_name$Item
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'QualifiedIdentifier.name'));
 		default:
@@ -158336,6 +159014,7 @@ const identifier_qualified$265_qualifier = (value: identifier_qualified$265$Slot
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			if (value.$value === 'crate') return identifier_simple$130(value);
@@ -158981,6 +159660,7 @@ const macro_group$420_tokens = (value: macro_group$420_tokens$Item) => {
 	if (value === null || typeof value !== 'object') return unbuilt('macro.group.tokens', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier_simple$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier_simple$130(value));
@@ -159406,6 +160086,7 @@ const macro_group$421_tokens = (value: macro_group$421_tokens$Item) => {
 	if (value === null || typeof value !== 'object') return unbuilt('macro.group.tokens', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier_simple$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier_simple$130(value));
@@ -159831,6 +160512,7 @@ const macro_group$422_tokens = (value: macro_group$422_tokens$Item) => {
 	if (value === null || typeof value !== 'object') return unbuilt('macro.group.tokens', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier_simple$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier_simple$130(value));
@@ -160256,6 +160938,7 @@ const macro_group_brace$422_tokens = (value: macro_group_brace$422_tokens$Item) 
 	if (value === null || typeof value !== 'object') return unbuilt('macro.group.brace.tokens', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier_simple$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier_simple$130(value));
@@ -160681,6 +161364,7 @@ const macro_group_bracket$421_tokens = (value: macro_group_bracket$421_tokens$It
 	if (value === null || typeof value !== 'object') return unbuilt('macro.group.bracket.tokens', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier_simple$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier_simple$130(value));
@@ -161106,6 +161790,7 @@ const macro_group_paren$420_tokens = (value: macro_group_paren$420_tokens$Item) 
 	if (value === null || typeof value !== 'object') return unbuilt('macro.group.paren.tokens', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier_simple$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier_simple$130(value));
@@ -161893,6 +162578,7 @@ const macro_repetition_one_or_more$188_tokens = (value: macro_repetition_one_or_
 	if (value === null || typeof value !== 'object') return unbuilt('macro.repetition.one_or_more.tokens', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier_simple$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier_simple$130(value));
@@ -162050,7 +162736,7 @@ const macro_repetition_one_or_more$188_tokens = (value: macro_repetition_one_or_
 		case 'edition_2021':
 		case 'macro.identifier.metavariable.expression.edition_2021':
 			return macro_identifier_metavariable_expression_edition_2021$187(value);
-		case 'identifier':
+		case 'metavariable.identifier':
 		case 'macro.identifier.metavariable.identifier':
 			return macro_identifier_metavariable_identifier$187(value);
 		case 'item':
@@ -162393,6 +163079,7 @@ const macro_repetition_one_or_more$191_tokens = (value: macro_repetition_one_or_
 	if (value === null || typeof value !== 'object') return unbuilt('macro.repetition.one_or_more.tokens', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier_simple$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier_simple$130(value));
@@ -162848,6 +163535,7 @@ const macro_repetition_zero_or_more$188_tokens = (value: macro_repetition_zero_o
 	if (value === null || typeof value !== 'object') return unbuilt('macro.repetition.zero_or_more.tokens', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier_simple$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier_simple$130(value));
@@ -163005,7 +163693,7 @@ const macro_repetition_zero_or_more$188_tokens = (value: macro_repetition_zero_o
 		case 'edition_2021':
 		case 'macro.identifier.metavariable.expression.edition_2021':
 			return macro_identifier_metavariable_expression_edition_2021$187(value);
-		case 'identifier':
+		case 'metavariable.identifier':
 		case 'macro.identifier.metavariable.identifier':
 			return macro_identifier_metavariable_identifier$187(value);
 		case 'item':
@@ -163348,6 +164036,7 @@ const macro_repetition_zero_or_more$191_tokens = (value: macro_repetition_zero_o
 	if (value === null || typeof value !== 'object') return unbuilt('macro.repetition.zero_or_more.tokens', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier_simple$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier_simple$130(value));
@@ -163803,6 +164492,7 @@ const macro_repetition_zero_or_one$188_tokens = (value: macro_repetition_zero_or
 	if (value === null || typeof value !== 'object') return unbuilt('macro.repetition.zero_or_one.tokens', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier_simple$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier_simple$130(value));
@@ -163960,7 +164650,7 @@ const macro_repetition_zero_or_one$188_tokens = (value: macro_repetition_zero_or
 		case 'edition_2021':
 		case 'macro.identifier.metavariable.expression.edition_2021':
 			return macro_identifier_metavariable_expression_edition_2021$187(value);
-		case 'identifier':
+		case 'metavariable.identifier':
 		case 'macro.identifier.metavariable.identifier':
 			return macro_identifier_metavariable_identifier$187(value);
 		case 'item':
@@ -164303,6 +164993,7 @@ const macro_repetition_zero_or_one$191_tokens = (value: macro_repetition_zero_or
 	if (value === null || typeof value !== 'object') return unbuilt('macro.repetition.zero_or_one.tokens', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier_simple$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier_simple$130(value));
@@ -164742,6 +165433,7 @@ const macro_token_tree_brace$416_tokens = (value: macro_token_tree_brace$416_tok
 	if (value === null || typeof value !== 'object') return unbuilt('macro.token_tree.brace.tokens', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier_simple$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier_simple$130(value));
@@ -164899,7 +165591,7 @@ const macro_token_tree_brace$416_tokens = (value: macro_token_tree_brace$416_tok
 		case 'edition_2021':
 		case 'macro.identifier.metavariable.expression.edition_2021':
 			return macro_identifier_metavariable_expression_edition_2021$187(value);
-		case 'identifier':
+		case 'metavariable.identifier':
 		case 'macro.identifier.metavariable.identifier':
 			return macro_identifier_metavariable_identifier$187(value);
 		case 'item':
@@ -165226,6 +165918,7 @@ const macro_token_tree_brace$419_tokens = (value: macro_token_tree_brace$419$Slo
 	if (value === null || typeof value !== 'object') return unbuilt('macro.token_tree.brace.tokens', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier_simple$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier_simple$130(value));
@@ -165665,6 +166358,7 @@ const macro_token_tree_bracket$415_tokens = (value: macro_token_tree_bracket$415
 	if (value === null || typeof value !== 'object') return unbuilt('macro.token_tree.bracket.tokens', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier_simple$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier_simple$130(value));
@@ -165822,7 +166516,7 @@ const macro_token_tree_bracket$415_tokens = (value: macro_token_tree_bracket$415
 		case 'edition_2021':
 		case 'macro.identifier.metavariable.expression.edition_2021':
 			return macro_identifier_metavariable_expression_edition_2021$187(value);
-		case 'identifier':
+		case 'metavariable.identifier':
 		case 'macro.identifier.metavariable.identifier':
 			return macro_identifier_metavariable_identifier$187(value);
 		case 'item':
@@ -166149,6 +166843,7 @@ const macro_token_tree_bracket$418_tokens = (value: macro_token_tree_bracket$418
 	if (value === null || typeof value !== 'object') return unbuilt('macro.token_tree.bracket.tokens', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier_simple$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier_simple$130(value));
@@ -166588,6 +167283,7 @@ const macro_token_tree_paren$414_tokens = (value: macro_token_tree_paren$414_tok
 	if (value === null || typeof value !== 'object') return unbuilt('macro.token_tree.paren.tokens', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier_simple$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier_simple$130(value));
@@ -166745,7 +167441,7 @@ const macro_token_tree_paren$414_tokens = (value: macro_token_tree_paren$414_tok
 		case 'edition_2021':
 		case 'macro.identifier.metavariable.expression.edition_2021':
 			return macro_identifier_metavariable_expression_edition_2021$187(value);
-		case 'identifier':
+		case 'metavariable.identifier':
 		case 'macro.identifier.metavariable.identifier':
 			return macro_identifier_metavariable_identifier$187(value);
 		case 'item':
@@ -167072,6 +167768,7 @@ const macro_token_tree_paren$417_tokens = (value: macro_token_tree_paren$417$Slo
 	if (value === null || typeof value !== 'object') return unbuilt('macro.token_tree.paren.tokens', value);
 	switch (value.$path) {
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier_simple$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier_simple$130(value));
@@ -167258,6 +167955,7 @@ const pattern_declaration_variable$322_name = (value: pattern_declaration_variab
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('pattern.declaration.variable.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MutPattern.name'));
 		default:
@@ -167309,6 +168007,7 @@ const pattern_declaration_variable$322_pattern = (value: pattern_declaration_var
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MutPattern.pattern'));
 		case 'false':
@@ -167458,6 +168157,7 @@ const pattern_declaration_variable$324_name = (value: pattern_declaration_variab
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('pattern.declaration.variable.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'RefPattern.name'));
 		default:
@@ -167509,6 +168209,7 @@ const pattern_declaration_variable$324_pattern = (value: pattern_declaration_var
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'RefPattern.pattern'));
 		case 'false':
@@ -167658,6 +168359,7 @@ const pattern_declaration_variable$325_name = (value: pattern_declaration_variab
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('pattern.declaration.variable.name', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'CapturedPattern.name'));
 		default:
@@ -167709,6 +168411,7 @@ const pattern_declaration_variable$325_pattern = (value: pattern_declaration_var
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'CapturedPattern.pattern'));
 		case 'false':
@@ -167880,6 +168583,7 @@ const pattern_element_struct_field$423_member = (value: pattern_element_struct_f
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('pattern.element.struct.field.member', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FieldPatternShorthand.member'));
 		default:
@@ -167924,6 +168628,7 @@ const pattern_element_struct_field$424_member = (value: pattern_element_struct_f
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('pattern.element.struct.field.member', value);
 	switch (value.$path) {
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FieldPatternNamed.member'));
 		default:
@@ -167978,6 +168683,7 @@ const pattern_element_struct_field$424_pattern = (value: pattern_element_struct_
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FieldPatternNamed.pattern'));
 		case 'false':
@@ -168162,6 +168868,7 @@ const pattern_expression_binary_logical_or$444_patterns = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'OrPatternElements.items'));
 		case 'false':
@@ -168345,6 +169052,7 @@ const pattern_expression_call_construct$318_arguments$item = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Patterns.items'));
 		case 'false':
@@ -168503,6 +169211,7 @@ const pattern_expression_call_construct$318_type = (value: pattern_expression_ca
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TupleStructPattern.type'));
 		case 'turbofish':
@@ -168563,6 +169272,7 @@ const pattern_expression_call_construct$319_type = (value: pattern_expression_ca
 		case 'identifier.qualified':
 			return identifier_qualified$264(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'StructPattern.type'));
 		case 'turbofish':
@@ -168623,6 +169333,7 @@ const pattern_expression_call_macro$500_callee = (value: pattern_expression_call
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MacroPattern.callee'));
 		default:
@@ -168679,6 +169390,7 @@ const pattern_expression_collection_list$317_elements$item = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Patterns.items'));
 		case 'false':
@@ -168866,6 +169578,7 @@ const pattern_expression_collection_tuple$316_elements$item = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TuplePatternElements.items'));
 		case 'false':
@@ -169026,6 +169739,7 @@ const pattern_expression_instantiation$315_type = (value: pattern_expression_ins
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'GenericPattern.type'));
 		default:
@@ -169108,6 +169822,7 @@ const pattern_expression_parenthesized$441_pattern = (value: pattern_expression_
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ParenthesizedPattern.pattern'));
 		case 'false':
@@ -169298,6 +170013,7 @@ const pattern_expression_range$430_start = (value: pattern_expression_range$Slot
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			if (value.$value === 'crate') return identifier_simple$130(value);
@@ -169443,6 +170159,7 @@ const pattern_expression_range_exclusive$428_end = (value: pattern_expression_ra
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			if (value.$value === 'crate') return identifier_simple$130(value);
@@ -169588,6 +170305,7 @@ const pattern_expression_range_exclusive$429_end = (value: pattern_expression_ra
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			if (value.$value === 'crate') return identifier_simple$130(value);
@@ -169733,6 +170451,7 @@ const pattern_expression_range_exclusive$429_start = (value: pattern_expression_
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			if (value.$value === 'crate') return identifier_simple$130(value);
@@ -169878,6 +170597,7 @@ const pattern_expression_range_exclusive$430_start = (value: pattern_expression_
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			if (value.$value === 'crate') return identifier_simple$130(value);
@@ -170023,6 +170743,7 @@ const pattern_expression_range_inclusive$428_end = (value: pattern_expression_ra
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			if (value.$value === 'crate') return identifier_simple$130(value);
@@ -170168,6 +170889,7 @@ const pattern_expression_range_inclusive$429_end = (value: pattern_expression_ra
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			if (value.$value === 'crate') return identifier_simple$130(value);
@@ -170313,6 +171035,7 @@ const pattern_expression_range_inclusive$429_start = (value: pattern_expression_
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			if (value.$value === 'crate') return identifier_simple$130(value);
@@ -170461,6 +171184,7 @@ const pattern_expression_range_inclusive_legacy$429_end = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			if (value.$value === 'crate') return identifier_simple$130(value);
@@ -170609,6 +171333,7 @@ const pattern_expression_range_inclusive_legacy$429_start = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			if (value.$value === 'crate') return identifier_simple$130(value);
@@ -170745,6 +171470,7 @@ const pattern_expression_reference$326_pattern = (value: pattern_expression_refe
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ReferencePattern.pattern'));
 		case 'false':
@@ -171433,6 +172159,7 @@ const pattern_statement_block_const$497_statements = (value: pattern_statement_b
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -171822,6 +172549,7 @@ const pattern_statement_block_const$497_trailingExpression = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -172511,6 +173239,7 @@ const statement_block$313_statements = (value: statement_block$Slots['statements
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -172897,6 +173626,7 @@ const statement_block$313_trailingExpression = (value: statement_block$Slots['tr
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -173608,6 +174338,7 @@ const statement_block$373_statements = (value: statement_block$Slots['statements
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -173994,6 +174725,7 @@ const statement_block$373_trailingExpression = (value: statement_block$Slots['tr
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -174683,6 +175415,7 @@ const statement_block_async$310_statements = (value: statement_block_async$Slots
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -175069,6 +175802,7 @@ const statement_block_async$310_trailingExpression = (value: statement_block_asy
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -175758,6 +176492,7 @@ const statement_block_const$300_statements = (value: statement_block_const$Slots
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -176144,6 +176879,7 @@ const statement_block_const$300_trailingExpression = (value: statement_block_con
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -176833,6 +177569,7 @@ const statement_block_generator$311_statements = (value: statement_block_generat
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -177222,6 +177959,7 @@ const statement_block_generator$311_trailingExpression = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -177911,6 +178649,7 @@ const statement_block_try$312_statements = (value: statement_block_try$Slots['st
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -178297,6 +179036,7 @@ const statement_block_try$312_trailingExpression = (value: statement_block_try$S
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -178986,6 +179726,7 @@ const statement_block_unsafe$309_statements = (value: statement_block_unsafe$Slo
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -179372,6 +180113,7 @@ const statement_block_unsafe$309_trailingExpression = (value: statement_block_un
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -179741,6 +180483,7 @@ const statement_break$304_expression = (value: statement_break$Slots['expression
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BreakExpression.expression'));
 		case 'false':
@@ -180190,6 +180933,7 @@ const statement_if$287_condition = (value: statement_if$Slots['condition']) => {
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'IfExpression.condition'));
 		case 'false':
@@ -180879,6 +181623,7 @@ const statement_if$287_statements = (value: statement_if$Slots['statements']) =>
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -181265,6 +182010,7 @@ const statement_if$287_trailingExpression = (value: statement_if$Slots['trailing
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -181437,6 +182183,7 @@ const statement_import$226_argument = (value: statement_import$Slots['argument']
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			if (value.$value === 'crate') return identifier_simple$130(value);
@@ -181502,6 +182249,7 @@ const statement_import_private$226_argument = (value: statement_import_private$S
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			if (value.$value === 'crate') return identifier_simple$130(value);
@@ -181567,6 +182315,7 @@ const statement_import_public$226_argument = (value: statement_import_public$Slo
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			if (value.$value === 'crate') return identifier_simple$130(value);
@@ -181632,6 +182381,7 @@ const statement_import_public_internal$226_argument = (value: statement_import_p
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			if (value.$value === 'crate') return identifier_simple$130(value);
@@ -181699,6 +182449,7 @@ const statement_import_public_restricted$226_argument = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			if (value.$value === 'crate') return identifier_simple$130(value);
@@ -181741,6 +182492,7 @@ const statement_import_public_restricted$226_path = (value: statement_import_pub
 		case 'identifier.qualified':
 			return unbuilt('statement.import.public.restricted.path', value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'super') return identifier_simple$129(value);
 			return unbuilt('statement.import.public.restricted.path', value);
@@ -181786,6 +182538,7 @@ const statement_import_public_restricted$226_path$1 = (value: statement_import_p
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			if (value.$value === 'crate') return identifier_simple$130(value);
 			if (value.$value === 'self') return identifier_simple$503(value);
@@ -182389,6 +183142,7 @@ const statement_loop$298_statements = (value: statement_loop$Slots['statements']
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -182775,6 +183529,7 @@ const statement_loop$298_trailingExpression = (value: statement_loop$Slots['trai
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -183144,6 +183899,7 @@ const statement_loop_for_each$299_iterable = (value: statement_loop_for_each$Slo
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ForExpression.iterable'));
 		case 'false':
@@ -183855,6 +184611,7 @@ const statement_loop_for_each$299_statements = (value: statement_loop_for_each$S
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -184042,6 +184799,7 @@ const statement_loop_for_each$299_target = (value: statement_loop_for_each$Slots
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ForExpression.target'));
 		case 'false':
@@ -184425,6 +185183,7 @@ const statement_loop_for_each$299_trailingExpression = (value: statement_loop_fo
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -184800,6 +185559,7 @@ const statement_loop_while$297_condition = (value: statement_loop_while$Slots['c
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'WhileExpression.condition'));
 		case 'false':
@@ -185511,6 +186271,7 @@ const statement_loop_while$297_statements = (value: statement_loop_while$Slots['
 		case 'identifier.qualified':
 			return b.expressionStatement.terminated(identifier_qualified$263(value));
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return b.expressionStatement.terminated(
 				identifier_simple$1(admittedStructure(value, refusedWords0, 'ExpressionStatementTerminated.expression'))
@@ -185897,6 +186658,7 @@ const statement_loop_while$297_trailingExpression = (value: statement_loop_while
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Block.trailingExpression'));
 		case 'false':
@@ -186319,6 +187081,7 @@ const statement_match$292_subject = (value: statement_match$Slots['subject']) =>
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MatchExpression.subject'));
 		case 'false':
@@ -186688,6 +187451,7 @@ const statement_return$274_expression = (value: statement_return$Slots['expressi
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ReturnExpression.expression'));
 		case 'false':
@@ -186842,6 +187606,7 @@ const type_abstract$255_bounds = (value: type_abstract$Slots['bounds']) => {
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AbstractTypeElements.items'));
 		case 'function':
@@ -186889,6 +187654,7 @@ const type_dynamic$256_bounds = (value: type_dynamic$Slots['bounds']) => {
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'DynamicTypeElements.items'));
 		case 'function':
@@ -186938,6 +187704,7 @@ const type_dynamic_bare$248_bounds = (value: type_dynamic_bare$Slots['bounds']) 
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BoundedTypeElements.items'));
 		case 'function':
@@ -187004,6 +187771,7 @@ const type_expression_call_macro$501_callee = (value: type_expression_call_macro
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'MacroType.callee'));
 		default:
@@ -187082,6 +187850,7 @@ const type_expression_collection_list$367_element = (value: type_expression_coll
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'SliceType.element'));
 		case 'abstract':
@@ -187208,6 +187977,7 @@ const type_expression_collection_list_sized$241_element = (
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ArrayType.element'));
 		case 'abstract':
@@ -187506,6 +188276,7 @@ const type_expression_collection_list_sized$241_length = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ArrayType.length'));
 		case 'false':
@@ -187700,6 +188471,7 @@ const type_expression_collection_tuple$243_elements = (value: type_expression_co
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TupleTypeElements.items'));
 		case 'abstract':
@@ -187856,6 +188628,7 @@ const type_expression_function$392_parameters = (value: type_expression_function
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -187978,6 +188751,7 @@ const type_expression_function$392_returnType = (value: type_expression_function
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionTypeTrait.returnType'));
 		case 'abstract':
@@ -188050,6 +188824,7 @@ const type_expression_function$392_trait = (value: type_expression_function$Slot
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionTypeTrait.trait'));
 		default:
@@ -188164,6 +188939,7 @@ const type_expression_function$393_parameters = (value: type_expression_function
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -188286,6 +189062,7 @@ const type_expression_function$393_returnType = (value: type_expression_function
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionTypePointer.returnType'));
 		case 'abstract':
@@ -188523,6 +189300,7 @@ const type_expression_function_extern$393_parameters = (value: type_expression_f
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return statesOnly(value, '_')
 				? 136
@@ -188645,6 +189423,7 @@ const type_expression_function_extern$393_returnType = (value: type_expression_f
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'FunctionTypePointer.returnType'));
 		case 'abstract':
@@ -188777,6 +189556,7 @@ const type_expression_instantiation$246_type = (value: type_expression_instantia
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'GenericType.type'));
 		default:
@@ -188837,6 +189617,7 @@ const type_expression_instantiation_turbofish$247_type = (
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'GenericTypeWithTurbofish.type'));
 		default:
@@ -188943,6 +189724,7 @@ const type_expression_member$239_trait = (value: type_expression_member$Slots['t
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BracketedType.trait'));
 		case 'abstract':
@@ -189056,6 +189838,7 @@ const type_expression_member$239_type = (value: type_expression_member$Slots['ty
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'BracketedType.type'));
 		case 'abstract':
@@ -189176,6 +189959,7 @@ const type_expression_parenthesized$365_type = (value: type_expression_parenthes
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ParenthesizedType.type'));
 		case 'abstract':
@@ -189246,6 +190030,7 @@ const type_expression_parenthesized$437_type = (value: type_expression_parenthes
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ParenthesizedTraitBound.type'));
 		case 'bare':
@@ -189355,6 +190140,7 @@ const type_expression_reference$252_type = (value: type_expression_reference$Slo
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'ReferenceType.type'));
 		case 'abstract':
@@ -189475,6 +190261,7 @@ const type_expression_reference_raw$398_type = (value: type_expression_reference
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'PointerTypeImmutable.type'));
 		case 'abstract':
@@ -189595,6 +190382,7 @@ const type_expression_reference_raw$399_type = (value: type_expression_reference
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
 		case 'simple':
+		case 'identifier':
 		case 'identifier.simple':
 			return identifier_simple$1(admittedStructure(value, refusedWords0, 'PointerTypeMutable.type'));
 		case 'abstract':
@@ -191875,7 +192663,7 @@ const declaration_constant_public_restricted$208 = (
 	if (
 		input.path === undefined ||
 		input.path === 'super' ||
-		(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+		(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 		sitsIn(input.path, [], [129])
 	)
 		return b.constItem({
@@ -191895,7 +192683,7 @@ const declaration_constant_public_restricted$208 = (
 		(!listed(input.path) &&
 			!(
 				input.path === 'super' ||
-				(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+				(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 				sitsIn(input.path, [], [129])
 			))
 	)
@@ -192830,7 +193618,7 @@ const declaration_function_extern_public_restricted$211 = (
 		input.receiver === undefined &&
 		(input.path === undefined ||
 			input.path === 'super' ||
-			(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+			(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 			sitsIn(input.path, [], [129]))
 	)
 		return b.functionItem({
@@ -192896,7 +193684,7 @@ const declaration_function_extern_public_restricted$211 = (
 	if (
 		(input.path === undefined ||
 			input.path === 'super' ||
-			(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+			(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 			sitsIn(input.path, [], [129])) &&
 		((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 	)
@@ -192977,7 +193765,8 @@ const declaration_function_extern_public_restricted$211 = (
 			(!listed(input.path) &&
 				!(
 					input.path === 'super' ||
-					(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+					(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) &&
+						textIsOneOf(input.path, ['super'])) ||
 					sitsIn(input.path, [], [129])
 				)))
 	)
@@ -193046,7 +193835,8 @@ const declaration_function_extern_public_restricted$211 = (
 			(!listed(input.path) &&
 				!(
 					input.path === 'super' ||
-					(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+					(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) &&
+						textIsOneOf(input.path, ['super'])) ||
 					sitsIn(input.path, [], [129])
 				))) &&
 		((input.parameters ?? []).length === 0 || input.receiver !== undefined)
@@ -193585,7 +194375,7 @@ const declaration_function_public_restricted$211 = (
 		input.receiver === undefined &&
 		(input.path === undefined ||
 			input.path === 'super' ||
-			(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+			(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 			sitsIn(input.path, [], [129]))
 	)
 		return b.functionItem({
@@ -193648,7 +194438,7 @@ const declaration_function_public_restricted$211 = (
 	if (
 		(input.path === undefined ||
 			input.path === 'super' ||
-			(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+			(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 			sitsIn(input.path, [], [129])) &&
 		((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 	)
@@ -193726,7 +194516,8 @@ const declaration_function_public_restricted$211 = (
 			(!listed(input.path) &&
 				!(
 					input.path === 'super' ||
-					(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+					(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) &&
+						textIsOneOf(input.path, ['super'])) ||
 					sitsIn(input.path, [], [129])
 				)))
 	)
@@ -193792,7 +194583,8 @@ const declaration_function_public_restricted$211 = (
 			(!listed(input.path) &&
 				!(
 					input.path === 'super' ||
-					(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+					(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) &&
+						textIsOneOf(input.path, ['super'])) ||
 					sitsIn(input.path, [], [129])
 				))) &&
 		((input.parameters ?? []).length === 0 || input.receiver !== undefined)
@@ -194506,7 +195298,7 @@ const declaration_function_signature_extern_public_restricted$212 = (
 		input.receiver === undefined &&
 		(input.path === undefined ||
 			input.path === 'super' ||
-			(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+			(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 			sitsIn(input.path, [], [129]))
 	)
 		return b.functionSignatureItem({
@@ -194567,7 +195359,7 @@ const declaration_function_signature_extern_public_restricted$212 = (
 	if (
 		(input.path === undefined ||
 			input.path === 'super' ||
-			(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+			(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 			sitsIn(input.path, [], [129])) &&
 		((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 	)
@@ -194639,7 +195431,8 @@ const declaration_function_signature_extern_public_restricted$212 = (
 			(!listed(input.path) &&
 				!(
 					input.path === 'super' ||
-					(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+					(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) &&
+						textIsOneOf(input.path, ['super'])) ||
 					sitsIn(input.path, [], [129])
 				)))
 	)
@@ -194703,7 +195496,8 @@ const declaration_function_signature_extern_public_restricted$212 = (
 			(!listed(input.path) &&
 				!(
 					input.path === 'super' ||
-					(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+					(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) &&
+						textIsOneOf(input.path, ['super'])) ||
 					sitsIn(input.path, [], [129])
 				))) &&
 		((input.parameters ?? []).length === 0 || input.receiver !== undefined)
@@ -195149,7 +195943,7 @@ const declaration_function_signature_public_restricted$212 = (
 		input.receiver === undefined &&
 		(input.path === undefined ||
 			input.path === 'super' ||
-			(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+			(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 			sitsIn(input.path, [], [129]))
 	)
 		return b.functionSignatureItem({
@@ -195205,7 +195999,7 @@ const declaration_function_signature_public_restricted$212 = (
 	if (
 		(input.path === undefined ||
 			input.path === 'super' ||
-			(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+			(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 			sitsIn(input.path, [], [129])) &&
 		((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 	)
@@ -195272,7 +196066,8 @@ const declaration_function_signature_public_restricted$212 = (
 			(!listed(input.path) &&
 				!(
 					input.path === 'super' ||
-					(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+					(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) &&
+						textIsOneOf(input.path, ['super'])) ||
 					sitsIn(input.path, [], [129])
 				)))
 	)
@@ -195331,7 +196126,8 @@ const declaration_function_signature_public_restricted$212 = (
 			(!listed(input.path) &&
 				!(
 					input.path === 'super' ||
-					(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+					(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) &&
+						textIsOneOf(input.path, ['super'])) ||
 					sitsIn(input.path, [], [129])
 				))) &&
 		((input.parameters ?? []).length === 0 || input.receiver !== undefined)
@@ -195448,7 +196244,7 @@ const declaration_import_package_public_restricted$207 = (
 	if (
 		input.path === undefined ||
 		input.path === 'super' ||
-		(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+		(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 		sitsIn(input.path, [], [129])
 	)
 		return b.externCrateDeclaration({
@@ -195463,7 +196259,7 @@ const declaration_import_package_public_restricted$207 = (
 		(!listed(input.path) &&
 			!(
 				input.path === 'super' ||
-				(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+				(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 				sitsIn(input.path, [], [129])
 			))
 	)
@@ -195676,7 +196472,7 @@ const declaration_member_enum_member_public_restricted$203 = (
 	if (
 		input.path === undefined ||
 		input.path === 'super' ||
-		(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+		(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 		sitsIn(input.path, [], [129])
 	)
 		return b.enumVariant({
@@ -195692,7 +196488,7 @@ const declaration_member_enum_member_public_restricted$203 = (
 		(!listed(input.path) &&
 			!(
 				input.path === 'super' ||
-				(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+				(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 				sitsIn(input.path, [], [129])
 			))
 	)
@@ -195851,7 +196647,7 @@ const declaration_member_enum_member_struct_public_restricted$203 = (
 	if (
 		input.path === undefined ||
 		input.path === 'super' ||
-		(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+		(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 		sitsIn(input.path, [], [129])
 	)
 		return b.enumVariant({
@@ -195877,7 +196673,7 @@ const declaration_member_enum_member_struct_public_restricted$203 = (
 		(!listed(input.path) &&
 			!(
 				input.path === 'super' ||
-				(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+				(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 				sitsIn(input.path, [], [129])
 			))
 	)
@@ -196046,7 +196842,7 @@ const declaration_member_enum_member_tuple_public_restricted$203 = (
 	if (
 		input.path === undefined ||
 		input.path === 'super' ||
-		(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+		(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 		sitsIn(input.path, [], [129])
 	)
 		return b.enumVariant({
@@ -196072,7 +196868,7 @@ const declaration_member_enum_member_tuple_public_restricted$203 = (
 		(!listed(input.path) &&
 			!(
 				input.path === 'super' ||
-				(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+				(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 				sitsIn(input.path, [], [129])
 			))
 	)
@@ -196298,7 +197094,7 @@ const declaration_member_field_public_restricted$205 = (
 	if (
 		input.path === undefined ||
 		input.path === 'super' ||
-		(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+		(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 		sitsIn(input.path, [], [129])
 	)
 		return b.fieldDeclaration({
@@ -196319,7 +197115,7 @@ const declaration_member_field_public_restricted$205 = (
 		(!listed(input.path) &&
 			!(
 				input.path === 'super' ||
-				(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+				(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 				sitsIn(input.path, [], [129])
 			))
 	)
@@ -196359,7 +197155,7 @@ const declaration_member_field_public_restricted$434 = (
 	if (
 		input.path === undefined ||
 		input.path === 'super' ||
-		(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+		(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 		sitsIn(input.path, [], [129])
 	)
 		return {
@@ -196377,7 +197173,7 @@ const declaration_member_field_public_restricted$434 = (
 		(!listed(input.path) &&
 			!(
 				input.path === 'super' ||
-				(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+				(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 				sitsIn(input.path, [], [129])
 			))
 	)
@@ -197176,7 +197972,7 @@ const declaration_member_method_extern_public_restricted$502 = (
 	if (
 		(input.path === undefined ||
 			input.path === 'super' ||
-			(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+			(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 			sitsIn(input.path, [], [129])) &&
 		((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 	)
@@ -197261,7 +198057,8 @@ const declaration_member_method_extern_public_restricted$502 = (
 			(!listed(input.path) &&
 				!(
 					input.path === 'super' ||
-					(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+					(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) &&
+						textIsOneOf(input.path, ['super'])) ||
 					sitsIn(input.path, [], [129])
 				))) &&
 		((input.parameters ?? []).length === 0 || input.receiver !== undefined)
@@ -197346,7 +198143,7 @@ const declaration_member_method_extern_public_restricted$502 = (
 		input.receiver === undefined &&
 		(input.path === undefined ||
 			input.path === 'super' ||
-			(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+			(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 			sitsIn(input.path, [], [129]))
 	)
 		return b.methodDeclaration({
@@ -197424,7 +198221,8 @@ const declaration_member_method_extern_public_restricted$502 = (
 			(!listed(input.path) &&
 				!(
 					input.path === 'super' ||
-					(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+					(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) &&
+						textIsOneOf(input.path, ['super'])) ||
 					sitsIn(input.path, [], [129])
 				)))
 	)
@@ -197965,7 +198763,7 @@ const declaration_member_method_public_restricted$502 = (
 	if (
 		(input.path === undefined ||
 			input.path === 'super' ||
-			(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+			(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 			sitsIn(input.path, [], [129])) &&
 		((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 	)
@@ -198043,7 +198841,8 @@ const declaration_member_method_public_restricted$502 = (
 			(!listed(input.path) &&
 				!(
 					input.path === 'super' ||
-					(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+					(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) &&
+						textIsOneOf(input.path, ['super'])) ||
 					sitsIn(input.path, [], [129])
 				))) &&
 		((input.parameters ?? []).length === 0 || input.receiver !== undefined)
@@ -198121,7 +198920,7 @@ const declaration_member_method_public_restricted$502 = (
 		input.receiver === undefined &&
 		(input.path === undefined ||
 			input.path === 'super' ||
-			(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+			(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 			sitsIn(input.path, [], [129]))
 	)
 		return b.methodDeclaration({
@@ -198188,7 +198987,8 @@ const declaration_member_method_public_restricted$502 = (
 			(!listed(input.path) &&
 				!(
 					input.path === 'super' ||
-					(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+					(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) &&
+						textIsOneOf(input.path, ['super'])) ||
 					sitsIn(input.path, [], [129])
 				)))
 	)
@@ -198947,7 +199747,7 @@ const declaration_member_method_signature_extern_public_restricted$504 = (
 		input.receiver === undefined &&
 		(input.path === undefined ||
 			input.path === 'super' ||
-			(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+			(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 			sitsIn(input.path, [], [129]))
 	)
 		return b.signatureMethodDeclaration({
@@ -199013,7 +199813,7 @@ const declaration_member_method_signature_extern_public_restricted$504 = (
 	if (
 		(input.path === undefined ||
 			input.path === 'super' ||
-			(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+			(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 			sitsIn(input.path, [], [129])) &&
 		((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 	)
@@ -199092,7 +199892,8 @@ const declaration_member_method_signature_extern_public_restricted$504 = (
 			(!listed(input.path) &&
 				!(
 					input.path === 'super' ||
-					(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+					(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) &&
+						textIsOneOf(input.path, ['super'])) ||
 					sitsIn(input.path, [], [129])
 				)))
 	)
@@ -199161,7 +199962,8 @@ const declaration_member_method_signature_extern_public_restricted$504 = (
 			(!listed(input.path) &&
 				!(
 					input.path === 'super' ||
-					(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+					(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) &&
+						textIsOneOf(input.path, ['super'])) ||
 					sitsIn(input.path, [], [129])
 				))) &&
 		((input.parameters ?? []).length === 0 || input.receiver !== undefined)
@@ -199633,7 +200435,7 @@ const declaration_member_method_signature_public_restricted$504 = (
 		input.receiver === undefined &&
 		(input.path === undefined ||
 			input.path === 'super' ||
-			(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+			(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 			sitsIn(input.path, [], [129]))
 	)
 		return b.signatureMethodDeclaration({
@@ -199690,7 +200492,7 @@ const declaration_member_method_signature_public_restricted$504 = (
 	if (
 		(input.path === undefined ||
 			input.path === 'super' ||
-			(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+			(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 			sitsIn(input.path, [], [129])) &&
 		((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 	)
@@ -199758,7 +200560,8 @@ const declaration_member_method_signature_public_restricted$504 = (
 			(!listed(input.path) &&
 				!(
 					input.path === 'super' ||
-					(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+					(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) &&
+						textIsOneOf(input.path, ['super'])) ||
 					sitsIn(input.path, [], [129])
 				)))
 	)
@@ -199818,7 +200621,8 @@ const declaration_member_method_signature_public_restricted$504 = (
 			(!listed(input.path) &&
 				!(
 					input.path === 'super' ||
-					(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+					(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) &&
+						textIsOneOf(input.path, ['super'])) ||
 					sitsIn(input.path, [], [129])
 				))) &&
 		((input.parameters ?? []).length === 0 || input.receiver !== undefined)
@@ -200614,7 +201418,7 @@ const declaration_member_method_signature_static_extern_public_restricted$504 = 
 		input.receiver === undefined &&
 		(input.path === undefined ||
 			input.path === 'super' ||
-			(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+			(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 			sitsIn(input.path, [], [129]))
 	)
 		return b.signatureMethodDeclaration({
@@ -200680,7 +201484,7 @@ const declaration_member_method_signature_static_extern_public_restricted$504 = 
 	if (
 		(input.path === undefined ||
 			input.path === 'super' ||
-			(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+			(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 			sitsIn(input.path, [], [129])) &&
 		((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 	)
@@ -200761,7 +201565,8 @@ const declaration_member_method_signature_static_extern_public_restricted$504 = 
 			(!listed(input.path) &&
 				!(
 					input.path === 'super' ||
-					(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+					(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) &&
+						textIsOneOf(input.path, ['super'])) ||
 					sitsIn(input.path, [], [129])
 				)))
 	)
@@ -200830,7 +201635,8 @@ const declaration_member_method_signature_static_extern_public_restricted$504 = 
 			(!listed(input.path) &&
 				!(
 					input.path === 'super' ||
-					(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+					(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) &&
+						textIsOneOf(input.path, ['super'])) ||
 					sitsIn(input.path, [], [129])
 				))) &&
 		((input.parameters ?? []).length === 0 || input.receiver !== undefined)
@@ -201343,7 +202149,7 @@ const declaration_member_method_signature_static_public_restricted$504 = (
 		input.receiver === undefined &&
 		(input.path === undefined ||
 			input.path === 'super' ||
-			(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+			(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 			sitsIn(input.path, [], [129]))
 	)
 		return b.signatureMethodDeclaration({
@@ -201404,7 +202210,7 @@ const declaration_member_method_signature_static_public_restricted$504 = (
 	if (
 		(input.path === undefined ||
 			input.path === 'super' ||
-			(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+			(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 			sitsIn(input.path, [], [129])) &&
 		((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 	)
@@ -201478,7 +202284,8 @@ const declaration_member_method_signature_static_public_restricted$504 = (
 			(!listed(input.path) &&
 				!(
 					input.path === 'super' ||
-					(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+					(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) &&
+						textIsOneOf(input.path, ['super'])) ||
 					sitsIn(input.path, [], [129])
 				)))
 	)
@@ -201542,7 +202349,8 @@ const declaration_member_method_signature_static_public_restricted$504 = (
 			(!listed(input.path) &&
 				!(
 					input.path === 'super' ||
-					(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+					(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) &&
+						textIsOneOf(input.path, ['super'])) ||
 					sitsIn(input.path, [], [129])
 				))) &&
 		((input.parameters ?? []).length === 0 || input.receiver !== undefined)
@@ -202490,7 +203298,7 @@ const declaration_member_method_static_extern_public_restricted$502 = (
 	if (
 		(input.path === undefined ||
 			input.path === 'super' ||
-			(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+			(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 			sitsIn(input.path, [], [129])) &&
 		((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 	)
@@ -202579,7 +203387,8 @@ const declaration_member_method_static_extern_public_restricted$502 = (
 			(!listed(input.path) &&
 				!(
 					input.path === 'super' ||
-					(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+					(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) &&
+						textIsOneOf(input.path, ['super'])) ||
 					sitsIn(input.path, [], [129])
 				))) &&
 		((input.parameters ?? []).length === 0 || input.receiver !== undefined)
@@ -202668,7 +203477,7 @@ const declaration_member_method_static_extern_public_restricted$502 = (
 		input.receiver === undefined &&
 		(input.path === undefined ||
 			input.path === 'super' ||
-			(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+			(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 			sitsIn(input.path, [], [129]))
 	)
 		return b.methodDeclaration({
@@ -202750,7 +203559,8 @@ const declaration_member_method_static_extern_public_restricted$502 = (
 			(!listed(input.path) &&
 				!(
 					input.path === 'super' ||
-					(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+					(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) &&
+						textIsOneOf(input.path, ['super'])) ||
 					sitsIn(input.path, [], [129])
 				)))
 	)
@@ -203339,7 +204149,7 @@ const declaration_member_method_static_public_restricted$502 = (
 	if (
 		(input.path === undefined ||
 			input.path === 'super' ||
-			(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+			(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 			sitsIn(input.path, [], [129])) &&
 		((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 	)
@@ -203421,7 +204231,8 @@ const declaration_member_method_static_public_restricted$502 = (
 			(!listed(input.path) &&
 				!(
 					input.path === 'super' ||
-					(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+					(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) &&
+						textIsOneOf(input.path, ['super'])) ||
 					sitsIn(input.path, [], [129])
 				))) &&
 		((input.parameters ?? []).length === 0 || input.receiver !== undefined)
@@ -203503,7 +204314,7 @@ const declaration_member_method_static_public_restricted$502 = (
 		input.receiver === undefined &&
 		(input.path === undefined ||
 			input.path === 'super' ||
-			(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+			(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 			sitsIn(input.path, [], [129]))
 	)
 		return b.methodDeclaration({
@@ -203578,7 +204389,8 @@ const declaration_member_method_static_public_restricted$502 = (
 			(!listed(input.path) &&
 				!(
 					input.path === 'super' ||
-					(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+					(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) &&
+						textIsOneOf(input.path, ['super'])) ||
 					sitsIn(input.path, [], [129])
 				)))
 	)
@@ -203842,7 +204654,7 @@ const declaration_module_public_restricted$396 = (
 	if (
 		input.path === undefined ||
 		input.path === 'super' ||
-		(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+		(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 		sitsIn(input.path, [], [129])
 	)
 		return b.modItemExternal({
@@ -203857,7 +204669,7 @@ const declaration_module_public_restricted$396 = (
 		(!listed(input.path) &&
 			!(
 				input.path === 'super' ||
-				(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+				(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 				sitsIn(input.path, [], [129])
 			))
 	)
@@ -203896,7 +204708,7 @@ const declaration_module_public_restricted$397 = (
 	if (
 		input.path === undefined ||
 		input.path === 'super' ||
-		(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+		(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 		sitsIn(input.path, [], [129])
 	)
 		return b.modItemInline({
@@ -203917,7 +204729,7 @@ const declaration_module_public_restricted$397 = (
 		(!listed(input.path) &&
 			!(
 				input.path === 'super' ||
-				(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+				(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 				sitsIn(input.path, [], [129])
 			))
 	)
@@ -204271,7 +205083,7 @@ const declaration_type_enum_public_restricted$201 = (
 	if (
 		input.path === undefined ||
 		input.path === 'super' ||
-		(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+		(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 		sitsIn(input.path, [], [129])
 	)
 		return b.enumItem({
@@ -204313,7 +205125,7 @@ const declaration_type_enum_public_restricted$201 = (
 		(!listed(input.path) &&
 			!(
 				input.path === 'super' ||
-				(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+				(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 				sitsIn(input.path, [], [129])
 			))
 	)
@@ -204626,7 +205438,7 @@ const declaration_type_interface_trait_public_restricted$216 = (
 	if (
 		input.path === undefined ||
 		input.path === 'super' ||
-		(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+		(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 		sitsIn(input.path, [], [129])
 	)
 		return b.traitItem({
@@ -204681,7 +205493,7 @@ const declaration_type_interface_trait_public_restricted$216 = (
 		(!listed(input.path) &&
 			!(
 				input.path === 'super' ||
-				(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+				(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 				sitsIn(input.path, [], [129])
 			))
 	)
@@ -205145,7 +205957,7 @@ const declaration_type_struct_public_restricted$452 = (
 	if (
 		input.path === undefined ||
 		input.path === 'super' ||
-		(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+		(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 		sitsIn(input.path, [], [129])
 	)
 		return b.structItemNamed({
@@ -205187,7 +205999,7 @@ const declaration_type_struct_public_restricted$452 = (
 		(!listed(input.path) &&
 			!(
 				input.path === 'super' ||
-				(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+				(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 				sitsIn(input.path, [], [129])
 			))
 	)
@@ -205470,7 +206282,7 @@ const declaration_type_struct_tuple_public_restricted$453 = (
 	if (
 		input.path === undefined ||
 		input.path === 'super' ||
-		(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+		(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 		sitsIn(input.path, [], [129])
 	)
 		return b.structItemTuple({
@@ -205512,7 +206324,7 @@ const declaration_type_struct_tuple_public_restricted$453 = (
 		(!listed(input.path) &&
 			!(
 				input.path === 'super' ||
-				(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+				(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 				sitsIn(input.path, [], [129])
 			))
 	)
@@ -205745,7 +206557,7 @@ const declaration_type_struct_unit_public_restricted$454 = (
 	if (
 		input.path === undefined ||
 		input.path === 'super' ||
-		(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+		(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 		sitsIn(input.path, [], [129])
 	)
 		return b.structItemUnit({
@@ -205779,7 +206591,7 @@ const declaration_type_struct_unit_public_restricted$454 = (
 		(!listed(input.path) &&
 			!(
 				input.path === 'super' ||
-				(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+				(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 				sitsIn(input.path, [], [129])
 			))
 	)
@@ -206161,7 +206973,7 @@ const declaration_type_type_alias_public_restricted$210 = (
 	if (
 		input.path === undefined ||
 		input.path === 'super' ||
-		(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+		(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 		sitsIn(input.path, [], [129])
 	)
 		return b.typeItem({
@@ -206218,7 +207030,7 @@ const declaration_type_type_alias_public_restricted$210 = (
 		(!listed(input.path) &&
 			!(
 				input.path === 'super' ||
-				(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+				(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 				sitsIn(input.path, [], [129])
 			))
 	)
@@ -206480,7 +207292,7 @@ const declaration_type_union_public_restricted$200 = (
 	if (
 		input.path === undefined ||
 		input.path === 'super' ||
-		(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+		(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 		sitsIn(input.path, [], [129])
 	)
 		return b.unionItem({
@@ -206522,7 +207334,7 @@ const declaration_type_union_public_restricted$200 = (
 		(!listed(input.path) &&
 			!(
 				input.path === 'super' ||
-				(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+				(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 				sitsIn(input.path, [], [129])
 			))
 	)
@@ -206716,7 +207528,7 @@ const declaration_variable_public_restricted$209 = (
 	if (
 		input.path === undefined ||
 		input.path === 'super' ||
-		(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+		(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 		sitsIn(input.path, [], [129])
 	)
 		return b.staticItem({
@@ -206742,7 +207554,7 @@ const declaration_variable_public_restricted$209 = (
 		(!listed(input.path) &&
 			!(
 				input.path === 'super' ||
-				(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+				(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 				sitsIn(input.path, [], [129])
 			))
 	)
@@ -208068,24 +208880,25 @@ const identifier_qualified$265 = (
 	});
 };
 const identifier_receiver$128 = (input: PathInput<RustMap, 'identifier.receiver'>) => {
-	refuseUnheld('identifier.receiver', input);
+	refuseUnheld('identifier.receiver', input, ['$value']);
+	refuseOtherValue('identifier.receiver', input, 'self');
 	return 128;
 };
 const identifier_simple$1 = (
-	input: PathInput<RustMap, 'identifier.simple', 'simple'>
+	input: PathInput<RustMap, 'identifier.simple', 'identifier' | 'simple'>
 ): ReturnType<typeof b.identifier> => {
 	refuseUnheld('identifier.simple', input, ['$value']);
 	return b.identifier(typeof input === 'string' ? input : input.$value);
 };
-const identifier_simple$129 = (input: PathInput<RustMap, 'identifier.simple', 'simple'>) => {
+const identifier_simple$129 = (input: PathInput<RustMap, 'identifier.simple', 'identifier' | 'simple'>) => {
 	refuseUnheld('identifier.simple', input, ['$value']);
 	return 129;
 };
-const identifier_simple$130 = (input: PathInput<RustMap, 'identifier.simple', 'simple'>) => {
+const identifier_simple$130 = (input: PathInput<RustMap, 'identifier.simple', 'identifier' | 'simple'>) => {
 	refuseUnheld('identifier.simple', input, ['$value']);
 	return 130;
 };
-const identifier_simple$503 = (input: PathInput<RustMap, 'identifier.simple', 'simple'>) => {
+const identifier_simple$503 = (input: PathInput<RustMap, 'identifier.simple', 'identifier' | 'simple'>) => {
 	refuseUnheld('identifier.simple', input, ['$value']);
 	return 503;
 };
@@ -208367,7 +209180,7 @@ const macro_identifier_metavariable_expression_edition_2021$187 = (
 	});
 };
 const macro_identifier_metavariable_identifier$187 = (
-	input: PathInput<RustMap, 'macro.identifier.metavariable.identifier', 'identifier'>
+	input: PathInput<RustMap, 'macro.identifier.metavariable.identifier', 'metavariable.identifier'>
 ): ReturnType<typeof b.tokenBindingPattern> => {
 	refuseUnheld('macro.identifier.metavariable.identifier', input, ['name']);
 	return b.tokenBindingPattern({ name: macro_identifier_metavariable_identifier$187_name(input.name), fragment: 15 });
@@ -209151,7 +209964,7 @@ const statement_import_public_restricted$226 = (
 	if (
 		input.path === undefined ||
 		input.path === 'super' ||
-		(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+		(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 		sitsIn(input.path, [], [129])
 	)
 		return b.useDeclaration({
@@ -209166,7 +209979,7 @@ const statement_import_public_restricted$226 = (
 		(!listed(input.path) &&
 			!(
 				input.path === 'super' ||
-				(sitsIn(input.path, ['identifier.simple', 'simple'], []) && textIsOneOf(input.path, ['super'])) ||
+				(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
 				sitsIn(input.path, [], [129])
 			))
 	)

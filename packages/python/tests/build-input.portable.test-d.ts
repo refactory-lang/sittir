@@ -34,7 +34,6 @@ export const readValuedName: ConstantRead['name'] = { $path: 'identifier.simple'
 export const valuedName: Constant['name'] = { $path: 'identifier.simple', $value: 'x' };
 // @ts-expect-error a plain name builds from its text, so a path without a $value builds nothing
 export const pathOnlyName: Constant['name'] = { $path: 'identifier.simple' };
-// @ts-expect-error a slot takes a plain name by its own path, and the family's path only at the family's function
 export const headName: Constant['name'] = { $path: 'identifier', $value: 'x' };
 
 export const valuedIdentifier: V.BuildInput<PythonMap, 'identifier.simple'> = { $path: 'identifier.simple', $value: 'x' };

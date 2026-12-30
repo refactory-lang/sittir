@@ -1,5 +1,5 @@
 import { GENERATED_HEADER } from '../../../util/generated-source.ts';
-import { byCodepoint, compositionOf, lineageOf, takesLists, textKind, textValued } from '../../../bindings/vocabulary.ts';
+import { byCodepoint, compositionOf, headOf, lineageOf, takesLists, textKind, textValued } from '../../../bindings/vocabulary.ts';
 import { posix } from 'node:path';
 import { PORTABLE_FITS_TEST, PORTABLE_SURFACE_FILE, grammarDisplayName, moduleSpecifier } from '../../../grammars.ts';
 import { PORTABLE_MAP_FILE, type GrammarName } from '@sittir/model/grammars';
@@ -561,23 +561,30 @@ export function mapWrappersOf({ table, nodeMap, kindEntries }: PortableMapInput,
 
 export type MapTails = readonly (readonly [path: string, slots: readonly (readonly [slot: string, tails: readonly (readonly [admitted: string, tail: string])[]])[]])[];
 
-export function tailsOf(admitted: readonly string[], viewed: ReadonlySet<string> = new Set(admitted)): readonly (readonly [admitted: string, tail: string])[] {
+export function tailsOf(admitted: readonly string[], viewed: ReadonlySet<string> = new Set(admitted), taken: readonly string[] = []): readonly (readonly [admitted: string, tail: string])[] {
 	if (admitted.length < 2) return [];
 	const stated = admitted.filter((path) => viewed.has(path));
 	return stated.flatMap((path) => {
 		const segments = path.split('.');
 		for (let length = 1; length < segments.length; length++) {
 			const tail = segments.slice(-length).join('.');
-			if (!admitted.includes(tail) && !stated.some((other) => other !== path && other.endsWith(`.${tail}`))) return [[path, tail] as const];
+			if (!admitted.includes(tail) && !taken.includes(tail) && !stated.some((other) => other !== path && other.endsWith(`.${tail}`))) return [[path, tail] as const];
 		}
 		return [];
 	});
 }
 
-export function mapTailsOf(slots: ReadonlyMap<string, ReadonlyMap<string, ExactSet>>, grammarPaths: ReadonlySet<string>, viewed: ReadonlySet<string>): MapTails {
+export const spellingsOf = (tails: readonly (readonly [admitted: string, spelling: string])[]): Readonly<Record<string, readonly string[]>> =>
+	Object.fromEntries([...Map.groupBy(tails, ([admitted]) => admitted)].map(([admitted, at]) => [admitted, at.map(([, spelling]) => spelling)]));
+
+export function mapTailsOf(slots: ReadonlyMap<string, ReadonlyMap<string, ExactSet>>, grammarPaths: ReadonlySet<string>, viewed: ReadonlySet<string>, headOf: (path: string) => string | undefined = () => undefined): MapTails {
 	return [...slots].flatMap(([path, sets]) => {
 		const tailed = [...sets].flatMap(([slot, set]) => {
-			const tails = tailsOf(set.kinds, viewed);
+			const heads = set.kinds.flatMap((admitted) => {
+				const head = viewed.has(admitted) ? headOf(admitted) : undefined;
+				return head === undefined || set.kinds.includes(head) ? [] : [[admitted, head] as const];
+			});
+			const tails = tailsOf(set.kinds, viewed, heads.map(([, head]) => head));
 			for (const [admitted, tail] of tails)
 				if (grammarPaths.has(tail))
 					throw emitShapeFailure({
@@ -585,7 +592,7 @@ export function mapTailsOf(slots: ReadonlyMap<string, ReadonlyMap<string, ExactS
 						message: `${path}.${slot}: ${admitted}'s tail ${tail} is the full name of the path ${tail}`,
 						details: { path, slot, admitted, tail }
 					});
-			return tails.length === 0 ? [] : [[slot, tails] as const];
+			return tails.length + heads.length === 0 ? [] : [[slot, [...tails, ...heads]] as const];
 		});
 		return tailed.length === 0 ? [] : [[path, tailed] as const];
 	});
@@ -672,7 +679,7 @@ export function emitGrammarMap(mapInput: PortableMapInput, exact: ExactSets): Gr
 		admitted.length === 0
 			? 'never'
 			: [`Exclude<${map}['nodes'][${q(child)}], { readonly $type: ${admitted[0]![0]}['$type'] }>`, ...admitted.map(narrowingTypeOf).flatMap((type) => [`SupertypeSurface<${type}, T.BoundByKindId>`, `SupertypeSurface<${type}, T.ParsedByKindId>`])].join(' | ');
-	const tails = mapTailsOf(slots, new Set([...reads.readPaths, ...slots.keys(), ...[...slots.values()].flatMap((sets) => [...sets.values()].flatMap((set) => set.kinds))]), new Set(reads.viewed));
+	const tails = mapTailsOf(slots, new Set([...reads.readPaths, ...slots.keys(), ...[...slots.values()].flatMap((sets) => [...sets.values()].flatMap((set) => set.kinds))]), new Set(reads.viewed), (path) => headOf(input.vocabulary, path));
 	lines.push(
 		'\t};',
 		'\treadonly inputs: {',
@@ -701,7 +708,7 @@ export function emitGrammarMap(mapInput: PortableMapInput, exact: ExactSets): Gr
 		'\t};',
 		'\treadonly tails: {',
 		...tails.map(
-			([path, slotTails]) => `\t\treadonly ${q(path)}: { ${slotTails.map(([slot, at]) => `readonly ${slot}: { ${at.map(([admitted, tail]) => `readonly ${q(admitted)}: ${q(tail)};`).join(' ')} };`).join(' ')} };`
+			([path, slotTails]) => `\t\treadonly ${q(path)}: { ${slotTails.map(([slot, at]) => `readonly ${slot}: { ${Object.entries(spellingsOf(at)).map(([admitted, spellings]) => `readonly ${q(admitted)}: ${spellings.map(q).join(' | ')};`).join(' ')} };`).join(' ')} };`
 		),
 		'\t};',
 		'\treadonly bareTexts: {',
