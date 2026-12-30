@@ -193,3 +193,9 @@ export function aSlotStatedAsOpenReadsAsTheKindReadsIt(): void {
 	const type: Equals<ReturnType<OpenParameter['type']>, ReturnType<ParameterDeclaration.Bound['type']>> = false;
 	void [names, type];
 }
+
+export function nonVariadicResults(first: ParameterDeclaration.Bound, ...rest: ParameterDeclaration.Bound[]): void {
+	const b = strict.build;
+	const results = b.parameterList(b.parameterListElements(first, ...rest));
+	b.functionDeclaration({ name: b.identifier('f'), parameters: b.parameterList(), results });
+}

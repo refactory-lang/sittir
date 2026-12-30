@@ -262,7 +262,7 @@ type FoldListed<V extends readonly unknown[], Id, Slot, Read, Facts extends Fold
 type EmptyIn<Read> = Extract<Read, undefined | readonly never[]>;
 type FoldThrough<V, Slot, Otherwise> = Slot extends { readonly through: infer Through }
 	? V extends NodeMarker & { readonly $type: infer Id extends keyof Through }
-		? ReadAt<V, Through[Id] & PropertyKey>
+		? ReadAt<V extends { readonly [NarrowingMember]: infer Input } ? Input : V, Through[Id] & PropertyKey>
 		: Otherwise
 	: Otherwise;
 type ListIn<Read> = Extract<Exclude<Read, { readonly $type: unknown }>, readonly unknown[]>;
@@ -437,7 +437,7 @@ type StructuralItems<N, ByKindId> = [ListViewOf<N>] extends [never]
 	? {}
 	: N extends { items(): infer Items extends readonly unknown[] }
 		? {
-				/** @deprecated Index the list or iterate it. For structural edits use `draft.items` in `$update` or `$withEdits`. */
+				/** @deprecated Index the list or iterate it. For structural edits index the draft in `$update` or `$withEdits`. */
 				items(): Resolve<Items, ByKindId>;
 			}
 		: {};
