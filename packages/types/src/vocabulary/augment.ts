@@ -30861,6 +30861,7 @@ declare module './contract.ts' {
 		readonly 'expression.unit': 'rust';
 		readonly identifier: 'csharp' | 'go' | 'java' | 'rust' | 'typescript';
 		readonly 'identifier.receiver': 'csharp' | 'java' | 'rust' | 'typescript';
+		readonly 'identifier.simple': 'go' | 'rust' | 'typescript';
 		readonly 'identifier.super': 'csharp' | 'java' | 'typescript';
 		readonly pattern: 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
 		readonly 'pattern.constant': 'csharp';

@@ -441,19 +441,19 @@ export const fixedText = (kind: number): any => {
 			return ';';
 		case 532:
 			return 'default';
-		case 549:
+		case 550:
 			return 'ref readonly';
-		case 554:
-			return 'struct';
 		case 555:
-			return 'notnull';
+			return 'struct';
 		case 556:
+			return 'notnull';
+		case 557:
 			return 'unmanaged';
-		case 569:
+		case 570:
 			return 'yield break;';
-		case 574:
+		case 575:
 			return ';';
-		case 583:
+		case 584:
 			return 'goto default;';
 		default:
 			return undefined;
@@ -532,7 +532,6 @@ const kinds1 = (kind: number): any => {
 		case 483:
 		case 484:
 		case 491:
-		case 558:
 		case 559:
 		case 560:
 		case 561:
@@ -540,69 +539,70 @@ const kinds1 = (kind: number): any => {
 		case 563:
 		case 564:
 		case 565:
-		case 577:
+		case 566:
 		case 578:
+		case 579:
 			return true;
 		default:
 			return false;
 	}
 };
 const holds0 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'internal');
 const holds1 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'internal') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected');
 const holds2 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'private') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected');
 const holds3 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'private');
 const holds4 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'public');
 const holds5 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'internal');
 const holds6 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected');
 const holds7 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'file');
 const holds8 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'private');
 const holds9 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '!');
 const holds10 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '~');
@@ -631,247 +631,247 @@ const holds32 = (items: any) => items.some((item0: any) => valueText(item0, fixe
 const holds33 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === 'explicit');
 const holds34 = (items: any) => items.some((item0: any) => kinds0(valueKind(item0)));
 const holds35 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'internal');
 const holds36 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'internal') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected');
 const holds37 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'private') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected');
 const holds38 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'private');
 const holds39 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'public');
 const holds40 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'internal');
 const holds41 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected');
 const holds42 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'private');
 const holds43 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'extern');
 const holds44 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'static') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'internal');
 const holds45 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'static') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'internal') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected');
 const holds46 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'static') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'private') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected');
 const holds47 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'static') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'private');
 const holds48 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'static') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'public');
 const holds49 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'static') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'internal');
 const holds50 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'static') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected');
 const holds51 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'static') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'private');
 const holds52 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'static');
 const holds53 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'abstract') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'internal');
 const holds54 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'abstract') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'internal') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected');
 const holds55 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'abstract') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'private') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected');
 const holds56 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'abstract') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'private');
 const holds57 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'abstract') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'public');
 const holds58 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'abstract') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'internal');
 const holds59 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'abstract') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected');
 const holds60 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'abstract') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'private');
 const holds61 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 544) &&
+	items.some((item0: any) => valueKind(item0) === 545) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'abstract');
 const holds62 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === 'get');
 const holds63 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === 'set');
@@ -1171,93 +1171,93 @@ export const pathOf296 = (node: any): any => {
 	const node_modifiers = node.modifiers();
 	const node_modifiers_items = presentItems(node_modifiers);
 	const held1 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 545) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'const') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'internal');
 	const held2 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 545) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'const') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'internal') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'protected');
 	const held3 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 545) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'const') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'private') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'protected');
 	const held4 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 545) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'const') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'private');
 	const held5 = holds0(node_modifiers_items);
 	const held6 = holds1(node_modifiers_items);
 	const held7 = holds2(node_modifiers_items);
 	const held8 = holds3(node_modifiers_items);
 	const held9 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 545) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'const') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'public');
 	const held10 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 545) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'const') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'internal');
 	const held11 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 545) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'const') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'protected');
 	const held12 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 545) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'const') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'private');
 	const held13 = holds4(node_modifiers_items);
 	const held14 = holds5(node_modifiers_items);
 	const held15 = holds6(node_modifiers_items);
 	const held16 = holds8(node_modifiers_items);
 	const held17 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 545) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'const');
 	if (
 		!held1 &&
@@ -1429,63 +1429,63 @@ export const pathOf300 = (node: any): any => {
 	const held11 = holds50(node_modifiers_items) && holds34(node_body_items);
 	const held12 = holds51(node_modifiers_items) && holds34(node_body_items);
 	const held13 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 545) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'static') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'internal') &&
 		presentItems(node_body).length === 0;
 	const held14 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 545) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'static') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'internal') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
 		presentItems(node_body).length === 0;
 	const held15 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 545) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'static') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'private') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
 		presentItems(node_body).length === 0;
 	const held16 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 545) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'static') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'private') &&
 		presentItems(node_body).length === 0;
 	const held17 = holds4(node_modifiers_items) && holds34(node_body_items);
@@ -1506,51 +1506,51 @@ export const pathOf300 = (node: any): any => {
 	const held32 = holds37(node_modifiers_items) && presentItems(node_body).length === 0;
 	const held33 = holds38(node_modifiers_items) && presentItems(node_body).length === 0;
 	const held34 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 545) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'static') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'public') &&
 		presentItems(node_body).length === 0;
 	const held35 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 545) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'static') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'internal') &&
 		presentItems(node_body).length === 0;
 	const held36 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 545) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'static') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
 		presentItems(node_body).length === 0;
 	const held37 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 545) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'static') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'private') &&
 		presentItems(node_body).length === 0;
 	const held38 = holds0(node_modifiers_items) && presentItems(node_body).length === 0;
@@ -1570,12 +1570,12 @@ export const pathOf300 = (node: any): any => {
 	const held52 = holds41(node_modifiers_items) && presentItems(node_body).length === 0;
 	const held53 = holds42(node_modifiers_items) && presentItems(node_body).length === 0;
 	const held54 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 545) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'static') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 545 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
 		presentItems(node_body).length === 0;
 	const held55 = holds4(node_modifiers_items) && presentItems(node_body).length === 0;
@@ -2427,7 +2427,7 @@ export const pathOf310 = (node: any): any => {
 	const node_mode_items = presentItems(node_mode);
 	const held0 = holds69(node_mode_items);
 	if (held0) return 'declaration.parameter.input_output';
-	const held1 = node_mode_items.some((item0: any) => valueKind(item0) === 549);
+	const held1 = node_mode_items.some((item0: any) => valueKind(item0) === 550);
 	if (held1) return 'declaration.parameter.input.variable';
 	const held2 = holds70(node_mode_items);
 	if (held2) return 'declaration.parameter.output';
@@ -2682,7 +2682,7 @@ export const pathOf483 = (node: any): any => {
 	return 'literal.string.bytes.raw';
 };
 
-export const pathOf540 = (node: any): any => {
+export const pathOf541 = (node: any): any => {
 	const node_mode = node.mode();
 	const node_mode_items = presentItems(node_mode);
 	const held0 = holds69(node_mode_items);
@@ -2694,7 +2694,7 @@ export const pathOf540 = (node: any): any => {
 	return undefined;
 };
 
-export const pathOf550 = (node: any): any => {
+export const pathOf551 = (node: any): any => {
 	const node_direction = node.direction();
 	const node_direction_items = presentItems(node_direction);
 	const held0 = node_direction_items.some((item0: any) => valueText(item0, fixedText) === 'ascending');
@@ -2704,7 +2704,7 @@ export const pathOf550 = (node: any): any => {
 	return 'element.ordering';
 };
 
-export const pathOf561 = (node: any): any => {
+export const pathOf562 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held0 = holds11(node_operator_items);
@@ -2714,7 +2714,7 @@ export const pathOf561 = (node: any): any => {
 	return 'expression.update';
 };
 
-export const pathOf563 = (node: any): any => {
+export const pathOf564 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held0 = holds16(node_operator_items);
@@ -2730,7 +2730,7 @@ export const pathOf563 = (node: any): any => {
 	return 'expression.unary';
 };
 
-export const pathOf564 = (node: any): any => {
+export const pathOf565 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held0 = holds11(node_operator_items);
@@ -2738,30 +2738,6 @@ export const pathOf564 = (node: any): any => {
 	const held1 = holds12(node_operator_items);
 	if (held1) return 'expression.update.decrement';
 	return 'expression.update';
-};
-
-export const pathOf571 = (node: any): any => {
-	const node_modifiers = node.modifiers();
-	const node_modifiers_items = presentItems(node_modifiers);
-	const held0 = holds0(node_modifiers_items);
-	if (held0) return 'declaration.type.enum.protected.internal';
-	const held1 = holds1(node_modifiers_items);
-	if (held1) return 'declaration.type.enum.protected.internal';
-	const held2 = holds2(node_modifiers_items);
-	if (held2) return 'declaration.type.enum.private.protected';
-	const held3 = holds3(node_modifiers_items);
-	if (held3) return 'declaration.type.enum.private.protected';
-	const held4 = holds4(node_modifiers_items);
-	const held5 = holds5(node_modifiers_items);
-	if (held4 && !held5) return 'declaration.type.enum.public';
-	if (held5) return 'declaration.type.enum.public.internal';
-	const held6 = holds6(node_modifiers_items);
-	if (held6) return 'declaration.type.enum.protected';
-	const held7 = holds7(node_modifiers_items);
-	if (held7) return 'declaration.type.enum.private.file';
-	const held8 = holds8(node_modifiers_items);
-	if (held8) return 'declaration.type.enum.private';
-	return 'declaration.type.enum';
 };
 
 export const pathOf572 = (node: any): any => {
@@ -2788,7 +2764,31 @@ export const pathOf572 = (node: any): any => {
 	return 'declaration.type.enum';
 };
 
-export const pathOf575 = (node: any): any => {
+export const pathOf573 = (node: any): any => {
+	const node_modifiers = node.modifiers();
+	const node_modifiers_items = presentItems(node_modifiers);
+	const held0 = holds0(node_modifiers_items);
+	if (held0) return 'declaration.type.enum.protected.internal';
+	const held1 = holds1(node_modifiers_items);
+	if (held1) return 'declaration.type.enum.protected.internal';
+	const held2 = holds2(node_modifiers_items);
+	if (held2) return 'declaration.type.enum.private.protected';
+	const held3 = holds3(node_modifiers_items);
+	if (held3) return 'declaration.type.enum.private.protected';
+	const held4 = holds4(node_modifiers_items);
+	const held5 = holds5(node_modifiers_items);
+	if (held4 && !held5) return 'declaration.type.enum.public';
+	if (held5) return 'declaration.type.enum.public.internal';
+	const held6 = holds6(node_modifiers_items);
+	if (held6) return 'declaration.type.enum.protected';
+	const held7 = holds7(node_modifiers_items);
+	if (held7) return 'declaration.type.enum.private.file';
+	const held8 = holds8(node_modifiers_items);
+	if (held8) return 'declaration.type.enum.private';
+	return 'declaration.type.enum';
+};
+
+export const pathOf576 = (node: any): any => {
 	const node_modifiers = node.modifiers();
 	const node_modifiers_items = presentItems(node_modifiers);
 	const held0 = holds0(node_modifiers_items);
@@ -2812,7 +2812,7 @@ export const pathOf575 = (node: any): any => {
 	return 'declaration.type.class.record';
 };
 
-export const pathOf576 = (node: any): any => {
+export const pathOf577 = (node: any): any => {
 	const node_modifiers = node.modifiers();
 	const node_modifiers_items = presentItems(node_modifiers);
 	const held0 = holds0(node_modifiers_items);
