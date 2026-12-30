@@ -651,7 +651,7 @@ The kinds that are units in the model.
 
 ### `packages/tools/src/emit/factory-source.ts::leafWrites`
 
-A leaf builder's call takes no trivia, so a holder writes its leaves' trivia in a draft: one `draft.<accessor>.$trivia.with({…})` per leaf carrying trivia, the accessor by config key, or by the kind's one slot (with the item's index for spread and elements shapes, counted over the elements the printer prints: every argument but the options `listArgs` sets apart, a seated config element included). The slot names are looked up only when a leaf carries trivia. A leaf with trivia that no accessor reaches (one inside a seated config) is refused rather than printed as code that cannot run.
+A leaf builder takes no trivia. Its holder writes the leaf's trivia in a draft. A list uses `draft[index].$trivia.with({…})`. Other holders reach the leaf by config key or through the kind's one slot. The index counts every element the printer prints, including a seated config element, and skips the options identified by `listArgs`. The slot names are looked up only when a leaf carries trivia. A leaf with trivia that no accessor reaches (one inside a seated config) is refused rather than printed as code that cannot run.
 
 ### `packages/tools/src/emit/factory-source.ts::withLeafWrites`
 

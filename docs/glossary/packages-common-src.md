@@ -3556,7 +3556,7 @@ A leaf built on its own is told apart first (`updateLeaf`). When it was placed, 
 
 ### `packages/common/src/with-draft.ts::groupView`
 
-A draft of a list group keeps the group’s kind, trivia and slots. Reads, writes and `in` checks for other fields consult the current content through the ordinary draft view. Replacing the content redirects later accesses. A saved view retains only the callback token and follows the usual expiry rules.
+A list group’s draft keeps the group’s kind and slots. Its `$trivia` follows the visible item. The content receives comments while the group is bare and the group receives them when decorated. Reads, writes and `in` checks for other fields consult the current content through the ordinary draft view. Replacing the content redirects later accesses. A saved view retains only the callback token and follows the usual expiry rules.
 
 ### `packages/common/src/with-draft.ts::DraftEdit`
 

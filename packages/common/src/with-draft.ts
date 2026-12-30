@@ -194,9 +194,11 @@ function viewClassOf(names: ReadonlySet<string>): new (token: DraftToken) => Dra
 	return KindView;
 }
 
-function groupView(group: DraftView, slot: string): DraftView {
+function groupView(group: DraftView, slot: string, bare: () => boolean): DraftView {
 	function owner(key: PropertyKey): object {
-		if (typeof key !== 'string' || key.startsWith('$') || key in group) return group;
+		if (key === '$trivia') {
+			if (!bare()) return group;
+		} else if (typeof key !== 'string' || key.startsWith('$') || key in group) return group;
 		const content: unknown = Reflect.get(group, slot);
 		if (content instanceof DraftView || (Array.isArray(content) && !(key in Array.prototype) && !/^\d+$/.test(key))) {
 			if (key in content) return content;
@@ -860,10 +862,10 @@ export class DraftEdit implements PartEdit {
 		return (value.view ??= this.#viewOf(value));
 	}
 
-	#viewOf(item: DraftItem, content?: string): object {
+	#viewOf(item: DraftItem, wrapper?: ListViewWrapper): object {
 		const plain = this.#plainView(item);
-		const view = content !== undefined
-			? groupView(plain, content)
+		const view = wrapper !== undefined
+			? groupView(plain, wrapper.content, () => wrapper.decorated?.(item, this.#holds) !== true)
 			: this.#showsItems(item.kind)
 				? this.#proxied(this.#itemsOf(item), plain)
 				: plain;
@@ -899,7 +901,7 @@ export class DraftEdit implements PartEdit {
 		const { proxy, revoke } = draftArray(list, {
 			expose: (item) => {
 				if (wrapper !== undefined && item instanceof DraftItem && item.kind === wrapper.kind) {
-					return (item.view ??= this.#viewOf(item, wrapper.content));
+					return (item.view ??= this.#viewOf(item, wrapper));
 				}
 				return this.#exposed(this.#content(list, item, false));
 			},

@@ -194,6 +194,40 @@ describe.each(['object', 'arena'] as const)('parameter list edits in %s storage'
 		}
 	);
 
+	it.each(['built', 'parsed'] as const)('keeps a comment on a bare %s parameter visible after editing and reparsing', async (origin) => {
+		using engine = await createEngine(rust, { nodeStorage });
+		const { build, is } = engine;
+		const root = origin === 'parsed'
+			? engine.parse('fn f(a: T, b: T) {}')
+			: build.sourceFile({
+					statements: [build.functionItem({
+						name: 'f',
+						parameters: build.parameters(build.parametersElements(build.parameter({ name: 'a', type: 'T' }), build.parameter({ name: 'b', type: 'T' }))),
+						body: build.block()
+					})]
+				});
+		const parameters = (file: typeof root) => {
+			const fn = file.statements()[0];
+			if (!fn || !is.functionItem(fn)) throw new Error('expected a function');
+			const list = fn.parameters();
+			if (!list || !('$type' in list) || !is.parametersElements(list)) throw new Error('expected a parameter list');
+			return list;
+		};
+		const leading = (file: typeof root) => {
+			const first = parameters(file)[0];
+			if (!first || typeof first === 'number' || !is.parameter(first)) throw new Error('expected a bare parameter');
+			return first.$trivia.leading();
+		};
+		const comment = build.blockComment(' note ');
+		parameters(root).$update((draft) => {
+			draft[0]!.$trivia.with({ leading: [comment] });
+		});
+		expect(leading(root)).toMatchObject([{ $type: comment.$type }]);
+		const text = root.$render();
+		expect(text.trim()).toBe('fn f(/* note */ a: T, b: T) {}');
+		expect(leading(engine.parse(text))).toMatchObject([{ $type: comment.$type }]);
+	});
+
 	it('reads the new length through an alias after removing a parameter', async () => {
 		using engine = await createEngine(rust, { nodeStorage, api: 'strict' });
 		const { build } = engine;

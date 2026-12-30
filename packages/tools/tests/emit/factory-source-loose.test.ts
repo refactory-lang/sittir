@@ -372,7 +372,7 @@ describe('the trivia of the leaves a list or holder holds', () => {
 			seats: { elements: { '*': { attributed: { kind: 'attributed', shape: 'elements' } } } }
 		});
 		const list = seated.elements!(attributed({ attrs: seated.identifier!('a'), expression: seated.identifier!('x') }), commented(seated, 'y'));
-		expect(printedText(list)).toContain('.$withEdits((draft) => draft.items[1].$trivia.with({ leading: [');
+		expect(printedText(list)).toContain('.$withEdits((draft) => draft[1].$trivia.with({ leading: [');
 	});
 	it('stays with its list when an owner forwards to that list', () => {
 		const owning = mapFor({ ...ctx, surface: 'strict', slotKinds: listed, facts: { ...facts, forwardsTo: { ...facts.forwardsTo, wrapper: 'elements' } } });
