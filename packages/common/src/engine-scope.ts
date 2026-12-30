@@ -191,7 +191,6 @@ interface Counted {
 	[TAKES_AT_LEAST]?: number;
 }
 
-/** Marks `builder` with the number of arguments it takes, and returns it. Generated modules call this on each builder whose count is fixed; `kind` is given where the builder is the one its kind is named by. */
 export function counted<F extends (...args: never[]) => unknown>(builder: F, takes: number, kind?: number | string): F {
 	const marked = builder as Counted;
 	marked[BUILDER_TAKES] = takes;
@@ -206,7 +205,6 @@ export function builderCountOf(builder: (...args: never[]) => unknown): BuilderC
 	return forwarded === undefined ? undefined : { takes: Math.max(forwarded.takes, least), kind: forwarded.kind };
 }
 
-/** Records that `wrapper` passes every argument on to `builder`, so it takes what `builder` takes, at least `least`, and returns it. The count is read when the wrapper is called, since `builder` may be marked after `wrapper` is made. */
 export function countedLike<F extends (...args: never[]) => unknown>(wrapper: F, builder: (...args: never[]) => unknown, least = 0): F {
 	const forwarding = wrapper as Counted;
 	forwarding[FORWARDS_TO] = builder;
@@ -216,7 +214,6 @@ export function countedLike<F extends (...args: never[]) => unknown>(wrapper: F,
 
 const rootKinds = new WeakMap<object, string>();
 
-/** Records that `root`, a member of a builder table, is the builder of `kind`, and returns it: a refusal at a route under it names `kind` first. */
 export function namedRoot<T extends object>(root: T, kind: string): T {
 	rootKinds.set(root, kind);
 	return root;

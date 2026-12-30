@@ -122,7 +122,6 @@ function attempting<T>(handle: EngineHandle, run: () => T): T {
 
 type Builder = (...args: never[]) => unknown;
 
-/** Where a refusal's name for a builder starts: `from`, read when its wrapper was made, stands for segment `at` of the path, and the segments after it are the caller's. */
 interface NameRoot {
 	readonly from: object;
 	readonly at: number;
@@ -142,7 +141,6 @@ type KindNamer = (kind: number | string) => string;
 
 type SetterCounts = (kind: number, setter: string) => number | undefined;
 
-/** The number of arguments `args` gives a builder that takes `takes`, when that is more: trailing `undefined` is not counted. */
 function excessOf(args: ArrayLike<unknown>, takes: number): number | undefined {
 	let given = args.length;
 	while (given > takes && args[given - 1] === undefined) given--;
@@ -153,7 +151,6 @@ function extraArguments(name: string, takes: number, given: number): TypeError {
 	return new TypeError(`${name}: takes ${takes} argument${takes === 1 ? '' : 's'}, not ${given}`);
 }
 
-/** The name a refusal gives the builder at `path`: the kind of the member `named` starts at, or its key, then the rest of the path the caller took. */
 function builderName({ from, at }: NameRoot, path: string, kindName: KindNamer): string {
 	const segments = path.split('.');
 	const kind = rootKindOf(from) ?? (typeof from === 'function' ? builderCountOf(from as Builder)?.kind : undefined);
@@ -199,7 +196,6 @@ function countingTrivia<T extends LanguageHooks<LanguageAPI>['trivia']>(trivia: 
 
 type HeldMembers = Map<string | symbol, { readonly member: unknown; readonly wrapper: unknown }>;
 
-/** `build` with every builder under it run through `call`. With `checking`, each path hands out its own function, so two paths to one builder can be told apart, and each makes its call through the one `checking` gives for it. */
 function scopedBuild<B>(build: B, call: BuilderCall, checking?: (named: NameRoot) => BuilderCall): B {
 	const perPath = checking !== undefined;
 	const proxies = new WeakMap<object, unknown>();
@@ -211,7 +207,6 @@ function scopedBuild<B>(build: B, call: BuilderCall, checking?: (named: NameRoot
 		const held: HeldMembers | undefined = perPath ? new Map() : undefined;
 		const named: NameRoot | undefined = perPath ? (from ?? { from: value, at: 0 }) : undefined;
 		const made = checking === undefined || named === undefined ? call : checking(named);
-		// A member of the table is named for itself, unless the table is a family, whose kind then leads every name under it.
 		const under = perPath && holder === undefined && rootKindOf(value) === undefined ? undefined : named;
 		const shell = typeof value === 'function' ? () => undefined : {};
 		const proxy = new Proxy(shell, {
@@ -430,7 +425,8 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	const renderChain = interceptorChain(interceptors.map((hook) => hook.render?.bind(hook)));
 	const fileHooks = interceptors.flatMap((hook) => (hook.file === undefined ? [] : [hook.file.bind(hook)]));
 	const scopedFor = <T extends object>(table: T, call: BuilderCall): T => scopedBuild(table, call, kindName === undefined ? undefined : (named) => countingCall(call, named, kindName));
-	const build = scopedFor(table, engineCall(handle)) as BuildSurface<API, M>;
+	const call = engineCall(handle);
+	const build = scopedFor(table, call) as BuildSurface<API, M>;
 	const materializeNative = (target: Parameters<typeof native.render>[0], rendered: Rendered): string => {
 		if (!metricsEnabled) return rendered.toString();
 		const kind =
@@ -652,7 +648,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	handle.current = engine;
 	const frozen = Object.freeze(engine);
 	stampEngineStorage(frozen, storage);
-	builderScopes.set(frozen, (table) => scopedFor(table, engineCall(handle)));
+	builderScopes.set(frozen, (table) => scopedFor(table, call));
 	const openDraft = (): OpenDraft => {
 		const session = new DraftSession(handle, draftBuilders, refuseTexts, resolveSlot);
 		return { session, handle, build: scopedFor(table, draftCall(session)) };
