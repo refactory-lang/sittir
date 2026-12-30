@@ -68,8 +68,9 @@ describe('a guard answers about a part of a draft as about its node', () => {
 					const draft = edited as Readonly<Record<string, unknown>>;
 					answers.compare(`${kindName}`, draft, node);
 					for (const [name, value] of slots) {
-						answers.compare(`${kindName}.${name}`, draft[name], value);
-						if (!isNode(value)) itemsOf(value).forEach((item, at) => answers.compare(`an item of ${kindName}.${name}`, (draft[name] as readonly unknown[])[at], item));
+						const part = name === 'items' && Symbol.iterator in view ? draft : draft[name];
+						answers.compare(`${kindName}.${name}`, part, value);
+						if (!isNode(value)) itemsOf(value).forEach((item, at) => answers.compare(`an item of ${kindName}.${name}`, (part as readonly unknown[])[at], item));
 					}
 				});
 			}

@@ -4,7 +4,7 @@
 // The values are the slot's own and those other nodes of the kind hold in it,
 // so a value of another arm of a choice is among them. A built tree is released
 // once it was visited, so the values it gives later nodes are read from copies
-// of their holders. A draft reads each slot
+// of their holders. A draft exposes list groups structurally and reads each other slot
 // as the accessor does, but for a kind id in a slot that can hold a node, which
 // it reads as an object of that kind: every slot the corpus shows holding a node
 // does so throughout. A list taken apart and put back one item at a time is
@@ -44,11 +44,31 @@ type Sided = { readonly $trivia: { leading(): readonly unknown[]; with(sides: ob
 
 const items = (value: unknown): readonly unknown[] | undefined => (typeof value === 'object' && value !== null && Symbol.iterator in value ? [...(value as Iterable<unknown>)] : undefined);
 
+const isListItems = (view: View, name: string): boolean => name === 'items' && Symbol.iterator in view;
+
+function assign(draft: any, view: View, name: string, value: unknown): void {
+	if (isListItems(view, name)) draft.splice(0, draft.length, ...(value as readonly unknown[]));
+	else draft[name] = value;
+}
+
+function storedItems(view: View): readonly unknown[] | undefined {
+	for (const name of Object.keys(view.$with ?? {})) {
+		const read = view[name];
+		if (typeof read !== 'function' || read.length !== 0) continue;
+		const held = items(read.call(view));
+		if (held !== undefined) return held;
+	}
+	return undefined;
+}
+
 const shape = (value: unknown, kindIds: 'as they are' | 'as objects' = 'as they are'): string => {
 	const list = items(value);
 	const kind = typeof value === 'object' && value !== null && '$type' in value ? `kind ${String(value.$type)}` : undefined;
 	if (list?.length === 0) return 'no items';
-	if (list !== undefined) return `${kind ?? 'array'} of ${list.length}: ${list.map((item) => shape(item, kindIds)).join(', ')}`;
+	if (list !== undefined) {
+		const structural = isNode(value) && '$with' in value ? storedItems(value as unknown as View) : undefined;
+		return `${kind ?? 'array'} of ${list.length}: ${(structural ?? list).map((item) => shape(item, kindIds)).join(', ')}`;
+	}
 	return kind ?? (typeof value === 'number' && kindIds === 'as objects' ? `kind ${value}` : (JSON.stringify(value) ?? 'undefined'));
 };
 
@@ -64,7 +84,7 @@ type Donor = (view: View, name: string, own: unknown) => unknown;
 const itself: Donor = (_view, _name, own) => own;
 
 const inCopy: Donor = (view, name, own) => {
-	const copy = (view as any).$withEdits((draft: any) => void Object.assign(draft as object, { [name]: own })) as unknown as View;
+	const copy = (view as any).$withEdits((draft: any) => assign(draft, view, name, own)) as unknown as View;
 	expect(copy).not.toBe(view);
 	const read = copy[name];
 	return typeof read === 'function' ? (read as () => unknown).call(copy) : read;
@@ -123,7 +143,7 @@ class Edits {
 		const list = items(own);
 		const before = this.#made(view);
 		let read = 'nothing';
-		(view as any).$withEdits((draft: any) => void (read = shape((draft as Record<string, unknown>)[name])));
+		(view as any).$withEdits((draft: any) => void (read = shape(isListItems(view, name) ? [...draft] : draft[name])));
 		const [ids, objects] = [shape(own), shape(own, 'as objects')];
 		if (read !== ids && read !== objects) this.#differs(`${slot} read`, at, read, ids);
 		if (ids !== objects) this.#kindIdsRead.set(slot, (this.#kindIdsRead.get(slot) ?? new Set()).add(read === ids ? 'ids' : 'objects'));
@@ -133,7 +153,7 @@ class Edits {
 		if (list !== undefined && list.length > 0) {
 			const again = this.#outcome(() =>
 				(view as any).$withEdits((draft: any) => {
-					const held = (draft as Record<string, unknown[]>)[name]!;
+					const held: unknown[] = isListItems(view, name) ? draft : draft[name];
 					const taken = held.splice(0);
 					for (const item of taken) held.push(item);
 				})
@@ -172,7 +192,7 @@ class Edits {
 		const list = items(value);
 		const whole = list === undefined || isNode(value) ? this.#outcome(() => set.call(view.$with, value)) : REFUSED;
 		const direct = whole.startsWith(REFUSED) && list !== undefined ? this.#outcome(() => set.apply(view.$with, [...list])) : whole;
-		const assigned = this.#outcome(() => (view as any).$withEdits((draft: any) => void Object.assign(draft as object, { [name]: value })));
+		const assigned = this.#outcome(() => (view as any).$withEdits((draft: any) => assign(draft, view, name, value)));
 		if (assigned !== direct && !(assigned.startsWith(REFUSED) && direct.startsWith(REFUSED))) this.#differs(label, at, assigned, direct);
 		return direct;
 	}

@@ -1646,7 +1646,7 @@ function* placedLeafSides(source: ReadNodeLike, built: unknown, opts: NodeToConf
 		for (let index = 0; index < items.length && index < sources.length; index++) {
 			const read = hydrateForConfig(sources[index] as ReadNodeLike, opts);
 			if (typeof read !== 'object' || read === null) continue;
-			const at = [...path, accessor, ...(Array.isArray(held) ? [index] : [])];
+			const at = accessor === 'items' && Symbol.iterator in built ? [...path, index] : [...path, accessor, ...(Array.isArray(held) ? [index] : [])];
 			if (!isTextKind(items[index], opts)) {
 				if (parentKind !== undefined && seatProjects(parentKind, storage.slice(1), value, read, opts)) yield* placedLeafSides(read, items[index], opts, at);
 				continue;
