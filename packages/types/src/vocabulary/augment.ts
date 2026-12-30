@@ -14894,8 +14894,9 @@ declare module './identifier.ts' {
 			| V.Identifier.Qualified<G>
 			| V.Identifier.Qualified.Alias<G>
 			| V.Identifier.Receiver<G>
+			| V.Identifier.Simple<G>
 			| V.Identifier.Super<G>
-			| Text<G, 'identifier'>;
+			| Text<G, 'identifier.simple'>;
 	}
 }
 
@@ -21341,6 +21342,7 @@ declare module './map.ts' {
 		readonly 'identifier.qualified': V.Identifier.Qualified<G>;
 		readonly 'identifier.qualified.alias': gate.In<G, features.CsharpExpressions, V.Identifier.Qualified.Alias<G>>;
 		readonly 'identifier.receiver': gate.In<G, features.ReceiverReferences, V.Identifier.Receiver<G>>;
+		readonly 'identifier.simple': V.Identifier.Simple<G>;
 		readonly 'identifier.super': gate.In<G, features.SuperclassReferences, V.Identifier.Super<G>>;
 		readonly literal: V.Literal<G>;
 		readonly 'literal.boolean': V.Literal.Boolean<G>;

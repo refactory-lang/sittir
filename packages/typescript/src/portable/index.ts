@@ -614,6 +614,7 @@ export interface PortableIds {
 		| TSKindId.NestedTypeIdentifier
 		| TSKindId.TypeQueryMemberExpression;
 	'identifier.receiver': TSKindId.This;
+	'identifier.simple': TSKindId.DefaultKeyword | TSKindId.Identifier | TSKindId.PrivatePropertyIdentifier;
 	'identifier.super': TSKindId.Super;
 	literal:
 		| TSKindId.TemplateChars
@@ -1596,6 +1597,7 @@ export interface PortableTexts {
 	identifier: 'default' | 'super' | 'this';
 	'identifier.qualified': never;
 	'identifier.receiver': 'this';
+	'identifier.simple': 'default';
 	'identifier.super': 'super';
 	literal: never;
 	'literal.boolean': never;
@@ -2435,10 +2437,12 @@ export interface PortableKindsAt {
 		readonly $path: 'identifier';
 		readonly qualified: PortableKindsAt['identifier.qualified'];
 		readonly receiver: PortableKindsAt['identifier.receiver'];
+		readonly simple: PortableKindsAt['identifier.simple'];
 		readonly super: PortableKindsAt['identifier.super'];
 	};
 	'identifier.qualified': { readonly $path: 'identifier.qualified' };
 	'identifier.receiver': { readonly $path: 'identifier.receiver' };
+	'identifier.simple': { readonly $path: 'identifier.simple' };
 	'identifier.super': { readonly $path: 'identifier.super' };
 	literal: {
 		readonly $path: 'literal';
@@ -4503,6 +4507,7 @@ export interface PortableIsAt {
 	identifier: PortableGuard<PortableIds['identifier'], TypescriptNode, TSKindId, PortableTexts['identifier']> & {
 		readonly qualified: PortableIsAt['identifier.qualified'];
 		readonly receiver: PortableIsAt['identifier.receiver'];
+		readonly simple: PortableIsAt['identifier.simple'];
 		readonly super: PortableIsAt['identifier.super'];
 	};
 	'identifier.qualified': PortableGuard<
@@ -4516,6 +4521,12 @@ export interface PortableIsAt {
 		TypescriptNode,
 		TSKindId,
 		PortableTexts['identifier.receiver']
+	> & {};
+	'identifier.simple': PortableGuard<
+		PortableIds['identifier.simple'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['identifier.simple']
 	> & {};
 	'identifier.super': PortableGuard<
 		PortableIds['identifier.super'],

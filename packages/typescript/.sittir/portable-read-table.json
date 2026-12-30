@@ -1665,6 +1665,13 @@
 				281
 			]
 		},
+		"identifier.simple": {
+			"ids": [
+				7,
+				1,
+				116
+			]
+		},
 		"identifier.super": {
 			"ids": [
 				282
@@ -2976,14 +2983,14 @@
 	"entries": {
 		"1": [
 			{
-				"path": "identifier",
+				"path": "identifier.simple",
 				"within": [],
 				"test": []
 			}
 		],
 		"7": [
 			{
-				"path": "identifier",
+				"path": "identifier.simple",
 				"within": [],
 				"test": []
 			}
@@ -3145,7 +3152,7 @@
 		],
 		"116": [
 			{
-				"path": "identifier",
+				"path": "identifier.simple",
 				"within": [],
 				"test": []
 			}

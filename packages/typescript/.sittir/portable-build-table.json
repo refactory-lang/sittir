@@ -84074,63 +84074,6 @@
 				}
 			]
 		},
-		"identifier": {
-			"root": true,
-			"arms": [
-				{
-					"kind": 7,
-					"slots": [],
-					"presets": [],
-					"modifiers": {},
-					"when": [
-						{
-							"text": "default"
-						}
-					],
-					"holders": [
-						[
-							194,
-							"moduleExportName"
-						],
-						[
-							196,
-							"local"
-						],
-						[
-							196,
-							"name"
-						],
-						[
-							205,
-							"export"
-						],
-						[
-							392,
-							"export"
-						],
-						[
-							392,
-							"name"
-						]
-					]
-				},
-				{
-					"kind": 1,
-					"builder": "identifier",
-					"slots": [],
-					"presets": [],
-					"modifiers": {},
-					"when": [
-						{
-							"absent": [],
-							"required": [
-								"$value"
-							]
-						}
-					]
-				}
-			]
-		},
 		"identifier.qualified": {
 			"root": false,
 			"arms": [
@@ -84844,7 +84787,64 @@
 					"presets": [],
 					"modifiers": {},
 					"when": [],
-					"fixedText": "this"
+					"valueless": true
+				}
+			]
+		},
+		"identifier.simple": {
+			"root": true,
+			"arms": [
+				{
+					"kind": 7,
+					"slots": [],
+					"presets": [],
+					"modifiers": {},
+					"when": [
+						{
+							"text": "default"
+						}
+					],
+					"holders": [
+						[
+							194,
+							"moduleExportName"
+						],
+						[
+							196,
+							"local"
+						],
+						[
+							196,
+							"name"
+						],
+						[
+							205,
+							"export"
+						],
+						[
+							392,
+							"export"
+						],
+						[
+							392,
+							"name"
+						]
+					]
+				},
+				{
+					"kind": 1,
+					"builder": "identifier",
+					"slots": [],
+					"presets": [],
+					"modifiers": {},
+					"when": [
+						{
+							"absent": [],
+							"required": [
+								"$value"
+							]
+						}
+					]
 				}
 			]
 		},
@@ -84857,7 +84857,7 @@
 					"presets": [],
 					"modifiers": {},
 					"when": [],
-					"fixedText": "super"
+					"valueless": true
 				}
 			]
 		},

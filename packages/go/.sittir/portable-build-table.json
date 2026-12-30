@@ -26309,7 +26309,90 @@
 				}
 			]
 		},
-		"identifier": {
+		"identifier.qualified": {
+			"root": true,
+			"arms": [
+				{
+					"kind": 238,
+					"builder": "qualifiedType",
+					"slots": [
+						{
+							"name": "qualifier",
+							"steps": [
+								{
+									"key": "qualifier"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										238,
+										"qualifier"
+									],
+									"kinds": [
+										1
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 102,
+									"pattern": {
+										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
+										"flags": "u"
+									}
+								}
+							]
+						},
+						{
+							"name": "name",
+							"steps": [
+								{
+									"key": "name"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										238,
+										"name"
+									],
+									"kinds": [
+										1
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 103,
+									"pattern": {
+										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
+										"flags": "u"
+									}
+								}
+							]
+						}
+					],
+					"presets": [],
+					"modifiers": {},
+					"when": [
+						{
+							"absent": [],
+							"required": [
+								"name",
+								"qualifier"
+							]
+						}
+					],
+					"valueless": true
+				}
+			]
+		},
+		"identifier.simple": {
 			"root": true,
 			"arms": [
 				{
@@ -26519,89 +26602,6 @@
 							]
 						}
 					]
-				}
-			]
-		},
-		"identifier.qualified": {
-			"root": true,
-			"arms": [
-				{
-					"kind": 238,
-					"builder": "qualifiedType",
-					"slots": [
-						{
-							"name": "qualifier",
-							"steps": [
-								{
-									"key": "qualifier"
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										238,
-										"qualifier"
-									],
-									"kinds": [
-										1
-									],
-									"leaf": "identifier",
-									"texts": [
-										1
-									],
-									"wordSite": 102,
-									"pattern": {
-										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
-										"flags": "u"
-									}
-								}
-							]
-						},
-						{
-							"name": "name",
-							"steps": [
-								{
-									"key": "name"
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										238,
-										"name"
-									],
-									"kinds": [
-										1
-									],
-									"leaf": "identifier",
-									"texts": [
-										1
-									],
-									"wordSite": 103,
-									"pattern": {
-										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
-										"flags": "u"
-									}
-								}
-							]
-						}
-					],
-					"presets": [],
-					"modifiers": {},
-					"when": [
-						{
-							"absent": [],
-							"required": [
-								"name",
-								"qualifier"
-							]
-						}
-					],
-					"valueless": true
 				}
 			]
 		},

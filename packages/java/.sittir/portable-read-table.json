@@ -1146,6 +1146,11 @@
 				115
 			]
 		},
+		"identifier.simple": {
+			"ids": [
+				1
+			]
+		},
 		"identifier.super": {
 			"ids": [
 				299
@@ -2022,7 +2027,7 @@
 	"entries": {
 		"1": [
 			{
-				"path": "identifier",
+				"path": "identifier.simple",
 				"within": [],
 				"test": []
 			}

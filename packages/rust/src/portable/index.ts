@@ -529,6 +529,7 @@ export interface PortableIds {
 		| TSKindId.ScopedTypeIdentifier
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition;
 	'identifier.receiver': TSKindId.Self;
+	'identifier.simple': TSKindId.Crate | TSKindId.Identifier | TSKindId.SelfModule | TSKindId.Super;
 	literal:
 		| TSKindId.CharLiteralEmpty
 		| TSKindId.CharLiteralEscapedHex
@@ -1506,6 +1507,7 @@ export interface PortableTexts {
 	'identifier.lifetime': never;
 	'identifier.qualified': never;
 	'identifier.receiver': 'self';
+	'identifier.simple': 'crate' | 'self' | 'super';
 	literal: never;
 	'literal.boolean': never;
 	'literal.boolean.false': never;
@@ -2469,11 +2471,13 @@ export interface PortableKindsAt {
 		readonly lifetime: PortableKindsAt['identifier.lifetime'];
 		readonly qualified: PortableKindsAt['identifier.qualified'];
 		readonly receiver: PortableKindsAt['identifier.receiver'];
+		readonly simple: PortableKindsAt['identifier.simple'];
 	};
 	'identifier.label': { readonly $path: 'identifier.label' };
 	'identifier.lifetime': { readonly $path: 'identifier.lifetime' };
 	'identifier.qualified': { readonly $path: 'identifier.qualified' };
 	'identifier.receiver': { readonly $path: 'identifier.receiver' };
+	'identifier.simple': { readonly $path: 'identifier.simple' };
 	literal: {
 		readonly $path: 'literal';
 		readonly boolean: PortableKindsAt['literal.boolean'];
@@ -4701,6 +4705,7 @@ export interface PortableIsAt {
 		readonly lifetime: PortableIsAt['identifier.lifetime'];
 		readonly qualified: PortableIsAt['identifier.qualified'];
 		readonly receiver: PortableIsAt['identifier.receiver'];
+		readonly simple: PortableIsAt['identifier.simple'];
 	};
 	'identifier.label': PortableGuard<
 		PortableIds['identifier.label'],
@@ -4725,6 +4730,12 @@ export interface PortableIsAt {
 		RustNode,
 		TSKindId,
 		PortableTexts['identifier.receiver']
+	> & {};
+	'identifier.simple': PortableGuard<
+		PortableIds['identifier.simple'],
+		RustNode,
+		TSKindId,
+		PortableTexts['identifier.simple']
 	> & {};
 	literal: PortableGuard<PortableIds['literal'], RustNode, TSKindId, PortableTexts['literal']> & {
 		readonly boolean: PortableIsAt['literal.boolean'];

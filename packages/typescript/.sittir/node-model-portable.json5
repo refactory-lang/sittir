@@ -4858,10 +4858,10 @@
       "slots": []
     },
     "default_keyword": {
-      "vocab": "identifier",
+      "vocab": "identifier.simple",
       "read": [
         {
-          "vocab": "identifier",
+          "vocab": "identifier.simple",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -7587,10 +7587,10 @@
       "slots": []
     },
     "identifier": {
-      "vocab": "identifier",
+      "vocab": "identifier.simple",
       "read": [
         {
-          "vocab": "identifier",
+          "vocab": "identifier.simple",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -12997,10 +12997,10 @@
       }
     },
     "private_property_identifier": {
-      "vocab": "identifier",
+      "vocab": "identifier.simple",
       "read": [
         {
-          "vocab": "identifier",
+          "vocab": "identifier.simple",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -17621,14 +17621,14 @@
       {
         "depth": 1,
         "paths": 12,
-        "kinds": 5,
+        "kinds": 2,
         "refinements": 0
       },
       {
         "depth": 2,
-        "paths": 72,
-        "kinds": 109,
-        "refinements": 3
+        "paths": 73,
+        "kinds": 112,
+        "refinements": 0
       },
       {
         "depth": 3,

@@ -2231,6 +2231,7 @@ const tree = (path: any, namespace: any) => ({
 	identifier: path('identifier', reads138, {
 		qualified: path('identifier.qualified', reads149),
 		receiver: path('identifier.receiver', (kind: number) => kind === 281),
+		simple: path('identifier.simple', (kind: number) => kind === 1 || kind === 7 || kind === 116),
 		super: path('identifier.super', (kind: number) => kind === 282)
 	}),
 	literal: path('literal', kinds19, {

@@ -1740,6 +1740,14 @@
 				128
 			]
 		},
+		"identifier.simple": {
+			"ids": [
+				130,
+				1,
+				503,
+				129
+			]
+		},
 		"literal": {
 			"ids": [
 				148,
@@ -3133,7 +3141,7 @@
 	"entries": {
 		"1": [
 			{
-				"path": "identifier",
+				"path": "identifier.simple",
 				"within": [],
 				"test": []
 			}
@@ -3432,14 +3440,14 @@
 		],
 		"129": [
 			{
-				"path": "identifier",
+				"path": "identifier.simple",
 				"within": [],
 				"test": []
 			}
 		],
 		"130": [
 			{
-				"path": "identifier",
+				"path": "identifier.simple",
 				"within": [],
 				"test": []
 			}
@@ -26564,7 +26572,7 @@
 		],
 		"503": [
 			{
-				"path": "identifier",
+				"path": "identifier.simple",
 				"within": [],
 				"test": []
 			}

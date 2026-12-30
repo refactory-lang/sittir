@@ -85,8 +85,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -173,8 +173,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.receive'>
 				| V.Read<GoMap, 'expression.update.decrement'>
 				| V.Read<GoMap, 'expression.update.increment'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -267,9 +267,9 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -397,8 +397,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.receive'>
 				| V.Read<GoMap, 'expression.update.decrement'>
 				| V.Read<GoMap, 'expression.update.increment'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -495,8 +495,8 @@ export interface GoMap extends V.GrammarMap {
 							| V.Read<GoMap, 'expression.unary.not'>
 							| V.Read<GoMap, 'expression.unary.plus'>
 							| V.Read<GoMap, 'expression.unary.receive'>
-							| V.Read<GoMap, 'identifier'>
-							| V.Text<GoMap, 'identifier'>
+							| V.Read<GoMap, 'identifier.simple'>
+							| V.Text<GoMap, 'identifier.simple'>
 							| V.Read<GoMap, 'literal.boolean.false'>
 							| V.Read<GoMap, 'literal.boolean.true'>
 							| V.Read<GoMap, 'literal.character'>
@@ -534,9 +534,9 @@ export interface GoMap extends V.GrammarMap {
 					never,
 					{
 						readonly labels: (
-							| V.Read<GoMap, 'identifier'>
-							| V.Text<GoMap, 'identifier'>
 							| V.Read<GoMap, 'identifier.qualified'>
+							| V.Read<GoMap, 'identifier.simple'>
+							| V.Text<GoMap, 'identifier.simple'>
 							| V.Read<GoMap, 'type.channel'>
 							| V.Read<GoMap, 'type.channel.receive_only'>
 							| V.Read<GoMap, 'type.channel.send_only'>
@@ -599,11 +599,11 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.constant', 'const_spec_explicit' | 'const_spec_implicit'>
 				| V.Read<GoMap, 'declaration.constant.private'>
 				| V.Read<GoMap, 'declaration.constant.public'>;
-			readonly names: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly names: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly type:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -685,8 +685,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -730,11 +730,11 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'declaration.constant.private': {
 			readonly declarators: never;
-			readonly names: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly names: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly type:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -816,8 +816,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -850,11 +850,11 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'declaration.constant.public': {
 			readonly declarators: never;
-			readonly names: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly names: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly type:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -936,8 +936,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -969,7 +969,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<never, never, {}, 'names' | 'values'> | V.Form<never, 'type' | 'values', {}, 'names'>;
 		};
 		readonly 'declaration.function': {
-			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly name: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly parameters:
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
@@ -1031,8 +1031,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.receive'>
 				| V.Read<GoMap, 'expression.update.decrement'>
 				| V.Read<GoMap, 'expression.update.increment'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -1086,7 +1086,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.function.private': {
-			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly name: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly parameters:
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
@@ -1148,8 +1148,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.receive'>
 				| V.Read<GoMap, 'expression.update.decrement'>
 				| V.Read<GoMap, 'expression.update.increment'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -1203,7 +1203,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.function.public': {
-			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly name: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly parameters:
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
@@ -1265,8 +1265,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.receive'>
 				| V.Read<GoMap, 'expression.update.decrement'>
 				| V.Read<GoMap, 'expression.update.increment'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -1320,7 +1320,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.function.signature': {
-			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly name: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly parameters:
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
@@ -1382,8 +1382,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.receive'>
 				| V.Read<GoMap, 'expression.update.decrement'>
 				| V.Read<GoMap, 'expression.update.increment'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -1437,7 +1437,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.function.signature.private': {
-			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly name: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly parameters:
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
@@ -1499,8 +1499,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.receive'>
 				| V.Read<GoMap, 'expression.update.decrement'>
 				| V.Read<GoMap, 'expression.update.increment'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -1554,7 +1554,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.function.signature.public': {
-			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly name: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly parameters:
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
@@ -1616,8 +1616,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.receive'>
 				| V.Read<GoMap, 'expression.update.decrement'>
 				| V.Read<GoMap, 'expression.update.increment'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -1673,19 +1673,19 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.import.namespace': {
 			readonly module: V.Read<GoMap, 'literal.string'> | V.Read<GoMap, 'literal.string.raw'>;
 			readonly name:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Text<GoMap, 'pattern.wildcard'>
 				| '_';
 			readonly $forms: V.Form<'module'>;
 		};
 		readonly 'declaration.member.field': {
-			readonly names: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly names: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly tag: V.Read<GoMap, 'literal.string'> | V.Read<GoMap, 'literal.string.raw'>;
 			readonly type:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -1733,9 +1733,9 @@ export interface GoMap extends V.GrammarMap {
 						never,
 						{
 							readonly type:
-								| V.Read<GoMap, 'identifier'>
-								| V.Text<GoMap, 'identifier'>
 								| V.Read<GoMap, 'identifier.qualified'>
+								| V.Read<GoMap, 'identifier.simple'>
+								| V.Text<GoMap, 'identifier.simple'>
 								| V.Read<GoMap, 'type.channel'>
 								| V.Read<GoMap, 'type.channel.receive_only'>
 								| V.Read<GoMap, 'type.channel.send_only'>
@@ -1783,12 +1783,12 @@ export interface GoMap extends V.GrammarMap {
 				| V.Form<'type', 'names'>;
 		};
 		readonly 'declaration.member.field.private': {
-			readonly names: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly names: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly tag: V.Read<GoMap, 'literal.string'> | V.Read<GoMap, 'literal.string.raw'>;
 			readonly type:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -1833,12 +1833,12 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'type', never, {}, 'names'>;
 		};
 		readonly 'declaration.member.field.public': {
-			readonly names: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly names: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly tag: V.Read<GoMap, 'literal.string'> | V.Read<GoMap, 'literal.string.raw'>;
 			readonly type:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -1883,7 +1883,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'type', never, {}, 'names'>;
 		};
 		readonly 'declaration.member.method': {
-			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly name: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly parameters:
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
@@ -1946,8 +1946,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.receive'>
 				| V.Read<GoMap, 'expression.update.decrement'>
 				| V.Read<GoMap, 'expression.update.increment'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -2001,7 +2001,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.method.private': {
-			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly name: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly parameters:
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
@@ -2064,8 +2064,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.receive'>
 				| V.Read<GoMap, 'expression.update.decrement'>
 				| V.Read<GoMap, 'expression.update.increment'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -2119,7 +2119,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.method.public': {
-			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly name: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly parameters:
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
@@ -2182,8 +2182,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.receive'>
 				| V.Read<GoMap, 'expression.update.decrement'>
 				| V.Read<GoMap, 'expression.update.increment'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -2237,7 +2237,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.method.signature': {
-			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly name: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly parameters:
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
@@ -2300,8 +2300,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.receive'>
 				| V.Read<GoMap, 'expression.update.decrement'>
 				| V.Read<GoMap, 'expression.update.increment'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -2356,7 +2356,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly $arms: { readonly method_elem: V.Form<'name', 'receiver' | 'statements' | 'typeParameters'> };
 		};
 		readonly 'declaration.member.method.signature.private': {
-			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly name: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly parameters:
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
@@ -2419,8 +2419,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.receive'>
 				| V.Read<GoMap, 'expression.update.decrement'>
 				| V.Read<GoMap, 'expression.update.increment'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -2475,7 +2475,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly $arms: { readonly method_elem: V.Form<'name', 'receiver' | 'statements' | 'typeParameters'> };
 		};
 		readonly 'declaration.member.method.signature.public': {
-			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly name: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly parameters:
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
@@ -2538,8 +2538,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.receive'>
 				| V.Read<GoMap, 'expression.update.decrement'>
 				| V.Read<GoMap, 'expression.update.increment'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -2594,11 +2594,11 @@ export interface GoMap extends V.GrammarMap {
 			readonly $arms: { readonly method_elem: V.Form<'name', 'receiver' | 'statements' | 'typeParameters'> };
 		};
 		readonly 'declaration.parameter': {
-			readonly names: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly names: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly type:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -2646,9 +2646,9 @@ export interface GoMap extends V.GrammarMap {
 						never,
 						{
 							readonly type:
-								| V.Read<GoMap, 'identifier'>
-								| V.Text<GoMap, 'identifier'>
 								| V.Read<GoMap, 'identifier.qualified'>
+								| V.Read<GoMap, 'identifier.simple'>
+								| V.Text<GoMap, 'identifier.simple'>
 								| V.Read<GoMap, 'type.channel'>
 								| V.Read<GoMap, 'type.channel.receive_only'>
 								| V.Read<GoMap, 'type.channel.send_only'>
@@ -2696,9 +2696,9 @@ export interface GoMap extends V.GrammarMap {
 						never,
 						{
 							readonly type:
-								| V.Read<GoMap, 'identifier'>
-								| V.Text<GoMap, 'identifier'>
 								| V.Read<GoMap, 'identifier.qualified'>
+								| V.Read<GoMap, 'identifier.simple'>
+								| V.Text<GoMap, 'identifier.simple'>
 								| V.Read<GoMap, 'type.channel'>
 								| V.Read<GoMap, 'type.channel.receive_only'>
 								| V.Read<GoMap, 'type.channel.send_only'>
@@ -2748,9 +2748,9 @@ export interface GoMap extends V.GrammarMap {
 					'names',
 					{
 						readonly type:
-							| V.Read<GoMap, 'identifier'>
-							| V.Text<GoMap, 'identifier'>
 							| V.Read<GoMap, 'identifier.qualified'>
+							| V.Read<GoMap, 'identifier.simple'>
+							| V.Text<GoMap, 'identifier.simple'>
 							| V.Read<GoMap, 'type.channel'>
 							| V.Read<GoMap, 'type.channel.receive_only'>
 							| V.Read<GoMap, 'type.channel.send_only'>
@@ -2798,9 +2798,9 @@ export interface GoMap extends V.GrammarMap {
 					never,
 					{
 						readonly type:
-							| V.Read<GoMap, 'identifier'>
-							| V.Text<GoMap, 'identifier'>
 							| V.Read<GoMap, 'identifier.qualified'>
+							| V.Read<GoMap, 'identifier.simple'>
+							| V.Text<GoMap, 'identifier.simple'>
 							| V.Read<GoMap, 'type.channel'>
 							| V.Read<GoMap, 'type.channel.receive_only'>
 							| V.Read<GoMap, 'type.channel.send_only'>
@@ -2847,12 +2847,12 @@ export interface GoMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.parameter.variadic': {
-			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly name: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly names: never;
 			readonly type:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -2897,12 +2897,12 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'declaration.type.definition': {
-			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly name: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly value:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -2945,12 +2945,12 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name' | 'value'>;
 		};
 		readonly 'declaration.type.definition.private': {
-			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly name: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly value:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -2993,12 +2993,12 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name' | 'value'>;
 		};
 		readonly 'declaration.type.definition.public': {
-			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly name: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly value:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -3042,9 +3042,9 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type.interface': {
 			readonly extends:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -3092,15 +3092,15 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.member.method.signature.private', 'method_elem'>
 				| V.Read<GoMap, 'declaration.member.method.signature.public', 'method_elem'>
 				| T.MethodElem.Parsed;
-			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly name: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.type.interface.private': {
 			readonly extends:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -3148,15 +3148,15 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.member.method.signature.private', 'method_elem'>
 				| V.Read<GoMap, 'declaration.member.method.signature.public', 'method_elem'>
 				| T.MethodElem.Parsed;
-			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly name: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.type.interface.public': {
 			readonly extends:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -3204,7 +3204,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.member.method.signature.private', 'method_elem'>
 				| V.Read<GoMap, 'declaration.member.method.signature.public', 'method_elem'>
 				| T.MethodElem.Parsed;
-			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly name: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -3229,7 +3229,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.member.field'>
 				| V.Read<GoMap, 'declaration.member.field.private'>
 				| V.Read<GoMap, 'declaration.member.field.public'>;
-			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly name: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -3238,7 +3238,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.member.field'>
 				| V.Read<GoMap, 'declaration.member.field.private'>
 				| V.Read<GoMap, 'declaration.member.field.public'>;
-			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly name: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
 		};
@@ -3247,17 +3247,17 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.member.field'>
 				| V.Read<GoMap, 'declaration.member.field.private'>
 				| V.Read<GoMap, 'declaration.member.field.public'>;
-			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly name: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.type.type_alias': {
-			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly name: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly value:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -3302,12 +3302,12 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name' | 'value'>;
 		};
 		readonly 'declaration.type.type_alias.private': {
-			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly name: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly value:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -3352,12 +3352,12 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name' | 'value'>;
 		};
 		readonly 'declaration.type.type_alias.public': {
-			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly name: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly value:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -3403,9 +3403,9 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'declaration.type_parameter': {
 			readonly bounds:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -3448,7 +3448,7 @@ export interface GoMap extends V.GrammarMap {
 				| 'uint8'
 				| 'uintptr'
 				| T.FunctionType.Parsed;
-			readonly names: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly names: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly $forms: V.Form<never, never, {}, 'bounds' | 'names', never, 'bounds'>;
 		};
 		readonly 'declaration.variable': {
@@ -3456,11 +3456,11 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.variable', 'var_spec_inferred' | 'var_spec_typed'>
 				| V.Read<GoMap, 'declaration.variable.private'>
 				| V.Read<GoMap, 'declaration.variable.public'>;
-			readonly names: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly names: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly type:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -3542,8 +3542,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -3596,11 +3596,11 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'declaration.variable.private': {
 			readonly declarators: never;
-			readonly names: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly names: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly type:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -3682,8 +3682,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -3716,11 +3716,11 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'declaration.variable.public': {
 			readonly declarators: never;
-			readonly names: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly names: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly type:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -3802,8 +3802,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -3876,8 +3876,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -3947,8 +3947,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -4020,8 +4020,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -4093,8 +4093,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -4163,8 +4163,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -4239,8 +4239,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -4309,8 +4309,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -4384,8 +4384,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -4454,8 +4454,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -4529,8 +4529,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -4599,8 +4599,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -4674,8 +4674,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -4744,8 +4744,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -4819,8 +4819,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -4889,8 +4889,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -4964,8 +4964,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -5034,8 +5034,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -5109,8 +5109,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -5179,8 +5179,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -5254,8 +5254,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -5324,8 +5324,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -5399,8 +5399,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -5469,8 +5469,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -5544,8 +5544,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -5614,8 +5614,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -5689,8 +5689,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -5759,8 +5759,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -5834,8 +5834,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -5904,8 +5904,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -5976,8 +5976,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -6046,8 +6046,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -6119,8 +6119,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -6189,8 +6189,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -6262,8 +6262,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -6332,8 +6332,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -6405,8 +6405,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -6475,8 +6475,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -6548,8 +6548,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -6618,8 +6618,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -6691,8 +6691,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -6761,8 +6761,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -6834,8 +6834,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -6904,8 +6904,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -6977,8 +6977,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -7047,8 +7047,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -7120,8 +7120,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -7190,8 +7190,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -7263,8 +7263,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -7333,8 +7333,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -7406,8 +7406,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -7476,8 +7476,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -7549,8 +7549,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -7619,8 +7619,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -7692,8 +7692,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -7762,8 +7762,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -7835,8 +7835,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -7905,8 +7905,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -7978,8 +7978,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -8048,8 +8048,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -8121,8 +8121,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -8191,8 +8191,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -8264,8 +8264,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -8334,8 +8334,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -8407,8 +8407,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -8477,8 +8477,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -8550,8 +8550,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -8620,8 +8620,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -8694,9 +8694,9 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -8805,8 +8805,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -8836,9 +8836,9 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatPoint.Parsed
 				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly typeArguments:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -8927,8 +8927,8 @@ export interface GoMap extends V.GrammarMap {
 								| V.Read<GoMap, 'expression.unary.not'>
 								| V.Read<GoMap, 'expression.unary.plus'>
 								| V.Read<GoMap, 'expression.unary.receive'>
-								| V.Read<GoMap, 'identifier'>
-								| V.Text<GoMap, 'identifier'>
+								| V.Read<GoMap, 'identifier.simple'>
+								| V.Text<GoMap, 'identifier.simple'>
 								| V.Read<GoMap, 'literal.boolean.false'>
 								| V.Read<GoMap, 'literal.boolean.true'>
 								| V.Read<GoMap, 'literal.character'>
@@ -8998,8 +8998,8 @@ export interface GoMap extends V.GrammarMap {
 										| V.Read<GoMap, 'expression.unary.not'>
 										| V.Read<GoMap, 'expression.unary.plus'>
 										| V.Read<GoMap, 'expression.unary.receive'>
-										| V.Read<GoMap, 'identifier'>
-										| V.Text<GoMap, 'identifier'>
+										| V.Read<GoMap, 'identifier.simple'>
+										| V.Text<GoMap, 'identifier.simple'>
 										| V.Read<GoMap, 'literal.boolean.false'>
 										| V.Read<GoMap, 'literal.boolean.true'>
 										| V.Read<GoMap, 'literal.character'>
@@ -9075,8 +9075,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -9107,9 +9107,9 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly callee: V.Read<GoMap, 'expression.member'>;
 			readonly typeArguments:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -9195,8 +9195,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -9226,9 +9226,9 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatPoint.Parsed
 				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly type:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -9313,8 +9313,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -9344,9 +9344,9 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatPoint.Parsed
 				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly type:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.send_only'>
 				| V.Read<GoMap, 'type.declaration.interface'>
@@ -9404,8 +9404,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -9478,8 +9478,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -9556,8 +9556,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -9632,8 +9632,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -9663,9 +9663,9 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatPoint.Parsed
 				| T.ImaginaryLiteralFloatScientific.Parsed;
 			readonly type:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.instantiation'>;
 			readonly $forms: V.Form<'type'>;
@@ -9732,8 +9732,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.receive'>
 				| V.Read<GoMap, 'expression.update.decrement'>
 				| V.Read<GoMap, 'expression.update.increment'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -9786,9 +9786,9 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'expression.instantiation': {
 			readonly function:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -9831,9 +9831,9 @@ export interface GoMap extends V.GrammarMap {
 				| 'uintptr'
 				| T.FunctionType.Parsed;
 			readonly typeArguments:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -9918,8 +9918,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -9948,7 +9948,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
 				| T.ImaginaryLiteralFloatScientific.Parsed;
-			readonly property: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly property: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly $forms: V.Form<'object' | 'property'>;
 		};
 		readonly 'expression.parenthesized': {
@@ -9992,8 +9992,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -10065,8 +10065,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -10138,8 +10138,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -10208,8 +10208,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -10278,8 +10278,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -10348,8 +10348,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -10421,8 +10421,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -10491,8 +10491,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -10564,8 +10564,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -10636,8 +10636,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -10709,8 +10709,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -10782,8 +10782,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -10855,8 +10855,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -10928,8 +10928,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -11001,8 +11001,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -11074,8 +11074,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -11147,8 +11147,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -11180,7 +11180,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'argument'>;
 		};
 		readonly file: {
-			readonly package: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly package: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.function'>
@@ -11250,8 +11250,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.receive'>
 				| V.Read<GoMap, 'expression.update.decrement'>
 				| V.Read<GoMap, 'expression.update.increment'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -11305,14 +11305,14 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatScientific.Parsed
 				| T.MethodDeclaration.Parsed;
 		};
-		readonly identifier: {
-			readonly $text: PortableTexts['identifier'];
-			readonly $forms: V.Form<'$value'>;
-		};
 		readonly 'identifier.qualified': {
-			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
-			readonly qualifier: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly name: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
+			readonly qualifier: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly $forms: V.Form<'name' | 'qualifier'>;
+		};
+		readonly 'identifier.simple': {
+			readonly $text: PortableTexts['identifier.simple'];
+			readonly $forms: V.Form<'$value'>;
 		};
 		readonly 'literal.character': {
 			readonly content:
@@ -11440,8 +11440,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.receive'>
 				| V.Read<GoMap, 'expression.update.decrement'>
 				| V.Read<GoMap, 'expression.update.increment'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -11493,10 +11493,10 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatScientific.Parsed;
 		};
 		readonly 'statement.break': {
-			readonly label: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly label: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 		};
 		readonly 'statement.continue': {
-			readonly label: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly label: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 		};
 		readonly 'statement.defer': {
 			readonly call:
@@ -11539,8 +11539,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -11618,8 +11618,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -11651,7 +11651,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly $forms: V.Form<'call'>;
 		};
 		readonly 'statement.goto': {
-			readonly label: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly label: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly $forms: V.Form<'label'>;
 		};
 		readonly 'statement.if': {
@@ -11712,8 +11712,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.receive'>
 				| V.Read<GoMap, 'expression.update.decrement'>
 				| V.Read<GoMap, 'expression.update.increment'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -11803,8 +11803,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -11888,8 +11888,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.receive'>
 				| V.Read<GoMap, 'expression.update.decrement'>
 				| V.Read<GoMap, 'expression.update.increment'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -11976,8 +11976,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.receive'>
 				| V.Read<GoMap, 'expression.update.decrement'>
 				| V.Read<GoMap, 'expression.update.increment'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -12091,8 +12091,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.receive'>
 				| V.Read<GoMap, 'expression.update.decrement'>
 				| V.Read<GoMap, 'expression.update.increment'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -12142,7 +12142,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
 				| T.ImaginaryLiteralFloatScientific.Parsed;
-			readonly label: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly label: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly $forms: V.Form<'label'>;
 			readonly $arms: { readonly labeled_statement: V.Form<'body' | 'label'> };
 		};
@@ -12204,8 +12204,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.receive'>
 				| V.Read<GoMap, 'expression.update.decrement'>
 				| V.Read<GoMap, 'expression.update.increment'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -12297,8 +12297,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -12382,8 +12382,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.receive'>
 				| V.Read<GoMap, 'expression.update.decrement'>
 				| V.Read<GoMap, 'expression.update.increment'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -12468,8 +12468,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.receive'>
 				| V.Read<GoMap, 'expression.update.decrement'>
 				| V.Read<GoMap, 'expression.update.increment'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -12556,8 +12556,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.receive'>
 				| V.Read<GoMap, 'expression.update.decrement'>
 				| V.Read<GoMap, 'expression.update.increment'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -12649,8 +12649,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -12719,8 +12719,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -12806,8 +12806,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.receive'>
 				| V.Read<GoMap, 'expression.update.decrement'>
 				| V.Read<GoMap, 'expression.update.increment'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -12897,8 +12897,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -12970,8 +12970,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -13057,8 +13057,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.receive'>
 				| V.Read<GoMap, 'expression.update.decrement'>
 				| V.Read<GoMap, 'expression.update.increment'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -13151,8 +13151,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -13226,8 +13226,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -13296,8 +13296,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -13385,8 +13385,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.receive'>
 				| V.Read<GoMap, 'expression.update.decrement'>
 				| V.Read<GoMap, 'expression.update.increment'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -13456,8 +13456,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -13544,8 +13544,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.receive'>
 				| V.Read<GoMap, 'expression.update.decrement'>
 				| V.Read<GoMap, 'expression.update.increment'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -13575,7 +13575,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
 				| T.ImaginaryLiteralFloatScientific.Parsed;
-			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
+			readonly name: V.Read<GoMap, 'identifier.simple'> | V.Text<GoMap, 'identifier.simple'>;
 			readonly value:
 				| V.Read<GoMap, 'expression.binary.arithmetic.add'>
 				| V.Read<GoMap, 'expression.binary.arithmetic.divide'>
@@ -13616,8 +13616,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -13650,9 +13650,9 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'type.channel': {
 			readonly element:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -13698,9 +13698,9 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'type.channel.receive_only': {
 			readonly element:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -13746,9 +13746,9 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'type.channel.send_only': {
 			readonly element:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -13794,9 +13794,9 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'type.declaration.interface': {
 			readonly extends:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -13847,9 +13847,9 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'type.expression.binary.logical.or': {
 			readonly types:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -13895,9 +13895,9 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'type.expression.collection.list': {
 			readonly element:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -13943,9 +13943,9 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'type.expression.collection.list.sized': {
 			readonly element:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -14027,8 +14027,8 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'expression.unary.not'>
 				| V.Read<GoMap, 'expression.unary.plus'>
 				| V.Read<GoMap, 'expression.unary.receive'>
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'literal.boolean.false'>
 				| V.Read<GoMap, 'literal.boolean.true'>
 				| V.Read<GoMap, 'literal.character'>
@@ -14062,9 +14062,9 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'type.expression.collection.map': {
 			readonly key:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -14107,9 +14107,9 @@ export interface GoMap extends V.GrammarMap {
 				| 'uintptr'
 				| T.FunctionType.Parsed;
 			readonly value:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -14166,11 +14166,14 @@ export interface GoMap extends V.GrammarMap {
 			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$297' | 'parameter_declaration'>;
 		};
 		readonly 'type.expression.instantiation': {
-			readonly type: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'> | V.Read<GoMap, 'identifier.qualified'>;
-			readonly typeArguments:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
+			readonly type:
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>;
+			readonly typeArguments:
+				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -14217,9 +14220,9 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'type.expression.parenthesized': {
 			readonly type:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -14265,9 +14268,9 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'type.expression.reference': {
 			readonly type:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -14315,9 +14318,9 @@ export interface GoMap extends V.GrammarMap {
 						never,
 						{
 							readonly type:
-								| V.Read<GoMap, 'identifier'>
-								| V.Text<GoMap, 'identifier'>
 								| V.Read<GoMap, 'identifier.qualified'>
+								| V.Read<GoMap, 'identifier.simple'>
+								| V.Text<GoMap, 'identifier.simple'>
 								| V.Read<GoMap, 'type.expression.instantiation'>
 								| V.Text<GoMap, 'type.primitive.boolean'>
 								| V.Text<GoMap, 'type.primitive.character'>
@@ -14353,9 +14356,9 @@ export interface GoMap extends V.GrammarMap {
 						never,
 						{
 							readonly type:
-								| V.Read<GoMap, 'identifier'>
-								| V.Text<GoMap, 'identifier'>
 								| V.Read<GoMap, 'identifier.qualified'>
+								| V.Read<GoMap, 'identifier.simple'>
+								| V.Text<GoMap, 'identifier.simple'>
 								| V.Read<GoMap, 'type.channel'>
 								| V.Read<GoMap, 'type.channel.receive_only'>
 								| V.Read<GoMap, 'type.channel.send_only'>
@@ -14405,9 +14408,9 @@ export interface GoMap extends V.GrammarMap {
 					never,
 					{
 						readonly type:
-							| V.Read<GoMap, 'identifier'>
-							| V.Text<GoMap, 'identifier'>
 							| V.Read<GoMap, 'identifier.qualified'>
+							| V.Read<GoMap, 'identifier.simple'>
+							| V.Text<GoMap, 'identifier.simple'>
 							| V.Read<GoMap, 'type.expression.instantiation'>
 							| V.Text<GoMap, 'type.primitive.boolean'>
 							| V.Text<GoMap, 'type.primitive.character'>
@@ -14443,9 +14446,9 @@ export interface GoMap extends V.GrammarMap {
 					never,
 					{
 						readonly type:
-							| V.Read<GoMap, 'identifier'>
-							| V.Text<GoMap, 'identifier'>
 							| V.Read<GoMap, 'identifier.qualified'>
+							| V.Read<GoMap, 'identifier.simple'>
+							| V.Text<GoMap, 'identifier.simple'>
 							| V.Read<GoMap, 'type.channel'>
 							| V.Read<GoMap, 'type.channel.receive_only'>
 							| V.Read<GoMap, 'type.channel.send_only'>
@@ -14493,9 +14496,9 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'type.expression.unary.underlying': {
 			readonly type:
-				| V.Read<GoMap, 'identifier'>
-				| V.Text<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
+				| V.Read<GoMap, 'identifier.simple'>
+				| V.Text<GoMap, 'identifier.simple'>
 				| V.Read<GoMap, 'type.channel'>
 				| V.Read<GoMap, 'type.channel.receive_only'>
 				| V.Read<GoMap, 'type.channel.send_only'>
@@ -14577,7 +14580,7 @@ export interface GoMap extends V.GrammarMap {
 		};
 	};
 	readonly inputs: {
-		readonly identifier: string;
+		readonly 'identifier.simple': string;
 		readonly 'literal.boolean.false': false;
 		readonly 'literal.boolean.true': true;
 		readonly 'literal.number.float': number;
@@ -14705,8 +14708,8 @@ export interface GoMap extends V.GrammarMap {
 			readonly 'expression.update.decrement': TSKindId.DecStatement;
 			readonly 'expression.update.increment': TSKindId.IncStatement;
 			readonly file: TSKindId.SourceFile;
-			readonly identifier: TSKindId.Identifier | TSKindId.Iota;
 			readonly 'identifier.qualified': TSKindId.QualifiedType;
+			readonly 'identifier.simple': TSKindId.Identifier | TSKindId.Iota;
 			readonly 'literal.boolean.false': TSKindId.False;
 			readonly 'literal.boolean.true': TSKindId.True;
 			readonly 'literal.character':
@@ -14896,8 +14899,8 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'expression.update.decrement': never;
 		readonly 'expression.update.increment': never;
 		readonly file: never;
-		readonly identifier: never;
 		readonly 'identifier.qualified': never;
+		readonly 'identifier.simple': never;
 		readonly 'literal.boolean.false': never;
 		readonly 'literal.boolean.true': never;
 		readonly 'literal.character': never;
@@ -15214,6 +15217,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -15290,6 +15294,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -15362,6 +15367,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -15444,6 +15450,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -15492,6 +15499,7 @@ export interface GoMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -15545,6 +15553,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -15568,6 +15577,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.constant.private': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -15621,6 +15631,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -15644,6 +15655,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.constant.public': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -15697,6 +15709,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -15778,6 +15791,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -15876,6 +15890,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -15974,6 +15989,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -16072,6 +16088,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -16170,6 +16187,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -16268,6 +16286,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -16307,11 +16326,13 @@ export interface GoMap extends V.GrammarMap {
 		};
 		readonly 'declaration.import.namespace': {
 			readonly module: { readonly 'literal.string': 'string'; readonly 'literal.string.raw': 'raw' };
+			readonly name: { readonly 'identifier.simple': 'simple' };
 		};
 		readonly 'declaration.member.field': {
 			readonly tag: { readonly 'literal.string': 'string'; readonly 'literal.string.raw': 'raw' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -16331,6 +16352,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly tag: { readonly 'literal.string': 'string'; readonly 'literal.string.raw': 'raw' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -16350,6 +16372,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly tag: { readonly 'literal.string': 'string'; readonly 'literal.string.raw': 'raw' };
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -16426,6 +16449,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -16524,6 +16548,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -16622,6 +16647,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -16720,6 +16746,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -16818,6 +16845,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -16916,6 +16944,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -16956,6 +16985,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.parameter': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -16974,6 +17004,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.parameter.variadic': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -16992,6 +17023,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.type.definition': {
 			readonly value: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -17008,6 +17040,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.type.definition.private': {
 			readonly value: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -17024,6 +17057,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.type.definition.public': {
 			readonly value: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -17040,6 +17074,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.type.interface': {
 			readonly extends: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -17064,6 +17099,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.type.interface.private': {
 			readonly extends: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -17088,6 +17124,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.type.interface.public': {
 			readonly extends: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -17149,6 +17186,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.type.type_alias': {
 			readonly value: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -17167,6 +17205,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.type.type_alias.private': {
 			readonly value: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -17185,6 +17224,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.type.type_alias.public': {
 			readonly value: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -17203,6 +17243,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.type_parameter': {
 			readonly bounds: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -17227,6 +17268,7 @@ export interface GoMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -17280,6 +17322,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -17303,6 +17346,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.variable.private': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -17356,6 +17400,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -17379,6 +17424,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.variable.public': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -17432,6 +17478,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -17493,6 +17540,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -17552,6 +17600,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -17612,6 +17661,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -17672,6 +17722,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -17730,6 +17781,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -17790,6 +17842,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -17848,6 +17901,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -17908,6 +17962,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -17966,6 +18021,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -18026,6 +18082,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -18084,6 +18141,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -18144,6 +18202,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -18202,6 +18261,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -18262,6 +18322,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -18320,6 +18381,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -18380,6 +18442,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -18438,6 +18501,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -18498,6 +18562,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -18556,6 +18621,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -18616,6 +18682,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -18674,6 +18741,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -18734,6 +18802,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -18792,6 +18861,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -18852,6 +18922,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -18910,6 +18981,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -18970,6 +19042,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -19028,6 +19101,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -19088,6 +19162,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -19146,6 +19221,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -19206,6 +19282,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -19264,6 +19341,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -19324,6 +19402,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -19382,6 +19461,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -19442,6 +19522,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -19500,6 +19581,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -19560,6 +19642,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -19618,6 +19701,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -19678,6 +19762,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -19736,6 +19821,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -19796,6 +19882,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -19854,6 +19941,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -19914,6 +20002,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -19972,6 +20061,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -20032,6 +20122,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -20090,6 +20181,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -20150,6 +20242,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -20208,6 +20301,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -20268,6 +20362,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -20326,6 +20421,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -20386,6 +20482,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -20444,6 +20541,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -20504,6 +20602,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -20562,6 +20661,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -20622,6 +20722,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -20680,6 +20781,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -20740,6 +20842,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -20798,6 +20901,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -20858,6 +20962,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -20916,6 +21021,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -20976,6 +21082,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -21034,6 +21141,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -21094,6 +21202,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -21152,6 +21261,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -21212,6 +21322,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -21270,6 +21381,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -21330,6 +21442,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -21388,6 +21501,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -21444,6 +21558,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -21509,6 +21624,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -21530,6 +21646,7 @@ export interface GoMap extends V.GrammarMap {
 			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -21587,6 +21704,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -21608,6 +21726,7 @@ export interface GoMap extends V.GrammarMap {
 			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -21664,6 +21783,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -21685,6 +21805,7 @@ export interface GoMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -21740,6 +21861,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -21761,6 +21883,7 @@ export interface GoMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.send_only': 'send_only';
 				readonly 'type.declaration.interface': 'interface';
@@ -21816,6 +21939,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -21878,6 +22002,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -21944,6 +22069,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -22006,6 +22132,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -22027,6 +22154,7 @@ export interface GoMap extends V.GrammarMap {
 			};
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.expression.collection.object': 'object';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
@@ -22092,6 +22220,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -22132,6 +22261,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'expression.instantiation': {
 			readonly function: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -22148,6 +22278,7 @@ export interface GoMap extends V.GrammarMap {
 			};
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -22203,6 +22334,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -22263,6 +22395,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -22323,6 +22456,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -22383,6 +22517,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -22441,6 +22576,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -22499,6 +22635,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -22557,6 +22694,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -22617,6 +22755,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -22675,6 +22814,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -22735,6 +22875,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -22795,6 +22936,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -22855,6 +22997,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -22915,6 +23058,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -22975,6 +23119,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -23035,6 +23180,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -23095,6 +23241,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -23155,6 +23302,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -23215,6 +23363,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -23302,6 +23451,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -23400,6 +23550,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -23477,6 +23628,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -23537,6 +23689,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -23614,6 +23767,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -23689,6 +23843,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -23762,6 +23917,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -23838,6 +23994,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -23938,6 +24095,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24032,6 +24190,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24109,6 +24268,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24182,6 +24342,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24256,6 +24417,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24332,6 +24494,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24409,6 +24572,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24467,6 +24631,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24542,6 +24707,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24617,6 +24783,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24677,6 +24844,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24752,6 +24920,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24829,6 +24998,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24889,6 +25059,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -24947,6 +25118,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25022,6 +25194,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25081,6 +25254,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25156,6 +25330,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.receive': 'receive';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25215,6 +25390,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25238,6 +25414,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'type.channel': {
 			readonly element: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -25256,6 +25433,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'type.channel.receive_only': {
 			readonly element: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -25274,6 +25452,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'type.channel.send_only': {
 			readonly element: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -25292,6 +25471,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'type.declaration.interface': {
 			readonly extends: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -25316,6 +25496,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'type.expression.binary.logical.or': {
 			readonly types: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -25334,6 +25515,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'type.expression.collection.list': {
 			readonly element: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -25352,6 +25534,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'type.expression.collection.list.sized': {
 			readonly element: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -25405,6 +25588,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.unary.receive': 'receive';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -25428,6 +25612,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'type.expression.collection.map': {
 			readonly key: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -25444,6 +25629,7 @@ export interface GoMap extends V.GrammarMap {
 			};
 			readonly value: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -25473,9 +25659,10 @@ export interface GoMap extends V.GrammarMap {
 			};
 		};
 		readonly 'type.expression.instantiation': {
-			readonly type: { readonly 'identifier.qualified': 'qualified' };
+			readonly type: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -25495,6 +25682,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'type.expression.parenthesized': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -25513,6 +25701,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'type.expression.reference': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';
@@ -25531,6 +25720,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'type.expression.unary.underlying': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'type.channel': 'channel';
 				readonly 'type.channel.receive_only': 'receive_only';
 				readonly 'type.channel.send_only': 'send_only';

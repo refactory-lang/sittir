@@ -14,7 +14,7 @@ export namespace Pattern {
 					G,
 					K,
 					'type',
-					| V.Identifier<G>
+					| V.Identifier.Simple<G>
 					| V.Identifier.Qualified<G>
 					| V.Identifier.Any<G>
 					| V.Type.Expression.Instantiation.Turbofish<G>

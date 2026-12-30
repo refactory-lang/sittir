@@ -859,6 +859,12 @@
 				238
 			]
 		},
+		"identifier.simple": {
+			"ids": [
+				1,
+				249
+			]
+		},
 		"literal": {
 			"ids": [
 				107,
@@ -1860,7 +1866,7 @@
 	"entries": {
 		"1": [
 			{
-				"path": "identifier",
+				"path": "identifier.simple",
 				"within": [],
 				"test": []
 			}
@@ -4035,7 +4041,7 @@
 		],
 		"249": [
 			{
-				"path": "identifier",
+				"path": "identifier.simple",
 				"within": [],
 				"test": []
 			}

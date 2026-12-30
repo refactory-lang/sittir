@@ -49994,26 +49994,6 @@
 				}
 			]
 		},
-		"identifier": {
-			"root": true,
-			"arms": [
-				{
-					"kind": 1,
-					"builder": "identifier",
-					"slots": [],
-					"presets": [],
-					"modifiers": {},
-					"when": [
-						{
-							"absent": [],
-							"required": [
-								"$value"
-							]
-						}
-					]
-				}
-			]
-		},
 		"identifier.qualified": {
 			"root": false,
 			"arms": [
@@ -50404,7 +50384,27 @@
 					"presets": [],
 					"modifiers": {},
 					"when": [],
-					"fixedText": "this"
+					"valueless": true
+				}
+			]
+		},
+		"identifier.simple": {
+			"root": true,
+			"arms": [
+				{
+					"kind": 1,
+					"builder": "identifier",
+					"slots": [],
+					"presets": [],
+					"modifiers": {},
+					"when": [
+						{
+							"absent": [],
+							"required": [
+								"$value"
+							]
+						}
+					]
 				}
 			]
 		},
@@ -50417,7 +50417,7 @@
 					"presets": [],
 					"modifiers": {},
 					"when": [],
-					"fixedText": "super"
+					"valueless": true
 				}
 			]
 		},

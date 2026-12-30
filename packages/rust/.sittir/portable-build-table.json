@@ -112080,257 +112080,6 @@
 				}
 			]
 		},
-		"identifier": {
-			"root": true,
-			"arms": [
-				{
-					"kind": 129,
-					"slots": [],
-					"presets": [],
-					"modifiers": {},
-					"when": [
-						{
-							"text": "super"
-						}
-					],
-					"holders": [
-						[
-							192,
-							"content"
-						],
-						[
-							195,
-							"path"
-						],
-						[
-							226,
-							"argument"
-						],
-						[
-							228,
-							"path"
-						],
-						[
-							230,
-							"path"
-						],
-						[
-							263,
-							"qualifier"
-						],
-						[
-							263,
-							"name"
-						],
-						[
-							264,
-							"qualifier"
-						],
-						[
-							265,
-							"qualifier"
-						],
-						[
-							348,
-							"items"
-						],
-						[
-							356,
-							"path"
-						],
-						[
-							389,
-							"path"
-						],
-						[
-							390,
-							"content"
-						],
-						[
-							428,
-							"end"
-						],
-						[
-							429,
-							"start"
-						],
-						[
-							429,
-							"end"
-						],
-						[
-							430,
-							"start"
-						]
-					]
-				},
-				{
-					"kind": 130,
-					"slots": [],
-					"presets": [],
-					"modifiers": {},
-					"when": [
-						{
-							"text": "crate"
-						}
-					],
-					"holders": [
-						[
-							192,
-							"content"
-						],
-						[
-							195,
-							"path"
-						],
-						[
-							226,
-							"argument"
-						],
-						[
-							228,
-							"path"
-						],
-						[
-							230,
-							"path"
-						],
-						[
-							263,
-							"qualifier"
-						],
-						[
-							264,
-							"qualifier"
-						],
-						[
-							265,
-							"qualifier"
-						],
-						[
-							348,
-							"items"
-						],
-						[
-							356,
-							"path"
-						],
-						[
-							389,
-							"path"
-						],
-						[
-							390,
-							"content"
-						],
-						[
-							428,
-							"end"
-						],
-						[
-							429,
-							"start"
-						],
-						[
-							429,
-							"end"
-						],
-						[
-							430,
-							"start"
-						]
-					]
-				},
-				{
-					"kind": 503,
-					"slots": [],
-					"presets": [],
-					"modifiers": {},
-					"when": [
-						{
-							"text": "self"
-						}
-					],
-					"holders": [
-						[
-							195,
-							"path"
-						],
-						[
-							226,
-							"argument"
-						],
-						[
-							228,
-							"path"
-						],
-						[
-							230,
-							"path"
-						],
-						[
-							263,
-							"qualifier"
-						],
-						[
-							264,
-							"qualifier"
-						],
-						[
-							265,
-							"qualifier"
-						],
-						[
-							348,
-							"items"
-						],
-						[
-							356,
-							"path"
-						],
-						[
-							389,
-							"path"
-						],
-						[
-							390,
-							"content"
-						],
-						[
-							428,
-							"end"
-						],
-						[
-							429,
-							"start"
-						],
-						[
-							429,
-							"end"
-						],
-						[
-							430,
-							"start"
-						]
-					]
-				},
-				{
-					"kind": 1,
-					"builder": "identifier",
-					"slots": [],
-					"presets": [],
-					"modifiers": {},
-					"when": [
-						{
-							"absent": [],
-							"required": [
-								"$value"
-							]
-						}
-					]
-				}
-			]
-		},
 		"identifier.label": {
 			"root": true,
 			"arms": [
@@ -113312,7 +113061,258 @@
 					"presets": [],
 					"modifiers": {},
 					"when": [],
-					"fixedText": "self"
+					"valueless": true
+				}
+			]
+		},
+		"identifier.simple": {
+			"root": true,
+			"arms": [
+				{
+					"kind": 129,
+					"slots": [],
+					"presets": [],
+					"modifiers": {},
+					"when": [
+						{
+							"text": "super"
+						}
+					],
+					"holders": [
+						[
+							192,
+							"content"
+						],
+						[
+							195,
+							"path"
+						],
+						[
+							226,
+							"argument"
+						],
+						[
+							228,
+							"path"
+						],
+						[
+							230,
+							"path"
+						],
+						[
+							263,
+							"qualifier"
+						],
+						[
+							263,
+							"name"
+						],
+						[
+							264,
+							"qualifier"
+						],
+						[
+							265,
+							"qualifier"
+						],
+						[
+							348,
+							"items"
+						],
+						[
+							356,
+							"path"
+						],
+						[
+							389,
+							"path"
+						],
+						[
+							390,
+							"content"
+						],
+						[
+							428,
+							"end"
+						],
+						[
+							429,
+							"start"
+						],
+						[
+							429,
+							"end"
+						],
+						[
+							430,
+							"start"
+						]
+					]
+				},
+				{
+					"kind": 130,
+					"slots": [],
+					"presets": [],
+					"modifiers": {},
+					"when": [
+						{
+							"text": "crate"
+						}
+					],
+					"holders": [
+						[
+							192,
+							"content"
+						],
+						[
+							195,
+							"path"
+						],
+						[
+							226,
+							"argument"
+						],
+						[
+							228,
+							"path"
+						],
+						[
+							230,
+							"path"
+						],
+						[
+							263,
+							"qualifier"
+						],
+						[
+							264,
+							"qualifier"
+						],
+						[
+							265,
+							"qualifier"
+						],
+						[
+							348,
+							"items"
+						],
+						[
+							356,
+							"path"
+						],
+						[
+							389,
+							"path"
+						],
+						[
+							390,
+							"content"
+						],
+						[
+							428,
+							"end"
+						],
+						[
+							429,
+							"start"
+						],
+						[
+							429,
+							"end"
+						],
+						[
+							430,
+							"start"
+						]
+					]
+				},
+				{
+					"kind": 503,
+					"slots": [],
+					"presets": [],
+					"modifiers": {},
+					"when": [
+						{
+							"text": "self"
+						}
+					],
+					"holders": [
+						[
+							195,
+							"path"
+						],
+						[
+							226,
+							"argument"
+						],
+						[
+							228,
+							"path"
+						],
+						[
+							230,
+							"path"
+						],
+						[
+							263,
+							"qualifier"
+						],
+						[
+							264,
+							"qualifier"
+						],
+						[
+							265,
+							"qualifier"
+						],
+						[
+							348,
+							"items"
+						],
+						[
+							356,
+							"path"
+						],
+						[
+							389,
+							"path"
+						],
+						[
+							390,
+							"content"
+						],
+						[
+							428,
+							"end"
+						],
+						[
+							429,
+							"start"
+						],
+						[
+							429,
+							"end"
+						],
+						[
+							430,
+							"start"
+						]
+					]
+				},
+				{
+					"kind": 1,
+					"builder": "identifier",
+					"slots": [],
+					"presets": [],
+					"modifiers": {},
+					"when": [
+						{
+							"absent": [],
+							"required": [
+								"$value"
+							]
+						}
+					]
 				}
 			]
 		},

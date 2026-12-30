@@ -4378,6 +4378,7 @@ const tree = (path: any, namespace: any) => ({
 			alias: path('identifier.qualified.alias', (kind: number) => kind === 325)
 		}),
 		receiver: path('identifier.receiver', (kind: number) => kind === 37),
+		simple: path('identifier.simple', (kind: number) => kind === 1),
 		super: path('identifier.super', (kind: number) => kind === 44)
 	}),
 	literal: path('literal', kinds18, {

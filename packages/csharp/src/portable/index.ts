@@ -810,6 +810,7 @@ export interface PortableIds {
 	'identifier.qualified': TSKindId.AliasQualifiedName | TSKindId.QualifiedName;
 	'identifier.qualified.alias': TSKindId.AliasQualifiedName;
 	'identifier.receiver': TSKindId.ThisKeyword;
+	'identifier.simple': TSKindId.Identifier;
 	'identifier.super': TSKindId.BaseKeyword;
 	literal:
 		| TSKindId.CharacterLiteralEscapedHex
@@ -2185,6 +2186,7 @@ export interface PortableTexts {
 	'identifier.qualified': never;
 	'identifier.qualified.alias': never;
 	'identifier.receiver': 'this';
+	'identifier.simple': never;
 	'identifier.super': 'base';
 	literal: never;
 	'literal.boolean': never;
@@ -4087,6 +4089,7 @@ export interface PortableKindsAt {
 		readonly instantiation: PortableKindsAt['identifier.instantiation'];
 		readonly qualified: PortableKindsAt['identifier.qualified'];
 		readonly receiver: PortableKindsAt['identifier.receiver'];
+		readonly simple: PortableKindsAt['identifier.simple'];
 		readonly super: PortableKindsAt['identifier.super'];
 	};
 	'identifier.instantiation': { readonly $namespace: 'identifier.instantiation' };
@@ -4096,6 +4099,7 @@ export interface PortableKindsAt {
 	};
 	'identifier.qualified.alias': { readonly $path: 'identifier.qualified.alias' };
 	'identifier.receiver': { readonly $path: 'identifier.receiver' };
+	'identifier.simple': { readonly $path: 'identifier.simple' };
 	'identifier.super': { readonly $path: 'identifier.super' };
 	literal: {
 		readonly $path: 'literal';
@@ -7890,6 +7894,7 @@ export interface PortableIsAt {
 		readonly instantiation: PortableIsAt['identifier.instantiation'];
 		readonly qualified: PortableIsAt['identifier.qualified'];
 		readonly receiver: PortableIsAt['identifier.receiver'];
+		readonly simple: PortableIsAt['identifier.simple'];
 		readonly super: PortableIsAt['identifier.super'];
 	};
 	'identifier.instantiation': PortableGuard<
@@ -7915,6 +7920,12 @@ export interface PortableIsAt {
 		CsharpNode,
 		TSKindId,
 		PortableTexts['identifier.receiver']
+	> & {};
+	'identifier.simple': PortableGuard<
+		PortableIds['identifier.simple'],
+		CsharpNode,
+		TSKindId,
+		PortableTexts['identifier.simple']
 	> & {};
 	'identifier.super': PortableGuard<
 		PortableIds['identifier.super'],

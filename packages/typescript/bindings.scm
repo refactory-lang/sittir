@@ -582,14 +582,14 @@
 (regex_flags) @literal.regex.flags
 
 ; ── identifier ─────────────────────────────────────────────────────────────────
-(identifier) @identifier
-(private_property_identifier) @identifier
+(identifier) @identifier.simple
+(private_property_identifier) @identifier.simple
 (nested_identifier) @identifier.nested
 (nested_identifier object: (_) @qualifier property: (_) @name)
 (nested_type_identifier) @identifier.nested
 (nested_type_identifier module: (_) @qualifier)
 (this) @identifier.this
-"default" @identifier
+"default" @identifier.simple
 (super) @identifier.super
 
 

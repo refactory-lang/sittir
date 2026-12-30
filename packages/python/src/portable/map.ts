@@ -28,7 +28,7 @@ export interface PythonMap extends V.GrammarMap {
 	readonly features: V.PythonFeatures;
 	readonly overrides: {
 		readonly 'argument.named': {
-			readonly parameter: V.Read<PythonMap, 'identifier'>;
+			readonly parameter: V.Read<PythonMap, 'identifier.simple'>;
 			readonly value:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -78,7 +78,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -173,7 +173,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -261,7 +261,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -300,7 +300,9 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.String.Parsed;
-			readonly path: V.Read<PythonMap, 'identifier'> | V.Read<PythonMap, 'identifier.qualified', 'dotted_name$314'>;
+			readonly path:
+				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name$314'>
+				| V.Read<PythonMap, 'identifier.simple'>;
 			readonly $forms: V.Form<'path', 'expression'> | V.Form<'expression', 'arguments' | 'path'>;
 		};
 		readonly 'clause.case.match': {
@@ -353,7 +355,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -515,7 +517,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -629,7 +631,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -738,7 +740,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -849,7 +851,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -937,7 +939,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -979,7 +981,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly target:
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -1037,7 +1039,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -1089,7 +1091,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly $forms: V.Form<'$value'>;
 		};
 		readonly 'declaration.constant': {
-			readonly name: V.Read<PythonMap, 'identifier'>;
+			readonly name: V.Read<PythonMap, 'identifier.simple'>;
 			readonly type:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -1139,8 +1141,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -1242,7 +1244,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -1305,10 +1307,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| T.String.Parsed;
-			readonly name: V.Read<PythonMap, 'identifier'> | '__init__';
+			readonly name: V.Read<PythonMap, 'identifier.simple'> | '__init__';
 			readonly parameters:
 				| V.Read<PythonMap, 'declaration.parameter'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.element.spread.map'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -1363,8 +1365,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -1482,7 +1484,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -1551,18 +1553,26 @@ export interface PythonMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name' | 'parameters'>;
 			readonly $arms: {
 				readonly constructor_declaration: V.Form<'parameters', never, { readonly name: '__init__' }>;
-				readonly function_definition: V.Form<'parameters', never, { readonly name: V.Read<PythonMap, 'identifier'> }>;
-				readonly method_declaration: V.Form<'parameters', never, { readonly name: V.Read<PythonMap, 'identifier'> }>;
+				readonly function_definition: V.Form<
+					'parameters',
+					never,
+					{ readonly name: V.Read<PythonMap, 'identifier.simple'> }
+				>;
+				readonly method_declaration: V.Form<
+					'parameters',
+					never,
+					{ readonly name: V.Read<PythonMap, 'identifier.simple'> }
+				>;
 			};
 		};
 		readonly 'declaration.import.namespace': {
 			readonly module: V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>;
-			readonly name: V.Read<PythonMap, 'identifier'>;
+			readonly name: V.Read<PythonMap, 'identifier.simple'>;
 			readonly $forms: V.Form<'module' | 'name'>;
 		};
 		readonly 'declaration.import.specifier': {
 			readonly export: V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>;
-			readonly name: V.Read<PythonMap, 'identifier'>;
+			readonly name: V.Read<PythonMap, 'identifier.simple'>;
 			readonly $forms: V.Form<'export' | 'name'>;
 		};
 		readonly 'declaration.member.accessor.getter': {
@@ -1586,7 +1596,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| T.String.Parsed;
-			readonly name: V.Read<PythonMap, 'identifier'>;
+			readonly name: V.Read<PythonMap, 'identifier.simple'>;
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
@@ -1657,7 +1667,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -1768,8 +1778,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -1844,10 +1854,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| T.String.Parsed;
-			readonly name: V.Read<PythonMap, 'identifier'>;
+			readonly name: V.Read<PythonMap, 'identifier.simple'>;
 			readonly parameter:
 				| V.Read<PythonMap, 'declaration.parameter'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.element.spread.map'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -1902,8 +1912,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -2021,7 +2031,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -2112,7 +2122,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed;
 			readonly parameters:
 				| V.Read<PythonMap, 'declaration.parameter'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.element.spread.map'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -2167,8 +2177,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -2286,7 +2296,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -2375,10 +2385,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| T.String.Parsed;
-			readonly name: V.Read<PythonMap, 'identifier'>;
+			readonly name: V.Read<PythonMap, 'identifier.simple'>;
 			readonly parameters:
 				| V.Read<PythonMap, 'declaration.parameter'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.element.spread.map'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -2433,8 +2443,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -2552,7 +2562,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -2641,10 +2651,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| T.String.Parsed;
-			readonly name: V.Read<PythonMap, 'identifier'>;
+			readonly name: V.Read<PythonMap, 'identifier.simple'>;
 			readonly parameters:
 				| V.Read<PythonMap, 'declaration.parameter'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.element.spread.map'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -2699,8 +2709,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -2818,7 +2828,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -2907,10 +2917,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| T.String.Parsed;
-			readonly name: V.Read<PythonMap, 'identifier'>;
+			readonly name: V.Read<PythonMap, 'identifier.simple'>;
 			readonly parameters:
 				| V.Read<PythonMap, 'declaration.parameter'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.element.spread.map'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -2965,8 +2975,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -3084,7 +3094,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -3173,10 +3183,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| T.String.Parsed;
-			readonly name: V.Read<PythonMap, 'identifier'>;
+			readonly name: V.Read<PythonMap, 'identifier.simple'>;
 			readonly parameters:
 				| V.Read<PythonMap, 'declaration.parameter'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.element.spread.map'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -3231,8 +3241,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -3350,7 +3360,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -3441,7 +3451,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed;
 			readonly parameters:
 				| V.Read<PythonMap, 'declaration.parameter'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.element.spread.map'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -3496,8 +3506,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -3615,7 +3625,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -3704,10 +3714,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| T.String.Parsed;
-			readonly name: V.Read<PythonMap, 'identifier'>;
+			readonly name: V.Read<PythonMap, 'identifier.simple'>;
 			readonly parameters:
 				| V.Read<PythonMap, 'declaration.parameter'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.element.spread.map'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -3762,8 +3772,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -3881,7 +3891,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -3970,10 +3980,10 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| T.String.Parsed;
-			readonly name: V.Read<PythonMap, 'identifier'>;
+			readonly name: V.Read<PythonMap, 'identifier.simple'>;
 			readonly parameters:
 				| V.Read<PythonMap, 'declaration.parameter'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.element.spread.map'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -4028,8 +4038,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -4147,7 +4157,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -4265,7 +4275,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -4305,7 +4315,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatScientific.Parsed
 				| T.String.Parsed;
 			readonly name:
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.element.spread.map'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>;
@@ -4358,8 +4368,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -4464,7 +4474,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -4602,7 +4612,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -4664,7 +4674,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.String.Parsed;
-			readonly name: V.Read<PythonMap, 'identifier'>;
+			readonly name: V.Read<PythonMap, 'identifier.simple'>;
 			readonly typeParameters:
 				| V.Read<PythonMap, 'declaration.type_parameter'>
 				| V.Read<PythonMap, 'declaration.type_parameter.parameters'>
@@ -4672,7 +4682,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.type.type_alias': {
-			readonly name: V.Read<PythonMap, 'identifier'>;
+			readonly name: V.Read<PythonMap, 'identifier.simple'>;
 			readonly typeParameters:
 				| V.Read<PythonMap, 'declaration.type_parameter'>
 				| V.Read<PythonMap, 'declaration.type_parameter.parameters'>
@@ -4726,8 +4736,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -4827,8 +4837,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -4925,8 +4935,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -4974,7 +4984,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.String.Parsed;
-			readonly name: V.Read<PythonMap, 'identifier'>;
+			readonly name: V.Read<PythonMap, 'identifier.simple'>;
 			readonly $forms: V.Form<'name', never, {}, never, never, 'bounds'>;
 		};
 		readonly 'declaration.type_parameter.parameters': {
@@ -5027,8 +5037,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -5076,7 +5086,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.String.Parsed;
-			readonly name: V.Read<PythonMap, 'identifier'>;
+			readonly name: V.Read<PythonMap, 'identifier.simple'>;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.type_parameter.variadic': {
@@ -5129,8 +5139,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -5178,14 +5188,14 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.String.Parsed;
-			readonly name: V.Read<PythonMap, 'identifier'>;
+			readonly name: V.Read<PythonMap, 'identifier.simple'>;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.variable': {
 			readonly name:
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -5240,8 +5250,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -5343,7 +5353,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -5417,7 +5427,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -5489,7 +5499,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -5562,7 +5572,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -5635,7 +5645,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -5708,7 +5718,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -5781,7 +5791,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -5854,7 +5864,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -5927,7 +5937,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -6000,7 +6010,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -6073,7 +6083,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -6146,7 +6156,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -6219,7 +6229,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -6310,7 +6320,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -6398,7 +6408,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -6489,7 +6499,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -6577,7 +6587,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -6668,7 +6678,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -6759,7 +6769,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -6805,7 +6815,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly $forms: V.Form<'expression'>;
 		};
 		readonly 'expression.assignment': {
-			readonly left: V.Read<PythonMap, 'identifier'>;
+			readonly left: V.Read<PythonMap, 'identifier.simple'>;
 			readonly right:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -6855,7 +6865,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -6900,7 +6910,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly left:
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -6958,7 +6968,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -7003,7 +7013,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly left:
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -7061,7 +7071,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -7107,7 +7117,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly left:
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -7165,7 +7175,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -7211,7 +7221,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly left:
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -7269,7 +7279,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -7315,7 +7325,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly left:
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -7373,7 +7383,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -7419,7 +7429,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly left:
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -7477,7 +7487,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -7523,7 +7533,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly left:
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -7581,7 +7591,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -7627,7 +7637,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly left:
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -7685,7 +7695,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -7731,7 +7741,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly left:
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -7789,7 +7799,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -7835,7 +7845,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly left:
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -7893,7 +7903,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -7939,7 +7949,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly left:
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -7997,7 +8007,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -8043,7 +8053,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly left:
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -8101,7 +8111,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -8147,7 +8157,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly left:
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -8205,7 +8215,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -8251,7 +8261,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly left:
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -8309,7 +8319,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -8383,7 +8393,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -8456,7 +8466,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -8526,7 +8536,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -8598,7 +8608,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -8668,7 +8678,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -8741,7 +8751,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -8811,7 +8821,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -8884,7 +8894,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -8954,7 +8964,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -9027,7 +9037,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -9097,7 +9107,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -9170,7 +9180,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -9240,7 +9250,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -9313,7 +9323,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -9383,7 +9393,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -9456,7 +9466,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -9526,7 +9536,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -9599,7 +9609,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -9669,7 +9679,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -9742,7 +9752,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -9812,7 +9822,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -9885,7 +9895,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -9955,7 +9965,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -10040,7 +10050,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -10114,7 +10124,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -10184,7 +10194,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -10257,7 +10267,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -10327,7 +10337,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -10400,7 +10410,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -10470,7 +10480,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -10543,7 +10553,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -10613,7 +10623,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -10686,7 +10696,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -10756,7 +10766,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -10829,7 +10839,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -10899,7 +10909,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -10972,7 +10982,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -11042,7 +11052,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -11115,7 +11125,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -11185,7 +11195,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -11258,7 +11268,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -11328,7 +11338,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -11419,7 +11429,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -11507,7 +11517,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -11597,7 +11607,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -11685,7 +11695,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -11776,7 +11786,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -11864,7 +11874,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -11937,7 +11947,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -12007,7 +12017,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -12080,7 +12090,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -12150,7 +12160,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -12223,7 +12233,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -12293,7 +12303,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -12366,7 +12376,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -12436,7 +12446,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -12509,7 +12519,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -12579,7 +12589,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -12674,7 +12684,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -12743,7 +12753,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -12838,7 +12848,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -12934,7 +12944,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -13031,7 +13041,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -13126,7 +13136,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -13218,7 +13228,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -13312,7 +13322,7 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'expression.unary.negation'>
 								| V.Read<PythonMap, 'expression.unary.not'>
 								| V.Read<PythonMap, 'expression.unary.plus'>
-								| V.Read<PythonMap, 'identifier'>
+								| V.Read<PythonMap, 'identifier.simple'>
 								| V.Read<PythonMap, 'literal.boolean.false'>
 								| V.Read<PythonMap, 'literal.boolean.true'>
 								| V.Read<PythonMap, 'literal.ellipsis'>
@@ -13410,7 +13420,7 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'expression.unary.negation'>
 								| V.Read<PythonMap, 'expression.unary.not'>
 								| V.Read<PythonMap, 'expression.unary.plus'>
-								| V.Read<PythonMap, 'identifier'>
+								| V.Read<PythonMap, 'identifier.simple'>
 								| V.Read<PythonMap, 'literal.boolean.false'>
 								| V.Read<PythonMap, 'literal.boolean.true'>
 								| V.Read<PythonMap, 'literal.ellipsis'>
@@ -13508,7 +13518,7 @@ export interface PythonMap extends V.GrammarMap {
 							| V.Read<PythonMap, 'expression.unary.negation'>
 							| V.Read<PythonMap, 'expression.unary.not'>
 							| V.Read<PythonMap, 'expression.unary.plus'>
-							| V.Read<PythonMap, 'identifier'>
+							| V.Read<PythonMap, 'identifier.simple'>
 							| V.Read<PythonMap, 'literal.boolean.false'>
 							| V.Read<PythonMap, 'literal.boolean.true'>
 							| V.Read<PythonMap, 'literal.ellipsis'>
@@ -13605,7 +13615,7 @@ export interface PythonMap extends V.GrammarMap {
 							| V.Read<PythonMap, 'expression.unary.negation'>
 							| V.Read<PythonMap, 'expression.unary.not'>
 							| V.Read<PythonMap, 'expression.unary.plus'>
-							| V.Read<PythonMap, 'identifier'>
+							| V.Read<PythonMap, 'identifier.simple'>
 							| V.Read<PythonMap, 'literal.boolean.false'>
 							| V.Read<PythonMap, 'literal.boolean.true'>
 							| V.Read<PythonMap, 'literal.ellipsis'>
@@ -13703,7 +13713,7 @@ export interface PythonMap extends V.GrammarMap {
 							| V.Read<PythonMap, 'expression.unary.negation'>
 							| V.Read<PythonMap, 'expression.unary.not'>
 							| V.Read<PythonMap, 'expression.unary.plus'>
-							| V.Read<PythonMap, 'identifier'>
+							| V.Read<PythonMap, 'identifier.simple'>
 							| V.Read<PythonMap, 'literal.boolean.false'>
 							| V.Read<PythonMap, 'literal.boolean.true'>
 							| V.Read<PythonMap, 'literal.ellipsis'>
@@ -13799,7 +13809,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -13892,7 +13902,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -13990,7 +14000,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -14082,7 +14092,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -14170,7 +14180,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -14258,7 +14268,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -14353,7 +14363,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -14458,7 +14468,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -14499,7 +14509,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed;
 			readonly parameters:
 				| V.Read<PythonMap, 'declaration.parameter'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.element.spread.map'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -14539,7 +14549,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -14578,7 +14588,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
 				| T.String.Parsed;
-			readonly property: V.Read<PythonMap, 'identifier'>;
+			readonly property: V.Read<PythonMap, 'identifier.simple'>;
 			readonly $forms: V.Form<'object' | 'property'>;
 		};
 		readonly 'expression.parenthesized': {
@@ -14633,7 +14643,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -14724,7 +14734,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -14812,7 +14822,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -14900,7 +14910,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -14993,7 +15003,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -15063,7 +15073,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -15136,7 +15146,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -15208,7 +15218,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -15281,7 +15291,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -15372,7 +15382,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -15445,7 +15455,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -15537,7 +15547,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -15627,7 +15637,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -15739,7 +15749,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -15802,11 +15812,8 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatScientific.Parsed
 				| T.String.Parsed;
 		};
-		readonly identifier: {
-			readonly $forms: V.Form<'$value'>;
-		};
 		readonly 'identifier.qualified': {
-			readonly name: V.Read<PythonMap, 'identifier'>;
+			readonly name: V.Read<PythonMap, 'identifier.simple'>;
 			readonly qualifier:
 				| V.Read<
 						PythonMap,
@@ -15866,6 +15873,9 @@ export interface PythonMap extends V.GrammarMap {
 					}
 				>;
 			};
+		};
+		readonly 'identifier.simple': {
+			readonly $forms: V.Form<'$value'>;
 		};
 		readonly 'literal.number.float': {
 			readonly $forms: V.Form<'$value'>;
@@ -16048,7 +16058,7 @@ export interface PythonMap extends V.GrammarMap {
 				| '\\';
 		};
 		readonly 'pattern.declaration.variable': {
-			readonly name: V.Read<PythonMap, 'identifier'>;
+			readonly name: V.Read<PythonMap, 'identifier.simple'>;
 			readonly pattern:
 				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
@@ -16204,7 +16214,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly pattern:
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| '_';
 			readonly $forms: V.Form<'pattern'>;
 			readonly $arms: {
@@ -16215,24 +16225,32 @@ export interface PythonMap extends V.GrammarMap {
 						readonly pattern:
 							| V.Read<PythonMap, 'expression.member'>
 							| V.Read<PythonMap, 'expression.subscript'>
-							| V.Read<PythonMap, 'identifier'>;
+							| V.Read<PythonMap, 'identifier.simple'>;
 					}
 				>;
-				readonly splat_pattern_list: V.Form<never, never, { readonly pattern: V.Read<PythonMap, 'identifier'> | '_' }>;
+				readonly splat_pattern_list: V.Form<
+					never,
+					never,
+					{ readonly pattern: V.Read<PythonMap, 'identifier.simple'> | '_' }
+				>;
 			};
 		};
 		readonly 'pattern.element.spread.map': {
 			readonly pattern:
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
-				| V.Read<PythonMap, 'identifier'>;
+				| V.Read<PythonMap, 'identifier.simple'>;
 			readonly $forms: V.Form<'pattern'>;
 			readonly $arms: {
-				readonly splat_pattern_dictionary: V.Form<never, never, { readonly pattern: V.Read<PythonMap, 'identifier'> }>;
+				readonly splat_pattern_dictionary: V.Form<
+					never,
+					never,
+					{ readonly pattern: V.Read<PythonMap, 'identifier.simple'> }
+				>;
 			};
 		};
 		readonly 'pattern.element.struct.field': {
-			readonly member: V.Read<PythonMap, 'identifier'>;
+			readonly member: V.Read<PythonMap, 'identifier.simple'>;
 			readonly pattern:
 				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
@@ -16502,8 +16520,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly elements:
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
-				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.null'>
@@ -16563,7 +16581,7 @@ export interface PythonMap extends V.GrammarMap {
 							readonly elements?: (
 								| V.Read<PythonMap, 'expression.member'>
 								| V.Read<PythonMap, 'expression.subscript'>
-								| V.Read<PythonMap, 'identifier'>
+								| V.Read<PythonMap, 'identifier.simple'>
 								| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 								| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
 								| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -16697,7 +16715,7 @@ export interface PythonMap extends V.GrammarMap {
 						readonly elements?: (
 							| V.Read<PythonMap, 'expression.member'>
 							| V.Read<PythonMap, 'expression.subscript'>
-							| V.Read<PythonMap, 'identifier'>
+							| V.Read<PythonMap, 'identifier.simple'>
 							| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 							| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
 							| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -16716,8 +16734,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly elements:
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
-				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.null'>
@@ -16777,7 +16795,7 @@ export interface PythonMap extends V.GrammarMap {
 							readonly elements?: (
 								| V.Read<PythonMap, 'expression.member'>
 								| V.Read<PythonMap, 'expression.subscript'>
-								| V.Read<PythonMap, 'identifier'>
+								| V.Read<PythonMap, 'identifier.simple'>
 								| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 								| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
 								| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -16911,7 +16929,7 @@ export interface PythonMap extends V.GrammarMap {
 						readonly elements?: (
 							| V.Read<PythonMap, 'expression.member'>
 							| V.Read<PythonMap, 'expression.subscript'>
-							| V.Read<PythonMap, 'identifier'>
+							| V.Read<PythonMap, 'identifier.simple'>
 							| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 							| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
 							| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -16925,8 +16943,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly elements:
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
-				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.null'>
@@ -16986,7 +17004,7 @@ export interface PythonMap extends V.GrammarMap {
 							readonly elements: (
 								| V.Read<PythonMap, 'expression.member'>
 								| V.Read<PythonMap, 'expression.subscript'>
-								| V.Read<PythonMap, 'identifier'>
+								| V.Read<PythonMap, 'identifier.simple'>
 								| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 								| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
 								| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -17123,7 +17141,7 @@ export interface PythonMap extends V.GrammarMap {
 						readonly elements: (
 							| V.Read<PythonMap, 'expression.member'>
 							| V.Read<PythonMap, 'expression.subscript'>
-							| V.Read<PythonMap, 'identifier'>
+							| V.Read<PythonMap, 'identifier.simple'>
 							| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 							| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
 							| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -17138,8 +17156,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly pattern:
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
-				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.null'>
@@ -17198,7 +17216,7 @@ export interface PythonMap extends V.GrammarMap {
 							readonly pattern:
 								| V.Read<PythonMap, 'expression.member'>
 								| V.Read<PythonMap, 'expression.subscript'>
-								| V.Read<PythonMap, 'identifier'>
+								| V.Read<PythonMap, 'identifier.simple'>
 								| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
 								| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
 								| V.Read<PythonMap, 'pattern.expression.parenthesized', 'parenthesized_pattern'>;
@@ -17326,7 +17344,7 @@ export interface PythonMap extends V.GrammarMap {
 						readonly pattern:
 							| V.Read<PythonMap, 'expression.member'>
 							| V.Read<PythonMap, 'expression.subscript'>
-							| V.Read<PythonMap, 'identifier'>
+							| V.Read<PythonMap, 'identifier.simple'>
 							| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
 							| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
 							| V.Read<PythonMap, 'pattern.expression.parenthesized', 'parenthesized_pattern'>;
@@ -17387,7 +17405,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -17475,7 +17493,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -17601,7 +17619,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -17721,7 +17739,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -17767,7 +17785,7 @@ export interface PythonMap extends V.GrammarMap {
 		};
 		readonly 'statement.exec': {
 			readonly code:
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.string'>
 				| V.Read<PythonMap, 'literal.string.bytes'>
 				| V.Read<PythonMap, 'literal.string.bytes.multiline'>
@@ -17835,7 +17853,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -17923,7 +17941,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -17965,7 +17983,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly $forms: V.Form<'code', 'locals'> | V.Form<'code' | 'globals'>;
 		};
 		readonly 'statement.global': {
-			readonly names: V.Read<PythonMap, 'identifier'>;
+			readonly names: V.Read<PythonMap, 'identifier.simple'>;
 			readonly $forms: V.Form<never, never, {}, 'names'>;
 		};
 		readonly 'statement.if': {
@@ -18039,7 +18057,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -18150,7 +18168,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -18259,7 +18277,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -18417,7 +18435,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -18529,7 +18547,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -18638,7 +18656,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -18703,7 +18721,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly target:
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.list', 'list_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
@@ -18782,7 +18800,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -18893,7 +18911,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -19002,7 +19020,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -19118,7 +19136,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -19160,7 +19178,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly $forms: V.Form<'arms' | 'subject'>;
 		};
 		readonly 'statement.nonlocal': {
-			readonly names: V.Read<PythonMap, 'identifier'>;
+			readonly names: V.Read<PythonMap, 'identifier.simple'>;
 			readonly $forms: V.Form<never, never, {}, 'names'>;
 		};
 		readonly 'statement.print': {
@@ -19213,7 +19231,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -19301,7 +19319,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -19414,7 +19432,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -19529,7 +19547,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -19619,7 +19637,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -19708,7 +19726,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -19819,7 +19837,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -19951,7 +19969,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -20084,7 +20102,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.plus'>
 				| V.Read<PythonMap, 'expression.yield'>
 				| V.Read<PythonMap, 'expression.yield.delegate'>
-				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -20197,8 +20215,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -20295,8 +20313,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -20378,8 +20396,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -20454,8 +20472,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -20503,7 +20521,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly $forms: V.Form<never, never, {}, never, 'types'>;
 		};
 		readonly 'type.expression.instantiation': {
-			readonly type: V.Read<PythonMap, 'identifier'>;
+			readonly type: V.Read<PythonMap, 'identifier.simple'>;
 			readonly typeArguments:
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.await'>
@@ -20553,8 +20571,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -20654,8 +20672,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.unary.negation'>
 				| V.Read<PythonMap, 'expression.unary.not'>
 				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier'>
 				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+				| V.Read<PythonMap, 'identifier.simple'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.ellipsis'>
@@ -20720,7 +20738,7 @@ export interface PythonMap extends V.GrammarMap {
 	};
 	readonly inputs: {
 		readonly 'expression.interpolation.conversion': string;
-		readonly identifier: string;
+		readonly 'identifier.simple': string;
 		readonly 'literal.boolean.false': false;
 		readonly 'literal.boolean.true': true;
 		readonly 'literal.number.float': number;
@@ -20870,8 +20888,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly 'expression.yield': TSKindId.Yield;
 			readonly 'expression.yield.delegate': TSKindId.Yield;
 			readonly file: TSKindId.Module;
-			readonly identifier: TSKindId.Identifier;
 			readonly 'identifier.qualified': TSKindId.DottedName | TSKindId.MemberType;
+			readonly 'identifier.simple': TSKindId.Identifier;
 			readonly 'literal.boolean.false': TSKindId.False;
 			readonly 'literal.boolean.true': TSKindId.True;
 			readonly 'literal.ellipsis': TSKindId.Ellipsis;
@@ -21091,8 +21109,8 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'expression.yield': never;
 		readonly 'expression.yield.delegate': never;
 		readonly file: never;
-		readonly identifier: never;
 		readonly 'identifier.qualified': never;
+		readonly 'identifier.simple': never;
 		readonly 'literal.boolean.false': never;
 		readonly 'literal.boolean.true': never;
 		readonly 'literal.ellipsis': never;
@@ -22045,6 +22063,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -22133,6 +22152,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -22216,6 +22236,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -22251,7 +22272,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 			};
-			readonly path: { readonly 'identifier.qualified': 'qualified' };
+			readonly path: { readonly 'identifier.qualified': 'qualified'; readonly 'identifier.simple': 'simple' };
 		};
 		readonly 'clause.case.match': {
 			readonly guard: {
@@ -22302,6 +22323,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -22454,6 +22476,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -22556,6 +22579,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -22660,6 +22684,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -22760,6 +22785,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -22842,6 +22868,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -22880,6 +22907,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly target: {
 				readonly 'expression.member': 'member';
 				readonly 'expression.subscript': 'subscript';
+				readonly 'identifier.simple': 'simple';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.expression.collection.list': 'list';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
@@ -22936,6 +22964,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -23021,6 +23050,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -23112,6 +23142,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -23170,6 +23201,7 @@ export interface PythonMap extends V.GrammarMap {
 			};
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
+				readonly 'identifier.simple': 'simple';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.element.spread.map': 'map';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
@@ -23222,6 +23254,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -23330,6 +23363,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -23477,6 +23511,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -23577,6 +23612,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -23644,6 +23680,7 @@ export interface PythonMap extends V.GrammarMap {
 			};
 			readonly parameter: {
 				readonly 'declaration.parameter': 'parameter';
+				readonly 'identifier.simple': 'simple';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.element.spread.map': 'map';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
@@ -23696,6 +23733,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -23804,6 +23842,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -23884,6 +23923,7 @@ export interface PythonMap extends V.GrammarMap {
 			};
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
+				readonly 'identifier.simple': 'simple';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.element.spread.map': 'map';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
@@ -23936,6 +23976,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -24044,6 +24085,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -24124,6 +24166,7 @@ export interface PythonMap extends V.GrammarMap {
 			};
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
+				readonly 'identifier.simple': 'simple';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.element.spread.map': 'map';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
@@ -24176,6 +24219,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -24284,6 +24328,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -24364,6 +24409,7 @@ export interface PythonMap extends V.GrammarMap {
 			};
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
+				readonly 'identifier.simple': 'simple';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.element.spread.map': 'map';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
@@ -24416,6 +24462,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -24524,6 +24571,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -24604,6 +24652,7 @@ export interface PythonMap extends V.GrammarMap {
 			};
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
+				readonly 'identifier.simple': 'simple';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.element.spread.map': 'map';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
@@ -24656,6 +24705,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -24764,6 +24814,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -24844,6 +24895,7 @@ export interface PythonMap extends V.GrammarMap {
 			};
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
+				readonly 'identifier.simple': 'simple';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.element.spread.map': 'map';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
@@ -24896,6 +24948,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -25004,6 +25057,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -25084,6 +25138,7 @@ export interface PythonMap extends V.GrammarMap {
 			};
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
+				readonly 'identifier.simple': 'simple';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.element.spread.map': 'map';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
@@ -25136,6 +25191,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -25244,6 +25300,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -25324,6 +25381,7 @@ export interface PythonMap extends V.GrammarMap {
 			};
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
+				readonly 'identifier.simple': 'simple';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.element.spread.map': 'map';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
@@ -25376,6 +25434,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -25484,6 +25543,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -25564,6 +25624,7 @@ export interface PythonMap extends V.GrammarMap {
 			};
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
+				readonly 'identifier.simple': 'simple';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.element.spread.map': 'map';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
@@ -25616,6 +25677,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -25724,6 +25786,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -25831,6 +25894,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -25867,6 +25931,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.unicode': 'unicode';
 			};
 			readonly name: {
+				readonly 'identifier.simple': 'simple';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.element.spread.map': 'map';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
@@ -25919,6 +25984,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -26011,6 +26077,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -26144,6 +26211,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -26256,6 +26324,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -26345,6 +26414,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -26432,6 +26502,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -26521,6 +26592,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -26610,6 +26682,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -26654,6 +26727,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly name: {
 				readonly 'expression.member': 'member';
 				readonly 'expression.subscript': 'subscript';
+				readonly 'identifier.simple': 'simple';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.expression.collection.list': 'list';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
@@ -26708,6 +26782,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -26799,6 +26874,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -26866,6 +26942,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -26933,6 +27010,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -27000,6 +27078,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -27067,6 +27146,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -27134,6 +27214,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -27201,6 +27282,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -27268,6 +27350,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -27335,6 +27418,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -27402,6 +27486,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -27469,6 +27554,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -27536,6 +27622,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -27603,6 +27690,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -27688,6 +27776,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -27771,6 +27860,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -27856,6 +27946,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -27939,6 +28030,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -28024,6 +28116,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -28109,6 +28202,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -28200,6 +28294,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -28240,6 +28335,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly left: {
 				readonly 'expression.member': 'member';
 				readonly 'expression.subscript': 'subscript';
+				readonly 'identifier.simple': 'simple';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.expression.collection.list': 'list';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
@@ -28296,6 +28392,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -28336,6 +28433,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly left: {
 				readonly 'expression.member': 'member';
 				readonly 'expression.subscript': 'subscript';
+				readonly 'identifier.simple': 'simple';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.expression.collection.list': 'list';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
@@ -28392,6 +28490,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -28432,6 +28531,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly left: {
 				readonly 'expression.member': 'member';
 				readonly 'expression.subscript': 'subscript';
+				readonly 'identifier.simple': 'simple';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.expression.collection.list': 'list';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
@@ -28488,6 +28588,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -28528,6 +28629,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly left: {
 				readonly 'expression.member': 'member';
 				readonly 'expression.subscript': 'subscript';
+				readonly 'identifier.simple': 'simple';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.expression.collection.list': 'list';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
@@ -28584,6 +28686,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -28624,6 +28727,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly left: {
 				readonly 'expression.member': 'member';
 				readonly 'expression.subscript': 'subscript';
+				readonly 'identifier.simple': 'simple';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.expression.collection.list': 'list';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
@@ -28680,6 +28784,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -28720,6 +28825,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly left: {
 				readonly 'expression.member': 'member';
 				readonly 'expression.subscript': 'subscript';
+				readonly 'identifier.simple': 'simple';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.expression.collection.list': 'list';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
@@ -28776,6 +28882,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -28816,6 +28923,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly left: {
 				readonly 'expression.member': 'member';
 				readonly 'expression.subscript': 'subscript';
+				readonly 'identifier.simple': 'simple';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.expression.collection.list': 'list';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
@@ -28872,6 +28980,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -28912,6 +29021,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly left: {
 				readonly 'expression.member': 'member';
 				readonly 'expression.subscript': 'subscript';
+				readonly 'identifier.simple': 'simple';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.expression.collection.list': 'list';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
@@ -28968,6 +29078,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -29008,6 +29119,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly left: {
 				readonly 'expression.member': 'member';
 				readonly 'expression.subscript': 'subscript';
+				readonly 'identifier.simple': 'simple';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.expression.collection.list': 'list';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
@@ -29064,6 +29176,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -29104,6 +29217,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly left: {
 				readonly 'expression.member': 'member';
 				readonly 'expression.subscript': 'subscript';
+				readonly 'identifier.simple': 'simple';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.expression.collection.list': 'list';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
@@ -29160,6 +29274,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -29200,6 +29315,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly left: {
 				readonly 'expression.member': 'member';
 				readonly 'expression.subscript': 'subscript';
+				readonly 'identifier.simple': 'simple';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.expression.collection.list': 'list';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
@@ -29256,6 +29372,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -29296,6 +29413,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly left: {
 				readonly 'expression.member': 'member';
 				readonly 'expression.subscript': 'subscript';
+				readonly 'identifier.simple': 'simple';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.expression.collection.list': 'list';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
@@ -29352,6 +29470,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -29392,6 +29511,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly left: {
 				readonly 'expression.member': 'member';
 				readonly 'expression.subscript': 'subscript';
+				readonly 'identifier.simple': 'simple';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.expression.collection.list': 'list';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
@@ -29448,6 +29568,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -29488,6 +29609,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly left: {
 				readonly 'expression.member': 'member';
 				readonly 'expression.subscript': 'subscript';
+				readonly 'identifier.simple': 'simple';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.expression.collection.list': 'list';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
@@ -29544,6 +29666,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -29611,6 +29734,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -29678,6 +29802,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -29743,6 +29868,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -29810,6 +29936,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -29875,6 +30002,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -29942,6 +30070,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -30007,6 +30136,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -30074,6 +30204,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -30139,6 +30270,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -30206,6 +30338,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -30271,6 +30404,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -30338,6 +30472,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -30403,6 +30538,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -30470,6 +30606,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -30535,6 +30672,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -30602,6 +30740,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -30667,6 +30806,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -30734,6 +30874,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -30799,6 +30940,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -30866,6 +31008,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -30931,6 +31074,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -30998,6 +31142,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -31063,6 +31208,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -31143,6 +31289,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -31210,6 +31357,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -31275,6 +31423,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -31342,6 +31491,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -31407,6 +31557,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -31474,6 +31625,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -31539,6 +31691,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -31606,6 +31759,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -31671,6 +31825,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -31738,6 +31893,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -31803,6 +31959,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -31870,6 +32027,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -31935,6 +32093,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -32002,6 +32161,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -32067,6 +32227,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -32134,6 +32295,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -32199,6 +32361,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -32266,6 +32429,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -32331,6 +32495,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -32416,6 +32581,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -32499,6 +32665,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -32584,6 +32751,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -32667,6 +32835,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -32752,6 +32921,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -32835,6 +33005,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -32902,6 +33073,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -32967,6 +33139,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -33034,6 +33207,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -33099,6 +33273,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -33166,6 +33341,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -33231,6 +33407,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -33298,6 +33475,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -33363,6 +33541,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -33430,6 +33609,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -33495,6 +33675,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -33583,6 +33764,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -33648,6 +33830,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -33736,6 +33919,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -33824,6 +34008,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -33915,6 +34100,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -34003,6 +34189,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -34090,6 +34277,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -34176,6 +34364,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -34263,6 +34452,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -34354,6 +34544,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -34440,6 +34631,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -34523,6 +34715,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -34606,6 +34799,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -34693,6 +34887,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -34778,6 +34973,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -34815,6 +35011,7 @@ export interface PythonMap extends V.GrammarMap {
 			};
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
+				readonly 'identifier.simple': 'simple';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.element.spread.map': 'map';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
@@ -34851,6 +35048,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -34938,6 +35136,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -35023,6 +35222,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -35106,6 +35306,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -35189,6 +35390,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -35277,6 +35479,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -35342,6 +35545,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -35409,6 +35613,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -35476,6 +35681,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -35543,6 +35749,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -35628,6 +35835,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -35695,6 +35903,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -35781,6 +35990,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -35866,6 +36076,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -35972,6 +36183,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -36278,10 +36490,18 @@ export interface PythonMap extends V.GrammarMap {
 			};
 		};
 		readonly 'pattern.element.spread': {
-			readonly pattern: { readonly 'expression.member': 'member'; readonly 'expression.subscript': 'subscript' };
+			readonly pattern: {
+				readonly 'expression.member': 'member';
+				readonly 'expression.subscript': 'subscript';
+				readonly 'identifier.simple': 'simple';
+			};
 		};
 		readonly 'pattern.element.spread.map': {
-			readonly pattern: { readonly 'expression.member': 'member'; readonly 'expression.subscript': 'subscript' };
+			readonly pattern: {
+				readonly 'expression.member': 'member';
+				readonly 'expression.subscript': 'subscript';
+				readonly 'identifier.simple': 'simple';
+			};
 		};
 		readonly 'pattern.element.struct.field': {
 			readonly pattern: {
@@ -36520,6 +36740,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -36575,6 +36796,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -36627,6 +36849,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -36679,6 +36902,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.member': 'member';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.null': 'null';
@@ -36774,6 +36998,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -36857,6 +37082,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -36973,6 +37199,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -37076,6 +37303,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -37114,6 +37342,7 @@ export interface PythonMap extends V.GrammarMap {
 		};
 		readonly 'statement.exec': {
 			readonly code: {
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.multiline': 'bytes.multiline';
@@ -37180,6 +37409,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -37263,6 +37493,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -37369,6 +37600,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -37469,6 +37701,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -37573,6 +37806,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -37715,6 +37949,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -37816,6 +38051,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -37920,6 +38156,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -37975,6 +38212,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly target: {
 				readonly 'expression.member': 'member';
 				readonly 'expression.subscript': 'subscript';
+				readonly 'identifier.simple': 'simple';
 				readonly 'pattern.element.spread': 'spread';
 				readonly 'pattern.expression.collection.list': 'list';
 				readonly 'pattern.expression.collection.tuple': 'tuple';
@@ -38052,6 +38290,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -38152,6 +38391,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -38256,6 +38496,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -38359,6 +38600,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -38444,6 +38686,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -38527,6 +38770,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -38633,6 +38877,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -38736,6 +38981,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -38821,6 +39067,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -38905,6 +39152,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -39011,6 +39259,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -39132,6 +39381,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -39253,6 +39503,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'expression.yield': 'yield';
 				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -39355,6 +39606,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -39442,6 +39694,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -39514,6 +39767,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -39584,6 +39838,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -39671,6 +39926,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';
@@ -39760,6 +40016,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.ellipsis': 'ellipsis';

@@ -19659,31 +19659,6 @@ const file$192 = (
 	};
 	return structure0;
 };
-const identifier$7 = (
-	node: any,
-	_held: any,
-	_placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'identifier', carried);
-	const structure0 = { $path: 'identifier' };
-	return structure0;
-};
-const identifier$1 = (
-	node: any,
-	_held: any,
-	_placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, true, 'identifier', carried);
-	return spelledText(node, valueText(node, fixedText), mode, true, 'identifier', carried);
-};
 const identifier_qualified$348 = (
 	node: any,
 	_held: any,
@@ -19925,6 +19900,31 @@ const identifier_receiver$281 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'identifier.receiver', carried);
 	const structure0 = { $path: 'identifier.receiver' };
 	return structure0;
+};
+const identifier_simple$7 = (
+	node: any,
+	_held: any,
+	_placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const own = nodeText(node);
+	if (own !== undefined) return spelledText(node, own, mode, false, 'identifier.simple', carried);
+	const structure0 = { $path: 'identifier.simple' };
+	return structure0;
+};
+const identifier_simple$1 = (
+	node: any,
+	_held: any,
+	_placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const own = nodeText(node);
+	if (own !== undefined) return spelledText(node, own, mode, true, 'identifier.simple', carried);
+	return spelledText(node, valueText(node, fixedText), mode, true, 'identifier.simple', carried);
 };
 const identifier_super$282 = (
 	node: any,
@@ -21972,7 +21972,7 @@ const read1 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return identifier$1(node, held, placed, carried, mode, extra);
+	return identifier_simple$1(node, held, placed, carried, mode, extra);
 };
 const read7 = (
 	node: any,
@@ -21994,7 +21994,7 @@ const read7 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return identifier$7(node, held, placed, carried, mode, extra);
+	return identifier_simple$7(node, held, placed, carried, mode, extra);
 };
 const read39 = (
 	node: any,

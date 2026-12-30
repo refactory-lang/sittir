@@ -1031,6 +1031,11 @@
 				234
 			]
 		},
+		"identifier.simple": {
+			"ids": [
+				1
+			]
+		},
 		"literal": {
 			"ids": [
 				250,
@@ -2167,7 +2172,7 @@
 	"entries": {
 		"1": [
 			{
-				"path": "identifier",
+				"path": "identifier.simple",
 				"within": [],
 				"test": []
 			}
