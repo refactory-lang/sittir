@@ -31249,6 +31249,7 @@ pub fn render_node_parts(mut node: RenderRoot, ctx: &::sittir_core::prepare::Ren
 const _: () = assert!(::core::mem::size_of::<ArgumentListElementsNode>() <= 256, "ArgumentListElementsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ArgumentListNode>() <= 256, "ArgumentListNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ArrayTypeNode>() <= 256, "ArrayTypeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AssignmentStatementCompoundNode>()> 256, "AssignmentStatementCompoundNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<AssignmentStatementNode>() <= 256, "AssignmentStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<AssignmentStatementPlainNode>() <= 256, "AssignmentStatementPlainNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -31267,6 +31268,7 @@ const _: () = assert!(::core::mem::size_of::<CommentLineNode>() <= 256, "Comment
 const _: () = assert!(::core::mem::size_of::<CommunicationCaseNode>() <= 256, "CommunicationCaseNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<CompositeLiteralNode>() <= 256, "CompositeLiteralNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ConstDeclarationNode>() <= 256, "ConstDeclarationNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ConstSpecExplicitNode>()> 256, "ConstSpecExplicitNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<ConstSpecImplicitNode>() <= 256, "ConstSpecImplicitNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ConstSpecListNode>() <= 256, "ConstSpecListNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -31286,9 +31288,11 @@ const _: () = assert!(::core::mem::size_of::<EscapeSequenceUnicodeWideNode>() <=
 const _: () = assert!(::core::mem::size_of::<ExpressionCaseNode>() <= 256, "ExpressionCaseNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ExpressionListNode>() <= 256, "ExpressionListNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ExpressionStatementNode>() <= 256, "ExpressionStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ExpressionSwitchStatementNode>()> 256, "ExpressionSwitchStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<FieldDeclarationEmbeddedNode>() <= 256, "FieldDeclarationEmbeddedNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<FieldDeclarationListNode>() <= 256, "FieldDeclarationListNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<FieldDeclarationNamedNode>()> 256, "FieldDeclarationNamedNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<FieldDeclarationsNode>() <= 256, "FieldDeclarationsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<FloatLiteralHexNode>() <= 256, "FloatLiteralHexNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -31296,13 +31300,18 @@ const _: () = assert!(::core::mem::size_of::<FloatLiteralLeadingPointNode>() <= 
 const _: () = assert!(::core::mem::size_of::<FloatLiteralNode>() <= 256, "FloatLiteralNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<FloatLiteralPointNode>() <= 256, "FloatLiteralPointNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<FloatLiteralScientificNode>() <= 256, "FloatLiteralScientificNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ForClauseNode>()> 256, "ForClauseNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<ForStatementBareNode>() <= 256, "ForStatementBareNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ForStatementClauseNode>()> 256, "ForStatementClauseNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ForStatementConditionNode>()> 256, "ForStatementConditionNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<ForStatementNode>() <= 256, "ForStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ForStatementRangeNode>()> 256, "ForStatementRangeNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<FuncLiteralNode>() <= 256, "FuncLiteralNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<FunctionDeclarationNode>()> 256, "FunctionDeclarationNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<FunctionTypeNode>() <= 256, "FunctionTypeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<GenericTypeNode>() <= 256, "GenericTypeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -31310,6 +31319,7 @@ const _: () = assert!(::core::mem::size_of::<GoStatementNode>() <= 256, "GoState
 const _: () = assert!(::core::mem::size_of::<GotoStatementNode>() <= 256, "GotoStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<IdentifierListNode>() <= 256, "IdentifierListNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<IdentifierNode>() <= 256, "IdentifierNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<IfStatementNode>()> 256, "IfStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<ImaginaryLiteralBinaryNode>() <= 256, "ImaginaryLiteralBinaryNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ImaginaryLiteralDecimalNode>() <= 256, "ImaginaryLiteralDecimalNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -31338,12 +31348,14 @@ const _: () = assert!(::core::mem::size_of::<InterfaceElemsNode>() <= 256, "Inte
 const _: () = assert!(::core::mem::size_of::<InterfaceTypeNode>() <= 256, "InterfaceTypeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<InterpretedStringLiteralContentNode>() <= 256, "InterpretedStringLiteralContentNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<InterpretedStringLiteralNode>() <= 256, "InterpretedStringLiteralNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<KeyedElementNode>()> 256, "KeyedElementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<LabeledStatementNode>() <= 256, "LabeledStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<LiteralElementNode>() <= 256, "LiteralElementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<LiteralValueElementsNode>() <= 256, "LiteralValueElementsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<LiteralValueNode>() <= 256, "LiteralValueNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<MapTypeNode>() <= 256, "MapTypeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<MethodDeclarationNode>()> 256, "MethodDeclarationNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<MethodElemNode>() <= 256, "MethodElemNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<NegatedTypeNode>() <= 256, "NegatedTypeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -31356,13 +31368,16 @@ const _: () = assert!(::core::mem::size_of::<ParenthesizedTypeNode>() <= 256, "P
 const _: () = assert!(::core::mem::size_of::<PointerTypeNode>() <= 256, "PointerTypeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<PrimitiveTypeEnum>() <= 256, "PrimitiveTypeEnum is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<QualifiedTypeNode>() <= 256, "QualifiedTypeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<RangeClauseAssignNode>()> 256, "RangeClauseAssignNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<RangeClauseBareNode>() <= 256, "RangeClauseBareNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<RangeClauseDefineNode>()> 256, "RangeClauseDefineNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<RawStringLiteralContentNode>() <= 256, "RawStringLiteralContentNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<RawStringLiteralNode>() <= 256, "RawStringLiteralNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ReceiveStatementAssignNode>() <= 256, "ReceiveStatementAssignNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ReceiveStatementDefineNode>() <= 256, "ReceiveStatementDefineNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ReceiveStatementNode>()> 256, "ReceiveStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<ReturnStatementNode>() <= 256, "ReturnStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<RuneLiteralEscapedHexNode>() <= 256, "RuneLiteralEscapedHexNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -31375,6 +31390,7 @@ const _: () = assert!(::core::mem::size_of::<RuneLiteralNode>() <= 256, "RuneLit
 const _: () = assert!(::core::mem::size_of::<RuneLiteralPlainNode>() <= 256, "RuneLiteralPlainNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<SelectStatementNode>() <= 256, "SelectStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<SelectorExpressionNode>() <= 256, "SelectorExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<SendStatementNode>()> 256, "SendStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<ShortVarDeclarationNode>() <= 256, "ShortVarDeclarationNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<SimpleStatementNode>() <= 256, "SimpleStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -31390,6 +31406,7 @@ const _: () = assert!(::core::mem::size_of::<SpecialArgumentListGroupNode>() <= 
 const _: () = assert!(::core::mem::size_of::<SpecialArgumentListNode>() <= 256, "SpecialArgumentListNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<StatementListNode>() <= 256, "StatementListNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<StructTypeNode>() <= 256, "StructTypeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypeAliasNode>()> 256, "TypeAliasNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<TypeArgumentsNode>() <= 256, "TypeArgumentsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<TypeAssertionExpressionNode>() <= 256, "TypeAssertionExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -31404,14 +31421,17 @@ const _: () = assert!(::core::mem::size_of::<TypeParameterDeclarationNode>() <= 
 const _: () = assert!(::core::mem::size_of::<TypeParameterDeclarationsNode>() <= 256, "TypeParameterDeclarationsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<TypeParameterListNode>() <= 256, "TypeParameterListNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<TypeSpecListNode>() <= 256, "TypeSpecListNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypeSpecNode>()> 256, "TypeSpecNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<TypeSpecsNode>() <= 256, "TypeSpecsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TypeSwitchStatementNode>()> 256, "TypeSwitchStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<TypesNode>() <= 256, "TypesNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<UnaryExpressionNode>() <= 256, "UnaryExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<VarDeclarationNode>() <= 256, "VarDeclarationNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<VarSpecInferredNode>() <= 256, "VarSpecInferredNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<VarSpecListNode>() <= 256, "VarSpecListNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<VarSpecTypedNode>()> 256, "VarSpecTypedNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<VarSpecsNode>() <= 256, "VarSpecsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<VariadicArgumentNode>() <= 256, "VariadicArgumentNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");

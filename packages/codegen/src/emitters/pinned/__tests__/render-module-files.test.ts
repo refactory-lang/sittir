@@ -84,7 +84,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('node.rs through the pinned bui
 		);
 	});
 
-	it('asserts an exact size on 64-bit targets, and a payload on its side of the ceiling everywhere', () => {
+	it('checks exact sizes and the need for boxing on 64-bit targets, and all inline ceilings everywhere', () => {
 		const { text, diagnostics } = emitThroughPin('src/render/node.rs', {
 			items: [
 				{ kind: 'size', name: 'At', is: 'exactly', bytes: 40 },
@@ -95,9 +95,9 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('node.rs through the pinned bui
 		expect(diagnostics).toEqual([]);
 		const squashed = text.replace(/\s+/g, '');
 		expect(squashed).toContain('#[cfg(target_pointer_width="64")]const_:()=assert!(::core::mem::size_of::<At>()==40,"Atisnotthe40bytes');
-		expect(squashed).toContain('const_:()=assert!(::core::mem::size_of::<Over>()>256,"Overiswithinthe256-bytepayloadceiling,');
+		expect(squashed).toContain('#[cfg(target_pointer_width="64")]const_:()=assert!(::core::mem::size_of::<Over>()>256,"Overiswithinthe256-bytepayloadceiling,');
 		expect(squashed).toContain('const_:()=assert!(::core::mem::size_of::<At>()<=256,"Atisoverthe256-bytepayloadceiling,');
-		expect(squashed.match(/#\[cfg/g)).toHaveLength(1);
+		expect(squashed.match(/#\[cfg/g)).toHaveLength(2);
 	});
 
 	it('writes every form of an attribute argument', () => {

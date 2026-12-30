@@ -14190,6 +14190,11 @@ of its kind (`renderFunctionsOf`, `renderTraitsOf`, `prepareFunctionOf`,
 piece starts after a blank line, before the comments it already leads with; size
 assertions that follow each other stay together.
 
+The generator models the 64-bit layout, so only 64-bit targets assert the exact
+size and that each boxed payload exceeds the inline ceiling. A payload can shrink
+on a narrower target and still be boxed. Every target checks that each inline
+payload fits under the ceiling or equals it.
+
 A macro's braces hold a token tree, not items, so the pieces inside `records_codec!`
 are built as items, rendered (`PinnedPrint`), and read back inside the macro with the
 pinned engine (`PinnedRead`). The builders' types then check them like any other item.
