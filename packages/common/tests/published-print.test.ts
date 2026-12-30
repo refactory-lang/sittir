@@ -1,0 +1,162 @@
+// A print that was published takes the place of the text its tree was read
+// from: the tree then prints, and takes its next edit, as a read of that print
+// would.
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import java from '@sittir/java';
+import python from '@sittir/python';
+import rust from '@sittir/rust';
+import typescript from '@sittir/typescript';
+import { Delimiter } from '@sittir/common/utils';
+import { publication } from '../src/built-arena.ts';
+import { arenaRefOf } from '../src/built-ref.ts';
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+const LANGUAGES: Record<string, any> = { java, python, rust, typescript };
+const opened = async (language: string): Promise<any> => LANGUAGES[language].createEngine({ nodeStorage: 'arena' });
+const standsAsRead = (node: object): boolean => {
+	const { arena, at } = arenaRefOf(node)!;
+	return arena.standsAsRead(at!);
+};
+
+beforeAll(() => void (publication.on = true));
+afterAll(() => void (publication.on = false));
+
+describe('a tree whose print was published', () => {
+	it('prints a change inside a built node it holds, made through that node', async () => {
+		using engine = await opened('python');
+		const { build } = engine;
+		const item = build.attribute({ object: build.identifier('m'), property: build.identifier('n') });
+		const made = engine.parse('class C(a, b):\n    pass\n').statements()[0].$with.bases({ delimiter: Delimiter.Trailing }, item);
+		expect(String(made)).toBe('class C(m.n,):\n    pass');
+		expect(standsAsRead(made)).toBe(true);
+		item.$update((draft: any) => void (draft.property = build.identifier('z')));
+		expect(String(made)).toBe('class C(m.z,):\n    pass');
+	});
+
+	it('prints a comment written on a built node it holds', async () => {
+		using engine = await opened('rust');
+		const { build } = engine;
+		const root = engine.parse('fn f() {\n    x;\n    y;\n}\n');
+		const block = (): any => root.statements()[0].body();
+		block().$update((draft: any) => void (draft.statements[0] = build.expressionStatement.terminated(build.identifier('w'))));
+		expect(String(root)).toBe('fn f() {\n    w;\n    y;\n}\n');
+		block().statements()[0].$update((draft: any) => void draft.$trivia.with({ leading: [build.lineComment(' note')] }));
+		expect(String(root)).toBe('fn f() {\n    // note\n    w;\n    y;\n}\n');
+	});
+
+	it('that is no file prints its own comments once', async () => {
+		using engine = await opened('rust');
+		const made = engine.parse('// lead\nfn f() {} // trail\n').statements()[0].$withEdits((draft: any) => void (draft.name = 'g'));
+		const printed = String(made);
+		expect(printed.match(/lead|trail/g)).toEqual(['lead', 'trail']);
+		expect(standsAsRead(made)).toBe(true);
+		expect(String(made)).toBe(printed);
+	});
+
+	it.each([
+		['put in', (items: any[], nine: unknown) => void items.splice(1, 0, nine), '[\n    9,\n    2,\n    3,\n]'],
+		['put in place of another', (items: any[], nine: unknown) => void (items[1] = nine), '[\n    9,\n    3,\n]']
+	])('keeps the lines of a list a built item was %s', async (_how, edit, expected) => {
+		using engine = await opened('rust');
+		const root = engine.parse('const A: T = [\n    1,\n    2,\n    3,\n];\n');
+		const list = (): any => root.statements()[0].value();
+		list().$update((draft: any) => edit(draft.elements, engine.build.integerLiteral('9')));
+		String(root);
+		expect(standsAsRead(root)).toBe(true);
+		list().$update((draft: any) => void draft.elements.shift());
+		expect(String(list())).toBe(expected);
+	});
+
+	it('takes an edit of a list at an edge of which a built node stands', async () => {
+		using engine = await opened('java');
+		const { build } = engine;
+		const root = engine.parse('if (x) {\n  y;\n}\n');
+		const made = build.ifStatement({ condition: root.statements()[0].condition(), consequence: root.statements()[0].consequence() });
+		root.$update((draft: any) => void (draft.statements[0] = made));
+		const printed = String(root);
+		expect(standsAsRead(root)).toBe(true);
+		root.$update((draft: any) => void draft.statements.push(draft.statements[0]));
+		const fresh = engine.parse(printed);
+		fresh.$update((draft: any) => void draft.statements.push(draft.statements[0]));
+		expect(String(root)).toBe(String(fresh));
+	});
+
+	it('spans an item put after the last of a list no token closes', async () => {
+		using engine = await opened('python');
+		const root = engine.parse('a, b = c, d\n');
+		const right = (): any => root.statements()[0].statements().items()[0].content().value();
+		right().$update((draft: any) => void draft.elements.push(draft.elements[0]));
+		expect(String(root)).toBe('a, b = c, d, c\n');
+		expect(standsAsRead(root)).toBe(true);
+		expect(String(right())).toBe('c, d, c');
+	});
+
+	it.each([
+		['the first item removed', (items: any[]) => void items.shift(), 'f(bb, cc)'],
+		['the last item removed', (items: any[]) => void items.pop(), 'f(aa, bb)'],
+		['the first item replaced', (items: any[], nine: unknown) => void (items[0] = nine), 'f(9, bb, cc)'],
+		['the last item replaced', (items: any[], nine: unknown) => void (items[2] = nine), 'f(aa, bb, 9)'],
+		['an item put after the last', (items: any[], nine: unknown) => void items.push(nine), 'f(aa, bb, cc, 9)'],
+		['its items reversed', (items: any[]) => void items.reverse(), 'f(cc, bb, aa)']
+	])('spans a list no token closes, inside a changed statement, with %s', async (_how, edit, expected) => {
+		using engine = await opened('python');
+		const root = engine.parse('x = 1\nd = aa, bb, cc # end\ny = 2\n');
+		const list = (): any => root.statements()[1].statements().items()[0].content().value();
+		const text = expected.slice(2, -1);
+		list().$update((draft: any) => edit(draft.elements, engine.build.integer('9')));
+		expect(String(root)).toBe(`x = 1\nd = ${text} # end\ny = 2\n`);
+		expect(standsAsRead(root)).toBe(true);
+		expect(standsAsRead(list())).toBe(true);
+		expect(String(list())).toBe(text);
+		list().$update((draft: any) => void draft.elements.push(engine.build.identifier('zz')));
+		expect(String(root)).toBe(`x = 1\nd = ${text}, zz # end\ny = 2\n`);
+	});
+
+	it('spans each of two lists an item went from the one to the other of', async () => {
+		using engine = await opened('python');
+		const root = engine.parse('d = aa, bb, cc\ne = dd, ee\n');
+		const list = (at: number): any => root.statements()[at].statements().items()[0].content().value();
+		const moved = list(0).elements()[2];
+		root.$update((draft: any) => {
+			const [from, to] = [0, 1].map((at) => draft.statements[at].statements.items[0].content.value);
+			from.elements.pop();
+			to.elements.push(moved);
+		});
+		expect(String(root)).toBe('d = aa, bb\ne = dd, ee, cc\n');
+		expect([0, 1].map((at) => String(list(at)))).toEqual(['aa, bb', 'dd, ee, cc']);
+	});
+
+	it('takes an edit of a template string beside a blank of its text', async () => {
+		using engine = await opened('typescript');
+		const { build } = engine;
+		const root = engine.parse('const s = `Hello ${name} !`;\n');
+		const string = (): any => root.statements()[0].declarators()[0].value();
+		const put = (name: string): void => string().$update((draft: any) => void (draft.elements[1] = build.templateSubstitution(build.identifier(name))));
+		put('other');
+		expect(String(root)).toBe('const s = `Hello ${other} !`;\n');
+		expect(standsAsRead(root)).toBe(true);
+		put('last');
+		expect(String(root)).toBe('const s = `Hello ${last} !`;\n');
+	});
+
+	it('keeps the blanks at the ends of a piece of a string it moved', async () => {
+		using engine = await opened('java');
+		const root = engine.parse('x = "\\n one two \\t";\n');
+		const string = (): any => root.statements()[0].expression().right();
+		string().$update((draft: any) => void draft.elements.reverse());
+		expect(String(root)).toBe('x = "\\t one two \\n";\n');
+		expect(standsAsRead(root)).toBe(true);
+		expect([...string().elements()].map(String)).toEqual(['\\t', ' one two ', '\\n']);
+	});
+
+	it('whose print spells the text it was read from takes an edit of what changed places', async () => {
+		using engine = await opened('rust');
+		const root = engine.parse('fn f(a: A, a: A) {}\n');
+		const fn = (): any => root.statements()[0];
+		fn().$update((draft: any) => void draft.parameters.reverse());
+		expect(String(root)).toBe('fn f(a: A, a: A) {}\n');
+		expect(standsAsRead(root)).toBe(true);
+		fn().$update((draft: any) => void draft.parameters.shift());
+		expect(String(root)).toBe('fn f(a: A) {}\n');
+	});
+});

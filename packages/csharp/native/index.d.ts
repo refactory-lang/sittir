@@ -190,12 +190,10 @@ export declare function arenaMemory(engine: object, builders: Float64Array): { c
  * r" that print wrote anew a `TextRef` of its bytes there:
  * r" `written` holds three words for each, the address of the
  * r" cell that names it and where its bytes start and end. All or
- * r" none (`ArenaChunks::move_to_output`); then lets go of what
- * r" that print copied. Answers, when they moved, where the own
- * r" bytes of each changed record of `joined` start and end in the
- * r" output, two words for each in turn; else nothing.
+ * r" none, which it answers (`ArenaChunks::move_to_output`); then
+ * r" lets go of what that print copied.
  */
-export declare function arenaMoveToOutput(engine: object, to: number, records: number[], leaves: number[], written: number[], joined: number[]): number[] | null
+export declare function arenaMoveToOutput(engine: object, to: number, records: number[], leaves: number[], written: number[]): boolean
 
 /**
  * r" `planHolds` for nodes a read left records of in the built

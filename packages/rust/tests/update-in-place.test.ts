@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { cellFormatOf, wordOf } from '@sittir/common/engine';
 import { Delimiter } from '@sittir/common/utils';
-import { Arena } from '../../common/src/built-arena.ts';
+import { Arena, publication } from '../../common/src/built-arena.ts';
 import { arenaRefOf } from '../../common/src/built-ref.ts';
 import { decodeSideRows } from '../../common/src/record-cell.ts';
 import { snapshotOf } from '../../common/src/snapshot.ts';
@@ -172,7 +172,10 @@ describe.each(['built', 'parsed'] as const)('an $update of a list in arena stora
 		expect(released(rs, root)).toEqual(EMPTY);
 	});
 
-	it('leaves the census of the same tree made afresh after every step of a random walk of edits', async () => {
+	it('leaves the census of the same tree made afresh after every step of a random walk of edits', async ({ onTestFinished }) => {
+		const published = publication.on;
+		onTestFinished(() => void (publication.on = published));
+		publication.on = false;
 		using rs = await opened();
 		using fresh = await opened();
 		const random = numbers(origin === 'built' ? 11 : 12);

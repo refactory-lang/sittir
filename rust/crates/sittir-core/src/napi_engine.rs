@@ -1022,16 +1022,14 @@ macro_rules! napi_engine {
             /// that print wrote anew a `TextRef` of its bytes there:
             /// `written` holds three words for each, the address of the
             /// cell that names it and where its bytes start and end. All or
-            /// none (`ArenaChunks::move_to_output`); then lets go of what
-            /// that print copied. Answers, when they moved, where the own
-            /// bytes of each changed record of `joined` start and end in the
-            /// output, two words for each in turn; else nothing.
+            /// none, which it answers (`ArenaChunks::move_to_output`); then
+            /// lets go of what that print copied.
             #[cfg(feature = "arena")]
-            #[::napi_derive::napi(ts_args_type = "engine: object, to: number, records: number[], leaves: number[], written: number[], joined: number[]", ts_return_type = "number[] | null")]
-            pub fn arena_move_to_output(engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env, to: f64, records: Vec<u32>, leaves: Vec<u32>, written: Vec<u32>, joined: Vec<u32>) -> ::napi::Result<Option<Vec<u32>>> {
+            #[::napi_derive::napi(ts_args_type = "engine: object, to: number, records: number[], leaves: number[], written: number[]")]
+            pub fn arena_move_to_output(engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env, to: f64, records: Vec<u32>, leaves: Vec<u32>, written: Vec<u32>) -> ::napi::Result<bool> {
                 let mut engine = engine.enter("arenaMoveToOutput")?;
                 let to = $crate::arena::Address($crate::napi_engine::checked_whole(to, "to")?);
-                $crate::napi_engine::move_to_output(&env, engine.arena_mut(), to, &records, &leaves, &written, &joined)
+                $crate::napi_engine::move_to_output(&env, engine.arena_mut(), to, &records, &leaves, &written)
             }
 
             /// Runs `f` on the node the key `node` names (`NodeId::key`) in
@@ -2553,13 +2551,13 @@ pub fn keep_published<G: crate::arena::RecordGrammar>(env: &napi::Env, engine: &
 ///
 /// What `ArenaChunks::move_to_output` refuses, and what `settle` does.
 #[cfg(feature = "arena")]
-pub fn move_to_output(env: &napi::Env, arena: &mut crate::engine::BuiltArena, to: crate::arena::Address, records: &[u32], leaves: &[u32], written: &[u32], joined: &[u32]) -> napi::Result<Option<Vec<u32>>> {
+pub fn move_to_output(env: &napi::Env, arena: &mut crate::engine::BuiltArena, to: crate::arena::Address, records: &[u32], leaves: &[u32], written: &[u32]) -> napi::Result<bool> {
     let addresses = |words: &[u32]| words.iter().map(|&word| crate::arena::Address(word)).collect::<Vec<_>>();
-    let moved = arena.chunks.move_to_output(to, &addresses(records), &addresses(leaves), written.as_chunks().0, &addresses(joined));
+    let moved = arena.chunks.move_to_output(to, &addresses(records), &addresses(leaves), written.as_chunks().0);
     arena.chunks.forget_output();
     let moved = moved.map_err(|e| napi::Error::from_reason(e.to_string()))?;
     settle(env, arena)?;
-    Ok(moved.map(|ends| ends.into_iter().flatten().collect()))
+    Ok(moved)
 }
 
 /// The changed records the last batch of copies copied, each one's address

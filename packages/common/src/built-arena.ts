@@ -105,7 +105,7 @@ export interface ArenaRecords extends Required<Pick<TreeHandle, 'snapshotLayouts
 	copy(batch: WritableWords): number;
 	copiedChanged(): readonly number[];
 	readonly publish?: ((at: number, leading: boolean, trailing: boolean) => [text: string, words: number[], slots: string[]]) | undefined;
-	readonly moveToOutput?: ((to: number, records: number[], leaves: number[], written: number[], joined: number[]) => number[] | null) | undefined;
+	readonly moveToOutput?: ((to: number, records: number[], leaves: number[], written: number[]) => boolean) | undefined;
 	standing(at: number, values: boolean): readonly number[];
 	release(at: number, held: number): void;
 	reserve(releases: number): void;
@@ -122,11 +122,10 @@ export interface ArenaRecords extends Required<Pick<TreeHandle, 'snapshotLayouts
 export const publication = { on: false };
 
 interface Publication {
-	readonly sides: [at: number, span: ByteSpan | undefined, kept: boolean][];
+	readonly sides: [at: number, span: ByteSpan, kept: boolean][];
 	readonly records: number[];
 	readonly leaves: number[];
 	readonly written: number[];
-	readonly joined: number[];
 }
 
 interface CountAt {
@@ -643,6 +642,8 @@ export class Arena {
 	readonly #claims: Claim[] = [];
 	readonly #survivors: Claim[] = [];
 	readonly #pairs: BuiltDraft[] = [];
+	/** The pairs, by index, whose record keeps a text beside its cells. */
+	readonly #keepers: number[] = [];
 	readonly #pairSites: number[] = [];
 	readonly #pairOf = new Map<number, number>();
 	readonly #left: number[] = [];
@@ -1762,7 +1763,9 @@ export class Arena {
 		const record = this.#copyOf(at, kind, cacheOf(node), over);
 		const under = over === undefined ? 0 : this.#sideUnder(at);
 		const base = this.#baseFor(record, at);
-		const renewed = over === undefined || this.standsAsRead(at) || (changed && this.#spanIn(under)?.kept === true);
+		const keeps = over !== undefined && this.#spanIn(under)?.kept === true;
+		if (keeps) this.#keepers.push(this.#pairOf.get(record.at)!);
+		const renewed = over === undefined || this.standsAsRead(at) || (changed && keeps);
 		record.data[record.base + 1] = renewed ? this.#sideOf({ ...this.#builtSideOf(at), base, ...(changed ? undefined : this.#keptText(at)) }) : under;
 		const moves = rewrites && !survives && this.#movable(node) !== undefined;
 		if (moves || (rewrites && !survives && this.#placedHere(node))) record.claim = this.#claim(node, this.#startIn(record));
@@ -2688,11 +2691,8 @@ export class Arena {
 		if (words.length === 0) return text;
 		const entry = words[0]!;
 		const plan = this.#publicationOf(at, words, slots);
-		const ends = moveToOutput(entry, plan?.records ?? [], plan?.leaves ?? [], plan?.written ?? [], plan?.joined ?? []);
-		if (plan !== undefined && ends !== null) {
-			const joined = new Map(plan.joined.map((record, n) => [record, { start: ends[2 * n]!, end: ends[2 * n + 1]! }]));
-			for (const [record, placed, kept] of plan.sides) {
-				const span = placed ?? joined.get(record)!;
+		if (moveToOutput(entry, plan?.records ?? [], plan?.leaves ?? [], plan?.written ?? []) && plan !== undefined) {
+			for (const [record, span, kept] of plan.sides.reverse()) {
 				const side = this.#builtSideOf(record);
 				if (kept) this.holdText(entry);
 				this.#setUnder(record, kept ? { ...side, text: { entry, span } } : { ...side, base: undefined, at: { entry, span } });
@@ -2706,20 +2706,19 @@ export class Arena {
 		const values = 3 + 3 * words[1]!;
 		const frames = new Map<number, ByteSpan | undefined>();
 		for (let n = 3; n < values; n += 3) frames.set(words[n]!, frames.has(words[n]!) ? undefined : { start: words[n + 1]!, end: words[n + 2]! });
-		frames.set(root, { start: 0, end: words[2]! });
+		if (this.engine().rootKinds.includes(this.kindAt(root))) frames.set(root, { start: 0, end: words[2]! });
 		const written = new Map<string, ByteSpan>();
 		for (let n = values; n < words.length; n += 5) {
 			const holder = words[n]!;
 			const place = this.writtenPlaces(this.kindAt(holder))?.find((row) => isCellPlace(row) && row[2] === slots[words[n + 1]!]);
 			if (place !== undefined) written.set(`${holder}:${place[0]}:${words[n + 2]!}`, { start: words[n + 3]!, end: words[n + 4]! });
 		}
-		const plan: Publication = { sides: [], records: [], leaves: [], written: [], joined: [] };
+		const plan: Publication = { sides: [], records: [], leaves: [], written: [] };
 		const changed = [root];
 		for (let at = changed.pop(); at !== undefined; at = changed.pop()) {
 			const [span, base, kind] = [frames.get(at), this.#baseIn(at), this.kindAt(at)];
 			const places = this.writtenPlaces(kind);
-			if (base === undefined || places === undefined || (span === undefined && frames.has(at))) return undefined;
-			if (span === undefined) plan.joined.push(at);
+			if (base === undefined || places === undefined || span === undefined) return undefined;
 			plan.sides.push([at, span, false]);
 			for (const cell of this.#sideEntries(at)) {
 				const held = decodeCell(this.#reader, cell);
@@ -2821,6 +2820,7 @@ export class Arena {
 	#noteCells({ data, base: start, patched }: BuiltDraft, from: number, kind: number, base: BaseSlice, rows: BaseRows, noted: NotedRange | undefined): boolean {
 		const words = this.#reader.words(from, this.#widthOf(kind));
 		const old = wordOf(from, this.format);
+		if (this.#keepers.length > 0 && !this.#noteKeepers(from, kind, base, rows, noted)) return false;
 		for (const place of this.placesOf(kind)) {
 			const [word] = place;
 			if (word === 'side') continue;
@@ -2844,6 +2844,20 @@ export class Arena {
 				}
 			}
 			if (!rows.noteItems(word, before.length, after.length, runs, (item) => this.#formerCell(from, word, item, decodeCell(this.#reader, before[item]!), base, rows), noted)) return false;
+		}
+		return true;
+	}
+
+	/** Notes in `rows` each value of the record at `from` that the edit writes over where it stands and that keeps a text of its own: its cell stays, though its bytes or its sides may not. */
+	#noteKeepers(from: number, kind: number, base: BaseSlice, rows: BaseRows, noted: NotedRange | undefined): boolean {
+		for (const pair of this.#keepers) {
+			const [holder, word, item] = this.#pairSites.slice(pair * 3, pair * 3 + 3) as [number, number, number];
+			if (holder !== from || word < 0) continue;
+			const list = this.#cellPlace(kind, word)[1];
+			const old = this.#cellAt(from, this.#cellPlace(kind, word), item);
+			if (old?.form !== 'child') return false;
+			const former = this.#formerCell(from, word, Math.max(item, 0), old, base, rows);
+			if (former === undefined || !rows.noteValue(word, Math.max(item, 0), former, { leaf: false, kind: old.kind, over: undefined }, base.span, noted, list)) return false;
 		}
 		return true;
 	}
@@ -2887,7 +2901,14 @@ export class Arena {
 		if (old.form !== 'child' && old.form !== 'leaf') return undefined;
 		const over = this.#sliceAt(old, base);
 		if (over === undefined && this.standsAsRead(from) && rows.standingNode(word, item) === undefined) rows.takeStanding(word, item, this.#standing(from, true).rows);
-		return { leaf: old.form === 'leaf', kind: old.kind, over, own: () => (over !== undefined && old.form === 'child' && this.standsAsRead(old.at) ? this.#spanIn(this.#sideUnder(old.at))!.span : undefined), stood: () => rows.standingNode(word, item), sides: () => (over === undefined ? rows : old.form === 'child' ? this.#sidesOf(old.at) : undefined) };
+		return { leaf: old.form === 'leaf', kind: old.kind, over, own: () => (over !== undefined && old.form === 'child' && this.standsAsRead(old.at) ? this.#spanIn(this.#sideUnder(old.at))!.span : undefined), stood: () => rows.standingNode(word, item) ?? this.#keptIn(old, base), sides: () => (over === undefined ? rows : old.form === 'child' ? this.#sidesOf(old.at) : undefined) };
+	}
+
+	/** The bytes of `base` that are the text the value `cell` holds keeps, for one no edit put another in place of since `base` was printed; `undefined` for a value with a text elsewhere, or with sides, whose bytes it doesn't tell. */
+	#keptIn(cell: RecordCell, { entry }: BaseSlice): ByteSpan | undefined {
+		if (cell.form !== 'child') return undefined;
+		const held = this.#spanIn(this.#sideUnder(cell.at));
+		return held?.kept === true && held.entry === entry && this.#sideEntries(cell.at).length === 0 ? held.span : undefined;
 	}
 
 	/** Where the sides of the record at `at` stand, or the ranges that replaced them; `undefined` for a changed record that keeps no base slice. */
@@ -2912,10 +2933,19 @@ export class Arena {
 	/** Notes that `slot`, a side of the changed record at `holder` or of one of its sites, was written: the range the side stood over in the record it was copied from is replaced. A side whose range can't be told has the holder laid out anew. */
 	#noteSide(holder: number, slot: TriviaSideName | number, cleared: boolean): void {
 		const base = this.#baseIn(holder);
-		if (base === undefined) return;
+		if (base === undefined) {
+			if (slot !== 'leading' && slot !== 'trailing') this.#dropKept(holder);
+			return;
+		}
 		const rows = this.#changing(base.table).rowsOf(holder);
 		if (slot === 'leading' || slot === 'trailing') rows.replaceOwnSide(slot, base.span);
 		else if (slot === 'inner' || !this.#noteSite(holder, slot, cleared, base, rows)) rows.layAnew(base.span);
+	}
+
+	/** Lets go of the text the built record at `at` keeps, when it keeps one: something inside it is written. */
+	#dropKept(at: number): void {
+		const side = this.#builtSideOf(at);
+		if (side.text !== undefined && !this.standsAsRead(at) && side.opaqueToken !== true) this.#setUnder(at, { ...side, text: undefined });
 	}
 
 	/** Notes that the record at `at`, when it is a changed one, is given the rows `written` in place of those `replaces` names, sides of its units, whose cells keep no range: with other entries than it has it is laid out anew. */
@@ -3508,6 +3538,7 @@ export class Arena {
 
 	#forgetPairs(pairs: number, left: number, survivors: number): void {
 		for (let n = pairs; n < this.#pairs.length; n++) this.#pairOf.delete(this.#pairs[n]!.at);
+		while (this.#keepers.length > 0 && this.#keepers.at(-1)! >= pairs) this.#keepers.pop();
 		this.#pairs.length = pairs;
 		this.#pairSites.length = pairs * 3;
 		this.#pairLinks.length = pairs;

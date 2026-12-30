@@ -7,7 +7,7 @@
 
 use super::cell::ListCell;
 use super::run_nodes::{from_edge, next_from};
-use super::side::{leaf_bytes, record_bytes, Bytes, RowFields, SideFacts};
+use super::side::{kept_text, leaf_bytes, record_bytes, Bytes, RowFields, SideFacts};
 use super::site::CellSite;
 use super::{Address, ArenaError, ArenaRead, Cell, CellWord, ReadShape};
 use crate::layout::stretches;
@@ -210,9 +210,14 @@ impl Text<'_> {
     }
 
     /// Where the bytes that the template of the record at `at`, over `span`,
-    /// writes end on `side`: past the entries the items at that edge hold.
+    /// writes end on `side`: past the entries the items at that edge hold. A
+    /// record that keeps a text is written as that text alone, which its
+    /// items need not lie in.
     fn edge(&self, at: Address, span: Span, side: Side) -> Result<u32, ArenaError> {
         let edge = edge_of(span, side);
+        if kept_text(self.arena, at)?.is_some() {
+            return Ok(edge);
+        }
         let found = self.values(at, side, |value| {
             Ok(match value.says {
                 Says::Of(of, _) if of.start == of.end => None,

@@ -253,7 +253,7 @@ export function setSlots(source: object, kind: number, changes: readonly SlotCha
 	if (isObjectNode(source)) return handle?.arena === undefined ? objectsOf(handle).setSlots(source, kind, changes, listOptions, shown?.value) : source;
 	const arena = handleArena(handle);
 	return arena.scope(() => {
-		const record = arena.copy(source, kind, false, changes.length > 0);
+		const record = arena.copy(source, kind, false, changes.length > 0 || listOptions !== undefined);
 		const flanks = changes.length === 0 ? undefined : arena.flanksAt(record.at);
 		const left = flanks === undefined ? undefined : flanksLeft(flanks, source, changes);
 		if (left !== flanks) arena.setFlanks(record.at, left);

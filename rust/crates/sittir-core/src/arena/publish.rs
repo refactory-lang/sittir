@@ -71,51 +71,39 @@ impl ArenaChunks {
     /// output. Each of `written` is a leaf the print wrote anew, by the
     /// address of the cell that names it and the bytes of the output that
     /// are its own: the cell gets a `TextRef` of those bytes in place of the
-    /// one it named. Each of `joined` is a changed record the print wrote
-    /// through its holder's slice: the answer holds, for each in turn,
-    /// where the first and the last byte of its base slice lie in the
-    /// output, which bound its own bytes there (`Placed::ends_moved`). None,
-    /// and nothing changed, when `to` is not that output, when the print
-    /// copied one of the first in more than one piece, in no piece or in
-    /// two places, for a cell that names no leaf or bytes past the output,
-    /// and for a joined record an end of which the print did not copy.
+    /// one it named. False, and nothing changed, when `to` is not that
+    /// output, when the print copied one of the first in more than one
+    /// piece, in no piece or in two places, and for a cell that names no
+    /// leaf or bytes past the output.
     ///
     /// # Errors
     ///
     /// What reading the records refuses, before anything changes, and what
     /// the arena refuses a new `TextRef`.
-    pub fn move_to_output(&mut self, to: Address, records: &[Address], leaves: &[Address], written: &[[u32; 3]], joined: &[Address]) -> Result<Option<Vec<[u32; 2]>>, ArenaError> {
-        let Some((_, placed)) = self.placed.as_ref().filter(|(entry, _)| *entry == to) else { return Ok(None) };
+    pub fn move_to_output(&mut self, to: Address, records: &[Address], leaves: &[Address], written: &[[u32; 3]]) -> Result<bool, ArenaError> {
+        let Some((_, placed)) = self.placed.as_ref().filter(|(entry, _)| *entry == to) else { return Ok(false) };
         let len = u32::try_from(self.entry_text(to)?.len()).map_err(|_| ArenaError::Full)?;
-        let mut ends = Vec::with_capacity(joined.len());
-        for &record in joined {
-            let Some((_, TextRef::Slice { entry, offset, len, .. }, _)) = span_place(self, super::side_of(self, record)?)? else { return Ok(None) };
-            let from = self.entry_text(entry)?.as_ptr() as usize + offset as usize;
-            let Some(out) = placed.ends_moved(from, len as usize) else { return Ok(None) };
-            let (Ok(start), Ok(end)) = (u32::try_from(out.start), u32::try_from(out.end)) else { return Ok(None) };
-            ends.push([start, end]);
-        }
         let mut named = Vec::with_capacity(written.len());
         for &[cell, start, end] in written {
             let (kind, text, changed) = match Cell::decode(super::CellWord(self.word(Address(cell))?), self)? {
                 Cell::Leaf { kind, text, changed } => (kind, text, changed),
                 Cell::Text { text } => (crate::types::KindId::BLANK, text, crate::slot::ChangedEdges::default()),
-                _ => return Ok(None),
+                _ => return Ok(false),
             };
             if start > end || end > len {
-                return Ok(None);
+                return Ok(false);
             }
             named.push((Address(cell), text, changed, TextRef::Slice { kind, entry: to, offset: start, len: end - start }));
         }
         let mut moves = Vec::new();
         for &root in records {
             if !self.subtree_moves(root, to, placed, &mut moves)? {
-                return Ok(None);
+                return Ok(false);
             }
         }
         for &leaf in leaves {
             if !self.leaf_moves(leaf, to, placed, &mut moves)? {
-                return Ok(None);
+                return Ok(false);
             }
         }
         self.hold_text_more(to, u32::try_from(moves.len()).map_err(|_| ArenaError::Full)?)?;
@@ -129,7 +117,7 @@ impl ArenaChunks {
             self.words_mut(cell, 1)?[0] = word.0;
             self.release(Held::Text(old), false)?;
         }
-        Ok(Some(ends))
+        Ok(true)
     }
 
     /// Where the `len` bytes at `offset` of the text at `entry` lie in the
@@ -144,15 +132,14 @@ impl ArenaChunks {
         Ok(out.and_then(|out| u32::try_from(out).ok()))
     }
 
-    /// Adds to `moves` the leaf whose `TextRef` is at `leaf`, a slice of
-    /// another text than the output at `to`, moved as its own bytes are;
-    /// false when `placed` holds those bytes in no one copy. Any other leaf
-    /// moves nothing.
+    /// Adds to `moves` the leaf whose `TextRef` is at `leaf`, a slice of a
+    /// text, moved to the output at `to` as its own bytes are; false when
+    /// `placed` holds those bytes in no one copy. Any other leaf moves
+    /// nothing. The text can be `to` itself, since a print that spells the
+    /// text it was copied from shares its pool entry: what it swapped still
+    /// moved.
     fn leaf_moves(&self, leaf: Address, to: Address, placed: &Placed, moves: &mut Vec<Move>) -> Result<bool, ArenaError> {
         let TextRef::Slice { kind, entry, offset, len } = self.text_ref_at(leaf)? else { return Ok(true) };
-        if entry == to {
-            return Ok(true);
-        }
         let Some(out) = self.displaced(placed, entry, offset, len)? else { return Ok(false) };
         moves.push((leaf, TextRef::Slice { kind, entry: to, offset: out, len }));
         Ok(true)
@@ -160,17 +147,15 @@ impl ArenaChunks {
 
     /// Adds to `moves` each span and leaf slice of the subtree at `root`
     /// that lies in the bytes `root` names, moved as those are; false when
-    /// `placed` holds those bytes in no one copy. A root that names bytes
-    /// of the output at `to` already, or none, moves nothing. An entry a
+    /// `placed` holds those bytes in no one copy. A root that names no
+    /// bytes moves nothing; one that names bytes of `to` moves as any other
+    /// (`leaf_moves`). An entry a
     /// record's side holds of the same text outside those bytes, an `ERROR`
     /// before or after the root, moves as its own bytes are, and makes the
     /// answer false when no one copy holds them: it is written only beside
     /// a holder that names the text it is of.
     fn subtree_moves(&self, root: Address, to: Address, placed: &Placed, moves: &mut Vec<Move>) -> Result<bool, ArenaError> {
         let Some((_, TextRef::Slice { entry, offset, len, .. }, _)) = span_place(self, super::side_of(self, root)?)? else { return Ok(true) };
-        if entry == to {
-            return Ok(true);
-        }
         let Some(out) = self.displaced(placed, entry, offset, len)? else { return Ok(false) };
         let within = |text: TextRef| match text {
             TextRef::Slice { kind, entry: of, offset: at, len: many } if of == entry && at >= offset && at + many <= offset + len => Some(TextRef::Slice { kind, entry: to, offset: at - offset + out, len: many }),

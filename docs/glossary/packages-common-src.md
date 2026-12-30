@@ -4594,7 +4594,7 @@ Bound to `NativeEngineLike.arenaMoveToOutput`.
 
 ### `packages/common/src/engine.ts::NativeEngineLike::arenaMoveToOutput`
 
-Moves onto the output `to`, the one the last `arenaPublish` kept: the subtrees that `records` root and the leaves of the TextRefs of `leaves`, each by the displacement of the copy that holds its bytes; and gives each leaf of `written`, three words for the address of the cell that names it and where its bytes start and end, a TextRef of those bytes. `joined` names changed records written through their holder's slice. The answer holds for each of them where its own bytes start and end, and is `null` when one of all these has no certain place: then nothing changed. Either way native code lets go of what the print copied.
+Moves onto the output `to`, the one the last `arenaPublish` kept: the subtrees that `records` root and the leaves of the TextRefs of `leaves`, each by the displacement of the copy that holds its bytes; and gives each leaf of `written`, three words for the address of the cell that names it and where its bytes start and end, a TextRef of those bytes. False when one of these has no certain place: then nothing changed. Either way native code lets go of what the print copied.
 
 ### `packages/common/src/record-cell.ts::BuiltSide::at`
 
@@ -4602,4 +4602,4 @@ The bytes of a record that stands as a read left it: a span with neither a table
 
 ### `packages/common/src/built-arena.ts::Publication`
 
-What a publication changes, found before any word is written (`Arena.publish`): `sides`, each changed record with its bytes in the output, `undefined` for one written through its holder's slice, whose bytes native code answers, and each built record one of them holds (`kept`); `records`, the roots of the subtrees no edit touched; `leaves`, the TextRefs of unchanged leaves of changed records; `written`, three words for each leaf written anew; `joined`, the changed records of `sides` without bytes yet, in the order native code answers them.
+What a publication changes, found before any word is written (`Arena.publish`): `sides`, each changed record with its bytes in the output, and each built record one of them holds (`kept`); `records`, the roots of the subtrees no edit touched; `leaves`, the TextRefs of unchanged leaves of changed records; `written`, three words for each leaf written anew.

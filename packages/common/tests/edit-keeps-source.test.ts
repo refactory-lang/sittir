@@ -7,7 +7,7 @@ import { dataOf, isObjectNode } from '../src/handle.ts';
 import { rowsOf, type NodeBase } from '../src/node-base.ts';
 import { arenaOf } from '../src/node-data.ts';
 import { decodeBuiltSide, sideUnderRows, wordOf } from '../src/record-cell.ts';
-import { recordWordsOf } from '../src/built-arena.ts';
+import { recordWordsOf, publication } from '../src/built-arena.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Edit = (at: (kind: string, index?: number) => any, engine: any) => unknown;
@@ -194,8 +194,15 @@ const rowsHeld = (root: any): number => {
 
 describe.each(['object', 'arena'] as const)('a table has one row for one edit, in %s storage', (nodeStorage) => {
 	let engine: any;
-	beforeAll(async () => void (engine = await rust.createEngine({ nodeStorage } as never)));
-	afterAll(() => engine.dispose());
+	const published = publication.on;
+	beforeAll(async () => {
+		publication.on = false;
+		engine = await rust.createEngine({ nodeStorage } as never);
+	});
+	afterAll(() => {
+		publication.on = published;
+		engine.dispose();
+	});
 
 	it('whatever its depth', () => {
 		const depth = 20;

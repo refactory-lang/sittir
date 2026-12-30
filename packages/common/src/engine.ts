@@ -246,7 +246,7 @@ export interface NativeEngineLike<TNode = unknown> {
 	/** Refuses, by name, a runtime that does not allow external array buffers. Present when the addon carries the record codec. */
 	externalBuffers?(): void;
 	arenaPublish?(address: number, leading: boolean, trailing: boolean): [text: string, words: number[], slots: string[]];
-	arenaMoveToOutput?(to: number, records: number[], leaves: number[], written: number[], joined: number[]): number[] | null;
+	arenaMoveToOutput?(to: number, records: number[], leaves: number[], written: number[]): boolean;
 	/** Renders the record at `address` of the arena `owner` holds, a built one or, with `read`, the read its route starts at, one that read left. Present when the addon carries the record codec. */
 	arenaRender?(owner: object, address: number, leading: boolean, trailing: boolean, options: object | undefined, read: ReadIdentity | undefined): string;
 	renderBuiltLeaf?(
@@ -1014,7 +1014,7 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 			copy: (batch) => arenaCopy.call(engine, batch),
 			copiedChanged: () => arenaCopiedChanged.call(engine),
 			publish: arenaPublish && ((at, leading, trailing) => arenaPublish.call(engine, at, leading, trailing)),
-			moveToOutput: arenaMoveToOutput && ((to, records, leaves, written, joined) => arenaMoveToOutput.call(engine, to, records, leaves, written, joined)),
+			moveToOutput: arenaMoveToOutput && ((to, records, leaves, written) => arenaMoveToOutput.call(engine, to, records, leaves, written)),
 			standing: (at, values) => arenaStanding.call(engine, at, values),
 			bump: (at) => holdSaturated.call(engine, at),
 			release: (at, held) => arenaRelease.call(engine, at, held),

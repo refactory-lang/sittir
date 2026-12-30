@@ -3,7 +3,7 @@
 //! ranges its edits replaced.
 
 use super::depth::Levels;
-use super::{is_blank, Run, SpacingWriter};
+use super::{is_blank, Copied, Fills, Run, SpacingWriter, WrittenNode};
 use crate::layout::{BaseSlice, ReplacedPart, ReplacedRows};
 use crate::layout_kinds::LayoutKinds;
 use crate::options::{EdgeArm, KindFlags, Side};
@@ -11,7 +11,7 @@ use crate::output::{ListPlace, Output};
 use crate::render::{HeldSeam, JoinArm, LineHold, RenderError, RenderResult, RenderSink, SourceTable, TokenEnds};
 use crate::slot::{NodeIdOrCoordinate, NodeIdOrOwnedCoordinate, SeamArm};
 use crate::spacing::SeamStrength;
-use crate::types::{ItemIndex, KindId, SiteId, Span};
+use crate::types::{ItemIndex, KindId, NodeId, SiteId, Span};
 
 /// What becomes of what the node's template writes.
 enum Phase {
@@ -260,6 +260,42 @@ pub(super) struct Splice<'s, 'a, O: Output + ?Sized> {
     /// While the template is only asked about its lists (`indents_added`):
     /// whether a level is open in the node at one that items are added to.
     asked: Option<bool>,
+    /// Which of the writer's copies (`Placed::copies`) hold the bytes of the
+    /// slice copied so far, in their order, while a render asks for where
+    /// nodes land; none once some were written otherwise than they stand in
+    /// the source.
+    copied: Option<Vec<usize>>,
+    /// The changed nodes the slice went on through, each with its bytes in
+    /// the source and where what its template wrote itself lies.
+    joined: Vec<(NodeId, Span, Fills)>,
+}
+
+/// Where a changed node over `span` of `source` lies in the output, `copied`
+/// the copies of the source's bytes around what was filled, in their order,
+/// and `fills` what its template wrote itself: from the first of both to the
+/// end of the last. None where that tells no place: with nothing written,
+/// and where it would start or end in a blank that can be the node's own or
+/// lie between two values, or started or ended in one that is gone.
+fn place_of(copied: &[Copied], source: &[u8], span: Span, fills: Fills) -> Option<std::ops::Range<usize>> {
+    let filled = match fills {
+        Fills::Unknown => return None,
+        Fills::None => None,
+        Fills::Within(filled) => Some(filled),
+    };
+    let from = source.as_ptr() as usize;
+    let std::ops::Range { start, end } = span.range();
+    let blank = |at: usize| source.get(at).is_some_and(|&byte| is_blank(byte));
+    let held = &copied[copied.partition_point(|copy| copy.from + copy.len <= from + start)..copied.partition_point(|copy| copy.from < from + end)];
+    let (Some(first), Some(last)) = (held.first(), held.last()) else {
+        return filled.filter(|_| start < end && !blank(start) && !blank(end - 1));
+    };
+    let (at, to) = (start.max(first.from - from), end.min(last.from + last.len - from));
+    let own = first.out + from + at - first.from..last.out + from + to - last.from;
+    let (before, after) = (filled.as_ref().is_some_and(|filled| filled.start < own.start), filled.as_ref().is_some_and(|filled| filled.end > own.end));
+    let starts = at == start || !blank(start) && (before || !blank(at));
+    let ends = to == end || !blank(end - 1) && (after || !blank(to - 1));
+    let (one, other) = filled.map_or((own.start, own.end), |filled| (own.start.min(filled.start), own.end.max(filled.end)));
+    (starts && ends && one < other).then_some(one..other)
 }
 
 /// Where the blank line after an item goes.
@@ -290,7 +326,36 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
     pub(super) fn write(w: &'s mut SpacingWriter<'a, O>, sources: &'a dyn SourceTable, (at, source, span): (NodeIdOrOwnedCoordinate, &'a [u8], Span), rows: &ReplacedRows, body: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
         let mut splice = Splice::over(w, sources, (at, source, span), starts_replaced(rows, span));
         body(&mut splice)?;
-        splice.leave(rows)
+        splice.leave(rows)?;
+        splice.place_joined();
+        Ok(())
+    }
+
+    /// Records where each changed node the slice went on through lies
+    /// (`place_of`).
+    fn place_joined(&mut self) {
+        let (Some(copied), Some(placed)) = (&self.copied, self.w.copies.as_mut()) else { return };
+        if self.joined.is_empty() {
+            return;
+        }
+        let copied: Vec<_> = copied.iter().map(|&copy| placed.copies[copy]).collect();
+        placed.frames.extend(self.joined.drain(..).filter_map(|(node, span, fills)| Some(WrittenNode { node, out: place_of(&copied, self.source, span, fills)? })));
+    }
+
+    /// Has the writer write bytes of the slice, as `write` does, and notes
+    /// which copy holds them (`copied`).
+    fn copy(&mut self, write: impl FnOnce(&mut SpacingWriter<'a, O>)) {
+        let held = self.w.copies.as_ref().and_then(|placed| Some((placed.copies.len(), placed.copies.last()?.len)));
+        let before = self.w.last_own;
+        write(self.w);
+        let Some(placed) = &self.w.copies else { return };
+        let first = held.map_or(0, |(copies, last)| copies - usize::from(placed.copies[copies - 1].len > last));
+        if first == placed.copies.len() {
+            self.copied.take_if(|_| self.w.last_own != before);
+        } else if let Some(copied) = &mut self.copied {
+            copied.pop_if(|copy| *copy == first);
+            copied.extend(first..placed.copies.len());
+        }
     }
 
     /// The sink for the template of the node `at` names, over the bytes
@@ -327,6 +392,8 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
             parted: None,
             blank: None,
             asked: None,
+            copied: Some(Vec::new()),
+            joined: Vec::new(),
         }
     }
 
@@ -561,7 +628,7 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
         if copies {
             let follows = matches!(part, ReplacedPart::Trailing | ReplacedPart::Added) && self.added != Some(Added::First);
             self.enter_copy();
-            self.w.copy_run(&mut run, span.start, !follows);
+            self.copy(|w| w.copy_run(&mut run, span.start, !follows));
             self.w.join_pending = JoinArm::NONE;
             self.w.leaf_leading = None;
             if run.gap.as_ref().is_none_or(|&(_, alone)| !alone) {
@@ -570,7 +637,9 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
         }
         if matches!(self.added, Some(Added::After | Added::With)) {
             if let Some((gap, _)) = run.gap.take() {
+                self.w.copying = self.w.gap_copy(&gap);
                 self.w.write_chunk(&gap, super::Write::Exact);
+                self.w.copying = None;
             }
             self.place_gap();
         }
@@ -707,7 +776,7 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
         let (text, _) = run.text(run.edge(end));
         let gap = crate::line_endings::to_internal(&text[text.len() - text.iter().rev().take_while(|&&byte| is_blank(byte)).count()..]);
         if gap.contains(&b'\n') && !self.w.tail.as_ref().is_some_and(|tail| tail.contains(&b'\n')) {
-            self.w.tail = Some(gap.into_owned());
+            self.w.tail = Some(std::borrow::Cow::Owned(gap.into_owned()));
         }
     }
 
@@ -743,7 +812,7 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
         self.leave_start();
         let run = self.run();
         self.enter_copy();
-        self.w.close_run(run);
+        self.copy(|w| w.close_run(run));
         self.w.leaf_leading = None;
         self.end();
         self.w.boundary(self.node.at.at(), Side::After);
@@ -772,6 +841,7 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
     /// lies in it, `body` its template.
     fn join(&mut self, base: BaseSlice<'_>, body: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
         let BaseSlice { at, span, rows, .. } = base;
+        let joined = self.w.join_frame(at);
         let at = NodeIdOrOwnedCoordinate::from(at);
         if self.gap.as_ref().is_some_and(|&(side, _)| side == Side::Before) && !self.continues_at(span) {
             self.gap = None;
@@ -795,6 +865,10 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
         };
         body(self)?;
         self.leave(rows)?;
+        if let Some(joined) = joined {
+            let fills = self.w.leave_joined();
+            self.joined.push((joined, span, fills));
+        }
         self.leave_start();
         self.lines.pop();
         self.trailing -= trailing;
@@ -1594,5 +1668,61 @@ impl<O: Output + ?Sized> Splice<'_, '_, O> {
         };
         self.leave_item(base.rows, slot, next, came);
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod place_tests {
+    use super::{place_of, Fills};
+    use crate::spacing::Copied;
+    use crate::types::Span;
+
+    const LIST: &[u8] = b"f(aa, bb, cc) x";
+    const LINES: &[u8] = b"a:\n  b\n  c\nd";
+
+    /// Where the node over `start..end` of `source` lies, when the pieces
+    /// `from, out, len` of it were copied and its template wrote `filled`.
+    fn of(source: &[u8], pieces: &[(usize, usize, usize)], (start, end): (u32, u32), filled: Option<std::ops::Range<usize>>) -> Option<std::ops::Range<usize>> {
+        let at = source.as_ptr() as usize;
+        let copied: Vec<_> = pieces.iter().map(|&(from, out, len)| Copied { from: at + from, out, len }).collect();
+        place_of(&copied, source, Span { start, end }, filled.map_or(Fills::None, Fills::Within))
+    }
+
+    #[test]
+    fn a_node_lies_from_the_first_of_its_bytes_copied_to_the_end_of_the_last() {
+        assert_eq!(of(LIST, &[(0, 0, 15)], (2, 12), None), Some(2..12), "in one piece");
+        assert_eq!(of(LIST, &[(0, 0, 4), (8, 4, 7)], (2, 12), None), Some(2..8), "a value left out between");
+        assert_eq!(of(LIST, &[(0, 0, 2), (6, 2, 9)], (2, 12), None), Some(2..8), "its first value gone");
+        assert_eq!(of(LIST, &[(0, 0, 8), (12, 8, 3)], (2, 12), None), Some(2..8), "its last value gone");
+    }
+
+    #[test]
+    fn a_node_lies_around_what_was_filled_in_it() {
+        assert_eq!(of(LIST, &[(0, 0, 2), (4, 5, 11)], (2, 12), Some(2..5)), Some(2..13), "its first value replaced");
+        assert_eq!(of(LIST, &[(0, 0, 10), (12, 13, 3)], (2, 12), Some(10..13)), Some(2..13), "its last value replaced, after a blank");
+        assert_eq!(of(LIST, &[(0, 0, 12), (12, 16, 3)], (2, 12), Some(12..16)), Some(2..16), "one put after the last");
+        assert_eq!(of(LIST, &[(0, 0, 2), (12, 5, 3)], (2, 12), Some(2..5)), Some(2..5), "all of it replaced");
+    }
+
+    #[test]
+    fn a_node_that_would_start_or_end_in_a_blank_that_may_not_be_its_own_has_no_place() {
+        assert_eq!(of(LIST, &[(0, 0, 2), (5, 2, 10)], (2, 12), None), None);
+        assert_eq!(of(LIST, &[(0, 0, 10), (12, 10, 3)], (2, 12), None), None);
+        assert_eq!(of(LIST, &[(0, 0, 10), (12, 13, 3)], (2, 12), Some(4..6)), None, "what was filled lies before it");
+    }
+
+    #[test]
+    fn a_node_that_starts_or_ends_in_a_blank_keeps_it_or_has_no_place() {
+        assert_eq!(of(LINES, &[(0, 0, 5), (6, 7, 6)], (2, 10), Some(5..7)), Some(2..11), "its first item replaced");
+        assert_eq!(of(LINES, &[(0, 0, 9), (10, 12, 2)], (2, 11), Some(9..12)), Some(2..13), "its last item, before the line break that ends it");
+        assert_eq!(of(LINES, &[(0, 0, 2), (6, 7, 6)], (2, 10), Some(5..7)), None);
+        assert_eq!(of(LINES, &[(0, 0, 9), (11, 12, 1)], (2, 11), Some(9..12)), None);
+        assert_eq!(of(LINES, &[(0, 0, 2), (11, 6, 1)], (2, 11), Some(3..6)), None);
+    }
+
+    #[test]
+    fn a_node_nothing_was_written_of_has_no_place() {
+        assert_eq!(of(LIST, &[(0, 0, 2), (12, 2, 3)], (2, 12), None), None);
+        assert_eq!(of(LIST, &[], (2, 12), None), None);
     }
 }
