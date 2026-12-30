@@ -1062,7 +1062,7 @@ macro_rules! napi_engine {
                 let mut engine = engine.enter("arenaMoveToOutput")?;
                 let owner = $crate::arena::Address($crate::napi_engine::checked_whole(owner, "owner")?);
                 let to = $crate::arena::Address($crate::napi_engine::checked_whole(to, "to")?);
-                $crate::napi_engine::move_to_output(&env, engine.arena_mut(), owner, to, &holders, [&records, &leaves, &beside, &built_records, &built_leaves], &written)
+                $crate::napi_engine::move_to_output(&env, engine.arena_mut(), <$grammar as $crate::engine::EngineGrammar>::read_shape(), owner, to, [&holders, &records, &leaves, &beside, &built_records, &built_leaves], &written)
             }
 
             /// Finishes the moves the tree whose root is at `owner` waits
@@ -2625,9 +2625,9 @@ pub fn keep_published<G: crate::arena::RecordGrammar>(env: &napi::Env, engine: &
 ///
 /// What `ArenaChunks::move_to_output` refuses.
 #[cfg(feature = "arena")]
-pub fn move_to_output(env: &napi::Env, arena: &mut crate::engine::BuiltArena, owner: crate::arena::Address, to: crate::arena::Address, holders: &[u32], unchanged: [&[u32]; 5], written: &[u32]) -> napi::Result<Option<Vec<u32>>> {
+pub fn move_to_output(env: &napi::Env, arena: &mut crate::engine::BuiltArena, shape: crate::arena::ReadShape, owner: crate::arena::Address, to: crate::arena::Address, [holders, unchanged @ ..]: [&[u32]; 6], written: &[u32]) -> napi::Result<Option<Vec<u32>>> {
     let [records, leaves, beside, built_records, built_leaves] = &unchanged.map(|words| words.iter().map(|&word| crate::arena::Address(word)).collect::<Vec<_>>());
-    let moved = arena.chunks.move_to_output(owner, to, crate::arena::Unchanged { holders: holders.as_chunks().0, records, leaves, beside, built_records, built_leaves }, written.as_chunks().0);
+    let moved = arena.chunks.move_to_output(shape, owner, to, crate::arena::Unchanged { holders: holders.as_chunks().0, records, leaves, beside, built_records, built_leaves }, written.as_chunks().0);
     settle_done(*env, arena);
     moved.map_err(|e| napi::Error::from_reason(e.to_string()))
 }

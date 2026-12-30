@@ -12,7 +12,8 @@
 use super::cell::{record_cells, ListCell, Lists};
 use super::count::Held;
 use super::side::{span_place, RowFields};
-use super::{Address, ArenaChunks, ArenaError, ArenaRead, Cell, CellWord, TextRef};
+use super::standing::standing;
+use super::{Address, ArenaChunks, ArenaError, ArenaRead, Cell, CellWord, ReadShape, TextRef};
 use crate::byte_facts::ByteFacts;
 use crate::line_endings::BreakSpelling;
 use crate::spacing::{Copied, Pieces, Placed};
@@ -272,7 +273,8 @@ impl ArenaChunks {
     /// The subtrees move later (`move_on`, `finish_moves`), the leaves and
     /// what the sides of changed records hold now. What a built record holds
     /// that the print did not copy in one piece moves onto a text of its own
-    /// (`apart`), since no edit asks for its place in its holder's text. Each
+    /// (`set_apart`), since no edit asks for its place in its holder's text;
+    /// `shape` is the grammar's. Each
     /// of `written` is a leaf the print wrote anew, by the record or the run
     /// that holds the cell that names it, how many words past its first that
     /// cell is, which can be more than an address counts, and the bytes of
@@ -290,10 +292,10 @@ impl ArenaChunks {
     ///
     /// What reading the records refuses, and what the arena refuses a new
     /// `TextRef` or text, each before anything changes.
-    pub fn move_to_output(&mut self, owner: Address, to: Address, unchanged: Unchanged<'_>, written: &[[u32; 4]]) -> Result<Option<Vec<u32>>, ArenaError> {
+    pub fn move_to_output(&mut self, shape: ReadShape, owner: Address, to: Address, unchanged: Unchanged<'_>, written: &[[u32; 4]]) -> Result<Option<Vec<u32>>, ArenaError> {
         let Some(output) = self.output.take_if(|output| output.is_at(to)) else { return Ok(None) };
         let mut staged = Staged::default();
-        let cells = self.stage(&output, unchanged, written, &mut staged);
+        let cells = self.stage(shape, &output, unchanged, written, &mut staged);
         let Staged { now, slices, later, written, refused } = staged;
         let held = now.held.into_iter().chain(later.held);
         let Ok(Some(cells)) = cells else {
@@ -319,7 +321,7 @@ impl ArenaChunks {
     /// answers the cells of the leaves the print wrote anew; none when the
     /// tree can't stand in the output, with the changed records that can't in
     /// `Staged::refused`. What it made is in `staged` whatever it answers.
-    fn stage(&mut self, output: &Output, unchanged: Unchanged<'_>, written: &[[u32; 4]], staged: &mut Staged) -> Result<Option<Vec<WrittenCell>>, ArenaError> {
+    fn stage(&mut self, shape: ReadShape, output: &Output, unchanged: Unchanged<'_>, written: &[[u32; 4]], staged: &mut Staged) -> Result<Option<Vec<WrittenCell>>, ArenaError> {
         let to = output.entry;
         let Some(cells) = self.written_cells(to, written)? else { return Ok(None) };
         let mut stood = Vec::new();
@@ -344,7 +346,7 @@ impl ArenaChunks {
             stood.clear();
             let part = if part { &mut staged.later } else { &mut staged.now };
             if self.stood(kept, &mut stood)? && !self.displace(&stood, &mut places, &mut part.roots)? {
-                self.set_apart(&stood, part)?;
+                self.set_apart(shape, &stood, part)?;
             }
         }
         for part in [&mut staged.now, &mut staged.later] {
@@ -451,12 +453,16 @@ impl ArenaChunks {
     }
 
     /// Adds to `part` each of `stood`, bytes of one text, to move onto a
-    /// text of their own: all from the first of them to the last, with the
-    /// facts of those bytes.
-    fn set_apart(&mut self, stood: &[(Kept, Stood)], part: &mut Part) -> Result<(), ArenaError> {
+    /// text of their own: all from the first of them to the last, with what
+    /// stands beside the first, where a later edit of it looks for its sides
+    /// (`standing`), and with the facts of those bytes.
+    fn set_apart(&mut self, shape: ReadShape, stood: &[(Kept, Stood)], part: &mut Part) -> Result<(), ArenaError> {
         let Some((&(kept, Stood { entry, .. }), others)) = stood.split_first() else { return Ok(()) };
-        let start = stood.iter().map(|(_, bytes)| bytes.offset).min().unwrap_or(0);
-        let end = stood.iter().map(|(_, bytes)| bytes.offset + bytes.len).max().unwrap_or(start);
+        let beside = if let Kept::Record(at) = kept { Some(standing(self, shape, at, false)?) } else { None };
+        let sides = beside.iter().flat_map(|found| std::iter::once(found.written).chain(found.parts.iter().filter(|stands| stands.site.is_none()).map(|stands| stands.span)));
+        let spans: Vec<Span> = stood.iter().map(|(_, bytes)| Span { start: bytes.offset, end: bytes.offset + bytes.len }).chain(sides).collect();
+        let start = spans.iter().map(|span| span.start).min().unwrap_or(0);
+        let end = spans.iter().map(|span| span.end).max().unwrap_or(start);
         let text = self.entry_text(entry)?.get(start as usize..end as usize).ok_or(ArenaError::OutOfBounds { chunk: entry.chunk(), word: start, len: end - start })?.to_vec();
         let facts = self.facts.get(&entry.0).map(|facts| ByteFacts::of_copies(facts.spelling(), std::iter::once((facts, Span { start, end }, 0))));
         let to = self.pool_entry(&text)?;
@@ -863,7 +869,7 @@ mod tests {
     use super::super::cell::header;
     use super::super::count::tests::{Builder, PAIR};
     use super::super::count::OWNED;
-    use super::super::read_copies::{cell, copied_to, copy_all, live, move_whole, node, parse, parsed, parts, printed_copy, texts, Under::Leaf, LAST, NODE, TEXT};
+    use super::super::read_copies::{cell, copied_to, copy_all, live, move_whole, node, parse, parsed, parts, printed_copy, shape_of, texts, Under::Leaf, LAST, NODE, TEXT};
     use super::super::side::read_source;
     use super::*;
     use crate::types::KindId;
@@ -1006,7 +1012,7 @@ mod tests {
         let holders: Vec<[u32; 5]> = (0..6).map(|n| [n * 10, n * 10 + 10, 1, 0, 0]).collect();
         let records: Vec<Address> = [3, 0, 5, 1, 4, 2].map(|n: usize| copies[n]).to_vec();
         let owner = copies[5];
-        assert_eq!(arena.move_to_output(owner, to, Unchanged { holders: &holders, records: &records, ..Unchanged::default() }, &[]), Ok(Some(Vec::new())));
+        assert_eq!(arena.move_to_output(shape_of(&arena), owner, to, Unchanged { holders: &holders, records: &records, ..Unchanged::default() }, &[]), Ok(Some(Vec::new())));
         let on = |arena: &ArenaChunks| copies.iter().map(|&at| entry_of(arena, at) == to).collect::<Vec<_>>();
         assert_eq!((arena.finish_moves(owner, Some(parts(&[copies[2]], &[]))), on(&arena)), (Ok(false), vec![false, false, true, false, false, false]));
         assert_eq!((arena.finish_moves(owner, Some(parts(&[copies[0], copies[2]], &[copies[1]]))), on(&arena)), (Ok(false), vec![true, true, true, false, false, false]));

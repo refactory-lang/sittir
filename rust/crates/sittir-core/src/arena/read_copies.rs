@@ -451,11 +451,16 @@ pub(in crate::arena) fn copied_to(arena: &ArenaChunks, source: Address, pieces: 
     crate::spacing::Placed { copies: pieces.iter().map(|&(from, out, len)| crate::spacing::Copied { from: text + from, out, len }).collect(), ..crate::spacing::Placed::default() }
 }
 
+/// The shapes of the tests' records, each of a named kind.
+pub(in crate::arena) fn shape_of(arena: &ArenaChunks) -> super::ReadShape {
+    (arena.shape, |_| true)
+}
+
 /// Has `records`, the subtrees one changed record of the tree at `owner`
 /// holds, move onto the output at `to`.
 pub(in crate::arena) fn move_whole(arena: &mut ArenaChunks, owner: Address, to: Address, records: &[Address]) -> Result<Option<Vec<u32>>, super::ArenaError> {
     let holders = [[0, u32::MAX, u32::try_from(records.len()).expect("a count"), 0, 0]];
-    arena.move_to_output(owner, to, super::publish::Unchanged { holders: &holders, records, ..super::publish::Unchanged::default() }, &[])
+    arena.move_to_output(shape_of(arena), owner, to, super::publish::Unchanged { holders: &holders, records, ..super::publish::Unchanged::default() }, &[])
 }
 
 /// `records` as parts of a tree, `holders` those that hold them.
@@ -564,17 +569,18 @@ fn what_a_built_record_holds_that_a_print_copied_in_two_pieces_moves_onto_a_text
     let tree = parsed(&mut arena);
     let source = read_source(&arena, tree.side).expect("its source");
     let copy = copy_all(&mut arena, &[tree.records[NODE]]).expect("copied")[0];
-    let read = texts(&arena, copy);
+    let (read, stood) = (texts(&arena, copy), super::standing::standing(&arena, shape_of(&arena), copy, false));
     let holds = arena.text_holds(source).expect("its holds");
     let placed = copied_to(&arena, source, &[(0, 2, 12), (12, 20, 18)]);
     let to = arena.keep_output(&[b'x'; 64], placed, crate::line_endings::BreakSpelling::Lf).expect("room").expect("kept");
     let built = super::publish::Unchanged { built_records: &[copy], ..super::publish::Unchanged::default() };
-    assert_eq!(arena.move_to_output(copy, to, built, &[]), Ok(Some(Vec::new())));
+    assert_eq!(arena.move_to_output(shape_of(&arena), copy, to, built, &[]), Ok(Some(Vec::new())));
     assert_eq!(arena.text_holds(source), Ok(holds));
     arena.finish_moves(copy, None).expect("moved");
     assert_eq!(texts(&arena, copy), read);
     let bytes = super::side::record_bytes(&arena, copy).expect("its bytes");
-    assert_eq!((bytes.span, arena.entry_text(bytes.entry)), (Span { start: 0, end: 30 }, Ok(&TEXT.as_bytes()[..30])));
+    assert_eq!((bytes.span, arena.entry_text(bytes.entry)), (Span { start: 0, end: 30 }, Ok(&TEXT.as_bytes()[..35])), "its own bytes and the comment past them that its last item holds");
+    assert_eq!(super::standing::standing(&arena, shape_of(&arena), copy, false), stood);
     tree.release(&mut arena);
     assert!(arena.text_holds(source).is_err(), "nothing of the copy names the source any more");
     arena.release(Held::Record(copy), false).expect("released");
@@ -679,7 +685,7 @@ fn bytes_a_print_wrote_to_two_places_are_told_by_the_record_that_holds_them_in_e
     let out = format!("xx{0}yy{0}zz{1}", &TEXT[..30], &TEXT[36..44]);
     let placed = copied_to(&arena, source, &[(0, 34, 30), (36, 66, 8), (0, 2, 30)]);
     let to = arena.keep_output(out.as_bytes(), placed, crate::line_endings::BreakSpelling::Lf).expect("room").expect("kept");
-    let moved = |arena: &mut ArenaChunks, holders: &[[u32; 5]], records: &[Address]| arena.move_to_output(copies[0], to, super::publish::Unchanged { holders, records, ..super::publish::Unchanged::default() }, &[]);
+    let moved = |arena: &mut ArenaChunks, holders: &[[u32; 5]], records: &[Address]| arena.move_to_output(shape_of(arena), copies[0], to, super::publish::Unchanged { holders, records, ..super::publish::Unchanged::default() }, &[]);
     let whole = [0, 74, 1, 0, 0];
     assert_eq!(moved(&mut arena, &[whole, whole, whole], &copies), Ok(Some(vec![0, 1])), "both lie in the bytes of each");
     assert_eq!(moved(&mut arena, &[[0, 33, 1, 0, 0], [33, 40, 1, 0, 0], whole], &copies), Ok(Some(vec![1])), "a part of the second lies in its holder's");

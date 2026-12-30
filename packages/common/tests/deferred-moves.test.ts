@@ -257,6 +257,21 @@ describe('what a published print left unchanged', () => {
 		expect(String(fn(fn(root, 0).body(), 0))).toBe('fn renamed0() { p( ) ; q; }\n// a\n');
 	});
 
+	it('gives a node that a built one holds and whose bytes stand twice a text that spells its comment too', async () => {
+		using engine = await opened();
+		const root = engine.parse('fn f() { [3] /* e */ + g(y, w); }\n');
+		const sum = root.statements()[0].body().statements()[0].content().expression();
+		const made = sum.$withEdits((draft: any) => void (draft.right.arguments[1] = draft.left));
+		const push = (list: any, slot: string, name: string): void => list.$update((draft: any, build: any) => void draft[slot].push(build.identifier(name)));
+		push(made.left(), 'elements', 'a');
+		expect(String(made)).toBe('[3, a] /* e */ + g(y, [3] /* e */)');
+		expect(standsAsRead(made)).toBe(true);
+		push(made.right(), 'arguments', 'b');
+		expect(String(made)).toBe('[3, a] /* e */ + g(y, [3] /* e */, b)');
+		push(made.right().arguments()[1].expression(), 'elements', 'c');
+		expect(String(made)).toBe('[3, a] /* e */ + g(y, [3, c] /* e */, b)');
+	});
+
 	it('moves for a copy inside one of two equal items that one alone', async () => {
 		using engine = await opened();
 		const root = engine.parse('fn f(a:  A) { a( ) ; }\nfn g() {}\n');
