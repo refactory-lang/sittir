@@ -240,7 +240,7 @@ describe('createEngine', () => {
 		await expect(createEngine(f.language as never, { ...OBJECT, api: 'default', intercept: [] } as never)).resolves.toBeDefined();
 	});
 
-	it('refuses a portable engine for a language whose grammar has no bindings', async () => {
+	it('refuses a portable surface for a language whose grammar has no bindings', async () => {
 		const f = fakeLanguage();
 		await expect(createEngine(f.language as never, { api: 'portable' } as never)).rejects.toThrow(
 			'language "fake" has no portable surface: its grammar has no bindings'
@@ -260,20 +260,21 @@ describe('createEngine', () => {
 			project: async () => (node: { readonly $type: number; readonly text: string }, carried?: (node: object, carry: object) => void) => {
 				if (node.text === 'kept') carried?.(node, carry);
 				return node.text === 'kept' ? node : { $path: 'expression', text: node.text };
-			}
+			},
+			structures: async () => (guards: object, kinds: object) => ({ is: Object.freeze({ ...guards, structured: true }), kinds })
 		};
 		Object.assign(hooks, { portableModules });
 		return { f, kinds, expression, carry, engine: (await createEngine(language as never, { ...OBJECT, api: 'portable' } as never)) as any };
 	};
 
-	it("makes a portable engine of the language's generated modules, the language's portable kinds and guards, and nothing it does not implement", async () => {
+	it("makes a portable surface of the language's generated modules, the language's portable kinds and guards, and nothing it does not implement", async () => {
 		const { kinds, expression, engine } = await portableLanguage();
 		expect(Object.keys(engine).sort()).toEqual(
-			['build', 'dispose', 'is', 'isNode', 'kinds', 'language', 'options', 'parse', 'project', 'release', 'render', 'renderModuleHash', 'rootKinds', 'scope', 'trivia'].sort()
+			['build', 'dispose', 'is', 'isNode', 'kinds', 'language', 'options', 'parse', 'project', 'release', 'render', 'renderModuleHash', 'rootKinds', 'scope', 'trivia', 'withFeatures'].sort()
 		);
 		expect(Object.isFrozen(engine)).toBe(true);
 		expect(engine.kinds).toBe(kinds);
-		expect(engine.is.expression).toBe(expression);
+		expect([engine.is.expression, engine.is.structured]).toEqual([expression, true]);
 	});
 
 	it('parses into the projection, projects a node, builds through the generated function at a path and renders what it built', async () => {
@@ -308,7 +309,7 @@ describe('createEngine', () => {
 
 	it('names the language whose portable modules fail to load', async () => {
 		const f = fakeLanguage();
-		Object.assign(await f.language.load(), { portableModules: { build: async () => Promise.reject(new Error('gone')), project: async () => () => undefined } });
+		Object.assign(await f.language.load(), { portableModules: { build: async () => Promise.reject(new Error('gone')), project: async () => () => undefined, structures: async () => (guards: object, kinds: object) => ({ is: guards, kinds }) } });
 		await expect(createEngine(f.language as never, { ...OBJECT, api: 'portable' } as never)).rejects.toThrow('failed to load the portable modules of language "fake"');
 	});
 

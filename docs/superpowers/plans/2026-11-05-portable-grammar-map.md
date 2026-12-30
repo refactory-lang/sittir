@@ -265,7 +265,7 @@ The admission census (`tool portable-admission`) owns both counts. It already re
 
 ### Task 7: Standard packages and `PortableEngine<C>`
 
-**Status:** partly done: the c-like and object-oriented packages landed in #1158; PortableEngine<C> is not started. `PortableEngine<C>` is the type of the generated portable engine (`build`, `parse`, `project`, `render`, `kinds`, `is`) over a composition, per the [portable API spec, section 6](../specs/2026-12-25-portable-api-design.md#6-the-types): one type, shared with the single-grammar engine.
+**Status:** done: the c-like and object-oriented packages landed in #1158, and `WithFeatures<C>` (`build`, `parse`, `project`, `render`, `kinds`, `is` over a composition, per the [portable API spec, section 6](../specs/2026-12-25-portable-api-design.md#6-the-types)) is reached by `withFeatures` on a language's `PortableSurface`.
 
 **Files:**
 - Create: the approved packages, each a feature folder under `packages/types/src/vocabulary/features/` with no content of its own
@@ -277,15 +277,15 @@ The admission census (`tool portable-admission`) owns both counts. It already re
 - Outside the composition, a value reads as its nearest ancestor inside it (the `SubKindOf` rule), else as its namespace's opaque member.
 - The slots gate, not the level unions (design and tooling, 2026-12-29; a row for the user with this task's PR). Filtering `V.X.Any` by `C` stops an interface from extending its parent, by trial, so the union stays whole and each slot refuses a kind outside the composition where it is put. `X.Any<C>` as a whole doesn't fit a slot, as it already doesn't in python, TypeScript, Go and Java. A contract never reads content outside its composition as a lacked kind.
 
-- [ ] **Step 1: The failing tests:**
-  - under `Contract<PythonFeatures>`, a slot that takes declarations refuses a `Struct` where it is put, and a struct read from a grammar that has Structs reads as its nearest ancestor in the composition or as the namespace's opaque member;
-  - the python engine is assignable to `PortableEngine` (the core);
-  - the rust engine isn't assignable to a package containing a feature rust lacks;
+- [x] **Step 1: The failing tests:**
+  - under a contract without Structs, no slot holds a struct and a struct read from a grammar that has Structs keeps its path, typed by its namespace's open path;
+  - `python.withFeatures` gives the surface of a composition python has;
+  - `withFeatures` refuses a composition with a feature the language lacks;
   - under `WithFeatures<C>`, a python-only subkind keeps its true path, typed by its namespace's open path, and narrows through `engine.is`;
   - an opaque read value passes through a build input.
-- [ ] **Step 2: Run them.** They fail.
-- [ ] **Step 3: Implement it, then run** the type tests and the workspace type-check.
-- [ ] **Step 4: Commit.**
+- [x] **Step 2: Run them.** They fail.
+- [x] **Step 3: Implement it, then run** the type tests and the workspace type-check.
+- [x] **Step 4: Commit.**
 
 ### Task 8: Language features, generated and shipped with the grammar
 

@@ -4,8 +4,8 @@ import type {
 	BuilderMode,
 	CreateEngineOptions,
 	Engine as EngineOf,
-	PortableEngine,
-	PortableEngineOptions,
+	PortableSurface,
+	PortableSurfaceOptions,
 	PortableLanguage
 } from '@sittir/types';
 import type { CsharpAPI } from './api.js';
@@ -43,13 +43,13 @@ export function createEngine<
 >(options?: CreateEngineOptions<CsharpAPI, R, M>): Promise<EngineOf<CsharpAPI, M>>;
 
 export function createEngine<const R extends CsharpAPI['options'] = CsharpAPI['options']>(
-	options: PortableEngineOptions<CsharpAPI, R>
-): Promise<PortableEngine<CsharpAPI>>;
+	options: PortableSurfaceOptions<CsharpAPI, R>
+): Promise<PortableSurface<CsharpAPI>>;
 
 export function createEngine(
-	options?: CreateEngineOptions<CsharpAPI, CsharpAPI['options'], BuilderMode> | PortableEngineOptions<CsharpAPI>
-): Promise<EngineOf<CsharpAPI, BuilderMode> | PortableEngine<CsharpAPI>> {
-	return import('@sittir/common').then<EngineOf<CsharpAPI, BuilderMode> | PortableEngine<CsharpAPI>>((m) =>
+	options?: CreateEngineOptions<CsharpAPI, CsharpAPI['options'], BuilderMode> | PortableSurfaceOptions<CsharpAPI>
+): Promise<EngineOf<CsharpAPI, BuilderMode> | PortableSurface<CsharpAPI>> {
+	return import('@sittir/common').then<EngineOf<CsharpAPI, BuilderMode> | PortableSurface<CsharpAPI>>((m) =>
 		options?.api === 'portable' ? m.createEngine(csharp, options) : m.createEngine(csharp, options)
 	);
 }

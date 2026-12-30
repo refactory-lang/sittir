@@ -100,9 +100,9 @@ Captures the active hooks of one operation and composes them in registration ord
 
 A lazy output handle whose text is produced through render middleware. The hook receives the resolved node and engine render options overlaid by per-call options. The native output handle is created at the original render boundary, preserving the native node snapshot taken there; its text stays lazy. `next` materializes that handle through the supplied continuation, which also measures native rendering when metrics are enabled. Capture alone does not format text or record metrics; a short circuit bypasses both. Saving the output writes its materialized text through `writeText`, the native writer, so a save writes what `toString` returns. Disposing the outer handle disposes both handles, including an inner handle that was never materialized. The outer handle caches successful transformed text once, so `toString`, `print` and `save` share the same bytes; a short circuit never materializes the native output. Disposal retains the existing output refusal.
 
-### `packages/common/src/create-engine.ts::assemblePortableEngine`
+### `packages/common/src/create-engine.ts::assemblePortableSurface`
 
-The portable engine: the language's identity; its portable `kinds` and guards, the same objects as the descriptor's `kinds.portable` and `is.portable` (`guardsOf`, so an engine of a copied descriptor gets the copy's); the generated build functions and projection, loaded with it; and the parse, render and release of the strict engine it is built on. A language whose hooks carry no portable modules (its grammar has no bindings) is refused with its name.
+The portable surface: the language's identity; its portable `kinds` and guards, made by the language's structures module from the descriptor's `kinds.portable` and `is.portable` (`guardsOf`, so an engine of a copied descriptor gets the copy's). The module's guards also take structures, and it adds a guard and a kind for each vocabulary path the language never reads, so neither object is the descriptor's; the generated build functions and projection, loaded with it; and the parse, render and release of the strict engine it is built on. A language whose hooks carry no portable modules (its grammar has no bindings) is refused with its name.
 
 ### `packages/common/src/create-engine.ts::mergeRenderOptions`
 
@@ -110,7 +110,7 @@ The options a render interceptor sees: the engine's render options with the call
 
 ### `packages/common/src/create-engine.ts::createEngine`
 
-The entry point. `{ api: 'portable' }` loads the language and assembles a portable engine (`assemblePortableEngine`); otherwise it refuses unimplemented options, loads the language (once per descriptor), and assembles an engine. Engines share no state: each owns its native engine and its options. Its `render` option is inferred `const` and checked by `RenderOptionsCheck`, so an indent unit outside the language's indent characters, or a key the language's options do not declare, fails to compile.
+The entry point. `{ api: 'portable' }` loads the language and assembles a portable surface (`assemblePortableSurface`); otherwise it refuses unimplemented options, loads the language (once per descriptor), and assembles an engine. Engines share no state: each owns its native engine and its options. Its `render` option is inferred `const` and checked by `RenderOptionsCheck`, so an indent unit outside the language's indent characters, or a key the language's options do not declare, fails to compile.
 
 ### `packages/common/src/engine-scope.ts::LiveEngine`
 
@@ -2353,6 +2353,10 @@ Whether a value is an object with a numeric `$type`, the shape of a node. The po
 
 Whether a kind reads at or under one path, given the kind and, for a node, the node itself. A generated guards module (`portable/is.ts`) has one per path. A path the kind decides ignores the node; the others ask the kind's path function about it, and answer for a bare kind id by what the id alone reads as.
 
+### `packages/common/src/portable/guards.ts::StructureTest`
+
+Whether a structure with this `$path` reads as a path. The generator writes each from the `$path`s the guard holds for (`structurePathsAt`): a path and what lies under it by `liesUnder`, and the rest by equality.
+
 ### `packages/common/src/portable/guards.ts::TextTest`
 
 Whether a text reads at or under one path though no kind is fixed to it: the whole text of a node with slots that a claim reads there (python's `str` in an annotation is `type.primitive.string`). Only a path with such a text has one.
@@ -2361,13 +2365,37 @@ Whether a text reads at or under one path though no kind is fixed to it: the who
 
 A language's vocabulary paths nested by segment, as a function of what makes the entry of a kind's path and of a namespace's. The kinds and the guards are built from one such function, so they have the same paths at the same places, and the paths are written once.
 
+### `packages/common/src/portable/guards.ts::pathKind`
+
+The entry of a kind's path in a tree of kinds: its `$path`, over the entries beneath it. `pathKinds` and the generated structures module make every such entry with it.
+
+### `packages/common/src/portable/guards.ts::namespaceKind`
+
+The entry of a namespace's path in a tree of kinds: its `$namespace`, over the entries beneath it.
+
 ### `packages/common/src/portable/guards.ts::pathKinds`
 
 A language's portable kinds: at each path an object with its `$path`, or its `$namespace` for a namespace, holding the paths under it. The descriptor exposes it as `kinds.portable`.
 
+### `packages/common/src/portable/guards.ts::liesUnder`
+
+Whether a `$path` is a path or lies under it, by whole segments: `statement.returns` does not lie under `statement.return`.
+
+### `packages/common/src/portable/guards.ts::pathsUnder`
+
+The test of a `$path` that is one path or lies under it, which is what most guards of a portable surface hold for. One call each, since a surface has a guard at every path of the contract's tree.
+
+### `packages/common/src/portable/guards.ts::structureGuard`
+
+One guard of a portable surface: the language's guard, then, where that refuses, the test of a structure's `$path`. A node is answered by the language's guard alone, so it costs no more on the surface. The child guards are own properties of the result, as `pathGuards` makes them.
+
+### `packages/common/src/portable/guards.ts::unreadGuard`
+
+The guard of a contract path whose facts a language reads nowhere: no node, kind id or text answers it, and a structure answers by its `$path`, as on every language. The contract's `is` has a guard at every path of the tree, so a surface has to have one too; calling an absent one would throw.
+
 ### `packages/common/src/portable/guards.ts::pathGuards`
 
-A language's portable guards: at each path a function of one value, holding the guards under it. A kind id is tested by its kind, a text by each kind it spells and by the path's own test of texts where it has one (`TextTest`), and a node by its kind and itself, once it carries a kind and an engine of `language` stamped it (`inLanguage`). Any other value, and a node of another language, is refused. The guard's child paths are defined as own properties, so a segment such as `call` or `constructor` names its guard and not a member of `Function.prototype`. The descriptor calls it with itself, and `guardsOf` calls it again for a copied descriptor.
+A language's portable guards: at each path a function of one value, holding the guards under it. A kind id is tested by its kind, a text by each kind it spells and by the path's own test of texts where it has one (`TextTest`), and a node by its kind and itself, once it carries a kind and an engine of `language` stamped it (`inLanguage`). A value with no kind and a `$path` is a structure, tested by the path's `StructureTest`; a structure carries no language, so it is not checked for one. Any other value, and a node of another language, is refused. The guard's child paths are defined as own properties, so a segment such as `call` or `constructor` names its guard and not a member of `Function.prototype`. The descriptor calls it with itself, and `guardsOf` calls it again for a copied descriptor.
 
 ### `packages/common/src/portable/slot-values.ts::module`
 
