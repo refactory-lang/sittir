@@ -18,7 +18,7 @@ import type { PythonMap } from './portable/map.js';
 import type { TSKindId } from './kinds.js';
 import type { FixedTextKindId, TypeKeyOf, NamespaceMap, PythonNode, PythonTypeMap } from './types.js';
 import type { IndentChar, Options } from './options.js';
-import { querySlots, querySlotPaths, querySlotKinds, structure, triviaFacts } from './utils.js';
+import { querySlots, querySlotPaths, querySlotKinds, visitStored, structure, triviaFacts } from './utils.js';
 import { coerceToComment } from './factories/coerce.js';
 import { viewNode } from './factories/objects.js';
 import { RENDER_MODULE_HASH } from './hash.js';
@@ -75,6 +75,7 @@ export const hooks: LanguageHooks<PythonAPI> = Object.freeze<LanguageHooks<Pytho
 	querySlots,
 	querySlotPaths,
 	querySlotKinds,
+	visitStored,
 	nativeSlots,
 	structure,
 	membership: Object.freeze({ isMember, membersOf }),

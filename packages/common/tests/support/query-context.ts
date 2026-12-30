@@ -40,6 +40,7 @@ export function queryContext<View>(querySlots: QuerySlots, membership = IDENTITY
 		querySlots,
 		querySlotPaths: () => undefined,
 		querySlotKinds: () => [],
+		visitStored: () => true,
 		...modifierHooks(modifiers),
 		membership,
 		kindTest: holdsKinds,

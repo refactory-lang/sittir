@@ -23,6 +23,7 @@ export interface QuerySlotInput {
 	readonly blank?: true;
 	readonly spellings?: Readonly<Record<string, string>>;
 	readonly held?: readonly number[];
+	readonly named?: readonly number[];
 	readonly through?: { readonly steps: readonly (readonly [kind: number, slot: number])[]; readonly items: number };
 }
 

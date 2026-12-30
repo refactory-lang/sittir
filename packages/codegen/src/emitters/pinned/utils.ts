@@ -7,7 +7,7 @@ import { typeNodeOf } from './type-expression.ts';
 
 export function emitUtils(builders: B, input: UtilsEmitInput, pin: string, kinds: PinnedKinds): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
-	const { id, dot, call, num, str, obj, objectOf, key, header, imported, typeImported, specifier, typeSpecifier, freeze, ternary, typeIs, paren, typeRef, lambda, block, ret, switched } = codeKit(t, kinds);
+	const { id, dot, call, num, str, obj, objectOf, key, header, imported, typeImported, specifier, typeSpecifier, freeze, and, ternary, typeIs, paren, typeRef, lambda, block, ret, switched } = codeKit(t, kinds);
 	const jsonOf = (value: unknown): Expression => {
 		if (value === undefined) return id('undefined');
 		if (value === null) return t.null;
@@ -48,6 +48,20 @@ export function emitUtils(builders: B, input: UtilsEmitInput, pin: string, kinds
 	};
 	const paths = slotFact('path', ({ through }) => through, () => id('undefined'));
 	const held = slotFact('kinds', ({ held }) => held, () => t.array());
+	const wordLists = new Map(alike(input.querySlots.flatMap(([, slots]) => slots.flatMap(({ keyword, named }) => (keyword === undefined && named !== undefined ? [['', named] as const] : [])))).map(([, named], i) => [JSON.stringify(named), { name: `words${i}`, named }]));
+	const visits = input.querySlots.flatMap(([kindId, slots]) => {
+		const parts = slots.flatMap(({ keyword, keywordKind, named, storageKey }) => {
+			if (keyword === undefined) return [[storageKey, named === undefined ? 'NO_WORDS' : wordLists.get(JSON.stringify(named))!.name] as const];
+			return keywordKind === undefined || named?.includes(keywordKind) !== true ? [] : [[storageKey, keywordKind] as const];
+		});
+		return parts.length === 0 ? [] : [[kindId, parts] as const];
+	});
+	const visitStored = lambda(
+		visits.length === 0 ? [] : ['kind', 'stored', 'slot', ...(visits.some(([, parts]) => parts.some(([, shown]) => typeof shown === 'number')) ? ['word'] : [])],
+		visits.length === 0
+			? t.true
+			: block(switched('kind', alike(visits).map(([labels, parts]) => [labels, ret(and(parts.map(([storageKey, shown]) => call(id(typeof shown === 'number' ? 'word' : 'slot'), str(storageKey), dot(id('stored'), storageKey), typeof shown === 'number' ? num(shown) : id(shown))))!)]), num, t.true))
+	);
 	const { trivia } = input;
 	const kindName = t.arrowFunction.callSignature({
 		parameters: t.formalParameters(
@@ -86,7 +100,7 @@ export function emitUtils(builders: B, input: UtilsEmitInput, pin: string, kinds
 	]);
 	const root = t.program({
 		statements: [
-			typeImported('@sittir/types', ...['AnyUntypedNode', ...(paths.named.length === 0 ? [] : ['QuerySlotPath']), 'QuerySlotPaths', 'QuerySlotKinds', 'QuerySlots', 'StructureTable', 'TriviaFacts'].map(specifier)).$trivia.leading(header()),
+			typeImported('@sittir/types', ...['AnyUntypedNode', ...(paths.named.length === 0 ? [] : ['QuerySlotPath']), 'QuerySlotPaths', 'QuerySlotKinds', 'QuerySlots', 'StructureTable', 'TriviaFacts', 'VisitStored'].map(specifier)).$trivia.leading(header()),
 			imported('@sittir/common/utils', specifier('bindRuntime')),
 			imported('./types.js', specifier('KIND_NAMES'), typeSpecifier(input.typeMap)),
 			imported('./consts.js', specifier('INNER_SITES')),
@@ -97,6 +111,9 @@ export function emitUtils(builders: B, input: UtilsEmitInput, pin: string, kinds
 			exported('querySlotPaths', paths.answer, 'QuerySlotPaths'),
 			...held.named.map(({ name, fact }) => declared(name, numbers(fact), typeNodeOf(t, kinds, readonlyType(arrayType(predefinedType('number')))) as never)),
 			exported('querySlotKinds', held.answer, 'QuerySlotKinds'),
+			...(visits.some(([, parts]) => parts.some(([, shown]) => shown === 'NO_WORDS')) ? [declared('NO_WORDS', numbers([]), typeNodeOf(t, kinds, readonlyType(arrayType(predefinedType('number')))) as never)] : []),
+			...[...wordLists.values()].map(({ name, named }) => declared(name, numbers(named), typeNodeOf(t, kinds, readonlyType(arrayType(predefinedType('number')))) as never)),
+			exported('visitStored', visitStored, 'VisitStored'),
 			exported('structure', tableOf(input.structure.map(([kindId, row]) => [kindId, jsonOf(row)] as const)), 'StructureTable'),
 			t.exportStatementDefaultDeclaration({
 				content: t.lexicalDeclaration({

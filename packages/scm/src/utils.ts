@@ -6,7 +6,8 @@ import type {
 	QuerySlotKinds,
 	QuerySlots,
 	StructureTable,
-	TriviaFacts
+	TriviaFacts,
+	VisitStored
 } from '@sittir/types';
 import { bindRuntime } from '@sittir/common/utils';
 import { KIND_NAMES, type ScmTypeMap } from './types.js';
@@ -325,6 +326,77 @@ export const querySlotKinds: QuerySlotKinds = (kind, slot) => {
 			}
 		default:
 			return [];
+	}
+};
+
+const NO_WORDS: readonly number[] = [];
+const words0: readonly number[] = [4, 19];
+const words1: readonly number[] = [2, 3, 4];
+export const visitStored: VisitStored = (kind, stored, slot, word) => {
+	switch (kind) {
+		case 1:
+		case 12:
+		case 42:
+			return slot('_content', stored._content, NO_WORDS);
+		case 33:
+			return slot('_definitions', stored._definitions, NO_WORDS);
+		case 39:
+			return slot('_name', stored._name, NO_WORDS);
+		case 40:
+		case 41:
+			return slot('_string_content', stored._string_content, NO_WORDS);
+		case 43:
+			return slot('_elements', stored._elements, NO_WORDS);
+		case 44:
+			return slot('_definitions', stored._definitions, NO_WORDS) && slot('_elements', stored._elements, NO_WORDS);
+		case 45:
+			return slot('_grouping_group', stored._grouping_group, NO_WORDS) && slot('_elements', stored._elements, NO_WORDS);
+		case 46:
+		case 47:
+			return slot('_name', stored._name, NO_WORDS) && slot('_elements', stored._elements, NO_WORDS);
+		case 50:
+			return slot('_name', stored._name, NO_WORDS) && slot('_definition', stored._definition, NO_WORDS);
+		case 51:
+			return slot('_identifier', stored._identifier, NO_WORDS);
+		case 52:
+			return (
+				slot('_prefix', stored._prefix, NO_WORDS) &&
+				slot('_name', stored._name, NO_WORDS) &&
+				slot('_type', stored._type, words0) &&
+				slot('_parameters', stored._parameters, NO_WORDS)
+			);
+		case 54:
+			return slot('_quantifier', stored._quantifier, words1);
+		case 56:
+		case 57:
+			return slot('_left', stored._left, NO_WORDS) && slot('_right', stored._right, NO_WORDS);
+		case 58:
+			return slot('_group_expression', stored._group_expression, NO_WORDS) && word('_anchor', stored._anchor, 60);
+		case 61:
+			return (
+				slot('_name', stored._name, NO_WORDS) &&
+				slot('_named_node_group', stored._named_node_group, NO_WORDS) &&
+				slot('_elements', stored._elements, NO_WORDS)
+			);
+		case 62:
+			return (
+				slot('_supertype', stored._supertype, NO_WORDS) &&
+				slot('_name', stored._name, NO_WORDS) &&
+				slot('_named_node_group', stored._named_node_group, NO_WORDS) &&
+				slot('_elements', stored._elements, NO_WORDS)
+			);
+		case 63:
+			return (
+				word('_anchor', stored._anchor, 60) && slot('_named_node_expressions', stored._named_node_expressions, NO_WORDS)
+			);
+		case 64:
+			return (
+				word('_anchor', stored._anchor, 60) &&
+				slot('_named_node_expressions', stored._named_node_expressions, NO_WORDS) &&
+				slot('_last', stored._last, NO_WORDS)
+			);
+		default:
+			return true;
 	}
 };
 

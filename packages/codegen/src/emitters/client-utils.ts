@@ -83,11 +83,14 @@ export function namedUnitsAt(slot: AssembledNonterminal, nodeMap: NodeMap, kindE
 	return [...new Set([...held, ...listedTokens(slot, { kindEntries })])].sort((a, b) => a - b);
 }
 
-const withoutHeld = ({ held: _, ...slot }: QuerySlotInput): QuerySlotInput => slot;
+const withoutHeld = ({ held: _held, named: _named, ...slot }: QuerySlotInput): QuerySlotInput => slot;
+
+const idsOfBoth = (ids: readonly number[] = [], others: readonly number[] = []): readonly number[] => [...new Set([...ids, ...others])].sort((a, b) => a - b);
 
 function holdingBoth(slot: QuerySlotInput, other: QuerySlotInput): QuerySlotInput {
-	const held = [...new Set([...(slot.held ?? []), ...(other.held ?? [])])].sort((a, b) => a - b);
-	return held.length === 0 ? slot : { ...slot, held };
+	const held = idsOfBoth(slot.held, other.held);
+	const named = idsOfBoth(slot.named, other.named);
+	return { ...slot, ...(held.length === 0 ? {} : { held }), ...(named.length === 0 ? {} : { named }) };
 }
 
 export function querySlotRows(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ReadonlyMap<number, readonly QuerySlotInput[]> {
@@ -121,6 +124,7 @@ export function querySlotRows(nodeMap: NodeMap, kindEntries: readonly KindEnumEn
 					});
 				const storageKey = storageKeyOf(slot.storageName);
 				const held = keyword === undefined ? heldTypesOf(node, slot, nodeMap, kindEntries) : [];
+				const named = namedUnitsAt(slot, nodeMap, kindEntries);
 				const spellings = spelledReadOf(slot)?.spellings;
 				return {
 					accessor: slot.propertyName,
@@ -131,6 +135,7 @@ export function querySlotRows(nodeMap: NodeMap, kindEntries: readonly KindEnumEn
 					...(hasBlankArm(slot) ? { blank: true as const } : {}),
 					...(spellings === undefined ? {} : { spellings }),
 					...(held.length === 0 ? {} : { held }),
+					...(named.length === 0 ? {} : { named }),
 					...throughOf(node, slot, nodeMap)
 				};
 			});

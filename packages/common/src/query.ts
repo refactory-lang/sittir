@@ -14,6 +14,7 @@ import type {
 	QuerySlotModifiers,
 	QuerySlotPath,
 	QuerySlotKinds,
+	VisitStored,
 	QuerySlotPaths,
 	QuerySlots,
 	Recorder,
@@ -24,10 +25,10 @@ import type {
 } from '@sittir/types';
 import { inTreeEngine, treeEngineHandle, type ViewNode } from './engine-scope.ts';
 import type { CellSite } from './record-cell.ts';
-import { readNode, type ReadIdentity, type TreeHandle } from './read.ts';
+import { isCoordinate, readNode, type ReadIdentity, type TreeHandle } from './read.ts';
 import type { Arena } from './built-arena.ts';
-import { isObjectNode, refuseEditedLink, refuseExpiredLink, rootChanges, type Link, type ObjectLink } from './handle.ts';
-import { childView, linked, linkOf } from './stored-slot.ts';
+import { dataOf, HANDLE, isObjectNode, refuseEditedLink, refuseExpiredLink, rootChanges, type Held, type Link, type ObjectLink } from './handle.ts';
+import { childView, linked, linkOf, readChild } from './stored-slot.ts';
 import { treeOf } from './tree-token.ts';
 import { handleArenaOf } from './built-ref.ts';
 import { coordinateAddress, hydrateWith, nodeAddressOf, type NodeAddress } from './utils.ts';
@@ -78,6 +79,7 @@ export interface QueryHooks {
 	readonly querySlots: QuerySlots;
 	readonly querySlotPaths: QuerySlotPaths;
 	readonly querySlotKinds: QuerySlotKinds;
+	readonly visitStored: VisitStored;
 	readonly queryPaths: QueryPaths | undefined;
 	readonly queryModifiers: QueryModifiers | undefined;
 	readonly querySlotModifiers: QuerySlotModifiers | undefined;
@@ -97,10 +99,15 @@ const NO_TREE =
 export function queryFacet(node: object, hooks: QueryHooks): object {
 	const tree = treeOf(node) ?? handleArenaOf(node)?.tree;
 	const from = nodeAddressOf(node as AnyUntypedNode);
-	if (tree?.query === undefined || from === undefined) throw new Error(NO_TREE);
-	const kind = (node as AnyUntypedNode).$type;
-	const context: Context = { tree, query: tree.query, hooks, start: startAt(node, tree.arena), read: routeReadOf(node) };
-	return new Proxy<Facet>({ node, kind: typeof kind === 'number' ? kind : -1, from, context }, FACET);
+	const type = (node as AnyUntypedNode).$type;
+	const kind = typeof type === 'number' ? type : -1;
+	if (tree?.query === undefined || from === undefined) {
+		if (!isObjectNode(node)) throw new Error(NO_TREE);
+		const context: Context = { native: undefined, hooks, start: startAt(node, undefined) };
+		return new Proxy<Facet>({ node, kind, from: { stored: node }, context }, FACET);
+	}
+	const context: Context = { native: { tree, query: tree.query, read: routeReadOf(node) }, hooks, start: startAt(node, tree.arena) };
+	return new Proxy<Facet>({ node, kind, from, context }, FACET);
 }
 
 type Start = { readonly arena: undefined; readonly link: ObjectLink | null } | { readonly arena: Arena; readonly link: Link | null };
@@ -115,17 +122,28 @@ function refuseEnded(start: Start): void {
 }
 
 interface Context {
-	readonly tree: TreeHandle;
-	readonly query: TreeQuery;
+	readonly native: NativeQuery | undefined;
 	readonly hooks: QueryHooks;
 	readonly start: Start;
+}
+
+interface NativeQuery {
+	readonly tree: TreeHandle;
+	readonly query: TreeQuery;
 	readonly read: ReadIdentity | undefined;
 }
+
+function nativeOf({ native }: Context): NativeQuery {
+	if (native === undefined) throw new Error(NO_TREE);
+	return native;
+}
+
+type From = NodeAddress | { readonly stored: Held };
 
 interface Facet {
 	readonly node: object;
 	readonly kind: number;
-	readonly from: NodeAddress;
+	readonly from: From;
 	readonly context: Context;
 }
 
@@ -308,7 +326,7 @@ function flagRef(context: Context, kind: number | undefined, among: readonly num
 
 type Source =
 	| { readonly slot: string; readonly node: object }
-	| { readonly from: NodeAddress; readonly depth: number | undefined };
+	| { readonly from: From; readonly depth: number | undefined };
 
 type Where = (slots: Recorder<unknown>) => Cond;
 type PlanFor = (kind: number) => QueryPlan;
@@ -450,12 +468,16 @@ function viewedItems(context: Context, { slot, node }: { readonly slot: string; 
 
 function* walkEntries(
 	context: Context,
-	source: { readonly from: NodeAddress; readonly depth: number | undefined },
+	{ from, depth }: { readonly from: From; readonly depth: number | undefined },
 	early: readonly Declarative[]
 ): Iterable<readonly Entry[]> {
+	if ('stored' in from) {
+		yield* declarativeSteps(storedEntries(context, from.stored, depth), early, context);
+		return;
+	}
 	const pushed = pushdown(context, early);
 	if (pushed === 'none') return;
-	yield* declarativeSteps(batches(context, source, pushed.kinds, pushed.plan), early.slice(pushed.count), context);
+	yield* declarativeSteps(batches(context, { from, depth }, pushed.kinds, pushed.plan), early.slice(pushed.count), context);
 }
 
 function pushdown(
@@ -483,13 +505,65 @@ function pushdown(
 	};
 }
 
+interface StoredChild {
+	readonly held: unknown;
+	readonly key: string;
+	readonly item: number;
+	readonly link: ObjectLink | null;
+	readonly depth: number;
+}
+
+function* storedEntries({ hooks, start }: Context, from: Held, depth: number | undefined): Iterable<readonly Entry[]> {
+	const pending = storedChildren(hooks, dataOf(from), start.link as ObjectLink | null, 1).reverse();
+	let batch: Entry[] = [];
+	for (let limit = 1; pending.length > 0; ) {
+		const child = pending.pop()!;
+		if (typeof child.held === 'number') batch.push(entryOfItem(child.held));
+		else {
+			const { held, key, item, link, depth: at } = child;
+			const data = dataOf((isCoordinate(held) ? readChild(held) : held) as object);
+			const route = link === null ? null : linked(link, key, item);
+			const view = (): unknown => childView(held, from[HANDLE], route, hooks.view);
+			batch.push({ kind: kindOf(data), address: undefined, node: undefined, hydrate: view });
+			if (depth === undefined || at < depth) pending.push(...storedChildren(hooks, data, route, at + 1).reverse());
+		}
+		if (batch.length < limit) continue;
+		yield batch;
+		batch = [];
+		limit = Math.min(limit * BATCH_GROWTH, LARGEST_BATCH);
+	}
+	if (batch.length > 0) yield batch;
+}
+
+function storedChildren(hooks: QueryHooks, data: object, link: ObjectLink | null, depth: number): StoredChild[] {
+	const children: StoredChild[] = [];
+	const add = (held: unknown, key: string, item: number, words: readonly number[]): void => {
+		if (typeof held === 'number' ? words.includes(held) : typeof held === 'object' && held !== null) children.push({ held, key, item, link, depth });
+	};
+	hooks.visitStored(
+		kindOf(data) ?? -1,
+		data as Readonly<Record<string, unknown>>,
+		(key, held, words) => {
+			if (Array.isArray(held)) held.forEach((item, index) => add(item, key, index, words));
+			else add(held, key, -1, words);
+			return true;
+		},
+		(key, held, kind) => {
+			for (let item = 0; item < Number(held ?? 0); item++) children.push({ held: kind, key, item, link, depth });
+			return true;
+		}
+	);
+	return children;
+}
+
 function* batches(
 	context: Context,
 	source: { readonly from: NodeAddress; readonly depth: number | undefined },
 	kinds: readonly number[],
 	plan: QueryPlan | undefined
 ): Iterable<readonly Entry[]> {
-	const { query, start } = context;
+	const { start } = context;
+	const { query, read } = nativeOf(context);
 	let from = source.from;
 	let resume: readonly number[] | undefined;
 	for (let limit = 1; ; limit = Math.min(limit * BATCH_GROWTH, LARGEST_BATCH)) {
@@ -503,7 +577,7 @@ function* batches(
 				...(resume === undefined ? {} : { resume }),
 				...(source.depth === undefined ? {} : { depth: source.depth })
 			},
-			context.read
+			read
 		);
 		yield entriesOf(batch, context);
 		if (batch.resume === null) return;
@@ -584,7 +658,9 @@ function entriesOf(batch: DescendantBatch, context: Context): readonly Entry[] {
 const NO_ROUTES = 'a query answered nodes with no route to them';
 const NO_ROUTE = -2;
 
-function treeEntries({ items, prefixes, routes }: DescendantBatch, start: ObjectLink | null, { tree, hooks }: Context): readonly Entry[] {
+function treeEntries({ items, prefixes, routes }: DescendantBatch, start: ObjectLink | null, context: Context): readonly Entry[] {
+	const { hooks } = context;
+	const { tree } = nativeOf(context);
 	const linkTo = start && routeLinks(start, prefixes, (link, step) => linked(link, storageKeyOf(hooks.querySlots, prefixes[step + 1]!, prefixes[step + 2]!), prefixes[step + 3]!));
 	const handle = treeEngineHandle(tree);
 	return items.map((item, index) => {
@@ -607,7 +683,9 @@ function storageKeyOf(slots: QuerySlots, kind: number, slot: number): string {
 	return row[3];
 }
 
-function recordEntries({ items, prefixes, routes }: DescendantBatch, { arena, link: start }: { readonly arena: Arena; readonly link: Link | null }, { tree, hooks }: Context): readonly Entry[] {
+function recordEntries({ items, prefixes, routes }: DescendantBatch, { arena, link: start }: { readonly arena: Arena; readonly link: Link | null }, context: Context): readonly Entry[] {
+	const { hooks } = context;
+	const { tree } = nativeOf(context);
 	if (start === null) throw new Error(NO_ROUTES);
 	const linkOf = routeLinks(start, prefixes, (link, step) => arena.linkTo(link, prefixes[step + 2]!, prefixes[step + 3]!, prefixes[step + 1]!));
 	return items.map((item, index) => {
@@ -715,19 +793,20 @@ function* sliceBatches(
 }
 
 function whereHolds(batch: readonly Entry[], planFor: PlanFor, context: Context): readonly Entry[] {
+	const native = nativeOf(context);
 	const groups: { readonly kind: number; readonly read: ReadIdentity | undefined; readonly entries: Entry[] }[] = [];
 	for (const entry of batch) {
 		const { kind } = entry;
 		if (kind === undefined || entry.address === undefined)
 			refuse('query: where reads the slots of parsed nodes only');
-		const read = entry.node === undefined ? context.read : routeReadOf(entry.node);
+		const read = entry.node === undefined ? native.read : routeReadOf(entry.node);
 		const known = groups.find((group) => group.kind === kind && group.read === read);
 		if (known === undefined) groups.push({ kind, read, entries: [entry] });
 		else known.entries.push(entry);
 	}
 	const kept = new Set<Entry>();
 	for (const { kind, read, entries } of groups) {
-		const holds = context.query.planHolds(
+		const holds = native.query.planHolds(
 			entries.map((entry) => entry.address!),
 			planFor(kind),
 			read

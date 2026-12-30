@@ -49,7 +49,7 @@ const CASES: readonly Case[] = [
 	},
 	{
 		name: 'the copy $with returns',
-		made: (engine) => nth(engine, engine.parse(TWO_CALLS), 'Call').$with.callee('h'),
+		made: (engine) => nth(engine, engine.parse(TWO_CALLS), 'Call').$with.callee(engine.build.identifier('h')),
 		code: 'h(a, b)\n',
 		part: 'Call',
 		hits: [id('h'), args(id('a'), id('b'))]

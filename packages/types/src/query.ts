@@ -56,6 +56,17 @@ export type QuerySlotPaths = (kind: number, slot: string) => QuerySlotPath | und
 /** The kinds of the nodes and keywords the accessor of `slot` on a node of `kind` can give; none where the slot holds only texts, or `kind` has no such slot. */
 export type QuerySlotKinds = (kind: number, slot: string) => readonly number[];
 
+/**
+ * Hands over what a node of `kind` holds in object storage, slot by slot in the order of its slots, until a visitor returns false; returns whether none did.
+ * `slot` gets what a slot stores, with the words, by kind number, that the slot shows as named; `word` gets the flag or count stored for a keyword the grammar names, and that keyword's kind. A keyword the grammar does not name is left out.
+ */
+export type VisitStored = (
+	kind: number,
+	stored: Readonly<Record<string, unknown>>,
+	slot: (key: string, held: unknown, words: readonly number[]) => boolean,
+	word: (key: string, held: unknown, kind: number) => boolean
+) => boolean;
+
 /** What a language reads at or under a vocabulary path. */
 export interface QueryPath {
 	/** The kinds of the nodes read there. */
