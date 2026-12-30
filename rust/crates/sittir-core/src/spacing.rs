@@ -1647,12 +1647,12 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         }
     }
 
-    /// What announces `gap` as a copy of its source's bytes
-    /// (`SpacingWriter::copying`): none for one that isn't, and for one whose
-    /// line breaks the output spells otherwise.
-    fn gap_copy(&self, gap: &Cow<'_, [u8]>) -> Option<(usize, usize, usize)> {
-        let Cow::Borrowed(bytes) = gap else { return None };
-        (!bytes.is_empty() && (self.newline == "\n" || !bytes.contains(&b'\n'))).then(|| (bytes.as_ptr() as usize, bytes.as_ptr() as usize, bytes.len()))
+    /// What announces `gap`, blank bytes of a source as they stand there, as
+    /// a copy of them (`SpacingWriter::copying`): none for one whose line
+    /// breaks the output spells otherwise.
+    fn gap_copy(&self, gap: &[u8]) -> Option<(usize, usize, usize)> {
+        let at = gap.as_ptr() as usize;
+        (!gap.is_empty() && (self.newline == "\n" || !gap.contains(&b'\n'))).then_some((at, at, gap.len()))
     }
 
     /// Records `s`, about to be appended, as bytes copied from a source
@@ -1874,7 +1874,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         let mut indented = false;
         if let Some(tail) = self.tail.take().filter(|_| first != '\n') {
             indented = self.indent_pending && matches!(tail.first(), Some(b' ' | b'\t'));
-            let gap = self.gap_copy(&tail);
+            let gap = if let Cow::Borrowed(gap) = tail { self.gap_copy(gap) } else { None };
             let text = std::mem::replace(&mut self.copying, gap);
             self.emit(&tail);
             self.copying = text;

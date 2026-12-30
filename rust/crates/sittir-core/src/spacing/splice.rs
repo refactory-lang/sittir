@@ -637,7 +637,7 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
         }
         if matches!(self.added, Some(Added::After | Added::With)) {
             if let Some((gap, _)) = run.gap.take() {
-                self.w.copying = self.w.gap_copy(&gap);
+                self.w.copying = if let std::borrow::Cow::Borrowed(gap) = gap { self.w.gap_copy(gap) } else { None };
                 self.w.write_chunk(&gap, super::Write::Exact);
                 self.w.copying = None;
             }
