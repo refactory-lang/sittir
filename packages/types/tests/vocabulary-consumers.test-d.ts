@@ -94,19 +94,19 @@ export function optionalField(name: Declaration.Member.Field<Optional>['name']):
 export const optionalWithoutField: Paths<Contract<OptionalMembers>>['declaration.member.field.optional'] = {
 	// @ts-expect-error a contract without fields has no optional field
 	$path: 'declaration.member.field.optional',
-	name: { $path: 'identifier', $value: 'x' }
+	name: { $path: 'identifier.simple', $value: 'x' }
 };
 export const bareOptional: Paths<Bare>['declaration.member.field.optional'] = {
 	// @ts-expect-error a context without optional members has no optional field
 	$path: 'declaration.member.field.optional',
-	name: { $path: 'identifier', $value: 'x' }
+	name: { $path: 'identifier.simple', $value: 'x' }
 };
 
 // An owner's access level is its refinement kind, and no slot holds the level. A deeper level refines it further.
 export function crateFn(name: Declaration.Function.Public.Internal<Composed>['name']): Declaration.Function.Public.Internal<Composed> {
 	return { $path: 'declaration.function.public.internal', name, parameters: [] };
 }
-export const anyPublic: Declaration.Function.Public.Any<Composed> = crateFn({ $path: 'identifier', $value: 'f' });
+export const anyPublic: Declaration.Function.Public.Any<Composed> = crateFn({ $path: 'identifier.simple', $value: 'f' });
 export function privateFn(name: Declaration.Function.Private<Composed>['name']): Declaration.Function.Private<Composed> {
 	return {
 		$path: 'declaration.function.private',
@@ -121,13 +121,13 @@ export function superFn(name: Declaration.Function.Public.Restricted<Composed>['
 	return { $path: 'declaration.function.public.restricted', name, parameters: [], path };
 }
 // @ts-expect-error a restricted level names where it reaches
-export const pathless: Declaration.Function.Public.Restricted<Composed> = { $path: 'declaration.function.public.restricted', name: { $path: 'identifier', $value: 'f' }, parameters: [] };
+export const pathless: Declaration.Function.Public.Restricted<Composed> = { $path: 'declaration.function.public.restricted', name: { $path: 'identifier.simple', $value: 'f' }, parameters: [] };
 export const bareRestricted: Paths<Bare>['declaration.function.public.restricted'] = {
 	// @ts-expect-error a context without scoped visibility has no restricted level
 	$path: 'declaration.function.public.restricted',
-	name: { $path: 'identifier', $value: 'f' },
+	name: { $path: 'identifier.simple', $value: 'f' },
 	parameters: [],
-	path: { $path: 'identifier', $value: 'crate' }
+	path: { $path: 'identifier.simple', $value: 'crate' }
 };
 
 // A slot the contract's features lack holds no value: code over the core reads it as the feature it needs or
@@ -138,7 +138,7 @@ export function asyncOf(f: Declaration.Function<Core>): Missing<AsyncAwait> | un
 declare const asyncFlag: Modifier;
 export const bareAsync: Declaration.Function<Bare> = {
 	$path: 'declaration.function',
-	name: { $path: 'identifier', $value: 'f' },
+	name: { $path: 'identifier.simple', $value: 'f' },
 	parameters: [],
 	// @ts-expect-error a contract without async-await has no async
 	async: asyncFlag
@@ -277,12 +277,12 @@ export function yields(y: Expression.Yield<Core>): Expression.Any<Core> {
 interface Narrowed extends GrammarMap {
 	readonly features: {};
 	readonly overrides: {
-		readonly 'declaration.function': { readonly name: Identifier<Narrowed>; readonly parameters: Identifier<Narrowed> };
+		readonly 'declaration.function': { readonly name: Identifier.Simple<Narrowed>; readonly parameters: Identifier.Simple<Narrowed> };
 	};
 	readonly inputs: {};
 }
 export type NarrowedFits = Assert<Fits<Narrowed>>;
-const self: Identifier<Narrowed> = { $path: 'identifier', $value: 'self' };
+const self: Identifier.Simple<Narrowed> = { $path: 'identifier.simple', $value: 'self' };
 export const narrowed: Declaration.Function<Narrowed> = { $path: 'declaration.function', name: self, parameters: [self] };
 // @ts-expect-error the narrowed name refuses an arm the grammar leaves out
 export const textName: Declaration.Function<Narrowed> = { ...narrowed, name: 'self' };

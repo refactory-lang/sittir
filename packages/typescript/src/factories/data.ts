@@ -2129,8 +2129,8 @@ export function buildImportType$data(
 	config: T.ImportType.Config,
 	buildTypeArguments: (...args: any[]) => T.TypeArguments.Bound,
 	buildTypes: (...args: any[]) => T.Types.Bound
-): Pick<T.ImportType, '_source' | '_attributes' | '_qualifier' | '_type_arguments'> {
-	const _source = config.source;
+): Pick<T.ImportType, '_module' | '_attributes' | '_qualifier' | '_type_arguments'> {
+	const _module = config.module;
 	const _attributes = config.attributes;
 	const _qualifier = config.qualifier;
 	const _type_arguments = wrapHoisted(
@@ -2145,9 +2145,9 @@ export function buildImportType$data(
 					),
 		TSKindId.TypeArguments
 	);
-	return { _source, _attributes, _qualifier, _type_arguments } as unknown as Pick<
+	return { _module, _attributes, _qualifier, _type_arguments } as unknown as Pick<
 		T.ImportType,
-		'_source' | '_attributes' | '_qualifier' | '_type_arguments'
+		'_module' | '_attributes' | '_qualifier' | '_type_arguments'
 	>;
 }
 

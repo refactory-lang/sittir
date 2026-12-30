@@ -67,6 +67,15 @@ For every peer, again:
     - No draft for a throwaway test branch, for docs that go straight to `master`, or while you only investigate and may change nothing.
     - In a message or a report, a number has its word: "issue 1835", "PR 1844".
 
+For `sittir-design`:
+
+24. **Prior art first: adapt an approach that exists before you design one** (the user, 2026-12-30: "explicit instructions to look at prior art first? I.e. use an existing approach to solve a problem"; the same day, on where a line may end in Go: "we should simply adapt whatever we did for automatic semicolon"). Before you propose a key, a marker, a rule, a fact or a name, look for the same problem already solved, in this order:
+    1. **In this repo:** another language's grammar, bindings or scanner, the shared grammar rules, the generator, the direct API. Start with the language that has the closest construct.
+    2. **In upstream grammars:** the language's own tree-sitter grammar, then those of related languages.
+    3. **In the language's compiler, its formatter, and the common tools for the task** (oxfmt, Prettier, gofmt, Black, rustfmt). Run them on your examples instead of quoting them from memory.
+
+    A proposal names what it adapts. One that brings something new says where you looked, what came closest, and why it can't be adapted. `sittir-brainstorm` sends back a proposal without that before it reaches the user.
+
 ## Bindings
 
 A path that starts with `specs/` or `plans/` is under `docs/superpowers/`; any other path is from the repo root. Worktrees are under `scratchpad/`. Each peer keeps one worktree, `scratchpad/wt-<role>` (`wt-prototype`, `wt-engine-api`, `wt-design`, `wt-tooling`, `wt-implement`, `wt-docs`), and starts new work by switching branches in it, never by adding a tree (the user, 2026-12-16). A tree still named for a topic keeps its name until the peer's current work ends; it is then moved to its role's name, with nothing running in it, before the peer's next session starts there.

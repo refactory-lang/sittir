@@ -66,7 +66,8 @@ type UseBound = NonNullable<V.BuildInput<RustMap, 'clause.bounds.use'>['bounds']
 
 export const tailBound: UseBound = { $path: 'lifetime', name: 'a' };
 export const fullBound: UseBound = { $path: 'identifier.lifetime', name: 'a' };
-export const ownTailBound: UseBound = { $path: 'identifier', $value: 'T' };
+export const simpleTailBound: UseBound = { $path: 'simple', $value: 'T' };
+export const simpleBound: UseBound = { $path: 'identifier.simple', $value: 'T' };
 // @ts-expect-error a root build takes only the full path, never a tail
 export const rootTail: V.PathInput<RustMap, 'identifier.lifetime'> = { $path: 'lifetime', name: 'a' };
 
@@ -100,7 +101,7 @@ type StructType = V.BuildInput<RustMap, 'expression.collection.struct'>['type'];
 export const structTail: StructType = { $path: 'qualified', qualifier: 'a', name: 'P' };
 export const structPath: StructType = { $path: 'identifier.qualified', qualifier: 'a', name: 'P' };
 export const structText: StructType = 'P';
-export const structIdentifier: StructType = { $path: 'identifier', $value: 'P' };
+export const structIdentifier: StructType = { $path: 'identifier.simple', $value: 'P' };
 
 export const metavariable: V.BuildInput<RustMap, 'macro.identifier.metavariable'> = { $path: 'macro.identifier.metavariable', $value: 'x' };
 // @ts-expect-error a metavariable is its name's text, so it has no name slot

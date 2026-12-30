@@ -1039,6 +1039,8 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return { kinds: [263, 264, 265] };
 		case 'identifier.receiver':
 			return { kinds: [128] };
+		case 'identifier.simple':
+			return { kinds: [1, 129, 130, 504] };
 		case 'literal':
 			return {
 				kinds: [

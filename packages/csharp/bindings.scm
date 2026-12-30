@@ -1160,7 +1160,7 @@
 (default_expression) @literal.default
 
 ; ── identifier ────────────────────────────────────────────────────────────────────
-(identifier) @identifier
+(identifier) @identifier.simple
 (qualified_name) @identifier.qualified
 (alias_qualified_name) @identifier.qualified.alias
 (alias_qualified_name alias: (_) @qualifier)

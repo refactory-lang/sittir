@@ -15,8 +15,8 @@ type Item<T> = NonNullable<T> extends readonly (infer I)[] ? I : NonNullable<T>;
 type InImport = ReadAt<Item<V.Read<TypeScriptMap, 'clause.import.attributes'>['elements']>, 'element.pair'>;
 type InObject = ReadAt<Item<V.Read<TypeScriptMap, 'expression.collection.object'>['properties']>, 'element.pair'>;
 
-export const importKeyHoldsNoCall: Holds<InImport['key'], 'expression.call'> = false;
-export const objectKeyHoldsCalls: Holds<InObject['key'], 'expression.call'> = true;
+export const importKeyIsNeverComputed: Holds<InImport['key'], 'identifier.computed'> = false;
+export const objectKeyMayBeComputed: Holds<InObject['key'], 'identifier.computed'> = true;
 
 type InTypeQuery = ReadAt<V.Read<TypeScriptMap, 'type.expression.unary.typeof'>['expression'], 'expression.instantiation'>;
 type InExpression = ReadAt<Item<V.Read<TypeScriptMap, 'statement.return'>['expression']>, 'expression.instantiation'>;

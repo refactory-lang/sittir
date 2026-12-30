@@ -354,7 +354,7 @@ describe('the portable build table', () => {
 	});
 
 	it('reaches a kind a modifier presets only through the modifier', () => {
-		expect(armsOf('typescript', 'identifier').map((arm) => arm.kind)).not.toContain(typescript.kinds.PrivatePropertyIdentifier);
+		expect(armsOf('typescript', 'identifier.simple').map((arm) => arm.kind)).not.toContain(typescript.kinds.PrivatePropertyIdentifier);
 		expect(armOf('typescript', 'expression.member', typescript.kinds.MemberExpression).modifiers.privateName).toEqual({
 			presets: [{ steps: [{ key: 'property' }], builder: 'privatePropertyIdentifier' }]
 		});

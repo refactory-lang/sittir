@@ -14464,7 +14464,7 @@ function withImportTypeAttributes(node: object, setter: string, args: readonly u
 
 function buildImportType$patch(source: object, config: T.ImportType.Config): T.ImportType.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportType, [config]);
-	const { _source, _attributes, _qualifier, _type_arguments } = D.buildImportType$data(
+	const { _module, _attributes, _qualifier, _type_arguments } = D.buildImportType$data(
 		config,
 		buildTypeArguments,
 		buildTypes
@@ -14472,14 +14472,14 @@ function buildImportType$patch(source: object, config: T.ImportType.Config): T.I
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'import_type', {
-			source: _source,
+			module: _module,
 			attributes: _attributes,
 			qualifier: _qualifier,
 			typeArguments: _type_arguments
 		});
-	handle?.verifyStored?.(TSKindId.ImportType as const, { _source, _attributes, _qualifier, _type_arguments });
+	handle?.verifyStored?.(TSKindId.ImportType as const, { _module, _attributes, _qualifier, _type_arguments });
 	const node = setSlots(source, TSKindId.ImportType as const, [
-		{ at: 0, key: '_source', value: _source },
+		{ at: 0, key: '_module', value: _module },
 		{ at: 1, key: '_attributes', value: _attributes },
 		{ at: 2, key: '_qualifier', value: _qualifier },
 		{ at: 3, key: '_type_arguments', value: _type_arguments }
@@ -14489,7 +14489,7 @@ function buildImportType$patch(source: object, config: T.ImportType.Config): T.I
 function buildImportType$set(
 	source: object,
 	...[slot, input]:
-		| ['source', Partial<T.ImportType.Config>]
+		| ['module', Partial<T.ImportType.Config>]
 		| ['attributes', Partial<T.ImportType.Config>]
 		| ['qualifier', Partial<T.ImportType.Config>]
 		| ['typeArguments', Partial<T.ImportType.Config>]
@@ -14497,7 +14497,7 @@ function buildImportType$set(
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'source':
+			case 'module':
 			case 'attributes':
 			case 'qualifier':
 			case 'typeArguments':
@@ -14505,17 +14505,17 @@ function buildImportType$set(
 		}
 	}
 	switch (slot) {
-		case 'source': {
+		case 'module': {
 			const config = input;
-			const _source = config.source;
+			const _module = config.module;
 			return setSlot(
 				source,
 				TSKindId.ImportType as const,
 				'import_type',
 				0,
-				'source',
-				'_source',
-				_source
+				'module',
+				'_module',
+				_module
 			) as unknown as T.ImportType.Bound;
 		}
 		case 'attributes': {
@@ -14573,14 +14573,14 @@ function buildImportType$set(
 function withImportType(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'source':
+		case 'module':
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
 						node,
 						args,
 						{
-							slot: 'source',
+							slot: 'module',
 							kind: TSKindId.StringDouble as const,
 							items: 'elements',
 							optional: false,
@@ -14588,7 +14588,7 @@ function withImportType(node: object, setter: string, args: readonly unknown[]):
 							arrays: true,
 							alone: (kind) => kind === TSKindId.StringDouble
 						},
-						(value: Admit<T.String>) => buildImportType$set(node, 'source', { source: placeString(value) })
+						(value: Admit<T.String>) => buildImportType$set(node, 'module', { module: placeString(value) })
 					)
 				)
 			);

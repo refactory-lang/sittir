@@ -9,8 +9,8 @@ import typescript from '../src/index.ts';
 
 const { build } = await createEngine(typescript);
 
-build.importType({ source: './a.js' });
-build.importType({ source: ['./a.js'] });
+build.importType({ module: './a.js' });
+build.importType({ module: ['./a.js'] });
 build.exportDeclarationAll({ source: './a.js' });
 build.importStatement.clause({ importClause: 'A', source: './a.js' });
 // @ts-expect-error a number is no text of a string

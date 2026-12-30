@@ -1,6 +1,6 @@
 import { type LanguagePaths, withheldBuilds } from './builds.ts';
 import { composes, type Owned, type Plan, stubAlias, under } from './plan.ts';
-import { AUGMENTATION, EMPTY_LISTS_KEPT_APART, FEATURES, REFINED_BY, SUB_KIND_OF, aliasTargets, type FactValue, type Feature, type VocabularySource, byCodepoint, portableKindOfPath, portableRowHasFacts } from '@sittir/codegen/bindings';
+import { AUGMENTATION, EMPTY_LISTS_KEPT_APART, FEATURES, REFINED_BY, SUB_KIND_OF, aliasTargets, type FactValue, type Feature, type VocabularySource, byCodepoint, headOf, portableKindOfPath, portableRowHasFacts } from '@sittir/codegen/bindings';
 
 export const FEATURES_INDEX = `${FEATURES}/index.ts`;
 export const WITHHELD_BUILDS = 'withheld-builds.json';
@@ -208,11 +208,20 @@ function contractTree(p: Plan, unfit: UnfitRestated, languages: readonly Languag
 		...flags,
 		'\t}',
 		...languageTables(p, languages),
+		...defaultForms(p),
 		'\tinterface PathTree<G extends GrammarMap, M extends TreeMode> {',
 		...members(root).map((line) => `\t\t${line}`),
 		'\t}',
 		'}'
 	];
+}
+
+function defaultForms(p: Plan): string[] {
+	const forms = [...p.kinds.keys()].sort(byCodepoint).flatMap((path) => {
+		const head = headOf(p, path);
+		return head === undefined ? [] : [`\t\treadonly '${head}': '${path}';`];
+	});
+	return forms.length === 0 ? [] : ['\tinterface DefaultForms {', ...forms, '\t}'];
 }
 
 export function augmentation(source: VocabularySource, p: Plan, unfit: UnfitRestated = {}, languages: readonly LanguagePaths[] = []): string {
