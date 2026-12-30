@@ -758,7 +758,7 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 						record(
 							member('map', map.name),
 							member('kinds', 'PortableKinds'),
-							member('is', 'PortableIs'),
+							member('is', typeRef('PortableSurfaceGuards', 'PortableIs', 'PortableIds', 'PortableTexts', 'PortableStructurePaths', nodeType, 'TSKindId')),
 							member('build', typeQuery('portableBuild'))
 						)
 					)
@@ -825,13 +825,14 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 			)
 		),
 		pair('view', id('viewNode')),
-		...bound.flatMap(({ build, project }) => [
+		...bound.flatMap(({ build, project, structures }) => [
 			pair(
 				'portableModules',
 				freeze(
 					t.object(
 						pair('build', lambda([], loaded(build, dot(id('m'), 'portableBuild')))),
-						pair('project', lambda([], loaded(project, dot(id('m'), 'project'))))
+						pair('project', lambda([], loaded(project, dot(id('m'), 'project')))),
+						pair('structures', lambda([], loaded(structures, dot(id('m'), 'portableStructures'))))
 					)
 				)
 			),
@@ -842,14 +843,14 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 	);
 	const root = t.program({
 		statements: [
-			types('@sittir/types', 'IndentOption', 'KindTypes', 'LanguageAPI', 'LanguageHooks').$trivia.leading(header()),
+			types('@sittir/types', 'IndentOption', 'KindTypes', 'LanguageAPI', 'LanguageHooks', ...bound.map(() => 'PortableSurfaceGuards')).$trivia.leading(header()),
 			types('@sittir/common/utils', 'TreeHandle'),
 			imported('@sittir/common/engine', specifier('nativeLanguageEngine'), typeSpecifier('ParsedRoot')),
 			...modeImports,
 			imported('./is.js', specifier('isMember'), specifier('membersOf'), typeSpecifier('is')),
 			...bound.flatMap(({ surface, query, build, map }) => [
 				values(query, 'queryPaths', 'queryModifiers', 'querySlotModifiers'),
-				types(surface, 'PortableIs', 'PortableKinds'),
+				types(surface, 'PortableIds', 'PortableIs', 'PortableKinds', 'PortableStructurePaths', 'PortableTexts'),
 				types(build, 'portableBuild'),
 				types(map.module, map.name)
 			]),

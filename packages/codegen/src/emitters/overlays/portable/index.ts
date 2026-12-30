@@ -59,7 +59,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 	const typeOf = (kind: string) => findKindEntry(kindEntries, kind)?.id;
 	const readTest = (entry: ReadEntry) => readTestOf(entry, input.model, slotSubjectOf(nodeMap), presenceKeywordOf(nodeMap), typeOf);
 	const kindIdOf = (kind: string) => kindDiscriminantExpr(kind, nodeMap, kindEntries);
-	const root = namespaceTree(routes.readEntries, input.vocabulary.aliases);
+	const root = namespaceTree(routes.readEntries, input.vocabulary.aliases, [...input.vocabulary.kinds.keys()]);
 	const fixedText = fixedTextKinds(nodeMap, kindEntries);
 	const literals = [...valueTokensOf(routes, new Map(fixedText))].sort();
 	const modifierTest = (entry: ReadEntry) => readTest({ ...entry, guards: undefined });

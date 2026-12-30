@@ -11,7 +11,7 @@ pnpm add @sittir/types
 | `Language<API>` | A grammar descriptor with a lazily loaded implementation |
 | `LanguageAPI` | A grammar's builders, guards, kind IDs, root/node types, and options |
 | `Engine<API>` | The bound construction, parse, query, read, and render surface |
-| `PortableLanguageAPI`, `PortableEngine<API>` | An engine over the cross-language vocabulary: parse, project, build, render, kinds and guards by path |
+| `PortableLanguageAPI`, `PortableSurface<API>` | An engine over the cross-language vocabulary: parse, project, build, render, kinds and guards by path |
 | `EngineOptions<API>` | API selection, grammar render options, and interceptors |
 | `Rendered` | A render result with `toString`, `print`, and `save` |
 | `Types<Engine>` | The engine's grammar-indexed node type map |

@@ -79,7 +79,7 @@ describe.each(['object', 'arena'] as const)('a read never drops an ERROR, in %s 
 		expect(built).toBe(source);
 	});
 
-	it.each(['fn f() {\n    let @ mut x = 1;\n}\n', 'static @ mut X: i32 = 1;\n'])('%j builds its source back through the public portable engine', (source) => {
+	it.each(['fn f() {\n    let @ mut x = 1;\n}\n', 'static @ mut X: i32 = 1;\n'])('%j builds its source back through the public portable surface', (source) => {
 		const file = portableRs.build.file(portableRs.parse(source) as never);
 		expect(String(portableRs.render(file))).toBe(source);
 	});
