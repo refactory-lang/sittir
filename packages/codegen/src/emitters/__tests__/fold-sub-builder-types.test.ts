@@ -83,4 +83,20 @@ describe('a builder that forwards its arguments to the list it holds, where some
 		expect(strict.slice(0, -1)).toEqual(['T.EmptyHeld', built('{ readonly items: V }'), built('{ readonly items: A }'), built('{ readonly items: V }'), built('{ readonly items: A }'), built('{ readonly items: V }')]);
 		expect(loose.slice(0, -1)).toEqual(['T.EmptyHeld', built("FoldItems<A, TSKindId.Held, \"items\", false, true>"), built("FoldGiven<I, TSKindId.Held, \"items\">")]);
 	});
+
+	it('keeps the narrowed return where the list also takes the config of a group it holds, in both APIs', async () => {
+		const seated = RULES.replace('choice($.word, $.count)', 'choice($.word, $.count, $.pair)').concat(", pair: ($) => seq(field('left', $.word), ':', field('right', $.word))");
+		const raw = await evaluateTempGrammar({ extras: '/\\s/', rules: seated }, "edits: { pair: { '.': group() } }", {
+			bindings: "edits: { narrow: { 'held:': ($) => edit(copy('held'), { 'items:': edit(copy('items'), { 'item:': narrow.except($.count) }) }) } }"
+		});
+		const { nodeMap } = assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw)));
+		hydrateSlotRefs(nodeMap);
+		const { loose, strict } = emitBuilderNamespace(nodeMap);
+		const returnOf = (text: string, name: string): string => new RegExp(`export const ${name}\\$seated: (.*?) = (?:K|withEmptyForm)`).exec(text.replace(/\s+/g, ' '))?.[1]?.split(') => ').at(-1) ?? 'no such builder';
+		const built = (kind: string, keyed: boolean): string => `FoldBuilt<FoldItems<A, TSKindId.${kind}, "items", false, ${keyed}>, TSKindId.${kind}, T.FoldFacts>`;
+		expect(returnOf(strict, 'items')).toBe(built('Items', false));
+		expect(returnOf(loose, 'items')).toBe(built('Items', true));
+		expect(returnOf(strict, 'held')).toBe(`${built('Held', false)}>`);
+		expect(returnOf(loose, 'held')).toBe(`${built('Held', true)}>`);
+	});
 });

@@ -3164,13 +3164,15 @@ export class AssembledEnum extends AssembledLeaf<ChoiceRule> implements EnumShap
 	}
 }
 
+const subtypeRefOf = ({ name, storageKindId, ...armFacts }: SubtypeRef): NodeOrTerminal => ({ node: { kind: 'unresolved-ref', name }, storageKindId, ...armFacts, multiplicity: 'single' });
+
 export class AssembledSupertype extends AssembledNodeBase<SupertypeRule | ChoiceRule> implements SupertypeShape {
 	readonly modelType = 'supertype' as const;
 
 	override get transparent(): boolean {
 		return true;
 	}
-	readonly #subtypes: readonly NodeOrTerminal[];
+	#subtypes: readonly NodeOrTerminal[];
 	readonly variantOwner: string;
 	readonly declared: boolean;
 	readonly subtypeParseNames: Readonly<Record<string, string>> | undefined;
@@ -3191,14 +3193,13 @@ export class AssembledSupertype extends AssembledNodeBase<SupertypeRule | Choice
 		const restamps = rule.type === SUPERTYPE ? subtypeRestampPairsOf(rule) : [];
 		this.subtypeRestampPairs = restamps.length > 0 ? restamps : undefined;
 		this.variantOwner = copyBaseOf(opts.provenance?.splitFrom)(kind);
-		this.#subtypes = subtypes.map(
-			({ name, storageKindId, ...armFacts }): NodeOrTerminal => ({
-				node: { kind: 'unresolved-ref', name },
-				storageKindId,
-				...armFacts,
-				multiplicity: 'single'
-			})
-		);
+		this.#subtypes = subtypes.map(subtypeRefOf);
+	}
+
+	holdAlso(other: SubtypeRef): void {
+		const at = this.#subtypes.findLastIndex((ref) => isNodeRef(ref) && storageKindOfRef(ref.node) === other.name);
+		this.#subtypes = this.#subtypes.toSpliced(at + 1, 0, subtypeRefOf(other));
+		this.#referenceSubtypes = undefined;
 	}
 
 	#referenceSubtypes: readonly NodeBackedRef[] | undefined;

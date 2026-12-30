@@ -92,6 +92,16 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 		expect(arena.signature).toBe(object.signature);
 	});
 
+	it('times each edit in place of each updated list, the same prints in both node storages', () => {
+		const object = run({ kind: 'update', grammar: 'rust', storage: 'object', warmupMs: 0, count: 1 });
+		const arena = run({ kind: 'update', grammar: 'rust', storage: 'arena', warmupMs: 0, count: 2 });
+		const steps = ['firstRenameMs', 'secondRenameMs', 'repeatRenameMs', 'reverseMs', 'printMs', 'renameAfterPrintMs', 'reverseAfterPrintMs', 'firstReverseMs'];
+		expect(Object.keys(arena.rows).sort()).toEqual([800, 6400].flatMap((n) => steps.map((step) => `update.${n} updated items.${step}`)).sort());
+		for (const times of Object.values(arena.rows)) expect(times).toHaveLength(2);
+		expect(arena.byEntry?.map((entry) => entry.name)).toEqual(['800 updated items', '6400 updated items']);
+		expect(arena.signature).toBe(object.signature);
+	});
+
 	it('measures retained and held memory once, in bytes, with heap and external apart', () => {
 		const retained = run({ kind: 'memory', grammar: 'rust', storage: 'object', warmupMs: 0, count: 1 });
 		expect(retained.rows['memory.heapUsedBytes']![0]).toBeGreaterThan(0);
