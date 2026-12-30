@@ -210,7 +210,7 @@ export const _slotRe_buildStringLiteralEncoding_suffix = /^(?:u8|U8)$/u;
 export const _slotRe_buildRawStringLiteralText_suffix = _slotRe_buildStringLiteralEncoding_suffix;
 export const _slotRe_buildShebangDirective_content = /^(?:(?:[^\x0A]*))$/u;
 export const _slotRe_buildCommentArm1_content = /^(?:(?:[^\n\r]*))$/u;
-export const _slotRe_buildCommentArm2_content = /^(?:(?:[^*]*\*+([^/*][^*]*\*+)*))$/u;
+export const _slotRe_buildCommentArm2_content = /^(?:(?:([^*]|\*+[^*/])*\**))$/u;
 export const _slotRe_buildIntegerLiteralDecimal_content = /^(?:(?:([0-9][0-9_]*[0-9]|[0-9])))$/u;
 export const _slotRe_buildIntegerLiteralDecimal_suffix = /^(?:ul|uL|Ul|UL|lu|lU|Lu|LU|u|U|l|L)$/u;
 export const _slotRe_buildIntegerLiteralHex_radix_prefix = /^(?:0x|0X)$/u;
@@ -261,9 +261,9 @@ export const _slotRe_buildRawStringEnd_quotes = _slotRe_buildInterpolationStartQ
 export const _delimited_buildCommentArm2: DelimitedSpec = {
 	kind: 'comment_arm2',
 	id: TSKindId.CommentArm2 as const,
-	excluded: /[\u{a}\u{d}\u{2f}]/u,
+	excluded: /[\u{a}\u{d}\u{2a}]/u,
 	open: '/*',
-	close: '/',
+	close: '*/',
 	host: '$r'
 };
 export const _delimited_buildInterpolatedStringExpressionRegular: DelimitedSpec = {
@@ -2823,7 +2823,7 @@ export function buildCommentArm2$data(input: string, affix: boolean): Pick<T.Com
 	if (!affix) {
 		if (typeof input !== 'string')
 			throw new Error(`comment_arm2.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '/*', '/', 'comment_arm2');
+		value = unaffixed(input, '/*', '*/', 'comment_arm2');
 	}
 	const _content = value;
 	if (typeof _content !== 'string')

@@ -14661,7 +14661,7 @@ export function coerceToCommentArm2(input: T.CommentArm2.Loose): ReturnType<type
 				input,
 				'content',
 				() =>
-					typeof input === 'string' ? spelledInterior(input, '/*', '/', F._slotRe_buildCommentArm2_content) : input,
+					typeof input === 'string' ? spelledInterior(input, '/*', '*/', F._slotRe_buildCommentArm2_content) : input,
 				TSKindId.CommentArm2
 			),
 			'CommentArm2.content'

@@ -9674,7 +9674,7 @@
 						"via": [],
 						"plan": {
 							"op": "match",
-							"pattern": "^///",
+							"pattern": "^///([^/]|$)",
 							"self": true
 						}
 					}
@@ -9699,7 +9699,7 @@
 						"via": [],
 						"plan": {
 							"op": "match",
-							"pattern": "^/\\*\\*",
+							"pattern": "^/\\*\\*[^*/]",
 							"self": true
 						}
 					}

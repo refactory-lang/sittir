@@ -22060,8 +22060,8 @@ export namespace BlockComment {
 	}
 	export type Loose = LooseFor<TSKindId.BlockComment>;
 	export type LooseConfig = LooseConfigFor<TSKindId.BlockComment>;
-	export type BuildArgs = [content: string, affix?: true] | [text: `/*${string}/`, affix: false];
-	export type LooseArgs = [content: string, affix?: true] | [text: `/*${string}/`, affix: false];
+	export type BuildArgs = [content: string, affix?: true] | [text: `/*${string}*/`, affix: false];
+	export type LooseArgs = [content: string, affix?: true] | [text: `/*${string}*/`, affix: false];
 	export type Kind = TSKindId.BlockComment;
 }
 

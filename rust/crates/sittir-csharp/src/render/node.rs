@@ -38073,7 +38073,7 @@ fn prepare_comment_arm1<N: CommentArm1Prepare + ?Sized>(node: &mut N, overlay: &
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::COMMENT_ARM2, interior = "^/\\*(?<content>(?:[^*]*\\*+(?:[^/*][^*]*\\*+)*))/$", affixes =("/*", "/"), words = 3, fields = CommentArm2Fields, prepare = CommentArm2Prepare, view = CommentArm2NodeRecord, prepare_fn = prepare_comment_arm2)]
+#[node(kind = kind::COMMENT_ARM2, interior = "^/\\*(?<content>(?:(?:[^*]|\\*+[^*\\/])*\\**))\\*/$", affixes =("/*", "*/"), words = 3, fields = CommentArm2Fields, prepare = CommentArm2Prepare, view = CommentArm2NodeRecord, prepare_fn = prepare_comment_arm2)]
 pub struct CommentArm2Node {
     #[wire(key = "$_layout")]
     #[layout]
@@ -59971,7 +59971,7 @@ fn render_comment_arm2<N: CommentArm2Fields + ?Sized>(node: &N, w: &mut dyn ::si
     w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
     w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
-    w.text("/")?;
+    w.text("*/")?;
     Ok(())
 }
 

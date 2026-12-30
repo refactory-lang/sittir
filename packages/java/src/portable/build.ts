@@ -80776,7 +80776,7 @@ const comment_block$118 = (input: PathInput<JavaMap, 'comment.block'>): ReturnTy
 const comment_block_doc$118 = (input: PathInput<JavaMap, 'comment.block.doc'>): ReturnType<typeof b.blockComment> => {
 	refuseUnheld('comment.block.doc', input, ['$value']);
 	const text = input.$value;
-	if (!new RegExp('^/\\*\\*', 'u').test('/*' + text + '/'))
+	if (!new RegExp('^/\\*\\*[^/]', 'u').test('/*' + text + '*/'))
 		throw new Error('portable build: the block_comment built for comment.block.doc does not read as comment.block.doc');
 	return b.blockComment(text);
 };

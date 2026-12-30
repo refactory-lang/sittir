@@ -621,7 +621,7 @@
 (comment_block) @comment.block
 (comment_line) @comment.line
 (html_comment) @comment.html
-((comment_block) @comment.block.doc (#match? @comment.block.doc "^/\\*\\*"))
+((comment_block) @comment.block.doc (#match? @comment.block.doc "^/\\*\\*[^/]"))
 
 ; ── keyword / punctuation ──────────────────────────────────────────────────────
 ["function" "class" "interface" "type" "enum" "namespace" "let" "const" "var"] @keyword.declaration

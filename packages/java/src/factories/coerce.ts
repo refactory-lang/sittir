@@ -8664,7 +8664,7 @@ export function coerceToBlockComment(input: T.BlockComment.Loose): ReturnType<ty
 				input,
 				'content',
 				() =>
-					typeof input === 'string' ? spelledInterior(input, '/*', '/', F._slotRe_buildBlockComment_content) : input,
+					typeof input === 'string' ? spelledInterior(input, '/*', '*/', F._slotRe_buildBlockComment_content) : input,
 				TSKindId.BlockComment
 			),
 			'BlockComment.content'

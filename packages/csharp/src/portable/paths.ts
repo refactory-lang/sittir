@@ -888,7 +888,7 @@ const holds73 = (items: any) => items.some((item0: any) => valueText(item0, fixe
 export const pathOf167 = (node: any): any => {
 	const held0 = [node].some((item0: any): any => {
 		const text0 = valueText(item0, fixedText);
-		return text0 !== undefined && text0.startsWith('///');
+		return text0 !== undefined && /^\/\/\/([^/]|$)/u.test(text0);
 	});
 	if (held0) return 'comment.line.doc';
 	return 'comment.line';
@@ -897,7 +897,7 @@ export const pathOf167 = (node: any): any => {
 export const pathOf168 = (node: any): any => {
 	const held0 = [node].some((item0: any): any => {
 		const text0 = valueText(item0, fixedText);
-		return text0 !== undefined && text0.startsWith('/**');
+		return text0 !== undefined && /^\/\*\*[^*/]/u.test(text0);
 	});
 	if (held0) return 'comment.block.doc';
 	return 'comment.block';

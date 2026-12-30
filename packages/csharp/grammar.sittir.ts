@@ -8,6 +8,7 @@ import type { ChoiceRule, GrammarRule, StringRule, SymbolRule, TokenRule } from 
 import type { RuntimeRule } from '@sittir/model/runtime-shapes';
 import type { AuthoringRule } from '../codegen/src/grammar-shapes/authoring-rule.ts';
 import type { WitnessFormItem } from '../codegen/src/dsl/primitives/rule-cause.ts';
+import { blockCommentEnd, blockCommentText } from '../codegen/src/dsl/shared-comments.ts';
 import { decimalExponent } from '../codegen/src/dsl/shared-numbers.ts';
 import { sharedPunctuation } from '../codegen/src/dsl/shared-punctuation.ts';
 import { alias, arm, copy, edit, enrich, field, match, narrow, prec, preference, reauthored, refine, role, token, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
@@ -340,6 +341,7 @@ export default grammar(enrich(base), wire({
 		}
 	},
 	edits: {
+		comment: { '1/0/1': blockCommentText, '1/0/2': blockCommentEnd },
 		operator_declaration: { 1: optionalModifiers },
 		field_declaration: { 1: optionalModifiers },
 		event_field_declaration: { 1: optionalModifiers },

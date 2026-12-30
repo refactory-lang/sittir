@@ -1185,8 +1185,8 @@
 ; ── comment ───────────────────────────────────────────────────────────────────────
 (comment_arm1) @comment.line
 (comment_arm2) @comment.block
-((comment_arm1) @comment.line.doc (#match? @comment.line.doc "^///"))
-((comment_arm2) @comment.block.doc (#match? @comment.block.doc "^/\\*\\*"))
+((comment_arm1) @comment.line.doc (#match? @comment.line.doc "^///([^/]|$)"))
+((comment_arm2) @comment.block.doc (#match? @comment.block.doc "^/\\*\\*[^*/]"))
 
 ; ── directive ─────────────────────────────────────────────────────────────────────
 

@@ -14290,7 +14290,7 @@ function objectCommentArm1$view(data: NodeData, handle: EngineHandle | undefined
 }
 
 export function buildCommentArm2(content: string, affix?: true): T.CommentArm2.Bound;
-export function buildCommentArm2(text: `/*${string}/`, affix: false): T.CommentArm2.Bound;
+export function buildCommentArm2(text: `/*${string}*/`, affix: false): T.CommentArm2.Bound;
 export function buildCommentArm2(input: string, affix: boolean = true): T.CommentArm2.Bound {
 	const { _content } = D.buildCommentArm2$data(input, affix);
 	const handle = currentHandle();
