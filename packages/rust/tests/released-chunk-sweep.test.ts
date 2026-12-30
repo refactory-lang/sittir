@@ -113,4 +113,29 @@ describe('a read whose sources chunk number comes back after every number was ha
 		expect(chunkOf(recordOf(list[0])!, root.$tree.arena.format)).toBeLessThan(highest);
 		expect(String(root.$with.statements(...list))).toBe('fn c() {}\nfn b() {}\n');
 	});
+
+	it('leaves the record that stands there now alone when the earlier one is disposed of again', async () => {
+		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
+		const source = Array.from({ length: 4000 }, (_, n) => `fn f${n}() {}\n`).join('');
+		const earlier = new Map<number, any>();
+		for (let n = 0; n < 30; n++) {
+			const root = rs.parse(source);
+			earlier.set(recordOf(root)!, root);
+			root[Symbol.dispose]();
+			await nextTurn();
+		}
+		for (const root of earlier.values()) expect(() => root.statements()).toThrow('the chunk its record was in is freed');
+		await everyNumberHandedOut(rs);
+		let second = rs.parse(source);
+		for (let tries = 0; !earlier.has(recordOf(second)!) && tries < 100; tries++) {
+			second[Symbol.dispose]();
+			rs.parse('fn q() {}\n')[Symbol.dispose]();
+			second = rs.parse(source);
+		}
+		const first = earlier.get(recordOf(second)!);
+		expect(first).toBeDefined();
+		first[Symbol.dispose]();
+		expect(() => first.statements()).toThrow('the chunk its record was in is freed');
+		expect(second.statements()[3999].name().$text()).toBe('f3999');
+	});
 });

@@ -132,10 +132,10 @@ fn.$render(); // "// entry point\nfn start() {}"
 
 Use per-kind exported types for language-specific code, or `Engine<LanguageAPI>` and the engine type map for generic utilities. Create an engine with `api: 'strict'` for strict construction; it loads only the strict builder namespace.
 
-## The portable engine
+## The portable surface
 
 `api: 'portable'` selects an engine over a vocabulary shared by every language with bindings. Its `parse` gives the source as plain structures named by vocabulary path, so one tool can read Python, Rust and TypeScript with the same code; its `build` has one function per path, and its `render` writes what they return. A node the vocabulary can't express stays in its slot as the node itself, and a build puts it back as it is.
 
-Use the grammar-specific engine for queries, edits and anything a single language's syntax decides, and `project` to read one of its nodes as a structure. The [runtime example](../packages/common/README.md#the-portable-engine) shows both halves, and which languages build what they read.
+Use the grammar-specific engine for queries, edits and anything a single language's syntax decides, and `project` to read one of its nodes as a structure. The [runtime example](../packages/common/README.md#the-portable-surface) shows both halves, and which languages build what they read.
 
 See [shared types](../packages/types/README.md), the generated declarations, and [architecture](../.claude/architecture.md) for the type families and runtime boundaries.

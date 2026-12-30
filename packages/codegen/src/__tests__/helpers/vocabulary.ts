@@ -8,6 +8,8 @@ export const EMPTY_VOCABULARY: Vocabulary = {
 	modifiers: new Set(),
 	synonyms: { levels: new Map(), modifiers: new Map() },
 	slots: () => new Map(),
+	slotsOfEveryComposition: () => new Map(),
+	emptyListsKeptApart: new Map(),
 	featuresOf: () => new Set(),
 	composedAs: () => EMPTY_VOCABULARY
 };
@@ -22,6 +24,8 @@ export const declaredVocabulary = (own: Readonly<Record<string, Readonly<Record<
 		kinds,
 		modifiers: new Set(Object.values(own).flatMap((slots) => Object.entries(slots).flatMap(([name, declared]) => (slotOf(declared).modifier ? [name] : [])))),
 		slots: (path) => kinds.get(path)?.own ?? new Map(),
+		slotsOfEveryComposition: (path) => kinds.get(path)?.own ?? new Map(),
+		emptyListsKeptApart: new Map(),
 		composedAs: () => built
 	};
 	return built;
@@ -32,6 +36,8 @@ export const modifierVocabulary = (...flags: readonly string[]): Vocabulary => {
 		...EMPTY_VOCABULARY,
 		modifiers: new Set(flags),
 		slots: () => new Map(flags.map((flag) => [flag, { optional: true, modifier: true }])),
+		slotsOfEveryComposition: () => new Map(flags.map((flag) => [flag, { optional: true, modifier: true }])),
+		emptyListsKeptApart: new Map(),
 		composedAs: () => built
 	};
 	return built;

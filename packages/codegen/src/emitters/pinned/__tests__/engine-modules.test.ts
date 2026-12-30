@@ -96,13 +96,15 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the engine modules through the
 		);
 		for (const line of [
 			"import { queryPaths, queryModifiers, querySlotModifiers } from './portable/query.js';\n",
-			"import type { PortableIs, PortableKinds } from './portable/index.js';\n",
+			"import type {\n\tPortableIds,\n\tPortableIs,\n\tPortableKinds,\n\tPortableStructurePaths,\n\tPortableTexts\n} from './portable/index.js';\n",
 			"import { buildBlockComment } from './factories/raw.js';\n",
 			"import { comment } from './factories/coerce.js';\n",
 			'build: (text: string) => buildBlockComment(text as `/*${string}/`, false)',
 			'rootKinds: Object.freeze([1, 2]),',
 			"build: () => import('./portable/build.js').then((m) => m.portableBuild),",
-			"project: () => import('./portable/project.js').then((m) => m.project)",
+			"project: () => import('./portable/project.js').then((m) => m.project),",
+			"structures: () => import('./portable/structures.js').then((m) => m.portableStructures)",
+			'readonly is: PortableSurfaceGuards<',
 			'readonly map: RustMap;',
 			'readonly build: typeof portableBuild;',
 			'queryPaths,\n\tqueryModifiers,\n\tquerySlotModifiers\n'
