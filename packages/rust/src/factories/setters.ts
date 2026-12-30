@@ -22785,7 +22785,7 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 		case 230 /* UseAsClause */:
 			return setter === 'path' || setter === 'name' ? 1 : undefined;
 		case 231 /* UseWildcard */:
-			return setter === 'useWildcardGroup' ? 1 : undefined;
+			return setter === 'useWildcardGroup' || setter === 'path' ? 1 : undefined;
 		case 233 /* SelfParameter */:
 			return setter === 'reference' || setter === 'lifetime' || setter === 'mutable' ? 1 : undefined;
 		case 234 /* VariadicParameter */:
@@ -22855,7 +22855,13 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 		case 292 /* MatchExpression */:
 			return setter === 'subject' ? 1 : undefined;
 		case 295 /* LastMatchArm */:
-			return setter === 'match' || setter === 'body' || setter === 'trailingComma' ? 1 : undefined;
+			return setter === 'match' ||
+				setter === 'body' ||
+				setter === 'trailingComma' ||
+				setter === 'pattern' ||
+				setter === 'condition'
+				? 1
+				: undefined;
 		case 296 /* MatchPattern */:
 			return setter === 'pattern' || setter === 'condition' ? 1 : undefined;
 		case 297 /* WhileExpression */:
@@ -22907,7 +22913,10 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 		case 332 /* StringLiteral */:
 			return setter === 'stringOpen' ? 1 : undefined;
 		case 333 /* RawStringLiteral */:
-			return setter === 'rawStringLiteralStart' || setter === 'stringContent' || setter === 'rawStringLiteralEnd'
+			return setter === 'rawStringLiteralStart' ||
+				setter === 'stringContent' ||
+				setter === 'rawStringLiteralEnd' ||
+				setter === 'prefix'
 				? 1
 				: undefined;
 		case 337 /* LineComment */:
@@ -23017,9 +23026,9 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 		case 405 /* ExpressionStatementTerminated */:
 			return setter === 'expression' ? 1 : undefined;
 		case 406 /* MatchArmExpression */:
-			return setter === 'match' || setter === 'body' ? 1 : undefined;
+			return setter === 'match' || setter === 'body' || setter === 'pattern' || setter === 'condition' ? 1 : undefined;
 		case 407 /* MatchArmBlock */:
-			return setter === 'match' || setter === 'body' ? 1 : undefined;
+			return setter === 'match' || setter === 'body' || setter === 'pattern' || setter === 'condition' ? 1 : undefined;
 		case 409 /* LineCommentDocOuter */:
 			return setter === 'doc' ? 1 : undefined;
 		case 410 /* LineCommentDocInner */:
@@ -23081,7 +23090,7 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 		case 459 /* AttributedParameterReceiver */:
 			return setter === 'content' ? 1 : undefined;
 		case 460 /* ParametersElementsReceiver */:
-			return setter === 'receiver' ? 1 : undefined;
+			return setter === 'receiver' || setter === 'content' ? 1 : undefined;
 		case 496 /* ClosureParameter */:
 			return setter === 'content' ? 1 : undefined;
 		case 497 /* ConstPattern */:

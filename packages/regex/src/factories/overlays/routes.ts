@@ -839,7 +839,6 @@ export const namedCapturingGroup$lparenQmarkLt = <PF extends (...args: never[]) 
 	counted(
 		(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 			_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
-		'named_capturing_group.lparenQmarkLt',
 		1
 	);
 
@@ -851,7 +850,6 @@ export const namedCapturingGroup$lparenQmarkPLt = <PF extends (...args: never[])
 	counted(
 		(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 			_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
-		'named_capturing_group.lparenQmarkPLt',
 		1
 	);
 
@@ -869,7 +867,6 @@ export const termGroup$startAssertion = <PF extends (...args: never[]) => unknow
 					: { quantifier: value, content: pins.content },
 				options
 			),
-		'term_group.startAssertion',
 		1
 	);
 
@@ -887,7 +884,6 @@ export const termGroup$endAssertion = <PF extends (...args: never[]) => unknown>
 					: { quantifier: value, content: pins.content },
 				options
 			),
-		'term_group.endAssertion',
 		1
 	);
 
@@ -905,7 +901,6 @@ export const termGroup$boundaryAssertion = <PF extends (...args: never[]) => unk
 					: { quantifier: value, content: pins.content },
 				options
 			),
-		'term_group.boundaryAssertion',
 		1
 	);
 
@@ -923,7 +918,6 @@ export const termGroup$nonBoundaryAssertion = <PF extends (...args: never[]) => 
 					: { quantifier: value, content: pins.content },
 				options
 			),
-		'term_group.nonBoundaryAssertion',
 		1
 	);
 
@@ -942,7 +936,6 @@ export const termGroup$lookaroundAssertion = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
 		},
-		'term_group.lookaroundAssertion',
 		1
 	);
 
@@ -961,7 +954,6 @@ export const termGroup$patternCharacter = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 		},
-		'term_group.patternCharacter',
 		1
 	);
 
@@ -985,7 +977,6 @@ export const termGroup$characterClass = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 		},
-		'term_group.characterClass',
 		1
 	);
 
@@ -1004,7 +995,6 @@ export const termGroup$posixCharacterClass = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
 		},
-		'term_group.posixCharacterClass',
 		1
 	);
 
@@ -1022,7 +1012,6 @@ export const termGroup$anyCharacter = <PF extends (...args: never[]) => unknown>
 					: { quantifier: value, content: pins.content },
 				options
 			),
-		'term_group.anyCharacter',
 		1
 	);
 
@@ -1041,7 +1030,6 @@ export const termGroup$decimalEscape = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 		},
-		'term_group.decimalEscape',
 		1
 	);
 
@@ -1060,7 +1048,6 @@ export const termGroup$characterClassEscape = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
 		},
-		'term_group.characterClassEscape',
 		1
 	);
 
@@ -1079,7 +1066,6 @@ export const termGroup$controlEscape = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 		},
-		'term_group.controlEscape',
 		1
 	);
 
@@ -1098,7 +1084,6 @@ export const termGroup$controlLetterEscape = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 		},
-		'term_group.controlLetterEscape',
 		1
 	);
 
@@ -1117,7 +1102,6 @@ export const termGroup$identityEscape = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
 		},
-		'term_group.identityEscape',
 		1
 	);
 
@@ -1136,7 +1120,6 @@ export const termGroup$backreferenceEscape = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
 		},
-		'term_group.backreferenceEscape',
 		1
 	);
 
@@ -1155,7 +1138,6 @@ export const termGroup$namedGroupBackreference = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
 		},
-		'term_group.namedGroupBackreference',
 		1
 	);
 
@@ -1174,7 +1156,6 @@ export const termGroup$anonymousCapturingGroup = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
 		},
-		'term_group.anonymousCapturingGroup',
 		1
 	);
 
@@ -1198,7 +1179,6 @@ export const termGroup$namedCapturingGroup = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 		},
-		'term_group.namedCapturingGroup',
 		1
 	);
 
@@ -1217,7 +1197,6 @@ export const termGroup$nonCapturingGroup = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
 		},
-		'term_group.nonCapturingGroup',
 		1
 	);
 
@@ -1238,7 +1217,6 @@ export const termGroup$enable = <PF extends (config: never) => unknown, CF exten
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 		},
-		'term_group.enable',
 		1
 	);
 
@@ -1259,7 +1237,6 @@ export const termGroup$toggle = <PF extends (config: never) => unknown, CF exten
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 		},
-		'term_group.toggle',
 		1
 	);
 
@@ -1280,7 +1257,6 @@ export const termGroup$disable = <PF extends (config: never) => unknown, CF exte
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 		},
-		'term_group.disable',
 		1
 	);
 
@@ -1299,7 +1275,6 @@ export const termGroup$lookaroundAssertion$lookaheadAssertion = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 		},
-		'term_group.lookaroundAssertion.lookaheadAssertion',
 		1
 	);
 
@@ -1318,7 +1293,6 @@ export const termGroup$lookaroundAssertion$lookbehindAssertion = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 		},
-		'term_group.lookaroundAssertion.lookbehindAssertion',
 		1
 	);
 
@@ -1337,7 +1311,6 @@ export const termGroup$lookaroundAssertion$lookaheadAssertion$eq = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 		},
-		'term_group.lookaroundAssertion.lookaheadAssertion.eq',
 		1
 	);
 
@@ -1356,7 +1329,6 @@ export const termGroup$lookaroundAssertion$lookaheadAssertion$bang = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 		},
-		'term_group.lookaroundAssertion.lookaheadAssertion.bang',
 		1
 	);
 
@@ -1375,7 +1347,6 @@ export const termGroup$lookaroundAssertion$lookbehindAssertion$eq = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 		},
-		'term_group.lookaroundAssertion.lookbehindAssertion.eq',
 		1
 	);
 
@@ -1394,7 +1365,6 @@ export const termGroup$lookaroundAssertion$lookbehindAssertion$bang = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 		},
-		'term_group.lookaroundAssertion.lookbehindAssertion.bang',
 		1
 	);
 
@@ -1413,7 +1383,6 @@ export const termGroup$characterClassEscape$arm = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 		},
-		'term_group.characterClassEscape.arm',
 		1
 	);
 
@@ -1432,7 +1401,6 @@ export const termGroup$characterClassEscape$unicodeCharacterEscape = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 		},
-		'term_group.characterClassEscape.unicodeCharacterEscape',
 		1
 	);
 
@@ -1451,7 +1419,6 @@ export const termGroup$namedCapturingGroup$lparenQmarkLt = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 		},
-		'term_group.namedCapturingGroup.lparenQmarkLt',
 		1
 	);
 
@@ -1470,7 +1437,6 @@ export const termGroup$namedCapturingGroup$lparenQmarkPLt = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 		},
-		'term_group.namedCapturingGroup.lparenQmarkPLt',
 		1
 	);
 
@@ -1511,7 +1477,6 @@ export const countQuantifierArm$countQuantifierGroup = <
 				options as never
 			);
 		},
-		'count_quantifier_arm.countQuantifierGroup',
 		1
 	);
 
@@ -1532,7 +1497,6 @@ export const countQuantifier$arm = <PF extends (config: never) => unknown, CF ex
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 		},
-		'count_quantifier.arm',
 		1
 	);
 
@@ -1551,7 +1515,6 @@ export const countQuantifier$arm$countQuantifierGroup = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 		},
-		'count_quantifier.arm.countQuantifierGroup',
 		1
 	);
 
@@ -1575,6 +1538,5 @@ export const unicodePropertyValueExpression$unicodePropertyValueExpressionGroup 
 				options as never
 			);
 		},
-		'unicode_property_value_expression.unicodePropertyValueExpressionGroup',
 		1
 	);

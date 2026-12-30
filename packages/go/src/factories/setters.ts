@@ -13110,7 +13110,7 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 		case 222 /* VariadicArgument */:
 			return setter === 'expression' ? 1 : undefined;
 		case 223 /* SpecialArgumentList */:
-			return setter === 'specialArgumentListGroup' ? 1 : undefined;
+			return setter === 'specialArgumentListGroup' || setter === 'type' || setter === 'trailingComma' ? 1 : undefined;
 		case 225 /* SelectorExpression */:
 			return setter === 'object' || setter === 'property' ? 1 : undefined;
 		case 226 /* IndexExpression */:

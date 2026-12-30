@@ -24,27 +24,44 @@ function builders(table: unknown, path: string, seen: Set<unknown>): (readonly [
 	return [...own, ...Object.entries(table).flatMap(([key, held]) => builders(held, `${path}.${key}`, seen))];
 }
 
-const accepted = (build: Builder, args: readonly unknown[]): boolean => {
+const refusalOf = (build: Builder, args: readonly unknown[]): string | undefined => {
 	try {
 		build(...args);
-		return true;
-	} catch {
-		return false;
+		return undefined;
+	} catch (error) {
+		return (error as Error).message;
 	}
+};
+
+const snake = (key: string): string => key.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`);
+
+// `build.globalStatement.return` is refused as `global_statement.return`; a hidden kind keeps its `_`.
+const misnamed = (path: string, refusal: string): boolean => {
+	const named = /^(\S+): takes \d+ arguments?, not \d+$/.exec(refusal)?.[1];
+	if (named === undefined) return false;
+	const [, root, ...route] = path.split('.');
+	return named.replace(/^_/, '') !== [snake(root!), ...route].join('.').replace(/^_/, '');
 };
 
 describe.each(allGrammars())('%s', (grammar) => {
 	const portable = topLayerPath(grammarPackage(grammar)).endsWith(BINDINGS_MODULE);
 
-	it('has no builder that drops an argument it has no place for, under the runtime check', async () => {
+	it('has no builder that drops an argument it has no place for, and names each by its path, under the runtime check', async () => {
 		const language = ((await import(join(grammarPackageDir(grammar), 'src/index.ts'))) as { default: Parameters<typeof createEngine>[0] }).default;
 		const dropped: string[] = [];
+		const wrong: string[] = [];
 		for (const api of ['default', 'strict', ...(portable ? ['portable'] : [])]) {
 			using engine = (await createEngine(language, { api, verifyStructure: 'runtime' } as never)) as unknown as { readonly build: unknown } & Disposable;
 			const all = builders(engine.build, 'build', new Set());
 			expect(all.length).toBeGreaterThan(0);
-			dropped.push(...all.flatMap(([path, build]) => (CALLS.some((args) => accepted(build, args)) ? [`${api} ${path}`] : [])));
+			for (const [path, build] of all) {
+				const refusals = CALLS.map((args) => refusalOf(build, args));
+				if (refusals.includes(undefined)) dropped.push(`${api} ${path}`);
+				const named = refusals.find((refusal) => refusal !== undefined && misnamed(path, refusal));
+				if (named !== undefined && api !== 'portable') wrong.push(`${api} ${path}: ${named}`);
+			}
 		}
 		expect(dropped).toEqual([]);
+		expect(wrong).toEqual([]);
 	});
 });

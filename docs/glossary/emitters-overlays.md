@@ -532,13 +532,11 @@ After each path's function it marks it with one argument, under its path as the 
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::RouteParent`
 
-What a route needs of the kind it builds: the kind's name, the name a refusal gives the route, and whether its builder has an options place.
+What a route needs of the kind it builds: the kind's name, and whether its builder has an options place.
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::routeParentOf`
 
 `parent` as a `RouteParent`. Only a builder that takes exactly one argument has no options place; one that takes any number keeps it.
-
-`label` is what a refusal calls the route: the parent's kind and, for a sub-builder or a named form, the path it is mounted at (`global_statement.break`), taken from `emittedArmPath`, which also decides the mount, so the two cannot disagree. A seat or a default form is reached by calling the parent itself, so its label is the kind alone.
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::wrappedArrow`
 

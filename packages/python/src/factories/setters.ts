@@ -15293,7 +15293,7 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 		case 225 /* Subscript */:
 			return setter === 'object' ? 1 : undefined;
 		case 226 /* Slice */:
-			return setter === 'start' || setter === 'stop' || setter === 'step' ? 1 : undefined;
+			return setter === 'start' || setter === 'stop' || setter === 'step' || setter === 'expression' ? 1 : undefined;
 		case 227 /* Call */:
 			return setter === 'callee' ? 1 : undefined;
 		case 228 /* TypedParameter */:
@@ -15331,7 +15331,7 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 		case 249 /* ConditionalExpression */:
 			return setter === 'consequence' || setter === 'condition' || setter === 'alternative' ? 1 : undefined;
 		case 251 /* String */:
-			return setter === 'stringStart' || setter === 'stringEnd' ? 1 : undefined;
+			return setter === 'stringStart' || setter === 'stringEnd' || setter === 'prefix' ? 1 : undefined;
 		case 253 /* Interpolation */:
 			return setter === 'expression' || setter === 'debug' || setter === 'conversion' ? 1 : undefined;
 		case 260 /* Await */:

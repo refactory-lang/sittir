@@ -25366,7 +25366,7 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 		case 232 /* SwitchCase */:
 			return setter === 'labels' ? 1 : undefined;
 		case 234 /* CatchClause */:
-			return setter === 'catchClauseGroup' ? 1 : undefined;
+			return setter === 'catchClauseGroup' || setter === 'parameter' || setter === 'type' ? 1 : undefined;
 		case 236 /* ParenthesizedExpression */:
 			return setter === 'expression' ? 1 : undefined;
 		case 239 /* YieldExpression */:

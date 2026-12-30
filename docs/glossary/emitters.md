@@ -11747,7 +11747,7 @@ The statement that marks one coercer with its count (`counted`). `builds` is the
 
 ### `packages/codegen/src/emitters/node-members.ts::oneValueSetters`
 
-The names of the `$with` setters among `setters` that take exactly one value, so that a second argument is refused: not a rest setter, and not a hoisted slot that holds many values or a list.
+The names of the `$with` setters among `setters` that take exactly one value, so that a second argument is refused: not a rest setter, and not a hoisted slot that holds many values or a list. A seated key's setter takes rest arguments to forward them, so it isn't among these; `BuiltViewTable` takes its count from the group setter it writes through.
 
 ### `packages/codegen/src/emitters/factories.ts::utilsImportLine`
 
@@ -11777,7 +11777,7 @@ The shared helpers a setter calls, imported into `setters.ts` and pruned where n
 
 `withNode`, through which every `$with` reaches the setters of a node's kind (`setterOf`): a `switch` over the kind ids that have setters. A kind no builder writes is refused.
 
-Beside it the module exports `setterTakes(kind, setter)`, a `switch` over the same kind ids that answers 1 for a setter of one value (`oneValueSetters`) and `undefined` otherwise. Only an engine under `verifyStructure: 'runtime'` asks it, so no setter contains a check.
+Beside it the module exports `setterTakes(kind, setter)`, a `switch` over the same kind ids that answers 1 for a setter of one value and `undefined` otherwise. A kind's own setters are read by `oneValueSetters`; a setter that writes through a group takes what the group's setter takes, so the count has one source. A group with no record builder fails generation. Only an engine under `verifyStructure: 'runtime'` asks it, so no setter contains a check.
 
 ### `packages/codegen/src/emitters/factories.ts::sharedNames`
 
@@ -12383,6 +12383,8 @@ The sides on which the grammar root meets its neighbours tight (its entry in `ti
 ### `packages/codegen/src/emitters/ir.ts::builderNamespaceOf`
 
 The namespace reference the IR module exposes for a node map, given how each member is referenced, and the group namespaces it holds. A group entry's type is named through the overlay (`groupTypeOf`); its value stays spelled in `builderNamespace`.
+
+A root that is a namespace of the module's own (a family with routes, or a group) is wrapped in `namedRoot` with its kind, since a refusal at a route names the kind first and the value's own mark, if it has one, may be another kind's: a choice copies the mark of the form it builds by default.
 
 ### `packages/codegen/src/emitters/ir.ts::BuilderNamespace`
 

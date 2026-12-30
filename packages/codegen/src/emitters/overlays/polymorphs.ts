@@ -532,14 +532,12 @@ export const ERASED_HELPERS = [
 
 interface RouteParent {
 	readonly kind: string;
-	readonly label: string;
 	readonly options: 0 | 1;
 }
 
-function routeParentOf(parent: AssembledNode, wires: PolymorphWires, route: readonly string[] = []): RouteParent {
+function routeParentOf(parent: AssembledNode, wires: PolymorphWires): RouteParent {
 	const { nodeMap, kindEntries } = wires;
-	const path = route.length === 0 ? [] : emittedArmPath(parent.kind, route, wires);
-	return { kind: parent.kind, label: [parent.kind, ...path].join('.'), options: builderArityOf(parent, nodeMap, kindEntries) === 1 ? 0 : 1 };
+	return { kind: parent.kind, options: builderArityOf(parent, nodeMap, kindEntries) === 1 ? 0 : 1 };
 }
 
 function wrappedArrow(helper: string, given: string, arrow: readonly [string, ...string[]]): string[] {
@@ -550,7 +548,7 @@ function wrappedArrow(helper: string, given: string, arrow: readonly [string, ..
 	return lines;
 }
 
-const countedArrow = ({ label, options }: RouteParent, required: number, arrow: readonly [string, ...string[]]): string[] => wrappedArrow('counted', `${asciiJson(label)}, ${required + options}`, arrow);
+const countedArrow = ({ options }: RouteParent, required: number, arrow: readonly [string, ...string[]]): string[] => wrappedArrow('counted', `${required + options}`, arrow);
 
 const forwardingArrow = (target: string, arrow: readonly [string, ...string[]]): string[] => wrappedArrow('countedLike', target, arrow);
 
@@ -1018,7 +1016,7 @@ function emitSub(
 		const slotInfo = resolveFieldStorageInfo(sub.slot, nodeMap);
 		const val = valueStorageExpr(sub.arm.storage, slotInfo, wires.kindEntries);
 		const built = builtTypeHolding(valueKindIdExpr(sub.arm.storage, slotInfo, wires.kindEntries));
-		const s = shape(sub, k, positional, leading, undefined, m, mountCallOf(sub, nodeMap), looseRefusal(nodeMap), childShadow(sub, nodeMap, wires.kindEntries), returnOf(built), routeParentOf(parent, wires, route));
+		const s = shape(sub, k, positional, leading, undefined, m, mountCallOf(sub, nodeMap), looseRefusal(nodeMap), childShadow(sub, nodeMap, wires.kindEntries), returnOf(built), routeParentOf(parent, wires));
 		const parentRef = p.coerce ?? p.strict;
 		const type = verbatimType(functionTypeOf(s.paramFor(printTypeExpression(parentRef.type), undefined), built ?? returnTypeText(parentRef.type)));
 		return { name: m, method: s.method, apply: combinatorCall(m, parentRef.value, verbatimValue(val)), type, refs: parentRef.refs, coercible: p.coerce !== undefined };
@@ -1035,7 +1033,7 @@ function emitSub(
 	const parentRef = coercible ? wrap.coerce! : wrap.strict;
 	const childRef = coercible ? c.coerce! : c.strict;
 	const built = builtTypeHolding(returnTypeText(childRef.type));
-	const s = shape(sub, k, positional, leading, mergeKeys, m, mountCallOf(sub, nodeMap), looseRefusal(nodeMap), childShadow(sub, nodeMap, wires.kindEntries), returnOf(built), routeParentOf(parent, wires, route));
+	const s = shape(sub, k, positional, leading, mergeKeys, m, mountCallOf(sub, nodeMap), looseRefusal(nodeMap), childShadow(sub, nodeMap, wires.kindEntries), returnOf(built), routeParentOf(parent, wires));
 	const type = verbatimType(functionTypeOf(s.paramFor(printTypeExpression(parentRef.type), printTypeExpression(childRef.type)), built ?? returnTypeText(parentRef.type)));
 	return { name: m, set: c.set, method: s.method, apply: combinatorCall(m, parentRef.value, childRef.value), type, refs: refsOf(parentRef.refs, childRef.refs), coercible };
 }
@@ -1175,7 +1173,7 @@ function emitForm(parent: AssembledNode, parentKey: string, form: BuilderForm, w
 	return {
 		name,
 		...(child?.set === undefined ? {} : { set: child.set }),
-		method: formMethod(routeParentOf(parent, wires, [form.name]), name, read, false, built === undefined ? PARENT_RETURN : DECLARED_RETURN),
+		method: formMethod(routeParentOf(parent, wires), name, read, false, built === undefined ? PARENT_RETURN : DECLARED_RETURN),
 		apply: combinatorCall(name, on.value, ...formMount(parent, read, from?.value, wires), ...asks),
 		type: verbatimType(functionTypeOf(formParams(read, printTypeExpression(on.type), childType, looseRefusal(nodeMap), words), built ?? returnTypeText(on.type))),
 		refs: refsOf(on.refs, from?.refs ?? []),

@@ -178,7 +178,7 @@ const BUILDER_KIND = Symbol('sittir.builderKind');
 const BUILDER_TAKES = Symbol('sittir.builderTakes');
 
 export interface BuilderCount {
-	readonly kind: number | string;
+	readonly kind?: number | string | undefined;
 	readonly takes: number;
 }
 
@@ -187,22 +187,34 @@ interface Counted {
 	[BUILDER_TAKES]?: number;
 }
 
-/** Marks `builder` with the number of arguments it takes and the name a refusal gives it, and returns it. Generated modules call this on each builder whose count is fixed. */
-export function counted<F extends (...args: never[]) => unknown>(builder: F, kind: number | string, takes: number): F {
+/** Marks `builder` with the number of arguments it takes, and returns it. Generated modules call this on each builder whose count is fixed; `kind` is given where the builder is the one its kind is named by. */
+export function counted<F extends (...args: never[]) => unknown>(builder: F, takes: number, kind?: number | string): F {
 	const marked = builder as Counted;
-	marked[BUILDER_KIND] = kind;
 	marked[BUILDER_TAKES] = takes;
+	if (kind !== undefined) marked[BUILDER_KIND] = kind;
 	return builder;
 }
 
 export function builderCountOf(builder: (...args: never[]) => unknown): BuilderCount | undefined {
 	const { [BUILDER_KIND]: kind, [BUILDER_TAKES]: takes } = builder as Counted;
-	return kind === undefined || takes === undefined ? undefined : { kind, takes };
+	return takes === undefined ? undefined : { takes, kind };
 }
 
 export function countedLike<F extends (...args: never[]) => unknown>(wrapper: F, builder: (...args: never[]) => unknown, least = 0): F {
 	const count = builderCountOf(builder);
-	return count === undefined ? wrapper : counted(wrapper, count.kind, Math.max(count.takes, least));
+	return count === undefined ? wrapper : counted(wrapper, Math.max(count.takes, least), count.kind);
+}
+
+const rootKinds = new WeakMap<object, string>();
+
+/** Records that `root`, a member of a builder table, is the builder of `kind`, and returns it: a refusal at a route under it names `kind` first. */
+export function namedRoot<T extends object>(root: T, kind: string): T {
+	rootKinds.set(root, kind);
+	return root;
+}
+
+export function rootKindOf(root: object): string | undefined {
+	return rootKinds.get(root);
 }
 
 /** A builder that calls the builder `pick` returns on each call: what a language's `raw.ts` exports, so the engine in scope decides which backend builds. */

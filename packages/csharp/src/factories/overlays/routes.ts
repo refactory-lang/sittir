@@ -1808,7 +1808,6 @@ export const conversionOperatorDeclaration$implicit = <PF extends (...args: neve
 	counted(
 		(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 			_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
-		'conversion_operator_declaration.implicit',
 		1
 	);
 
@@ -1820,7 +1819,6 @@ export const conversionOperatorDeclaration$explicit = <PF extends (...args: neve
 	counted(
 		(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 			_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
-		'conversion_operator_declaration.explicit',
 		1
 	);
 
@@ -1847,7 +1845,6 @@ export const propertyDeclaration$arm = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 		},
-		'property_declaration.arm',
 		1
 	);
 
@@ -1910,14 +1907,12 @@ export const variableDeclarator$tuplePattern = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 		},
-		'variable_declarator.tuplePattern',
 		1
 	);
 
 export const callingConvention$managed = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'calling_convention.managed',
 		0
 	);
 
@@ -1940,7 +1935,6 @@ export const functionPointerParameter$ref = <PF extends (...args: never[]) => un
 					: { type: value, operator: pins.operator },
 				options
 			),
-		'function_pointer_parameter.ref',
 		1
 	);
 
@@ -1958,7 +1952,6 @@ export const functionPointerParameter$out = <PF extends (...args: never[]) => un
 					: { type: value, operator: pins.operator },
 				options
 			),
-		'function_pointer_parameter.out',
 		1
 	);
 
@@ -1976,7 +1969,6 @@ export const functionPointerParameter$in = <PF extends (...args: never[]) => unk
 					: { type: value, operator: pins.operator },
 				options
 			),
-		'function_pointer_parameter.in',
 		1
 	);
 
@@ -1994,7 +1986,6 @@ export const parenthesizedPatternWithDesignation$discard = <PF extends (...args:
 					: { pattern: value, variableDesignation: pins.variableDesignation },
 				options
 			),
-		'parenthesized_pattern_with_designation.discard',
 		1
 	);
 
@@ -2016,7 +2007,6 @@ export const parenthesizedPatternWithDesignation$parenthesizedVariableDesignatio
 				options as never
 			);
 		},
-		'parenthesized_pattern_with_designation.parenthesizedVariableDesignation',
 		1
 	);
 
@@ -2038,14 +2028,12 @@ export const parenthesizedPatternWithDesignation$identifier = <
 				options as never
 			);
 		},
-		'parenthesized_pattern_with_designation.identifier',
 		1
 	);
 
 export const varPattern$discard = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'var_pattern.discard',
 		0
 	);
 
@@ -2066,16 +2054,12 @@ export const listPattern$elements = <PF extends (config: never) => unknown, CF e
 	parent: PF,
 	child: CF
 ) => {
-	return counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
-			const seat = _o(config)['elements'];
-			if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
-			return _fwd<ReturnType<PF>>(parent, { ..._o(config), elements: _c(child)(...seat) }, options);
-		},
-		'list_pattern',
-		1
-	);
+	return counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
+		const seat = _o(config)['elements'];
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
+		return _fwd<ReturnType<PF>>(parent, { ..._o(config), elements: _c(child)(...seat) }, options);
+	}, 1);
 };
 
 export const recursivePattern$branch = <PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
@@ -2092,7 +2076,6 @@ export const recursivePattern$discard = <PF extends (...args: never[]) => unknow
 				{ ...formConfig(config, kind, pins), variableDesignation: pins.variableDesignation },
 				options
 			),
-		'recursive_pattern.discard',
 		1
 	);
 
@@ -2114,7 +2097,6 @@ export const recursivePattern$parenthesizedVariableDesignation = <
 				options as never
 			);
 		},
-		'recursive_pattern.parenthesizedVariableDesignation',
 		1
 	);
 
@@ -2136,7 +2118,6 @@ export const recursivePattern$identifier = <
 				options as never
 			);
 		},
-		'recursive_pattern.identifier',
 		1
 	);
 
@@ -2154,7 +2135,6 @@ export const declarationPattern$discard = <PF extends (...args: never[]) => unkn
 					: { type: value, variableDesignation: pins.variableDesignation },
 				options
 			),
-		'declaration_pattern.discard',
 		1
 	);
 
@@ -2176,7 +2156,6 @@ export const declarationPattern$parenthesizedVariableDesignation = <
 				options as never
 			);
 		},
-		'declaration_pattern.parenthesizedVariableDesignation',
 		1
 	);
 
@@ -2198,14 +2177,12 @@ export const declarationPattern$identifier = <
 				options as never
 			);
 		},
-		'declaration_pattern.identifier',
 		1
 	);
 
 export const variableDesignation$discard = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'_variable_designation.discard',
 		0
 	);
 
@@ -2231,7 +2208,6 @@ export const pointerIndirectionExpression$base = <PF extends (value: never) => u
 ) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'pointer_indirection_expression.base',
 		0
 	);
 
@@ -2241,7 +2217,6 @@ export const pointerIndirectionExpression$this = <PF extends (value: never) => u
 ) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'pointer_indirection_expression.this',
 		0
 	);
 
@@ -2259,7 +2234,6 @@ export const checkedExpression$checked = <PF extends (...args: never[]) => unkno
 					: { expression: value, operator: pins.operator },
 				options
 			),
-		'checked_expression.checked',
 		1
 	);
 
@@ -2277,7 +2251,6 @@ export const checkedExpression$unchecked = <PF extends (...args: never[]) => unk
 					: { expression: value, operator: pins.operator },
 				options
 			),
-		'checked_expression.unchecked',
 		1
 	);
 
@@ -2295,7 +2268,6 @@ export const invocationExpression$base = <PF extends (...args: never[]) => unkno
 					: { arguments: value, function: pins.function },
 				options
 			),
-		'invocation_expression.base',
 		1
 	);
 
@@ -2313,7 +2285,6 @@ export const invocationExpression$this = <PF extends (...args: never[]) => unkno
 					: { arguments: value, function: pins.function },
 				options
 			),
-		'invocation_expression.this',
 		1
 	);
 
@@ -2324,16 +2295,12 @@ export const switchExpression$switchExpressionArms = <
 	parent: PF,
 	child: CF
 ) => {
-	return counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
-			const seat = _o(config)['switchExpressionArms'];
-			if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
-			return _fwd<ReturnType<PF>>(parent, { ..._o(config), switchExpressionArms: _c(child)(...seat) }, options);
-		},
-		'switch_expression',
-		1
-	);
+	return counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
+		const seat = _o(config)['switchExpressionArms'];
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
+		return _fwd<ReturnType<PF>>(parent, { ..._o(config), switchExpressionArms: _c(child)(...seat) }, options);
+	}, 1);
 };
 
 export const elementAccessExpression$base = <
@@ -2387,27 +2354,23 @@ export const interpolation$flatten$interpolationOpenBrace = <
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (
-				isNodeValue(config) ||
-				((typeof config !== 'object' || Array.isArray(config)) &&
-					config !== undefined &&
-					currentHandle()?.admit !== undefined)
-			)
-				return _fwd<ReturnType<PF>>(parent, config, options);
-			const rest: Record<string, unknown> = {};
-			const inner: Record<string, unknown> = {};
-			for (const [key, value] of Object.entries(_o(config ?? {}))) {
-				rest[key] = value;
-			}
-			if (rest['interpolationOpenBrace'] !== undefined && currentHandle()?.admit !== undefined)
-				throw new TypeError("interpolation: undeclared config key 'interpolationOpenBrace'");
-			return _fwd<ReturnType<PF>>(parent, { ...rest, interpolationOpenBrace: _c(child)(inner) }, options);
-		},
-		'interpolation',
-		1
-	);
+	counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (
+			isNodeValue(config) ||
+			((typeof config !== 'object' || Array.isArray(config)) &&
+				config !== undefined &&
+				currentHandle()?.admit !== undefined)
+		)
+			return _fwd<ReturnType<PF>>(parent, config, options);
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config ?? {}))) {
+			rest[key] = value;
+		}
+		if (rest['interpolationOpenBrace'] !== undefined && currentHandle()?.admit !== undefined)
+			throw new TypeError("interpolation: undeclared config key 'interpolationOpenBrace'");
+		return _fwd<ReturnType<PF>>(parent, { ...rest, interpolationOpenBrace: _c(child)(inner) }, options);
+	}, 1);
 
 export const interpolation$flatten$interpolationCloseBrace = <
 	PF extends (config: never) => unknown,
@@ -2416,27 +2379,23 @@ export const interpolation$flatten$interpolationCloseBrace = <
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (
-				isNodeValue(config) ||
-				((typeof config !== 'object' || Array.isArray(config)) &&
-					config !== undefined &&
-					currentHandle()?.admit !== undefined)
-			)
-				return _fwd<ReturnType<PF>>(parent, config, options);
-			const rest: Record<string, unknown> = {};
-			const inner: Record<string, unknown> = {};
-			for (const [key, value] of Object.entries(_o(config ?? {}))) {
-				rest[key] = value;
-			}
-			if (rest['interpolationCloseBrace'] !== undefined && currentHandle()?.admit !== undefined)
-				throw new TypeError("interpolation: undeclared config key 'interpolationCloseBrace'");
-			return _fwd<ReturnType<PF>>(parent, { ...rest, interpolationCloseBrace: _c(child)(inner) }, options);
-		},
-		'interpolation',
-		1
-	);
+	counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (
+			isNodeValue(config) ||
+			((typeof config !== 'object' || Array.isArray(config)) &&
+				config !== undefined &&
+				currentHandle()?.admit !== undefined)
+		)
+			return _fwd<ReturnType<PF>>(parent, config, options);
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config ?? {}))) {
+			rest[key] = value;
+		}
+		if (rest['interpolationCloseBrace'] !== undefined && currentHandle()?.admit !== undefined)
+			throw new TypeError("interpolation: undeclared config key 'interpolationCloseBrace'");
+		return _fwd<ReturnType<PF>>(parent, { ...rest, interpolationCloseBrace: _c(child)(inner) }, options);
+	}, 1);
 
 export const memberAccessExpression$base = <PF extends (...args: never[]) => unknown>(
 	parent: PF,
@@ -2446,7 +2405,6 @@ export const memberAccessExpression$base = <PF extends (...args: never[]) => unk
 	counted(
 		(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 			_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), object: pins.object }, options),
-		'member_access_expression.base',
 		1
 	);
 
@@ -2458,7 +2416,6 @@ export const memberAccessExpression$this = <PF extends (...args: never[]) => unk
 	counted(
 		(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 			_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), object: pins.object }, options),
-		'member_access_expression.this',
 		1
 	);
 
@@ -2470,7 +2427,6 @@ export const memberAccessExpression$dot = <PF extends (...args: never[]) => unkn
 	counted(
 		(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 			_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
-		'member_access_expression.dot',
 		1
 	);
 
@@ -2482,7 +2438,6 @@ export const memberAccessExpression$dashGt = <PF extends (...args: never[]) => u
 	counted(
 		(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 			_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
-		'member_access_expression.dashGt',
 		1
 	);
 
@@ -2494,7 +2449,6 @@ export const memberAccessExpression$basedot = <PF extends (...args: never[]) => 
 	counted(
 		(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 			_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
-		'member_access_expression.basedot',
 		1
 	);
 
@@ -2506,7 +2460,6 @@ export const memberAccessExpression$basedashGt = <PF extends (...args: never[]) 
 	counted(
 		(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 			_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
-		'member_access_expression.basedashGt',
 		1
 	);
 
@@ -2518,7 +2471,6 @@ export const memberAccessExpression$thisdot = <PF extends (...args: never[]) => 
 	counted(
 		(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 			_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
-		'member_access_expression.thisdot',
 		1
 	);
 
@@ -2530,7 +2482,6 @@ export const memberAccessExpression$thisdashGt = <PF extends (...args: never[]) 
 	counted(
 		(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 			_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
-		'member_access_expression.thisdashGt',
 		1
 	);
 
@@ -2581,16 +2532,12 @@ export const withExpression$withInitializers = <
 	parent: PF,
 	child: CF
 ) => {
-	return counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
-			const seat = _o(config)['withInitializers'];
-			if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
-			return _fwd<ReturnType<PF>>(parent, { ..._o(config), withInitializers: _c(child)(...seat) }, options);
-		},
-		'with_expression',
-		1
-	);
+	return counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
+		const seat = _o(config)['withInitializers'];
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
+		return _fwd<ReturnType<PF>>(parent, { ..._o(config), withInitializers: _c(child)(...seat) }, options);
+	}, 1);
 };
 
 export const rangeExpression$base = <PF extends (...args: never[]) => unknown>(
@@ -2607,7 +2554,6 @@ export const rangeExpression$base = <PF extends (...args: never[]) => unknown>(
 					: { start: value, end: pins.end },
 				options
 			),
-		'range_expression.base',
 		1
 	);
 
@@ -2625,7 +2571,6 @@ export const rangeExpression$this = <PF extends (...args: never[]) => unknown>(
 					: { start: value, end: pins.end },
 				options
 			),
-		'range_expression.this',
 		1
 	);
 
@@ -2636,27 +2581,23 @@ export const rawStringLiteral$flatten$rawStringStart = <
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (
-				isNodeValue(config) ||
-				((typeof config !== 'object' || Array.isArray(config)) &&
-					config !== undefined &&
-					currentHandle()?.admit !== undefined)
-			)
-				return _fwd<ReturnType<PF>>(parent, config, options);
-			const rest: Record<string, unknown> = {};
-			const inner: Record<string, unknown> = {};
-			for (const [key, value] of Object.entries(_o(config ?? {}))) {
-				rest[key] = value;
-			}
-			if (rest['rawStringStart'] !== undefined && currentHandle()?.admit !== undefined)
-				throw new TypeError("raw_string_literal: undeclared config key 'rawStringStart'");
-			return _fwd<ReturnType<PF>>(parent, { ...rest, rawStringStart: _c(child)(inner) }, options);
-		},
-		'raw_string_literal',
-		1
-	);
+	counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (
+			isNodeValue(config) ||
+			((typeof config !== 'object' || Array.isArray(config)) &&
+				config !== undefined &&
+				currentHandle()?.admit !== undefined)
+		)
+			return _fwd<ReturnType<PF>>(parent, config, options);
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config ?? {}))) {
+			rest[key] = value;
+		}
+		if (rest['rawStringStart'] !== undefined && currentHandle()?.admit !== undefined)
+			throw new TypeError("raw_string_literal: undeclared config key 'rawStringStart'");
+		return _fwd<ReturnType<PF>>(parent, { ...rest, rawStringStart: _c(child)(inner) }, options);
+	}, 1);
 
 export const rawStringLiteral$flatten$rawStringEnd = <
 	PF extends (config: never) => unknown,
@@ -2665,27 +2606,23 @@ export const rawStringLiteral$flatten$rawStringEnd = <
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (
-				isNodeValue(config) ||
-				((typeof config !== 'object' || Array.isArray(config)) &&
-					config !== undefined &&
-					currentHandle()?.admit !== undefined)
-			)
-				return _fwd<ReturnType<PF>>(parent, config, options);
-			const rest: Record<string, unknown> = {};
-			const inner: Record<string, unknown> = {};
-			for (const [key, value] of Object.entries(_o(config ?? {}))) {
-				rest[key] = value;
-			}
-			if (rest['rawStringEnd'] !== undefined && currentHandle()?.admit !== undefined)
-				throw new TypeError("raw_string_literal: undeclared config key 'rawStringEnd'");
-			return _fwd<ReturnType<PF>>(parent, { ...rest, rawStringEnd: _c(child)(inner) }, options);
-		},
-		'raw_string_literal',
-		1
-	);
+	counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (
+			isNodeValue(config) ||
+			((typeof config !== 'object' || Array.isArray(config)) &&
+				config !== undefined &&
+				currentHandle()?.admit !== undefined)
+		)
+			return _fwd<ReturnType<PF>>(parent, config, options);
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config ?? {}))) {
+			rest[key] = value;
+		}
+		if (rest['rawStringEnd'] !== undefined && currentHandle()?.admit !== undefined)
+			throw new TypeError("raw_string_literal: undeclared config key 'rawStringEnd'");
+		return _fwd<ReturnType<PF>>(parent, { ...rest, rawStringEnd: _c(child)(inner) }, options);
+	}, 1);
 
 export const preprocLineArm1$decimal = <
 	PF extends (config: never) => unknown,
@@ -2707,7 +2644,6 @@ export const preprocLineArm1$decimal = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, integerLiteral: _c(child)(inner) } as never, options as never);
 		},
-		'preproc_line_arm1.decimal',
 		1
 	);
 
@@ -2728,7 +2664,6 @@ export const preprocLineArm1$hex = <PF extends (config: never) => unknown, CF ex
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, integerLiteral: _c(child)(inner) } as never, options as never);
 		},
-		'preproc_line_arm1.hex',
 		1
 	);
 
@@ -2749,7 +2684,6 @@ export const preprocLineArm1$binary = <PF extends (config: never) => unknown, CF
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, integerLiteral: _c(child)(inner) } as never, options as never);
 		},
-		'preproc_line_arm1.binary',
 		1
 	);
 
@@ -2767,7 +2701,6 @@ export const preprocLine$default = <PF extends (...args: never[]) => unknown>(
 					: { preprocIfText2: value, content: pins.content },
 				options
 			),
-		'preproc_line.default',
 		1
 	);
 
@@ -2785,7 +2718,6 @@ export const preprocLine$hidden = <PF extends (...args: never[]) => unknown>(
 					: { preprocIfText2: value, content: pins.content },
 				options
 			),
-		'preproc_line.hidden',
 		1
 	);
 
@@ -2806,7 +2738,6 @@ export const preprocLine$arm1 = <PF extends (config: never) => unknown, CF exten
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 		},
-		'preproc_line.arm1',
 		1
 	);
 
@@ -2835,7 +2766,6 @@ export const preprocLine$arm2 = <PF extends (config: never) => unknown, CF exten
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 		},
-		'preproc_line.arm2',
 		1
 	);
 
@@ -2854,7 +2784,6 @@ export const preprocLine$arm1$decimal = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 		},
-		'preproc_line.arm1.decimal',
 		1
 	);
 
@@ -2870,7 +2799,6 @@ export const preprocLine$arm1$hex = <PF extends (config: never) => unknown, CF e
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 		},
-		'preproc_line.arm1.hex',
 		1
 	);
 
@@ -2889,7 +2817,6 @@ export const preprocLine$arm1$binary = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 		},
-		'preproc_line.arm1.binary',
 		1
 	);
 
@@ -2938,7 +2865,6 @@ export const preprocPragma$arm1 = <PF extends (config: never) => unknown, CF ext
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 		},
-		'preproc_pragma.arm1',
 		1
 	);
 
@@ -2959,7 +2885,6 @@ export const preprocPragma$arm2 = <PF extends (config: never) => unknown, CF ext
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 		},
-		'preproc_pragma.arm2',
 		1
 	);
 
@@ -2978,7 +2903,6 @@ export const preprocPragma$arm1$disable = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 		},
-		'preproc_pragma.arm1.disable',
 		1
 	);
 
@@ -2997,7 +2921,6 @@ export const preprocPragma$arm1$restore = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 		},
-		'preproc_pragma.arm1.restore',
 		1
 	);
 
@@ -3015,7 +2938,6 @@ export const ordering$ascending = <PF extends (...args: never[]) => unknown, R =
 					: { expression: value, direction: pins.direction },
 				options
 			),
-		'ordering.ascending',
 		1
 	);
 
@@ -3033,7 +2955,6 @@ export const ordering$descending = <PF extends (...args: never[]) => unknown, R 
 					: { expression: value, direction: pins.direction },
 				options
 			),
-		'ordering.descending',
 		1
 	);
 
@@ -3043,7 +2964,6 @@ export const typeParameterConstraintDefault$constructorConstraint = <PF extends 
 ) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'type_parameter_constraint_default.constructorConstraint',
 		0
 	);
 
@@ -3061,27 +2981,23 @@ export const interpolatedStringExpressionRaw$flatten$interpolationStartQuote = <
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (
-				isNodeValue(config) ||
-				((typeof config !== 'object' || Array.isArray(config)) &&
-					config !== undefined &&
-					currentHandle()?.admit !== undefined)
-			)
-				return _fwd<ReturnType<PF>>(parent, config, options);
-			const rest: Record<string, unknown> = {};
-			const inner: Record<string, unknown> = {};
-			for (const [key, value] of Object.entries(_o(config ?? {}))) {
-				rest[key] = value;
-			}
-			if (rest['interpolationStartQuote'] !== undefined && currentHandle()?.admit !== undefined)
-				throw new TypeError("interpolated_string_expression_raw: undeclared config key 'interpolationStartQuote'");
-			return _fwd<ReturnType<PF>>(parent, { ...rest, interpolationStartQuote: _c(child)(inner) }, options);
-		},
-		'interpolated_string_expression_raw',
-		1
-	);
+	counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (
+			isNodeValue(config) ||
+			((typeof config !== 'object' || Array.isArray(config)) &&
+				config !== undefined &&
+				currentHandle()?.admit !== undefined)
+		)
+			return _fwd<ReturnType<PF>>(parent, config, options);
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config ?? {}))) {
+			rest[key] = value;
+		}
+		if (rest['interpolationStartQuote'] !== undefined && currentHandle()?.admit !== undefined)
+			throw new TypeError("interpolated_string_expression_raw: undeclared config key 'interpolationStartQuote'");
+		return _fwd<ReturnType<PF>>(parent, { ...rest, interpolationStartQuote: _c(child)(inner) }, options);
+	}, 1);
 
 export const interpolatedStringExpressionRaw$flatten$interpolationEndQuote = <
 	PF extends (config: never) => unknown,
@@ -3090,27 +3006,23 @@ export const interpolatedStringExpressionRaw$flatten$interpolationEndQuote = <
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (
-				isNodeValue(config) ||
-				((typeof config !== 'object' || Array.isArray(config)) &&
-					config !== undefined &&
-					currentHandle()?.admit !== undefined)
-			)
-				return _fwd<ReturnType<PF>>(parent, config, options);
-			const rest: Record<string, unknown> = {};
-			const inner: Record<string, unknown> = {};
-			for (const [key, value] of Object.entries(_o(config ?? {}))) {
-				rest[key] = value;
-			}
-			if (rest['interpolationEndQuote'] !== undefined && currentHandle()?.admit !== undefined)
-				throw new TypeError("interpolated_string_expression_raw: undeclared config key 'interpolationEndQuote'");
-			return _fwd<ReturnType<PF>>(parent, { ...rest, interpolationEndQuote: _c(child)(inner) }, options);
-		},
-		'interpolated_string_expression_raw',
-		1
-	);
+	counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (
+			isNodeValue(config) ||
+			((typeof config !== 'object' || Array.isArray(config)) &&
+				config !== undefined &&
+				currentHandle()?.admit !== undefined)
+		)
+			return _fwd<ReturnType<PF>>(parent, config, options);
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config ?? {}))) {
+			rest[key] = value;
+		}
+		if (rest['interpolationEndQuote'] !== undefined && currentHandle()?.admit !== undefined)
+			throw new TypeError("interpolated_string_expression_raw: undeclared config key 'interpolationEndQuote'");
+		return _fwd<ReturnType<PF>>(parent, { ...rest, interpolationEndQuote: _c(child)(inner) }, options);
+	}, 1);
 
 export const postfixUnaryExpressionUpdate$plusPlus = <PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 	parent: PF,
@@ -3126,7 +3038,6 @@ export const postfixUnaryExpressionUpdate$plusPlus = <PF extends (...args: never
 					: { argument: value, operator: pins.operator },
 				options
 			),
-		'postfix_unary_expression_update.plusPlus',
 		1
 	);
 
@@ -3144,7 +3055,6 @@ export const postfixUnaryExpressionUpdate$dashDash = <PF extends (...args: never
 					: { argument: value, operator: pins.operator },
 				options
 			),
-		'postfix_unary_expression_update.dashDash',
 		1
 	);
 
@@ -3162,7 +3072,6 @@ export const postfixUnaryExpressionUpdate$base = <PF extends (...args: never[]) 
 					: { operator: value, argument: pins.argument },
 				options
 			),
-		'postfix_unary_expression_update.base',
 		1
 	);
 
@@ -3180,7 +3089,6 @@ export const postfixUnaryExpressionUpdate$this = <PF extends (...args: never[]) 
 					: { operator: value, argument: pins.argument },
 				options
 			),
-		'postfix_unary_expression_update.this',
 		1
 	);
 
@@ -3190,7 +3098,6 @@ export const postfixUnaryExpressionNonNull$base = <PF extends (value: never) => 
 ) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'postfix_unary_expression_non_null.base',
 		0
 	);
 
@@ -3200,7 +3107,6 @@ export const postfixUnaryExpressionNonNull$this = <PF extends (value: never) => 
 ) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'postfix_unary_expression_non_null.this',
 		0
 	);
 
@@ -3218,7 +3124,6 @@ export const prefixUnaryExpressionOperator$plus = <PF extends (...args: never[])
 					: { argument: value, operator: pins.operator },
 				options
 			),
-		'prefix_unary_expression_operator.plus',
 		1
 	);
 
@@ -3236,7 +3141,6 @@ export const prefixUnaryExpressionOperator$dash = <PF extends (...args: never[])
 					: { argument: value, operator: pins.operator },
 				options
 			),
-		'prefix_unary_expression_operator.dash',
 		1
 	);
 
@@ -3254,7 +3158,6 @@ export const prefixUnaryExpressionOperator$bang = <PF extends (...args: never[])
 					: { argument: value, operator: pins.operator },
 				options
 			),
-		'prefix_unary_expression_operator.bang',
 		1
 	);
 
@@ -3272,7 +3175,6 @@ export const prefixUnaryExpressionOperator$tilde = <PF extends (...args: never[]
 					: { argument: value, operator: pins.operator },
 				options
 			),
-		'prefix_unary_expression_operator.tilde',
 		1
 	);
 
@@ -3290,7 +3192,6 @@ export const prefixUnaryExpressionOperator$caret = <PF extends (...args: never[]
 					: { argument: value, operator: pins.operator },
 				options
 			),
-		'prefix_unary_expression_operator.caret',
 		1
 	);
 
@@ -3308,7 +3209,6 @@ export const prefixUnaryExpressionUpdate$plusPlus = <PF extends (...args: never[
 					: { argument: value, operator: pins.operator },
 				options
 			),
-		'prefix_unary_expression_update.plusPlus',
 		1
 	);
 
@@ -3326,7 +3226,6 @@ export const prefixUnaryExpressionUpdate$dashDash = <PF extends (...args: never[
 					: { argument: value, operator: pins.operator },
 				options
 			),
-		'prefix_unary_expression_update.dashDash',
 		1
 	);
 
@@ -3433,7 +3332,6 @@ export const switchSectionCase$constant = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 		},
-		'switch_section_case.constant',
 		1
 	);
 
@@ -3457,7 +3355,6 @@ export const switchSectionCase$declaration = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 		},
-		'switch_section_case.declaration',
 		1
 	);
 
@@ -3469,7 +3366,6 @@ export const switchSectionCase$discard = <PF extends (...args: never[]) => unkno
 	counted(
 		(config?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 			_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), pattern: pins.pattern }, options),
-		'switch_section_case.discard',
 		1
 	);
 
@@ -3499,7 +3395,6 @@ export const switchSectionCase$recursive = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 		},
-		'switch_section_case.recursive',
 		1
 	);
 
@@ -3515,7 +3410,6 @@ export const switchSectionCase$var = <PF extends (config: never) => unknown, CF 
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 		},
-		'switch_section_case.var',
 		1
 	);
 
@@ -3534,7 +3428,6 @@ export const switchSectionCase$negated = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 		},
-		'switch_section_case.negated',
 		1
 	);
 
@@ -3558,7 +3451,6 @@ export const switchSectionCase$parenthesizedWithDesignation = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 		},
-		'switch_section_case.parenthesizedWithDesignation',
 		1
 	);
 
@@ -3577,7 +3469,6 @@ export const switchSectionCase$parenthesized = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 		},
-		'switch_section_case.parenthesized',
 		1
 	);
 
@@ -3601,7 +3492,6 @@ export const switchSectionCase$relational = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 		},
-		'switch_section_case.relational',
 		1
 	);
 
@@ -3617,7 +3507,6 @@ export const switchSectionCase$or = <PF extends (config: never) => unknown, CF e
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'switch_section_case.or',
 		1
 	);
 
@@ -3633,7 +3522,6 @@ export const switchSectionCase$and = <PF extends (config: never) => unknown, CF 
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'switch_section_case.and',
 		1
 	);
 
@@ -3654,7 +3542,6 @@ export const switchSectionCase$list = <PF extends (config: never) => unknown, CF
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 		},
-		'switch_section_case.list',
 		1
 	);
 
@@ -3670,7 +3557,6 @@ export const switchSectionCase$type = <PF extends (config: never) => unknown, CF
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 		},
-		'switch_section_case.type',
 		1
 	);
 
@@ -3689,7 +3575,6 @@ export const switchSectionCase$declaration$discard = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'switch_section_case.declaration.discard',
 		1
 	);
 
@@ -3708,7 +3593,6 @@ export const switchSectionCase$declaration$parenthesizedVariableDesignation = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'switch_section_case.declaration.parenthesizedVariableDesignation',
 		1
 	);
 
@@ -3727,7 +3611,6 @@ export const switchSectionCase$declaration$identifier = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'switch_section_case.declaration.identifier',
 		1
 	);
 
@@ -3746,7 +3629,6 @@ export const switchSectionCase$recursive$discard = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'switch_section_case.recursive.discard',
 		1
 	);
 
@@ -3765,7 +3647,6 @@ export const switchSectionCase$recursive$parenthesizedVariableDesignation = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'switch_section_case.recursive.parenthesizedVariableDesignation',
 		1
 	);
 
@@ -3784,7 +3665,6 @@ export const switchSectionCase$recursive$identifier = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'switch_section_case.recursive.identifier',
 		1
 	);
 
@@ -3803,7 +3683,6 @@ export const switchSectionCase$var$discard = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'switch_section_case.var.discard',
 		1
 	);
 
@@ -3822,7 +3701,6 @@ export const switchSectionCase$var$parenthesizedVariableDesignation = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'switch_section_case.var.parenthesizedVariableDesignation',
 		1
 	);
 
@@ -3841,7 +3719,6 @@ export const switchSectionCase$var$identifier = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'switch_section_case.var.identifier',
 		1
 	);
 
@@ -3860,7 +3737,6 @@ export const switchSectionCase$parenthesizedWithDesignation$discard = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'switch_section_case.parenthesizedWithDesignation.discard',
 		1
 	);
 
@@ -3879,7 +3755,6 @@ export const switchSectionCase$parenthesizedWithDesignation$parenthesizedVariabl
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'switch_section_case.parenthesizedWithDesignation.parenthesizedVariableDesignation',
 		1
 	);
 
@@ -3898,7 +3773,6 @@ export const switchSectionCase$parenthesizedWithDesignation$identifier = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'switch_section_case.parenthesizedWithDesignation.identifier',
 		1
 	);
 
@@ -3910,7 +3784,6 @@ export const globalStatement$block = <PF extends (value: never) => unknown, CF e
 export const globalStatement$break = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'global_statement.break',
 		0
 	);
 
@@ -3922,7 +3795,6 @@ export const globalStatement$checked = <PF extends (value: never) => unknown, CF
 export const globalStatement$continue = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'global_statement.continue',
 		0
 	);
 
@@ -3934,7 +3806,6 @@ export const globalStatement$do = <PF extends (value: never) => unknown, CF exte
 export const globalStatement$empty = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'global_statement.empty',
 		0
 	);
 

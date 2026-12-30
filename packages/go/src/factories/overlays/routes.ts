@@ -289,7 +289,6 @@ export const specialArgumentList$flatten$specialArgumentListGroup = <
 			config === undefined || _built(config) || 'specialArgumentListGroup' in Object(config)
 				? _fwd<ReturnType<PF>>(parent, config, options)
 				: _fwd<ReturnType<PF>>(parent, _c(child)(config), options),
-		'special_argument_list',
 		1
 	);
 
@@ -300,16 +299,12 @@ export const typeInstantiationExpression$typeArguments = <
 	parent: PF,
 	child: CF
 ) => {
-	return counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
-			const seat = _o(config)['typeArguments'];
-			if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
-			return _fwd<ReturnType<PF>>(parent, { ..._o(config), typeArguments: _c(child)(...seat) }, options);
-		},
-		'type_instantiation_expression',
-		1
-	);
+	return counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
+		const seat = _o(config)['typeArguments'];
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
+		return _fwd<ReturnType<PF>>(parent, { ..._o(config), typeArguments: _c(child)(...seat) }, options);
+	}, 1);
 };
 
 export const literalElement$elidedLiteralValue = <

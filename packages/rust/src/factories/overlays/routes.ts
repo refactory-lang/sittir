@@ -1006,28 +1006,24 @@ export const rawStringLiteral$flatten$rawStringLiteralStart = <
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (
-				isNodeValue(config) ||
-				((typeof config !== 'object' || Array.isArray(config)) &&
-					config !== undefined &&
-					currentHandle()?.admit !== undefined)
-			)
-				return _fwd<ReturnType<PF>>(parent, config, options);
-			const rest: Record<string, unknown> = {};
-			const inner: Record<string, unknown> = {};
-			for (const [key, value] of Object.entries(_o(config ?? {}))) {
-				if (key === 'prefix') inner[key] = value;
-				else rest[key] = value;
-			}
-			if (rest['rawStringLiteralStart'] !== undefined && currentHandle()?.admit !== undefined)
-				throw new TypeError("raw_string_literal: undeclared config key 'rawStringLiteralStart'");
-			return _fwd<ReturnType<PF>>(parent, { ...rest, rawStringLiteralStart: _c(child)(inner['prefix']) }, options);
-		},
-		'raw_string_literal',
-		1
-	);
+	counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (
+			isNodeValue(config) ||
+			((typeof config !== 'object' || Array.isArray(config)) &&
+				config !== undefined &&
+				currentHandle()?.admit !== undefined)
+		)
+			return _fwd<ReturnType<PF>>(parent, config, options);
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config ?? {}))) {
+			if (key === 'prefix') inner[key] = value;
+			else rest[key] = value;
+		}
+		if (rest['rawStringLiteralStart'] !== undefined && currentHandle()?.admit !== undefined)
+			throw new TypeError("raw_string_literal: undeclared config key 'rawStringLiteralStart'");
+		return _fwd<ReturnType<PF>>(parent, { ...rest, rawStringLiteralStart: _c(child)(inner['prefix']) }, options);
+	}, 1);
 
 export const rawStringLiteral$flatten$rawStringLiteralEnd = <
 	PF extends (config: never) => unknown,
@@ -1036,27 +1032,23 @@ export const rawStringLiteral$flatten$rawStringLiteralEnd = <
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (
-				isNodeValue(config) ||
-				((typeof config !== 'object' || Array.isArray(config)) &&
-					config !== undefined &&
-					currentHandle()?.admit !== undefined)
-			)
-				return _fwd<ReturnType<PF>>(parent, config, options);
-			const rest: Record<string, unknown> = {};
-			const inner: Record<string, unknown> = {};
-			for (const [key, value] of Object.entries(_o(config ?? {}))) {
-				rest[key] = value;
-			}
-			if (rest['rawStringLiteralEnd'] !== undefined && currentHandle()?.admit !== undefined)
-				throw new TypeError("raw_string_literal: undeclared config key 'rawStringLiteralEnd'");
-			return _fwd<ReturnType<PF>>(parent, { ...rest, rawStringLiteralEnd: _c(child)(inner) }, options);
-		},
-		'raw_string_literal',
-		1
-	);
+	counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (
+			isNodeValue(config) ||
+			((typeof config !== 'object' || Array.isArray(config)) &&
+				config !== undefined &&
+				currentHandle()?.admit !== undefined)
+		)
+			return _fwd<ReturnType<PF>>(parent, config, options);
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config ?? {}))) {
+			rest[key] = value;
+		}
+		if (rest['rawStringLiteralEnd'] !== undefined && currentHandle()?.admit !== undefined)
+			throw new TypeError("raw_string_literal: undeclared config key 'rawStringLiteralEnd'");
+		return _fwd<ReturnType<PF>>(parent, { ...rest, rawStringLiteralEnd: _c(child)(inner) }, options);
+	}, 1);
 
 export const attributeInput$branch = <PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
 	countedLike((...args: readonly unknown[]): R => _s<R>(parent)(...args), parent);
@@ -1078,7 +1070,6 @@ export const attribute$input = <PF extends (config: never) => unknown, CF extend
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, input: _c(child)(inner) } as never, options as never);
 		},
-		'attribute.input',
 		1
 	);
 
@@ -1172,7 +1163,6 @@ export const implItem$positiveClause = <
 			const { trait: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, trait: _c(child)(seated) } as never, options as never);
 		},
-		'impl_item.positiveClause',
 		1
 	);
 
@@ -1188,7 +1178,6 @@ export const implItem$negativeClause = <
 			const { trait: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, trait: _c(child)(seated) } as never, options as never);
 		},
-		'impl_item.negativeClause',
 		1
 	);
 
@@ -1228,7 +1217,6 @@ export const useWildcard$flatten$useWildcardGroup = <
 			config === undefined || _built(config) || 'useWildcardGroup' in Object(config)
 				? _fwd<ReturnType<PF>>(parent, config, options)
 				: _fwd<ReturnType<PF>>(parent, _c(child)(config), options),
-		'use_wildcard',
 		1
 	);
 
@@ -1238,7 +1226,6 @@ export const visibilityModifierPublicScopePath$self = <PF extends (value: never)
 ) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'visibility_modifier_public_scope_path.self',
 		0
 	);
 
@@ -1248,7 +1235,6 @@ export const visibilityModifierPublicScopePath$super = <PF extends (value: never
 ) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'visibility_modifier_public_scope_path.super',
 		0
 	);
 
@@ -1258,7 +1244,6 @@ export const visibilityModifierPublicScopePath$crate = <PF extends (value: never
 ) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'visibility_modifier_public_scope_path.crate',
 		0
 	);
 
@@ -1284,7 +1269,6 @@ export const visibilityModifierPublicScope$self = <PF extends (value: never) => 
 ) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'visibility_modifier_public_scope.self',
 		0
 	);
 
@@ -1294,7 +1278,6 @@ export const visibilityModifierPublicScope$super = <PF extends (value: never) =>
 ) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'visibility_modifier_public_scope.super',
 		0
 	);
 
@@ -1304,7 +1287,6 @@ export const visibilityModifierPublicScope$crate = <PF extends (value: never) =>
 ) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'visibility_modifier_public_scope.crate',
 		0
 	);
 
@@ -1439,7 +1421,6 @@ export const visibilityModifierPublic$scope$path$scopedIdentifier = <
 export const visibilityModifier$crate = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'visibility_modifier.crate',
 		0
 	);
 
@@ -1649,24 +1630,20 @@ export const lastMatchArm$flatten$match = <
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (typeof config !== 'object' || Array.isArray(config) || isNodeValue(config))
-				return _fwd<ReturnType<PF>>(parent, config, options);
-			const rest: Record<string, unknown> = {};
-			const inner: Record<string, unknown> = {};
-			let seated = false;
-			for (const [key, value] of Object.entries(_o(config))) {
-				if (key === 'pattern' || key === 'condition') {
-					inner[key] = value;
-					seated = seated || value !== undefined;
-				} else rest[key] = value;
-			}
-			return _fwd<ReturnType<PF>>(parent, seated ? { ...rest, match: _c(child)(inner) } : rest, options);
-		},
-		'last_match_arm',
-		2
-	);
+	counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (typeof config !== 'object' || Array.isArray(config) || isNodeValue(config))
+			return _fwd<ReturnType<PF>>(parent, config, options);
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		let seated = false;
+		for (const [key, value] of Object.entries(_o(config))) {
+			if (key === 'pattern' || key === 'condition') {
+				inner[key] = value;
+				seated = seated || value !== undefined;
+			} else rest[key] = value;
+		}
+		return _fwd<ReturnType<PF>>(parent, seated ? { ...rest, match: _c(child)(inner) } : rest, options);
+	}, 2);
 
 export const tupleStructPattern$arguments = <
 	PF extends (config: never) => unknown,
@@ -1675,32 +1652,24 @@ export const tupleStructPattern$arguments = <
 	parent: PF,
 	child: CF
 ) => {
-	return counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
-			const seat = _o(config)['arguments'];
-			if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
-			return _fwd<ReturnType<PF>>(parent, { ..._o(config), arguments: _c(child)(...seat) }, options);
-		},
-		'tuple_struct_pattern',
-		1
-	);
+	return counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
+		const seat = _o(config)['arguments'];
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
+		return _fwd<ReturnType<PF>>(parent, { ..._o(config), arguments: _c(child)(...seat) }, options);
+	}, 1);
 };
 
 export const structPattern$fields = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
 	parent: PF,
 	child: CF
 ) => {
-	return counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
-			const seat = _o(config)['fields'];
-			if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
-			return _fwd<ReturnType<PF>>(parent, { ..._o(config), fields: _c(child)(...seat) }, options);
-		},
-		'struct_pattern',
-		1
-	);
+	return counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
+		const seat = _o(config)['fields'];
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
+		return _fwd<ReturnType<PF>>(parent, { ..._o(config), fields: _c(child)(...seat) }, options);
+	}, 1);
 };
 
 export const lineComment$extraSlashes = <
@@ -1762,7 +1731,6 @@ export const rangeExpressionBounded$exclusive = <PF extends (...args: never[]) =
 	counted(
 		(config: unknown, options?: OptionsArg<PF>): R =>
 			_s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
-		'range_expression_bounded.exclusive',
 		1
 	);
 
@@ -1774,7 +1742,6 @@ export const rangeExpressionBounded$inclusive = <PF extends (...args: never[]) =
 	counted(
 		(config: unknown, options?: OptionsArg<PF>): R =>
 			_s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
-		'range_expression_bounded.inclusive',
 		1
 	);
 
@@ -1786,7 +1753,6 @@ export const rangeExpressionBounded$legacy = <PF extends (...args: never[]) => u
 	counted(
 		(config: unknown, options?: OptionsArg<PF>): R =>
 			_s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
-		'range_expression_bounded.legacy',
 		1
 	);
 
@@ -1803,7 +1769,6 @@ export const rangeExpressionUpperBounded$$default = <PF extends (...args: never[
 					: { end: value },
 				options
 			),
-		'range_expression_upper_bounded',
 		1
 	);
 
@@ -1821,7 +1786,6 @@ export const rangeExpressionUpperBounded$exclusive = <PF extends (...args: never
 					: { end: value, operator: pins.operator },
 				options
 			),
-		'range_expression_upper_bounded.exclusive',
 		1
 	);
 
@@ -1839,7 +1803,6 @@ export const rangeExpressionUpperBounded$inclusive = <PF extends (...args: never
 					: { end: value, operator: pins.operator },
 				options
 			),
-		'range_expression_upper_bounded.inclusive',
 		1
 	);
 
@@ -1850,24 +1813,20 @@ export const matchArmExpression$flatten$match = <
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (typeof config !== 'object' || Array.isArray(config) || isNodeValue(config))
-				return _fwd<ReturnType<PF>>(parent, config, options);
-			const rest: Record<string, unknown> = {};
-			const inner: Record<string, unknown> = {};
-			let seated = false;
-			for (const [key, value] of Object.entries(_o(config))) {
-				if (key === 'pattern' || key === 'condition') {
-					inner[key] = value;
-					seated = seated || value !== undefined;
-				} else rest[key] = value;
-			}
-			return _fwd<ReturnType<PF>>(parent, seated ? { ...rest, match: _c(child)(inner) } : rest, options);
-		},
-		'match_arm_expression',
-		1
-	);
+	counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (typeof config !== 'object' || Array.isArray(config) || isNodeValue(config))
+			return _fwd<ReturnType<PF>>(parent, config, options);
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		let seated = false;
+		for (const [key, value] of Object.entries(_o(config))) {
+			if (key === 'pattern' || key === 'condition') {
+				inner[key] = value;
+				seated = seated || value !== undefined;
+			} else rest[key] = value;
+		}
+		return _fwd<ReturnType<PF>>(parent, seated ? { ...rest, match: _c(child)(inner) } : rest, options);
+	}, 1);
 
 export const matchArmBlock$flatten$match = <
 	PF extends (config: never) => unknown,
@@ -1876,24 +1835,20 @@ export const matchArmBlock$flatten$match = <
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (typeof config !== 'object' || Array.isArray(config) || isNodeValue(config))
-				return _fwd<ReturnType<PF>>(parent, config, options);
-			const rest: Record<string, unknown> = {};
-			const inner: Record<string, unknown> = {};
-			let seated = false;
-			for (const [key, value] of Object.entries(_o(config))) {
-				if (key === 'pattern' || key === 'condition') {
-					inner[key] = value;
-					seated = seated || value !== undefined;
-				} else rest[key] = value;
-			}
-			return _fwd<ReturnType<PF>>(parent, seated ? { ...rest, match: _c(child)(inner) } : rest, options);
-		},
-		'match_arm_block',
-		1
-	);
+	counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (typeof config !== 'object' || Array.isArray(config) || isNodeValue(config))
+			return _fwd<ReturnType<PF>>(parent, config, options);
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		let seated = false;
+		for (const [key, value] of Object.entries(_o(config))) {
+			if (key === 'pattern' || key === 'condition') {
+				inner[key] = value;
+				seated = seated || value !== undefined;
+			} else rest[key] = value;
+		}
+		return _fwd<ReturnType<PF>>(parent, seated ? { ...rest, match: _c(child)(inner) } : rest, options);
+	}, 1);
 
 export const macroDefinitionParen$macroRules = <
 	PF extends (config: never) => unknown,
@@ -1902,16 +1857,12 @@ export const macroDefinitionParen$macroRules = <
 	parent: PF,
 	child: CF
 ) => {
-	return counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
-			const seat = _o(config)['macroRules'];
-			if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
-			return _fwd<ReturnType<PF>>(parent, { ..._o(config), macroRules: _c(child)(...seat) }, options);
-		},
-		'macro_definition_paren',
-		1
-	);
+	return counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
+		const seat = _o(config)['macroRules'];
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
+		return _fwd<ReturnType<PF>>(parent, { ..._o(config), macroRules: _c(child)(...seat) }, options);
+	}, 1);
 };
 
 export const macroDefinitionBracket$macroRules = <
@@ -1921,16 +1872,12 @@ export const macroDefinitionBracket$macroRules = <
 	parent: PF,
 	child: CF
 ) => {
-	return counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
-			const seat = _o(config)['macroRules'];
-			if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
-			return _fwd<ReturnType<PF>>(parent, { ..._o(config), macroRules: _c(child)(...seat) }, options);
-		},
-		'macro_definition_bracket',
-		1
-	);
+	return counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
+		const seat = _o(config)['macroRules'];
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
+		return _fwd<ReturnType<PF>>(parent, { ..._o(config), macroRules: _c(child)(...seat) }, options);
+	}, 1);
 };
 
 export const macroDefinitionBrace$macroRules = <
@@ -1940,16 +1887,12 @@ export const macroDefinitionBrace$macroRules = <
 	parent: PF,
 	child: CF
 ) => {
-	return counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
-			const seat = _o(config)['macroRules'];
-			if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
-			return _fwd<ReturnType<PF>>(parent, { ..._o(config), macroRules: _c(child)(...seat) }, options);
-		},
-		'macro_definition_brace',
-		1
-	);
+	return counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
+		const seat = _o(config)['macroRules'];
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
+		return _fwd<ReturnType<PF>>(parent, { ..._o(config), macroRules: _c(child)(...seat) }, options);
+	}, 1);
 };
 
 export const rangePatternUpperBounded$$default = <PF extends (...args: never[]) => unknown>(
@@ -1965,7 +1908,6 @@ export const rangePatternUpperBounded$$default = <PF extends (...args: never[]) 
 					: { end: value },
 				options
 			),
-		'range_pattern_upper_bounded',
 		1
 	);
 
@@ -1983,7 +1925,6 @@ export const rangePatternUpperBounded$exclusive = <PF extends (...args: never[])
 					: { end: value, operator: pins.operator },
 				options
 			),
-		'range_pattern_upper_bounded.exclusive',
 		1
 	);
 
@@ -2001,7 +1942,6 @@ export const rangePatternUpperBounded$inclusive = <PF extends (...args: never[])
 					: { end: value, operator: pins.operator },
 				options
 			),
-		'range_pattern_upper_bounded.inclusive',
 		1
 	);
 
@@ -2013,7 +1953,6 @@ export const rangePatternBounded$exclusive = <PF extends (...args: never[]) => u
 	counted(
 		(config: unknown, options?: OptionsArg<PF>): R =>
 			_s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
-		'range_pattern_bounded.exclusive',
 		1
 	);
 
@@ -2025,7 +1964,6 @@ export const rangePatternBounded$inclusive = <PF extends (...args: never[]) => u
 	counted(
 		(config: unknown, options?: OptionsArg<PF>): R =>
 			_s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
-		'range_pattern_bounded.inclusive',
 		1
 	);
 
@@ -2037,7 +1975,6 @@ export const rangePatternBounded$legacy = <PF extends (...args: never[]) => unkn
 	counted(
 		(config: unknown, options?: OptionsArg<PF>): R =>
 			_s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
-		'range_pattern_bounded.legacy',
 		1
 	);
 
@@ -2060,24 +1997,20 @@ export const parametersElementsReceiver$flatten$receiver = <
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (typeof config !== 'object' || Array.isArray(config) || isNodeValue(config))
-				return _fwd<ReturnType<PF>>(parent, config, options);
-			const rest: Record<string, unknown> = {};
-			const inner: Record<string, unknown> = {};
-			let seated = false;
-			for (const [key, value] of Object.entries(_o(config))) {
-				if (key === 'attributes' || key === 'content') {
-					inner[key] = value;
-					seated = seated || value !== undefined;
-				} else rest[key] = value;
-			}
-			return _fwd<ReturnType<PF>>(parent, seated ? { ...rest, receiver: _c(child)(inner) } : rest, options);
-		},
-		'parameters_elements_receiver',
-		1
-	);
+	counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (typeof config !== 'object' || Array.isArray(config) || isNodeValue(config))
+			return _fwd<ReturnType<PF>>(parent, config, options);
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		let seated = false;
+		for (const [key, value] of Object.entries(_o(config))) {
+			if (key === 'attributes' || key === 'content') {
+				inner[key] = value;
+				seated = seated || value !== undefined;
+			} else rest[key] = value;
+		}
+		return _fwd<ReturnType<PF>>(parent, seated ? { ...rest, receiver: _c(child)(inner) } : rest, options);
+	}, 1);
 
 export const parametersElementsReceiver$parametersElementsReceiverGroup = <
 	PF extends (config: never) => unknown,
@@ -2086,20 +2019,16 @@ export const parametersElementsReceiver$parametersElementsReceiverGroup = <
 	parent: PF,
 	child: CF
 ) => {
-	return counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
-			const seat = _o(config)['parametersElementsReceiverGroup'];
-			if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
-			return _fwd<ReturnType<PF>>(
-				parent,
-				{ ..._o(config), parametersElementsReceiverGroup: _c(child)(...seat) },
-				options
-			);
-		},
-		'parameters_elements_receiver',
-		1
-	);
+	return counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
+		const seat = _o(config)['parametersElementsReceiverGroup'];
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
+		return _fwd<ReturnType<PF>>(
+			parent,
+			{ ..._o(config), parametersElementsReceiverGroup: _c(child)(...seat) },
+			options
+		);
+	}, 1);
 };
 
 export const nonSpecialToken$string = <PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(
@@ -2144,28 +2073,24 @@ export const nonSpecialToken$mutableSpecifier = <PF extends (value: never) => un
 ) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'non_special_token.mutableSpecifier',
 		0
 	);
 
 export const nonSpecialToken$self = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'non_special_token.self',
 		0
 	);
 
 export const nonSpecialToken$super = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'non_special_token.super',
 		0
 	);
 
 export const nonSpecialToken$crate = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'non_special_token.crate',
 		0
 	);
 

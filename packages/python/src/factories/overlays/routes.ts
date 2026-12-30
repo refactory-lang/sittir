@@ -4329,7 +4329,6 @@ export const importFromStatement$wildcardImport = <PF extends (...args: never[])
 	counted(
 		(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 			_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), content: pins.content }, options),
-		'import_from_statement.wildcardImport',
 		1
 	);
 
@@ -4348,7 +4347,6 @@ export const importFromStatement$importList = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 		},
-		'import_from_statement.importList',
 		1
 	);
 
@@ -4367,7 +4365,6 @@ export const importFromStatement$parenthesizedImportList = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
 		},
-		'import_from_statement.parenthesizedImportList',
 		1
 	);
 
@@ -4388,37 +4385,31 @@ export const string$flatten$stringStart = <
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (
-				isNodeValue(config) ||
-				((typeof config !== 'object' || Array.isArray(config)) &&
-					config !== undefined &&
-					currentHandle()?.admit !== undefined)
-			)
-				return _fwd<ReturnType<PF>>(parent, config, options);
-			const rest: Record<string, unknown> = {};
-			const inner: Record<string, unknown> = {};
-			for (const [key, value] of Object.entries(_o(config ?? {}))) {
-				if (key === 'prefix') inner[key] = value;
-				else rest[key] = value;
-			}
-			if (rest['stringStart'] !== undefined && currentHandle()?.admit !== undefined)
-				throw new TypeError("string: undeclared config key 'stringStart'");
-			return _fwd<ReturnType<PF>>(
-				parent,
-				{
-					...rest,
-					stringStart: _c(child)(inner['prefix'], {
-						quote: (options as { readonly quote?: unknown } | undefined)?.quote
-					})
-				},
-				options
-			);
-		},
-		'string',
-		2
-	);
+	counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (
+			isNodeValue(config) ||
+			((typeof config !== 'object' || Array.isArray(config)) &&
+				config !== undefined &&
+				currentHandle()?.admit !== undefined)
+		)
+			return _fwd<ReturnType<PF>>(parent, config, options);
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config ?? {}))) {
+			if (key === 'prefix') inner[key] = value;
+			else rest[key] = value;
+		}
+		if (rest['stringStart'] !== undefined && currentHandle()?.admit !== undefined)
+			throw new TypeError("string: undeclared config key 'stringStart'");
+		return _fwd<ReturnType<PF>>(
+			parent,
+			{
+				...rest,
+				stringStart: _c(child)(inner['prefix'], { quote: (options as { readonly quote?: unknown } | undefined)?.quote })
+			},
+			options
+		);
+	}, 2);
 
 export const string$flatten$stringEnd = <
 	PF extends (config: never) => unknown,
@@ -4427,42 +4418,34 @@ export const string$flatten$stringEnd = <
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (
-				isNodeValue(config) ||
-				((typeof config !== 'object' || Array.isArray(config)) &&
-					config !== undefined &&
-					currentHandle()?.admit !== undefined)
-			)
-				return _fwd<ReturnType<PF>>(parent, config, options);
-			const rest: Record<string, unknown> = {};
-			const inner: Record<string, unknown> = {};
-			for (const [key, value] of Object.entries(_o(config ?? {}))) {
-				rest[key] = value;
-			}
-			if (rest['stringEnd'] !== undefined && currentHandle()?.admit !== undefined)
-				throw new TypeError("string: undeclared config key 'stringEnd'");
-			return _fwd<ReturnType<PF>>(parent, { ...rest, stringEnd: _c(child)(inner) }, options);
-		},
-		'string',
-		2
-	);
+	counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (
+			isNodeValue(config) ||
+			((typeof config !== 'object' || Array.isArray(config)) &&
+				config !== undefined &&
+				currentHandle()?.admit !== undefined)
+		)
+			return _fwd<ReturnType<PF>>(parent, config, options);
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config ?? {}))) {
+			rest[key] = value;
+		}
+		if (rest['stringEnd'] !== undefined && currentHandle()?.admit !== undefined)
+			throw new TypeError("string: undeclared config key 'stringEnd'");
+		return _fwd<ReturnType<PF>>(parent, { ...rest, stringEnd: _c(child)(inner) }, options);
+	}, 2);
 
 export const subscript$index = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
 	parent: PF,
 	child: CF
 ) => {
-	return counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
-			const seat = _o(config)['index'];
-			if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
-			return _fwd<ReturnType<PF>>(parent, { ..._o(config), index: _c(child)(...seat) }, options);
-		},
-		'subscript',
-		1
-	);
+	return counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
+		const seat = _o(config)['index'];
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
+		return _fwd<ReturnType<PF>>(parent, { ..._o(config), index: _c(child)(...seat) }, options);
+	}, 1);
 };
 
 export const comparisonOperator$comparators = <
@@ -4474,20 +4457,16 @@ export const comparisonOperator$comparators = <
 ) => {
 	const isConfig = (e: unknown): boolean =>
 		isGroupConfig(e, (key) => key === 'operators' || key === 'primaryExpression');
-	return counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
-			const seat = _o(config)['comparators'];
-			if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
-			return _fwd<ReturnType<PF>>(
-				parent,
-				{ ..._o(config), comparators: seat.map((e) => (isConfig(e) ? _c(child)(e) : e)) },
-				options
-			);
-		},
-		'comparison_operator',
-		1
-	);
+	return counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
+		const seat = _o(config)['comparators'];
+		if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
+		return _fwd<ReturnType<PF>>(
+			parent,
+			{ ..._o(config), comparators: seat.map((e) => (isConfig(e) ? _c(child)(e) : e)) },
+			options
+		);
+	}, 1);
 };
 
 export const namedExpression$identifier = <
@@ -4502,7 +4481,6 @@ export const namedExpression$identifier = <
 			const { left: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, left: _c(child)(...seated) } as never, options as never);
 		},
-		'named_expression.identifier',
 		1
 	);
 
@@ -4534,7 +4512,6 @@ export const exceptClause$exception = <PF extends (config: never) => unknown, CF
 			const { exception: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, exception: _c(child)(seated) } as never, options as never);
 		},
-		'except_clause.exception',
 		1
 	);
 
@@ -4553,7 +4530,6 @@ export const exceptClause$exception$named = <
 			const { exception: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, exception: _c(child)(...seated) } as never, options as never);
 		},
-		'except_clause.exception.named',
 		1
 	);
 
@@ -4572,7 +4548,6 @@ export const exceptClause$exception$list = <
 			const { exception: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, exception: _c(child)(...seated) } as never, options as never);
 		},
-		'except_clause.exception.list',
 		1
 	);
 
@@ -4589,24 +4564,20 @@ export const slice$flatten$step = <PF extends (config: never) => unknown, CF ext
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (typeof config !== 'object' || Array.isArray(config) || isNodeValue(config))
-				return _fwd<ReturnType<PF>>(parent, config, options);
-			const rest: Record<string, unknown> = {};
-			const inner: Record<string, unknown> = {};
-			let seated = false;
-			for (const [key, value] of Object.entries(_o(config))) {
-				if (key === 'expression') {
-					inner[key] = value;
-					seated = seated || value !== undefined;
-				} else rest[key] = value;
-			}
-			return _fwd<ReturnType<PF>>(parent, seated ? { ...rest, step: _c(child)(inner['expression']) } : rest, options);
-		},
-		'slice',
-		1
-	);
+	counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (typeof config !== 'object' || Array.isArray(config) || isNodeValue(config))
+			return _fwd<ReturnType<PF>>(parent, config, options);
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		let seated = false;
+		for (const [key, value] of Object.entries(_o(config))) {
+			if (key === 'expression') {
+				inner[key] = value;
+				seated = seated || value !== undefined;
+			} else rest[key] = value;
+		}
+		return _fwd<ReturnType<PF>>(parent, seated ? { ...rest, step: _c(child)(inner['expression']) } : rest, options);
+	}, 1);
 
 export const keywordPattern$classPattern = <
 	PF extends (config: never) => unknown,
@@ -4628,7 +4599,6 @@ export const keywordPattern$classPattern = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 		},
-		'keyword_pattern.classPattern',
 		1
 	);
 
@@ -4647,7 +4617,6 @@ export const keywordPattern$unionPattern = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'keyword_pattern.unionPattern',
 		1
 	);
 
@@ -4666,7 +4635,6 @@ export const keywordPattern$caseListPattern = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 		},
-		'keyword_pattern.caseListPattern',
 		1
 	);
 
@@ -4685,7 +4653,6 @@ export const keywordPattern$caseTuplePattern = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 		},
-		'keyword_pattern.caseTuplePattern',
 		1
 	);
 
@@ -4704,7 +4671,6 @@ export const keywordPattern$dictPattern = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 		},
-		'keyword_pattern.dictPattern',
 		1
 	);
 
@@ -4725,7 +4691,6 @@ export const keywordPattern$string = <PF extends (config: never) => unknown, CF 
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 		},
-		'keyword_pattern.string',
 		1
 	);
 
@@ -4744,7 +4709,6 @@ export const keywordPattern$concatenatedString = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'keyword_pattern.concatenatedString',
 		1
 	);
 
@@ -4762,7 +4726,6 @@ export const keywordPattern$true = <PF extends (...args: never[]) => unknown>(
 					: { member: value, pattern: pins.pattern },
 				options
 			),
-		'keyword_pattern.true',
 		1
 	);
 
@@ -4780,7 +4743,6 @@ export const keywordPattern$false = <PF extends (...args: never[]) => unknown>(
 					: { member: value, pattern: pins.pattern },
 				options
 			),
-		'keyword_pattern.false',
 		1
 	);
 
@@ -4798,7 +4760,6 @@ export const keywordPattern$none = <PF extends (...args: never[]) => unknown>(
 					: { member: value, pattern: pins.pattern },
 				options
 			),
-		'keyword_pattern.none',
 		1
 	);
 
@@ -4814,7 +4775,6 @@ export const keywordPattern$hex = <PF extends (config: never) => unknown, CF ext
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'keyword_pattern.hex',
 		1
 	);
 
@@ -4830,7 +4790,6 @@ export const keywordPattern$octal = <PF extends (config: never) => unknown, CF e
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'keyword_pattern.octal',
 		1
 	);
 
@@ -4846,7 +4805,6 @@ export const keywordPattern$binary = <PF extends (config: never) => unknown, CF 
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'keyword_pattern.binary',
 		1
 	);
 
@@ -4865,7 +4823,6 @@ export const keywordPattern$legacyOctal = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'keyword_pattern.legacyOctal',
 		1
 	);
 
@@ -4881,7 +4838,6 @@ export const keywordPattern$decimal = <PF extends (config: never) => unknown, CF
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'keyword_pattern.decimal',
 		1
 	);
 
@@ -4910,7 +4866,6 @@ export const keywordPattern$point = <PF extends (config: never) => unknown, CF e
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 		},
-		'keyword_pattern.point',
 		1
 	);
 
@@ -4942,7 +4897,6 @@ export const keywordPattern$leadingPoint = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 		},
-		'keyword_pattern.leadingPoint',
 		1
 	);
 
@@ -4973,7 +4927,6 @@ export const keywordPattern$scientific = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 		},
-		'keyword_pattern.scientific',
 		1
 	);
 
@@ -4992,7 +4945,6 @@ export const keywordPattern$negative = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 		},
-		'keyword_pattern.negative',
 		1
 	);
 
@@ -5016,7 +4968,6 @@ export const keywordPattern$complexPattern = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 		},
-		'keyword_pattern.complexPattern',
 		1
 	);
 
@@ -5040,7 +4991,6 @@ export const keywordPattern$dottedName = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 		},
-		'keyword_pattern.dottedName',
 		1
 	);
 
@@ -5058,7 +5008,6 @@ export const keywordPattern$wildcardPattern = <PF extends (...args: never[]) => 
 					: { member: value, pattern: pins.pattern },
 				options
 			),
-		'keyword_pattern.wildcardPattern',
 		1
 	);
 
@@ -5077,7 +5026,6 @@ export const keywordPattern$caseParenthesizedPattern = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 		},
-		'keyword_pattern.caseParenthesizedPattern',
 		1
 	);
 
@@ -5096,7 +5044,6 @@ export const keywordPattern$hex$long = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'keyword_pattern.hex.long',
 		1
 	);
 
@@ -5115,7 +5062,6 @@ export const keywordPattern$hex$plain = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'keyword_pattern.hex.plain',
 		1
 	);
 
@@ -5134,7 +5080,6 @@ export const keywordPattern$octal$long = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'keyword_pattern.octal.long',
 		1
 	);
 
@@ -5153,7 +5098,6 @@ export const keywordPattern$octal$plain = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'keyword_pattern.octal.plain',
 		1
 	);
 
@@ -5172,7 +5116,6 @@ export const keywordPattern$binary$long = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'keyword_pattern.binary.long',
 		1
 	);
 
@@ -5191,7 +5134,6 @@ export const keywordPattern$binary$plain = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'keyword_pattern.binary.plain',
 		1
 	);
 
@@ -5210,7 +5152,6 @@ export const keywordPattern$legacyOctal$long = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'keyword_pattern.legacyOctal.long',
 		1
 	);
 
@@ -5229,7 +5170,6 @@ export const keywordPattern$legacyOctal$plain = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'keyword_pattern.legacyOctal.plain',
 		1
 	);
 
@@ -5248,7 +5188,6 @@ export const keywordPattern$decimal$long = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'keyword_pattern.decimal.long',
 		1
 	);
 
@@ -5267,7 +5206,6 @@ export const keywordPattern$decimal$imaginary = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'keyword_pattern.decimal.imaginary',
 		1
 	);
 
@@ -5286,7 +5224,6 @@ export const keywordPattern$decimal$plain = <
 			const { pattern: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 		},
-		'keyword_pattern.decimal.plain',
 		1
 	);
 
@@ -5356,20 +5293,17 @@ export const simplePattern$concatenatedString = <
 export const simplePattern$true = <PF extends (value: never) => unknown, R = ReturnType<PF>>(
 	parent: PF,
 	value: ArgsOf<PF>[0]
-) =>
-	counted((options?: OptionsArg<PF>): R => _s<R>(parent)(value as never, options as never), '_simple_pattern.true', 0);
+) => counted((options?: OptionsArg<PF>): R => _s<R>(parent)(value as never, options as never), 0);
 
 export const simplePattern$false = <PF extends (value: never) => unknown, R = ReturnType<PF>>(
 	parent: PF,
 	value: ArgsOf<PF>[0]
-) =>
-	counted((options?: OptionsArg<PF>): R => _s<R>(parent)(value as never, options as never), '_simple_pattern.false', 0);
+) => counted((options?: OptionsArg<PF>): R => _s<R>(parent)(value as never, options as never), 0);
 
 export const simplePattern$none = <PF extends (value: never) => unknown, R = ReturnType<PF>>(
 	parent: PF,
 	value: ArgsOf<PF>[0]
-) =>
-	counted((options?: OptionsArg<PF>): R => _s<R>(parent)(value as never, options as never), '_simple_pattern.none', 0);
+) => counted((options?: OptionsArg<PF>): R => _s<R>(parent)(value as never, options as never), 0);
 
 export const simplePattern$hex = <
 	PF extends (value: never) => unknown,
@@ -5473,12 +5407,7 @@ export const simplePattern$dottedName = <
 export const simplePattern$wildcardPattern = <PF extends (value: never) => unknown, R = ReturnType<PF>>(
 	parent: PF,
 	value: ArgsOf<PF>[0]
-) =>
-	counted(
-		(options?: OptionsArg<PF>): R => _s<R>(parent)(value as never, options as never),
-		'_simple_pattern.wildcardPattern',
-		0
-	);
+) => counted((options?: OptionsArg<PF>): R => _s<R>(parent)(value as never, options as never), 0);
 
 export const simplePattern$caseParenthesizedPattern = <
 	PF extends (value: never) => unknown,
@@ -6173,7 +6102,6 @@ export const keyValuePattern$string = <PF extends (config: never) => unknown, CF
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(inner) } as never, options as never);
 		},
-		'key_value_pattern.string',
 		1
 	);
 
@@ -6184,14 +6112,10 @@ export const keyValuePattern$concatenatedString = <
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-			const { key: seated, ...rest } = config;
-			return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
-		},
-		'key_value_pattern.concatenatedString',
-		1
-	);
+	counted((config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { key: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
+	}, 1);
 
 export const keyValuePattern$true = <
 	PF extends (...args: never[]) => unknown,
@@ -6263,40 +6187,28 @@ export const keyValuePattern$hex = <PF extends (config: never) => unknown, CF ex
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-			const { key: seated, ...rest } = config;
-			return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
-		},
-		'key_value_pattern.hex',
-		1
-	);
+	counted((config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { key: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
+	}, 1);
 
 export const keyValuePattern$octal = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-			const { key: seated, ...rest } = config;
-			return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
-		},
-		'key_value_pattern.octal',
-		1
-	);
+	counted((config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { key: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
+	}, 1);
 
 export const keyValuePattern$binary = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-			const { key: seated, ...rest } = config;
-			return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
-		},
-		'key_value_pattern.binary',
-		1
-	);
+	counted((config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { key: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
+	}, 1);
 
 export const keyValuePattern$legacyOctal = <
 	PF extends (config: never) => unknown,
@@ -6305,14 +6217,10 @@ export const keyValuePattern$legacyOctal = <
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-			const { key: seated, ...rest } = config;
-			return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
-		},
-		'key_value_pattern.legacyOctal',
-		1
-	);
+	counted((config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { key: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
+	}, 1);
 
 export const keyValuePattern$decimal = <
 	PF extends (config: never) => unknown,
@@ -6321,14 +6229,10 @@ export const keyValuePattern$decimal = <
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-			const { key: seated, ...rest } = config;
-			return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
-		},
-		'key_value_pattern.decimal',
-		1
-	);
+	counted((config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { key: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
+	}, 1);
 
 export const keyValuePattern$point = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
 	parent: PF,
@@ -6355,7 +6259,6 @@ export const keyValuePattern$point = <PF extends (config: never) => unknown, CF 
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(inner) } as never, options as never);
 		},
-		'key_value_pattern.point',
 		1
 	);
 
@@ -6387,7 +6290,6 @@ export const keyValuePattern$leadingPoint = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(inner) } as never, options as never);
 		},
-		'key_value_pattern.leadingPoint',
 		1
 	);
 
@@ -6418,7 +6320,6 @@ export const keyValuePattern$scientific = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(inner) } as never, options as never);
 		},
-		'key_value_pattern.scientific',
 		1
 	);
 
@@ -6434,7 +6335,6 @@ export const keyValuePattern$negative = <
 			const { key: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(seated) } as never, options as never);
 		},
-		'key_value_pattern.negative',
 		1
 	);
 
@@ -6458,7 +6358,6 @@ export const keyValuePattern$complexPattern = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(inner) } as never, options as never);
 		},
-		'key_value_pattern.complexPattern',
 		1
 	);
 
@@ -6482,7 +6381,6 @@ export const keyValuePattern$dottedName = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(inner) } as never, options as never);
 		},
-		'key_value_pattern.dottedName',
 		1
 	);
 
@@ -6493,14 +6391,10 @@ export const keyValuePattern$hex$long = <
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-			const { key: seated, ...rest } = config;
-			return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
-		},
-		'key_value_pattern.hex.long',
-		1
-	);
+	counted((config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { key: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
+	}, 1);
 
 export const keyValuePattern$hex$plain = <
 	PF extends (config: never) => unknown,
@@ -6509,14 +6403,10 @@ export const keyValuePattern$hex$plain = <
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-			const { key: seated, ...rest } = config;
-			return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
-		},
-		'key_value_pattern.hex.plain',
-		1
-	);
+	counted((config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { key: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
+	}, 1);
 
 export const keyValuePattern$octal$long = <
 	PF extends (config: never) => unknown,
@@ -6525,14 +6415,10 @@ export const keyValuePattern$octal$long = <
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-			const { key: seated, ...rest } = config;
-			return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
-		},
-		'key_value_pattern.octal.long',
-		1
-	);
+	counted((config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { key: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
+	}, 1);
 
 export const keyValuePattern$octal$plain = <
 	PF extends (config: never) => unknown,
@@ -6541,14 +6427,10 @@ export const keyValuePattern$octal$plain = <
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-			const { key: seated, ...rest } = config;
-			return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
-		},
-		'key_value_pattern.octal.plain',
-		1
-	);
+	counted((config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { key: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
+	}, 1);
 
 export const keyValuePattern$binary$long = <
 	PF extends (config: never) => unknown,
@@ -6557,14 +6439,10 @@ export const keyValuePattern$binary$long = <
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-			const { key: seated, ...rest } = config;
-			return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
-		},
-		'key_value_pattern.binary.long',
-		1
-	);
+	counted((config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { key: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
+	}, 1);
 
 export const keyValuePattern$binary$plain = <
 	PF extends (config: never) => unknown,
@@ -6573,14 +6451,10 @@ export const keyValuePattern$binary$plain = <
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-			const { key: seated, ...rest } = config;
-			return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
-		},
-		'key_value_pattern.binary.plain',
-		1
-	);
+	counted((config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { key: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
+	}, 1);
 
 export const keyValuePattern$legacyOctal$long = <
 	PF extends (config: never) => unknown,
@@ -6589,14 +6463,10 @@ export const keyValuePattern$legacyOctal$long = <
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-			const { key: seated, ...rest } = config;
-			return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
-		},
-		'key_value_pattern.legacyOctal.long',
-		1
-	);
+	counted((config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { key: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
+	}, 1);
 
 export const keyValuePattern$legacyOctal$plain = <
 	PF extends (config: never) => unknown,
@@ -6605,14 +6475,10 @@ export const keyValuePattern$legacyOctal$plain = <
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-			const { key: seated, ...rest } = config;
-			return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
-		},
-		'key_value_pattern.legacyOctal.plain',
-		1
-	);
+	counted((config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { key: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
+	}, 1);
 
 export const keyValuePattern$decimal$long = <
 	PF extends (config: never) => unknown,
@@ -6621,14 +6487,10 @@ export const keyValuePattern$decimal$long = <
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-			const { key: seated, ...rest } = config;
-			return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
-		},
-		'key_value_pattern.decimal.long',
-		1
-	);
+	counted((config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { key: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
+	}, 1);
 
 export const keyValuePattern$decimal$imaginary = <
 	PF extends (config: never) => unknown,
@@ -6637,14 +6499,10 @@ export const keyValuePattern$decimal$imaginary = <
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-			const { key: seated, ...rest } = config;
-			return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
-		},
-		'key_value_pattern.decimal.imaginary',
-		1
-	);
+	counted((config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { key: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
+	}, 1);
 
 export const keyValuePattern$decimal$plain = <
 	PF extends (config: never) => unknown,
@@ -6653,14 +6511,10 @@ export const keyValuePattern$decimal$plain = <
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-			const { key: seated, ...rest } = config;
-			return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
-		},
-		'key_value_pattern.decimal.plain',
-		1
-	);
+	counted((config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { key: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
+	}, 1);
 
 export const yieldFromClause$comparison = <
 	PF extends (value: never) => unknown,
@@ -8404,7 +8258,6 @@ export const raiseStatement$comparison = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(inner) } as never, options as never);
 		},
-		'raise_statement.comparison',
 		1
 	);
 
@@ -8420,7 +8273,6 @@ export const raiseStatement$not = <PF extends (config: never) => unknown, CF ext
 			const { expressions: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(seated) } as never, options as never);
 		},
-		'raise_statement.not',
 		1
 	);
 
@@ -8441,7 +8293,6 @@ export const raiseStatement$boolean = <PF extends (config: never) => unknown, CF
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(inner) } as never, options as never);
 		},
-		'raise_statement.boolean',
 		1
 	);
 
@@ -8462,7 +8313,6 @@ export const raiseStatement$lambda = <PF extends (config: never) => unknown, CF 
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(inner) } as never, options as never);
 		},
-		'raise_statement.lambda',
 		1
 	);
 
@@ -8486,7 +8336,6 @@ export const raiseStatement$conditional = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(inner) } as never, options as never);
 		},
-		'raise_statement.conditional',
 		1
 	);
 
@@ -8507,7 +8356,6 @@ export const raiseStatement$named = <PF extends (config: never) => unknown, CF e
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(inner) } as never, options as never);
 		},
-		'raise_statement.named',
 		1
 	);
 
@@ -8526,7 +8374,6 @@ export const raiseStatement$expressionList = <
 			const { expressions: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 		},
-		'raise_statement.expressionList',
 		1
 	);
 
@@ -8545,7 +8392,6 @@ export const raiseStatement$primary$await = <
 			const { expressions: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 		},
-		'raise_statement.primary.await',
 		1
 	);
 
@@ -8564,7 +8410,6 @@ export const raiseStatement$primary$binary = <
 			const { expressions: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 		},
-		'raise_statement.primary.binary',
 		1
 	);
 
@@ -8583,7 +8428,6 @@ export const raiseStatement$primary$identifier = <
 			const { expressions: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 		},
-		'raise_statement.primary.identifier',
 		1
 	);
 
@@ -8602,7 +8446,6 @@ export const raiseStatement$primary$string = <
 			const { expressions: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 		},
-		'raise_statement.primary.string',
 		1
 	);
 
@@ -8621,7 +8464,6 @@ export const raiseStatement$primary$concatenatedString = <
 			const { expressions: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 		},
-		'raise_statement.primary.concatenatedString',
 		1
 	);
 
@@ -8640,7 +8482,6 @@ export const raiseStatement$primary$integer = <
 			const { expressions: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 		},
-		'raise_statement.primary.integer',
 		1
 	);
 
@@ -8659,7 +8500,6 @@ export const raiseStatement$primary$float = <
 			const { expressions: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 		},
-		'raise_statement.primary.float',
 		1
 	);
 
@@ -8678,7 +8518,6 @@ export const raiseStatement$primary$unary = <
 			const { expressions: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 		},
-		'raise_statement.primary.unary',
 		1
 	);
 
@@ -8697,7 +8536,6 @@ export const raiseStatement$primary$attribute = <
 			const { expressions: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 		},
-		'raise_statement.primary.attribute',
 		1
 	);
 
@@ -8716,7 +8554,6 @@ export const raiseStatement$primary$subscript = <
 			const { expressions: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 		},
-		'raise_statement.primary.subscript',
 		1
 	);
 
@@ -8735,7 +8572,6 @@ export const raiseStatement$primary$call = <
 			const { expressions: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 		},
-		'raise_statement.primary.call',
 		1
 	);
 
@@ -8754,7 +8590,6 @@ export const raiseStatement$primary$list = <
 			const { expressions: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 		},
-		'raise_statement.primary.list',
 		1
 	);
 
@@ -8773,7 +8608,6 @@ export const raiseStatement$primary$listComprehension = <
 			const { expressions: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 		},
-		'raise_statement.primary.listComprehension',
 		1
 	);
 
@@ -8792,7 +8626,6 @@ export const raiseStatement$primary$dictionary = <
 			const { expressions: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 		},
-		'raise_statement.primary.dictionary',
 		1
 	);
 
@@ -8811,7 +8644,6 @@ export const raiseStatement$primary$dictionaryComprehension = <
 			const { expressions: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 		},
-		'raise_statement.primary.dictionaryComprehension',
 		1
 	);
 
@@ -8830,7 +8662,6 @@ export const raiseStatement$primary$set = <
 			const { expressions: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 		},
-		'raise_statement.primary.set',
 		1
 	);
 
@@ -8849,7 +8680,6 @@ export const raiseStatement$primary$setComprehension = <
 			const { expressions: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 		},
-		'raise_statement.primary.setComprehension',
 		1
 	);
 
@@ -8868,7 +8698,6 @@ export const raiseStatement$primary$tuple = <
 			const { expressions: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 		},
-		'raise_statement.primary.tuple',
 		1
 	);
 
@@ -8887,7 +8716,6 @@ export const raiseStatement$primary$parenthesized = <
 			const { expressions: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 		},
-		'raise_statement.primary.parenthesized',
 		1
 	);
 
@@ -8906,7 +8734,6 @@ export const raiseStatement$primary$generator = <
 			const { expressions: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 		},
-		'raise_statement.primary.generator',
 		1
 	);
 
@@ -8925,7 +8752,6 @@ export const raiseStatement$named$identifier = <
 			const { expressions: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, expressions: _c(child)(...seated) } as never, options as never);
 		},
-		'raise_statement.named.identifier',
 		1
 	);
 

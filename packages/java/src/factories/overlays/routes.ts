@@ -673,7 +673,6 @@ export const methodInvocation$member = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, callee: _c(child)(inner) } as never, options as never);
 		},
-		'method_invocation.member',
 		1
 	);
 
@@ -686,7 +685,6 @@ export const typePattern$identifier = <PF extends (config: never) => unknown, CF
 			const { name: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, name: _c(child)(...seated) } as never, options as never);
 		},
-		'type_pattern.identifier',
 		1
 	);
 
@@ -714,7 +712,6 @@ export const recordPatternComponent$underscorePattern = <PF extends (value: neve
 ) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'record_pattern_component.underscorePattern',
 		0
 	);
 
@@ -764,7 +761,6 @@ export const forStatement$expressions = <
 			const { initializers: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, initializers: _c(child)(...seated) } as never, options as never);
 		},
-		'for_statement.expressions',
 		1
 	);
 
@@ -772,16 +768,12 @@ export const enumBody$enumConstants = <PF extends (config: never) => unknown, CF
 	parent: PF,
 	child: CF
 ) => {
-	return counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
-			const seat = _o(config)['enumConstants'];
-			if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
-			return _fwd<ReturnType<PF>>(parent, { ..._o(config), enumConstants: _c(child)(...seat) }, options);
-		},
-		'enum_body',
-		1
-	);
+	return counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
+		const seat = _o(config)['enumConstants'];
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
+		return _fwd<ReturnType<PF>>(parent, { ..._o(config), enumConstants: _c(child)(...seat) }, options);
+	}, 1);
 };
 
 export const wildcardBound$branch = <PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
@@ -805,20 +797,16 @@ export const formalParametersElementsReceiver$formalParametersElementsReceiverGr
 	parent: PF,
 	child: CF
 ) => {
-	return counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
-			const seat = _o(config)['formalParametersElementsReceiverGroup'];
-			if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
-			return _fwd<ReturnType<PF>>(
-				parent,
-				{ ..._o(config), formalParametersElementsReceiverGroup: _c(child)(...seat) },
-				options
-			);
-		},
-		'formal_parameters_elements_receiver',
-		1
-	);
+	return counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
+		const seat = _o(config)['formalParametersElementsReceiverGroup'];
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
+		return _fwd<ReturnType<PF>>(
+			parent,
+			{ ..._o(config), formalParametersElementsReceiverGroup: _c(child)(...seat) },
+			options
+		);
+	}, 1);
 };
 
 export const methodReference$annotated = <
@@ -841,7 +829,6 @@ export const methodReference$annotated = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(inner) } as never, options as never);
 		},
-		'method_reference.annotated',
 		1
 	);
 
@@ -857,7 +844,6 @@ export const methodReference$class = <PF extends (config: never) => unknown, CF 
 			const { object: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(seated) } as never, options as never);
 		},
-		'method_reference.class',
 		1
 	);
 
@@ -869,7 +855,6 @@ export const methodReference$this = <PF extends (...args: never[]) => unknown>(
 	counted(
 		(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 			_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), object: pins.object }, options),
-		'method_reference.this',
 		1
 	);
 
@@ -888,7 +873,6 @@ export const methodReference$qualifiedThis = <
 			const { object: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(seated) } as never, options as never);
 		},
-		'method_reference.qualifiedThis',
 		1
 	);
 
@@ -904,7 +888,6 @@ export const methodReference$identifier = <
 			const { object: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(...seated) } as never, options as never);
 		},
-		'method_reference.identifier',
 		1
 	);
 
@@ -923,7 +906,6 @@ export const methodReference$parenthesized = <
 			const { object: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(seated) } as never, options as never);
 		},
-		'method_reference.parenthesized',
 		1
 	);
 
@@ -942,7 +924,6 @@ export const methodReference$objectCreation = <
 			const { object: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(seated) } as never, options as never);
 		},
-		'method_reference.objectCreation',
 		1
 	);
 
@@ -966,7 +947,6 @@ export const methodReference$fieldAccess = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(inner) } as never, options as never);
 		},
-		'method_reference.fieldAccess',
 		1
 	);
 
@@ -990,7 +970,6 @@ export const methodReference$arrayAccess = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(inner) } as never, options as never);
 		},
-		'method_reference.arrayAccess',
 		1
 	);
 
@@ -1014,7 +993,6 @@ export const methodReference$methodInvocation = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(inner) } as never, options as never);
 		},
-		'method_reference.methodInvocation',
 		1
 	);
 
@@ -1033,7 +1011,6 @@ export const methodReference$methodReference = <
 			const { object: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(seated) } as never, options as never);
 		},
-		'method_reference.methodReference',
 		1
 	);
 
@@ -1057,7 +1034,6 @@ export const methodReference$template = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(inner) } as never, options as never);
 		},
-		'method_reference.template',
 		1
 	);
 
@@ -1069,7 +1045,6 @@ export const methodReference$super = <PF extends (...args: never[]) => unknown>(
 	counted(
 		(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 			_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), object: pins.object }, options),
-		'method_reference.super',
 		1
 	);
 
@@ -1085,7 +1060,6 @@ export const methodReference$literal$decimalInteger = <
 			const { object: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(...seated) } as never, options as never);
 		},
-		'method_reference.literal.decimalInteger',
 		1
 	);
 
@@ -1101,7 +1075,6 @@ export const methodReference$literal$hexInteger = <
 			const { object: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(...seated) } as never, options as never);
 		},
-		'method_reference.literal.hexInteger',
 		1
 	);
 
@@ -1117,7 +1090,6 @@ export const methodReference$literal$octalInteger = <
 			const { object: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(...seated) } as never, options as never);
 		},
-		'method_reference.literal.octalInteger',
 		1
 	);
 
@@ -1133,7 +1105,6 @@ export const methodReference$literal$binaryInteger = <
 			const { object: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(...seated) } as never, options as never);
 		},
-		'method_reference.literal.binaryInteger',
 		1
 	);
 
@@ -1149,7 +1120,6 @@ export const methodReference$literal$decimalFloatingPoint = <
 			const { object: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(...seated) } as never, options as never);
 		},
-		'method_reference.literal.decimalFloatingPoint',
 		1
 	);
 
@@ -1165,7 +1135,6 @@ export const methodReference$literal$hexFloatingPoint = <
 			const { object: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(...seated) } as never, options as never);
 		},
-		'method_reference.literal.hexFloatingPoint',
 		1
 	);
 
@@ -1181,7 +1150,6 @@ export const methodReference$literal$character = <
 			const { object: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(...seated) } as never, options as never);
 		},
-		'method_reference.literal.character',
 		1
 	);
 
@@ -1197,7 +1165,6 @@ export const methodReference$literal$string = <
 			const { object: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(...seated) } as never, options as never);
 		},
-		'method_reference.literal.string',
 		1
 	);
 
@@ -1213,7 +1180,6 @@ export const methodReference$objectCreation$unqualifiedObjectCreationExpression 
 			const { object: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(...seated) } as never, options as never);
 		},
-		'method_reference.objectCreation.unqualifiedObjectCreationExpression',
 		1
 	);
 
@@ -1229,7 +1195,6 @@ export const methodReference$objectCreation$qualified = <
 			const { object: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(...seated) } as never, options as never);
 		},
-		'method_reference.objectCreation.qualified',
 		1
 	);
 
@@ -1245,7 +1210,6 @@ export const methodReference$methodInvocation$member = <
 			const { object: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(...seated) } as never, options as never);
 		},
-		'method_reference.methodInvocation.member',
 		1
 	);
 
@@ -1261,7 +1225,6 @@ export const methodReference$arrayCreation$sized = <
 			const { object: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(...seated) } as never, options as never);
 		},
-		'method_reference.arrayCreation.sized',
 		1
 	);
 
@@ -1277,6 +1240,5 @@ export const methodReference$arrayCreation$initialized = <
 			const { object: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, object: _c(child)(...seated) } as never, options as never);
 		},
-		'method_reference.arrayCreation.initialized',
 		1
 	);

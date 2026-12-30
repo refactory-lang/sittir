@@ -4343,7 +4343,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 			'',
 			...[...dispatched].map(([name, isFunction]) => (isFunction ? `export const ${name} = /* @__PURE__ */ dispatched(() => records()?.${name} ?? O.${name});` : `export const ${name} = O.${name};`)),
 			'',
-			...stamped.map(({ name, builds, takes }) => `counted(${name}, ${builds}, ${takes});`),
+			...stamped.map(({ name, builds, takes }) => `counted(${name}, ${takes}, ${builds});`),
 			'',
 			...placers.flatMap((placer) => [placer, ''])
 		];

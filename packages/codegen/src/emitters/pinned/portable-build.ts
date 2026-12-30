@@ -2298,7 +2298,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				t.functionDeclaration({ name: identifierOf(path), parameters: taking(type), body: block(...statements) })
 			);
 		}
-		pathFunctions.push(t.expressionStatement(call(id('counted'), id(identifierOf(path)), str(path), num(1))));
+		pathFunctions.push(t.expressionStatement(call(id('counted'), id(identifierOf(path)), num(1))));
 		roots.push(identifierOf(path));
 		let node = root;
 		for (const segment of path.split('.')) {

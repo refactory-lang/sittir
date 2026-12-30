@@ -82474,7 +82474,7 @@ const clause_case_label_default = (input: PathInput<GoMap, 'clause.case.label.de
 	refuseOtherPath('clause.case.label.default', input, ['default']);
 	return clause_case_label_default$279(input);
 };
-counted(clause_case_label_default, 'clause.case.label.default', 1);
+counted(clause_case_label_default, 1);
 const clause_case_select = (
 	input: ArmInput<PathInput<GoMap, 'clause.case.select'>, clause_case_select$Slots>
 ): ReturnType<typeof b.defaultCommunicationCase> | ReturnType<typeof b.communicationCase> => {
@@ -82482,7 +82482,7 @@ const clause_case_select = (
 	if (input.communication === undefined) return clause_case_select$301(input);
 	return clause_case_select$218(input);
 };
-counted(clause_case_select, 'clause.case.select', 1);
+counted(clause_case_select, 1);
 const clause_case_switch = (
 	input: ArmInput<PathInput<GoMap, 'clause.case.switch'>, clause_case_switch$Slots>
 ): ReturnType<typeof b.defaultCase> => {
@@ -82490,22 +82490,22 @@ const clause_case_switch = (
 	if (spelledValueIs(input.labels, 'default', true)) return clause_case_switch$213(input);
 	throw noFormBuildsError('go', 'clause.case.switch', input, []);
 };
-counted(clause_case_switch, 'clause.case.switch', 1);
+counted(clause_case_switch, 1);
 const clause_import_wildcard = (input: PathInput<GoMap, 'clause.import.wildcard'>): ReturnType<typeof b.importSpec> => {
 	refuseOtherPath('clause.import.wildcard', input);
 	return clause_import_wildcard$148(input);
 };
-counted(clause_import_wildcard, 'clause.import.wildcard', 1);
+counted(clause_import_wildcard, 1);
 const comment_block = (input: PathInput<GoMap, 'comment.block'>): ReturnType<typeof b.commentBlock> => {
 	refuseOtherPath('comment.block', input);
 	return comment_block$103(input);
 };
-counted(comment_block, 'comment.block', 1);
+counted(comment_block, 1);
 const comment_line = (input: PathInput<GoMap, 'comment.line'>): ReturnType<typeof b.commentLine> => {
 	refuseOtherPath('comment.line', input);
 	return comment_line$102(input);
 };
-counted(comment_line, 'comment.line', 1);
+counted(comment_line, 1);
 const declaration_constant_private = (
 	input: ArmInput<PathInput<GoMap, 'declaration.constant.private'>, declaration_constant_private$Slots>
 ): ReturnType<typeof b.constSpecExplicit> | ReturnType<typeof b.constSpecImplicit> => {
@@ -82545,7 +82545,7 @@ const declaration_constant_private = (
 		return declaration_constant_private$278(input);
 	return declaration_constant_private$277(input);
 };
-counted(declaration_constant_private, 'declaration.constant.private', 1);
+counted(declaration_constant_private, 1);
 const declaration_constant_public = (
 	input: ArmInput<PathInput<GoMap, 'declaration.constant.public'>, declaration_constant_public$Slots>
 ): ReturnType<typeof b.constSpecExplicit> | ReturnType<typeof b.constSpecImplicit> => {
@@ -82585,35 +82585,35 @@ const declaration_constant_public = (
 		return declaration_constant_public$278(input);
 	return declaration_constant_public$277(input);
 };
-counted(declaration_constant_public, 'declaration.constant.public', 1);
+counted(declaration_constant_public, 1);
 const declaration_function = (
 	input: ArmInput<PathInput<GoMap, 'declaration.function'>, declaration_function$Slots>
 ): ReturnType<typeof b.functionDeclaration> => {
 	refuseOtherPath('declaration.function', input);
 	return declaration_function$157(input);
 };
-counted(declaration_function, 'declaration.function', 1);
+counted(declaration_function, 1);
 const declaration_function_private = (
 	input: ArmInput<PathInput<GoMap, 'declaration.function.private'>, declaration_function_private$Slots>
 ): ReturnType<typeof b.functionDeclaration> => {
 	refuseOtherPath('declaration.function.private', input);
 	return declaration_function_private$157(input);
 };
-counted(declaration_function_private, 'declaration.function.private', 1);
+counted(declaration_function_private, 1);
 const declaration_function_public = (
 	input: ArmInput<PathInput<GoMap, 'declaration.function.public'>, declaration_function_public$Slots>
 ): ReturnType<typeof b.functionDeclaration> => {
 	refuseOtherPath('declaration.function.public', input);
 	return declaration_function_public$157(input);
 };
-counted(declaration_function_public, 'declaration.function.public', 1);
+counted(declaration_function_public, 1);
 const declaration_function_signature = (
 	input: ArmInput<PathInput<GoMap, 'declaration.function.signature'>, declaration_function_signature$Slots>
 ): ReturnType<typeof b.functionDeclaration> => {
 	refuseOtherPath('declaration.function.signature', input);
 	return declaration_function_signature$157(input);
 };
-counted(declaration_function_signature, 'declaration.function.signature', 1);
+counted(declaration_function_signature, 1);
 const declaration_function_signature_private = (
 	input: ArmInput<
 		PathInput<GoMap, 'declaration.function.signature.private'>,
@@ -82623,7 +82623,7 @@ const declaration_function_signature_private = (
 	refuseOtherPath('declaration.function.signature.private', input);
 	return declaration_function_signature_private$157(input);
 };
-counted(declaration_function_signature_private, 'declaration.function.signature.private', 1);
+counted(declaration_function_signature_private, 1);
 const declaration_function_signature_public = (
 	input: ArmInput<
 		PathInput<GoMap, 'declaration.function.signature.public'>,
@@ -82633,14 +82633,14 @@ const declaration_function_signature_public = (
 	refuseOtherPath('declaration.function.signature.public', input);
 	return declaration_function_signature_public$157(input);
 };
-counted(declaration_function_signature_public, 'declaration.function.signature.public', 1);
+counted(declaration_function_signature_public, 1);
 const declaration_import_namespace = (
 	input: PathInput<GoMap, 'declaration.import.namespace'>
 ): ReturnType<typeof b.importSpec> => {
 	refuseOtherPath('declaration.import.namespace', input);
 	return declaration_import_namespace$148(input);
 };
-counted(declaration_import_namespace, 'declaration.import.namespace', 1);
+counted(declaration_import_namespace, 1);
 const declaration_member_field = (
 	input: ArmInput<PathInput<GoMap, 'declaration.member.field'>, declaration_member_field$Slots>
 ): ReturnType<typeof b.fieldDeclarationNamed> | ReturnType<typeof b.fieldDeclarationEmbedded> => {
@@ -82681,154 +82681,154 @@ const declaration_member_field = (
 		return declaration_member_field$280(input);
 	return declaration_member_field$281(input);
 };
-counted(declaration_member_field, 'declaration.member.field', 1);
+counted(declaration_member_field, 1);
 const declaration_member_field_private = (
 	input: ArmInput<PathInput<GoMap, 'declaration.member.field.private'>, declaration_member_field_private$Slots>
 ): ReturnType<typeof b.fieldDeclarationNamed> => {
 	refuseOtherPath('declaration.member.field.private', input);
 	return declaration_member_field_private$280(input);
 };
-counted(declaration_member_field_private, 'declaration.member.field.private', 1);
+counted(declaration_member_field_private, 1);
 const declaration_member_field_public = (
 	input: ArmInput<PathInput<GoMap, 'declaration.member.field.public'>, declaration_member_field_public$Slots>
 ): ReturnType<typeof b.fieldDeclarationNamed> => {
 	refuseOtherPath('declaration.member.field.public', input);
 	return declaration_member_field_public$280(input);
 };
-counted(declaration_member_field_public, 'declaration.member.field.public', 1);
+counted(declaration_member_field_public, 1);
 const declaration_member_method = (
 	input: ArmInput<PathInput<GoMap, 'declaration.member.method'>, declaration_member_method$Slots>
 ): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method', input);
 	return declaration_member_method$158(input);
 };
-counted(declaration_member_method, 'declaration.member.method', 1);
+counted(declaration_member_method, 1);
 const declaration_member_method_private = (
 	input: ArmInput<PathInput<GoMap, 'declaration.member.method.private'>, declaration_member_method_private$Slots>
 ): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.private', input);
 	return declaration_member_method_private$158(input);
 };
-counted(declaration_member_method_private, 'declaration.member.method.private', 1);
+counted(declaration_member_method_private, 1);
 const declaration_member_method_public = (
 	input: ArmInput<PathInput<GoMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>
 ): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.public', input);
 	return declaration_member_method_public$158(input);
 };
-counted(declaration_member_method_public, 'declaration.member.method.public', 1);
+counted(declaration_member_method_public, 1);
 const declaration_parameter = (
 	input: ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
 ): Built$ParameterDeclaration.Bound => {
 	refuseOtherPath('declaration.parameter', input);
 	return declaration_parameter$162(input);
 };
-counted(declaration_parameter, 'declaration.parameter', 1);
+counted(declaration_parameter, 1);
 const declaration_parameter_variadic = (
 	input: ArmInput<PathInput<GoMap, 'declaration.parameter.variadic'>, declaration_parameter_variadic$Slots>
 ): ReturnType<typeof b.variadicParameterDeclaration> => {
 	refuseOtherPath('declaration.parameter.variadic', input);
 	return declaration_parameter_variadic$163(input);
 };
-counted(declaration_parameter_variadic, 'declaration.parameter.variadic', 1);
+counted(declaration_parameter_variadic, 1);
 const declaration_type_definition = (
 	input: ArmInput<PathInput<GoMap, 'declaration.type.definition'>, declaration_type_definition$Slots>
 ): ReturnType<typeof b.typeSpec> => {
 	refuseOtherPath('declaration.type.definition', input);
 	return declaration_type_definition$166(input);
 };
-counted(declaration_type_definition, 'declaration.type.definition', 1);
+counted(declaration_type_definition, 1);
 const declaration_type_definition_private = (
 	input: ArmInput<PathInput<GoMap, 'declaration.type.definition.private'>, declaration_type_definition_private$Slots>
 ): ReturnType<typeof b.typeSpec> => {
 	refuseOtherPath('declaration.type.definition.private', input);
 	return declaration_type_definition_private$166(input);
 };
-counted(declaration_type_definition_private, 'declaration.type.definition.private', 1);
+counted(declaration_type_definition_private, 1);
 const declaration_type_definition_public = (
 	input: ArmInput<PathInput<GoMap, 'declaration.type.definition.public'>, declaration_type_definition_public$Slots>
 ): ReturnType<typeof b.typeSpec> => {
 	refuseOtherPath('declaration.type.definition.public', input);
 	return declaration_type_definition_public$166(input);
 };
-counted(declaration_type_definition_public, 'declaration.type.definition.public', 1);
+counted(declaration_type_definition_public, 1);
 const declaration_type_interface = (
 	input: ArmInput<PathInput<GoMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
 ): ReturnType<typeof b.typeSpec> => {
 	refuseOtherPath('declaration.type.interface', input);
 	return declaration_type_interface$166(input);
 };
-counted(declaration_type_interface, 'declaration.type.interface', 1);
+counted(declaration_type_interface, 1);
 const declaration_type_interface_private = (
 	input: ArmInput<PathInput<GoMap, 'declaration.type.interface.private'>, declaration_type_interface_private$Slots>
 ): ReturnType<typeof b.typeSpec> => {
 	refuseOtherPath('declaration.type.interface.private', input);
 	return declaration_type_interface_private$166(input);
 };
-counted(declaration_type_interface_private, 'declaration.type.interface.private', 1);
+counted(declaration_type_interface_private, 1);
 const declaration_type_interface_public = (
 	input: ArmInput<PathInput<GoMap, 'declaration.type.interface.public'>, declaration_type_interface_public$Slots>
 ): ReturnType<typeof b.typeSpec> => {
 	refuseOtherPath('declaration.type.interface.public', input);
 	return declaration_type_interface_public$166(input);
 };
-counted(declaration_type_interface_public, 'declaration.type.interface.public', 1);
+counted(declaration_type_interface_public, 1);
 const declaration_type_list = (
 	input: ArmInput<PathInput<GoMap, 'declaration.type.list'>, declaration_type_list$Slots>
 ): ReturnType<typeof b.typeDeclaration> => {
 	refuseOtherPath('declaration.type.list', input);
 	return declaration_type_list$165(input);
 };
-counted(declaration_type_list, 'declaration.type.list', 1);
+counted(declaration_type_list, 1);
 const declaration_type_struct = (
 	input: ArmInput<PathInput<GoMap, 'declaration.type.struct'>, declaration_type_struct$Slots>
 ): ReturnType<typeof b.typeSpec> => {
 	refuseOtherPath('declaration.type.struct', input);
 	return declaration_type_struct$166(input);
 };
-counted(declaration_type_struct, 'declaration.type.struct', 1);
+counted(declaration_type_struct, 1);
 const declaration_type_struct_private = (
 	input: ArmInput<PathInput<GoMap, 'declaration.type.struct.private'>, declaration_type_struct_private$Slots>
 ): ReturnType<typeof b.typeSpec> => {
 	refuseOtherPath('declaration.type.struct.private', input);
 	return declaration_type_struct_private$166(input);
 };
-counted(declaration_type_struct_private, 'declaration.type.struct.private', 1);
+counted(declaration_type_struct_private, 1);
 const declaration_type_struct_public = (
 	input: ArmInput<PathInput<GoMap, 'declaration.type.struct.public'>, declaration_type_struct_public$Slots>
 ): ReturnType<typeof b.typeSpec> => {
 	refuseOtherPath('declaration.type.struct.public', input);
 	return declaration_type_struct_public$166(input);
 };
-counted(declaration_type_struct_public, 'declaration.type.struct.public', 1);
+counted(declaration_type_struct_public, 1);
 const declaration_type_type_alias = (
 	input: ArmInput<PathInput<GoMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 ): ReturnType<typeof b.typeAlias> => {
 	refuseOtherPath('declaration.type.type_alias', input);
 	return declaration_type_type_alias$164(input);
 };
-counted(declaration_type_type_alias, 'declaration.type.type_alias', 1);
+counted(declaration_type_type_alias, 1);
 const declaration_type_type_alias_private = (
 	input: ArmInput<PathInput<GoMap, 'declaration.type.type_alias.private'>, declaration_type_type_alias_private$Slots>
 ): ReturnType<typeof b.typeAlias> => {
 	refuseOtherPath('declaration.type.type_alias.private', input);
 	return declaration_type_type_alias_private$164(input);
 };
-counted(declaration_type_type_alias_private, 'declaration.type.type_alias.private', 1);
+counted(declaration_type_type_alias_private, 1);
 const declaration_type_type_alias_public = (
 	input: ArmInput<PathInput<GoMap, 'declaration.type.type_alias.public'>, declaration_type_type_alias_public$Slots>
 ): ReturnType<typeof b.typeAlias> => {
 	refuseOtherPath('declaration.type.type_alias.public', input);
 	return declaration_type_type_alias_public$164(input);
 };
-counted(declaration_type_type_alias_public, 'declaration.type.type_alias.public', 1);
+counted(declaration_type_type_alias_public, 1);
 const declaration_type_parameter = (
 	input: ArmInput<PathInput<GoMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
 ): ReturnType<typeof b.typeParameterDeclaration> => {
 	refuseOtherPath('declaration.type_parameter', input);
 	return declaration_type_parameter$160(input);
 };
-counted(declaration_type_parameter, 'declaration.type_parameter', 1);
+counted(declaration_type_parameter, 1);
 const declaration_variable_private = (
 	input: ArmInput<PathInput<GoMap, 'declaration.variable.private'>, declaration_variable_private$Slots>
 ): ReturnType<typeof b.varSpecTyped> | ReturnType<typeof b.varSpecInferred> => {
@@ -82868,7 +82868,7 @@ const declaration_variable_private = (
 		return declaration_variable_private$293(input);
 	return declaration_variable_private$294(input);
 };
-counted(declaration_variable_private, 'declaration.variable.private', 1);
+counted(declaration_variable_private, 1);
 const declaration_variable_public = (
 	input: ArmInput<PathInput<GoMap, 'declaration.variable.public'>, declaration_variable_public$Slots>
 ): ReturnType<typeof b.varSpecTyped> | ReturnType<typeof b.varSpecInferred> => {
@@ -82908,35 +82908,35 @@ const declaration_variable_public = (
 		return declaration_variable_public$293(input);
 	return declaration_variable_public$294(input);
 };
-counted(declaration_variable_public, 'declaration.variable.public', 1);
+counted(declaration_variable_public, 1);
 const element_pair = (
 	input: ArmInput<PathInput<GoMap, 'element.pair'>, element_pair$Slots>
 ): ReturnType<typeof b.keyedElement> => {
 	refuseOtherPath('element.pair', input);
 	return element_pair$234(input);
 };
-counted(element_pair, 'element.pair', 1);
+counted(element_pair, 1);
 const element_spread = (
 	input: ArmInput<PathInput<GoMap, 'element.spread'>, element_spread$Slots>
 ): ReturnType<typeof b.variadicArgument> => {
 	refuseOtherPath('element.spread', input);
 	return element_spread$222(input);
 };
-counted(element_spread, 'element.spread', 1);
+counted(element_spread, 1);
 const expression_assignment = (
 	input: ArmInput<PathInput<GoMap, 'expression.assignment'>, expression_assignment$Slots>
 ): ReturnType<typeof b.assignmentStatementPlain> => {
 	refuseOtherPath('expression.assignment', input);
 	return expression_assignment$270(input);
 };
-counted(expression_assignment, 'expression.assignment', 1);
+counted(expression_assignment, 1);
 const expression_assignment_compound_add = (
 	input: ArmInput<PathInput<GoMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 ): ReturnType<typeof b.assignmentStatementCompound> => {
 	refuseOtherPath('expression.assignment.compound.add', input);
 	return expression_assignment_compound_add$271(input);
 };
-counted(expression_assignment_compound_add, 'expression.assignment.compound.add', 1);
+counted(expression_assignment_compound_add, 1);
 const expression_assignment_compound_bitwise_and = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.assignment.compound.bitwise_and'>,
@@ -82946,7 +82946,7 @@ const expression_assignment_compound_bitwise_and = (
 	refuseOtherPath('expression.assignment.compound.bitwise_and', input);
 	return expression_assignment_compound_bitwise_and$271(input);
 };
-counted(expression_assignment_compound_bitwise_and, 'expression.assignment.compound.bitwise_and', 1);
+counted(expression_assignment_compound_bitwise_and, 1);
 const expression_assignment_compound_bitwise_and_not = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.assignment.compound.bitwise_and_not'>,
@@ -82956,7 +82956,7 @@ const expression_assignment_compound_bitwise_and_not = (
 	refuseOtherPath('expression.assignment.compound.bitwise_and_not', input);
 	return expression_assignment_compound_bitwise_and_not$271(input);
 };
-counted(expression_assignment_compound_bitwise_and_not, 'expression.assignment.compound.bitwise_and_not', 1);
+counted(expression_assignment_compound_bitwise_and_not, 1);
 const expression_assignment_compound_bitwise_or = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.assignment.compound.bitwise_or'>,
@@ -82966,7 +82966,7 @@ const expression_assignment_compound_bitwise_or = (
 	refuseOtherPath('expression.assignment.compound.bitwise_or', input);
 	return expression_assignment_compound_bitwise_or$271(input);
 };
-counted(expression_assignment_compound_bitwise_or, 'expression.assignment.compound.bitwise_or', 1);
+counted(expression_assignment_compound_bitwise_or, 1);
 const expression_assignment_compound_bitwise_xor = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.assignment.compound.bitwise_xor'>,
@@ -82976,7 +82976,7 @@ const expression_assignment_compound_bitwise_xor = (
 	refuseOtherPath('expression.assignment.compound.bitwise_xor', input);
 	return expression_assignment_compound_bitwise_xor$271(input);
 };
-counted(expression_assignment_compound_bitwise_xor, 'expression.assignment.compound.bitwise_xor', 1);
+counted(expression_assignment_compound_bitwise_xor, 1);
 const expression_assignment_compound_divide = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.assignment.compound.divide'>,
@@ -82986,7 +82986,7 @@ const expression_assignment_compound_divide = (
 	refuseOtherPath('expression.assignment.compound.divide', input);
 	return expression_assignment_compound_divide$271(input);
 };
-counted(expression_assignment_compound_divide, 'expression.assignment.compound.divide', 1);
+counted(expression_assignment_compound_divide, 1);
 const expression_assignment_compound_modulo = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.assignment.compound.modulo'>,
@@ -82996,7 +82996,7 @@ const expression_assignment_compound_modulo = (
 	refuseOtherPath('expression.assignment.compound.modulo', input);
 	return expression_assignment_compound_modulo$271(input);
 };
-counted(expression_assignment_compound_modulo, 'expression.assignment.compound.modulo', 1);
+counted(expression_assignment_compound_modulo, 1);
 const expression_assignment_compound_multiply = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.assignment.compound.multiply'>,
@@ -83006,7 +83006,7 @@ const expression_assignment_compound_multiply = (
 	refuseOtherPath('expression.assignment.compound.multiply', input);
 	return expression_assignment_compound_multiply$271(input);
 };
-counted(expression_assignment_compound_multiply, 'expression.assignment.compound.multiply', 1);
+counted(expression_assignment_compound_multiply, 1);
 const expression_assignment_compound_shift_left = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.assignment.compound.shift_left'>,
@@ -83016,7 +83016,7 @@ const expression_assignment_compound_shift_left = (
 	refuseOtherPath('expression.assignment.compound.shift_left', input);
 	return expression_assignment_compound_shift_left$271(input);
 };
-counted(expression_assignment_compound_shift_left, 'expression.assignment.compound.shift_left', 1);
+counted(expression_assignment_compound_shift_left, 1);
 const expression_assignment_compound_shift_right = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.assignment.compound.shift_right'>,
@@ -83026,7 +83026,7 @@ const expression_assignment_compound_shift_right = (
 	refuseOtherPath('expression.assignment.compound.shift_right', input);
 	return expression_assignment_compound_shift_right$271(input);
 };
-counted(expression_assignment_compound_shift_right, 'expression.assignment.compound.shift_right', 1);
+counted(expression_assignment_compound_shift_right, 1);
 const expression_assignment_compound_subtract = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.assignment.compound.subtract'>,
@@ -83036,28 +83036,28 @@ const expression_assignment_compound_subtract = (
 	refuseOtherPath('expression.assignment.compound.subtract', input);
 	return expression_assignment_compound_subtract$271(input);
 };
-counted(expression_assignment_compound_subtract, 'expression.assignment.compound.subtract', 1);
+counted(expression_assignment_compound_subtract, 1);
 const expression_binary_arithmetic_add = (
 	input: ArmInput<PathInput<GoMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.arithmetic.add', input);
 	return expression_binary_arithmetic_add$237(input);
 };
-counted(expression_binary_arithmetic_add, 'expression.binary.arithmetic.add', 1);
+counted(expression_binary_arithmetic_add, 1);
 const expression_binary_arithmetic_divide = (
 	input: ArmInput<PathInput<GoMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.arithmetic.divide', input);
 	return expression_binary_arithmetic_divide$237(input);
 };
-counted(expression_binary_arithmetic_divide, 'expression.binary.arithmetic.divide', 1);
+counted(expression_binary_arithmetic_divide, 1);
 const expression_binary_arithmetic_modulo = (
 	input: ArmInput<PathInput<GoMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.arithmetic.modulo', input);
 	return expression_binary_arithmetic_modulo$237(input);
 };
-counted(expression_binary_arithmetic_modulo, 'expression.binary.arithmetic.modulo', 1);
+counted(expression_binary_arithmetic_modulo, 1);
 const expression_binary_arithmetic_multiply = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.binary.arithmetic.multiply'>,
@@ -83067,7 +83067,7 @@ const expression_binary_arithmetic_multiply = (
 	refuseOtherPath('expression.binary.arithmetic.multiply', input);
 	return expression_binary_arithmetic_multiply$237(input);
 };
-counted(expression_binary_arithmetic_multiply, 'expression.binary.arithmetic.multiply', 1);
+counted(expression_binary_arithmetic_multiply, 1);
 const expression_binary_arithmetic_subtract = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.binary.arithmetic.subtract'>,
@@ -83077,49 +83077,49 @@ const expression_binary_arithmetic_subtract = (
 	refuseOtherPath('expression.binary.arithmetic.subtract', input);
 	return expression_binary_arithmetic_subtract$237(input);
 };
-counted(expression_binary_arithmetic_subtract, 'expression.binary.arithmetic.subtract', 1);
+counted(expression_binary_arithmetic_subtract, 1);
 const expression_binary_bitwise_and = (
 	input: ArmInput<PathInput<GoMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.bitwise.and', input);
 	return expression_binary_bitwise_and$237(input);
 };
-counted(expression_binary_bitwise_and, 'expression.binary.bitwise.and', 1);
+counted(expression_binary_bitwise_and, 1);
 const expression_binary_bitwise_and_not = (
 	input: ArmInput<PathInput<GoMap, 'expression.binary.bitwise.and_not'>, expression_binary_bitwise_and_not$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.bitwise.and_not', input);
 	return expression_binary_bitwise_and_not$237(input);
 };
-counted(expression_binary_bitwise_and_not, 'expression.binary.bitwise.and_not', 1);
+counted(expression_binary_bitwise_and_not, 1);
 const expression_binary_bitwise_or = (
 	input: ArmInput<PathInput<GoMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.bitwise.or', input);
 	return expression_binary_bitwise_or$237(input);
 };
-counted(expression_binary_bitwise_or, 'expression.binary.bitwise.or', 1);
+counted(expression_binary_bitwise_or, 1);
 const expression_binary_bitwise_xor = (
 	input: ArmInput<PathInput<GoMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.bitwise.xor', input);
 	return expression_binary_bitwise_xor$237(input);
 };
-counted(expression_binary_bitwise_xor, 'expression.binary.bitwise.xor', 1);
+counted(expression_binary_bitwise_xor, 1);
 const expression_binary_comparison_equal = (
 	input: ArmInput<PathInput<GoMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.comparison.equal', input);
 	return expression_binary_comparison_equal$237(input);
 };
-counted(expression_binary_comparison_equal, 'expression.binary.comparison.equal', 1);
+counted(expression_binary_comparison_equal, 1);
 const expression_binary_comparison_greater = (
 	input: ArmInput<PathInput<GoMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.comparison.greater', input);
 	return expression_binary_comparison_greater$237(input);
 };
-counted(expression_binary_comparison_greater, 'expression.binary.comparison.greater', 1);
+counted(expression_binary_comparison_greater, 1);
 const expression_binary_comparison_greater_equal = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.binary.comparison.greater_equal'>,
@@ -83129,14 +83129,14 @@ const expression_binary_comparison_greater_equal = (
 	refuseOtherPath('expression.binary.comparison.greater_equal', input);
 	return expression_binary_comparison_greater_equal$237(input);
 };
-counted(expression_binary_comparison_greater_equal, 'expression.binary.comparison.greater_equal', 1);
+counted(expression_binary_comparison_greater_equal, 1);
 const expression_binary_comparison_less = (
 	input: ArmInput<PathInput<GoMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.comparison.less', input);
 	return expression_binary_comparison_less$237(input);
 };
-counted(expression_binary_comparison_less, 'expression.binary.comparison.less', 1);
+counted(expression_binary_comparison_less, 1);
 const expression_binary_comparison_less_equal = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.binary.comparison.less_equal'>,
@@ -83146,7 +83146,7 @@ const expression_binary_comparison_less_equal = (
 	refuseOtherPath('expression.binary.comparison.less_equal', input);
 	return expression_binary_comparison_less_equal$237(input);
 };
-counted(expression_binary_comparison_less_equal, 'expression.binary.comparison.less_equal', 1);
+counted(expression_binary_comparison_less_equal, 1);
 const expression_binary_comparison_not_equal = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.binary.comparison.not_equal'>,
@@ -83156,35 +83156,35 @@ const expression_binary_comparison_not_equal = (
 	refuseOtherPath('expression.binary.comparison.not_equal', input);
 	return expression_binary_comparison_not_equal$237(input);
 };
-counted(expression_binary_comparison_not_equal, 'expression.binary.comparison.not_equal', 1);
+counted(expression_binary_comparison_not_equal, 1);
 const expression_binary_logical_and = (
 	input: ArmInput<PathInput<GoMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.logical.and', input);
 	return expression_binary_logical_and$237(input);
 };
-counted(expression_binary_logical_and, 'expression.binary.logical.and', 1);
+counted(expression_binary_logical_and, 1);
 const expression_binary_logical_or = (
 	input: ArmInput<PathInput<GoMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.logical.or', input);
 	return expression_binary_logical_or$237(input);
 };
-counted(expression_binary_logical_or, 'expression.binary.logical.or', 1);
+counted(expression_binary_logical_or, 1);
 const expression_binary_shift_left = (
 	input: ArmInput<PathInput<GoMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.shift.left', input);
 	return expression_binary_shift_left$237(input);
 };
-counted(expression_binary_shift_left, 'expression.binary.shift.left', 1);
+counted(expression_binary_shift_left, 1);
 const expression_binary_shift_right = (
 	input: ArmInput<PathInput<GoMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.shift.right', input);
 	return expression_binary_shift_right$237(input);
 };
-counted(expression_binary_shift_right, 'expression.binary.shift.right', 1);
+counted(expression_binary_shift_right, 1);
 const expression_call = (
 	input: ArmInput<PathInput<GoMap, 'expression.call'>, expression_call$Slots>
 ): ReturnType<typeof b.callExpressionCall> | ReturnType<typeof b.callExpressionAllocation> => {
@@ -83245,91 +83245,91 @@ const expression_call = (
 		return expression_call$273(input);
 	return expression_call$272(input);
 };
-counted(expression_call, 'expression.call', 1);
+counted(expression_call, 1);
 const expression_call_member = (
 	input: ArmInput<PathInput<GoMap, 'expression.call.member'>, expression_call_member$Slots>
 ): ReturnType<typeof b.callExpressionCall> => {
 	refuseOtherPath('expression.call.member', input);
 	return expression_call_member$273(input);
 };
-counted(expression_call_member, 'expression.call.member', 1);
+counted(expression_call_member, 1);
 const expression_cast_assertion = (
 	input: ArmInput<PathInput<GoMap, 'expression.cast.assertion'>, expression_cast_assertion$Slots>
 ): ReturnType<typeof b.typeAssertionExpression> => {
 	refuseOtherPath('expression.cast.assertion', input);
 	return expression_cast_assertion$228(input);
 };
-counted(expression_cast_assertion, 'expression.cast.assertion', 1);
+counted(expression_cast_assertion, 1);
 const expression_cast_conversion = (
 	input: ArmInput<PathInput<GoMap, 'expression.cast.conversion'>, expression_cast_conversion$Slots>
 ): ReturnType<typeof b.typeConversionExpression> => {
 	refuseOtherPath('expression.cast.conversion', input);
 	return expression_cast_conversion$229(input);
 };
-counted(expression_cast_conversion, 'expression.cast.conversion', 1);
+counted(expression_cast_conversion, 1);
 const expression_collection_elided = (
 	input: ArmInput<PathInput<GoMap, 'expression.collection.elided'>, expression_collection_elided$Slots>
 ): ReturnType<typeof b.elidedLiteralValue> => {
 	refuseOtherPath('expression.collection.elided', input);
 	return expression_collection_elided$298(input);
 };
-counted(expression_collection_elided, 'expression.collection.elided', 1);
+counted(expression_collection_elided, 1);
 const expression_collection_list = (
 	input: ArmInput<PathInput<GoMap, 'expression.collection.list'>, expression_collection_list$Slots>
 ): ReturnType<typeof b.compositeLiteral> => {
 	refuseOtherPath('expression.collection.list', input);
 	return expression_collection_list$231(input);
 };
-counted(expression_collection_list, 'expression.collection.list', 1);
+counted(expression_collection_list, 1);
 const expression_collection_map = (
 	input: ArmInput<PathInput<GoMap, 'expression.collection.map'>, expression_collection_map$Slots>
 ): ReturnType<typeof b.compositeLiteral> => {
 	refuseOtherPath('expression.collection.map', input);
 	return expression_collection_map$231(input);
 };
-counted(expression_collection_map, 'expression.collection.map', 1);
+counted(expression_collection_map, 1);
 const expression_collection_struct = (
 	input: ArmInput<PathInput<GoMap, 'expression.collection.struct'>, expression_collection_struct$Slots>
 ): ReturnType<typeof b.compositeLiteral> => {
 	refuseOtherPath('expression.collection.struct', input);
 	return expression_collection_struct$231(input);
 };
-counted(expression_collection_struct, 'expression.collection.struct', 1);
+counted(expression_collection_struct, 1);
 const expression_function = (
 	input: ArmInput<PathInput<GoMap, 'expression.function'>, expression_function$Slots>
 ): ReturnType<typeof b.funcLiteral> => {
 	refuseOtherPath('expression.function', input);
 	return expression_function$235(input);
 };
-counted(expression_function, 'expression.function', 1);
+counted(expression_function, 1);
 const expression_instantiation = (
 	input: ArmInput<PathInput<GoMap, 'expression.instantiation'>, expression_instantiation$Slots>
 ): ReturnType<typeof b.typeInstantiationExpression> => {
 	refuseOtherPath('expression.instantiation', input);
 	return expression_instantiation$230(input);
 };
-counted(expression_instantiation, 'expression.instantiation', 1);
+counted(expression_instantiation, 1);
 const expression_member = (
 	input: ArmInput<PathInput<GoMap, 'expression.member'>, expression_member$Slots>
 ): ReturnType<typeof b.selectorExpression> => {
 	refuseOtherPath('expression.member', input);
 	return expression_member$225(input);
 };
-counted(expression_member, 'expression.member', 1);
+counted(expression_member, 1);
 const expression_parenthesized = (
 	input: ArmInput<PathInput<GoMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 ): ReturnType<typeof b.parenthesizedExpression> => {
 	refuseOtherPath('expression.parenthesized', input);
 	return expression_parenthesized$220(input);
 };
-counted(expression_parenthesized, 'expression.parenthesized', 1);
+counted(expression_parenthesized, 1);
 const expression_reference = (
 	input: ArmInput<PathInput<GoMap, 'expression.reference'>, expression_reference$Slots>
 ): ReturnType<typeof b.unaryExpression> => {
 	refuseOtherPath('expression.reference', input);
 	return expression_reference$236(input);
 };
-counted(expression_reference, 'expression.reference', 1);
+counted(expression_reference, 1);
 const expression_slice = (
 	input: ArmInput<PathInput<GoMap, 'expression.slice'>, expression_slice$Slots>
 ): ReturnType<typeof b.sliceExpressionSimple> | ReturnType<typeof b.sliceExpressionFull> => {
@@ -83350,95 +83350,95 @@ const expression_slice = (
 		return expression_slice$291(input);
 	return expression_slice$292(input);
 };
-counted(expression_slice, 'expression.slice', 1);
+counted(expression_slice, 1);
 const expression_subscript = (
 	input: ArmInput<PathInput<GoMap, 'expression.subscript'>, expression_subscript$Slots>
 ): ReturnType<typeof b.indexExpression> => {
 	refuseOtherPath('expression.subscript', input);
 	return expression_subscript$226(input);
 };
-counted(expression_subscript, 'expression.subscript', 1);
+counted(expression_subscript, 1);
 const expression_unary_bitwise_not = (
 	input: ArmInput<PathInput<GoMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 ): ReturnType<typeof b.unaryExpression> => {
 	refuseOtherPath('expression.unary.bitwise_not', input);
 	return expression_unary_bitwise_not$236(input);
 };
-counted(expression_unary_bitwise_not, 'expression.unary.bitwise_not', 1);
+counted(expression_unary_bitwise_not, 1);
 const expression_unary_deref = (
 	input: ArmInput<PathInput<GoMap, 'expression.unary.deref'>, expression_unary_deref$Slots>
 ): ReturnType<typeof b.unaryExpression> => {
 	refuseOtherPath('expression.unary.deref', input);
 	return expression_unary_deref$236(input);
 };
-counted(expression_unary_deref, 'expression.unary.deref', 1);
+counted(expression_unary_deref, 1);
 const expression_unary_negation = (
 	input: ArmInput<PathInput<GoMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 ): ReturnType<typeof b.unaryExpression> => {
 	refuseOtherPath('expression.unary.negation', input);
 	return expression_unary_negation$236(input);
 };
-counted(expression_unary_negation, 'expression.unary.negation', 1);
+counted(expression_unary_negation, 1);
 const expression_unary_not = (
 	input: ArmInput<PathInput<GoMap, 'expression.unary.not'>, expression_unary_not$Slots>
 ): ReturnType<typeof b.unaryExpression> => {
 	refuseOtherPath('expression.unary.not', input);
 	return expression_unary_not$236(input);
 };
-counted(expression_unary_not, 'expression.unary.not', 1);
+counted(expression_unary_not, 1);
 const expression_unary_plus = (
 	input: ArmInput<PathInput<GoMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 ): ReturnType<typeof b.unaryExpression> => {
 	refuseOtherPath('expression.unary.plus', input);
 	return expression_unary_plus$236(input);
 };
-counted(expression_unary_plus, 'expression.unary.plus', 1);
+counted(expression_unary_plus, 1);
 const expression_unary_receive = (
 	input: ArmInput<PathInput<GoMap, 'expression.unary.receive'>, expression_unary_receive$Slots>
 ): ReturnType<typeof b.unaryExpression> => {
 	refuseOtherPath('expression.unary.receive', input);
 	return expression_unary_receive$236(input);
 };
-counted(expression_unary_receive, 'expression.unary.receive', 1);
+counted(expression_unary_receive, 1);
 const expression_update_decrement = (
 	input: ArmInput<PathInput<GoMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 ): ReturnType<typeof b.decStatement> => {
 	refuseOtherPath('expression.update.decrement', input);
 	return expression_update_decrement$195(input);
 };
-counted(expression_update_decrement, 'expression.update.decrement', 1);
+counted(expression_update_decrement, 1);
 const expression_update_increment = (
 	input: ArmInput<PathInput<GoMap, 'expression.update.increment'>, expression_update_increment$Slots>
 ): ReturnType<typeof b.incStatement> => {
 	refuseOtherPath('expression.update.increment', input);
 	return expression_update_increment$194(input);
 };
-counted(expression_update_increment, 'expression.update.increment', 1);
+counted(expression_update_increment, 1);
 const file = (input: ArmInput<PathInput<GoMap, 'file'>, file$Slots>): ReturnType<typeof b.sourceFile> => {
 	refuseOtherPath('file', input);
 	return file$145(input);
 };
-counted(file, 'file', 1);
+counted(file, 1);
 const identifier = (input: PathInput<GoMap, 'identifier'>): ReturnType<typeof b.identifier> => {
 	refuseOtherPath('identifier', input, true);
 	return identifier$1(input);
 };
-counted(identifier, 'identifier', 1);
+counted(identifier, 1);
 const identifier_qualified = (input: PathInput<GoMap, 'identifier.qualified'>): ReturnType<typeof b.qualifiedType> => {
 	refuseOtherPath('identifier.qualified', input);
 	return identifier_qualified$238(input);
 };
-counted(identifier_qualified, 'identifier.qualified', 1);
+counted(identifier_qualified, 1);
 const literal_boolean_false = (input: PathInput<GoMap, 'literal.boolean.false'>) => {
 	refuseOtherPath('literal.boolean.false', input);
 	return literal_boolean_false$248(input);
 };
-counted(literal_boolean_false, 'literal.boolean.false', 1);
+counted(literal_boolean_false, 1);
 const literal_boolean_true = (input: PathInput<GoMap, 'literal.boolean.true'>) => {
 	refuseOtherPath('literal.boolean.true', input);
 	return literal_boolean_true$247(input);
 };
-counted(literal_boolean_true, 'literal.boolean.true', 1);
+counted(literal_boolean_true, 1);
 const literal_character = (
 	input: PathInput<GoMap, 'literal.character'>
 ):
@@ -83482,12 +83482,12 @@ const literal_character = (
 		return literal_character$132(input);
 	return literal_character$133(input);
 };
-counted(literal_character, 'literal.character', 1);
+counted(literal_character, 1);
 const literal_null = (input: PathInput<GoMap, 'literal.null'>) => {
 	refuseOtherPath('literal.null', input);
 	return literal_null$246(input);
 };
-counted(literal_null, 'literal.null', 1);
+counted(literal_null, 1);
 const literal_number_float = (
 	input: PathInput<GoMap, 'literal.number.float'>
 ): ReturnType<typeof b.imaginaryLiteralFloatPoint> | ReturnType<typeof b.floatLiteralPoint> => {
@@ -83495,7 +83495,7 @@ const literal_number_float = (
 	if ((input.$modifiers ?? []).includes('imaginary')) return literal_number_float$119(input);
 	return literal_number_float$110(input);
 };
-counted(literal_number_float, 'literal.number.float', 1);
+counted(literal_number_float, 1);
 const literal_number_float_hex = (
 	input: PathInput<GoMap, 'literal.number.float.hex'>
 ): ReturnType<typeof b.imaginaryLiteralFloatHex> | ReturnType<typeof b.floatLiteral.hex> => {
@@ -83503,7 +83503,7 @@ const literal_number_float_hex = (
 	if ((input.$modifiers ?? []).includes('imaginary')) return literal_number_float_hex$122(input);
 	return literal_number_float_hex$113(input);
 };
-counted(literal_number_float_hex, 'literal.number.float.hex', 1);
+counted(literal_number_float_hex, 1);
 const literal_number_float_leading_point = (
 	input: PathInput<GoMap, 'literal.number.float.leading_point'>
 ): ReturnType<typeof b.imaginaryLiteralFloatLeadingPoint> | ReturnType<typeof b.floatLiteralLeadingPoint> => {
@@ -83511,7 +83511,7 @@ const literal_number_float_leading_point = (
 	if ((input.$modifiers ?? []).includes('imaginary')) return literal_number_float_leading_point$120(input);
 	return literal_number_float_leading_point$111(input);
 };
-counted(literal_number_float_leading_point, 'literal.number.float.leading_point', 1);
+counted(literal_number_float_leading_point, 1);
 const literal_number_float_scientific = (
 	input: PathInput<GoMap, 'literal.number.float.scientific'>
 ): ReturnType<typeof b.imaginaryLiteralFloatScientific> | ReturnType<typeof b.floatLiteralScientific> => {
@@ -83519,68 +83519,68 @@ const literal_number_float_scientific = (
 	if ((input.$modifiers ?? []).includes('imaginary')) return literal_number_float_scientific$121(input);
 	return literal_number_float_scientific$112(input);
 };
-counted(literal_number_float_scientific, 'literal.number.float.scientific', 1);
+counted(literal_number_float_scientific, 1);
 const literal_number_integer = (
 	input: PathInput<GoMap, 'literal.number.integer'>
 ): ReturnType<typeof b.intLiteral.decimal> => {
 	refuseOtherPath('literal.number.integer', input, true);
 	return literal_number_integer$123(input);
 };
-counted(literal_number_integer, 'literal.number.integer', 1);
+counted(literal_number_integer, 1);
 const literal_number_integer_binary = (
 	input: PathInput<GoMap, 'literal.number.integer.binary'>
 ): ReturnType<typeof b.intLiteralBinary> => {
 	refuseOtherPath('literal.number.integer.binary', input);
 	return literal_number_integer_binary$124(input);
 };
-counted(literal_number_integer_binary, 'literal.number.integer.binary', 1);
+counted(literal_number_integer_binary, 1);
 const literal_number_integer_hex = (
 	input: PathInput<GoMap, 'literal.number.integer.hex'>
 ): ReturnType<typeof b.intLiteralHex> => {
 	refuseOtherPath('literal.number.integer.hex', input);
 	return literal_number_integer_hex$125(input);
 };
-counted(literal_number_integer_hex, 'literal.number.integer.hex', 1);
+counted(literal_number_integer_hex, 1);
 const literal_number_integer_imaginary = (
 	input: PathInput<GoMap, 'literal.number.integer.imaginary'>
 ): ReturnType<typeof b.imaginaryLiteralDecimal> => {
 	refuseOtherPath('literal.number.integer.imaginary', input);
 	return literal_number_integer_imaginary$115(input);
 };
-counted(literal_number_integer_imaginary, 'literal.number.integer.imaginary', 1);
+counted(literal_number_integer_imaginary, 1);
 const literal_number_integer_imaginary_binary = (
 	input: PathInput<GoMap, 'literal.number.integer.imaginary.binary'>
 ): ReturnType<typeof b.imaginaryLiteralBinary> => {
 	refuseOtherPath('literal.number.integer.imaginary.binary', input);
 	return literal_number_integer_imaginary_binary$116(input);
 };
-counted(literal_number_integer_imaginary_binary, 'literal.number.integer.imaginary.binary', 1);
+counted(literal_number_integer_imaginary_binary, 1);
 const literal_number_integer_imaginary_hex = (
 	input: PathInput<GoMap, 'literal.number.integer.imaginary.hex'>
 ): ReturnType<typeof b.imaginaryLiteralHex> => {
 	refuseOtherPath('literal.number.integer.imaginary.hex', input);
 	return literal_number_integer_imaginary_hex$118(input);
 };
-counted(literal_number_integer_imaginary_hex, 'literal.number.integer.imaginary.hex', 1);
+counted(literal_number_integer_imaginary_hex, 1);
 const literal_number_integer_imaginary_octal = (
 	input: PathInput<GoMap, 'literal.number.integer.imaginary.octal'>
 ): ReturnType<typeof b.imaginaryLiteralOctal> => {
 	refuseOtherPath('literal.number.integer.imaginary.octal', input);
 	return literal_number_integer_imaginary_octal$117(input);
 };
-counted(literal_number_integer_imaginary_octal, 'literal.number.integer.imaginary.octal', 1);
+counted(literal_number_integer_imaginary_octal, 1);
 const literal_number_integer_octal = (
 	input: PathInput<GoMap, 'literal.number.integer.octal'>
 ): ReturnType<typeof b.intLiteralOctalPrefixed> | ReturnType<typeof b.intLiteralOctalLegacy> => {
 	refuseOtherPath('literal.number.integer.octal', input);
 	return literal_number_integer_octal$126(input);
 };
-counted(literal_number_integer_octal, 'literal.number.integer.octal', 1);
+counted(literal_number_integer_octal, 1);
 const literal_string = (input: PathInput<GoMap, 'literal.string'>): ReturnType<typeof b.interpretedStringLiteral> => {
 	refuseOtherPath('literal.string', input);
 	return literal_string$240(input);
 };
-counted(literal_string, 'literal.string', 1);
+counted(literal_string, 1);
 const literal_string_escape = (
 	input: PathInput<GoMap, 'literal.string.escape'>
 ):
@@ -83606,75 +83606,75 @@ const literal_string_escape = (
 		return literal_string_escape$108(input);
 	return literal_string_escape$109(input);
 };
-counted(literal_string_escape, 'literal.string.escape', 1);
+counted(literal_string_escape, 1);
 const literal_string_raw = (input: PathInput<GoMap, 'literal.string.raw'>): ReturnType<typeof b.rawStringLiteral> => {
 	refuseOtherPath('literal.string.raw', input);
 	return literal_string_raw$239(input);
 };
-counted(literal_string_raw, 'literal.string.raw', 1);
+counted(literal_string_raw, 1);
 const pattern_wildcard = (input: PathInput<GoMap, 'pattern.wildcard'>) => {
 	refuseOtherPath('pattern.wildcard', input, ['_']);
 	return pattern_wildcard$7(input);
 };
-counted(pattern_wildcard, 'pattern.wildcard', 1);
+counted(pattern_wildcard, 1);
 const statement_block = (
 	input: ArmInput<PathInput<GoMap, 'statement.block'>, statement_block$Slots>
 ): ReturnType<typeof b.block> => {
 	refuseOtherPath('statement.block', input);
 	return statement_block$186(input);
 };
-counted(statement_block, 'statement.block', 1);
+counted(statement_block, 1);
 const statement_break = (input: PathInput<GoMap, 'statement.break'>): ReturnType<typeof b.breakStatement> => {
 	refuseOtherPath('statement.break', input);
 	return statement_break$201(input);
 };
-counted(statement_break, 'statement.break', 1);
+counted(statement_break, 1);
 const statement_continue = (input: PathInput<GoMap, 'statement.continue'>): ReturnType<typeof b.continueStatement> => {
 	refuseOtherPath('statement.continue', input);
 	return statement_continue$202(input);
 };
-counted(statement_continue, 'statement.continue', 1);
+counted(statement_continue, 1);
 const statement_defer = (
 	input: ArmInput<PathInput<GoMap, 'statement.defer'>, statement_defer$Slots>
 ): ReturnType<typeof b.deferStatement> => {
 	refuseOtherPath('statement.defer', input);
 	return statement_defer$206(input);
 };
-counted(statement_defer, 'statement.defer', 1);
+counted(statement_defer, 1);
 const statement_empty = (input: PathInput<GoMap, 'statement.empty'>) => {
 	refuseOtherPath('statement.empty', input, [';']);
 	return statement_empty$189(input);
 };
-counted(statement_empty, 'statement.empty', 1);
+counted(statement_empty, 1);
 const statement_fallthrough = (input: PathInput<GoMap, 'statement.fallthrough'>) => {
 	refuseOtherPath('statement.fallthrough', input, ['fallthrough']);
 	return statement_fallthrough$200(input);
 };
-counted(statement_fallthrough, 'statement.fallthrough', 1);
+counted(statement_fallthrough, 1);
 const statement_go = (
 	input: ArmInput<PathInput<GoMap, 'statement.go'>, statement_go$Slots>
 ): ReturnType<typeof b.goStatement> => {
 	refuseOtherPath('statement.go', input);
 	return statement_go$205(input);
 };
-counted(statement_go, 'statement.go', 1);
+counted(statement_go, 1);
 const statement_goto = (input: PathInput<GoMap, 'statement.goto'>): ReturnType<typeof b.gotoStatement> => {
 	refuseOtherPath('statement.goto', input);
 	return statement_goto$203(input);
 };
-counted(statement_goto, 'statement.goto', 1);
+counted(statement_goto, 1);
 const statement_if = (
 	input: ArmInput<PathInput<GoMap, 'statement.if'>, statement_if$Slots>
 ): ReturnType<typeof b.ifStatement> => {
 	refuseOtherPath('statement.if', input);
 	return statement_if$207(input);
 };
-counted(statement_if, 'statement.if', 1);
+counted(statement_if, 1);
 const statement_import = (input: PathInput<GoMap, 'statement.import'>): ReturnType<typeof b.importDeclaration> => {
 	refuseOtherPath('statement.import', input);
 	return statement_import$147(input);
 };
-counted(statement_import, 'statement.import', 1);
+counted(statement_import, 1);
 const statement_labeled = (
 	input: ArmInput<PathInput<GoMap, 'statement.labeled'>, statement_labeled$Slots>
 ): ReturnType<typeof b.emptyLabeledStatement> | ReturnType<typeof b.labeledStatement> => {
@@ -83682,105 +83682,105 @@ const statement_labeled = (
 	if (input.label !== undefined && input.body === undefined) return statement_labeled$199(input);
 	return statement_labeled$198(input);
 };
-counted(statement_labeled, 'statement.labeled', 1);
+counted(statement_labeled, 1);
 const statement_loop = (
 	input: ArmInput<PathInput<GoMap, 'statement.loop'>, statement_loop$Slots>
 ): ReturnType<typeof b.forStatementBare> => {
 	refuseOtherPath('statement.loop', input);
 	return statement_loop$282(input);
 };
-counted(statement_loop, 'statement.loop', 1);
+counted(statement_loop, 1);
 const statement_loop_counted = (
 	input: ArmInput<PathInput<GoMap, 'statement.loop.counted'>, statement_loop_counted$Slots>
 ): ReturnType<typeof b.forStatementClause> => {
 	refuseOtherPath('statement.loop.counted', input);
 	return statement_loop_counted$284(input);
 };
-counted(statement_loop_counted, 'statement.loop.counted', 1);
+counted(statement_loop_counted, 1);
 const statement_loop_for_each = (
 	input: ArmInput<PathInput<GoMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
 ): ReturnType<typeof b.forStatementRange> => {
 	refuseOtherPath('statement.loop.for_each', input);
 	return statement_loop_for_each$285(input);
 };
-counted(statement_loop_for_each, 'statement.loop.for_each', 1);
+counted(statement_loop_for_each, 1);
 const statement_loop_while = (
 	input: ArmInput<PathInput<GoMap, 'statement.loop.while'>, statement_loop_while$Slots>
 ): ReturnType<typeof b.forStatementCondition> => {
 	refuseOtherPath('statement.loop.while', input);
 	return statement_loop_while$283(input);
 };
-counted(statement_loop_while, 'statement.loop.while', 1);
+counted(statement_loop_while, 1);
 const statement_return = (
 	input: ArmInput<PathInput<GoMap, 'statement.return'>, statement_return$Slots>
 ): ReturnType<typeof b.returnStatement> => {
 	refuseOtherPath('statement.return', input);
 	return statement_return$204(input);
 };
-counted(statement_return, 'statement.return', 1);
+counted(statement_return, 1);
 const statement_select = (
 	input: ArmInput<PathInput<GoMap, 'statement.select'>, statement_select$Slots>
 ): ReturnType<typeof b.selectStatement> => {
 	refuseOtherPath('statement.select', input);
 	return statement_select$217(input);
 };
-counted(statement_select, 'statement.select', 1);
+counted(statement_select, 1);
 const statement_send = (
 	input: ArmInput<PathInput<GoMap, 'statement.send'>, statement_send$Slots>
 ): ReturnType<typeof b.sendStatement> => {
 	refuseOtherPath('statement.send', input);
 	return statement_send$192(input);
 };
-counted(statement_send, 'statement.send', 1);
+counted(statement_send, 1);
 const statement_switch = (
 	input: ArmInput<PathInput<GoMap, 'statement.switch'>, statement_switch$Slots>
 ): ReturnType<typeof b.expressionSwitchStatement> => {
 	refuseOtherPath('statement.switch', input);
 	return statement_switch$211(input);
 };
-counted(statement_switch, 'statement.switch', 1);
+counted(statement_switch, 1);
 const statement_switch_type = (
 	input: ArmInput<PathInput<GoMap, 'statement.switch.type'>, statement_switch_type$Slots>
 ): ReturnType<typeof b.typeSwitchStatement> => {
 	refuseOtherPath('statement.switch.type', input);
 	return statement_switch_type$214(input);
 };
-counted(statement_switch_type, 'statement.switch.type', 1);
+counted(statement_switch_type, 1);
 const type_channel = (
 	input: ArmInput<PathInput<GoMap, 'type.channel'>, type_channel$Slots>
 ): ReturnType<typeof b.channelTypeBidirectional> => {
 	refuseOtherPath('type.channel', input);
 	return type_channel$274(input);
 };
-counted(type_channel, 'type.channel', 1);
+counted(type_channel, 1);
 const type_channel_receive_only = (
 	input: ArmInput<PathInput<GoMap, 'type.channel.receive_only'>, type_channel_receive_only$Slots>
 ): ReturnType<typeof b.channelTypeReceiveOnly> => {
 	refuseOtherPath('type.channel.receive_only', input);
 	return type_channel_receive_only$276(input);
 };
-counted(type_channel_receive_only, 'type.channel.receive_only', 1);
+counted(type_channel_receive_only, 1);
 const type_channel_send_only = (
 	input: ArmInput<PathInput<GoMap, 'type.channel.send_only'>, type_channel_send_only$Slots>
 ): ReturnType<typeof b.channelTypeSendOnly> => {
 	refuseOtherPath('type.channel.send_only', input);
 	return type_channel_send_only$275(input);
 };
-counted(type_channel_send_only, 'type.channel.send_only', 1);
+counted(type_channel_send_only, 1);
 const type_declaration_interface = (
 	input: ArmInput<PathInput<GoMap, 'type.declaration.interface'>, type_declaration_interface$Slots>
 ): ReturnType<typeof b.interfaceType> => {
 	refuseOtherPath('type.declaration.interface', input);
 	return type_declaration_interface$180(input);
 };
-counted(type_declaration_interface, 'type.declaration.interface', 1);
+counted(type_declaration_interface, 1);
 const type_expression_collection_list = (
 	input: ArmInput<PathInput<GoMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 ): ReturnType<typeof b.sliceType> => {
 	refuseOtherPath('type.expression.collection.list', input);
 	return type_expression_collection_list$175(input);
 };
-counted(type_expression_collection_list, 'type.expression.collection.list', 1);
+counted(type_expression_collection_list, 1);
 const type_expression_collection_list_sized = (
 	input: ArmInput<
 		PathInput<GoMap, 'type.expression.collection.list.sized'>,
@@ -83792,56 +83792,56 @@ const type_expression_collection_list_sized = (
 		return type_expression_collection_list_sized$174(input);
 	return type_expression_collection_list_sized$173(input);
 };
-counted(type_expression_collection_list_sized, 'type.expression.collection.list.sized', 1);
+counted(type_expression_collection_list_sized, 1);
 const type_expression_collection_map = (
 	input: ArmInput<PathInput<GoMap, 'type.expression.collection.map'>, type_expression_collection_map$Slots>
 ): ReturnType<typeof b.mapType> => {
 	refuseOtherPath('type.expression.collection.map', input);
 	return type_expression_collection_map$183(input);
 };
-counted(type_expression_collection_map, 'type.expression.collection.map', 1);
+counted(type_expression_collection_map, 1);
 const type_expression_collection_object = (
 	input: ArmInput<PathInput<GoMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
 ): ReturnType<typeof b.structType> => {
 	refuseOtherPath('type.expression.collection.object', input);
 	return type_expression_collection_object$176(input);
 };
-counted(type_expression_collection_object, 'type.expression.collection.object', 1);
+counted(type_expression_collection_object, 1);
 const type_expression_function = (
 	input: ArmInput<PathInput<GoMap, 'type.expression.function'>, type_expression_function$Slots>
 ): ReturnType<typeof b.functionType> => {
 	refuseOtherPath('type.expression.function', input);
 	return type_expression_function$185(input);
 };
-counted(type_expression_function, 'type.expression.function', 1);
+counted(type_expression_function, 1);
 const type_expression_instantiation = (
 	input: ArmInput<PathInput<GoMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 ): ReturnType<typeof b.genericType> => {
 	refuseOtherPath('type.expression.instantiation', input);
 	return type_expression_instantiation$170(input);
 };
-counted(type_expression_instantiation, 'type.expression.instantiation', 1);
+counted(type_expression_instantiation, 1);
 const type_expression_parenthesized = (
 	input: ArmInput<PathInput<GoMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
 ): ReturnType<typeof b.parenthesizedType> => {
 	refuseOtherPath('type.expression.parenthesized', input);
 	return type_expression_parenthesized$168(input);
 };
-counted(type_expression_parenthesized, 'type.expression.parenthesized', 1);
+counted(type_expression_parenthesized, 1);
 const type_expression_reference = (
 	input: ArmInput<PathInput<GoMap, 'type.expression.reference'>, type_expression_reference$Slots>
 ): Built$PointerType.Bound => {
 	refuseOtherPath('type.expression.reference', input);
 	return type_expression_reference$172(input);
 };
-counted(type_expression_reference, 'type.expression.reference', 1);
+counted(type_expression_reference, 1);
 const type_expression_unary_underlying = (
 	input: ArmInput<PathInput<GoMap, 'type.expression.unary.underlying'>, type_expression_unary_underlying$Slots>
 ): ReturnType<typeof b.negatedType> => {
 	refuseOtherPath('type.expression.unary.underlying', input);
 	return type_expression_unary_underlying$177(input);
 };
-counted(type_expression_unary_underlying, 'type.expression.unary.underlying', 1);
+counted(type_expression_unary_underlying, 1);
 const type_primitive = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseOtherPath('type.primitive', input, [
 		'bool',
@@ -83879,27 +83879,27 @@ const type_primitive = (input: PathInput<GoMap, 'type.primitive'>) => {
 	if (input === 'rune') return type_primitive$30(input);
 	throw noFormBuildsError('go', 'type.primitive', input, []);
 };
-counted(type_primitive, 'type.primitive', 1);
+counted(type_primitive, 1);
 const type_primitive_boolean = (input: PathInput<GoMap, 'type.primitive.boolean'>) => {
 	refuseOtherPath('type.primitive.boolean', input, ['bool']);
 	return type_primitive_boolean$15(input);
 };
-counted(type_primitive_boolean, 'type.primitive.boolean', 1);
+counted(type_primitive_boolean, 1);
 const type_primitive_character = (input: PathInput<GoMap, 'type.primitive.character'>) => {
 	refuseOtherPath('type.primitive.character', input, ['rune']);
 	return type_primitive_character$30(input);
 };
-counted(type_primitive_character, 'type.primitive.character', 1);
+counted(type_primitive_character, 1);
 const type_primitive_floating_float32 = (input: PathInput<GoMap, 'type.primitive.floating.float32'>) => {
 	refuseOtherPath('type.primitive.floating.float32', input, ['float32']);
 	return type_primitive_floating_float32$28(input);
 };
-counted(type_primitive_floating_float32, 'type.primitive.floating.float32', 1);
+counted(type_primitive_floating_float32, 1);
 const type_primitive_floating_float64 = (input: PathInput<GoMap, 'type.primitive.floating.float64'>) => {
 	refuseOtherPath('type.primitive.floating.float64', input, ['float64']);
 	return type_primitive_floating_float64$29(input);
 };
-counted(type_primitive_floating_float64, 'type.primitive.floating.float64', 1);
+counted(type_primitive_floating_float64, 1);
 const type_primitive_integral = (input: PathInput<GoMap, 'type.primitive.integral'>) => {
 	refuseOtherPath('type.primitive.integral', input, [
 		'int',
@@ -83918,45 +83918,45 @@ const type_primitive_integral = (input: PathInput<GoMap, 'type.primitive.integra
 	if (input === 'uint') return type_primitive_integral$22(input);
 	throw noFormBuildsError('go', 'type.primitive.integral', input, []);
 };
-counted(type_primitive_integral, 'type.primitive.integral', 1);
+counted(type_primitive_integral, 1);
 const type_primitive_integral_int16 = (input: PathInput<GoMap, 'type.primitive.integral.int16'>) => {
 	refuseOtherPath('type.primitive.integral.int16', input, ['int16', 'uint16']);
 	if (input === 'int16') return type_primitive_integral_int16$19(input);
 	if (input === 'uint16') return type_primitive_integral_int16$24(input);
 	throw noFormBuildsError('go', 'type.primitive.integral.int16', input, []);
 };
-counted(type_primitive_integral_int16, 'type.primitive.integral.int16', 1);
+counted(type_primitive_integral_int16, 1);
 const type_primitive_integral_int32 = (input: PathInput<GoMap, 'type.primitive.integral.int32'>) => {
 	refuseOtherPath('type.primitive.integral.int32', input, ['int32', 'uint32']);
 	if (input === 'int32') return type_primitive_integral_int32$20(input);
 	if (input === 'uint32') return type_primitive_integral_int32$25(input);
 	throw noFormBuildsError('go', 'type.primitive.integral.int32', input, []);
 };
-counted(type_primitive_integral_int32, 'type.primitive.integral.int32', 1);
+counted(type_primitive_integral_int32, 1);
 const type_primitive_integral_int64 = (input: PathInput<GoMap, 'type.primitive.integral.int64'>) => {
 	refuseOtherPath('type.primitive.integral.int64', input, ['int64', 'uint64']);
 	if (input === 'int64') return type_primitive_integral_int64$21(input);
 	if (input === 'uint64') return type_primitive_integral_int64$26(input);
 	throw noFormBuildsError('go', 'type.primitive.integral.int64', input, []);
 };
-counted(type_primitive_integral_int64, 'type.primitive.integral.int64', 1);
+counted(type_primitive_integral_int64, 1);
 const type_primitive_integral_int8 = (input: PathInput<GoMap, 'type.primitive.integral.int8'>) => {
 	refuseOtherPath('type.primitive.integral.int8', input, ['int8', 'uint8']);
 	if (input === 'int8') return type_primitive_integral_int8$18(input);
 	if (input === 'uint8') return type_primitive_integral_int8$23(input);
 	throw noFormBuildsError('go', 'type.primitive.integral.int8', input, []);
 };
-counted(type_primitive_integral_int8, 'type.primitive.integral.int8', 1);
+counted(type_primitive_integral_int8, 1);
 const type_primitive_integral_size = (input: PathInput<GoMap, 'type.primitive.integral.size'>) => {
 	refuseOtherPath('type.primitive.integral.size', input, ['uintptr']);
 	return type_primitive_integral_size$27(input);
 };
-counted(type_primitive_integral_size, 'type.primitive.integral.size', 1);
+counted(type_primitive_integral_size, 1);
 const type_primitive_string = (input: PathInput<GoMap, 'type.primitive.string'>) => {
 	refuseOtherPath('type.primitive.string', input, ['string']);
 	return type_primitive_string$16(input);
 };
-counted(type_primitive_string, 'type.primitive.string', 1);
+counted(type_primitive_string, 1);
 const literal_boolean = (input: PathInput<GoMap, 'literal.boolean'>) => {
 	refuseOtherPath('literal.boolean', input);
 	refuseUnheld('literal.boolean', input, ['$value']);
@@ -83964,7 +83964,7 @@ const literal_boolean = (input: PathInput<GoMap, 'literal.boolean'>) => {
 	if (input.$value === false) return literal_boolean_false({ $path: 'literal.boolean.false', $value: input.$value });
 	throw noFormBuildsError('go', 'literal.boolean', input, []);
 };
-counted(literal_boolean, 'literal.boolean', 1);
+counted(literal_boolean, 1);
 const literal_number = (input: PathInput<GoMap, 'literal.number'>) => {
 	refuseOtherPath('literal.number', input);
 	refuseUnheld('literal.number', input, ['$value']);
@@ -83974,7 +83974,7 @@ const literal_number = (input: PathInput<GoMap, 'literal.number'>) => {
 		return literal_number_float({ $path: 'literal.number.float', $value: input.$value });
 	throw noFormBuildsError('go', 'literal.number', input, []);
 };
-counted(literal_number, 'literal.number', 1);
+counted(literal_number, 1);
 export const portableBuild = {
 	clause: {
 		case: { label: { default: clause_case_label_default }, select: clause_case_select, switch: clause_case_switch },

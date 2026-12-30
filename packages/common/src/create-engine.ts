@@ -30,7 +30,7 @@ import type {
 } from '@sittir/types';
 import { engineClosed, engineOpened } from './engine-census.ts';
 import { ParseErrors } from './parse-errors.ts';
-import { bindTree, builderCountOf, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
+import { bindTree, builderCountOf, rootKindOf, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
 import { DraftSession, type TextCheck } from './draft.ts';
 import { draftCopy, draftUpdate } from './with-draft.ts';
 import { keepLayout, layoutShell } from './exemplars.ts';
@@ -132,48 +132,91 @@ function draftCall(session: DraftSession): BuilderCall {
 	return (builder, self, args, path) => session.build(builder, self, args, path);
 }
 
-type ArgumentCheck = (kind: number | string, args: ArrayLike<unknown>, takes: number, setter?: string) => void;
+type KindNamer = (kind: number | string) => string;
 
 type SetterCounts = (kind: number, setter: string) => number | undefined;
 
-function countingSetters(withNode: EngineHandle['withNode'], takesOf: SetterCounts | undefined, admit: ArgumentCheck | undefined): EngineHandle['withNode'] {
-	if (admit === undefined || withNode === undefined || takesOf === undefined) return withNode;
+/** The number of arguments `args` gives a builder that takes `takes`, when that is more: trailing `undefined` is not counted. */
+function excessOf(args: ArrayLike<unknown>, takes: number): number | undefined {
+	let given = args.length;
+	while (given > takes && args[given - 1] === undefined) given--;
+	return given > takes ? given : undefined;
+}
+
+function extraArguments(name: string, takes: number, given: number): TypeError {
+	return new TypeError(`${name}: takes ${takes} argument${takes === 1 ? '' : 's'}, not ${given}`);
+}
+
+/** The name a refusal gives the builder at `path` of `table`: the kind of the table's member, then the rest of the path the caller took. */
+function builderName(table: object, path: string, kindName: KindNamer): string {
+	const [, root, ...route] = path.split('.');
+	const member = root === undefined ? table : (table as Readonly<Record<string, object>>)[root]!;
+	const kind = rootKindOf(member) ?? (typeof member === 'function' ? builderCountOf(member as Builder)?.kind : undefined);
+	return [kind === undefined ? (root ?? 'build') : kindName(kind), ...route].join('.');
+}
+
+function countingSetters(withNode: EngineHandle['withNode'], takesOf: SetterCounts | undefined, kindName: KindNamer | undefined): EngineHandle['withNode'] {
+	if (kindName === undefined || withNode === undefined || takesOf === undefined) return withNode;
 	return (node, setter, args) => {
 		const kind = (node as { readonly $type: number }).$type;
 		const takes = takesOf(kind, setter);
-		if (takes !== undefined) admit(kind, args, takes, setter);
+		const given = takes === undefined ? undefined : excessOf(args, takes);
+		if (given !== undefined) throw extraArguments(`${kindName(kind)}.$with.${setter}`, takes!, given);
 		return withNode(node, setter, args);
 	};
 }
 
-function countingCall(call: BuilderCall, admit: ArgumentCheck | undefined): BuilderCall {
-	if (admit === undefined) return call;
+function countingCall(call: BuilderCall, table: object, kindName: KindNamer | undefined): BuilderCall {
+	if (kindName === undefined) return call;
 	return (builder, self, args, path) => {
 		const count = builderCountOf(builder);
-		if (count !== undefined) admit(count.kind, args, count.takes);
+		const given = count === undefined ? undefined : excessOf(args, count.takes);
+		if (given !== undefined) throw extraArguments(builderName(table, path, kindName), count!.takes, given);
 		return call(builder, self, args, path);
 	};
 }
 
-function scopedBuild<B>(build: B, call: BuilderCall): B {
+function countingTrivia<T extends LanguageHooks<LanguageAPI>['trivia']>(trivia: T, kindName: KindNamer | undefined): T {
+	if (kindName === undefined) return trivia;
+	const oneText =
+		<N>(name: string, build: (text: string) => N) =>
+		(...args: [string]): N => {
+			const given = excessOf(args, 1);
+			if (given !== undefined) throw extraArguments(name, 1, given);
+			return build(...args);
+		};
+	const { comment, spelled } = trivia;
+	return Object.freeze({
+		...trivia,
+		...(comment === undefined ? {} : { comment: oneText('trivia.comment', comment) }),
+		...(spelled === undefined ? {} : { spelled: Object.freeze(spelled.map((form) => Object.freeze({ ...form, build: oneText('trivia.spelled', form.build) }))) })
+	});
+}
+
+type HeldMembers = Map<string | symbol, unknown>;
+
+/** `build` with every builder under it run through `call`. With `perPath`, each path hands out its own function, so two paths to one builder can be told apart. */
+function scopedBuild<B>(build: B, call: BuilderCall, perPath: boolean): B {
 	const proxies = new WeakMap<object, unknown>();
 	const scope = (value: unknown, key: string | symbol, holder?: string): unknown => {
 		if (value === null || (typeof value !== 'function' && typeof value !== 'object')) return value;
-		const known = proxies.get(value);
+		const known = perPath ? undefined : proxies.get(value);
 		if (known !== undefined) return known;
 		const path = holder === undefined ? String(key) : `${holder}.${String(key)}`;
+		const held: HeldMembers | undefined = perPath ? new Map() : undefined;
 		const shell = typeof value === 'function' ? () => undefined : {};
 		const proxy = new Proxy(shell, {
 			get: (_, key, receiver) => {
 				const member: unknown = Reflect.get(value, key, receiver);
-				return Object.hasOwn(value, key) ? scope(member, key, path) : member;
+				if (!Object.hasOwn(value, key)) return member;
+				return held === undefined ? scope(member, key, path) : heldIn(held, member, key, path);
 			},
 			has: (_, key) => Reflect.has(value, key),
 			ownKeys: () => Reflect.ownKeys(value),
 			getOwnPropertyDescriptor: (_, key) => {
 				const descriptor = Reflect.getOwnPropertyDescriptor(value, key);
 				if (descriptor === undefined) return undefined;
-				return 'value' in descriptor ? { ...descriptor, value: scope(descriptor.value, key, path), configurable: true } : { ...descriptor, configurable: true };
+				return 'value' in descriptor ? { ...descriptor, value: held === undefined ? scope(descriptor.value, key, path) : heldIn(held, descriptor.value, key, path), configurable: true } : { ...descriptor, configurable: true };
 			},
 			getPrototypeOf: () => Reflect.getPrototypeOf(value),
 			apply: (_, self, args: unknown[]) => {
@@ -186,8 +229,13 @@ function scopedBuild<B>(build: B, call: BuilderCall): B {
 			setPrototypeOf: refuseWrite,
 			preventExtensions: refuseWrite
 		});
-		proxies.set(value, proxy);
+		if (!perPath) proxies.set(value, proxy);
 		return proxy;
+	};
+	const heldIn = (held: HeldMembers, member: unknown, key: string | symbol, path: string): unknown => {
+		let wrapper = held.get(key);
+		if (wrapper === undefined) held.set(key, (wrapper = scope(member, key, path)));
+		return wrapper;
 	};
 	return scope(build, 'build') as B;
 }
@@ -278,15 +326,9 @@ function admitterOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], table: 
 	};
 }
 
-function argumentAdmitterOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], table: StructureTable, trivia: LanguageHooks<LanguageAPI>['trivia']): ArgumentCheck | undefined {
+function kindNamerOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], table: StructureTable, trivia: LanguageHooks<LanguageAPI>['trivia']): KindNamer | undefined {
 	if (mode !== 'runtime') return undefined;
-	return (kind, args, takes, setter) => {
-		let given = args.length;
-		while (given > takes && args[given - 1] === undefined) given--;
-		if (given <= takes) return;
-		const name = typeof kind === 'string' ? kind : (table[kind]?.kind ?? trivia.kindName(kind) ?? kind);
-		throw new TypeError(`${name}${setter === undefined ? '' : `.$with.${setter}`}: takes ${takes} argument${takes === 1 ? '' : 's'}, not ${given}`);
-	};
+	return (kind) => (typeof kind === 'string' ? kind : String(table[kind]?.kind ?? trivia.kindName(kind) ?? kind));
 }
 
 function textAdmitterOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], table: StructureTable): EngineHandle['admitText'] {
@@ -341,24 +383,25 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 ): Engine<API, M> {
 	const native = hooks.createNative(nativeEngineOptions(options, storage));
 	let open = true;
+	const kindName = kindNamerOf(options?.verifyStructure, hooks.structure, hooks.trivia);
 	const identity: EngineIdentity<API> = Object.freeze({
 		language,
 		renderModuleHash: hooks.renderModuleHash,
 		options: options?.render,
-		trivia: hooks.trivia,
+		trivia: countingTrivia(hooks.trivia, kindName),
 		rootKinds: hooks.rootKinds
 	});
 	stampEngineStorage(identity, storage);
 	const view = hooks.view as ViewNode;
 	const viewed = (data: object): object => view(data as NodeData, handle, null);
 	const named: NamedMembership = { ...hooks.membership, nameOf: (kind) => hooks.trivia.kindName(kind as API['kindId']), view: (stored) => storedNodeOf(hydrateStored(stored) as object, handle).node };
-	const admitArguments = argumentAdmitterOf(options?.verifyStructure, hooks.structure, hooks.trivia);
+	const counting = kindName !== undefined;
 	const setterModule = setters as { readonly withNode?: EngineHandle['withNode']; readonly setterTakes?: SetterCounts };
 	const handle: TreeEngineHandle = {
 		current: identity,
 		hydrate: hooks.hydrate,
 		view,
-		withNode: countingSetters(setterModule.withNode, setterModule.setterTakes, admitArguments),
+		withNode: countingSetters(setterModule.withNode, setterModule.setterTakes, kindName),
 		querySlots: hooks.querySlots,
 		nativeSlots: hooks.nativeSlots,
 		structure: hooks.structure,
@@ -375,8 +418,8 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	const parseChain = interceptorChain(interceptors.map((hook) => hook.parse?.bind(hook)));
 	const renderChain = interceptorChain(interceptors.map((hook) => hook.render?.bind(hook)));
 	const fileHooks = interceptors.flatMap((hook) => (hook.file === undefined ? [] : [hook.file.bind(hook)]));
-	const call = countingCall(engineCall(handle), admitArguments);
-	const build = scopedBuild(table, call) as BuildSurface<API, M>;
+	const scopedFor = <T extends object>(table: T, call: BuilderCall): T => scopedBuild(table, countingCall(call, table, kindName), counting);
+	const build = scopedFor(table, engineCall(handle)) as BuildSurface<API, M>;
 	const materializeNative = (target: Parameters<typeof native.render>[0], rendered: Rendered): string => {
 		if (!metricsEnabled) return rendered.toString();
 		const kind =
@@ -598,10 +641,10 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	handle.current = engine;
 	const frozen = Object.freeze(engine);
 	stampEngineStorage(frozen, storage);
-	builderScopes.set(frozen, (table) => scopedBuild(table, call));
+	builderScopes.set(frozen, (table) => scopedFor(table, engineCall(handle)));
 	const openDraft = (): OpenDraft => {
 		const session = new DraftSession(handle, draftBuilders, refuseTexts, resolveSlot);
-		return { session, handle, build: scopedBuild(table, countingCall(draftCall(session), admitArguments)) };
+		return { session, handle, build: scopedFor(table, draftCall(session)) };
 	};
 	handle.editors = Object.freeze({
 		open: openDraft,

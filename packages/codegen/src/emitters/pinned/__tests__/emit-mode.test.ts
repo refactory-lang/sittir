@@ -50,7 +50,7 @@ const statement_pass = (input: PathInput<PythonMap, 'statement.pass'>): ReturnTy
   refuseOtherPath('statement.pass', input);
   return statement_pass$1(input);
 };
-counted(statement_pass, 'statement.pass', 1);
+counted(statement_pass, 1);
 export const portableBuild = { statement: { pass: statement_pass } };`;
 
 describe.skipIf(!isBootstrapped(bootstrapDir()))('the emit mode', () => {

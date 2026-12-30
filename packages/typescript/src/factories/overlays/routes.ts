@@ -1102,7 +1102,6 @@ const _fwd = <R>(f: unknown, arg: unknown, options: unknown): R =>
 export const namespaceExport$default = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'namespace_export.default',
 		0
 	);
 
@@ -1123,7 +1122,6 @@ export const importStatement$clause = <PF extends (config: never) => unknown, CF
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, moduleSpecifier: _c(child)(inner) } as never, options as never);
 		},
-		'import_statement.clause',
 		2
 	);
 
@@ -1158,7 +1156,6 @@ export const importClauseDefaultImport$importClauseGroup = <
 			const { importClauseGroup: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, importClauseGroup: _c(child)(seated) } as never, options as never);
 		},
-		'import_clause_default_import.importClauseGroup',
 		1
 	);
 
@@ -1180,7 +1177,6 @@ export const importClauseDefaultImport$importClauseGroup$namespaceImport = <
 				options as never
 			);
 		},
-		'import_clause_default_import.importClauseGroup.namespaceImport',
 		1
 	);
 
@@ -1202,7 +1198,6 @@ export const importClauseDefaultImport$importClauseGroup$namedImports = <
 				options as never
 			);
 		},
-		'import_clause_default_import.importClauseGroup.namedImports',
 		1
 	);
 
@@ -1262,7 +1257,6 @@ export const importSpecifier$default = <PF extends (...args: never[]) => unknown
 	counted(
 		(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 			_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), export: pins.export }, options),
-		'import_specifier.default',
 		1
 	);
 
@@ -1317,24 +1311,20 @@ export const catchClause$flatten$catchClauseGroup = <
 	parent: PF,
 	child: CF
 ) =>
-	counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (typeof config !== 'object' || Array.isArray(config) || isNodeValue(config))
-				return _fwd<ReturnType<PF>>(parent, config, options);
-			const rest: Record<string, unknown> = {};
-			const inner: Record<string, unknown> = {};
-			let seated = false;
-			for (const [key, value] of Object.entries(_o(config))) {
-				if (key === 'parameter' || key === 'type') {
-					inner[key] = value;
-					seated = seated || value !== undefined;
-				} else rest[key] = value;
-			}
-			return _fwd<ReturnType<PF>>(parent, seated ? { ...rest, catchClauseGroup: _c(child)(inner) } : rest, options);
-		},
-		'catch_clause',
-		1
-	);
+	counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (typeof config !== 'object' || Array.isArray(config) || isNodeValue(config))
+			return _fwd<ReturnType<PF>>(parent, config, options);
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		let seated = false;
+		for (const [key, value] of Object.entries(_o(config))) {
+			if (key === 'parameter' || key === 'type') {
+				inner[key] = value;
+				seated = seated || value !== undefined;
+			} else rest[key] = value;
+		}
+		return _fwd<ReturnType<PF>>(parent, seated ? { ...rest, catchClauseGroup: _c(child)(inner) } : rest, options);
+	}, 1);
 
 export const arrowFunction$parameter = <
 	PF extends (config: never) => unknown,
@@ -1351,7 +1341,6 @@ export const arrowFunction$parameter = <
 			const { content: seated, ...rest } = config;
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
 		},
-		'arrow_function.parameter',
 		1
 	);
 
@@ -1375,7 +1364,6 @@ export const arrowFunction$callSignature = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 		},
-		'arrow_function.callSignature',
 		1
 	);
 
@@ -1403,7 +1391,6 @@ export const memberExpression$dot = <PF extends (...args: never[]) => unknown, R
 	counted(
 		(config: unknown, options?: OptionsArg<PF>): R =>
 			_s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
-		'member_expression.dot',
 		1
 	);
 
@@ -1415,7 +1402,6 @@ export const memberExpression$optional = <PF extends (...args: never[]) => unkno
 	counted(
 		(config: unknown, options?: OptionsArg<PF>): R =>
 			_s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
-		'member_expression.optional',
 		1
 	);
 
@@ -1438,7 +1424,6 @@ export const lhsExpression$subscriptExpression = <
 export const lhsExpression$undefined = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'_lhs_expression.undefined',
 		0
 	);
 
@@ -1477,7 +1462,6 @@ export const restPattern$subscriptExpression = <
 export const restPattern$undefined = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'rest_pattern.undefined',
 		0
 	);
 
@@ -1507,7 +1491,6 @@ export const asserts$identifier = <PF extends (value: never) => unknown, CF exte
 export const asserts$this = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'asserts.this',
 		0
 	);
 
@@ -1519,7 +1502,6 @@ export const typeQueryMemberExpression$dot = <PF extends (...args: never[]) => u
 	counted(
 		(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 			_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
-		'type_query_member_expression.dot',
 		1
 	);
 
@@ -1531,7 +1513,6 @@ export const typeQueryMemberExpression$qmarkDot = <PF extends (...args: never[])
 	counted(
 		(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 			_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
-		'type_query_member_expression.qmarkDot',
 		1
 	);
 
@@ -1546,7 +1527,6 @@ export const constraint$extends = <PF extends (value: never) => unknown>(parent:
 	counted(
 		(arg: ArgsOf<PF>[0], options?: OptionsArg<PF>): ReturnType<PF> =>
 			_s<ReturnType<PF>>(parent)(arg as never, _m(options, { operator: value }) as never),
-		'constraint.extends',
 		2
 	);
 
@@ -1554,7 +1534,6 @@ export const constraint$colon = <PF extends (value: never) => unknown>(parent: P
 	counted(
 		(arg: ArgsOf<PF>[0], options?: OptionsArg<PF>): ReturnType<PF> =>
 			_s<ReturnType<PF>>(parent)(arg as never, _m(options, { operator: value }) as never),
-		'constraint.colon',
 		2
 	);
 
@@ -1592,7 +1571,6 @@ export const classBodyMemberMethod$plain = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, methodDefinition: _c(child)(inner) } as never, options as never);
 		},
-		'class_body_member_method.plain',
 		2
 	);
 
@@ -1624,7 +1602,6 @@ export const classBodyMemberMethod$getter = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, methodDefinition: _c(child)(inner) } as never, options as never);
 		},
-		'class_body_member_method.getter',
 		2
 	);
 
@@ -1656,7 +1633,6 @@ export const classBodyMemberMethod$setter = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, methodDefinition: _c(child)(inner) } as never, options as never);
 		},
-		'class_body_member_method.setter',
 		2
 	);
 
@@ -1692,7 +1668,6 @@ export const publicFieldDefinitionPlain$qmark = <PF extends (...args: never[]) =
 	counted(
 		(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 			_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
-		'public_field_definition_plain.qmark',
 		1
 	);
 
@@ -1704,7 +1679,6 @@ export const publicFieldDefinitionPlain$bang = <PF extends (...args: never[]) =>
 	counted(
 		(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 			_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
-		'public_field_definition_plain.bang',
 		1
 	);
 
@@ -1715,20 +1689,16 @@ export const formalParametersElementsReceiver$formalParametersElementsReceiverGr
 	parent: PF,
 	child: CF
 ) => {
-	return counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
-			const seat = _o(config)['formalParametersElementsReceiverGroup'];
-			if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
-			return _fwd<ReturnType<PF>>(
-				parent,
-				{ ..._o(config), formalParametersElementsReceiverGroup: _c(child)(...seat) },
-				options
-			);
-		},
-		'formal_parameters_elements_receiver',
-		1
-	);
+	return counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
+		const seat = _o(config)['formalParametersElementsReceiverGroup'];
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
+		return _fwd<ReturnType<PF>>(
+			parent,
+			{ ..._o(config), formalParametersElementsReceiverGroup: _c(child)(...seat) },
+			options
+		);
+	}, 1);
 };
 
 export const yieldExpressionDelegate$as = <
@@ -2232,28 +2202,24 @@ export const literalType$single = <PF extends (value: never) => unknown, CF exte
 export const literalType$true = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'literal_type.true',
 		0
 	);
 
 export const literalType$false = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'literal_type.false',
 		0
 	);
 
 export const literalType$null = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'literal_type.null',
 		0
 	);
 
 export const literalType$undefined = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	counted(
 		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
-		'literal_type.undefined',
 		0
 	);
 

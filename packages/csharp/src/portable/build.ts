@@ -350207,35 +350207,35 @@ const argument_input = (
 	refuseOtherPath('argument.input', input);
 	return argument_input$540(input);
 };
-counted(argument_input, 'argument.input', 1);
+counted(argument_input, 1);
 const argument_input_output = (
 	input: ArmInput<PathInput<CsharpMap, 'argument.input_output'>, argument_input_output$Slots>
 ): ReturnType<typeof b.referenceArgument> => {
 	refuseOtherPath('argument.input_output', input);
 	return argument_input_output$540(input);
 };
-counted(argument_input_output, 'argument.input_output', 1);
+counted(argument_input_output, 1);
 const argument_output = (
 	input: ArmInput<PathInput<CsharpMap, 'argument.output'>, argument_output$Slots>
 ): ReturnType<typeof b.referenceArgument> => {
 	refuseOtherPath('argument.output', input);
 	return argument_output$540(input);
 };
-counted(argument_output, 'argument.output', 1);
+counted(argument_output, 1);
 const argument_positional = (
 	input: ArmInput<PathInput<CsharpMap, 'argument.positional'>, argument_positional$Slots>
 ): ReturnType<typeof b.positionalAttributeArgument> => {
 	refuseOtherPath('argument.positional', input);
 	return argument_positional$542(input);
 };
-counted(argument_positional, 'argument.positional', 1);
+counted(argument_positional, 1);
 const attribute = (
 	input: ArmInput<PathInput<CsharpMap, 'attribute'>, attribute$Slots>
 ): ReturnType<typeof b.attribute> => {
 	refuseOtherPath('attribute', input);
 	return attribute$262(input);
 };
-counted(attribute, 'attribute', 1);
+counted(attribute, 1);
 const attribute_list = (
 	input: ArmInput<PathInput<CsharpMap, 'attribute.list'>, attribute_list$Slots>
 ): SupertypeSurface<GlobalAttribute, BoundByKindId> | SupertypeSurface<AttributeListTargeted, BoundByKindId> => {
@@ -350247,46 +350247,46 @@ const attribute_list = (
 		return attribute_list$261(input);
 	return attribute_list$567(input);
 };
-counted(attribute_list, 'attribute.list', 1);
+counted(attribute_list, 1);
 const clause_bounds_constructor = (input: PathInput<CsharpMap, 'clause.bounds.constructor'>) => {
 	refuseOtherPath('clause.bounds.constructor', input, ['new()']);
 	return clause_bounds_constructor$291(input);
 };
-counted(clause_bounds_constructor, 'clause.bounds.constructor', 1);
+counted(clause_bounds_constructor, 1);
 const clause_bounds_non_null = (input: PathInput<CsharpMap, 'clause.bounds.non_null'>) => {
 	refuseOtherPath('clause.bounds.non_null', input, ['notnull']);
 	return clause_bounds_non_null$555(input);
 };
-counted(clause_bounds_non_null, 'clause.bounds.non_null', 1);
+counted(clause_bounds_non_null, 1);
 const clause_bounds_reference_type = (
 	input: PathInput<CsharpMap, 'clause.bounds.reference_type'>
 ): ReturnType<typeof b.typeParameterConstraintClass> => {
 	refuseOtherPath('clause.bounds.reference_type', input);
 	return clause_bounds_reference_type$553(input);
 };
-counted(clause_bounds_reference_type, 'clause.bounds.reference_type', 1);
+counted(clause_bounds_reference_type, 1);
 const clause_bounds_unmanaged = (input: PathInput<CsharpMap, 'clause.bounds.unmanaged'>) => {
 	refuseOtherPath('clause.bounds.unmanaged', input, ['unmanaged']);
 	return clause_bounds_unmanaged$556(input);
 };
-counted(clause_bounds_unmanaged, 'clause.bounds.unmanaged', 1);
+counted(clause_bounds_unmanaged, 1);
 const clause_bounds_value_type = (input: PathInput<CsharpMap, 'clause.bounds.value_type'>) => {
 	refuseOtherPath('clause.bounds.value_type', input, ['struct']);
 	return clause_bounds_value_type$554(input);
 };
-counted(clause_bounds_value_type, 'clause.bounds.value_type', 1);
+counted(clause_bounds_value_type, 1);
 const clause_case_label_default = (input: PathInput<CsharpMap, 'clause.case.label.default'>) => {
 	refuseOtherPath('clause.case.label.default', input, ['default']);
 	return clause_case_label_default$532(input);
 };
-counted(clause_case_label_default, 'clause.case.label.default', 1);
+counted(clause_case_label_default, 1);
 const clause_case_match = (
 	input: ArmInput<PathInput<CsharpMap, 'clause.case.match'>, clause_case_match$Slots>
 ): ReturnType<typeof b.switchExpressionArm> => {
 	refuseOtherPath('clause.case.match', input);
 	return clause_case_match$430(input);
 };
-counted(clause_case_match, 'clause.case.match', 1);
+counted(clause_case_match, 1);
 const clause_case_switch = (
 	input: ArmInput<PathInput<CsharpMap, 'clause.case.switch'>, clause_case_switch$Slots>
 ): ReturnType<typeof b.switchSectionDefault> | ReturnType<typeof b.switchSectionCase> => {
@@ -350294,104 +350294,104 @@ const clause_case_switch = (
 	if (spelledValueIs(input.labels, 'default', true) && input.guard === undefined) return clause_case_switch$580(input);
 	return clause_case_switch$579(input);
 };
-counted(clause_case_switch, 'clause.case.switch', 1);
+counted(clause_case_switch, 1);
 const clause_catch = (
 	input: ArmInput<PathInput<CsharpMap, 'clause.catch'>, clause_catch$Slots>
 ): ReturnType<typeof b.catchClause> => {
 	refuseOtherPath('clause.catch', input);
 	return clause_catch$366(input);
 };
-counted(clause_catch, 'clause.catch', 1);
+counted(clause_catch, 1);
 const clause_comprehension_for = (
 	input: ArmInput<PathInput<CsharpMap, 'clause.comprehension.for'>, clause_comprehension_for$Slots>
 ): ReturnType<typeof b.fromClause> => {
 	refuseOtherPath('clause.comprehension.for', input);
 	return clause_comprehension_for$409(input);
 };
-counted(clause_comprehension_for, 'clause.comprehension.for', 1);
+counted(clause_comprehension_for, 1);
 const clause_comprehension_group = (
 	input: ArmInput<PathInput<CsharpMap, 'clause.comprehension.group'>, clause_comprehension_group$Slots>
 ): ReturnType<typeof b.groupClause> => {
 	refuseOtherPath('clause.comprehension.group', input);
 	return clause_comprehension_group$419(input);
 };
-counted(clause_comprehension_group, 'clause.comprehension.group', 1);
+counted(clause_comprehension_group, 1);
 const clause_comprehension_if = (
 	input: ArmInput<PathInput<CsharpMap, 'clause.comprehension.if'>, clause_comprehension_if$Slots>
 ): ReturnType<typeof b.whereClause> => {
 	refuseOtherPath('clause.comprehension.if', input);
 	return clause_comprehension_if$417(input);
 };
-counted(clause_comprehension_if, 'clause.comprehension.if', 1);
+counted(clause_comprehension_if, 1);
 const clause_comprehension_into = (
 	input: ArmInput<PathInput<CsharpMap, 'clause.comprehension.into'>, clause_comprehension_into$Slots>
 ): ReturnType<typeof b.queryContinuation> => {
 	refuseOtherPath('clause.comprehension.into', input);
 	return clause_comprehension_into$545(input);
 };
-counted(clause_comprehension_into, 'clause.comprehension.into', 1);
+counted(clause_comprehension_into, 1);
 const clause_comprehension_join = (
 	input: ArmInput<PathInput<CsharpMap, 'clause.comprehension.join'>, clause_comprehension_join$Slots>
 ): ReturnType<typeof b.joinClause> => {
 	refuseOtherPath('clause.comprehension.join', input);
 	return clause_comprehension_join$411(input);
 };
-counted(clause_comprehension_join, 'clause.comprehension.join', 1);
+counted(clause_comprehension_join, 1);
 const clause_comprehension_let = (
 	input: ArmInput<PathInput<CsharpMap, 'clause.comprehension.let'>, clause_comprehension_let$Slots>
 ): ReturnType<typeof b.letClause> => {
 	refuseOtherPath('clause.comprehension.let', input);
 	return clause_comprehension_let$415(input);
 };
-counted(clause_comprehension_let, 'clause.comprehension.let', 1);
+counted(clause_comprehension_let, 1);
 const clause_comprehension_sort = (
 	input: ArmInput<PathInput<CsharpMap, 'clause.comprehension.sort'>, clause_comprehension_sort$Slots>
 ): ReturnType<typeof b.orderByClause> => {
 	refuseOtherPath('clause.comprehension.sort', input);
 	return clause_comprehension_sort$416(input);
 };
-counted(clause_comprehension_sort, 'clause.comprehension.sort', 1);
+counted(clause_comprehension_sort, 1);
 const clause_import_wildcard = (
 	input: ArmInput<PathInput<CsharpMap, 'clause.import.wildcard'>, clause_import_wildcard$Slots>
 ): ReturnType<typeof b.usingDirectiveNamespace> => {
 	refuseOtherPath('clause.import.wildcard', input);
 	return clause_import_wildcard$548(input);
 };
-counted(clause_import_wildcard, 'clause.import.wildcard', 1);
+counted(clause_import_wildcard, 1);
 const comment_block = (input: PathInput<CsharpMap, 'comment.block'>): ReturnType<typeof b.commentArm2> => {
 	refuseOtherPath('comment.block', input);
 	return comment_block$168(input);
 };
-counted(comment_block, 'comment.block', 1);
+counted(comment_block, 1);
 const comment_block_doc = (input: PathInput<CsharpMap, 'comment.block.doc'>): ReturnType<typeof b.commentArm2> => {
 	refuseOtherPath('comment.block.doc', input);
 	return comment_block_doc$168(input);
 };
-counted(comment_block_doc, 'comment.block.doc', 1);
+counted(comment_block_doc, 1);
 const comment_line = (input: PathInput<CsharpMap, 'comment.line'>): ReturnType<typeof b.commentArm1> => {
 	refuseOtherPath('comment.line', input);
 	return comment_line$167(input);
 };
-counted(comment_line, 'comment.line', 1);
+counted(comment_line, 1);
 const comment_line_doc = (input: PathInput<CsharpMap, 'comment.line.doc'>): ReturnType<typeof b.commentArm1> => {
 	refuseOtherPath('comment.line.doc', input);
 	return comment_line_doc$167(input);
 };
-counted(comment_line_doc, 'comment.line.doc', 1);
+counted(comment_line_doc, 1);
 const declaration_constant = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.constant'>, declaration_constant$Slots>
 ): ReturnType<typeof b.fieldDeclaration> => {
 	refuseOtherPath('declaration.constant', input);
 	return declaration_constant$296(input);
 };
-counted(declaration_constant, 'declaration.constant', 1);
+counted(declaration_constant, 1);
 const declaration_constant_private = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.constant.private'>, declaration_constant_private$Slots>
 ): ReturnType<typeof b.fieldDeclaration> => {
 	refuseOtherPath('declaration.constant.private', input);
 	return declaration_constant_private$296(input);
 };
-counted(declaration_constant_private, 'declaration.constant.private', 1);
+counted(declaration_constant_private, 1);
 const declaration_constant_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.constant.private.protected'>,
@@ -350401,14 +350401,14 @@ const declaration_constant_private_protected = (
 	refuseOtherPath('declaration.constant.private.protected', input);
 	return declaration_constant_private_protected$296(input);
 };
-counted(declaration_constant_private_protected, 'declaration.constant.private.protected', 1);
+counted(declaration_constant_private_protected, 1);
 const declaration_constant_protected = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.constant.protected'>, declaration_constant_protected$Slots>
 ): ReturnType<typeof b.fieldDeclaration> => {
 	refuseOtherPath('declaration.constant.protected', input);
 	return declaration_constant_protected$296(input);
 };
-counted(declaration_constant_protected, 'declaration.constant.protected', 1);
+counted(declaration_constant_protected, 1);
 const declaration_constant_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.constant.protected.internal'>,
@@ -350418,14 +350418,14 @@ const declaration_constant_protected_internal = (
 	refuseOtherPath('declaration.constant.protected.internal', input);
 	return declaration_constant_protected_internal$296(input);
 };
-counted(declaration_constant_protected_internal, 'declaration.constant.protected.internal', 1);
+counted(declaration_constant_protected_internal, 1);
 const declaration_constant_public = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.constant.public'>, declaration_constant_public$Slots>
 ): ReturnType<typeof b.fieldDeclaration> => {
 	refuseOtherPath('declaration.constant.public', input);
 	return declaration_constant_public$296(input);
 };
-counted(declaration_constant_public, 'declaration.constant.public', 1);
+counted(declaration_constant_public, 1);
 const declaration_constant_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.constant.public.internal'>,
@@ -350435,21 +350435,21 @@ const declaration_constant_public_internal = (
 	refuseOtherPath('declaration.constant.public.internal', input);
 	return declaration_constant_public_internal$296(input);
 };
-counted(declaration_constant_public_internal, 'declaration.constant.public.internal', 1);
+counted(declaration_constant_public_internal, 1);
 const declaration_function = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.function'>, declaration_function$Slots>
 ): ReturnType<typeof b.localFunctionStatement> => {
 	refuseOtherPath('declaration.function', input);
 	return declaration_function$379(input);
 };
-counted(declaration_function, 'declaration.function', 1);
+counted(declaration_function, 1);
 const declaration_function_signature = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.function.signature'>, declaration_function_signature$Slots>
 ): ReturnType<typeof b.localFunctionStatement> => {
 	refuseOtherPath('declaration.function.signature', input);
 	return declaration_function_signature$379(input);
 };
-counted(declaration_function_signature, 'declaration.function.signature', 1);
+counted(declaration_function_signature, 1);
 const declaration_function_signature_extern = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.function.signature.extern'>,
@@ -350459,28 +350459,28 @@ const declaration_function_signature_extern = (
 	refuseOtherPath('declaration.function.signature.extern', input);
 	return declaration_function_signature_extern$379(input);
 };
-counted(declaration_function_signature_extern, 'declaration.function.signature.extern', 1);
+counted(declaration_function_signature_extern, 1);
 const declaration_import_package = (
 	input: PathInput<CsharpMap, 'declaration.import.package'>
 ): ReturnType<typeof b.externAliasDirective> => {
 	refuseOtherPath('declaration.import.package', input);
 	return declaration_import_package$259(input);
 };
-counted(declaration_import_package, 'declaration.import.package', 1);
+counted(declaration_import_package, 1);
 const declaration_import_specifier = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.import.specifier'>, declaration_import_specifier$Slots>
 ): ReturnType<typeof b.usingDirectiveAlias> => {
 	refuseOtherPath('declaration.import.specifier', input);
 	return declaration_import_specifier$547(input);
 };
-counted(declaration_import_specifier, 'declaration.import.specifier', 1);
+counted(declaration_import_specifier, 1);
 const declaration_member_accessor_adder = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.accessor.adder'>, declaration_member_accessor_adder$Slots>
 ): ReturnType<typeof b.accessorDeclaration> => {
 	refuseOtherPath('declaration.member.accessor.adder', input);
 	return declaration_member_accessor_adder$304(input);
 };
-counted(declaration_member_accessor_adder, 'declaration.member.accessor.adder', 1);
+counted(declaration_member_accessor_adder, 1);
 const declaration_member_accessor_adder_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.private'>,
@@ -350490,7 +350490,7 @@ const declaration_member_accessor_adder_private = (
 	refuseOtherPath('declaration.member.accessor.adder.private', input);
 	return declaration_member_accessor_adder_private$304(input);
 };
-counted(declaration_member_accessor_adder_private, 'declaration.member.accessor.adder.private', 1);
+counted(declaration_member_accessor_adder_private, 1);
 const declaration_member_accessor_adder_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.private.protected'>,
@@ -350500,7 +350500,7 @@ const declaration_member_accessor_adder_private_protected = (
 	refuseOtherPath('declaration.member.accessor.adder.private.protected', input);
 	return declaration_member_accessor_adder_private_protected$304(input);
 };
-counted(declaration_member_accessor_adder_private_protected, 'declaration.member.accessor.adder.private.protected', 1);
+counted(declaration_member_accessor_adder_private_protected, 1);
 const declaration_member_accessor_adder_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.protected'>,
@@ -350510,7 +350510,7 @@ const declaration_member_accessor_adder_protected = (
 	refuseOtherPath('declaration.member.accessor.adder.protected', input);
 	return declaration_member_accessor_adder_protected$304(input);
 };
-counted(declaration_member_accessor_adder_protected, 'declaration.member.accessor.adder.protected', 1);
+counted(declaration_member_accessor_adder_protected, 1);
 const declaration_member_accessor_adder_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.protected.internal'>,
@@ -350520,11 +350520,7 @@ const declaration_member_accessor_adder_protected_internal = (
 	refuseOtherPath('declaration.member.accessor.adder.protected.internal', input);
 	return declaration_member_accessor_adder_protected_internal$304(input);
 };
-counted(
-	declaration_member_accessor_adder_protected_internal,
-	'declaration.member.accessor.adder.protected.internal',
-	1
-);
+counted(declaration_member_accessor_adder_protected_internal, 1);
 const declaration_member_accessor_adder_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.public.internal'>,
@@ -350534,7 +350530,7 @@ const declaration_member_accessor_adder_public_internal = (
 	refuseOtherPath('declaration.member.accessor.adder.public.internal', input);
 	return declaration_member_accessor_adder_public_internal$304(input);
 };
-counted(declaration_member_accessor_adder_public_internal, 'declaration.member.accessor.adder.public.internal', 1);
+counted(declaration_member_accessor_adder_public_internal, 1);
 const declaration_member_accessor_adder_signature = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.signature'>,
@@ -350544,7 +350540,7 @@ const declaration_member_accessor_adder_signature = (
 	refuseOtherPath('declaration.member.accessor.adder.signature', input);
 	return declaration_member_accessor_adder_signature$304(input);
 };
-counted(declaration_member_accessor_adder_signature, 'declaration.member.accessor.adder.signature', 1);
+counted(declaration_member_accessor_adder_signature, 1);
 const declaration_member_accessor_adder_signature_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.signature.private'>,
@@ -350554,7 +350550,7 @@ const declaration_member_accessor_adder_signature_private = (
 	refuseOtherPath('declaration.member.accessor.adder.signature.private', input);
 	return declaration_member_accessor_adder_signature_private$304(input);
 };
-counted(declaration_member_accessor_adder_signature_private, 'declaration.member.accessor.adder.signature.private', 1);
+counted(declaration_member_accessor_adder_signature_private, 1);
 const declaration_member_accessor_adder_signature_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.signature.private.protected'>,
@@ -350564,11 +350560,7 @@ const declaration_member_accessor_adder_signature_private_protected = (
 	refuseOtherPath('declaration.member.accessor.adder.signature.private.protected', input);
 	return declaration_member_accessor_adder_signature_private_protected$304(input);
 };
-counted(
-	declaration_member_accessor_adder_signature_private_protected,
-	'declaration.member.accessor.adder.signature.private.protected',
-	1
-);
+counted(declaration_member_accessor_adder_signature_private_protected, 1);
 const declaration_member_accessor_adder_signature_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.signature.protected'>,
@@ -350578,11 +350570,7 @@ const declaration_member_accessor_adder_signature_protected = (
 	refuseOtherPath('declaration.member.accessor.adder.signature.protected', input);
 	return declaration_member_accessor_adder_signature_protected$304(input);
 };
-counted(
-	declaration_member_accessor_adder_signature_protected,
-	'declaration.member.accessor.adder.signature.protected',
-	1
-);
+counted(declaration_member_accessor_adder_signature_protected, 1);
 const declaration_member_accessor_adder_signature_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.signature.protected.internal'>,
@@ -350592,11 +350580,7 @@ const declaration_member_accessor_adder_signature_protected_internal = (
 	refuseOtherPath('declaration.member.accessor.adder.signature.protected.internal', input);
 	return declaration_member_accessor_adder_signature_protected_internal$304(input);
 };
-counted(
-	declaration_member_accessor_adder_signature_protected_internal,
-	'declaration.member.accessor.adder.signature.protected.internal',
-	1
-);
+counted(declaration_member_accessor_adder_signature_protected_internal, 1);
 const declaration_member_accessor_adder_signature_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.adder.signature.public.internal'>,
@@ -350606,18 +350590,14 @@ const declaration_member_accessor_adder_signature_public_internal = (
 	refuseOtherPath('declaration.member.accessor.adder.signature.public.internal', input);
 	return declaration_member_accessor_adder_signature_public_internal$304(input);
 };
-counted(
-	declaration_member_accessor_adder_signature_public_internal,
-	'declaration.member.accessor.adder.signature.public.internal',
-	1
-);
+counted(declaration_member_accessor_adder_signature_public_internal, 1);
 const declaration_member_accessor_getter = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.accessor.getter'>, declaration_member_accessor_getter$Slots>
 ): ReturnType<typeof b.accessorDeclaration> => {
 	refuseOtherPath('declaration.member.accessor.getter', input);
 	return declaration_member_accessor_getter$304(input);
 };
-counted(declaration_member_accessor_getter, 'declaration.member.accessor.getter', 1);
+counted(declaration_member_accessor_getter, 1);
 const declaration_member_accessor_getter_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.private'>,
@@ -350627,7 +350607,7 @@ const declaration_member_accessor_getter_private = (
 	refuseOtherPath('declaration.member.accessor.getter.private', input);
 	return declaration_member_accessor_getter_private$304(input);
 };
-counted(declaration_member_accessor_getter_private, 'declaration.member.accessor.getter.private', 1);
+counted(declaration_member_accessor_getter_private, 1);
 const declaration_member_accessor_getter_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.private.protected'>,
@@ -350637,11 +350617,7 @@ const declaration_member_accessor_getter_private_protected = (
 	refuseOtherPath('declaration.member.accessor.getter.private.protected', input);
 	return declaration_member_accessor_getter_private_protected$304(input);
 };
-counted(
-	declaration_member_accessor_getter_private_protected,
-	'declaration.member.accessor.getter.private.protected',
-	1
-);
+counted(declaration_member_accessor_getter_private_protected, 1);
 const declaration_member_accessor_getter_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.protected'>,
@@ -350651,7 +350627,7 @@ const declaration_member_accessor_getter_protected = (
 	refuseOtherPath('declaration.member.accessor.getter.protected', input);
 	return declaration_member_accessor_getter_protected$304(input);
 };
-counted(declaration_member_accessor_getter_protected, 'declaration.member.accessor.getter.protected', 1);
+counted(declaration_member_accessor_getter_protected, 1);
 const declaration_member_accessor_getter_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.protected.internal'>,
@@ -350661,11 +350637,7 @@ const declaration_member_accessor_getter_protected_internal = (
 	refuseOtherPath('declaration.member.accessor.getter.protected.internal', input);
 	return declaration_member_accessor_getter_protected_internal$304(input);
 };
-counted(
-	declaration_member_accessor_getter_protected_internal,
-	'declaration.member.accessor.getter.protected.internal',
-	1
-);
+counted(declaration_member_accessor_getter_protected_internal, 1);
 const declaration_member_accessor_getter_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.public.internal'>,
@@ -350675,7 +350647,7 @@ const declaration_member_accessor_getter_public_internal = (
 	refuseOtherPath('declaration.member.accessor.getter.public.internal', input);
 	return declaration_member_accessor_getter_public_internal$304(input);
 };
-counted(declaration_member_accessor_getter_public_internal, 'declaration.member.accessor.getter.public.internal', 1);
+counted(declaration_member_accessor_getter_public_internal, 1);
 const declaration_member_accessor_getter_signature = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.signature'>,
@@ -350685,7 +350657,7 @@ const declaration_member_accessor_getter_signature = (
 	refuseOtherPath('declaration.member.accessor.getter.signature', input);
 	return declaration_member_accessor_getter_signature$304(input);
 };
-counted(declaration_member_accessor_getter_signature, 'declaration.member.accessor.getter.signature', 1);
+counted(declaration_member_accessor_getter_signature, 1);
 const declaration_member_accessor_getter_signature_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.signature.private'>,
@@ -350695,11 +350667,7 @@ const declaration_member_accessor_getter_signature_private = (
 	refuseOtherPath('declaration.member.accessor.getter.signature.private', input);
 	return declaration_member_accessor_getter_signature_private$304(input);
 };
-counted(
-	declaration_member_accessor_getter_signature_private,
-	'declaration.member.accessor.getter.signature.private',
-	1
-);
+counted(declaration_member_accessor_getter_signature_private, 1);
 const declaration_member_accessor_getter_signature_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.signature.private.protected'>,
@@ -350709,11 +350677,7 @@ const declaration_member_accessor_getter_signature_private_protected = (
 	refuseOtherPath('declaration.member.accessor.getter.signature.private.protected', input);
 	return declaration_member_accessor_getter_signature_private_protected$304(input);
 };
-counted(
-	declaration_member_accessor_getter_signature_private_protected,
-	'declaration.member.accessor.getter.signature.private.protected',
-	1
-);
+counted(declaration_member_accessor_getter_signature_private_protected, 1);
 const declaration_member_accessor_getter_signature_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.signature.protected'>,
@@ -350723,11 +350687,7 @@ const declaration_member_accessor_getter_signature_protected = (
 	refuseOtherPath('declaration.member.accessor.getter.signature.protected', input);
 	return declaration_member_accessor_getter_signature_protected$304(input);
 };
-counted(
-	declaration_member_accessor_getter_signature_protected,
-	'declaration.member.accessor.getter.signature.protected',
-	1
-);
+counted(declaration_member_accessor_getter_signature_protected, 1);
 const declaration_member_accessor_getter_signature_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.signature.protected.internal'>,
@@ -350737,11 +350697,7 @@ const declaration_member_accessor_getter_signature_protected_internal = (
 	refuseOtherPath('declaration.member.accessor.getter.signature.protected.internal', input);
 	return declaration_member_accessor_getter_signature_protected_internal$304(input);
 };
-counted(
-	declaration_member_accessor_getter_signature_protected_internal,
-	'declaration.member.accessor.getter.signature.protected.internal',
-	1
-);
+counted(declaration_member_accessor_getter_signature_protected_internal, 1);
 const declaration_member_accessor_getter_signature_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.getter.signature.public.internal'>,
@@ -350751,11 +350707,7 @@ const declaration_member_accessor_getter_signature_public_internal = (
 	refuseOtherPath('declaration.member.accessor.getter.signature.public.internal', input);
 	return declaration_member_accessor_getter_signature_public_internal$304(input);
 };
-counted(
-	declaration_member_accessor_getter_signature_public_internal,
-	'declaration.member.accessor.getter.signature.public.internal',
-	1
-);
+counted(declaration_member_accessor_getter_signature_public_internal, 1);
 const declaration_member_accessor_remover = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover'>,
@@ -350765,7 +350717,7 @@ const declaration_member_accessor_remover = (
 	refuseOtherPath('declaration.member.accessor.remover', input);
 	return declaration_member_accessor_remover$304(input);
 };
-counted(declaration_member_accessor_remover, 'declaration.member.accessor.remover', 1);
+counted(declaration_member_accessor_remover, 1);
 const declaration_member_accessor_remover_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.private'>,
@@ -350775,7 +350727,7 @@ const declaration_member_accessor_remover_private = (
 	refuseOtherPath('declaration.member.accessor.remover.private', input);
 	return declaration_member_accessor_remover_private$304(input);
 };
-counted(declaration_member_accessor_remover_private, 'declaration.member.accessor.remover.private', 1);
+counted(declaration_member_accessor_remover_private, 1);
 const declaration_member_accessor_remover_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.private.protected'>,
@@ -350785,11 +350737,7 @@ const declaration_member_accessor_remover_private_protected = (
 	refuseOtherPath('declaration.member.accessor.remover.private.protected', input);
 	return declaration_member_accessor_remover_private_protected$304(input);
 };
-counted(
-	declaration_member_accessor_remover_private_protected,
-	'declaration.member.accessor.remover.private.protected',
-	1
-);
+counted(declaration_member_accessor_remover_private_protected, 1);
 const declaration_member_accessor_remover_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.protected'>,
@@ -350799,7 +350747,7 @@ const declaration_member_accessor_remover_protected = (
 	refuseOtherPath('declaration.member.accessor.remover.protected', input);
 	return declaration_member_accessor_remover_protected$304(input);
 };
-counted(declaration_member_accessor_remover_protected, 'declaration.member.accessor.remover.protected', 1);
+counted(declaration_member_accessor_remover_protected, 1);
 const declaration_member_accessor_remover_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.protected.internal'>,
@@ -350809,11 +350757,7 @@ const declaration_member_accessor_remover_protected_internal = (
 	refuseOtherPath('declaration.member.accessor.remover.protected.internal', input);
 	return declaration_member_accessor_remover_protected_internal$304(input);
 };
-counted(
-	declaration_member_accessor_remover_protected_internal,
-	'declaration.member.accessor.remover.protected.internal',
-	1
-);
+counted(declaration_member_accessor_remover_protected_internal, 1);
 const declaration_member_accessor_remover_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.public.internal'>,
@@ -350823,7 +350767,7 @@ const declaration_member_accessor_remover_public_internal = (
 	refuseOtherPath('declaration.member.accessor.remover.public.internal', input);
 	return declaration_member_accessor_remover_public_internal$304(input);
 };
-counted(declaration_member_accessor_remover_public_internal, 'declaration.member.accessor.remover.public.internal', 1);
+counted(declaration_member_accessor_remover_public_internal, 1);
 const declaration_member_accessor_remover_signature = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.signature'>,
@@ -350833,7 +350777,7 @@ const declaration_member_accessor_remover_signature = (
 	refuseOtherPath('declaration.member.accessor.remover.signature', input);
 	return declaration_member_accessor_remover_signature$304(input);
 };
-counted(declaration_member_accessor_remover_signature, 'declaration.member.accessor.remover.signature', 1);
+counted(declaration_member_accessor_remover_signature, 1);
 const declaration_member_accessor_remover_signature_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.signature.private'>,
@@ -350843,11 +350787,7 @@ const declaration_member_accessor_remover_signature_private = (
 	refuseOtherPath('declaration.member.accessor.remover.signature.private', input);
 	return declaration_member_accessor_remover_signature_private$304(input);
 };
-counted(
-	declaration_member_accessor_remover_signature_private,
-	'declaration.member.accessor.remover.signature.private',
-	1
-);
+counted(declaration_member_accessor_remover_signature_private, 1);
 const declaration_member_accessor_remover_signature_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.signature.private.protected'>,
@@ -350857,11 +350797,7 @@ const declaration_member_accessor_remover_signature_private_protected = (
 	refuseOtherPath('declaration.member.accessor.remover.signature.private.protected', input);
 	return declaration_member_accessor_remover_signature_private_protected$304(input);
 };
-counted(
-	declaration_member_accessor_remover_signature_private_protected,
-	'declaration.member.accessor.remover.signature.private.protected',
-	1
-);
+counted(declaration_member_accessor_remover_signature_private_protected, 1);
 const declaration_member_accessor_remover_signature_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.signature.protected'>,
@@ -350871,11 +350807,7 @@ const declaration_member_accessor_remover_signature_protected = (
 	refuseOtherPath('declaration.member.accessor.remover.signature.protected', input);
 	return declaration_member_accessor_remover_signature_protected$304(input);
 };
-counted(
-	declaration_member_accessor_remover_signature_protected,
-	'declaration.member.accessor.remover.signature.protected',
-	1
-);
+counted(declaration_member_accessor_remover_signature_protected, 1);
 const declaration_member_accessor_remover_signature_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.signature.protected.internal'>,
@@ -350885,11 +350817,7 @@ const declaration_member_accessor_remover_signature_protected_internal = (
 	refuseOtherPath('declaration.member.accessor.remover.signature.protected.internal', input);
 	return declaration_member_accessor_remover_signature_protected_internal$304(input);
 };
-counted(
-	declaration_member_accessor_remover_signature_protected_internal,
-	'declaration.member.accessor.remover.signature.protected.internal',
-	1
-);
+counted(declaration_member_accessor_remover_signature_protected_internal, 1);
 const declaration_member_accessor_remover_signature_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.remover.signature.public.internal'>,
@@ -350899,18 +350827,14 @@ const declaration_member_accessor_remover_signature_public_internal = (
 	refuseOtherPath('declaration.member.accessor.remover.signature.public.internal', input);
 	return declaration_member_accessor_remover_signature_public_internal$304(input);
 };
-counted(
-	declaration_member_accessor_remover_signature_public_internal,
-	'declaration.member.accessor.remover.signature.public.internal',
-	1
-);
+counted(declaration_member_accessor_remover_signature_public_internal, 1);
 const declaration_member_accessor_setter = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.accessor.setter'>, declaration_member_accessor_setter$Slots>
 ): ReturnType<typeof b.accessorDeclaration> => {
 	refuseOtherPath('declaration.member.accessor.setter', input);
 	return declaration_member_accessor_setter$304(input);
 };
-counted(declaration_member_accessor_setter, 'declaration.member.accessor.setter', 1);
+counted(declaration_member_accessor_setter, 1);
 const declaration_member_accessor_setter_init = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init'>,
@@ -350920,7 +350844,7 @@ const declaration_member_accessor_setter_init = (
 	refuseOtherPath('declaration.member.accessor.setter.init', input);
 	return declaration_member_accessor_setter_init$304(input);
 };
-counted(declaration_member_accessor_setter_init, 'declaration.member.accessor.setter.init', 1);
+counted(declaration_member_accessor_setter_init, 1);
 const declaration_member_accessor_setter_init_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.private'>,
@@ -350930,7 +350854,7 @@ const declaration_member_accessor_setter_init_private = (
 	refuseOtherPath('declaration.member.accessor.setter.init.private', input);
 	return declaration_member_accessor_setter_init_private$304(input);
 };
-counted(declaration_member_accessor_setter_init_private, 'declaration.member.accessor.setter.init.private', 1);
+counted(declaration_member_accessor_setter_init_private, 1);
 const declaration_member_accessor_setter_init_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.private.protected'>,
@@ -350940,11 +350864,7 @@ const declaration_member_accessor_setter_init_private_protected = (
 	refuseOtherPath('declaration.member.accessor.setter.init.private.protected', input);
 	return declaration_member_accessor_setter_init_private_protected$304(input);
 };
-counted(
-	declaration_member_accessor_setter_init_private_protected,
-	'declaration.member.accessor.setter.init.private.protected',
-	1
-);
+counted(declaration_member_accessor_setter_init_private_protected, 1);
 const declaration_member_accessor_setter_init_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.protected'>,
@@ -350954,7 +350874,7 @@ const declaration_member_accessor_setter_init_protected = (
 	refuseOtherPath('declaration.member.accessor.setter.init.protected', input);
 	return declaration_member_accessor_setter_init_protected$304(input);
 };
-counted(declaration_member_accessor_setter_init_protected, 'declaration.member.accessor.setter.init.protected', 1);
+counted(declaration_member_accessor_setter_init_protected, 1);
 const declaration_member_accessor_setter_init_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.protected.internal'>,
@@ -350964,11 +350884,7 @@ const declaration_member_accessor_setter_init_protected_internal = (
 	refuseOtherPath('declaration.member.accessor.setter.init.protected.internal', input);
 	return declaration_member_accessor_setter_init_protected_internal$304(input);
 };
-counted(
-	declaration_member_accessor_setter_init_protected_internal,
-	'declaration.member.accessor.setter.init.protected.internal',
-	1
-);
+counted(declaration_member_accessor_setter_init_protected_internal, 1);
 const declaration_member_accessor_setter_init_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.public.internal'>,
@@ -350978,11 +350894,7 @@ const declaration_member_accessor_setter_init_public_internal = (
 	refuseOtherPath('declaration.member.accessor.setter.init.public.internal', input);
 	return declaration_member_accessor_setter_init_public_internal$304(input);
 };
-counted(
-	declaration_member_accessor_setter_init_public_internal,
-	'declaration.member.accessor.setter.init.public.internal',
-	1
-);
+counted(declaration_member_accessor_setter_init_public_internal, 1);
 const declaration_member_accessor_setter_init_signature = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.signature'>,
@@ -350992,7 +350904,7 @@ const declaration_member_accessor_setter_init_signature = (
 	refuseOtherPath('declaration.member.accessor.setter.init.signature', input);
 	return declaration_member_accessor_setter_init_signature$304(input);
 };
-counted(declaration_member_accessor_setter_init_signature, 'declaration.member.accessor.setter.init.signature', 1);
+counted(declaration_member_accessor_setter_init_signature, 1);
 const declaration_member_accessor_setter_init_signature_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.signature.private'>,
@@ -351002,11 +350914,7 @@ const declaration_member_accessor_setter_init_signature_private = (
 	refuseOtherPath('declaration.member.accessor.setter.init.signature.private', input);
 	return declaration_member_accessor_setter_init_signature_private$304(input);
 };
-counted(
-	declaration_member_accessor_setter_init_signature_private,
-	'declaration.member.accessor.setter.init.signature.private',
-	1
-);
+counted(declaration_member_accessor_setter_init_signature_private, 1);
 const declaration_member_accessor_setter_init_signature_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.signature.private.protected'>,
@@ -351016,11 +350924,7 @@ const declaration_member_accessor_setter_init_signature_private_protected = (
 	refuseOtherPath('declaration.member.accessor.setter.init.signature.private.protected', input);
 	return declaration_member_accessor_setter_init_signature_private_protected$304(input);
 };
-counted(
-	declaration_member_accessor_setter_init_signature_private_protected,
-	'declaration.member.accessor.setter.init.signature.private.protected',
-	1
-);
+counted(declaration_member_accessor_setter_init_signature_private_protected, 1);
 const declaration_member_accessor_setter_init_signature_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.signature.protected'>,
@@ -351030,11 +350934,7 @@ const declaration_member_accessor_setter_init_signature_protected = (
 	refuseOtherPath('declaration.member.accessor.setter.init.signature.protected', input);
 	return declaration_member_accessor_setter_init_signature_protected$304(input);
 };
-counted(
-	declaration_member_accessor_setter_init_signature_protected,
-	'declaration.member.accessor.setter.init.signature.protected',
-	1
-);
+counted(declaration_member_accessor_setter_init_signature_protected, 1);
 const declaration_member_accessor_setter_init_signature_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.signature.protected.internal'>,
@@ -351044,11 +350944,7 @@ const declaration_member_accessor_setter_init_signature_protected_internal = (
 	refuseOtherPath('declaration.member.accessor.setter.init.signature.protected.internal', input);
 	return declaration_member_accessor_setter_init_signature_protected_internal$304(input);
 };
-counted(
-	declaration_member_accessor_setter_init_signature_protected_internal,
-	'declaration.member.accessor.setter.init.signature.protected.internal',
-	1
-);
+counted(declaration_member_accessor_setter_init_signature_protected_internal, 1);
 const declaration_member_accessor_setter_init_signature_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.init.signature.public.internal'>,
@@ -351058,11 +350954,7 @@ const declaration_member_accessor_setter_init_signature_public_internal = (
 	refuseOtherPath('declaration.member.accessor.setter.init.signature.public.internal', input);
 	return declaration_member_accessor_setter_init_signature_public_internal$304(input);
 };
-counted(
-	declaration_member_accessor_setter_init_signature_public_internal,
-	'declaration.member.accessor.setter.init.signature.public.internal',
-	1
-);
+counted(declaration_member_accessor_setter_init_signature_public_internal, 1);
 const declaration_member_accessor_setter_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.private'>,
@@ -351072,7 +350964,7 @@ const declaration_member_accessor_setter_private = (
 	refuseOtherPath('declaration.member.accessor.setter.private', input);
 	return declaration_member_accessor_setter_private$304(input);
 };
-counted(declaration_member_accessor_setter_private, 'declaration.member.accessor.setter.private', 1);
+counted(declaration_member_accessor_setter_private, 1);
 const declaration_member_accessor_setter_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.private.protected'>,
@@ -351082,11 +350974,7 @@ const declaration_member_accessor_setter_private_protected = (
 	refuseOtherPath('declaration.member.accessor.setter.private.protected', input);
 	return declaration_member_accessor_setter_private_protected$304(input);
 };
-counted(
-	declaration_member_accessor_setter_private_protected,
-	'declaration.member.accessor.setter.private.protected',
-	1
-);
+counted(declaration_member_accessor_setter_private_protected, 1);
 const declaration_member_accessor_setter_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.protected'>,
@@ -351096,7 +350984,7 @@ const declaration_member_accessor_setter_protected = (
 	refuseOtherPath('declaration.member.accessor.setter.protected', input);
 	return declaration_member_accessor_setter_protected$304(input);
 };
-counted(declaration_member_accessor_setter_protected, 'declaration.member.accessor.setter.protected', 1);
+counted(declaration_member_accessor_setter_protected, 1);
 const declaration_member_accessor_setter_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.protected.internal'>,
@@ -351106,11 +350994,7 @@ const declaration_member_accessor_setter_protected_internal = (
 	refuseOtherPath('declaration.member.accessor.setter.protected.internal', input);
 	return declaration_member_accessor_setter_protected_internal$304(input);
 };
-counted(
-	declaration_member_accessor_setter_protected_internal,
-	'declaration.member.accessor.setter.protected.internal',
-	1
-);
+counted(declaration_member_accessor_setter_protected_internal, 1);
 const declaration_member_accessor_setter_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.public.internal'>,
@@ -351120,7 +351004,7 @@ const declaration_member_accessor_setter_public_internal = (
 	refuseOtherPath('declaration.member.accessor.setter.public.internal', input);
 	return declaration_member_accessor_setter_public_internal$304(input);
 };
-counted(declaration_member_accessor_setter_public_internal, 'declaration.member.accessor.setter.public.internal', 1);
+counted(declaration_member_accessor_setter_public_internal, 1);
 const declaration_member_accessor_setter_signature = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.signature'>,
@@ -351130,7 +351014,7 @@ const declaration_member_accessor_setter_signature = (
 	refuseOtherPath('declaration.member.accessor.setter.signature', input);
 	return declaration_member_accessor_setter_signature$304(input);
 };
-counted(declaration_member_accessor_setter_signature, 'declaration.member.accessor.setter.signature', 1);
+counted(declaration_member_accessor_setter_signature, 1);
 const declaration_member_accessor_setter_signature_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.signature.private'>,
@@ -351140,11 +351024,7 @@ const declaration_member_accessor_setter_signature_private = (
 	refuseOtherPath('declaration.member.accessor.setter.signature.private', input);
 	return declaration_member_accessor_setter_signature_private$304(input);
 };
-counted(
-	declaration_member_accessor_setter_signature_private,
-	'declaration.member.accessor.setter.signature.private',
-	1
-);
+counted(declaration_member_accessor_setter_signature_private, 1);
 const declaration_member_accessor_setter_signature_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.signature.private.protected'>,
@@ -351154,11 +351034,7 @@ const declaration_member_accessor_setter_signature_private_protected = (
 	refuseOtherPath('declaration.member.accessor.setter.signature.private.protected', input);
 	return declaration_member_accessor_setter_signature_private_protected$304(input);
 };
-counted(
-	declaration_member_accessor_setter_signature_private_protected,
-	'declaration.member.accessor.setter.signature.private.protected',
-	1
-);
+counted(declaration_member_accessor_setter_signature_private_protected, 1);
 const declaration_member_accessor_setter_signature_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.signature.protected'>,
@@ -351168,11 +351044,7 @@ const declaration_member_accessor_setter_signature_protected = (
 	refuseOtherPath('declaration.member.accessor.setter.signature.protected', input);
 	return declaration_member_accessor_setter_signature_protected$304(input);
 };
-counted(
-	declaration_member_accessor_setter_signature_protected,
-	'declaration.member.accessor.setter.signature.protected',
-	1
-);
+counted(declaration_member_accessor_setter_signature_protected, 1);
 const declaration_member_accessor_setter_signature_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.signature.protected.internal'>,
@@ -351182,11 +351054,7 @@ const declaration_member_accessor_setter_signature_protected_internal = (
 	refuseOtherPath('declaration.member.accessor.setter.signature.protected.internal', input);
 	return declaration_member_accessor_setter_signature_protected_internal$304(input);
 };
-counted(
-	declaration_member_accessor_setter_signature_protected_internal,
-	'declaration.member.accessor.setter.signature.protected.internal',
-	1
-);
+counted(declaration_member_accessor_setter_signature_protected_internal, 1);
 const declaration_member_accessor_setter_signature_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.accessor.setter.signature.public.internal'>,
@@ -351196,18 +351064,14 @@ const declaration_member_accessor_setter_signature_public_internal = (
 	refuseOtherPath('declaration.member.accessor.setter.signature.public.internal', input);
 	return declaration_member_accessor_setter_signature_public_internal$304(input);
 };
-counted(
-	declaration_member_accessor_setter_signature_public_internal,
-	'declaration.member.accessor.setter.signature.public.internal',
-	1
-);
+counted(declaration_member_accessor_setter_signature_public_internal, 1);
 const declaration_member_constructor = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.constructor'>, declaration_member_constructor$Slots>
 ): ReturnType<typeof b.constructorDeclaration> => {
 	refuseOtherPath('declaration.member.constructor', input);
 	return declaration_member_constructor$297(input);
 };
-counted(declaration_member_constructor, 'declaration.member.constructor', 1);
+counted(declaration_member_constructor, 1);
 const declaration_member_constructor_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.private'>,
@@ -351217,7 +351081,7 @@ const declaration_member_constructor_private = (
 	refuseOtherPath('declaration.member.constructor.private', input);
 	return declaration_member_constructor_private$297(input);
 };
-counted(declaration_member_constructor_private, 'declaration.member.constructor.private', 1);
+counted(declaration_member_constructor_private, 1);
 const declaration_member_constructor_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.private.protected'>,
@@ -351227,7 +351091,7 @@ const declaration_member_constructor_private_protected = (
 	refuseOtherPath('declaration.member.constructor.private.protected', input);
 	return declaration_member_constructor_private_protected$297(input);
 };
-counted(declaration_member_constructor_private_protected, 'declaration.member.constructor.private.protected', 1);
+counted(declaration_member_constructor_private_protected, 1);
 const declaration_member_constructor_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.protected'>,
@@ -351237,7 +351101,7 @@ const declaration_member_constructor_protected = (
 	refuseOtherPath('declaration.member.constructor.protected', input);
 	return declaration_member_constructor_protected$297(input);
 };
-counted(declaration_member_constructor_protected, 'declaration.member.constructor.protected', 1);
+counted(declaration_member_constructor_protected, 1);
 const declaration_member_constructor_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.protected.internal'>,
@@ -351247,7 +351111,7 @@ const declaration_member_constructor_protected_internal = (
 	refuseOtherPath('declaration.member.constructor.protected.internal', input);
 	return declaration_member_constructor_protected_internal$297(input);
 };
-counted(declaration_member_constructor_protected_internal, 'declaration.member.constructor.protected.internal', 1);
+counted(declaration_member_constructor_protected_internal, 1);
 const declaration_member_constructor_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.public'>,
@@ -351257,7 +351121,7 @@ const declaration_member_constructor_public = (
 	refuseOtherPath('declaration.member.constructor.public', input);
 	return declaration_member_constructor_public$297(input);
 };
-counted(declaration_member_constructor_public, 'declaration.member.constructor.public', 1);
+counted(declaration_member_constructor_public, 1);
 const declaration_member_constructor_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.public.internal'>,
@@ -351267,7 +351131,7 @@ const declaration_member_constructor_public_internal = (
 	refuseOtherPath('declaration.member.constructor.public.internal', input);
 	return declaration_member_constructor_public_internal$297(input);
 };
-counted(declaration_member_constructor_public_internal, 'declaration.member.constructor.public.internal', 1);
+counted(declaration_member_constructor_public_internal, 1);
 const declaration_member_constructor_signature = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature'>,
@@ -351277,7 +351141,7 @@ const declaration_member_constructor_signature = (
 	refuseOtherPath('declaration.member.constructor.signature', input);
 	return declaration_member_constructor_signature$297(input);
 };
-counted(declaration_member_constructor_signature, 'declaration.member.constructor.signature', 1);
+counted(declaration_member_constructor_signature, 1);
 const declaration_member_constructor_signature_extern = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.extern'>,
@@ -351287,7 +351151,7 @@ const declaration_member_constructor_signature_extern = (
 	refuseOtherPath('declaration.member.constructor.signature.extern', input);
 	return declaration_member_constructor_signature_extern$297(input);
 };
-counted(declaration_member_constructor_signature_extern, 'declaration.member.constructor.signature.extern', 1);
+counted(declaration_member_constructor_signature_extern, 1);
 const declaration_member_constructor_signature_extern_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.extern.private'>,
@@ -351297,11 +351161,7 @@ const declaration_member_constructor_signature_extern_private = (
 	refuseOtherPath('declaration.member.constructor.signature.extern.private', input);
 	return declaration_member_constructor_signature_extern_private$297(input);
 };
-counted(
-	declaration_member_constructor_signature_extern_private,
-	'declaration.member.constructor.signature.extern.private',
-	1
-);
+counted(declaration_member_constructor_signature_extern_private, 1);
 const declaration_member_constructor_signature_extern_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.extern.private.protected'>,
@@ -351311,11 +351171,7 @@ const declaration_member_constructor_signature_extern_private_protected = (
 	refuseOtherPath('declaration.member.constructor.signature.extern.private.protected', input);
 	return declaration_member_constructor_signature_extern_private_protected$297(input);
 };
-counted(
-	declaration_member_constructor_signature_extern_private_protected,
-	'declaration.member.constructor.signature.extern.private.protected',
-	1
-);
+counted(declaration_member_constructor_signature_extern_private_protected, 1);
 const declaration_member_constructor_signature_extern_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.extern.protected'>,
@@ -351325,11 +351181,7 @@ const declaration_member_constructor_signature_extern_protected = (
 	refuseOtherPath('declaration.member.constructor.signature.extern.protected', input);
 	return declaration_member_constructor_signature_extern_protected$297(input);
 };
-counted(
-	declaration_member_constructor_signature_extern_protected,
-	'declaration.member.constructor.signature.extern.protected',
-	1
-);
+counted(declaration_member_constructor_signature_extern_protected, 1);
 const declaration_member_constructor_signature_extern_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.extern.protected.internal'>,
@@ -351339,11 +351191,7 @@ const declaration_member_constructor_signature_extern_protected_internal = (
 	refuseOtherPath('declaration.member.constructor.signature.extern.protected.internal', input);
 	return declaration_member_constructor_signature_extern_protected_internal$297(input);
 };
-counted(
-	declaration_member_constructor_signature_extern_protected_internal,
-	'declaration.member.constructor.signature.extern.protected.internal',
-	1
-);
+counted(declaration_member_constructor_signature_extern_protected_internal, 1);
 const declaration_member_constructor_signature_extern_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.extern.public'>,
@@ -351353,11 +351201,7 @@ const declaration_member_constructor_signature_extern_public = (
 	refuseOtherPath('declaration.member.constructor.signature.extern.public', input);
 	return declaration_member_constructor_signature_extern_public$297(input);
 };
-counted(
-	declaration_member_constructor_signature_extern_public,
-	'declaration.member.constructor.signature.extern.public',
-	1
-);
+counted(declaration_member_constructor_signature_extern_public, 1);
 const declaration_member_constructor_signature_extern_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.extern.public.internal'>,
@@ -351367,11 +351211,7 @@ const declaration_member_constructor_signature_extern_public_internal = (
 	refuseOtherPath('declaration.member.constructor.signature.extern.public.internal', input);
 	return declaration_member_constructor_signature_extern_public_internal$297(input);
 };
-counted(
-	declaration_member_constructor_signature_extern_public_internal,
-	'declaration.member.constructor.signature.extern.public.internal',
-	1
-);
+counted(declaration_member_constructor_signature_extern_public_internal, 1);
 const declaration_member_constructor_signature_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.private'>,
@@ -351381,7 +351221,7 @@ const declaration_member_constructor_signature_private = (
 	refuseOtherPath('declaration.member.constructor.signature.private', input);
 	return declaration_member_constructor_signature_private$297(input);
 };
-counted(declaration_member_constructor_signature_private, 'declaration.member.constructor.signature.private', 1);
+counted(declaration_member_constructor_signature_private, 1);
 const declaration_member_constructor_signature_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.private.protected'>,
@@ -351391,11 +351231,7 @@ const declaration_member_constructor_signature_private_protected = (
 	refuseOtherPath('declaration.member.constructor.signature.private.protected', input);
 	return declaration_member_constructor_signature_private_protected$297(input);
 };
-counted(
-	declaration_member_constructor_signature_private_protected,
-	'declaration.member.constructor.signature.private.protected',
-	1
-);
+counted(declaration_member_constructor_signature_private_protected, 1);
 const declaration_member_constructor_signature_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.protected'>,
@@ -351405,7 +351241,7 @@ const declaration_member_constructor_signature_protected = (
 	refuseOtherPath('declaration.member.constructor.signature.protected', input);
 	return declaration_member_constructor_signature_protected$297(input);
 };
-counted(declaration_member_constructor_signature_protected, 'declaration.member.constructor.signature.protected', 1);
+counted(declaration_member_constructor_signature_protected, 1);
 const declaration_member_constructor_signature_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.protected.internal'>,
@@ -351415,11 +351251,7 @@ const declaration_member_constructor_signature_protected_internal = (
 	refuseOtherPath('declaration.member.constructor.signature.protected.internal', input);
 	return declaration_member_constructor_signature_protected_internal$297(input);
 };
-counted(
-	declaration_member_constructor_signature_protected_internal,
-	'declaration.member.constructor.signature.protected.internal',
-	1
-);
+counted(declaration_member_constructor_signature_protected_internal, 1);
 const declaration_member_constructor_signature_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.public'>,
@@ -351429,7 +351261,7 @@ const declaration_member_constructor_signature_public = (
 	refuseOtherPath('declaration.member.constructor.signature.public', input);
 	return declaration_member_constructor_signature_public$297(input);
 };
-counted(declaration_member_constructor_signature_public, 'declaration.member.constructor.signature.public', 1);
+counted(declaration_member_constructor_signature_public, 1);
 const declaration_member_constructor_signature_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.constructor.signature.public.internal'>,
@@ -351439,18 +351271,14 @@ const declaration_member_constructor_signature_public_internal = (
 	refuseOtherPath('declaration.member.constructor.signature.public.internal', input);
 	return declaration_member_constructor_signature_public_internal$297(input);
 };
-counted(
-	declaration_member_constructor_signature_public_internal,
-	'declaration.member.constructor.signature.public.internal',
-	1
-);
+counted(declaration_member_constructor_signature_public_internal, 1);
 const declaration_member_destructor = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.destructor'>, declaration_member_destructor$Slots>
 ): ReturnType<typeof b.destructorDeclaration> => {
 	refuseOtherPath('declaration.member.destructor', input);
 	return declaration_member_destructor$299(input);
 };
-counted(declaration_member_destructor, 'declaration.member.destructor', 1);
+counted(declaration_member_destructor, 1);
 const declaration_member_destructor_extern = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.destructor.extern'>,
@@ -351460,28 +351288,28 @@ const declaration_member_destructor_extern = (
 	refuseOtherPath('declaration.member.destructor.extern', input);
 	return declaration_member_destructor_extern$299(input);
 };
-counted(declaration_member_destructor_extern, 'declaration.member.destructor.extern', 1);
+counted(declaration_member_destructor_extern, 1);
 const declaration_member_enum_member = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.enum_member'>, declaration_member_enum_member$Slots>
 ): ReturnType<typeof b.enumMemberDeclaration> => {
 	refuseOtherPath('declaration.member.enum_member', input);
 	return declaration_member_enum_member$277(input);
 };
-counted(declaration_member_enum_member, 'declaration.member.enum_member', 1);
+counted(declaration_member_enum_member, 1);
 const declaration_member_event = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.event'>, declaration_member_event$Slots>
 ): ReturnType<typeof b.eventDeclaration> => {
 	refuseOtherPath('declaration.member.event', input);
 	return declaration_member_event$301(input);
 };
-counted(declaration_member_event, 'declaration.member.event', 1);
+counted(declaration_member_event, 1);
 const declaration_member_event_extern = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.event.extern'>, declaration_member_event_extern$Slots>
 ): ReturnType<typeof b.eventDeclaration> => {
 	refuseOtherPath('declaration.member.event.extern', input);
 	return declaration_member_event_extern$301(input);
 };
-counted(declaration_member_event_extern, 'declaration.member.event.extern', 1);
+counted(declaration_member_event_extern, 1);
 const declaration_member_event_extern_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.extern.private'>,
@@ -351491,7 +351319,7 @@ const declaration_member_event_extern_private = (
 	refuseOtherPath('declaration.member.event.extern.private', input);
 	return declaration_member_event_extern_private$301(input);
 };
-counted(declaration_member_event_extern_private, 'declaration.member.event.extern.private', 1);
+counted(declaration_member_event_extern_private, 1);
 const declaration_member_event_extern_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.extern.private.protected'>,
@@ -351501,7 +351329,7 @@ const declaration_member_event_extern_private_protected = (
 	refuseOtherPath('declaration.member.event.extern.private.protected', input);
 	return declaration_member_event_extern_private_protected$301(input);
 };
-counted(declaration_member_event_extern_private_protected, 'declaration.member.event.extern.private.protected', 1);
+counted(declaration_member_event_extern_private_protected, 1);
 const declaration_member_event_extern_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.extern.protected'>,
@@ -351511,7 +351339,7 @@ const declaration_member_event_extern_protected = (
 	refuseOtherPath('declaration.member.event.extern.protected', input);
 	return declaration_member_event_extern_protected$301(input);
 };
-counted(declaration_member_event_extern_protected, 'declaration.member.event.extern.protected', 1);
+counted(declaration_member_event_extern_protected, 1);
 const declaration_member_event_extern_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.extern.protected.internal'>,
@@ -351521,7 +351349,7 @@ const declaration_member_event_extern_protected_internal = (
 	refuseOtherPath('declaration.member.event.extern.protected.internal', input);
 	return declaration_member_event_extern_protected_internal$301(input);
 };
-counted(declaration_member_event_extern_protected_internal, 'declaration.member.event.extern.protected.internal', 1);
+counted(declaration_member_event_extern_protected_internal, 1);
 const declaration_member_event_extern_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.extern.public'>,
@@ -351531,7 +351359,7 @@ const declaration_member_event_extern_public = (
 	refuseOtherPath('declaration.member.event.extern.public', input);
 	return declaration_member_event_extern_public$301(input);
 };
-counted(declaration_member_event_extern_public, 'declaration.member.event.extern.public', 1);
+counted(declaration_member_event_extern_public, 1);
 const declaration_member_event_extern_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.extern.public.internal'>,
@@ -351541,14 +351369,14 @@ const declaration_member_event_extern_public_internal = (
 	refuseOtherPath('declaration.member.event.extern.public.internal', input);
 	return declaration_member_event_extern_public_internal$301(input);
 };
-counted(declaration_member_event_extern_public_internal, 'declaration.member.event.extern.public.internal', 1);
+counted(declaration_member_event_extern_public_internal, 1);
 const declaration_member_event_private = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.event.private'>, declaration_member_event_private$Slots>
 ): ReturnType<typeof b.eventDeclaration> => {
 	refuseOtherPath('declaration.member.event.private', input);
 	return declaration_member_event_private$301(input);
 };
-counted(declaration_member_event_private, 'declaration.member.event.private', 1);
+counted(declaration_member_event_private, 1);
 const declaration_member_event_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.private.protected'>,
@@ -351558,14 +351386,14 @@ const declaration_member_event_private_protected = (
 	refuseOtherPath('declaration.member.event.private.protected', input);
 	return declaration_member_event_private_protected$301(input);
 };
-counted(declaration_member_event_private_protected, 'declaration.member.event.private.protected', 1);
+counted(declaration_member_event_private_protected, 1);
 const declaration_member_event_protected = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.event.protected'>, declaration_member_event_protected$Slots>
 ): ReturnType<typeof b.eventDeclaration> => {
 	refuseOtherPath('declaration.member.event.protected', input);
 	return declaration_member_event_protected$301(input);
 };
-counted(declaration_member_event_protected, 'declaration.member.event.protected', 1);
+counted(declaration_member_event_protected, 1);
 const declaration_member_event_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.protected.internal'>,
@@ -351575,14 +351403,14 @@ const declaration_member_event_protected_internal = (
 	refuseOtherPath('declaration.member.event.protected.internal', input);
 	return declaration_member_event_protected_internal$301(input);
 };
-counted(declaration_member_event_protected_internal, 'declaration.member.event.protected.internal', 1);
+counted(declaration_member_event_protected_internal, 1);
 const declaration_member_event_public = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.event.public'>, declaration_member_event_public$Slots>
 ): ReturnType<typeof b.eventDeclaration> => {
 	refuseOtherPath('declaration.member.event.public', input);
 	return declaration_member_event_public$301(input);
 };
-counted(declaration_member_event_public, 'declaration.member.event.public', 1);
+counted(declaration_member_event_public, 1);
 const declaration_member_event_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.public.internal'>,
@@ -351592,7 +351420,7 @@ const declaration_member_event_public_internal = (
 	refuseOtherPath('declaration.member.event.public.internal', input);
 	return declaration_member_event_public_internal$301(input);
 };
-counted(declaration_member_event_public_internal, 'declaration.member.event.public.internal', 1);
+counted(declaration_member_event_public_internal, 1);
 const declaration_member_event_signature_abstract = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.signature.abstract'>,
@@ -351602,7 +351430,7 @@ const declaration_member_event_signature_abstract = (
 	refuseOtherPath('declaration.member.event.signature.abstract', input);
 	return declaration_member_event_signature_abstract$301(input);
 };
-counted(declaration_member_event_signature_abstract, 'declaration.member.event.signature.abstract', 1);
+counted(declaration_member_event_signature_abstract, 1);
 const declaration_member_event_signature_abstract_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.signature.abstract.private'>,
@@ -351612,7 +351440,7 @@ const declaration_member_event_signature_abstract_private = (
 	refuseOtherPath('declaration.member.event.signature.abstract.private', input);
 	return declaration_member_event_signature_abstract_private$301(input);
 };
-counted(declaration_member_event_signature_abstract_private, 'declaration.member.event.signature.abstract.private', 1);
+counted(declaration_member_event_signature_abstract_private, 1);
 const declaration_member_event_signature_abstract_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.signature.abstract.private.protected'>,
@@ -351622,11 +351450,7 @@ const declaration_member_event_signature_abstract_private_protected = (
 	refuseOtherPath('declaration.member.event.signature.abstract.private.protected', input);
 	return declaration_member_event_signature_abstract_private_protected$301(input);
 };
-counted(
-	declaration_member_event_signature_abstract_private_protected,
-	'declaration.member.event.signature.abstract.private.protected',
-	1
-);
+counted(declaration_member_event_signature_abstract_private_protected, 1);
 const declaration_member_event_signature_abstract_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.signature.abstract.protected'>,
@@ -351636,11 +351460,7 @@ const declaration_member_event_signature_abstract_protected = (
 	refuseOtherPath('declaration.member.event.signature.abstract.protected', input);
 	return declaration_member_event_signature_abstract_protected$301(input);
 };
-counted(
-	declaration_member_event_signature_abstract_protected,
-	'declaration.member.event.signature.abstract.protected',
-	1
-);
+counted(declaration_member_event_signature_abstract_protected, 1);
 const declaration_member_event_signature_abstract_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.signature.abstract.protected.internal'>,
@@ -351650,11 +351470,7 @@ const declaration_member_event_signature_abstract_protected_internal = (
 	refuseOtherPath('declaration.member.event.signature.abstract.protected.internal', input);
 	return declaration_member_event_signature_abstract_protected_internal$301(input);
 };
-counted(
-	declaration_member_event_signature_abstract_protected_internal,
-	'declaration.member.event.signature.abstract.protected.internal',
-	1
-);
+counted(declaration_member_event_signature_abstract_protected_internal, 1);
 const declaration_member_event_signature_abstract_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.signature.abstract.public'>,
@@ -351664,7 +351480,7 @@ const declaration_member_event_signature_abstract_public = (
 	refuseOtherPath('declaration.member.event.signature.abstract.public', input);
 	return declaration_member_event_signature_abstract_public$301(input);
 };
-counted(declaration_member_event_signature_abstract_public, 'declaration.member.event.signature.abstract.public', 1);
+counted(declaration_member_event_signature_abstract_public, 1);
 const declaration_member_event_signature_abstract_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.event.signature.abstract.public.internal'>,
@@ -351674,25 +351490,21 @@ const declaration_member_event_signature_abstract_public_internal = (
 	refuseOtherPath('declaration.member.event.signature.abstract.public.internal', input);
 	return declaration_member_event_signature_abstract_public_internal$301(input);
 };
-counted(
-	declaration_member_event_signature_abstract_public_internal,
-	'declaration.member.event.signature.abstract.public.internal',
-	1
-);
+counted(declaration_member_event_signature_abstract_public_internal, 1);
 const declaration_member_field = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.field'>, declaration_member_field$Slots>
 ): ReturnType<typeof b.fieldDeclaration> => {
 	refuseOtherPath('declaration.member.field', input);
 	return declaration_member_field$296(input);
 };
-counted(declaration_member_field, 'declaration.member.field', 1);
+counted(declaration_member_field, 1);
 const declaration_member_field_event = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.field.event'>, declaration_member_field_event$Slots>
 ): ReturnType<typeof b.eventFieldDeclaration> => {
 	refuseOtherPath('declaration.member.field.event', input);
 	return declaration_member_field_event$302(input);
 };
-counted(declaration_member_field_event, 'declaration.member.field.event', 1);
+counted(declaration_member_field_event, 1);
 const declaration_member_field_event_extern = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.extern'>,
@@ -351702,7 +351514,7 @@ const declaration_member_field_event_extern = (
 	refuseOtherPath('declaration.member.field.event.extern', input);
 	return declaration_member_field_event_extern$302(input);
 };
-counted(declaration_member_field_event_extern, 'declaration.member.field.event.extern', 1);
+counted(declaration_member_field_event_extern, 1);
 const declaration_member_field_event_extern_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.extern.private'>,
@@ -351712,7 +351524,7 @@ const declaration_member_field_event_extern_private = (
 	refuseOtherPath('declaration.member.field.event.extern.private', input);
 	return declaration_member_field_event_extern_private$302(input);
 };
-counted(declaration_member_field_event_extern_private, 'declaration.member.field.event.extern.private', 1);
+counted(declaration_member_field_event_extern_private, 1);
 const declaration_member_field_event_extern_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.extern.private.protected'>,
@@ -351722,11 +351534,7 @@ const declaration_member_field_event_extern_private_protected = (
 	refuseOtherPath('declaration.member.field.event.extern.private.protected', input);
 	return declaration_member_field_event_extern_private_protected$302(input);
 };
-counted(
-	declaration_member_field_event_extern_private_protected,
-	'declaration.member.field.event.extern.private.protected',
-	1
-);
+counted(declaration_member_field_event_extern_private_protected, 1);
 const declaration_member_field_event_extern_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.extern.protected'>,
@@ -351736,7 +351544,7 @@ const declaration_member_field_event_extern_protected = (
 	refuseOtherPath('declaration.member.field.event.extern.protected', input);
 	return declaration_member_field_event_extern_protected$302(input);
 };
-counted(declaration_member_field_event_extern_protected, 'declaration.member.field.event.extern.protected', 1);
+counted(declaration_member_field_event_extern_protected, 1);
 const declaration_member_field_event_extern_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.extern.protected.internal'>,
@@ -351746,11 +351554,7 @@ const declaration_member_field_event_extern_protected_internal = (
 	refuseOtherPath('declaration.member.field.event.extern.protected.internal', input);
 	return declaration_member_field_event_extern_protected_internal$302(input);
 };
-counted(
-	declaration_member_field_event_extern_protected_internal,
-	'declaration.member.field.event.extern.protected.internal',
-	1
-);
+counted(declaration_member_field_event_extern_protected_internal, 1);
 const declaration_member_field_event_extern_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.extern.public'>,
@@ -351760,7 +351564,7 @@ const declaration_member_field_event_extern_public = (
 	refuseOtherPath('declaration.member.field.event.extern.public', input);
 	return declaration_member_field_event_extern_public$302(input);
 };
-counted(declaration_member_field_event_extern_public, 'declaration.member.field.event.extern.public', 1);
+counted(declaration_member_field_event_extern_public, 1);
 const declaration_member_field_event_extern_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.extern.public.internal'>,
@@ -351770,11 +351574,7 @@ const declaration_member_field_event_extern_public_internal = (
 	refuseOtherPath('declaration.member.field.event.extern.public.internal', input);
 	return declaration_member_field_event_extern_public_internal$302(input);
 };
-counted(
-	declaration_member_field_event_extern_public_internal,
-	'declaration.member.field.event.extern.public.internal',
-	1
-);
+counted(declaration_member_field_event_extern_public_internal, 1);
 const declaration_member_field_event_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.private'>,
@@ -351784,7 +351584,7 @@ const declaration_member_field_event_private = (
 	refuseOtherPath('declaration.member.field.event.private', input);
 	return declaration_member_field_event_private$302(input);
 };
-counted(declaration_member_field_event_private, 'declaration.member.field.event.private', 1);
+counted(declaration_member_field_event_private, 1);
 const declaration_member_field_event_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.private.protected'>,
@@ -351794,7 +351594,7 @@ const declaration_member_field_event_private_protected = (
 	refuseOtherPath('declaration.member.field.event.private.protected', input);
 	return declaration_member_field_event_private_protected$302(input);
 };
-counted(declaration_member_field_event_private_protected, 'declaration.member.field.event.private.protected', 1);
+counted(declaration_member_field_event_private_protected, 1);
 const declaration_member_field_event_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.protected'>,
@@ -351804,7 +351604,7 @@ const declaration_member_field_event_protected = (
 	refuseOtherPath('declaration.member.field.event.protected', input);
 	return declaration_member_field_event_protected$302(input);
 };
-counted(declaration_member_field_event_protected, 'declaration.member.field.event.protected', 1);
+counted(declaration_member_field_event_protected, 1);
 const declaration_member_field_event_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.protected.internal'>,
@@ -351814,7 +351614,7 @@ const declaration_member_field_event_protected_internal = (
 	refuseOtherPath('declaration.member.field.event.protected.internal', input);
 	return declaration_member_field_event_protected_internal$302(input);
 };
-counted(declaration_member_field_event_protected_internal, 'declaration.member.field.event.protected.internal', 1);
+counted(declaration_member_field_event_protected_internal, 1);
 const declaration_member_field_event_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.public'>,
@@ -351824,7 +351624,7 @@ const declaration_member_field_event_public = (
 	refuseOtherPath('declaration.member.field.event.public', input);
 	return declaration_member_field_event_public$302(input);
 };
-counted(declaration_member_field_event_public, 'declaration.member.field.event.public', 1);
+counted(declaration_member_field_event_public, 1);
 const declaration_member_field_event_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.event.public.internal'>,
@@ -351834,14 +351634,14 @@ const declaration_member_field_event_public_internal = (
 	refuseOtherPath('declaration.member.field.event.public.internal', input);
 	return declaration_member_field_event_public_internal$302(input);
 };
-counted(declaration_member_field_event_public_internal, 'declaration.member.field.event.public.internal', 1);
+counted(declaration_member_field_event_public_internal, 1);
 const declaration_member_field_private = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.field.private'>, declaration_member_field_private$Slots>
 ): ReturnType<typeof b.fieldDeclaration> => {
 	refuseOtherPath('declaration.member.field.private', input);
 	return declaration_member_field_private$296(input);
 };
-counted(declaration_member_field_private, 'declaration.member.field.private', 1);
+counted(declaration_member_field_private, 1);
 const declaration_member_field_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.private.protected'>,
@@ -351851,14 +351651,14 @@ const declaration_member_field_private_protected = (
 	refuseOtherPath('declaration.member.field.private.protected', input);
 	return declaration_member_field_private_protected$296(input);
 };
-counted(declaration_member_field_private_protected, 'declaration.member.field.private.protected', 1);
+counted(declaration_member_field_private_protected, 1);
 const declaration_member_field_protected = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.field.protected'>, declaration_member_field_protected$Slots>
 ): ReturnType<typeof b.fieldDeclaration> => {
 	refuseOtherPath('declaration.member.field.protected', input);
 	return declaration_member_field_protected$296(input);
 };
-counted(declaration_member_field_protected, 'declaration.member.field.protected', 1);
+counted(declaration_member_field_protected, 1);
 const declaration_member_field_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.protected.internal'>,
@@ -351868,14 +351668,14 @@ const declaration_member_field_protected_internal = (
 	refuseOtherPath('declaration.member.field.protected.internal', input);
 	return declaration_member_field_protected_internal$296(input);
 };
-counted(declaration_member_field_protected_internal, 'declaration.member.field.protected.internal', 1);
+counted(declaration_member_field_protected_internal, 1);
 const declaration_member_field_public = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.field.public'>, declaration_member_field_public$Slots>
 ): ReturnType<typeof b.fieldDeclaration> => {
 	refuseOtherPath('declaration.member.field.public', input);
 	return declaration_member_field_public$296(input);
 };
-counted(declaration_member_field_public, 'declaration.member.field.public', 1);
+counted(declaration_member_field_public, 1);
 const declaration_member_field_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.field.public.internal'>,
@@ -351885,7 +351685,7 @@ const declaration_member_field_public_internal = (
 	refuseOtherPath('declaration.member.field.public.internal', input);
 	return declaration_member_field_public_internal$296(input);
 };
-counted(declaration_member_field_public_internal, 'declaration.member.field.public.internal', 1);
+counted(declaration_member_field_public_internal, 1);
 const declaration_member_index = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.index'>, declaration_member_index$Slots>
 ): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> => {
@@ -351893,7 +351693,7 @@ const declaration_member_index = (
 	if (input.type !== undefined && input.body === undefined) return declaration_member_index$305(input);
 	return declaration_member_index$305$1(input);
 };
-counted(declaration_member_index, 'declaration.member.index', 1);
+counted(declaration_member_index, 1);
 const declaration_member_index_extern = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.index.extern'>, declaration_member_index_extern$Slots>
 ): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> => {
@@ -351901,7 +351701,7 @@ const declaration_member_index_extern = (
 	if (input.type !== undefined && input.body === undefined) return declaration_member_index_extern$305(input);
 	return declaration_member_index_extern$305$1(input);
 };
-counted(declaration_member_index_extern, 'declaration.member.index.extern', 1);
+counted(declaration_member_index_extern, 1);
 const declaration_member_index_extern_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.extern.private'>,
@@ -351912,7 +351712,7 @@ const declaration_member_index_extern_private = (
 	if (input.type !== undefined && input.body === undefined) return declaration_member_index_extern_private$305(input);
 	return declaration_member_index_extern_private$305$1(input);
 };
-counted(declaration_member_index_extern_private, 'declaration.member.index.extern.private', 1);
+counted(declaration_member_index_extern_private, 1);
 const declaration_member_index_extern_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.extern.private.protected'>,
@@ -351924,7 +351724,7 @@ const declaration_member_index_extern_private_protected = (
 		return declaration_member_index_extern_private_protected$305(input);
 	return declaration_member_index_extern_private_protected$305$1(input);
 };
-counted(declaration_member_index_extern_private_protected, 'declaration.member.index.extern.private.protected', 1);
+counted(declaration_member_index_extern_private_protected, 1);
 const declaration_member_index_extern_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.extern.protected'>,
@@ -351935,7 +351735,7 @@ const declaration_member_index_extern_protected = (
 	if (input.type !== undefined && input.body === undefined) return declaration_member_index_extern_protected$305(input);
 	return declaration_member_index_extern_protected$305$1(input);
 };
-counted(declaration_member_index_extern_protected, 'declaration.member.index.extern.protected', 1);
+counted(declaration_member_index_extern_protected, 1);
 const declaration_member_index_extern_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.extern.protected.internal'>,
@@ -351947,7 +351747,7 @@ const declaration_member_index_extern_protected_internal = (
 		return declaration_member_index_extern_protected_internal$305(input);
 	return declaration_member_index_extern_protected_internal$305$1(input);
 };
-counted(declaration_member_index_extern_protected_internal, 'declaration.member.index.extern.protected.internal', 1);
+counted(declaration_member_index_extern_protected_internal, 1);
 const declaration_member_index_extern_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.extern.public'>,
@@ -351958,7 +351758,7 @@ const declaration_member_index_extern_public = (
 	if (input.type !== undefined && input.body === undefined) return declaration_member_index_extern_public$305(input);
 	return declaration_member_index_extern_public$305$1(input);
 };
-counted(declaration_member_index_extern_public, 'declaration.member.index.extern.public', 1);
+counted(declaration_member_index_extern_public, 1);
 const declaration_member_index_extern_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.extern.public.internal'>,
@@ -351970,7 +351770,7 @@ const declaration_member_index_extern_public_internal = (
 		return declaration_member_index_extern_public_internal$305(input);
 	return declaration_member_index_extern_public_internal$305$1(input);
 };
-counted(declaration_member_index_extern_public_internal, 'declaration.member.index.extern.public.internal', 1);
+counted(declaration_member_index_extern_public_internal, 1);
 const declaration_member_index_private = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.index.private'>, declaration_member_index_private$Slots>
 ): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> => {
@@ -351978,7 +351778,7 @@ const declaration_member_index_private = (
 	if (input.type !== undefined && input.body === undefined) return declaration_member_index_private$305(input);
 	return declaration_member_index_private$305$1(input);
 };
-counted(declaration_member_index_private, 'declaration.member.index.private', 1);
+counted(declaration_member_index_private, 1);
 const declaration_member_index_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.private.protected'>,
@@ -351990,7 +351790,7 @@ const declaration_member_index_private_protected = (
 		return declaration_member_index_private_protected$305(input);
 	return declaration_member_index_private_protected$305$1(input);
 };
-counted(declaration_member_index_private_protected, 'declaration.member.index.private.protected', 1);
+counted(declaration_member_index_private_protected, 1);
 const declaration_member_index_protected = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.index.protected'>, declaration_member_index_protected$Slots>
 ): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> => {
@@ -351998,7 +351798,7 @@ const declaration_member_index_protected = (
 	if (input.type !== undefined && input.body === undefined) return declaration_member_index_protected$305(input);
 	return declaration_member_index_protected$305$1(input);
 };
-counted(declaration_member_index_protected, 'declaration.member.index.protected', 1);
+counted(declaration_member_index_protected, 1);
 const declaration_member_index_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.protected.internal'>,
@@ -352010,7 +351810,7 @@ const declaration_member_index_protected_internal = (
 		return declaration_member_index_protected_internal$305(input);
 	return declaration_member_index_protected_internal$305$1(input);
 };
-counted(declaration_member_index_protected_internal, 'declaration.member.index.protected.internal', 1);
+counted(declaration_member_index_protected_internal, 1);
 const declaration_member_index_public = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.index.public'>, declaration_member_index_public$Slots>
 ): ReturnType<typeof b.indexerDeclaration> | ReturnType<typeof b.indexerDeclaration> => {
@@ -352018,7 +351818,7 @@ const declaration_member_index_public = (
 	if (input.type !== undefined && input.body === undefined) return declaration_member_index_public$305(input);
 	return declaration_member_index_public$305$1(input);
 };
-counted(declaration_member_index_public, 'declaration.member.index.public', 1);
+counted(declaration_member_index_public, 1);
 const declaration_member_index_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.public.internal'>,
@@ -352029,7 +351829,7 @@ const declaration_member_index_public_internal = (
 	if (input.type !== undefined && input.body === undefined) return declaration_member_index_public_internal$305(input);
 	return declaration_member_index_public_internal$305$1(input);
 };
-counted(declaration_member_index_public_internal, 'declaration.member.index.public.internal', 1);
+counted(declaration_member_index_public_internal, 1);
 const declaration_member_index_signature_abstract = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.signature.abstract'>,
@@ -352041,7 +351841,7 @@ const declaration_member_index_signature_abstract = (
 		return declaration_member_index_signature_abstract$305(input);
 	return declaration_member_index_signature_abstract$305$1(input);
 };
-counted(declaration_member_index_signature_abstract, 'declaration.member.index.signature.abstract', 1);
+counted(declaration_member_index_signature_abstract, 1);
 const declaration_member_index_signature_abstract_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.signature.abstract.private'>,
@@ -352053,7 +351853,7 @@ const declaration_member_index_signature_abstract_private = (
 		return declaration_member_index_signature_abstract_private$305(input);
 	return declaration_member_index_signature_abstract_private$305$1(input);
 };
-counted(declaration_member_index_signature_abstract_private, 'declaration.member.index.signature.abstract.private', 1);
+counted(declaration_member_index_signature_abstract_private, 1);
 const declaration_member_index_signature_abstract_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.signature.abstract.private.protected'>,
@@ -352065,11 +351865,7 @@ const declaration_member_index_signature_abstract_private_protected = (
 		return declaration_member_index_signature_abstract_private_protected$305(input);
 	return declaration_member_index_signature_abstract_private_protected$305$1(input);
 };
-counted(
-	declaration_member_index_signature_abstract_private_protected,
-	'declaration.member.index.signature.abstract.private.protected',
-	1
-);
+counted(declaration_member_index_signature_abstract_private_protected, 1);
 const declaration_member_index_signature_abstract_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.signature.abstract.protected'>,
@@ -352081,11 +351877,7 @@ const declaration_member_index_signature_abstract_protected = (
 		return declaration_member_index_signature_abstract_protected$305(input);
 	return declaration_member_index_signature_abstract_protected$305$1(input);
 };
-counted(
-	declaration_member_index_signature_abstract_protected,
-	'declaration.member.index.signature.abstract.protected',
-	1
-);
+counted(declaration_member_index_signature_abstract_protected, 1);
 const declaration_member_index_signature_abstract_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.signature.abstract.protected.internal'>,
@@ -352097,11 +351889,7 @@ const declaration_member_index_signature_abstract_protected_internal = (
 		return declaration_member_index_signature_abstract_protected_internal$305(input);
 	return declaration_member_index_signature_abstract_protected_internal$305$1(input);
 };
-counted(
-	declaration_member_index_signature_abstract_protected_internal,
-	'declaration.member.index.signature.abstract.protected.internal',
-	1
-);
+counted(declaration_member_index_signature_abstract_protected_internal, 1);
 const declaration_member_index_signature_abstract_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.signature.abstract.public'>,
@@ -352113,7 +351901,7 @@ const declaration_member_index_signature_abstract_public = (
 		return declaration_member_index_signature_abstract_public$305(input);
 	return declaration_member_index_signature_abstract_public$305$1(input);
 };
-counted(declaration_member_index_signature_abstract_public, 'declaration.member.index.signature.abstract.public', 1);
+counted(declaration_member_index_signature_abstract_public, 1);
 const declaration_member_index_signature_abstract_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.index.signature.abstract.public.internal'>,
@@ -352125,25 +351913,21 @@ const declaration_member_index_signature_abstract_public_internal = (
 		return declaration_member_index_signature_abstract_public_internal$305(input);
 	return declaration_member_index_signature_abstract_public_internal$305$1(input);
 };
-counted(
-	declaration_member_index_signature_abstract_public_internal,
-	'declaration.member.index.signature.abstract.public.internal',
-	1
-);
+counted(declaration_member_index_signature_abstract_public_internal, 1);
 const declaration_member_method = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.method'>, declaration_member_method$Slots>
 ): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method', input);
 	return declaration_member_method$300(input);
 };
-counted(declaration_member_method, 'declaration.member.method', 1);
+counted(declaration_member_method, 1);
 const declaration_member_method_private = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.method.private'>, declaration_member_method_private$Slots>
 ): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.private', input);
 	return declaration_member_method_private$300(input);
 };
-counted(declaration_member_method_private, 'declaration.member.method.private', 1);
+counted(declaration_member_method_private, 1);
 const declaration_member_method_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.private.protected'>,
@@ -352153,7 +351937,7 @@ const declaration_member_method_private_protected = (
 	refuseOtherPath('declaration.member.method.private.protected', input);
 	return declaration_member_method_private_protected$300(input);
 };
-counted(declaration_member_method_private_protected, 'declaration.member.method.private.protected', 1);
+counted(declaration_member_method_private_protected, 1);
 const declaration_member_method_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.protected'>,
@@ -352163,7 +351947,7 @@ const declaration_member_method_protected = (
 	refuseOtherPath('declaration.member.method.protected', input);
 	return declaration_member_method_protected$300(input);
 };
-counted(declaration_member_method_protected, 'declaration.member.method.protected', 1);
+counted(declaration_member_method_protected, 1);
 const declaration_member_method_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.protected.internal'>,
@@ -352173,14 +351957,14 @@ const declaration_member_method_protected_internal = (
 	refuseOtherPath('declaration.member.method.protected.internal', input);
 	return declaration_member_method_protected_internal$300(input);
 };
-counted(declaration_member_method_protected_internal, 'declaration.member.method.protected.internal', 1);
+counted(declaration_member_method_protected_internal, 1);
 const declaration_member_method_public = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>
 ): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.public', input);
 	return declaration_member_method_public$300(input);
 };
-counted(declaration_member_method_public, 'declaration.member.method.public', 1);
+counted(declaration_member_method_public, 1);
 const declaration_member_method_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.public.internal'>,
@@ -352190,7 +351974,7 @@ const declaration_member_method_public_internal = (
 	refuseOtherPath('declaration.member.method.public.internal', input);
 	return declaration_member_method_public_internal$300(input);
 };
-counted(declaration_member_method_public_internal, 'declaration.member.method.public.internal', 1);
+counted(declaration_member_method_public_internal, 1);
 const declaration_member_method_signature = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature'>,
@@ -352200,7 +351984,7 @@ const declaration_member_method_signature = (
 	refuseOtherPath('declaration.member.method.signature', input);
 	return declaration_member_method_signature$300(input);
 };
-counted(declaration_member_method_signature, 'declaration.member.method.signature', 1);
+counted(declaration_member_method_signature, 1);
 const declaration_member_method_signature_abstract = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.abstract'>,
@@ -352210,7 +351994,7 @@ const declaration_member_method_signature_abstract = (
 	refuseOtherPath('declaration.member.method.signature.abstract', input);
 	return declaration_member_method_signature_abstract$300(input);
 };
-counted(declaration_member_method_signature_abstract, 'declaration.member.method.signature.abstract', 1);
+counted(declaration_member_method_signature_abstract, 1);
 const declaration_member_method_signature_abstract_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.abstract.private'>,
@@ -352220,11 +352004,7 @@ const declaration_member_method_signature_abstract_private = (
 	refuseOtherPath('declaration.member.method.signature.abstract.private', input);
 	return declaration_member_method_signature_abstract_private$300(input);
 };
-counted(
-	declaration_member_method_signature_abstract_private,
-	'declaration.member.method.signature.abstract.private',
-	1
-);
+counted(declaration_member_method_signature_abstract_private, 1);
 const declaration_member_method_signature_abstract_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.abstract.private.protected'>,
@@ -352234,11 +352014,7 @@ const declaration_member_method_signature_abstract_private_protected = (
 	refuseOtherPath('declaration.member.method.signature.abstract.private.protected', input);
 	return declaration_member_method_signature_abstract_private_protected$300(input);
 };
-counted(
-	declaration_member_method_signature_abstract_private_protected,
-	'declaration.member.method.signature.abstract.private.protected',
-	1
-);
+counted(declaration_member_method_signature_abstract_private_protected, 1);
 const declaration_member_method_signature_abstract_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.abstract.protected'>,
@@ -352248,11 +352024,7 @@ const declaration_member_method_signature_abstract_protected = (
 	refuseOtherPath('declaration.member.method.signature.abstract.protected', input);
 	return declaration_member_method_signature_abstract_protected$300(input);
 };
-counted(
-	declaration_member_method_signature_abstract_protected,
-	'declaration.member.method.signature.abstract.protected',
-	1
-);
+counted(declaration_member_method_signature_abstract_protected, 1);
 const declaration_member_method_signature_abstract_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.abstract.protected.internal'>,
@@ -352262,11 +352034,7 @@ const declaration_member_method_signature_abstract_protected_internal = (
 	refuseOtherPath('declaration.member.method.signature.abstract.protected.internal', input);
 	return declaration_member_method_signature_abstract_protected_internal$300(input);
 };
-counted(
-	declaration_member_method_signature_abstract_protected_internal,
-	'declaration.member.method.signature.abstract.protected.internal',
-	1
-);
+counted(declaration_member_method_signature_abstract_protected_internal, 1);
 const declaration_member_method_signature_abstract_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.abstract.public'>,
@@ -352276,7 +352044,7 @@ const declaration_member_method_signature_abstract_public = (
 	refuseOtherPath('declaration.member.method.signature.abstract.public', input);
 	return declaration_member_method_signature_abstract_public$300(input);
 };
-counted(declaration_member_method_signature_abstract_public, 'declaration.member.method.signature.abstract.public', 1);
+counted(declaration_member_method_signature_abstract_public, 1);
 const declaration_member_method_signature_abstract_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.abstract.public.internal'>,
@@ -352286,11 +352054,7 @@ const declaration_member_method_signature_abstract_public_internal = (
 	refuseOtherPath('declaration.member.method.signature.abstract.public.internal', input);
 	return declaration_member_method_signature_abstract_public_internal$300(input);
 };
-counted(
-	declaration_member_method_signature_abstract_public_internal,
-	'declaration.member.method.signature.abstract.public.internal',
-	1
-);
+counted(declaration_member_method_signature_abstract_public_internal, 1);
 const declaration_member_method_signature_extern = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.extern'>,
@@ -352300,7 +352064,7 @@ const declaration_member_method_signature_extern = (
 	refuseOtherPath('declaration.member.method.signature.extern', input);
 	return declaration_member_method_signature_extern$300(input);
 };
-counted(declaration_member_method_signature_extern, 'declaration.member.method.signature.extern', 1);
+counted(declaration_member_method_signature_extern, 1);
 const declaration_member_method_signature_extern_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.extern.private'>,
@@ -352310,7 +352074,7 @@ const declaration_member_method_signature_extern_private = (
 	refuseOtherPath('declaration.member.method.signature.extern.private', input);
 	return declaration_member_method_signature_extern_private$300(input);
 };
-counted(declaration_member_method_signature_extern_private, 'declaration.member.method.signature.extern.private', 1);
+counted(declaration_member_method_signature_extern_private, 1);
 const declaration_member_method_signature_extern_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.extern.private.protected'>,
@@ -352320,11 +352084,7 @@ const declaration_member_method_signature_extern_private_protected = (
 	refuseOtherPath('declaration.member.method.signature.extern.private.protected', input);
 	return declaration_member_method_signature_extern_private_protected$300(input);
 };
-counted(
-	declaration_member_method_signature_extern_private_protected,
-	'declaration.member.method.signature.extern.private.protected',
-	1
-);
+counted(declaration_member_method_signature_extern_private_protected, 1);
 const declaration_member_method_signature_extern_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.extern.protected'>,
@@ -352334,11 +352094,7 @@ const declaration_member_method_signature_extern_protected = (
 	refuseOtherPath('declaration.member.method.signature.extern.protected', input);
 	return declaration_member_method_signature_extern_protected$300(input);
 };
-counted(
-	declaration_member_method_signature_extern_protected,
-	'declaration.member.method.signature.extern.protected',
-	1
-);
+counted(declaration_member_method_signature_extern_protected, 1);
 const declaration_member_method_signature_extern_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.extern.protected.internal'>,
@@ -352348,11 +352104,7 @@ const declaration_member_method_signature_extern_protected_internal = (
 	refuseOtherPath('declaration.member.method.signature.extern.protected.internal', input);
 	return declaration_member_method_signature_extern_protected_internal$300(input);
 };
-counted(
-	declaration_member_method_signature_extern_protected_internal,
-	'declaration.member.method.signature.extern.protected.internal',
-	1
-);
+counted(declaration_member_method_signature_extern_protected_internal, 1);
 const declaration_member_method_signature_extern_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.extern.public'>,
@@ -352362,7 +352114,7 @@ const declaration_member_method_signature_extern_public = (
 	refuseOtherPath('declaration.member.method.signature.extern.public', input);
 	return declaration_member_method_signature_extern_public$300(input);
 };
-counted(declaration_member_method_signature_extern_public, 'declaration.member.method.signature.extern.public', 1);
+counted(declaration_member_method_signature_extern_public, 1);
 const declaration_member_method_signature_extern_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.extern.public.internal'>,
@@ -352372,11 +352124,7 @@ const declaration_member_method_signature_extern_public_internal = (
 	refuseOtherPath('declaration.member.method.signature.extern.public.internal', input);
 	return declaration_member_method_signature_extern_public_internal$300(input);
 };
-counted(
-	declaration_member_method_signature_extern_public_internal,
-	'declaration.member.method.signature.extern.public.internal',
-	1
-);
+counted(declaration_member_method_signature_extern_public_internal, 1);
 const declaration_member_method_signature_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.private'>,
@@ -352386,7 +352134,7 @@ const declaration_member_method_signature_private = (
 	refuseOtherPath('declaration.member.method.signature.private', input);
 	return declaration_member_method_signature_private$300(input);
 };
-counted(declaration_member_method_signature_private, 'declaration.member.method.signature.private', 1);
+counted(declaration_member_method_signature_private, 1);
 const declaration_member_method_signature_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.private.protected'>,
@@ -352396,11 +352144,7 @@ const declaration_member_method_signature_private_protected = (
 	refuseOtherPath('declaration.member.method.signature.private.protected', input);
 	return declaration_member_method_signature_private_protected$300(input);
 };
-counted(
-	declaration_member_method_signature_private_protected,
-	'declaration.member.method.signature.private.protected',
-	1
-);
+counted(declaration_member_method_signature_private_protected, 1);
 const declaration_member_method_signature_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.protected'>,
@@ -352410,7 +352154,7 @@ const declaration_member_method_signature_protected = (
 	refuseOtherPath('declaration.member.method.signature.protected', input);
 	return declaration_member_method_signature_protected$300(input);
 };
-counted(declaration_member_method_signature_protected, 'declaration.member.method.signature.protected', 1);
+counted(declaration_member_method_signature_protected, 1);
 const declaration_member_method_signature_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.protected.internal'>,
@@ -352420,11 +352164,7 @@ const declaration_member_method_signature_protected_internal = (
 	refuseOtherPath('declaration.member.method.signature.protected.internal', input);
 	return declaration_member_method_signature_protected_internal$300(input);
 };
-counted(
-	declaration_member_method_signature_protected_internal,
-	'declaration.member.method.signature.protected.internal',
-	1
-);
+counted(declaration_member_method_signature_protected_internal, 1);
 const declaration_member_method_signature_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.public'>,
@@ -352434,7 +352174,7 @@ const declaration_member_method_signature_public = (
 	refuseOtherPath('declaration.member.method.signature.public', input);
 	return declaration_member_method_signature_public$300(input);
 };
-counted(declaration_member_method_signature_public, 'declaration.member.method.signature.public', 1);
+counted(declaration_member_method_signature_public, 1);
 const declaration_member_method_signature_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.public.internal'>,
@@ -352444,7 +352184,7 @@ const declaration_member_method_signature_public_internal = (
 	refuseOtherPath('declaration.member.method.signature.public.internal', input);
 	return declaration_member_method_signature_public_internal$300(input);
 };
-counted(declaration_member_method_signature_public_internal, 'declaration.member.method.signature.public.internal', 1);
+counted(declaration_member_method_signature_public_internal, 1);
 const declaration_member_method_signature_static = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static'>,
@@ -352454,7 +352194,7 @@ const declaration_member_method_signature_static = (
 	refuseOtherPath('declaration.member.method.signature.static', input);
 	return declaration_member_method_signature_static$300(input);
 };
-counted(declaration_member_method_signature_static, 'declaration.member.method.signature.static', 1);
+counted(declaration_member_method_signature_static, 1);
 const declaration_member_method_signature_static_extern = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.extern'>,
@@ -352464,7 +352204,7 @@ const declaration_member_method_signature_static_extern = (
 	refuseOtherPath('declaration.member.method.signature.static.extern', input);
 	return declaration_member_method_signature_static_extern$300(input);
 };
-counted(declaration_member_method_signature_static_extern, 'declaration.member.method.signature.static.extern', 1);
+counted(declaration_member_method_signature_static_extern, 1);
 const declaration_member_method_signature_static_extern_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.extern.private'>,
@@ -352474,11 +352214,7 @@ const declaration_member_method_signature_static_extern_private = (
 	refuseOtherPath('declaration.member.method.signature.static.extern.private', input);
 	return declaration_member_method_signature_static_extern_private$300(input);
 };
-counted(
-	declaration_member_method_signature_static_extern_private,
-	'declaration.member.method.signature.static.extern.private',
-	1
-);
+counted(declaration_member_method_signature_static_extern_private, 1);
 const declaration_member_method_signature_static_extern_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.extern.private.protected'>,
@@ -352488,11 +352224,7 @@ const declaration_member_method_signature_static_extern_private_protected = (
 	refuseOtherPath('declaration.member.method.signature.static.extern.private.protected', input);
 	return declaration_member_method_signature_static_extern_private_protected$300(input);
 };
-counted(
-	declaration_member_method_signature_static_extern_private_protected,
-	'declaration.member.method.signature.static.extern.private.protected',
-	1
-);
+counted(declaration_member_method_signature_static_extern_private_protected, 1);
 const declaration_member_method_signature_static_extern_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.extern.protected'>,
@@ -352502,11 +352234,7 @@ const declaration_member_method_signature_static_extern_protected = (
 	refuseOtherPath('declaration.member.method.signature.static.extern.protected', input);
 	return declaration_member_method_signature_static_extern_protected$300(input);
 };
-counted(
-	declaration_member_method_signature_static_extern_protected,
-	'declaration.member.method.signature.static.extern.protected',
-	1
-);
+counted(declaration_member_method_signature_static_extern_protected, 1);
 const declaration_member_method_signature_static_extern_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.extern.protected.internal'>,
@@ -352516,11 +352244,7 @@ const declaration_member_method_signature_static_extern_protected_internal = (
 	refuseOtherPath('declaration.member.method.signature.static.extern.protected.internal', input);
 	return declaration_member_method_signature_static_extern_protected_internal$300(input);
 };
-counted(
-	declaration_member_method_signature_static_extern_protected_internal,
-	'declaration.member.method.signature.static.extern.protected.internal',
-	1
-);
+counted(declaration_member_method_signature_static_extern_protected_internal, 1);
 const declaration_member_method_signature_static_extern_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.extern.public'>,
@@ -352530,11 +352254,7 @@ const declaration_member_method_signature_static_extern_public = (
 	refuseOtherPath('declaration.member.method.signature.static.extern.public', input);
 	return declaration_member_method_signature_static_extern_public$300(input);
 };
-counted(
-	declaration_member_method_signature_static_extern_public,
-	'declaration.member.method.signature.static.extern.public',
-	1
-);
+counted(declaration_member_method_signature_static_extern_public, 1);
 const declaration_member_method_signature_static_extern_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.extern.public.internal'>,
@@ -352544,11 +352264,7 @@ const declaration_member_method_signature_static_extern_public_internal = (
 	refuseOtherPath('declaration.member.method.signature.static.extern.public.internal', input);
 	return declaration_member_method_signature_static_extern_public_internal$300(input);
 };
-counted(
-	declaration_member_method_signature_static_extern_public_internal,
-	'declaration.member.method.signature.static.extern.public.internal',
-	1
-);
+counted(declaration_member_method_signature_static_extern_public_internal, 1);
 const declaration_member_method_signature_static_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.private'>,
@@ -352558,7 +352274,7 @@ const declaration_member_method_signature_static_private = (
 	refuseOtherPath('declaration.member.method.signature.static.private', input);
 	return declaration_member_method_signature_static_private$300(input);
 };
-counted(declaration_member_method_signature_static_private, 'declaration.member.method.signature.static.private', 1);
+counted(declaration_member_method_signature_static_private, 1);
 const declaration_member_method_signature_static_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.private.protected'>,
@@ -352568,11 +352284,7 @@ const declaration_member_method_signature_static_private_protected = (
 	refuseOtherPath('declaration.member.method.signature.static.private.protected', input);
 	return declaration_member_method_signature_static_private_protected$300(input);
 };
-counted(
-	declaration_member_method_signature_static_private_protected,
-	'declaration.member.method.signature.static.private.protected',
-	1
-);
+counted(declaration_member_method_signature_static_private_protected, 1);
 const declaration_member_method_signature_static_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.protected'>,
@@ -352582,11 +352294,7 @@ const declaration_member_method_signature_static_protected = (
 	refuseOtherPath('declaration.member.method.signature.static.protected', input);
 	return declaration_member_method_signature_static_protected$300(input);
 };
-counted(
-	declaration_member_method_signature_static_protected,
-	'declaration.member.method.signature.static.protected',
-	1
-);
+counted(declaration_member_method_signature_static_protected, 1);
 const declaration_member_method_signature_static_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.protected.internal'>,
@@ -352596,11 +352304,7 @@ const declaration_member_method_signature_static_protected_internal = (
 	refuseOtherPath('declaration.member.method.signature.static.protected.internal', input);
 	return declaration_member_method_signature_static_protected_internal$300(input);
 };
-counted(
-	declaration_member_method_signature_static_protected_internal,
-	'declaration.member.method.signature.static.protected.internal',
-	1
-);
+counted(declaration_member_method_signature_static_protected_internal, 1);
 const declaration_member_method_signature_static_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.public'>,
@@ -352610,7 +352314,7 @@ const declaration_member_method_signature_static_public = (
 	refuseOtherPath('declaration.member.method.signature.static.public', input);
 	return declaration_member_method_signature_static_public$300(input);
 };
-counted(declaration_member_method_signature_static_public, 'declaration.member.method.signature.static.public', 1);
+counted(declaration_member_method_signature_static_public, 1);
 const declaration_member_method_signature_static_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.signature.static.public.internal'>,
@@ -352620,18 +352324,14 @@ const declaration_member_method_signature_static_public_internal = (
 	refuseOtherPath('declaration.member.method.signature.static.public.internal', input);
 	return declaration_member_method_signature_static_public_internal$300(input);
 };
-counted(
-	declaration_member_method_signature_static_public_internal,
-	'declaration.member.method.signature.static.public.internal',
-	1
-);
+counted(declaration_member_method_signature_static_public_internal, 1);
 const declaration_member_method_static = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>
 ): ReturnType<typeof b.methodDeclaration> => {
 	refuseOtherPath('declaration.member.method.static', input);
 	return declaration_member_method_static$300(input);
 };
-counted(declaration_member_method_static, 'declaration.member.method.static', 1);
+counted(declaration_member_method_static, 1);
 const declaration_member_method_static_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.static.private'>,
@@ -352641,7 +352341,7 @@ const declaration_member_method_static_private = (
 	refuseOtherPath('declaration.member.method.static.private', input);
 	return declaration_member_method_static_private$300(input);
 };
-counted(declaration_member_method_static_private, 'declaration.member.method.static.private', 1);
+counted(declaration_member_method_static_private, 1);
 const declaration_member_method_static_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.static.private.protected'>,
@@ -352651,7 +352351,7 @@ const declaration_member_method_static_private_protected = (
 	refuseOtherPath('declaration.member.method.static.private.protected', input);
 	return declaration_member_method_static_private_protected$300(input);
 };
-counted(declaration_member_method_static_private_protected, 'declaration.member.method.static.private.protected', 1);
+counted(declaration_member_method_static_private_protected, 1);
 const declaration_member_method_static_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.static.protected'>,
@@ -352661,7 +352361,7 @@ const declaration_member_method_static_protected = (
 	refuseOtherPath('declaration.member.method.static.protected', input);
 	return declaration_member_method_static_protected$300(input);
 };
-counted(declaration_member_method_static_protected, 'declaration.member.method.static.protected', 1);
+counted(declaration_member_method_static_protected, 1);
 const declaration_member_method_static_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.static.protected.internal'>,
@@ -352671,7 +352371,7 @@ const declaration_member_method_static_protected_internal = (
 	refuseOtherPath('declaration.member.method.static.protected.internal', input);
 	return declaration_member_method_static_protected_internal$300(input);
 };
-counted(declaration_member_method_static_protected_internal, 'declaration.member.method.static.protected.internal', 1);
+counted(declaration_member_method_static_protected_internal, 1);
 const declaration_member_method_static_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.static.public'>,
@@ -352681,7 +352381,7 @@ const declaration_member_method_static_public = (
 	refuseOtherPath('declaration.member.method.static.public', input);
 	return declaration_member_method_static_public$300(input);
 };
-counted(declaration_member_method_static_public, 'declaration.member.method.static.public', 1);
+counted(declaration_member_method_static_public, 1);
 const declaration_member_method_static_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.method.static.public.internal'>,
@@ -352691,7 +352391,7 @@ const declaration_member_method_static_public_internal = (
 	refuseOtherPath('declaration.member.method.static.public.internal', input);
 	return declaration_member_method_static_public_internal$300(input);
 };
-counted(declaration_member_method_static_public_internal, 'declaration.member.method.static.public.internal', 1);
+counted(declaration_member_method_static_public_internal, 1);
 const declaration_member_operator_arithmetic_add = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.add'>,
@@ -352701,7 +352401,7 @@ const declaration_member_operator_arithmetic_add = (
 	refuseOtherPath('declaration.member.operator.arithmetic.add', input);
 	return declaration_member_operator_arithmetic_add$292(input);
 };
-counted(declaration_member_operator_arithmetic_add, 'declaration.member.operator.arithmetic.add', 1);
+counted(declaration_member_operator_arithmetic_add, 1);
 const declaration_member_operator_arithmetic_add_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.add.public'>,
@@ -352711,7 +352411,7 @@ const declaration_member_operator_arithmetic_add_public = (
 	refuseOtherPath('declaration.member.operator.arithmetic.add.public', input);
 	return declaration_member_operator_arithmetic_add_public$292(input);
 };
-counted(declaration_member_operator_arithmetic_add_public, 'declaration.member.operator.arithmetic.add.public', 1);
+counted(declaration_member_operator_arithmetic_add_public, 1);
 const declaration_member_operator_arithmetic_divide = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.divide'>,
@@ -352721,7 +352421,7 @@ const declaration_member_operator_arithmetic_divide = (
 	refuseOtherPath('declaration.member.operator.arithmetic.divide', input);
 	return declaration_member_operator_arithmetic_divide$292(input);
 };
-counted(declaration_member_operator_arithmetic_divide, 'declaration.member.operator.arithmetic.divide', 1);
+counted(declaration_member_operator_arithmetic_divide, 1);
 const declaration_member_operator_arithmetic_divide_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.divide.public'>,
@@ -352731,11 +352431,7 @@ const declaration_member_operator_arithmetic_divide_public = (
 	refuseOtherPath('declaration.member.operator.arithmetic.divide.public', input);
 	return declaration_member_operator_arithmetic_divide_public$292(input);
 };
-counted(
-	declaration_member_operator_arithmetic_divide_public,
-	'declaration.member.operator.arithmetic.divide.public',
-	1
-);
+counted(declaration_member_operator_arithmetic_divide_public, 1);
 const declaration_member_operator_arithmetic_modulo = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.modulo'>,
@@ -352745,7 +352441,7 @@ const declaration_member_operator_arithmetic_modulo = (
 	refuseOtherPath('declaration.member.operator.arithmetic.modulo', input);
 	return declaration_member_operator_arithmetic_modulo$292(input);
 };
-counted(declaration_member_operator_arithmetic_modulo, 'declaration.member.operator.arithmetic.modulo', 1);
+counted(declaration_member_operator_arithmetic_modulo, 1);
 const declaration_member_operator_arithmetic_modulo_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.modulo.public'>,
@@ -352755,11 +352451,7 @@ const declaration_member_operator_arithmetic_modulo_public = (
 	refuseOtherPath('declaration.member.operator.arithmetic.modulo.public', input);
 	return declaration_member_operator_arithmetic_modulo_public$292(input);
 };
-counted(
-	declaration_member_operator_arithmetic_modulo_public,
-	'declaration.member.operator.arithmetic.modulo.public',
-	1
-);
+counted(declaration_member_operator_arithmetic_modulo_public, 1);
 const declaration_member_operator_arithmetic_multiply = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.multiply'>,
@@ -352769,7 +352461,7 @@ const declaration_member_operator_arithmetic_multiply = (
 	refuseOtherPath('declaration.member.operator.arithmetic.multiply', input);
 	return declaration_member_operator_arithmetic_multiply$292(input);
 };
-counted(declaration_member_operator_arithmetic_multiply, 'declaration.member.operator.arithmetic.multiply', 1);
+counted(declaration_member_operator_arithmetic_multiply, 1);
 const declaration_member_operator_arithmetic_multiply_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.multiply.public'>,
@@ -352779,11 +352471,7 @@ const declaration_member_operator_arithmetic_multiply_public = (
 	refuseOtherPath('declaration.member.operator.arithmetic.multiply.public', input);
 	return declaration_member_operator_arithmetic_multiply_public$292(input);
 };
-counted(
-	declaration_member_operator_arithmetic_multiply_public,
-	'declaration.member.operator.arithmetic.multiply.public',
-	1
-);
+counted(declaration_member_operator_arithmetic_multiply_public, 1);
 const declaration_member_operator_arithmetic_subtract = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.subtract'>,
@@ -352793,7 +352481,7 @@ const declaration_member_operator_arithmetic_subtract = (
 	refuseOtherPath('declaration.member.operator.arithmetic.subtract', input);
 	return declaration_member_operator_arithmetic_subtract$292(input);
 };
-counted(declaration_member_operator_arithmetic_subtract, 'declaration.member.operator.arithmetic.subtract', 1);
+counted(declaration_member_operator_arithmetic_subtract, 1);
 const declaration_member_operator_arithmetic_subtract_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.arithmetic.subtract.public'>,
@@ -352803,11 +352491,7 @@ const declaration_member_operator_arithmetic_subtract_public = (
 	refuseOtherPath('declaration.member.operator.arithmetic.subtract.public', input);
 	return declaration_member_operator_arithmetic_subtract_public$292(input);
 };
-counted(
-	declaration_member_operator_arithmetic_subtract_public,
-	'declaration.member.operator.arithmetic.subtract.public',
-	1
-);
+counted(declaration_member_operator_arithmetic_subtract_public, 1);
 const declaration_member_operator_bitwise_and = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.bitwise.and'>,
@@ -352817,7 +352501,7 @@ const declaration_member_operator_bitwise_and = (
 	refuseOtherPath('declaration.member.operator.bitwise.and', input);
 	return declaration_member_operator_bitwise_and$292(input);
 };
-counted(declaration_member_operator_bitwise_and, 'declaration.member.operator.bitwise.and', 1);
+counted(declaration_member_operator_bitwise_and, 1);
 const declaration_member_operator_bitwise_and_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.bitwise.and.public'>,
@@ -352827,7 +352511,7 @@ const declaration_member_operator_bitwise_and_public = (
 	refuseOtherPath('declaration.member.operator.bitwise.and.public', input);
 	return declaration_member_operator_bitwise_and_public$292(input);
 };
-counted(declaration_member_operator_bitwise_and_public, 'declaration.member.operator.bitwise.and.public', 1);
+counted(declaration_member_operator_bitwise_and_public, 1);
 const declaration_member_operator_bitwise_or = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.bitwise.or'>,
@@ -352837,7 +352521,7 @@ const declaration_member_operator_bitwise_or = (
 	refuseOtherPath('declaration.member.operator.bitwise.or', input);
 	return declaration_member_operator_bitwise_or$292(input);
 };
-counted(declaration_member_operator_bitwise_or, 'declaration.member.operator.bitwise.or', 1);
+counted(declaration_member_operator_bitwise_or, 1);
 const declaration_member_operator_bitwise_or_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.bitwise.or.public'>,
@@ -352847,7 +352531,7 @@ const declaration_member_operator_bitwise_or_public = (
 	refuseOtherPath('declaration.member.operator.bitwise.or.public', input);
 	return declaration_member_operator_bitwise_or_public$292(input);
 };
-counted(declaration_member_operator_bitwise_or_public, 'declaration.member.operator.bitwise.or.public', 1);
+counted(declaration_member_operator_bitwise_or_public, 1);
 const declaration_member_operator_bitwise_xor = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.bitwise.xor'>,
@@ -352857,7 +352541,7 @@ const declaration_member_operator_bitwise_xor = (
 	refuseOtherPath('declaration.member.operator.bitwise.xor', input);
 	return declaration_member_operator_bitwise_xor$292(input);
 };
-counted(declaration_member_operator_bitwise_xor, 'declaration.member.operator.bitwise.xor', 1);
+counted(declaration_member_operator_bitwise_xor, 1);
 const declaration_member_operator_bitwise_xor_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.bitwise.xor.public'>,
@@ -352867,7 +352551,7 @@ const declaration_member_operator_bitwise_xor_public = (
 	refuseOtherPath('declaration.member.operator.bitwise.xor.public', input);
 	return declaration_member_operator_bitwise_xor_public$292(input);
 };
-counted(declaration_member_operator_bitwise_xor_public, 'declaration.member.operator.bitwise.xor.public', 1);
+counted(declaration_member_operator_bitwise_xor_public, 1);
 const declaration_member_operator_boolean_false = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.boolean.false'>,
@@ -352877,7 +352561,7 @@ const declaration_member_operator_boolean_false = (
 	refuseOtherPath('declaration.member.operator.boolean.false', input);
 	return declaration_member_operator_boolean_false$292(input);
 };
-counted(declaration_member_operator_boolean_false, 'declaration.member.operator.boolean.false', 1);
+counted(declaration_member_operator_boolean_false, 1);
 const declaration_member_operator_boolean_false_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.boolean.false.public'>,
@@ -352887,7 +352571,7 @@ const declaration_member_operator_boolean_false_public = (
 	refuseOtherPath('declaration.member.operator.boolean.false.public', input);
 	return declaration_member_operator_boolean_false_public$292(input);
 };
-counted(declaration_member_operator_boolean_false_public, 'declaration.member.operator.boolean.false.public', 1);
+counted(declaration_member_operator_boolean_false_public, 1);
 const declaration_member_operator_boolean_true = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.boolean.true'>,
@@ -352897,7 +352581,7 @@ const declaration_member_operator_boolean_true = (
 	refuseOtherPath('declaration.member.operator.boolean.true', input);
 	return declaration_member_operator_boolean_true$292(input);
 };
-counted(declaration_member_operator_boolean_true, 'declaration.member.operator.boolean.true', 1);
+counted(declaration_member_operator_boolean_true, 1);
 const declaration_member_operator_boolean_true_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.boolean.true.public'>,
@@ -352907,7 +352591,7 @@ const declaration_member_operator_boolean_true_public = (
 	refuseOtherPath('declaration.member.operator.boolean.true.public', input);
 	return declaration_member_operator_boolean_true_public$292(input);
 };
-counted(declaration_member_operator_boolean_true_public, 'declaration.member.operator.boolean.true.public', 1);
+counted(declaration_member_operator_boolean_true_public, 1);
 const declaration_member_operator_comparison_equal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.equal'>,
@@ -352917,7 +352601,7 @@ const declaration_member_operator_comparison_equal = (
 	refuseOtherPath('declaration.member.operator.comparison.equal', input);
 	return declaration_member_operator_comparison_equal$292(input);
 };
-counted(declaration_member_operator_comparison_equal, 'declaration.member.operator.comparison.equal', 1);
+counted(declaration_member_operator_comparison_equal, 1);
 const declaration_member_operator_comparison_equal_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.equal.public'>,
@@ -352927,7 +352611,7 @@ const declaration_member_operator_comparison_equal_public = (
 	refuseOtherPath('declaration.member.operator.comparison.equal.public', input);
 	return declaration_member_operator_comparison_equal_public$292(input);
 };
-counted(declaration_member_operator_comparison_equal_public, 'declaration.member.operator.comparison.equal.public', 1);
+counted(declaration_member_operator_comparison_equal_public, 1);
 const declaration_member_operator_comparison_greater = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.greater'>,
@@ -352937,7 +352621,7 @@ const declaration_member_operator_comparison_greater = (
 	refuseOtherPath('declaration.member.operator.comparison.greater', input);
 	return declaration_member_operator_comparison_greater$292(input);
 };
-counted(declaration_member_operator_comparison_greater, 'declaration.member.operator.comparison.greater', 1);
+counted(declaration_member_operator_comparison_greater, 1);
 const declaration_member_operator_comparison_greater_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.greater.public'>,
@@ -352947,11 +352631,7 @@ const declaration_member_operator_comparison_greater_public = (
 	refuseOtherPath('declaration.member.operator.comparison.greater.public', input);
 	return declaration_member_operator_comparison_greater_public$292(input);
 };
-counted(
-	declaration_member_operator_comparison_greater_public,
-	'declaration.member.operator.comparison.greater.public',
-	1
-);
+counted(declaration_member_operator_comparison_greater_public, 1);
 const declaration_member_operator_comparison_greater_equal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.greater_equal'>,
@@ -352961,11 +352641,7 @@ const declaration_member_operator_comparison_greater_equal = (
 	refuseOtherPath('declaration.member.operator.comparison.greater_equal', input);
 	return declaration_member_operator_comparison_greater_equal$292(input);
 };
-counted(
-	declaration_member_operator_comparison_greater_equal,
-	'declaration.member.operator.comparison.greater_equal',
-	1
-);
+counted(declaration_member_operator_comparison_greater_equal, 1);
 const declaration_member_operator_comparison_greater_equal_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.greater_equal.public'>,
@@ -352975,11 +352651,7 @@ const declaration_member_operator_comparison_greater_equal_public = (
 	refuseOtherPath('declaration.member.operator.comparison.greater_equal.public', input);
 	return declaration_member_operator_comparison_greater_equal_public$292(input);
 };
-counted(
-	declaration_member_operator_comparison_greater_equal_public,
-	'declaration.member.operator.comparison.greater_equal.public',
-	1
-);
+counted(declaration_member_operator_comparison_greater_equal_public, 1);
 const declaration_member_operator_comparison_less = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.less'>,
@@ -352989,7 +352661,7 @@ const declaration_member_operator_comparison_less = (
 	refuseOtherPath('declaration.member.operator.comparison.less', input);
 	return declaration_member_operator_comparison_less$292(input);
 };
-counted(declaration_member_operator_comparison_less, 'declaration.member.operator.comparison.less', 1);
+counted(declaration_member_operator_comparison_less, 1);
 const declaration_member_operator_comparison_less_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.less.public'>,
@@ -352999,7 +352671,7 @@ const declaration_member_operator_comparison_less_public = (
 	refuseOtherPath('declaration.member.operator.comparison.less.public', input);
 	return declaration_member_operator_comparison_less_public$292(input);
 };
-counted(declaration_member_operator_comparison_less_public, 'declaration.member.operator.comparison.less.public', 1);
+counted(declaration_member_operator_comparison_less_public, 1);
 const declaration_member_operator_comparison_less_equal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.less_equal'>,
@@ -353009,7 +352681,7 @@ const declaration_member_operator_comparison_less_equal = (
 	refuseOtherPath('declaration.member.operator.comparison.less_equal', input);
 	return declaration_member_operator_comparison_less_equal$292(input);
 };
-counted(declaration_member_operator_comparison_less_equal, 'declaration.member.operator.comparison.less_equal', 1);
+counted(declaration_member_operator_comparison_less_equal, 1);
 const declaration_member_operator_comparison_less_equal_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.less_equal.public'>,
@@ -353019,11 +352691,7 @@ const declaration_member_operator_comparison_less_equal_public = (
 	refuseOtherPath('declaration.member.operator.comparison.less_equal.public', input);
 	return declaration_member_operator_comparison_less_equal_public$292(input);
 };
-counted(
-	declaration_member_operator_comparison_less_equal_public,
-	'declaration.member.operator.comparison.less_equal.public',
-	1
-);
+counted(declaration_member_operator_comparison_less_equal_public, 1);
 const declaration_member_operator_comparison_not_equal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.not_equal'>,
@@ -353033,7 +352701,7 @@ const declaration_member_operator_comparison_not_equal = (
 	refuseOtherPath('declaration.member.operator.comparison.not_equal', input);
 	return declaration_member_operator_comparison_not_equal$292(input);
 };
-counted(declaration_member_operator_comparison_not_equal, 'declaration.member.operator.comparison.not_equal', 1);
+counted(declaration_member_operator_comparison_not_equal, 1);
 const declaration_member_operator_comparison_not_equal_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.comparison.not_equal.public'>,
@@ -353043,11 +352711,7 @@ const declaration_member_operator_comparison_not_equal_public = (
 	refuseOtherPath('declaration.member.operator.comparison.not_equal.public', input);
 	return declaration_member_operator_comparison_not_equal_public$292(input);
 };
-counted(
-	declaration_member_operator_comparison_not_equal_public,
-	'declaration.member.operator.comparison.not_equal.public',
-	1
-);
+counted(declaration_member_operator_comparison_not_equal_public, 1);
 const declaration_member_operator_conversion_explicit = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.conversion.explicit'>,
@@ -353057,7 +352721,7 @@ const declaration_member_operator_conversion_explicit = (
 	refuseOtherPath('declaration.member.operator.conversion.explicit', input);
 	return declaration_member_operator_conversion_explicit$293(input);
 };
-counted(declaration_member_operator_conversion_explicit, 'declaration.member.operator.conversion.explicit', 1);
+counted(declaration_member_operator_conversion_explicit, 1);
 const declaration_member_operator_conversion_explicit_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.conversion.explicit.public'>,
@@ -353067,11 +352731,7 @@ const declaration_member_operator_conversion_explicit_public = (
 	refuseOtherPath('declaration.member.operator.conversion.explicit.public', input);
 	return declaration_member_operator_conversion_explicit_public$293(input);
 };
-counted(
-	declaration_member_operator_conversion_explicit_public,
-	'declaration.member.operator.conversion.explicit.public',
-	1
-);
+counted(declaration_member_operator_conversion_explicit_public, 1);
 const declaration_member_operator_conversion_implicit = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.conversion.implicit'>,
@@ -353081,7 +352741,7 @@ const declaration_member_operator_conversion_implicit = (
 	refuseOtherPath('declaration.member.operator.conversion.implicit', input);
 	return declaration_member_operator_conversion_implicit$293(input);
 };
-counted(declaration_member_operator_conversion_implicit, 'declaration.member.operator.conversion.implicit', 1);
+counted(declaration_member_operator_conversion_implicit, 1);
 const declaration_member_operator_conversion_implicit_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.conversion.implicit.public'>,
@@ -353091,11 +352751,7 @@ const declaration_member_operator_conversion_implicit_public = (
 	refuseOtherPath('declaration.member.operator.conversion.implicit.public', input);
 	return declaration_member_operator_conversion_implicit_public$293(input);
 };
-counted(
-	declaration_member_operator_conversion_implicit_public,
-	'declaration.member.operator.conversion.implicit.public',
-	1
-);
+counted(declaration_member_operator_conversion_implicit_public, 1);
 const declaration_member_operator_shift_left = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.shift.left'>,
@@ -353105,7 +352761,7 @@ const declaration_member_operator_shift_left = (
 	refuseOtherPath('declaration.member.operator.shift.left', input);
 	return declaration_member_operator_shift_left$292(input);
 };
-counted(declaration_member_operator_shift_left, 'declaration.member.operator.shift.left', 1);
+counted(declaration_member_operator_shift_left, 1);
 const declaration_member_operator_shift_left_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.shift.left.public'>,
@@ -353115,7 +352771,7 @@ const declaration_member_operator_shift_left_public = (
 	refuseOtherPath('declaration.member.operator.shift.left.public', input);
 	return declaration_member_operator_shift_left_public$292(input);
 };
-counted(declaration_member_operator_shift_left_public, 'declaration.member.operator.shift.left.public', 1);
+counted(declaration_member_operator_shift_left_public, 1);
 const declaration_member_operator_shift_right = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.shift.right'>,
@@ -353125,7 +352781,7 @@ const declaration_member_operator_shift_right = (
 	refuseOtherPath('declaration.member.operator.shift.right', input);
 	return declaration_member_operator_shift_right$292(input);
 };
-counted(declaration_member_operator_shift_right, 'declaration.member.operator.shift.right', 1);
+counted(declaration_member_operator_shift_right, 1);
 const declaration_member_operator_shift_right_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.shift.right.public'>,
@@ -353135,7 +352791,7 @@ const declaration_member_operator_shift_right_public = (
 	refuseOtherPath('declaration.member.operator.shift.right.public', input);
 	return declaration_member_operator_shift_right_public$292(input);
 };
-counted(declaration_member_operator_shift_right_public, 'declaration.member.operator.shift.right.public', 1);
+counted(declaration_member_operator_shift_right_public, 1);
 const declaration_member_operator_shift_right_unsigned = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.shift.right_unsigned'>,
@@ -353145,7 +352801,7 @@ const declaration_member_operator_shift_right_unsigned = (
 	refuseOtherPath('declaration.member.operator.shift.right_unsigned', input);
 	return declaration_member_operator_shift_right_unsigned$292(input);
 };
-counted(declaration_member_operator_shift_right_unsigned, 'declaration.member.operator.shift.right_unsigned', 1);
+counted(declaration_member_operator_shift_right_unsigned, 1);
 const declaration_member_operator_shift_right_unsigned_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.shift.right_unsigned.public'>,
@@ -353155,11 +352811,7 @@ const declaration_member_operator_shift_right_unsigned_public = (
 	refuseOtherPath('declaration.member.operator.shift.right_unsigned.public', input);
 	return declaration_member_operator_shift_right_unsigned_public$292(input);
 };
-counted(
-	declaration_member_operator_shift_right_unsigned_public,
-	'declaration.member.operator.shift.right_unsigned.public',
-	1
-);
+counted(declaration_member_operator_shift_right_unsigned_public, 1);
 const declaration_member_operator_unary_bitwise_not = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.unary.bitwise_not'>,
@@ -353169,7 +352821,7 @@ const declaration_member_operator_unary_bitwise_not = (
 	refuseOtherPath('declaration.member.operator.unary.bitwise_not', input);
 	return declaration_member_operator_unary_bitwise_not$292(input);
 };
-counted(declaration_member_operator_unary_bitwise_not, 'declaration.member.operator.unary.bitwise_not', 1);
+counted(declaration_member_operator_unary_bitwise_not, 1);
 const declaration_member_operator_unary_bitwise_not_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.unary.bitwise_not.public'>,
@@ -353179,11 +352831,7 @@ const declaration_member_operator_unary_bitwise_not_public = (
 	refuseOtherPath('declaration.member.operator.unary.bitwise_not.public', input);
 	return declaration_member_operator_unary_bitwise_not_public$292(input);
 };
-counted(
-	declaration_member_operator_unary_bitwise_not_public,
-	'declaration.member.operator.unary.bitwise_not.public',
-	1
-);
+counted(declaration_member_operator_unary_bitwise_not_public, 1);
 const declaration_member_operator_unary_not = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.unary.not'>,
@@ -353193,7 +352841,7 @@ const declaration_member_operator_unary_not = (
 	refuseOtherPath('declaration.member.operator.unary.not', input);
 	return declaration_member_operator_unary_not$292(input);
 };
-counted(declaration_member_operator_unary_not, 'declaration.member.operator.unary.not', 1);
+counted(declaration_member_operator_unary_not, 1);
 const declaration_member_operator_unary_not_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.unary.not.public'>,
@@ -353203,7 +352851,7 @@ const declaration_member_operator_unary_not_public = (
 	refuseOtherPath('declaration.member.operator.unary.not.public', input);
 	return declaration_member_operator_unary_not_public$292(input);
 };
-counted(declaration_member_operator_unary_not_public, 'declaration.member.operator.unary.not.public', 1);
+counted(declaration_member_operator_unary_not_public, 1);
 const declaration_member_operator_update_decrement = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.update.decrement'>,
@@ -353213,7 +352861,7 @@ const declaration_member_operator_update_decrement = (
 	refuseOtherPath('declaration.member.operator.update.decrement', input);
 	return declaration_member_operator_update_decrement$292(input);
 };
-counted(declaration_member_operator_update_decrement, 'declaration.member.operator.update.decrement', 1);
+counted(declaration_member_operator_update_decrement, 1);
 const declaration_member_operator_update_decrement_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.update.decrement.public'>,
@@ -353223,7 +352871,7 @@ const declaration_member_operator_update_decrement_public = (
 	refuseOtherPath('declaration.member.operator.update.decrement.public', input);
 	return declaration_member_operator_update_decrement_public$292(input);
 };
-counted(declaration_member_operator_update_decrement_public, 'declaration.member.operator.update.decrement.public', 1);
+counted(declaration_member_operator_update_decrement_public, 1);
 const declaration_member_operator_update_increment = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.update.increment'>,
@@ -353233,7 +352881,7 @@ const declaration_member_operator_update_increment = (
 	refuseOtherPath('declaration.member.operator.update.increment', input);
 	return declaration_member_operator_update_increment$292(input);
 };
-counted(declaration_member_operator_update_increment, 'declaration.member.operator.update.increment', 1);
+counted(declaration_member_operator_update_increment, 1);
 const declaration_member_operator_update_increment_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.operator.update.increment.public'>,
@@ -353243,21 +352891,21 @@ const declaration_member_operator_update_increment_public = (
 	refuseOtherPath('declaration.member.operator.update.increment.public', input);
 	return declaration_member_operator_update_increment_public$292(input);
 };
-counted(declaration_member_operator_update_increment_public, 'declaration.member.operator.update.increment.public', 1);
+counted(declaration_member_operator_update_increment_public, 1);
 const declaration_member_property = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.property'>, declaration_member_property$Slots>
 ): ReturnType<typeof b.propertyDeclaration> => {
 	refuseOtherPath('declaration.member.property', input);
 	return declaration_member_property$307(input);
 };
-counted(declaration_member_property, 'declaration.member.property', 1);
+counted(declaration_member_property, 1);
 const declaration_member_property_extern = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.property.extern'>, declaration_member_property_extern$Slots>
 ): ReturnType<typeof b.propertyDeclaration> => {
 	refuseOtherPath('declaration.member.property.extern', input);
 	return declaration_member_property_extern$307(input);
 };
-counted(declaration_member_property_extern, 'declaration.member.property.extern', 1);
+counted(declaration_member_property_extern, 1);
 const declaration_member_property_extern_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.extern.private'>,
@@ -353267,7 +352915,7 @@ const declaration_member_property_extern_private = (
 	refuseOtherPath('declaration.member.property.extern.private', input);
 	return declaration_member_property_extern_private$307(input);
 };
-counted(declaration_member_property_extern_private, 'declaration.member.property.extern.private', 1);
+counted(declaration_member_property_extern_private, 1);
 const declaration_member_property_extern_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.extern.private.protected'>,
@@ -353277,11 +352925,7 @@ const declaration_member_property_extern_private_protected = (
 	refuseOtherPath('declaration.member.property.extern.private.protected', input);
 	return declaration_member_property_extern_private_protected$307(input);
 };
-counted(
-	declaration_member_property_extern_private_protected,
-	'declaration.member.property.extern.private.protected',
-	1
-);
+counted(declaration_member_property_extern_private_protected, 1);
 const declaration_member_property_extern_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.extern.protected'>,
@@ -353291,7 +352935,7 @@ const declaration_member_property_extern_protected = (
 	refuseOtherPath('declaration.member.property.extern.protected', input);
 	return declaration_member_property_extern_protected$307(input);
 };
-counted(declaration_member_property_extern_protected, 'declaration.member.property.extern.protected', 1);
+counted(declaration_member_property_extern_protected, 1);
 const declaration_member_property_extern_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.extern.protected.internal'>,
@@ -353301,11 +352945,7 @@ const declaration_member_property_extern_protected_internal = (
 	refuseOtherPath('declaration.member.property.extern.protected.internal', input);
 	return declaration_member_property_extern_protected_internal$307(input);
 };
-counted(
-	declaration_member_property_extern_protected_internal,
-	'declaration.member.property.extern.protected.internal',
-	1
-);
+counted(declaration_member_property_extern_protected_internal, 1);
 const declaration_member_property_extern_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.extern.public'>,
@@ -353315,7 +352955,7 @@ const declaration_member_property_extern_public = (
 	refuseOtherPath('declaration.member.property.extern.public', input);
 	return declaration_member_property_extern_public$307(input);
 };
-counted(declaration_member_property_extern_public, 'declaration.member.property.extern.public', 1);
+counted(declaration_member_property_extern_public, 1);
 const declaration_member_property_extern_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.extern.public.internal'>,
@@ -353325,7 +352965,7 @@ const declaration_member_property_extern_public_internal = (
 	refuseOtherPath('declaration.member.property.extern.public.internal', input);
 	return declaration_member_property_extern_public_internal$307(input);
 };
-counted(declaration_member_property_extern_public_internal, 'declaration.member.property.extern.public.internal', 1);
+counted(declaration_member_property_extern_public_internal, 1);
 const declaration_member_property_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.private'>,
@@ -353335,7 +352975,7 @@ const declaration_member_property_private = (
 	refuseOtherPath('declaration.member.property.private', input);
 	return declaration_member_property_private$307(input);
 };
-counted(declaration_member_property_private, 'declaration.member.property.private', 1);
+counted(declaration_member_property_private, 1);
 const declaration_member_property_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.private.protected'>,
@@ -353345,7 +352985,7 @@ const declaration_member_property_private_protected = (
 	refuseOtherPath('declaration.member.property.private.protected', input);
 	return declaration_member_property_private_protected$307(input);
 };
-counted(declaration_member_property_private_protected, 'declaration.member.property.private.protected', 1);
+counted(declaration_member_property_private_protected, 1);
 const declaration_member_property_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.protected'>,
@@ -353355,7 +352995,7 @@ const declaration_member_property_protected = (
 	refuseOtherPath('declaration.member.property.protected', input);
 	return declaration_member_property_protected$307(input);
 };
-counted(declaration_member_property_protected, 'declaration.member.property.protected', 1);
+counted(declaration_member_property_protected, 1);
 const declaration_member_property_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.protected.internal'>,
@@ -353365,14 +353005,14 @@ const declaration_member_property_protected_internal = (
 	refuseOtherPath('declaration.member.property.protected.internal', input);
 	return declaration_member_property_protected_internal$307(input);
 };
-counted(declaration_member_property_protected_internal, 'declaration.member.property.protected.internal', 1);
+counted(declaration_member_property_protected_internal, 1);
 const declaration_member_property_public = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.property.public'>, declaration_member_property_public$Slots>
 ): ReturnType<typeof b.propertyDeclaration> => {
 	refuseOtherPath('declaration.member.property.public', input);
 	return declaration_member_property_public$307(input);
 };
-counted(declaration_member_property_public, 'declaration.member.property.public', 1);
+counted(declaration_member_property_public, 1);
 const declaration_member_property_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.public.internal'>,
@@ -353382,7 +353022,7 @@ const declaration_member_property_public_internal = (
 	refuseOtherPath('declaration.member.property.public.internal', input);
 	return declaration_member_property_public_internal$307(input);
 };
-counted(declaration_member_property_public_internal, 'declaration.member.property.public.internal', 1);
+counted(declaration_member_property_public_internal, 1);
 const declaration_member_property_signature_abstract = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.signature.abstract'>,
@@ -353392,7 +353032,7 @@ const declaration_member_property_signature_abstract = (
 	refuseOtherPath('declaration.member.property.signature.abstract', input);
 	return declaration_member_property_signature_abstract$307(input);
 };
-counted(declaration_member_property_signature_abstract, 'declaration.member.property.signature.abstract', 1);
+counted(declaration_member_property_signature_abstract, 1);
 const declaration_member_property_signature_abstract_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.signature.abstract.private'>,
@@ -353402,11 +353042,7 @@ const declaration_member_property_signature_abstract_private = (
 	refuseOtherPath('declaration.member.property.signature.abstract.private', input);
 	return declaration_member_property_signature_abstract_private$307(input);
 };
-counted(
-	declaration_member_property_signature_abstract_private,
-	'declaration.member.property.signature.abstract.private',
-	1
-);
+counted(declaration_member_property_signature_abstract_private, 1);
 const declaration_member_property_signature_abstract_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.signature.abstract.private.protected'>,
@@ -353416,11 +353052,7 @@ const declaration_member_property_signature_abstract_private_protected = (
 	refuseOtherPath('declaration.member.property.signature.abstract.private.protected', input);
 	return declaration_member_property_signature_abstract_private_protected$307(input);
 };
-counted(
-	declaration_member_property_signature_abstract_private_protected,
-	'declaration.member.property.signature.abstract.private.protected',
-	1
-);
+counted(declaration_member_property_signature_abstract_private_protected, 1);
 const declaration_member_property_signature_abstract_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.signature.abstract.protected'>,
@@ -353430,11 +353062,7 @@ const declaration_member_property_signature_abstract_protected = (
 	refuseOtherPath('declaration.member.property.signature.abstract.protected', input);
 	return declaration_member_property_signature_abstract_protected$307(input);
 };
-counted(
-	declaration_member_property_signature_abstract_protected,
-	'declaration.member.property.signature.abstract.protected',
-	1
-);
+counted(declaration_member_property_signature_abstract_protected, 1);
 const declaration_member_property_signature_abstract_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.signature.abstract.protected.internal'>,
@@ -353444,11 +353072,7 @@ const declaration_member_property_signature_abstract_protected_internal = (
 	refuseOtherPath('declaration.member.property.signature.abstract.protected.internal', input);
 	return declaration_member_property_signature_abstract_protected_internal$307(input);
 };
-counted(
-	declaration_member_property_signature_abstract_protected_internal,
-	'declaration.member.property.signature.abstract.protected.internal',
-	1
-);
+counted(declaration_member_property_signature_abstract_protected_internal, 1);
 const declaration_member_property_signature_abstract_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.signature.abstract.public'>,
@@ -353458,11 +353082,7 @@ const declaration_member_property_signature_abstract_public = (
 	refuseOtherPath('declaration.member.property.signature.abstract.public', input);
 	return declaration_member_property_signature_abstract_public$307(input);
 };
-counted(
-	declaration_member_property_signature_abstract_public,
-	'declaration.member.property.signature.abstract.public',
-	1
-);
+counted(declaration_member_property_signature_abstract_public, 1);
 const declaration_member_property_signature_abstract_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.member.property.signature.abstract.public.internal'>,
@@ -353472,25 +353092,21 @@ const declaration_member_property_signature_abstract_public_internal = (
 	refuseOtherPath('declaration.member.property.signature.abstract.public.internal', input);
 	return declaration_member_property_signature_abstract_public_internal$307(input);
 };
-counted(
-	declaration_member_property_signature_abstract_public_internal,
-	'declaration.member.property.signature.abstract.public.internal',
-	1
-);
+counted(declaration_member_property_signature_abstract_public_internal, 1);
 const declaration_module = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.module'>, declaration_module$Slots>
 ): ReturnType<typeof b.namespaceDeclaration> => {
 	refuseOtherPath('declaration.module', input);
 	return declaration_module$267(input);
 };
-counted(declaration_module, 'declaration.module', 1);
+counted(declaration_module, 1);
 const declaration_module_file_scoped = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.module.file_scoped'>, declaration_module_file_scoped$Slots>
 ): ReturnType<typeof b.fileScopedNamespaceDeclaration> => {
 	refuseOtherPath('declaration.module.file_scoped', input);
 	return declaration_module_file_scoped$268(input);
 };
-counted(declaration_module_file_scoped, 'declaration.module.file_scoped', 1);
+counted(declaration_module_file_scoped, 1);
 const declaration_parameter_input_variable = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.parameter.input.variable'>,
@@ -353500,28 +353116,28 @@ const declaration_parameter_input_variable = (
 	refuseOtherPath('declaration.parameter.input.variable', input);
 	return declaration_parameter_input_variable$310(input);
 };
-counted(declaration_parameter_input_variable, 'declaration.parameter.input.variable', 1);
+counted(declaration_parameter_input_variable, 1);
 const declaration_parameter_variadic = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.parameter.variadic'>, declaration_parameter_variadic$Slots>
 ): ReturnType<typeof b.parameterArray> => {
 	refuseOtherPath('declaration.parameter.variadic', input);
 	return declaration_parameter_variadic$311(input);
 };
-counted(declaration_parameter_variadic, 'declaration.parameter.variadic', 1);
+counted(declaration_parameter_variadic, 1);
 const declaration_type_class = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.class'>, declaration_type_class$Slots>
 ): ReturnType<typeof b.classDeclaration> => {
 	refuseOtherPath('declaration.type.class', input);
 	return declaration_type_class$270(input);
 };
-counted(declaration_type_class, 'declaration.type.class', 1);
+counted(declaration_type_class, 1);
 const declaration_type_class_private = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.class.private'>, declaration_type_class_private$Slots>
 ): ReturnType<typeof b.classDeclaration> => {
 	refuseOtherPath('declaration.type.class.private', input);
 	return declaration_type_class_private$270(input);
 };
-counted(declaration_type_class_private, 'declaration.type.class.private', 1);
+counted(declaration_type_class_private, 1);
 const declaration_type_class_private_file = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.private.file'>,
@@ -353531,7 +353147,7 @@ const declaration_type_class_private_file = (
 	refuseOtherPath('declaration.type.class.private.file', input);
 	return declaration_type_class_private_file$270(input);
 };
-counted(declaration_type_class_private_file, 'declaration.type.class.private.file', 1);
+counted(declaration_type_class_private_file, 1);
 const declaration_type_class_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.private.protected'>,
@@ -353541,14 +353157,14 @@ const declaration_type_class_private_protected = (
 	refuseOtherPath('declaration.type.class.private.protected', input);
 	return declaration_type_class_private_protected$270(input);
 };
-counted(declaration_type_class_private_protected, 'declaration.type.class.private.protected', 1);
+counted(declaration_type_class_private_protected, 1);
 const declaration_type_class_protected = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.class.protected'>, declaration_type_class_protected$Slots>
 ): ReturnType<typeof b.classDeclaration> => {
 	refuseOtherPath('declaration.type.class.protected', input);
 	return declaration_type_class_protected$270(input);
 };
-counted(declaration_type_class_protected, 'declaration.type.class.protected', 1);
+counted(declaration_type_class_protected, 1);
 const declaration_type_class_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.protected.internal'>,
@@ -353558,14 +353174,14 @@ const declaration_type_class_protected_internal = (
 	refuseOtherPath('declaration.type.class.protected.internal', input);
 	return declaration_type_class_protected_internal$270(input);
 };
-counted(declaration_type_class_protected_internal, 'declaration.type.class.protected.internal', 1);
+counted(declaration_type_class_protected_internal, 1);
 const declaration_type_class_public = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.class.public'>, declaration_type_class_public$Slots>
 ): ReturnType<typeof b.classDeclaration> => {
 	refuseOtherPath('declaration.type.class.public', input);
 	return declaration_type_class_public$270(input);
 };
-counted(declaration_type_class_public, 'declaration.type.class.public', 1);
+counted(declaration_type_class_public, 1);
 const declaration_type_class_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.public.internal'>,
@@ -353575,14 +353191,14 @@ const declaration_type_class_public_internal = (
 	refuseOtherPath('declaration.type.class.public.internal', input);
 	return declaration_type_class_public_internal$270(input);
 };
-counted(declaration_type_class_public_internal, 'declaration.type.class.public.internal', 1);
+counted(declaration_type_class_public_internal, 1);
 const declaration_type_class_record = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.class.record'>, declaration_type_class_record$Slots>
 ): ReturnType<typeof b.recordDeclarationClass> => {
 	refuseOtherPath('declaration.type.class.record', input);
 	return declaration_type_class_record$575(input);
 };
-counted(declaration_type_class_record, 'declaration.type.class.record', 1);
+counted(declaration_type_class_record, 1);
 const declaration_type_class_record_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.record.private'>,
@@ -353592,7 +353208,7 @@ const declaration_type_class_record_private = (
 	refuseOtherPath('declaration.type.class.record.private', input);
 	return declaration_type_class_record_private$575(input);
 };
-counted(declaration_type_class_record_private, 'declaration.type.class.record.private', 1);
+counted(declaration_type_class_record_private, 1);
 const declaration_type_class_record_private_file = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.record.private.file'>,
@@ -353602,7 +353218,7 @@ const declaration_type_class_record_private_file = (
 	refuseOtherPath('declaration.type.class.record.private.file', input);
 	return declaration_type_class_record_private_file$575(input);
 };
-counted(declaration_type_class_record_private_file, 'declaration.type.class.record.private.file', 1);
+counted(declaration_type_class_record_private_file, 1);
 const declaration_type_class_record_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.record.private.protected'>,
@@ -353612,7 +353228,7 @@ const declaration_type_class_record_private_protected = (
 	refuseOtherPath('declaration.type.class.record.private.protected', input);
 	return declaration_type_class_record_private_protected$575(input);
 };
-counted(declaration_type_class_record_private_protected, 'declaration.type.class.record.private.protected', 1);
+counted(declaration_type_class_record_private_protected, 1);
 const declaration_type_class_record_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.record.protected'>,
@@ -353622,7 +353238,7 @@ const declaration_type_class_record_protected = (
 	refuseOtherPath('declaration.type.class.record.protected', input);
 	return declaration_type_class_record_protected$575(input);
 };
-counted(declaration_type_class_record_protected, 'declaration.type.class.record.protected', 1);
+counted(declaration_type_class_record_protected, 1);
 const declaration_type_class_record_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.record.protected.internal'>,
@@ -353632,7 +353248,7 @@ const declaration_type_class_record_protected_internal = (
 	refuseOtherPath('declaration.type.class.record.protected.internal', input);
 	return declaration_type_class_record_protected_internal$575(input);
 };
-counted(declaration_type_class_record_protected_internal, 'declaration.type.class.record.protected.internal', 1);
+counted(declaration_type_class_record_protected_internal, 1);
 const declaration_type_class_record_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.record.public'>,
@@ -353642,7 +353258,7 @@ const declaration_type_class_record_public = (
 	refuseOtherPath('declaration.type.class.record.public', input);
 	return declaration_type_class_record_public$575(input);
 };
-counted(declaration_type_class_record_public, 'declaration.type.class.record.public', 1);
+counted(declaration_type_class_record_public, 1);
 const declaration_type_class_record_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.class.record.public.internal'>,
@@ -353652,21 +353268,21 @@ const declaration_type_class_record_public_internal = (
 	refuseOtherPath('declaration.type.class.record.public.internal', input);
 	return declaration_type_class_record_public_internal$575(input);
 };
-counted(declaration_type_class_record_public_internal, 'declaration.type.class.record.public.internal', 1);
+counted(declaration_type_class_record_public_internal, 1);
 const declaration_type_delegate = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.delegate'>, declaration_type_delegate$Slots>
 ): ReturnType<typeof b.delegateDeclaration> => {
 	refuseOtherPath('declaration.type.delegate', input);
 	return declaration_type_delegate$280(input);
 };
-counted(declaration_type_delegate, 'declaration.type.delegate', 1);
+counted(declaration_type_delegate, 1);
 const declaration_type_delegate_private = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.delegate.private'>, declaration_type_delegate_private$Slots>
 ): ReturnType<typeof b.delegateDeclaration> => {
 	refuseOtherPath('declaration.type.delegate.private', input);
 	return declaration_type_delegate_private$280(input);
 };
-counted(declaration_type_delegate_private, 'declaration.type.delegate.private', 1);
+counted(declaration_type_delegate_private, 1);
 const declaration_type_delegate_private_file = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.delegate.private.file'>,
@@ -353676,7 +353292,7 @@ const declaration_type_delegate_private_file = (
 	refuseOtherPath('declaration.type.delegate.private.file', input);
 	return declaration_type_delegate_private_file$280(input);
 };
-counted(declaration_type_delegate_private_file, 'declaration.type.delegate.private.file', 1);
+counted(declaration_type_delegate_private_file, 1);
 const declaration_type_delegate_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.delegate.private.protected'>,
@@ -353686,7 +353302,7 @@ const declaration_type_delegate_private_protected = (
 	refuseOtherPath('declaration.type.delegate.private.protected', input);
 	return declaration_type_delegate_private_protected$280(input);
 };
-counted(declaration_type_delegate_private_protected, 'declaration.type.delegate.private.protected', 1);
+counted(declaration_type_delegate_private_protected, 1);
 const declaration_type_delegate_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.delegate.protected'>,
@@ -353696,7 +353312,7 @@ const declaration_type_delegate_protected = (
 	refuseOtherPath('declaration.type.delegate.protected', input);
 	return declaration_type_delegate_protected$280(input);
 };
-counted(declaration_type_delegate_protected, 'declaration.type.delegate.protected', 1);
+counted(declaration_type_delegate_protected, 1);
 const declaration_type_delegate_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.delegate.protected.internal'>,
@@ -353706,14 +353322,14 @@ const declaration_type_delegate_protected_internal = (
 	refuseOtherPath('declaration.type.delegate.protected.internal', input);
 	return declaration_type_delegate_protected_internal$280(input);
 };
-counted(declaration_type_delegate_protected_internal, 'declaration.type.delegate.protected.internal', 1);
+counted(declaration_type_delegate_protected_internal, 1);
 const declaration_type_delegate_public = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.delegate.public'>, declaration_type_delegate_public$Slots>
 ): ReturnType<typeof b.delegateDeclaration> => {
 	refuseOtherPath('declaration.type.delegate.public', input);
 	return declaration_type_delegate_public$280(input);
 };
-counted(declaration_type_delegate_public, 'declaration.type.delegate.public', 1);
+counted(declaration_type_delegate_public, 1);
 const declaration_type_delegate_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.delegate.public.internal'>,
@@ -353723,7 +353339,7 @@ const declaration_type_delegate_public_internal = (
 	refuseOtherPath('declaration.type.delegate.public.internal', input);
 	return declaration_type_delegate_public_internal$280(input);
 };
-counted(declaration_type_delegate_public_internal, 'declaration.type.delegate.public.internal', 1);
+counted(declaration_type_delegate_public_internal, 1);
 const declaration_type_enum = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 ): ReturnType<typeof b.enumDeclarationWithoutBody> | ReturnType<typeof b.enumDeclarationWithBody> => {
@@ -353731,7 +353347,7 @@ const declaration_type_enum = (
 	if ((input.members ?? []).length === 0 && input.name !== undefined) return declaration_type_enum$572(input);
 	return declaration_type_enum$571(input);
 };
-counted(declaration_type_enum, 'declaration.type.enum', 1);
+counted(declaration_type_enum, 1);
 const declaration_type_enum_private = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.enum.private'>, declaration_type_enum_private$Slots>
 ): ReturnType<typeof b.enumDeclarationWithoutBody> | ReturnType<typeof b.enumDeclarationWithBody> => {
@@ -353739,7 +353355,7 @@ const declaration_type_enum_private = (
 	if ((input.members ?? []).length === 0 && input.name !== undefined) return declaration_type_enum_private$572(input);
 	return declaration_type_enum_private$571(input);
 };
-counted(declaration_type_enum_private, 'declaration.type.enum.private', 1);
+counted(declaration_type_enum_private, 1);
 const declaration_type_enum_private_file = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.enum.private.file'>, declaration_type_enum_private_file$Slots>
 ): ReturnType<typeof b.enumDeclarationWithoutBody> | ReturnType<typeof b.enumDeclarationWithBody> => {
@@ -353748,7 +353364,7 @@ const declaration_type_enum_private_file = (
 		return declaration_type_enum_private_file$572(input);
 	return declaration_type_enum_private_file$571(input);
 };
-counted(declaration_type_enum_private_file, 'declaration.type.enum.private.file', 1);
+counted(declaration_type_enum_private_file, 1);
 const declaration_type_enum_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.enum.private.protected'>,
@@ -353760,7 +353376,7 @@ const declaration_type_enum_private_protected = (
 		return declaration_type_enum_private_protected$572(input);
 	return declaration_type_enum_private_protected$571(input);
 };
-counted(declaration_type_enum_private_protected, 'declaration.type.enum.private.protected', 1);
+counted(declaration_type_enum_private_protected, 1);
 const declaration_type_enum_protected = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.enum.protected'>, declaration_type_enum_protected$Slots>
 ): ReturnType<typeof b.enumDeclarationWithoutBody> | ReturnType<typeof b.enumDeclarationWithBody> => {
@@ -353768,7 +353384,7 @@ const declaration_type_enum_protected = (
 	if ((input.members ?? []).length === 0 && input.name !== undefined) return declaration_type_enum_protected$572(input);
 	return declaration_type_enum_protected$571(input);
 };
-counted(declaration_type_enum_protected, 'declaration.type.enum.protected', 1);
+counted(declaration_type_enum_protected, 1);
 const declaration_type_enum_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.enum.protected.internal'>,
@@ -353780,7 +353396,7 @@ const declaration_type_enum_protected_internal = (
 		return declaration_type_enum_protected_internal$572(input);
 	return declaration_type_enum_protected_internal$571(input);
 };
-counted(declaration_type_enum_protected_internal, 'declaration.type.enum.protected.internal', 1);
+counted(declaration_type_enum_protected_internal, 1);
 const declaration_type_enum_public = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.enum.public'>, declaration_type_enum_public$Slots>
 ): ReturnType<typeof b.enumDeclarationWithoutBody> | ReturnType<typeof b.enumDeclarationWithBody> => {
@@ -353788,7 +353404,7 @@ const declaration_type_enum_public = (
 	if ((input.members ?? []).length === 0 && input.name !== undefined) return declaration_type_enum_public$572(input);
 	return declaration_type_enum_public$571(input);
 };
-counted(declaration_type_enum_public, 'declaration.type.enum.public', 1);
+counted(declaration_type_enum_public, 1);
 const declaration_type_enum_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.enum.public.internal'>,
@@ -353800,21 +353416,21 @@ const declaration_type_enum_public_internal = (
 		return declaration_type_enum_public_internal$572(input);
 	return declaration_type_enum_public_internal$571(input);
 };
-counted(declaration_type_enum_public_internal, 'declaration.type.enum.public.internal', 1);
+counted(declaration_type_enum_public_internal, 1);
 const declaration_type_interface = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
 ): ReturnType<typeof b.interfaceDeclaration> => {
 	refuseOtherPath('declaration.type.interface', input);
 	return declaration_type_interface$278(input);
 };
-counted(declaration_type_interface, 'declaration.type.interface', 1);
+counted(declaration_type_interface, 1);
 const declaration_type_interface_private = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.interface.private'>, declaration_type_interface_private$Slots>
 ): ReturnType<typeof b.interfaceDeclaration> => {
 	refuseOtherPath('declaration.type.interface.private', input);
 	return declaration_type_interface_private$278(input);
 };
-counted(declaration_type_interface_private, 'declaration.type.interface.private', 1);
+counted(declaration_type_interface_private, 1);
 const declaration_type_interface_private_file = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.interface.private.file'>,
@@ -353824,7 +353440,7 @@ const declaration_type_interface_private_file = (
 	refuseOtherPath('declaration.type.interface.private.file', input);
 	return declaration_type_interface_private_file$278(input);
 };
-counted(declaration_type_interface_private_file, 'declaration.type.interface.private.file', 1);
+counted(declaration_type_interface_private_file, 1);
 const declaration_type_interface_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.interface.private.protected'>,
@@ -353834,7 +353450,7 @@ const declaration_type_interface_private_protected = (
 	refuseOtherPath('declaration.type.interface.private.protected', input);
 	return declaration_type_interface_private_protected$278(input);
 };
-counted(declaration_type_interface_private_protected, 'declaration.type.interface.private.protected', 1);
+counted(declaration_type_interface_private_protected, 1);
 const declaration_type_interface_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.interface.protected'>,
@@ -353844,7 +353460,7 @@ const declaration_type_interface_protected = (
 	refuseOtherPath('declaration.type.interface.protected', input);
 	return declaration_type_interface_protected$278(input);
 };
-counted(declaration_type_interface_protected, 'declaration.type.interface.protected', 1);
+counted(declaration_type_interface_protected, 1);
 const declaration_type_interface_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.interface.protected.internal'>,
@@ -353854,14 +353470,14 @@ const declaration_type_interface_protected_internal = (
 	refuseOtherPath('declaration.type.interface.protected.internal', input);
 	return declaration_type_interface_protected_internal$278(input);
 };
-counted(declaration_type_interface_protected_internal, 'declaration.type.interface.protected.internal', 1);
+counted(declaration_type_interface_protected_internal, 1);
 const declaration_type_interface_public = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.interface.public'>, declaration_type_interface_public$Slots>
 ): ReturnType<typeof b.interfaceDeclaration> => {
 	refuseOtherPath('declaration.type.interface.public', input);
 	return declaration_type_interface_public$278(input);
 };
-counted(declaration_type_interface_public, 'declaration.type.interface.public', 1);
+counted(declaration_type_interface_public, 1);
 const declaration_type_interface_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.interface.public.internal'>,
@@ -353871,21 +353487,21 @@ const declaration_type_interface_public_internal = (
 	refuseOtherPath('declaration.type.interface.public.internal', input);
 	return declaration_type_interface_public_internal$278(input);
 };
-counted(declaration_type_interface_public_internal, 'declaration.type.interface.public.internal', 1);
+counted(declaration_type_interface_public_internal, 1);
 const declaration_type_struct = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.struct'>, declaration_type_struct$Slots>
 ): ReturnType<typeof b.structDeclaration> => {
 	refuseOtherPath('declaration.type.struct', input);
 	return declaration_type_struct$272(input);
 };
-counted(declaration_type_struct, 'declaration.type.struct', 1);
+counted(declaration_type_struct, 1);
 const declaration_type_struct_private = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.struct.private'>, declaration_type_struct_private$Slots>
 ): ReturnType<typeof b.structDeclaration> => {
 	refuseOtherPath('declaration.type.struct.private', input);
 	return declaration_type_struct_private$272(input);
 };
-counted(declaration_type_struct_private, 'declaration.type.struct.private', 1);
+counted(declaration_type_struct_private, 1);
 const declaration_type_struct_private_file = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.private.file'>,
@@ -353895,7 +353511,7 @@ const declaration_type_struct_private_file = (
 	refuseOtherPath('declaration.type.struct.private.file', input);
 	return declaration_type_struct_private_file$272(input);
 };
-counted(declaration_type_struct_private_file, 'declaration.type.struct.private.file', 1);
+counted(declaration_type_struct_private_file, 1);
 const declaration_type_struct_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.private.protected'>,
@@ -353905,14 +353521,14 @@ const declaration_type_struct_private_protected = (
 	refuseOtherPath('declaration.type.struct.private.protected', input);
 	return declaration_type_struct_private_protected$272(input);
 };
-counted(declaration_type_struct_private_protected, 'declaration.type.struct.private.protected', 1);
+counted(declaration_type_struct_private_protected, 1);
 const declaration_type_struct_protected = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.struct.protected'>, declaration_type_struct_protected$Slots>
 ): ReturnType<typeof b.structDeclaration> => {
 	refuseOtherPath('declaration.type.struct.protected', input);
 	return declaration_type_struct_protected$272(input);
 };
-counted(declaration_type_struct_protected, 'declaration.type.struct.protected', 1);
+counted(declaration_type_struct_protected, 1);
 const declaration_type_struct_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.protected.internal'>,
@@ -353922,14 +353538,14 @@ const declaration_type_struct_protected_internal = (
 	refuseOtherPath('declaration.type.struct.protected.internal', input);
 	return declaration_type_struct_protected_internal$272(input);
 };
-counted(declaration_type_struct_protected_internal, 'declaration.type.struct.protected.internal', 1);
+counted(declaration_type_struct_protected_internal, 1);
 const declaration_type_struct_public = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.struct.public'>, declaration_type_struct_public$Slots>
 ): ReturnType<typeof b.structDeclaration> => {
 	refuseOtherPath('declaration.type.struct.public', input);
 	return declaration_type_struct_public$272(input);
 };
-counted(declaration_type_struct_public, 'declaration.type.struct.public', 1);
+counted(declaration_type_struct_public, 1);
 const declaration_type_struct_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.public.internal'>,
@@ -353939,14 +353555,14 @@ const declaration_type_struct_public_internal = (
 	refuseOtherPath('declaration.type.struct.public.internal', input);
 	return declaration_type_struct_public_internal$272(input);
 };
-counted(declaration_type_struct_public_internal, 'declaration.type.struct.public.internal', 1);
+counted(declaration_type_struct_public_internal, 1);
 const declaration_type_struct_record = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.struct.record'>, declaration_type_struct_record$Slots>
 ): ReturnType<typeof b.recordDeclarationStruct> => {
 	refuseOtherPath('declaration.type.struct.record', input);
 	return declaration_type_struct_record$576(input);
 };
-counted(declaration_type_struct_record, 'declaration.type.struct.record', 1);
+counted(declaration_type_struct_record, 1);
 const declaration_type_struct_record_private = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.record.private'>,
@@ -353956,7 +353572,7 @@ const declaration_type_struct_record_private = (
 	refuseOtherPath('declaration.type.struct.record.private', input);
 	return declaration_type_struct_record_private$576(input);
 };
-counted(declaration_type_struct_record_private, 'declaration.type.struct.record.private', 1);
+counted(declaration_type_struct_record_private, 1);
 const declaration_type_struct_record_private_file = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.record.private.file'>,
@@ -353966,7 +353582,7 @@ const declaration_type_struct_record_private_file = (
 	refuseOtherPath('declaration.type.struct.record.private.file', input);
 	return declaration_type_struct_record_private_file$576(input);
 };
-counted(declaration_type_struct_record_private_file, 'declaration.type.struct.record.private.file', 1);
+counted(declaration_type_struct_record_private_file, 1);
 const declaration_type_struct_record_private_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.record.private.protected'>,
@@ -353976,7 +353592,7 @@ const declaration_type_struct_record_private_protected = (
 	refuseOtherPath('declaration.type.struct.record.private.protected', input);
 	return declaration_type_struct_record_private_protected$576(input);
 };
-counted(declaration_type_struct_record_private_protected, 'declaration.type.struct.record.private.protected', 1);
+counted(declaration_type_struct_record_private_protected, 1);
 const declaration_type_struct_record_protected = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.record.protected'>,
@@ -353986,7 +353602,7 @@ const declaration_type_struct_record_protected = (
 	refuseOtherPath('declaration.type.struct.record.protected', input);
 	return declaration_type_struct_record_protected$576(input);
 };
-counted(declaration_type_struct_record_protected, 'declaration.type.struct.record.protected', 1);
+counted(declaration_type_struct_record_protected, 1);
 const declaration_type_struct_record_protected_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.record.protected.internal'>,
@@ -353996,7 +353612,7 @@ const declaration_type_struct_record_protected_internal = (
 	refuseOtherPath('declaration.type.struct.record.protected.internal', input);
 	return declaration_type_struct_record_protected_internal$576(input);
 };
-counted(declaration_type_struct_record_protected_internal, 'declaration.type.struct.record.protected.internal', 1);
+counted(declaration_type_struct_record_protected_internal, 1);
 const declaration_type_struct_record_public = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.record.public'>,
@@ -354006,7 +353622,7 @@ const declaration_type_struct_record_public = (
 	refuseOtherPath('declaration.type.struct.record.public', input);
 	return declaration_type_struct_record_public$576(input);
 };
-counted(declaration_type_struct_record_public, 'declaration.type.struct.record.public', 1);
+counted(declaration_type_struct_record_public, 1);
 const declaration_type_struct_record_public_internal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'declaration.type.struct.record.public.internal'>,
@@ -354016,84 +353632,84 @@ const declaration_type_struct_record_public_internal = (
 	refuseOtherPath('declaration.type.struct.record.public.internal', input);
 	return declaration_type_struct_record_public_internal$576(input);
 };
-counted(declaration_type_struct_record_public_internal, 'declaration.type.struct.record.public.internal', 1);
+counted(declaration_type_struct_record_public_internal, 1);
 const declaration_type_parameter = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
 ): ReturnType<typeof b.typeParameter> => {
 	refuseOtherPath('declaration.type_parameter', input);
 	return declaration_type_parameter$287(input);
 };
-counted(declaration_type_parameter, 'declaration.type_parameter', 1);
+counted(declaration_type_parameter, 1);
 const declaration_variable_constant = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.variable.constant'>, declaration_variable_constant$Slots>
 ): ReturnType<typeof b.localDeclarationStatement> => {
 	refuseOtherPath('declaration.variable.constant', input);
 	return declaration_variable_constant$378(input);
 };
-counted(declaration_variable_constant, 'declaration.variable.constant', 1);
+counted(declaration_variable_constant, 1);
 const element_ordering = (
 	input: ArmInput<PathInput<CsharpMap, 'element.ordering'>, element_ordering$Slots>
 ): ReturnType<typeof b.ordering> => {
 	refuseOtherPath('element.ordering', input);
 	return element_ordering$550(input);
 };
-counted(element_ordering, 'element.ordering', 1);
+counted(element_ordering, 1);
 const element_ordering_ascending = (
 	input: ArmInput<PathInput<CsharpMap, 'element.ordering.ascending'>, element_ordering_ascending$Slots>
 ): ReturnType<typeof b.ordering> => {
 	refuseOtherPath('element.ordering.ascending', input);
 	return element_ordering_ascending$550(input);
 };
-counted(element_ordering_ascending, 'element.ordering.ascending', 1);
+counted(element_ordering_ascending, 1);
 const element_ordering_descending = (
 	input: ArmInput<PathInput<CsharpMap, 'element.ordering.descending'>, element_ordering_descending$Slots>
 ): ReturnType<typeof b.ordering> => {
 	refuseOtherPath('element.ordering.descending', input);
 	return element_ordering_descending$550(input);
 };
-counted(element_ordering_descending, 'element.ordering.descending', 1);
+counted(element_ordering_descending, 1);
 const element_pair = (
 	input: ArmInput<PathInput<CsharpMap, 'element.pair'>, element_pair$Slots>
 ): ReturnType<typeof b.anonymousObjectMemberDeclaratorArm> => {
 	refuseOtherPath('element.pair', input);
 	return element_pair$529(input);
 };
-counted(element_pair, 'element.pair', 1);
+counted(element_pair, 1);
 const element_predicate = (
 	input: ArmInput<PathInput<CsharpMap, 'element.predicate'>, element_predicate$Slots>
 ): ReturnType<typeof b.typeParameterConstraintsClause> => {
 	refuseOtherPath('element.predicate', input);
 	return element_predicate$289(input);
 };
-counted(element_predicate, 'element.predicate', 1);
+counted(element_predicate, 1);
 const element_spread = (
 	input: ArmInput<PathInput<CsharpMap, 'element.spread'>, element_spread$Slots>
 ): ReturnType<typeof b.spreadElement> => {
 	refuseOtherPath('element.spread', input);
 	return element_spread$460(input);
 };
-counted(element_spread, 'element.spread', 1);
+counted(element_spread, 1);
 const element_struct_field = (
 	input: ArmInput<PathInput<CsharpMap, 'element.struct.field'>, element_struct_field$Slots>
 ): ReturnType<typeof b.withInitializer> => {
 	refuseOtherPath('element.struct.field', input);
 	return element_struct_field$466(input);
 };
-counted(element_struct_field, 'element.struct.field', 1);
+counted(element_struct_field, 1);
 const expression_assignment = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.assignment'>, expression_assignment$Slots>
 ): ReturnType<typeof b.assignmentExpression> => {
 	refuseOtherPath('expression.assignment', input);
 	return expression_assignment$403(input);
 };
-counted(expression_assignment, 'expression.assignment', 1);
+counted(expression_assignment, 1);
 const expression_assignment_compound_add = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
 ): ReturnType<typeof b.assignmentExpression> => {
 	refuseOtherPath('expression.assignment.compound.add', input);
 	return expression_assignment_compound_add$403(input);
 };
-counted(expression_assignment_compound_add, 'expression.assignment.compound.add', 1);
+counted(expression_assignment_compound_add, 1);
 const expression_assignment_compound_bitwise_and = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.bitwise_and'>,
@@ -354103,7 +353719,7 @@ const expression_assignment_compound_bitwise_and = (
 	refuseOtherPath('expression.assignment.compound.bitwise_and', input);
 	return expression_assignment_compound_bitwise_and$403(input);
 };
-counted(expression_assignment_compound_bitwise_and, 'expression.assignment.compound.bitwise_and', 1);
+counted(expression_assignment_compound_bitwise_and, 1);
 const expression_assignment_compound_bitwise_or = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.bitwise_or'>,
@@ -354113,7 +353729,7 @@ const expression_assignment_compound_bitwise_or = (
 	refuseOtherPath('expression.assignment.compound.bitwise_or', input);
 	return expression_assignment_compound_bitwise_or$403(input);
 };
-counted(expression_assignment_compound_bitwise_or, 'expression.assignment.compound.bitwise_or', 1);
+counted(expression_assignment_compound_bitwise_or, 1);
 const expression_assignment_compound_bitwise_xor = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.bitwise_xor'>,
@@ -354123,7 +353739,7 @@ const expression_assignment_compound_bitwise_xor = (
 	refuseOtherPath('expression.assignment.compound.bitwise_xor', input);
 	return expression_assignment_compound_bitwise_xor$403(input);
 };
-counted(expression_assignment_compound_bitwise_xor, 'expression.assignment.compound.bitwise_xor', 1);
+counted(expression_assignment_compound_bitwise_xor, 1);
 const expression_assignment_compound_coalesce = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.coalesce'>,
@@ -354133,7 +353749,7 @@ const expression_assignment_compound_coalesce = (
 	refuseOtherPath('expression.assignment.compound.coalesce', input);
 	return expression_assignment_compound_coalesce$403(input);
 };
-counted(expression_assignment_compound_coalesce, 'expression.assignment.compound.coalesce', 1);
+counted(expression_assignment_compound_coalesce, 1);
 const expression_assignment_compound_divide = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.divide'>,
@@ -354143,7 +353759,7 @@ const expression_assignment_compound_divide = (
 	refuseOtherPath('expression.assignment.compound.divide', input);
 	return expression_assignment_compound_divide$403(input);
 };
-counted(expression_assignment_compound_divide, 'expression.assignment.compound.divide', 1);
+counted(expression_assignment_compound_divide, 1);
 const expression_assignment_compound_modulo = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.modulo'>,
@@ -354153,7 +353769,7 @@ const expression_assignment_compound_modulo = (
 	refuseOtherPath('expression.assignment.compound.modulo', input);
 	return expression_assignment_compound_modulo$403(input);
 };
-counted(expression_assignment_compound_modulo, 'expression.assignment.compound.modulo', 1);
+counted(expression_assignment_compound_modulo, 1);
 const expression_assignment_compound_multiply = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.multiply'>,
@@ -354163,7 +353779,7 @@ const expression_assignment_compound_multiply = (
 	refuseOtherPath('expression.assignment.compound.multiply', input);
 	return expression_assignment_compound_multiply$403(input);
 };
-counted(expression_assignment_compound_multiply, 'expression.assignment.compound.multiply', 1);
+counted(expression_assignment_compound_multiply, 1);
 const expression_assignment_compound_shift_left = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.shift_left'>,
@@ -354173,7 +353789,7 @@ const expression_assignment_compound_shift_left = (
 	refuseOtherPath('expression.assignment.compound.shift_left', input);
 	return expression_assignment_compound_shift_left$403(input);
 };
-counted(expression_assignment_compound_shift_left, 'expression.assignment.compound.shift_left', 1);
+counted(expression_assignment_compound_shift_left, 1);
 const expression_assignment_compound_shift_right = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.shift_right'>,
@@ -354183,7 +353799,7 @@ const expression_assignment_compound_shift_right = (
 	refuseOtherPath('expression.assignment.compound.shift_right', input);
 	return expression_assignment_compound_shift_right$403(input);
 };
-counted(expression_assignment_compound_shift_right, 'expression.assignment.compound.shift_right', 1);
+counted(expression_assignment_compound_shift_right, 1);
 const expression_assignment_compound_shift_right_unsigned = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.shift_right_unsigned'>,
@@ -354193,7 +353809,7 @@ const expression_assignment_compound_shift_right_unsigned = (
 	refuseOtherPath('expression.assignment.compound.shift_right_unsigned', input);
 	return expression_assignment_compound_shift_right_unsigned$403(input);
 };
-counted(expression_assignment_compound_shift_right_unsigned, 'expression.assignment.compound.shift_right_unsigned', 1);
+counted(expression_assignment_compound_shift_right_unsigned, 1);
 const expression_assignment_compound_subtract = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.assignment.compound.subtract'>,
@@ -354203,21 +353819,21 @@ const expression_assignment_compound_subtract = (
 	refuseOtherPath('expression.assignment.compound.subtract', input);
 	return expression_assignment_compound_subtract$403(input);
 };
-counted(expression_assignment_compound_subtract, 'expression.assignment.compound.subtract', 1);
+counted(expression_assignment_compound_subtract, 1);
 const expression_await = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.await'>, expression_await$Slots>
 ): ReturnType<typeof b.awaitExpression> => {
 	refuseOtherPath('expression.await', input);
 	return expression_await$432(input);
 };
-counted(expression_await, 'expression.await', 1);
+counted(expression_await, 1);
 const expression_binary_arithmetic_add = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.arithmetic.add', input);
 	return expression_binary_arithmetic_add$404(input);
 };
-counted(expression_binary_arithmetic_add, 'expression.binary.arithmetic.add', 1);
+counted(expression_binary_arithmetic_add, 1);
 const expression_binary_arithmetic_divide = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.arithmetic.divide'>,
@@ -354227,7 +353843,7 @@ const expression_binary_arithmetic_divide = (
 	refuseOtherPath('expression.binary.arithmetic.divide', input);
 	return expression_binary_arithmetic_divide$404(input);
 };
-counted(expression_binary_arithmetic_divide, 'expression.binary.arithmetic.divide', 1);
+counted(expression_binary_arithmetic_divide, 1);
 const expression_binary_arithmetic_modulo = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.arithmetic.modulo'>,
@@ -354237,7 +353853,7 @@ const expression_binary_arithmetic_modulo = (
 	refuseOtherPath('expression.binary.arithmetic.modulo', input);
 	return expression_binary_arithmetic_modulo$404(input);
 };
-counted(expression_binary_arithmetic_modulo, 'expression.binary.arithmetic.modulo', 1);
+counted(expression_binary_arithmetic_modulo, 1);
 const expression_binary_arithmetic_multiply = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.arithmetic.multiply'>,
@@ -354247,7 +353863,7 @@ const expression_binary_arithmetic_multiply = (
 	refuseOtherPath('expression.binary.arithmetic.multiply', input);
 	return expression_binary_arithmetic_multiply$404(input);
 };
-counted(expression_binary_arithmetic_multiply, 'expression.binary.arithmetic.multiply', 1);
+counted(expression_binary_arithmetic_multiply, 1);
 const expression_binary_arithmetic_subtract = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.arithmetic.subtract'>,
@@ -354257,42 +353873,42 @@ const expression_binary_arithmetic_subtract = (
 	refuseOtherPath('expression.binary.arithmetic.subtract', input);
 	return expression_binary_arithmetic_subtract$404(input);
 };
-counted(expression_binary_arithmetic_subtract, 'expression.binary.arithmetic.subtract', 1);
+counted(expression_binary_arithmetic_subtract, 1);
 const expression_binary_bitwise_and = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.bitwise.and', input);
 	return expression_binary_bitwise_and$404(input);
 };
-counted(expression_binary_bitwise_and, 'expression.binary.bitwise.and', 1);
+counted(expression_binary_bitwise_and, 1);
 const expression_binary_bitwise_or = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.bitwise.or', input);
 	return expression_binary_bitwise_or$404(input);
 };
-counted(expression_binary_bitwise_or, 'expression.binary.bitwise.or', 1);
+counted(expression_binary_bitwise_or, 1);
 const expression_binary_bitwise_xor = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.bitwise.xor', input);
 	return expression_binary_bitwise_xor$404(input);
 };
-counted(expression_binary_bitwise_xor, 'expression.binary.bitwise.xor', 1);
+counted(expression_binary_bitwise_xor, 1);
 const expression_binary_coalesce = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.binary.coalesce'>, expression_binary_coalesce$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.coalesce', input);
 	return expression_binary_coalesce$404(input);
 };
-counted(expression_binary_coalesce, 'expression.binary.coalesce', 1);
+counted(expression_binary_coalesce, 1);
 const expression_binary_comparison_equal = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.comparison.equal', input);
 	return expression_binary_comparison_equal$404(input);
 };
-counted(expression_binary_comparison_equal, 'expression.binary.comparison.equal', 1);
+counted(expression_binary_comparison_equal, 1);
 const expression_binary_comparison_greater = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.comparison.greater'>,
@@ -354302,7 +353918,7 @@ const expression_binary_comparison_greater = (
 	refuseOtherPath('expression.binary.comparison.greater', input);
 	return expression_binary_comparison_greater$404(input);
 };
-counted(expression_binary_comparison_greater, 'expression.binary.comparison.greater', 1);
+counted(expression_binary_comparison_greater, 1);
 const expression_binary_comparison_greater_equal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.comparison.greater_equal'>,
@@ -354312,14 +353928,14 @@ const expression_binary_comparison_greater_equal = (
 	refuseOtherPath('expression.binary.comparison.greater_equal', input);
 	return expression_binary_comparison_greater_equal$404(input);
 };
-counted(expression_binary_comparison_greater_equal, 'expression.binary.comparison.greater_equal', 1);
+counted(expression_binary_comparison_greater_equal, 1);
 const expression_binary_comparison_less = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.comparison.less', input);
 	return expression_binary_comparison_less$404(input);
 };
-counted(expression_binary_comparison_less, 'expression.binary.comparison.less', 1);
+counted(expression_binary_comparison_less, 1);
 const expression_binary_comparison_less_equal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.comparison.less_equal'>,
@@ -354329,7 +353945,7 @@ const expression_binary_comparison_less_equal = (
 	refuseOtherPath('expression.binary.comparison.less_equal', input);
 	return expression_binary_comparison_less_equal$404(input);
 };
-counted(expression_binary_comparison_less_equal, 'expression.binary.comparison.less_equal', 1);
+counted(expression_binary_comparison_less_equal, 1);
 const expression_binary_comparison_not_equal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.comparison.not_equal'>,
@@ -354339,21 +353955,21 @@ const expression_binary_comparison_not_equal = (
 	refuseOtherPath('expression.binary.comparison.not_equal', input);
 	return expression_binary_comparison_not_equal$404(input);
 };
-counted(expression_binary_comparison_not_equal, 'expression.binary.comparison.not_equal', 1);
+counted(expression_binary_comparison_not_equal, 1);
 const expression_binary_logical_and = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.logical.and', input);
 	return expression_binary_logical_and$404(input);
 };
-counted(expression_binary_logical_and, 'expression.binary.logical.and', 1);
+counted(expression_binary_logical_and, 1);
 const expression_binary_logical_or = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.logical.or', input);
 	return expression_binary_logical_or$404(input);
 };
-counted(expression_binary_logical_or, 'expression.binary.logical.or', 1);
+counted(expression_binary_logical_or, 1);
 const expression_binary_membership_instanceof = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.membership.instanceof'>,
@@ -354363,21 +353979,21 @@ const expression_binary_membership_instanceof = (
 	refuseOtherPath('expression.binary.membership.instanceof', input);
 	return expression_binary_membership_instanceof$424(input);
 };
-counted(expression_binary_membership_instanceof, 'expression.binary.membership.instanceof', 1);
+counted(expression_binary_membership_instanceof, 1);
 const expression_binary_shift_left = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.shift.left', input);
 	return expression_binary_shift_left$404(input);
 };
-counted(expression_binary_shift_left, 'expression.binary.shift.left', 1);
+counted(expression_binary_shift_left, 1);
 const expression_binary_shift_right = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseOtherPath('expression.binary.shift.right', input);
 	return expression_binary_shift_right$404(input);
 };
-counted(expression_binary_shift_right, 'expression.binary.shift.right', 1);
+counted(expression_binary_shift_right, 1);
 const expression_binary_shift_right_unsigned = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.binary.shift.right_unsigned'>,
@@ -354387,49 +354003,49 @@ const expression_binary_shift_right_unsigned = (
 	refuseOtherPath('expression.binary.shift.right_unsigned', input);
 	return expression_binary_shift_right_unsigned$404(input);
 };
-counted(expression_binary_shift_right_unsigned, 'expression.binary.shift.right_unsigned', 1);
+counted(expression_binary_shift_right_unsigned, 1);
 const expression_call_construct_inferred = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.call.construct.inferred'>, expression_call_construct_inferred$Slots>
 ): ReturnType<typeof b.implicitObjectCreationExpression> => {
 	refuseOtherPath('expression.call.construct.inferred', input);
 	return expression_call_construct_inferred$455(input);
 };
-counted(expression_call_construct_inferred, 'expression.call.construct.inferred', 1);
+counted(expression_call_construct_inferred, 1);
 const expression_call_member = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.call.member'>, expression_call_member$Slots>
 ): ReturnType<typeof b.invocationExpression> => {
 	refuseOtherPath('expression.call.member', input);
 	return expression_call_member$427(input);
 };
-counted(expression_call_member, 'expression.call.member', 1);
+counted(expression_call_member, 1);
 const expression_cast = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.cast'>, expression_cast$Slots>
 ): ReturnType<typeof b.castExpression> => {
 	refuseOtherPath('expression.cast', input);
 	return expression_cast$425(input);
 };
-counted(expression_cast, 'expression.cast', 1);
+counted(expression_cast, 1);
 const expression_cast_conditional = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.cast.conditional'>, expression_cast_conditional$Slots>
 ): ReturnType<typeof b.asExpression> => {
 	refuseOtherPath('expression.cast.conditional', input);
 	return expression_cast_conditional$423(input);
 };
-counted(expression_cast_conditional, 'expression.cast.conditional', 1);
+counted(expression_cast_conditional, 1);
 const expression_cast_non_null = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 ): ReturnType<typeof b.postfixUnaryExpressionNonNull> => {
 	refuseOtherPath('expression.cast.non_null', input);
 	return expression_cast_non_null$562(input);
 };
-counted(expression_cast_non_null, 'expression.cast.non_null', 1);
+counted(expression_cast_non_null, 1);
 const expression_checked = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.checked'>, expression_checked$Slots>
 ): ReturnType<typeof b.checkedExpression> => {
 	refuseOtherPath('expression.checked', input);
 	return expression_checked$426(input);
 };
-counted(expression_checked, 'expression.checked', 1);
+counted(expression_checked, 1);
 const expression_collection_list = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.collection.list'>, expression_collection_list$Slots>
 ): ReturnType<typeof b.collectionExpression> | ReturnType<typeof b.arrayCreationExpression> => {
@@ -354443,14 +354059,14 @@ const expression_collection_list = (
 		{ absent: [], required: ['dimensions', 'lengths', 'type'] }
 	]);
 };
-counted(expression_collection_list, 'expression.collection.list', 1);
+counted(expression_collection_list, 1);
 const expression_collection_list_bare = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.collection.list.bare'>, expression_collection_list_bare$Slots>
 ): ReturnType<typeof b.initializerExpression> => {
 	refuseOtherPath('expression.collection.list.bare', input);
 	return expression_collection_list_bare$461(input);
 };
-counted(expression_collection_list_bare, 'expression.collection.list.bare', 1);
+counted(expression_collection_list_bare, 1);
 const expression_collection_list_inferred = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.collection.list.inferred'>,
@@ -354460,7 +354076,7 @@ const expression_collection_list_inferred = (
 	refuseOtherPath('expression.collection.list.inferred', input);
 	return expression_collection_list_inferred$454(input);
 };
-counted(expression_collection_list_inferred, 'expression.collection.list.inferred', 1);
+counted(expression_collection_list_inferred, 1);
 const expression_collection_list_stack_allocated = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'expression.collection.list.stack_allocated'>,
@@ -354477,63 +354093,63 @@ const expression_collection_list_stack_allocated = (
 		{ absent: [], required: ['dimensions', 'lengths', 'type'] }
 	]);
 };
-counted(expression_collection_list_stack_allocated, 'expression.collection.list.stack_allocated', 1);
+counted(expression_collection_list_stack_allocated, 1);
 const expression_collection_object = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.collection.object'>, expression_collection_object$Slots>
 ): ReturnType<typeof b.anonymousObjectCreationExpression> => {
 	refuseOtherPath('expression.collection.object', input);
 	return expression_collection_object$452(input);
 };
-counted(expression_collection_object, 'expression.collection.object', 1);
+counted(expression_collection_object, 1);
 const expression_collection_tuple = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
 ): ReturnType<typeof b.tupleExpression> => {
 	refuseOtherPath('expression.collection.tuple', input);
 	return expression_collection_tuple$475(input);
 };
-counted(expression_collection_tuple, 'expression.collection.tuple', 1);
+counted(expression_collection_tuple, 1);
 const expression_comprehension_query = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.comprehension.query'>, expression_comprehension_query$Slots>
 ): ReturnType<typeof b.queryExpression> => {
 	refuseOtherPath('expression.comprehension.query', input);
 	return expression_comprehension_query$408(input);
 };
-counted(expression_comprehension_query, 'expression.comprehension.query', 1);
+counted(expression_comprehension_query, 1);
 const expression_conditional = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.conditional'>, expression_conditional$Slots>
 ): ReturnType<typeof b.conditionalExpression> => {
 	refuseOtherPath('expression.conditional', input);
 	return expression_conditional$421(input);
 };
-counted(expression_conditional, 'expression.conditional', 1);
+counted(expression_conditional, 1);
 const expression_declaration = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.declaration'>, expression_declaration$Slots>
 ): ReturnType<typeof b.declarationExpression> => {
 	refuseOtherPath('expression.declaration', input);
 	return expression_declaration$462(input);
 };
-counted(expression_declaration, 'expression.declaration', 1);
+counted(expression_declaration, 1);
 const expression_function = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.function'>, expression_function$Slots>
 ): ReturnType<typeof b.anonymousMethodExpression> => {
 	refuseOtherPath('expression.function', input);
 	return expression_function$451(input);
 };
-counted(expression_function, 'expression.function', 1);
+counted(expression_function, 1);
 const expression_interpolation = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.interpolation'>, expression_interpolation$Slots>
 ): ReturnType<typeof b.interpolation> => {
 	refuseOtherPath('expression.interpolation', input);
 	return expression_interpolation$439(input);
 };
-counted(expression_interpolation, 'expression.interpolation', 1);
+counted(expression_interpolation, 1);
 const expression_interpolation_format = (
 	input: PathInput<CsharpMap, 'expression.interpolation.format'>
 ): ReturnType<typeof b.interpolationFormatClause> => {
 	refuseOtherPath('expression.interpolation.format', input);
 	return expression_interpolation_format$441(input);
 };
-counted(expression_interpolation_format, 'expression.interpolation.format', 1);
+counted(expression_interpolation_format, 1);
 const expression_lambda = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.lambda'>, expression_lambda$Slots>
 ): ReturnType<typeof b.lambdaExpression> => {
@@ -354541,14 +354157,14 @@ const expression_lambda = (
 	if (input.parameters !== undefined) return expression_lambda$447(input);
 	throw noFormBuildsError('csharp', 'expression.lambda', input, [{ absent: [], required: ['parameters'] }]);
 };
-counted(expression_lambda, 'expression.lambda', 1);
+counted(expression_lambda, 1);
 const expression_makeref = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.makeref'>, expression_makeref$Slots>
 ): ReturnType<typeof b.makerefExpression> => {
 	refuseOtherPath('expression.makeref', input);
 	return expression_makeref$469(input);
 };
-counted(expression_makeref, 'expression.makeref', 1);
+counted(expression_makeref, 1);
 const expression_member = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.member'>, expression_member$Slots>
 ): ReturnType<typeof b.conditionalAccessExpressionMember> | ReturnType<typeof b.memberAccessExpression> => {
@@ -354557,14 +354173,14 @@ const expression_member = (
 		return expression_member$577(input);
 	return expression_member$442(input);
 };
-counted(expression_member, 'expression.member', 1);
+counted(expression_member, 1);
 const expression_member_pointer = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.member.pointer'>, expression_member_pointer$Slots>
 ): ReturnType<typeof b.memberAccessExpression> => {
 	refuseOtherPath('expression.member.pointer', input);
 	return expression_member_pointer$442(input);
 };
-counted(expression_member_pointer, 'expression.member.pointer', 1);
+counted(expression_member_pointer, 1);
 const expression_parenthesized = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 ): ReturnType<typeof b.parenthesizedLvalueExpression> | ReturnType<typeof b.parenthesizedExpression> => {
@@ -354579,14 +354195,14 @@ const expression_parenthesized = (
 		return expression_parenthesized$446(input);
 	return expression_parenthesized$445(input);
 };
-counted(expression_parenthesized, 'expression.parenthesized', 1);
+counted(expression_parenthesized, 1);
 const expression_range_exclusive = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.range.exclusive'>, expression_range_exclusive$Slots>
 ): ReturnType<typeof b.rangeExpression> => {
 	refuseOtherPath('expression.range.exclusive', input);
 	return expression_range_exclusive$474(input);
 };
-counted(expression_range_exclusive, 'expression.range.exclusive', 1);
+counted(expression_range_exclusive, 1);
 const expression_reference = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.reference'>, expression_reference$Slots>
 ): ReturnType<typeof b.prefixUnaryExpressionReference> | ReturnType<typeof b.refExpression> => {
@@ -354594,21 +354210,21 @@ const expression_reference = (
 	if ((input.$modifiers ?? []).includes('raw') && input.argument !== undefined) return expression_reference$565(input);
 	return expression_reference$470(input);
 };
-counted(expression_reference, 'expression.reference', 1);
+counted(expression_reference, 1);
 const expression_reftype = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.reftype'>, expression_reftype$Slots>
 ): ReturnType<typeof b.reftypeExpression> => {
 	refuseOtherPath('expression.reftype', input);
 	return expression_reftype$471(input);
 };
-counted(expression_reftype, 'expression.reftype', 1);
+counted(expression_reftype, 1);
 const expression_refvalue = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.refvalue'>, expression_refvalue$Slots>
 ): ReturnType<typeof b.refvalueExpression> => {
 	refuseOtherPath('expression.refvalue', input);
 	return expression_refvalue$472(input);
 };
-counted(expression_refvalue, 'expression.refvalue', 1);
+counted(expression_refvalue, 1);
 const expression_subscript = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.subscript'>, expression_subscript$Slots>
 ): ReturnType<typeof b.conditionalAccessExpressionSubscript> | ReturnType<typeof b.elementAccessExpression> => {
@@ -354617,84 +354233,84 @@ const expression_subscript = (
 		return expression_subscript$578(input);
 	return expression_subscript$434(input);
 };
-counted(expression_subscript, 'expression.subscript', 1);
+counted(expression_subscript, 1);
 const expression_subscript_implicit = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.subscript.implicit'>, expression_subscript_implicit$Slots>
 ): ReturnType<typeof b.elementBindingExpression> => {
 	refuseOtherPath('expression.subscript.implicit', input);
 	return expression_subscript_implicit$633(input);
 };
-counted(expression_subscript_implicit, 'expression.subscript.implicit', 1);
+counted(expression_subscript_implicit, 1);
 const expression_switch = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.switch'>, expression_switch$Slots>
 ): ReturnType<typeof b.switchExpression> => {
 	refuseOtherPath('expression.switch', input);
 	return expression_switch$428(input);
 };
-counted(expression_switch, 'expression.switch', 1);
+counted(expression_switch, 1);
 const expression_throw = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.throw'>, expression_throw$Slots>
 ): ReturnType<typeof b.throwExpression> => {
 	refuseOtherPath('expression.throw', input);
 	return expression_throw$433(input);
 };
-counted(expression_throw, 'expression.throw', 1);
+counted(expression_throw, 1);
 const expression_unary_bitwise_not = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
 ): ReturnType<typeof b.prefixUnaryExpressionOperator> => {
 	refuseOtherPath('expression.unary.bitwise_not', input);
 	return expression_unary_bitwise_not$563(input);
 };
-counted(expression_unary_bitwise_not, 'expression.unary.bitwise_not', 1);
+counted(expression_unary_bitwise_not, 1);
 const expression_unary_deref = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.unary.deref'>, expression_unary_deref$Slots>
 ): ReturnType<typeof b.pointerIndirectionExpression> => {
 	refuseOtherPath('expression.unary.deref', input);
 	return expression_unary_deref$407(input);
 };
-counted(expression_unary_deref, 'expression.unary.deref', 1);
+counted(expression_unary_deref, 1);
 const expression_unary_from_end = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.unary.from_end'>, expression_unary_from_end$Slots>
 ): ReturnType<typeof b.prefixUnaryExpressionOperator> => {
 	refuseOtherPath('expression.unary.from_end', input);
 	return expression_unary_from_end$563(input);
 };
-counted(expression_unary_from_end, 'expression.unary.from_end', 1);
+counted(expression_unary_from_end, 1);
 const expression_unary_negation = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
 ): ReturnType<typeof b.prefixUnaryExpressionOperator> => {
 	refuseOtherPath('expression.unary.negation', input);
 	return expression_unary_negation$563(input);
 };
-counted(expression_unary_negation, 'expression.unary.negation', 1);
+counted(expression_unary_negation, 1);
 const expression_unary_not = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.unary.not'>, expression_unary_not$Slots>
 ): ReturnType<typeof b.prefixUnaryExpressionOperator> => {
 	refuseOtherPath('expression.unary.not', input);
 	return expression_unary_not$563(input);
 };
-counted(expression_unary_not, 'expression.unary.not', 1);
+counted(expression_unary_not, 1);
 const expression_unary_plus = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
 ): ReturnType<typeof b.prefixUnaryExpressionOperator> => {
 	refuseOtherPath('expression.unary.plus', input);
 	return expression_unary_plus$563(input);
 };
-counted(expression_unary_plus, 'expression.unary.plus', 1);
+counted(expression_unary_plus, 1);
 const expression_unary_sizeof = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.unary.sizeof'>, expression_unary_sizeof$Slots>
 ): ReturnType<typeof b.sizeofExpression> => {
 	refuseOtherPath('expression.unary.sizeof', input);
 	return expression_unary_sizeof$467(input);
 };
-counted(expression_unary_sizeof, 'expression.unary.sizeof', 1);
+counted(expression_unary_sizeof, 1);
 const expression_unchecked = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.unchecked'>, expression_unchecked$Slots>
 ): ReturnType<typeof b.checkedExpression> => {
 	refuseOtherPath('expression.unchecked', input);
 	return expression_unchecked$426(input);
 };
-counted(expression_unchecked, 'expression.unchecked', 1);
+counted(expression_unchecked, 1);
 const expression_update_decrement = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
 ): ReturnType<typeof b.prefixUnaryExpressionUpdate> | ReturnType<typeof b.postfixUnaryExpressionUpdate> => {
@@ -354703,7 +354319,7 @@ const expression_update_decrement = (
 		return expression_update_decrement$564(input);
 	return expression_update_decrement$561(input);
 };
-counted(expression_update_decrement, 'expression.update.decrement', 1);
+counted(expression_update_decrement, 1);
 const expression_update_increment = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.update.increment'>, expression_update_increment$Slots>
 ): ReturnType<typeof b.prefixUnaryExpressionUpdate> | ReturnType<typeof b.postfixUnaryExpressionUpdate> => {
@@ -354712,65 +354328,65 @@ const expression_update_increment = (
 		return expression_update_increment$564(input);
 	return expression_update_increment$561(input);
 };
-counted(expression_update_increment, 'expression.update.increment', 1);
+counted(expression_update_increment, 1);
 const expression_with = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.with'>, expression_with$Slots>
 ): ReturnType<typeof b.withExpression> => {
 	refuseOtherPath('expression.with', input);
 	return expression_with$464(input);
 };
-counted(expression_with, 'expression.with', 1);
+counted(expression_with, 1);
 const expression_yield = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.yield'>, expression_yield$Slots>
 ): ReturnType<typeof b.yieldStatementReturn> => {
 	refuseOtherPath('expression.yield', input);
 	return expression_yield$568(input);
 };
-counted(expression_yield, 'expression.yield', 1);
+counted(expression_yield, 1);
 const file = (input: ArmInput<PathInput<CsharpMap, 'file'>, file$Slots>): ReturnType<typeof b.compilationUnit> => {
 	refuseOtherPath('file', input);
 	return file$256(input);
 };
-counted(file, 'file', 1);
+counted(file, 1);
 const identifier = (input: PathInput<CsharpMap, 'identifier'>): ReturnType<typeof b.identifier> => {
 	refuseOtherPath('identifier', input, true);
 	return identifier$1(input);
 };
-counted(identifier, 'identifier', 1);
+counted(identifier, 1);
 const identifier_qualified = (
 	input: ArmInput<PathInput<CsharpMap, 'identifier.qualified'>, identifier_qualified$Slots>
 ): ReturnType<typeof b.qualifiedName> => {
 	refuseOtherPath('identifier.qualified', input);
 	return identifier_qualified$327(input);
 };
-counted(identifier_qualified, 'identifier.qualified', 1);
+counted(identifier_qualified, 1);
 const identifier_qualified_alias = (
 	input: ArmInput<PathInput<CsharpMap, 'identifier.qualified.alias'>, identifier_qualified_alias$Slots>
 ): ReturnType<typeof b.aliasQualifiedName> => {
 	refuseOtherPath('identifier.qualified.alias', input);
 	return identifier_qualified_alias$325(input);
 };
-counted(identifier_qualified_alias, 'identifier.qualified.alias', 1);
+counted(identifier_qualified_alias, 1);
 const identifier_receiver = (input: PathInput<CsharpMap, 'identifier.receiver'>) => {
 	refuseOtherPath('identifier.receiver', input, ['this']);
 	return identifier_receiver$37(input);
 };
-counted(identifier_receiver, 'identifier.receiver', 1);
+counted(identifier_receiver, 1);
 const identifier_super = (input: PathInput<CsharpMap, 'identifier.super'>) => {
 	refuseOtherPath('identifier.super', input, ['base']);
 	return identifier_super$44(input);
 };
-counted(identifier_super, 'identifier.super', 1);
+counted(identifier_super, 1);
 const literal_boolean_false = (input: PathInput<CsharpMap, 'literal.boolean.false'>) => {
 	refuseOtherPath('literal.boolean.false', input);
 	return literal_boolean_false$141(input);
 };
-counted(literal_boolean_false, 'literal.boolean.false', 1);
+counted(literal_boolean_false, 1);
 const literal_boolean_true = (input: PathInput<CsharpMap, 'literal.boolean.true'>) => {
 	refuseOtherPath('literal.boolean.true', input);
 	return literal_boolean_true$140(input);
 };
-counted(literal_boolean_true, 'literal.boolean.true', 1);
+counted(literal_boolean_true, 1);
 const literal_character = (
 	input: PathInput<CsharpMap, 'literal.character'>
 ):
@@ -354807,26 +354423,26 @@ const literal_character = (
 		return literal_character$226(input);
 	return literal_character$227(input);
 };
-counted(literal_character, 'literal.character', 1);
+counted(literal_character, 1);
 const literal_class = (
 	input: ArmInput<PathInput<CsharpMap, 'literal.class'>, literal_class$Slots>
 ): ReturnType<typeof b.typeofExpression> => {
 	refuseOtherPath('literal.class', input);
 	return literal_class$468(input);
 };
-counted(literal_class, 'literal.class', 1);
+counted(literal_class, 1);
 const literal_default = (
 	input: ArmInput<PathInput<CsharpMap, 'literal.default'>, literal_default$Slots>
 ): ReturnType<typeof b.defaultExpression> => {
 	refuseOtherPath('literal.default', input);
 	return literal_default$463(input);
 };
-counted(literal_default, 'literal.default', 1);
+counted(literal_default, 1);
 const literal_null = (input: PathInput<CsharpMap, 'literal.null'>) => {
 	refuseOtherPath('literal.null', input);
 	return literal_null$135(input);
 };
-counted(literal_null, 'literal.null', 1);
+counted(literal_null, 1);
 const literal_number_float = (
 	input: PathInput<CsharpMap, 'literal.number.float'>
 ): ReturnType<typeof b.realLiteralPoint> | ReturnType<typeof b.realLiteralSuffixed> => {
@@ -354834,68 +354450,68 @@ const literal_number_float = (
 	if (Number.isSafeInteger(input.$value) && input.suffix !== undefined) return literal_number_float$216(input);
 	return literal_number_float$213(input);
 };
-counted(literal_number_float, 'literal.number.float', 1);
+counted(literal_number_float, 1);
 const literal_number_float_leading_point = (
 	input: PathInput<CsharpMap, 'literal.number.float.leading_point'>
 ): ReturnType<typeof b.realLiteralLeadingPoint> => {
 	refuseOtherPath('literal.number.float.leading_point', input);
 	return literal_number_float_leading_point$214(input);
 };
-counted(literal_number_float_leading_point, 'literal.number.float.leading_point', 1);
+counted(literal_number_float_leading_point, 1);
 const literal_number_float_scientific = (
 	input: PathInput<CsharpMap, 'literal.number.float.scientific'>
 ): ReturnType<typeof b.realLiteralScientific> => {
 	refuseOtherPath('literal.number.float.scientific', input);
 	return literal_number_float_scientific$215(input);
 };
-counted(literal_number_float_scientific, 'literal.number.float.scientific', 1);
+counted(literal_number_float_scientific, 1);
 const literal_number_integer = (
 	input: PathInput<CsharpMap, 'literal.number.integer'>
 ): ReturnType<typeof b.integerLiteralDecimal> => {
 	refuseOtherPath('literal.number.integer', input);
 	return literal_number_integer$210(input);
 };
-counted(literal_number_integer, 'literal.number.integer', 1);
+counted(literal_number_integer, 1);
 const literal_number_integer_binary = (
 	input: PathInput<CsharpMap, 'literal.number.integer.binary'>
 ): ReturnType<typeof b.integerLiteralBinary> => {
 	refuseOtherPath('literal.number.integer.binary', input);
 	return literal_number_integer_binary$212(input);
 };
-counted(literal_number_integer_binary, 'literal.number.integer.binary', 1);
+counted(literal_number_integer_binary, 1);
 const literal_number_integer_hex = (
 	input: PathInput<CsharpMap, 'literal.number.integer.hex'>
 ): ReturnType<typeof b.integerLiteralHex> => {
 	refuseOtherPath('literal.number.integer.hex', input);
 	return literal_number_integer_hex$211(input);
 };
-counted(literal_number_integer_hex, 'literal.number.integer.hex', 1);
+counted(literal_number_integer_hex, 1);
 const literal_string = (input: PathInput<CsharpMap, 'literal.string'>): ReturnType<typeof b.stringLiteral> => {
 	refuseOtherPath('literal.string', input);
 	return literal_string$480(input);
 };
-counted(literal_string, 'literal.string', 1);
+counted(literal_string, 1);
 const literal_string_bytes = (
 	input: PathInput<CsharpMap, 'literal.string.bytes'>
 ): ReturnType<typeof b.stringLiteral> => {
 	refuseOtherPath('literal.string.bytes', input);
 	return literal_string_bytes$480(input);
 };
-counted(literal_string_bytes, 'literal.string.bytes', 1);
+counted(literal_string_bytes, 1);
 const literal_string_bytes_raw = (
 	input: PathInput<CsharpMap, 'literal.string.bytes.raw'>
 ): ReturnType<typeof b.rawStringLiteral> => {
 	refuseOtherPath('literal.string.bytes.raw', input);
 	return literal_string_bytes_raw$483(input);
 };
-counted(literal_string_bytes_raw, 'literal.string.bytes.raw', 1);
+counted(literal_string_bytes_raw, 1);
 const literal_string_bytes_verbatim = (
 	input: PathInput<CsharpMap, 'literal.string.bytes.verbatim'>
 ): ReturnType<typeof b.verbatimStringLiteralBytes> => {
 	refuseOtherPath('literal.string.bytes.verbatim', input);
 	return literal_string_bytes_verbatim$233(input);
 };
-counted(literal_string_bytes_verbatim, 'literal.string.bytes.verbatim', 1);
+counted(literal_string_bytes_verbatim, 1);
 const literal_string_escape = (
 	input: PathInput<CsharpMap, 'literal.string.escape'>
 ):
@@ -354921,21 +354537,21 @@ const literal_string_escape = (
 		return literal_string_escape$230(input);
 	return literal_string_escape$231(input);
 };
-counted(literal_string_escape, 'literal.string.escape', 1);
+counted(literal_string_escape, 1);
 const literal_string_interpolated = (
 	input: ArmInput<PathInput<CsharpMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 ): ReturnType<typeof b.interpolatedStringExpressionRegular> => {
 	refuseOtherPath('literal.string.interpolated', input);
 	return literal_string_interpolated$558(input);
 };
-counted(literal_string_interpolated, 'literal.string.interpolated', 1);
+counted(literal_string_interpolated, 1);
 const literal_string_interpolated_raw = (
 	input: ArmInput<PathInput<CsharpMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
 ): ReturnType<typeof b.interpolatedStringExpressionRaw> => {
 	refuseOtherPath('literal.string.interpolated.raw', input);
 	return literal_string_interpolated_raw$560(input);
 };
-counted(literal_string_interpolated_raw, 'literal.string.interpolated.raw', 1);
+counted(literal_string_interpolated_raw, 1);
 const literal_string_interpolated_verbatim = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'literal.string.interpolated.verbatim'>,
@@ -354945,28 +354561,28 @@ const literal_string_interpolated_verbatim = (
 	refuseOtherPath('literal.string.interpolated.verbatim', input);
 	return literal_string_interpolated_verbatim$559(input);
 };
-counted(literal_string_interpolated_verbatim, 'literal.string.interpolated.verbatim', 1);
+counted(literal_string_interpolated_verbatim, 1);
 const literal_string_raw = (
 	input: PathInput<CsharpMap, 'literal.string.raw'>
 ): ReturnType<typeof b.rawStringLiteral> => {
 	refuseOtherPath('literal.string.raw', input);
 	return literal_string_raw$483(input);
 };
-counted(literal_string_raw, 'literal.string.raw', 1);
+counted(literal_string_raw, 1);
 const literal_string_text = (
 	input: PathInput<CsharpMap, 'literal.string.text'>
 ): ReturnType<typeof b.stringContent> => {
 	refuseOtherPath('literal.string.text', input, true);
 	return literal_string_text$244(input);
 };
-counted(literal_string_text, 'literal.string.text', 1);
+counted(literal_string_text, 1);
 const literal_string_verbatim = (
 	input: PathInput<CsharpMap, 'literal.string.verbatim'>
 ): ReturnType<typeof b.verbatimStringLiteralText> => {
 	refuseOtherPath('literal.string.verbatim', input);
 	return literal_string_verbatim$232(input);
 };
-counted(literal_string_verbatim, 'literal.string.verbatim', 1);
+counted(literal_string_verbatim, 1);
 const pattern_declaration_variable = (
 	input: ArmInput<PathInput<CsharpMap, 'pattern.declaration.variable'>, pattern_declaration_variable$Slots>
 ): ReturnType<typeof b.varPattern> | ReturnType<typeof b.declarationPattern> => {
@@ -354974,21 +354590,21 @@ const pattern_declaration_variable = (
 	if (input.name !== undefined && input.type === undefined) return pattern_declaration_variable$385(input);
 	return pattern_declaration_variable$396(input);
 };
-counted(pattern_declaration_variable, 'pattern.declaration.variable', 1);
+counted(pattern_declaration_variable, 1);
 const pattern_element_spread = (
 	input: ArmInput<PathInput<CsharpMap, 'pattern.element.spread'>, pattern_element_spread$Slots>
 ): ReturnType<typeof b.slicePattern> => {
 	refuseOtherPath('pattern.element.spread', input);
 	return pattern_element_spread$536(input);
 };
-counted(pattern_element_spread, 'pattern.element.spread', 1);
+counted(pattern_element_spread, 1);
 const pattern_element_struct_field = (
 	input: ArmInput<PathInput<CsharpMap, 'pattern.element.struct.field'>, pattern_element_struct_field$Slots>
 ): ReturnType<typeof b.subpattern> => {
 	refuseOtherPath('pattern.element.struct.field', input);
 	return pattern_element_struct_field$391(input);
 };
-counted(pattern_element_struct_field, 'pattern.element.struct.field', 1);
+counted(pattern_element_struct_field, 1);
 const pattern_expression_binary_comparison_greater = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'pattern.expression.binary.comparison.greater'>,
@@ -354998,7 +354614,7 @@ const pattern_expression_binary_comparison_greater = (
 	refuseOtherPath('pattern.expression.binary.comparison.greater', input);
 	return pattern_expression_binary_comparison_greater$392(input);
 };
-counted(pattern_expression_binary_comparison_greater, 'pattern.expression.binary.comparison.greater', 1);
+counted(pattern_expression_binary_comparison_greater, 1);
 const pattern_expression_binary_comparison_greater_equal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'pattern.expression.binary.comparison.greater_equal'>,
@@ -355008,7 +354624,7 @@ const pattern_expression_binary_comparison_greater_equal = (
 	refuseOtherPath('pattern.expression.binary.comparison.greater_equal', input);
 	return pattern_expression_binary_comparison_greater_equal$392(input);
 };
-counted(pattern_expression_binary_comparison_greater_equal, 'pattern.expression.binary.comparison.greater_equal', 1);
+counted(pattern_expression_binary_comparison_greater_equal, 1);
 const pattern_expression_binary_comparison_less = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'pattern.expression.binary.comparison.less'>,
@@ -355018,7 +354634,7 @@ const pattern_expression_binary_comparison_less = (
 	refuseOtherPath('pattern.expression.binary.comparison.less', input);
 	return pattern_expression_binary_comparison_less$392(input);
 };
-counted(pattern_expression_binary_comparison_less, 'pattern.expression.binary.comparison.less', 1);
+counted(pattern_expression_binary_comparison_less, 1);
 const pattern_expression_binary_comparison_less_equal = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'pattern.expression.binary.comparison.less_equal'>,
@@ -355028,7 +354644,7 @@ const pattern_expression_binary_comparison_less_equal = (
 	refuseOtherPath('pattern.expression.binary.comparison.less_equal', input);
 	return pattern_expression_binary_comparison_less_equal$392(input);
 };
-counted(pattern_expression_binary_comparison_less_equal, 'pattern.expression.binary.comparison.less_equal', 1);
+counted(pattern_expression_binary_comparison_less_equal, 1);
 const pattern_expression_binary_logical_and = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'pattern.expression.binary.logical.and'>,
@@ -355038,7 +354654,7 @@ const pattern_expression_binary_logical_and = (
 	refuseOtherPath('pattern.expression.binary.logical.and', input);
 	return pattern_expression_binary_logical_and$394(input);
 };
-counted(pattern_expression_binary_logical_and, 'pattern.expression.binary.logical.and', 1);
+counted(pattern_expression_binary_logical_and, 1);
 const pattern_expression_binary_logical_or = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'pattern.expression.binary.logical.or'>,
@@ -355048,7 +354664,7 @@ const pattern_expression_binary_logical_or = (
 	refuseOtherPath('pattern.expression.binary.logical.or', input);
 	return pattern_expression_binary_logical_or$395(input);
 };
-counted(pattern_expression_binary_logical_or, 'pattern.expression.binary.logical.or', 1);
+counted(pattern_expression_binary_logical_or, 1);
 const pattern_expression_call_construct = (
 	input: ArmInput<PathInput<CsharpMap, 'pattern.expression.call.construct'>, pattern_expression_call_construct$Slots>
 ):
@@ -355114,182 +354730,182 @@ const pattern_expression_call_construct = (
 			: [])
 	]);
 };
-counted(pattern_expression_call_construct, 'pattern.expression.call.construct', 1);
+counted(pattern_expression_call_construct, 1);
 const pattern_expression_collection_list = (
 	input: ArmInput<PathInput<CsharpMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$Slots>
 ): ReturnType<typeof b.listPattern> => {
 	refuseOtherPath('pattern.expression.collection.list', input);
 	return pattern_expression_collection_list$387(input);
 };
-counted(pattern_expression_collection_list, 'pattern.expression.collection.list', 1);
+counted(pattern_expression_collection_list, 1);
 const pattern_expression_parenthesized = (
 	input: ArmInput<PathInput<CsharpMap, 'pattern.expression.parenthesized'>, pattern_expression_parenthesized$Slots>
 ): ReturnType<typeof b.parenthesizedPattern> => {
 	refuseOtherPath('pattern.expression.parenthesized', input);
 	return pattern_expression_parenthesized$384(input);
 };
-counted(pattern_expression_parenthesized, 'pattern.expression.parenthesized', 1);
+counted(pattern_expression_parenthesized, 1);
 const pattern_expression_unary_not = (
 	input: ArmInput<PathInput<CsharpMap, 'pattern.expression.unary.not'>, pattern_expression_unary_not$Slots>
 ): ReturnType<typeof b.negatedPattern> => {
 	refuseOtherPath('pattern.expression.unary.not', input);
 	return pattern_expression_unary_not$393(input);
 };
-counted(pattern_expression_unary_not, 'pattern.expression.unary.not', 1);
+counted(pattern_expression_unary_not, 1);
 const pattern_instanceof = (
 	input: ArmInput<PathInput<CsharpMap, 'pattern.instanceof'>, pattern_instanceof$Slots>
 ): ReturnType<typeof b.typePattern> => {
 	refuseOtherPath('pattern.instanceof', input);
 	return pattern_instanceof$386(input);
 };
-counted(pattern_instanceof, 'pattern.instanceof', 1);
+counted(pattern_instanceof, 1);
 const pattern_wildcard = (input: PathInput<CsharpMap, 'pattern.wildcard'>) => {
 	refuseOtherPath('pattern.wildcard', input, ['_']);
 	return pattern_wildcard$87(input);
 };
-counted(pattern_wildcard, 'pattern.wildcard', 1);
+counted(pattern_wildcard, 1);
 const statement_block = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.block'>, statement_block$Slots>
 ): ReturnType<typeof b.block> => {
 	refuseOtherPath('statement.block', input);
 	return statement_block$316(input);
 };
-counted(statement_block, 'statement.block', 1);
+counted(statement_block, 1);
 const statement_block_checked = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.block.checked'>, statement_block_checked$Slots>
 ): ReturnType<typeof b.checkedStatement> => {
 	refuseOtherPath('statement.block.checked', input);
 	return statement_block_checked$350(input);
 };
-counted(statement_block_checked, 'statement.block.checked', 1);
+counted(statement_block_checked, 1);
 const statement_block_unchecked = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.block.unchecked'>, statement_block_unchecked$Slots>
 ): ReturnType<typeof b.checkedStatement> => {
 	refuseOtherPath('statement.block.unchecked', input);
 	return statement_block_unchecked$350(input);
 };
-counted(statement_block_unchecked, 'statement.block.unchecked', 1);
+counted(statement_block_unchecked, 1);
 const statement_block_unsafe = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.block.unsafe'>, statement_block_unsafe$Slots>
 ): ReturnType<typeof b.unsafeStatement> => {
 	refuseOtherPath('statement.block.unsafe', input);
 	return statement_block_unsafe$370(input);
 };
-counted(statement_block_unsafe, 'statement.block.unsafe', 1);
+counted(statement_block_unsafe, 1);
 const statement_break = (input: PathInput<CsharpMap, 'statement.break'>) => {
 	refuseOtherPath('statement.break', input, ['break;']);
 	return statement_break$349(input);
 };
-counted(statement_break, 'statement.break', 1);
+counted(statement_break, 1);
 const statement_continue = (input: PathInput<CsharpMap, 'statement.continue'>) => {
 	refuseOtherPath('statement.continue', input, ['continue;']);
 	return statement_continue$351(input);
 };
-counted(statement_continue, 'statement.continue', 1);
+counted(statement_continue, 1);
 const statement_empty = (input: PathInput<CsharpMap, 'statement.empty'>) => {
 	refuseOtherPath('statement.empty', input, [';']);
 	return statement_empty$353(input);
 };
-counted(statement_empty, 'statement.empty', 1);
+counted(statement_empty, 1);
 const statement_fixed = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.fixed'>, statement_fixed$Slots>
 ): ReturnType<typeof b.fixedStatement> => {
 	refuseOtherPath('statement.fixed', input);
 	return statement_fixed$355(input);
 };
-counted(statement_fixed, 'statement.fixed', 1);
+counted(statement_fixed, 1);
 const statement_goto = (input: PathInput<CsharpMap, 'statement.goto'>): ReturnType<typeof b.gotoStatementLabel> => {
 	refuseOtherPath('statement.goto', input);
 	return statement_goto$581(input);
 };
-counted(statement_goto, 'statement.goto', 1);
+counted(statement_goto, 1);
 const statement_goto_case = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.goto.case'>, statement_goto_case$Slots>
 ): ReturnType<typeof b.gotoStatementCase> => {
 	refuseOtherPath('statement.goto.case', input);
 	return statement_goto_case$582(input);
 };
-counted(statement_goto_case, 'statement.goto.case', 1);
+counted(statement_goto_case, 1);
 const statement_goto_default = (input: PathInput<CsharpMap, 'statement.goto.default'>) => {
 	refuseOtherPath('statement.goto.default', input, ['goto default;']);
 	return statement_goto_default$583(input);
 };
-counted(statement_goto_default, 'statement.goto.default', 1);
+counted(statement_goto_default, 1);
 const statement_if = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.if'>, statement_if$Slots>
 ): ReturnType<typeof b.ifStatement> => {
 	refuseOtherPath('statement.if', input);
 	return statement_if$376(input);
 };
-counted(statement_if, 'statement.if', 1);
+counted(statement_if, 1);
 const statement_import = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.import'>, statement_import$Slots>
 ): ReturnType<typeof b.usingDirective> => {
 	refuseOtherPath('statement.import', input);
 	return statement_import$260(input);
 };
-counted(statement_import, 'statement.import', 1);
+counted(statement_import, 1);
 const statement_labeled = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.labeled'>, statement_labeled$Slots>
 ): ReturnType<typeof b.labeledStatement> => {
 	refuseOtherPath('statement.labeled', input);
 	return statement_labeled$375(input);
 };
-counted(statement_labeled, 'statement.labeled', 1);
+counted(statement_labeled, 1);
 const statement_lock = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.lock'>, statement_lock$Slots>
 ): ReturnType<typeof b.lockStatement> => {
 	refuseOtherPath('statement.lock', input);
 	return statement_lock$359(input);
 };
-counted(statement_lock, 'statement.lock', 1);
+counted(statement_lock, 1);
 const statement_loop_counted = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.loop.counted'>, statement_loop_counted$Slots>
 ): ReturnType<typeof b.forStatement> => {
 	refuseOtherPath('statement.loop.counted', input);
 	return statement_loop_counted$356(input);
 };
-counted(statement_loop_counted, 'statement.loop.counted', 1);
+counted(statement_loop_counted, 1);
 const statement_loop_do_while = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.loop.do_while'>, statement_loop_do_while$Slots>
 ): ReturnType<typeof b.doStatement> => {
 	refuseOtherPath('statement.loop.do_while', input);
 	return statement_loop_do_while$352(input);
 };
-counted(statement_loop_do_while, 'statement.loop.do_while', 1);
+counted(statement_loop_do_while, 1);
 const statement_loop_for_each = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
 ): ReturnType<typeof b.foreachStatement> => {
 	refuseOtherPath('statement.loop.for_each', input);
 	return statement_loop_for_each$372(input);
 };
-counted(statement_loop_for_each, 'statement.loop.for_each', 1);
+counted(statement_loop_for_each, 1);
 const statement_loop_while = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.loop.while'>, statement_loop_while$Slots>
 ): ReturnType<typeof b.whileStatement> => {
 	refuseOtherPath('statement.loop.while', input);
 	return statement_loop_while$377(input);
 };
-counted(statement_loop_while, 'statement.loop.while', 1);
+counted(statement_loop_while, 1);
 const statement_resource = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.resource'>, statement_resource$Slots>
 ): ReturnType<typeof b.usingStatement> => {
 	refuseOtherPath('statement.resource', input);
 	return statement_resource$371(input);
 };
-counted(statement_resource, 'statement.resource', 1);
+counted(statement_resource, 1);
 const statement_return = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.return'>, statement_return$Slots>
 ): ReturnType<typeof b.returnStatement> => {
 	refuseOtherPath('statement.return', input);
 	return statement_return$358(input);
 };
-counted(statement_return, 'statement.return', 1);
+counted(statement_return, 1);
 const statement_return_generator = (input: PathInput<CsharpMap, 'statement.return.generator'>) => {
 	refuseOtherPath('statement.return.generator', input, ['yield break;']);
 	return statement_return_generator$569(input);
 };
-counted(statement_return_generator, 'statement.return.generator', 1);
+counted(statement_return_generator, 1);
 const statement_switch = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.switch'>, statement_switch$Slots>
 ): ReturnType<typeof b.switchStatementTuple> | ReturnType<typeof b.switchStatementParenthesized> => {
@@ -355301,63 +354917,63 @@ const statement_switch = (
 		return statement_switch$552(input);
 	return statement_switch$551(input);
 };
-counted(statement_switch, 'statement.switch', 1);
+counted(statement_switch, 1);
 const statement_throw = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.throw'>, statement_throw$Slots>
 ): ReturnType<typeof b.throwStatement> => {
 	refuseOtherPath('statement.throw', input);
 	return statement_throw$364(input);
 };
-counted(statement_throw, 'statement.throw', 1);
+counted(statement_throw, 1);
 const statement_try = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.try'>, statement_try$Slots>
 ): ReturnType<typeof b.tryStatement> => {
 	refuseOtherPath('statement.try', input);
 	return statement_try$365(input);
 };
-counted(statement_try, 'statement.try', 1);
+counted(statement_try, 1);
 const type_element_dimension = (
 	input: ArmInput<PathInput<CsharpMap, 'type.element.dimension'>, type_element_dimension$Slots>
 ): ReturnType<typeof b.arrayRankSpecifier> => {
 	refuseOtherPath('type.element.dimension', input);
 	return type_element_dimension$334(input);
 };
-counted(type_element_dimension, 'type.element.dimension', 1);
+counted(type_element_dimension, 1);
 const type_element_tuple_member = (
 	input: ArmInput<PathInput<CsharpMap, 'type.element.tuple.member'>, type_element_tuple_member$Slots>
 ): ReturnType<typeof b.tupleElement> => {
 	refuseOtherPath('type.element.tuple.member', input);
 	return type_element_tuple_member$347(input);
 };
-counted(type_element_tuple_member, 'type.element.tuple.member', 1);
+counted(type_element_tuple_member, 1);
 const type_expression_collection_list = (
 	input: ArmInput<PathInput<CsharpMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
 ): ReturnType<typeof b.arrayType> => {
 	refuseOtherPath('type.expression.collection.list', input);
 	return type_expression_collection_list$332(input);
 };
-counted(type_expression_collection_list, 'type.expression.collection.list', 1);
+counted(type_expression_collection_list, 1);
 const type_expression_collection_tuple = (
 	input: ArmInput<PathInput<CsharpMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
 ): ReturnType<typeof b.tupleType> => {
 	refuseOtherPath('type.expression.collection.tuple', input);
 	return type_expression_collection_tuple$346(input);
 };
-counted(type_expression_collection_tuple, 'type.expression.collection.tuple', 1);
+counted(type_expression_collection_tuple, 1);
 const type_expression_function_pointer = (
 	input: ArmInput<PathInput<CsharpMap, 'type.expression.function.pointer'>, type_expression_function_pointer$Slots>
 ): ReturnType<typeof b.functionPointerType> => {
 	refuseOtherPath('type.expression.function.pointer', input);
 	return type_expression_function_pointer$338(input);
 };
-counted(type_expression_function_pointer, 'type.expression.function.pointer', 1);
+counted(type_expression_function_pointer, 1);
 const type_expression_instantiation = (
 	input: ArmInput<PathInput<CsharpMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 ): ReturnType<typeof b.genericName> => {
 	refuseOtherPath('type.expression.instantiation', input);
 	return type_expression_instantiation$328(input);
 };
-counted(type_expression_instantiation, 'type.expression.instantiation', 1);
+counted(type_expression_instantiation, 1);
 const type_expression_instantiation_nullable = (
 	input: ArmInput<
 		PathInput<CsharpMap, 'type.expression.instantiation.nullable'>,
@@ -355367,26 +354983,26 @@ const type_expression_instantiation_nullable = (
 	refuseOtherPath('type.expression.instantiation.nullable', input);
 	return type_expression_instantiation_nullable$335(input);
 };
-counted(type_expression_instantiation_nullable, 'type.expression.instantiation.nullable', 1);
+counted(type_expression_instantiation_nullable, 1);
 const type_expression_reference = (
 	input: ArmInput<PathInput<CsharpMap, 'type.expression.reference'>, type_expression_reference$Slots>
 ): ReturnType<typeof b.refType> => {
 	refuseOtherPath('type.expression.reference', input);
 	return type_expression_reference$342(input);
 };
-counted(type_expression_reference, 'type.expression.reference', 1);
+counted(type_expression_reference, 1);
 const type_expression_reference_raw = (
 	input: ArmInput<PathInput<CsharpMap, 'type.expression.reference.raw'>, type_expression_reference_raw$Slots>
 ): ReturnType<typeof b.pointerType> => {
 	refuseOtherPath('type.expression.reference.raw', input);
 	return type_expression_reference_raw$336(input);
 };
-counted(type_expression_reference_raw, 'type.expression.reference.raw', 1);
+counted(type_expression_reference_raw, 1);
 const type_inferred = (input: PathInput<CsharpMap, 'type.inferred'>) => {
 	refuseOtherPath('type.inferred', input, ['var']);
 	return type_inferred$331(input);
 };
-counted(type_inferred, 'type.inferred', 1);
+counted(type_inferred, 1);
 const type_primitive = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseOtherPath('type.primitive', input, [
 		'bool',
@@ -355428,89 +355044,89 @@ const type_primitive = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	if (input === 'void') return type_primitive$68(input);
 	throw noFormBuildsError('csharp', 'type.primitive', input, []);
 };
-counted(type_primitive, 'type.primitive', 1);
+counted(type_primitive, 1);
 const type_primitive_boolean = (input: PathInput<CsharpMap, 'type.primitive.boolean'>) => {
 	refuseOtherPath('type.primitive.boolean', input, ['bool']);
 	return type_primitive_boolean$51(input);
 };
-counted(type_primitive_boolean, 'type.primitive.boolean', 1);
+counted(type_primitive_boolean, 1);
 const type_primitive_character = (input: PathInput<CsharpMap, 'type.primitive.character'>) => {
 	refuseOtherPath('type.primitive.character', input, ['char']);
 	return type_primitive_character$53(input);
 };
-counted(type_primitive_character, 'type.primitive.character', 1);
+counted(type_primitive_character, 1);
 const type_primitive_decimal = (input: PathInput<CsharpMap, 'type.primitive.decimal'>) => {
 	refuseOtherPath('type.primitive.decimal', input, ['decimal']);
 	return type_primitive_decimal$54(input);
 };
-counted(type_primitive_decimal, 'type.primitive.decimal', 1);
+counted(type_primitive_decimal, 1);
 const type_primitive_floating_float32 = (input: PathInput<CsharpMap, 'type.primitive.floating.float32'>) => {
 	refuseOtherPath('type.primitive.floating.float32', input, ['float']);
 	return type_primitive_floating_float32$56(input);
 };
-counted(type_primitive_floating_float32, 'type.primitive.floating.float32', 1);
+counted(type_primitive_floating_float32, 1);
 const type_primitive_floating_float64 = (input: PathInput<CsharpMap, 'type.primitive.floating.float64'>) => {
 	refuseOtherPath('type.primitive.floating.float64', input, ['double']);
 	return type_primitive_floating_float64$55(input);
 };
-counted(type_primitive_floating_float64, 'type.primitive.floating.float64', 1);
+counted(type_primitive_floating_float64, 1);
 const type_primitive_integral_int16 = (input: PathInput<CsharpMap, 'type.primitive.integral.int16'>) => {
 	refuseOtherPath('type.primitive.integral.int16', input, ['short', 'ushort']);
 	if (input === 'short') return type_primitive_integral_int16$61(input);
 	if (input === 'ushort') return type_primitive_integral_int16$65(input);
 	throw noFormBuildsError('csharp', 'type.primitive.integral.int16', input, []);
 };
-counted(type_primitive_integral_int16, 'type.primitive.integral.int16', 1);
+counted(type_primitive_integral_int16, 1);
 const type_primitive_integral_int32 = (input: PathInput<CsharpMap, 'type.primitive.integral.int32'>) => {
 	refuseOtherPath('type.primitive.integral.int32', input, ['int', 'uint']);
 	if (input === 'int') return type_primitive_integral_int32$57(input);
 	if (input === 'uint') return type_primitive_integral_int32$63(input);
 	throw noFormBuildsError('csharp', 'type.primitive.integral.int32', input, []);
 };
-counted(type_primitive_integral_int32, 'type.primitive.integral.int32', 1);
+counted(type_primitive_integral_int32, 1);
 const type_primitive_integral_int64 = (input: PathInput<CsharpMap, 'type.primitive.integral.int64'>) => {
 	refuseOtherPath('type.primitive.integral.int64', input, ['long', 'ulong']);
 	if (input === 'long') return type_primitive_integral_int64$58(input);
 	if (input === 'ulong') return type_primitive_integral_int64$64(input);
 	throw noFormBuildsError('csharp', 'type.primitive.integral.int64', input, []);
 };
-counted(type_primitive_integral_int64, 'type.primitive.integral.int64', 1);
+counted(type_primitive_integral_int64, 1);
 const type_primitive_integral_int8 = (input: PathInput<CsharpMap, 'type.primitive.integral.int8'>) => {
 	refuseOtherPath('type.primitive.integral.int8', input, ['byte', 'sbyte']);
 	if (input === 'byte') return type_primitive_integral_int8$52(input);
 	if (input === 'sbyte') return type_primitive_integral_int8$60(input);
 	throw noFormBuildsError('csharp', 'type.primitive.integral.int8', input, []);
 };
-counted(type_primitive_integral_int8, 'type.primitive.integral.int8', 1);
+counted(type_primitive_integral_int8, 1);
 const type_primitive_integral_size = (input: PathInput<CsharpMap, 'type.primitive.integral.size'>) => {
 	refuseOtherPath('type.primitive.integral.size', input, ['nint', 'nuint']);
 	if (input === 'nint') return type_primitive_integral_size$66(input);
 	if (input === 'nuint') return type_primitive_integral_size$67(input);
 	throw noFormBuildsError('csharp', 'type.primitive.integral.size', input, []);
 };
-counted(type_primitive_integral_size, 'type.primitive.integral.size', 1);
+counted(type_primitive_integral_size, 1);
 const type_primitive_object = (input: PathInput<CsharpMap, 'type.primitive.object'>) => {
 	refuseOtherPath('type.primitive.object', input, ['object']);
 	return type_primitive_object$59(input);
 };
-counted(type_primitive_object, 'type.primitive.object', 1);
+counted(type_primitive_object, 1);
 const type_primitive_string = (input: PathInput<CsharpMap, 'type.primitive.string'>) => {
 	refuseOtherPath('type.primitive.string', input, ['string']);
 	return type_primitive_string$62(input);
 };
-counted(type_primitive_string, 'type.primitive.string', 1);
+counted(type_primitive_string, 1);
 const type_primitive_void = (input: PathInput<CsharpMap, 'type.primitive.void'>) => {
 	refuseOtherPath('type.primitive.void', input, ['void']);
 	return type_primitive_void$68(input);
 };
-counted(type_primitive_void, 'type.primitive.void', 1);
+counted(type_primitive_void, 1);
 const type_scoped = (
 	input: ArmInput<PathInput<CsharpMap, 'type.scoped'>, type_scoped$Slots>
 ): ReturnType<typeof b.scopedType> => {
 	refuseOtherPath('type.scoped', input);
 	return type_scoped$344(input);
 };
-counted(type_scoped, 'type.scoped', 1);
+counted(type_scoped, 1);
 const literal_boolean = (input: PathInput<CsharpMap, 'literal.boolean'>) => {
 	refuseOtherPath('literal.boolean', input);
 	refuseUnheld('literal.boolean', input, ['$value']);
@@ -355518,7 +355134,7 @@ const literal_boolean = (input: PathInput<CsharpMap, 'literal.boolean'>) => {
 	if (input.$value === false) return literal_boolean_false({ $path: 'literal.boolean.false', $value: input.$value });
 	throw noFormBuildsError('csharp', 'literal.boolean', input, []);
 };
-counted(literal_boolean, 'literal.boolean', 1);
+counted(literal_boolean, 1);
 const literal_number = (input: PathInput<CsharpMap, 'literal.number'>) => {
 	refuseOtherPath('literal.number', input);
 	refuseUnheld('literal.number', input, ['$value']);
@@ -355528,7 +355144,7 @@ const literal_number = (input: PathInput<CsharpMap, 'literal.number'>) => {
 		return literal_number_float({ $path: 'literal.number.float', $value: input.$value });
 	throw noFormBuildsError('csharp', 'literal.number', input, []);
 };
-counted(literal_number, 'literal.number', 1);
+counted(literal_number, 1);
 export const portableBuild = {
 	argument: {
 		input: argument_input,

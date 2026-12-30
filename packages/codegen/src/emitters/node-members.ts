@@ -22,6 +22,7 @@ export interface SetterEntry {
 	readonly body: string;
 	readonly reads?: readonly string[];
 	readonly hoist?: HoistSet;
+	readonly forwards?: { readonly kind: string; readonly field: string };
 }
 
 export interface HoistSet {
@@ -319,7 +320,8 @@ export function seatedSetters(setters: readonly SetterEntry[], plan: SeatPlan): 
 				name: key.name,
 				params: '...args: unknown[]',
 				body: `seatWith(${specs[index]!}, args, ${base}, () => ${readGroupName(hint.slot)}.call(node)${value === undefined ? '' : `, ${value}`})`,
-				reads: seat.reads
+				reads: seat.reads,
+				forwards: { kind: hint.kind, field: key.field }
 			});
 		}
 	}

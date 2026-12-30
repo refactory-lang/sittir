@@ -166,20 +166,16 @@ export const grouping$groupingGroups = <
 	child: CF
 ) => {
 	const isConfig = (e: unknown): boolean => isGroupConfig(e, (key) => key === 'groupExpression' || key === 'anchor');
-	return counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
-			const seat = _o(config)['groupingGroups'];
-			if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
-			return _fwd<ReturnType<PF>>(
-				parent,
-				{ ..._o(config), groupingGroups: seat.map((e) => (isConfig(e) ? _c(child)(e) : e)) },
-				options
-			);
-		},
-		'grouping',
-		1
-	);
+	return counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
+		const seat = _o(config)['groupingGroups'];
+		if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
+		return _fwd<ReturnType<PF>>(
+			parent,
+			{ ..._o(config), groupingGroups: seat.map((e) => (isConfig(e) ? _c(child)(e) : e)) },
+			options
+		);
+	}, 1);
 };
 
 export const namedNodeGroupChildren$namedNodeExpressions = <
@@ -190,20 +186,16 @@ export const namedNodeGroupChildren$namedNodeExpressions = <
 	child: CF
 ) => {
 	const isConfig = (e: unknown): boolean => isGroupConfig(e, (key) => key === 'left' || key === 'right');
-	return counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
-			const seat = _o(config)['namedNodeExpressions'];
-			if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
-			return _fwd<ReturnType<PF>>(
-				parent,
-				{ ..._o(config), namedNodeExpressions: seat.map((e) => (isConfig(e) ? _c(child)(e) : e)) },
-				options
-			);
-		},
-		'named_node_group_children',
-		1
-	);
+	return counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
+		const seat = _o(config)['namedNodeExpressions'];
+		if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
+		return _fwd<ReturnType<PF>>(
+			parent,
+			{ ..._o(config), namedNodeExpressions: seat.map((e) => (isConfig(e) ? _c(child)(e) : e)) },
+			options
+		);
+	}, 1);
 };
 
 export const namedNodeGroupAnchoredLast$namedNodeExpressions = <
@@ -214,20 +206,16 @@ export const namedNodeGroupAnchoredLast$namedNodeExpressions = <
 	child: CF
 ) => {
 	const isConfig = (e: unknown): boolean => isGroupConfig(e, (key) => key === 'left' || key === 'right');
-	return counted(
-		(config?: unknown, options?: unknown): ReturnType<PF> => {
-			if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
-			const seat = _o(config)['namedNodeExpressions'];
-			if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
-			return _fwd<ReturnType<PF>>(
-				parent,
-				{ ..._o(config), namedNodeExpressions: seat.map((e) => (isConfig(e) ? _c(child)(e) : e)) },
-				options
-			);
-		},
-		'named_node_group_anchored_last',
-		1
-	);
+	return counted((config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
+		const seat = _o(config)['namedNodeExpressions'];
+		if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
+		return _fwd<ReturnType<PF>>(
+			parent,
+			{ ..._o(config), namedNodeExpressions: seat.map((e) => (isConfig(e) ? _c(child)(e) : e)) },
+			options
+		);
+	}, 1);
 };
 
 export const namedNodePlain$underscore = <PF extends (...args: never[]) => unknown>(
@@ -238,7 +226,6 @@ export const namedNodePlain$underscore = <PF extends (...args: never[]) => unkno
 	counted(
 		(config?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 			_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), name: pins.name }, options),
-		'named_node_plain.underscore',
 		1
 	);
 
@@ -262,7 +249,6 @@ export const namedNodePlain$children = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, namedNodeGroup: _c(child)(inner) } as never, options as never);
 		},
-		'named_node_plain.children',
 		1
 	);
 
@@ -286,7 +272,6 @@ export const namedNodePlain$anchoredLast = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, namedNodeGroup: _c(child)(inner) } as never, options as never);
 		},
-		'named_node_plain.anchoredLast',
 		1
 	);
 
@@ -310,7 +295,6 @@ export const namedNodePlain$underscorechildren = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, namedNodeGroup: _c(child)(inner) } as never, options as never);
 		},
-		'named_node_plain.underscore.children',
 		1
 	);
 
@@ -334,7 +318,6 @@ export const namedNodePlain$underscoreanchoredLast = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, namedNodeGroup: _c(child)(inner) } as never, options as never);
 		},
-		'named_node_plain.underscore.anchoredLast',
 		1
 	);
 
@@ -358,7 +341,6 @@ export const namedNodeSupertyped$children = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, namedNodeGroup: _c(child)(inner) } as never, options as never);
 		},
-		'named_node_supertyped.children',
 		1
 	);
 
@@ -382,6 +364,5 @@ export const namedNodeSupertyped$anchoredLast = <
 			}
 			return _s<ReturnType<PF>>(parent)({ ...rest, namedNodeGroup: _c(child)(inner) } as never, options as never);
 		},
-		'named_node_supertyped.anchoredLast',
 		1
 	);

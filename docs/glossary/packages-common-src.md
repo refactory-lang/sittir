@@ -70,11 +70,15 @@ The handle's `admit`, chosen once at assembly like `settle`: `undefined` in the 
 
 The handle's `admitOwn`, chosen once at assembly: `undefined` in the default mode, and in `'runtime'` mode a check that throws for a node of another kind, naming the builder's kind and the node's.
 
+### `packages/common/src/create-engine.ts::HeldMembers`
+
+The wrappers one holder keeps for the members read under it, when `scopedBuild` keeps one per path.
+
 ### `packages/common/src/create-engine.ts::scopedBuild`
 
-The builder namespace with every call made through `call` (`BuilderCall`): for the engine's own `build` that runs it, including its build middleware, inside the engine's handle (`engineCall`), and for a callback's `build` inside the callback's own (`DraftSession.build`). Each function and namespace it reaches through an own property is wrapped once, so nested variant builders and their `strict` and `coerce` flavours are scoped like the top-level ones, and a builder that calls another builder keeps the same handle. The result of each call, after its middleware, passes through the handle's `settle`.
+The builder namespace with every call made through `call` (`BuilderCall`): for the engine's own `build` that runs it, including its build middleware, inside the engine's handle (`engineCall`), and for a callback's `build` inside the callback's own (`DraftSession.build`). Each function and namespace it reaches through an own property is wrapped, so nested variant builders and their `strict` and `coerce` flavours are scoped like the top-level ones, and a builder that calls another builder keeps the same handle. The result of each call, after its middleware, passes through the handle's `settle`.
 
-A wrapper is made once for each function or namespace and kept, so repeated access returns the same one and two names of one builder share it. It tells `call` the path it was first reached by, as the caller writes it (`build.string`), which a callback's session names when it refuses an option later. The path is made with the wrapper, so a call to a builder already reached costs nothing more.
+A wrapper is made when its path is first read and kept, so the same path returns the same one. It tells `call` that path, as the caller writes it (`build.string`), which a callback's session names when it refuses an option later and a refusal of extra arguments names. Without `perPath` one wrapper is kept per value, so two names of one builder share it. With `perPath`, which an engine under `verifyStructure: 'runtime'` asks for, each holder keeps its own, so two paths to one builder are two functions and each knows its own path. The first read of a path then also makes a map for the members read under it.
 
 ### `packages/common/src/create-engine.ts::Builder`
 
@@ -2237,11 +2241,11 @@ The result is a new function, so it takes over the builder's count (`countedLike
 
 ### `packages/common/src/engine-scope.ts::BuilderCount`
 
-What a mark on a builder says: the name a refusal gives it, a kind id or a string, and the number of arguments it takes.
+What a mark on a builder says: the number of arguments it takes, and, where it is that kind's own builder, the kind it is named by.
 
 ### `packages/common/src/engine-scope.ts::counted`
 
-Marks a builder with its `BuilderCount` and returns it. Generated modules call it as they load, so the count sits with the builder and no table is looked up by name. The mark is two properties under symbols of this module, which no key listing of a builder namespace shows.
+Marks a builder with its `BuilderCount` and returns it. Generated modules call it as they load, so the count sits with the builder and no table is looked up by name. The mark is a property under a symbol of this module, and a second for the kind, which no key listing of a builder namespace shows. A route is given no kind: its name is the path it is reached by.
 
 ### `packages/common/src/engine-scope.ts::builderCountOf`
 
@@ -2251,13 +2255,49 @@ The mark `counted` left on a builder, or `undefined` for one that takes any numb
 
 Gives a function that forwards every argument to `builder` the same count, taking at least `least`. Nothing happens when `builder` takes any number.
 
-### `packages/common/src/create-engine.ts::argumentAdmitterOf`
+### `packages/common/src/engine-scope.ts::rootKinds`
 
-The check an engine makes on what it is called with, chosen once at assembly: `undefined` in the default mode, and in `'runtime'` mode a function that throws when a builder or a `$with` setter is given more arguments than it takes, naming it and both counts (`parameters: takes 1 argument, not 2`). The arguments are counted up to the last one that isn't `undefined`, so a caller that forwards an optional it didn't get, or names one the types accept, is not refused. It closes over the static structure and trivia tables only.
+The kind each namespace of a builder module stands for. A `WeakMap` and not a property, since a namespace is frozen when it is made.
+
+### `packages/common/src/engine-scope.ts::namedRoot`
+
+Records that `root`, a member of a builder table, is the builder of `kind`, and returns it. A refusal at a route under it names `kind` first.
+
+### `packages/common/src/engine-scope.ts::rootKindOf`
+
+The kind `namedRoot` recorded for `root`, or `undefined`.
+
+### `packages/common/src/create-engine.ts::kindNamerOf`
+
+How an engine under `verifyStructure: 'runtime'` names a kind in a refusal, and `undefined` in the default mode, which is how the rest of the engine knows whether to count arguments at all. It is chosen once at assembly and closes over the static structure and trivia tables only.
+
+### `packages/common/src/create-engine.ts::SetterCounts`
+
+The setters module's `setterTakes`: how many values the `$with` setter of a kind takes, or `undefined` where it takes any number.
+
+### `packages/common/src/create-engine.ts::KindNamer`
+
+The name of a kind given by id or already by name.
+
+### `packages/common/src/create-engine.ts::excessOf`
+
+The number of arguments `args` gives a builder that takes `takes`, when that is more, and `undefined` otherwise. Arguments are counted up to the last one that isn't `undefined`, so a caller that forwards an optional it didn't get, or names one the types accept, is not refused.
+
+### `packages/common/src/create-engine.ts::extraArguments`
+
+The refusal of extra arguments: the builder's name and both counts (`parameters: takes 1 argument, not 2`).
+
+### `packages/common/src/create-engine.ts::builderName`
+
+The name a refusal gives the builder at `path`: the kind of the table member the path starts at, then the rest of the path as the caller took it (`global_statement.return`). The member's kind is the one `namedRoot` recorded, else its mark's; a namespace of neither, such as a portable one, keeps its key. It reads the table being scoped, which `scopeBuilders` can make any table, and runs only when a call is refused.
+
+### `packages/common/src/create-engine.ts::countingTrivia`
+
+The engine's `trivia` with its builders refusing a second argument, each type declaring one text. Under the default mode it is `trivia` itself. The names are the paths a caller takes (`trivia.comment`, `trivia.spelled`).
 
 ### `packages/common/src/create-engine.ts::countingCall`
 
-The call an engine makes a handed-out builder with: under `'runtime'` it checks the builder's mark first, and otherwise it is `call` itself, so the check adds nothing when off.
+The call an engine makes a handed-out builder with: under `'runtime'` it checks the builder's mark first and names it by `builderName`, and otherwise it is `call` itself, so the check adds nothing when off.
 
 ### `packages/common/src/create-engine.ts::countingSetters`
 

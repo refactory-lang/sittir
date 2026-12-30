@@ -64,7 +64,7 @@ describe.each(storages)('a builder given more arguments than it takes, in %s sto
 		for (const engine of [checked, strict]) {
 			const self = engine.build.visibilityModifier.public.scope.self;
 			expect(String(engine.render(self()))).toBe('pub(self)');
-			expect(() => self(undefined, 'x')).toThrow(refusal('visibility_modifier_public_scope\\.self', 0, 2));
+			expect(() => self(undefined, 'x')).toThrow(refusal('visibility_modifier\\.public\\.scope\\.self', 0, 2));
 			const [x, y] = [engine.build.identifier('x'), engine.build.identifier('y')];
 			expect(String(engine.render(engine.build.arguments(x, y, x)))).toBe('(x, y, x)');
 			expect(() => engine.build.parameters(x, y)).toThrow(refusal('parameters', 1, 2));
@@ -75,6 +75,16 @@ describe.each(storages)('a builder given more arguments than it takes, in %s sto
 		for (const engine of [checked, strict]) {
 			expect(() => engine.build.visibilityModifier.crate('x')).toThrow(refusal('visibility_modifier\\.crate', 0, 1));
 		}
+	});
+
+	it('is refused by a trivia builder', () => {
+		for (const engine of [checked, strict, portable]) {
+			const [line, block] = [engine.trivia.comment, engine.trivia.spelled[0].build];
+			expect(() => line('// a', '// b')).toThrow(refusal('trivia\\.comment', 1, 2));
+			expect(() => block('/* a */', 'b')).toThrow(refusal('trivia\\.spelled', 1, 2));
+			expect(() => line('// a', undefined)).not.toThrow();
+		}
+		expect(() => unchecked.trivia.comment('// a', '// b')).not.toThrow();
 	});
 
 	it('is refused by a setter that takes one value', () => {
