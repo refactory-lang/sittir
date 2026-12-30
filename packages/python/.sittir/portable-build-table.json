@@ -53720,5 +53720,12 @@
 			"yield": "is a reserved word",
 			"_": "is a reserved word"
 		}
-	]
+	],
+	"commentTexts": {
+		"comment.line": {
+			"73": {
+				"lineEnd": true
+			}
+		}
+	}
 }

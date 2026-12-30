@@ -37,7 +37,28 @@ export const openedIn = (held: unknown, open: Open, many: boolean): unknown =>
 
 export const openedOr = (item: unknown, open: Open): unknown => {
 	const found = open(item);
-	return found === unfit ? item : found;
+	if (found === unfit) return item;
+	if (!commentFree && found !== item && isNode(item)) lend(item, found);
+	return found;
+};
+
+interface Lender {
+	readonly wrapper: { readonly $type: number };
+	readonly mark: boolean;
+}
+
+let lentTo = new Map<object, readonly Lender[]>();
+let lent = new Set<object>();
+let whole = new Set<object>();
+let marks: Lender[] | undefined;
+
+const lend = (wrapper: { readonly $type: number }, found: unknown): void => {
+	const commented = sidesOf(wrapper) !== undefined;
+	if (hasKind(found)) {
+		if (!commented && (marks === undefined || marks.length === 0)) return;
+		lentTo.set(found, [...(marks ?? []), ...(commented ? [{ wrapper, mark: false }] : [])]);
+		if (marks !== undefined) marks = [];
+	} else if (commented && typeof found === 'number') marks?.push({ wrapper, mark: true });
 };
 
 export const unreadIn = (items: unknown, unreadOf: (item: ReadNode) => string | undefined): string | undefined => {
@@ -65,6 +86,12 @@ export const templated = (structure: Readonly<Record<string, unknown>>, slot: st
 
 export const contentText = (item: unknown, content: unknown): unknown => firstText(content) ?? item;
 
+export const betweenMarks = (text: string | undefined, mark: string, lineEnd: boolean): string | undefined => {
+	if (text === undefined) return undefined;
+	const held = lineEnd ? text.replace(/\r?\n$/u, '') : text;
+	return held.startsWith(mark) ? held.slice(mark.length) : held;
+};
+
 export const leafText = (item: unknown, kinds: readonly number[], isComment?: (kind: number) => boolean): unknown =>
 	hasKind(item) && kinds.includes(item.$type) && !(isComment !== undefined && holdsComment(item, isComment)) ? (nodeText(item) ?? item) : item;
 
@@ -82,6 +109,7 @@ export const spelledToken = (item: unknown, kind: number, text: string): unknown
 
 export const kept = <T extends { readonly $type: number }>(node: T, carry: PortableCarry, carried: PortableCarried | undefined): T => {
 	carried?.(node, carry);
+	whole.add(node);
 	return handed(node);
 };
 
@@ -150,13 +178,22 @@ let shownAs = new Map<object, Structured>();
 export const withRead = <T>(read: () => T): T => {
 	const outer = handedOn;
 	const outerShown = shownAs;
+	const outerLentTo = lentTo;
+	const outerLent = lent;
+	const outerWhole = whole;
 	handedOn = new Set();
 	shownAs = new Map();
+	lentTo = new Map();
+	lent = new Set();
+	whole = new Set();
 	try {
 		return read();
 	} finally {
 		handedOn = outer;
 		shownAs = outerShown;
+		lentTo = outerLentTo;
+		lent = outerLent;
+		whole = outerWhole;
 	}
 };
 
@@ -199,6 +236,28 @@ const isStructured = (value: unknown): value is Structured => typeof value === '
 const commentViews = (entries: readonly unknown[], isComment: (kind: number) => boolean): unknown[] => entries.filter((entry) => hasKind(entry) && isComment(entry.$type));
 
 const commentsOn = (node: object, isComment: (kind: number) => boolean): Comments | undefined => {
+	const own = ownCommentsOn(node, isComment);
+	const lenders = lentTo.get(node);
+	if (lenders === undefined) return own;
+	const leading: unknown[] = [];
+	const trailing: unknown[] = [];
+	const after: unknown[] = [];
+	for (const { wrapper, mark } of lenders) {
+		const theirs = ownCommentsOn(wrapper, isComment);
+		if (theirs === undefined) continue;
+		if (mark) leading.push(...(theirs.leading ?? []), ...(theirs.trailing ?? []));
+		else {
+			leading.push(...(theirs.leading ?? []));
+			after.push(...(theirs.trailing ?? []));
+		}
+	}
+	leading.push(...(own?.leading ?? []));
+	trailing.push(...(own?.trailing ?? []), ...after);
+	if (leading.length === 0 && trailing.length === 0 && own?.inner === undefined) return own;
+	return { ...(leading.length > 0 && { leading }), ...(trailing.length > 0 && { trailing }), ...(own?.inner !== undefined && { inner: own.inner }) };
+};
+
+const ownCommentsOn = (node: object, isComment: (kind: number) => boolean): Comments | undefined => {
 	const sides = sidesOf(node);
 	if (sides === undefined) return undefined;
 	const handle = handleOf(node);
@@ -239,8 +298,8 @@ const takeConsumed = (node: { readonly $type: number }, holder: Structured, isCo
 	takeUnitComments(node, holder, isComment, read);
 	for (const row of rowsOf(node)) {
 		for (const item of itemsAt(node, row)) {
-			if (!hasKind(item) || handedOn.has(item)) continue;
-			const comments = commentsOn(item, isComment);
+			if (!hasKind(item) || shownAs.has(item) || whole.has(item)) continue;
+			const comments = lent.has(item) ? undefined : ownCommentsOn(item, isComment);
 			if (comments !== undefined) {
 				const shown = shownUnder(item);
 				if (comments.leading !== undefined) attach(shown[0] ?? holder, 'leading', comments.leading.map(read), shown.length > 0);
@@ -257,7 +316,10 @@ export const commented = <T>(node: { readonly $type: number }, result: T, isComm
 	const readComment: ReadComment = (entry) => read(entry, carried, 1);
 	takeConsumed(node, result, isComment, readComment);
 	const own = commentsOn(node, isComment);
-	if (own !== undefined) for (const side of TRIVIA_SIDES) if (own[side] !== undefined) attach(result, side, own[side].map(readComment), side === 'leading');
+	if (own !== undefined) {
+		for (const side of TRIVIA_SIDES) if (own[side] !== undefined) attach(result, side, own[side].map(readComment), side === 'leading');
+		for (const { wrapper } of lentTo.get(node) ?? []) lent.add(wrapper);
+	}
 	shownAs.set(node, result);
 	return result;
 };
@@ -335,7 +397,10 @@ export const slotValue = (value: unknown, seat: (item: unknown) => unknown, list
 		const found = seat(item);
 		return { found, many: seatMany || Array.isArray(found) };
 	};
+	const outer = marks;
+	marks = Array.isArray(value) ? [] : undefined;
 	const parts = Array.isArray(value) ? value.map(one) : [one(value)];
+	marks = outer;
 	const found = Array.isArray(value) ? parts.flatMap((part) => [part.found].flat()) : parts[0]!.found;
 	const many = parts.some((part) => part.many);
 	if (found === undefined) return undefined;

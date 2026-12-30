@@ -13,6 +13,9 @@ import { nodeSlotNumbers } from '../../render-module.ts';
 
 import { interiorTextForm } from '../../interior.ts';
 import type { PortableOwnTextClaim } from '../../inputs/portable-build.ts';
+import type { PortableCommentText } from '@sittir/model/portable-table';
+import { lineTerminated } from '../../../compiler/model/trivia.ts';
+import { literalPrefixOf } from '../../../compiler/model/leaf-pattern.ts';
 import { keywordPresenceValue } from '../../../compiler/model/field-storage.ts';
 
 export type SlotSubjectOf = (kind: string, slot: string) => SlotSubject | undefined;
@@ -241,6 +244,38 @@ export function ownTextClaimsOf(
 		}
 	}
 	return claims;
+}
+
+export function commentTextsOf(
+	readEntries: ReadonlyMap<string, readonly ReadEntry[]>,
+	readTest: (entry: ReadEntry) => readonly PortableCondition[],
+	nodeMap: NodeMap
+): Readonly<Record<string, Readonly<Record<number, PortableCommentText>>>> {
+	const texts: Record<string, Record<number, PortableCommentText>> = {};
+	for (const [kind, entries] of readEntries) {
+		const node = nodeMap.nodes.get(kind);
+		if (node?.kindId === undefined) continue;
+		for (const path of new Set(entries.map((entry) => entry.vocab))) {
+			if (path !== 'comment' && !path.startsWith('comment.')) continue;
+			const lineEnd = lineTerminated(nodeMap, kind) === true;
+			const mark = path.split('.').includes('doc') ? docMarkOf(kind, path, entries.filter((entry) => entry.vocab === path).flatMap(readTest), nodeMap) : undefined;
+			if (lineEnd || mark !== undefined) (texts[path] ??= {})[node.kindId] = { ...(mark !== undefined && { mark }), ...(lineEnd && { lineEnd }) };
+		}
+	}
+	return texts;
+}
+
+function docMarkOf(kind: string, path: string, tests: readonly PortableCondition[], nodeMap: NodeMap): string | undefined {
+	const patterns = tests.flatMap((condition) => (condition.up === 0 && condition.via.length === 0 && condition.plan.op === 'match' && 'self' in condition.plan ? [condition.plan.pattern] : []));
+	if (patterns.length === 0) return undefined;
+	const node = nodeMap.nodes.get(kind)!;
+	const [form] = storageNodeOf(node).slots.flatMap((slot) => interiorTextForm(node, slot.name) ?? []);
+	const open = form?.fixed.split('\0')[0];
+	const literal = literalPrefixOf(patterns[0]!);
+	if (open === undefined || !literal.startsWith(open) || literal.length === open.length) {
+		throw emitShapeFailure({ code: 'portable-read-untestable', ownerKind: kind, message: `${kind} as ${path}: its doc claim ${JSON.stringify(patterns[0])} states no mark after ${JSON.stringify(open)}, so the comment's text cannot be told from its mark`, details: { vocab: path } });
+	}
+	return literal.slice(open.length);
 }
 
 export type PortableFactRecord = Omit<PortableFact, 'container'> & { readonly container: string };

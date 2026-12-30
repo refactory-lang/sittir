@@ -41128,5 +41128,12 @@
 			"var": "is a reserved word",
 			"_": 7
 		}
-	]
+	],
+	"commentTexts": {
+		"comment.line": {
+			"102": {
+				"lineEnd": true
+			}
+		}
+	}
 }

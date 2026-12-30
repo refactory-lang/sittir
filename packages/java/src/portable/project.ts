@@ -3,6 +3,7 @@ import {
 	Carrying,
 	accessedValues,
 	asList,
+	betweenMarks,
 	blockedBy,
 	commented,
 	decimalFrom,
@@ -7095,7 +7096,7 @@ const comment_block_doc$118 = (
 	const content_0 = node_content;
 	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
 	return content_texts.every((text: string | undefined) => text !== undefined)
-		? { $path: 'comment.block.doc', $value: content_texts.join('') }
+		? { $path: 'comment.block.doc', $value: betweenMarks(content_texts.join(''), '*', false) }
 		: kept(node, { reason: 'text' }, carried);
 };
 const comment_line$117 = (
@@ -7110,7 +7111,7 @@ const comment_line$117 = (
 	const content_0 = node_content;
 	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
 	return content_texts.every((text: string | undefined) => text !== undefined)
-		? { $path: 'comment.line', $value: content_texts.join('') }
+		? { $path: 'comment.line', $value: betweenMarks(content_texts.join(''), '', true) }
 		: kept(node, { reason: 'text' }, carried);
 };
 const declaration_constant$275 = (

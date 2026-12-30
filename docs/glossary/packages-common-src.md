@@ -2293,11 +2293,15 @@ Raises that a slot, or a path's own build function, doesn't take what it is give
 
 ### `packages/common/src/portable/structures.ts::commentedBuild`
 
-Writes the comments a structure carries in `$trivia` onto the node a build arm made from it, and returns that node. `comment` builds each comment in the node's language, which may take several comments for one. `leading` and `trailing` go on the node itself. `inner` goes on the node where its kind has an inner site and nothing under it; else on the last node under it that does, which is how a body's comments come back into the body a function's structure holds; else it is written before the node, so it is not lost. A structure without `$trivia` costs one property read. A built leaf holds no comments until it is placed, so a leaf's are written with `$update` once the outermost build returns (`afterBuild`), `inner` before the leaf as `leading`; a commented leaf that no build places is refused then, as the direct API refuses it.
+Writes the comments a structure carries in `$trivia` onto the node a build arm made from it, and returns that node. A comment structure is checked first: its path is a comment's, its `$value`, where it has one, is text, and it states nothing else, so no form fallback accepts what its own form would refuse. `comment` builds each comment in the node's language, which may take several comments for one. `leading` and `trailing` go on the node itself. `inner` goes on the shallowest node under it that has nothing under it, an inner site and no inner comment yet, the last of that depth, so a body's comments come back into the body a function's structure holds and no comment another structure wrote is replaced; where no node takes it, it is written before the node. A structure without `$trivia` costs one property read. A built leaf holds no comments until it is placed, so a leaf's are written after the outermost build returns (`commentOncePlaced`), `inner` before the leaf as `leading`; a commented leaf that no build places is refused then, as the direct API refuses it.
 
 ### `packages/common/src/portable/structures.ts::commentLines`
 
 The lines of a block comment's text, for a language that has only line comments to write it as: one comment a line, each line's text kept as it stands.
+
+### `packages/common/src/portable/structures.ts::marked`
+
+The content a doc comment's builder takes for a stated text: the doc mark before it. A value that is no text is left for the builder to refuse.
 
 ### `packages/common/src/portable/facts.ts::literalValueIs`
 
@@ -2569,13 +2573,13 @@ The engine check of one slot's value. A child of another language's engine, or o
 
 The kind a refusal message names: a name as given, or an id resolved through the engine's kind names (its digits when the engine has no name for it).
 
-### `packages/common/src/engine-scope.ts::afterBuild`
+### `packages/common/src/engine-scope.ts::inBuildFrame`
 
-Queues work to run once the outermost build returns, which `engineCall` does through `runDeferred`: for what a build may not do while it runs, such as changing a node with `$update`.
+Runs one build call in a frame of its own, which holds the leaves it commented (`commentOncePlaced`). A call made inside a build of the same engine hands its leaves to the frame around it, since that build places them; the outermost call gives them to `place`. A frame is each call's alone, so a build another engine makes meanwhile neither places nor drops them, and a build that throws drops only its own. A build that comments no leaf does nothing here but swap the frame.
 
-### `packages/common/src/engine-scope.ts::runDeferred`
+### `packages/common/src/engine-scope.ts::commentOncePlaced`
 
-Runs the work `afterBuild` queued, in the order it was queued, unless `building` says a build is still running. With nothing queued it costs one check and does not ask.
+Records, in the running build's frame, that `leaf` takes `change` once the build has placed it. A leaf literal holds no trivia of its own, and a tree can't be updated while it is being built.
 
 ### `packages/common/src/utils.ts::hoistedWith`
 
@@ -3251,7 +3255,9 @@ The text of the first value a token's facet slot holds, or an empty text when it
 
 Gives the structure a node read as the comments the direct API holds for it, in `$trivia` with the sides `leading`, `trailing` and `inner`, and returns it. Entries of the grammar's comment kinds only: a side's layout runs are not carried. Each entry is read as any node is, so a comment reads as its `comment.*` structure. A node kept whole, or one that reads as no structure, is left as it is.
 
-It also takes the comments of the nodes this read consumed, the ones it did not hand to a reader of their own, such as a wrapper with no path or a body whose statements the holder holds itself (`takeConsumed`): what such a node leads goes to the first structure under it and what it trails to the last, and to the holder's own `leading` or `trailing` where no structure stands under it; its `inner` goes to the holder's `inner`. A comment beside a bare token, which has no structure, goes to the holder's side of the same name. The structure found under a node is the one `commented` returned for it in the same `withRead`, so it is called as each node is read, after the nodes under it.
+It also takes the comments of the nodes under it that neither read as a structure of their own nor were kept whole (`takeConsumed`): a wrapper with no path, a body whose statements the holder holds, a node read as a list or as bare text. What such a node leads goes to the first structure under it and what it trails to the last, and to the holder's own `leading` or `trailing` where no structure stands under it; its `inner` goes to the holder's `inner`. A comment beside a bare token goes to the holder's side of the same name.
+
+A wrapper a reader opens to one node lends that node its comments (`openedOr`), so a commented name reads in its long form and keeps them. A wrapper around a mark, such as `=>`, lends both its sides as `leading` to the next node in the same list. A lender's comments are taken once: by the node that read them, else by the walk above.
 
 ### `packages/common/src/portable/project-values.ts::readFresh`
 
@@ -3264,6 +3270,10 @@ The slot rows of a node's kind, from the query tables its engine gives it; none 
 ### `packages/common/src/portable/project-values.ts::itemsAt`
 
 The values a node holds at one slot row, read the way that row's slot is read: through the accessor where the slot holds keywords, blanks or spellings, and from storage otherwise.
+
+### `packages/common/src/portable/project-values.ts::betweenMarks`
+
+A comment's text as it stands between its marks: without the doc mark its kind's content begins with, and, for a kind that ends at a line break, without that break.
 
 ### `packages/common/src/portable/slot-values.ts::ReadNode`
 
@@ -3709,6 +3719,10 @@ One thing in a draft: its kind, what it started from (a stored node, a construct
 ### `packages/common/src/with-draft.ts::DraftItem::constructor`
 
 An item of a kind over what it started from. Nothing of it is read yet.
+
+### `packages/common/src/with-draft.ts::commentPlacedLeaves`
+
+Writes each leaf's comments where the build placed it. Every leaf's path from its root is worked out before the first edit, since an edit moves the root on and would leave the places recorded for the other leaves behind; a slot path holds, so each leaf is pointed at the current root just before its own `$update`. A leaf nothing placed is updated on its own, which refuses.
 
 ### `packages/common/src/draft-list.ts::UNREAD`
 

@@ -233844,5 +233844,23 @@
 			"Thiscall": 171,
 			"Fastcall": 172
 		}
-	]
+	],
+	"commentTexts": {
+		"comment.line.doc": {
+			"167": {
+				"mark": "/",
+				"lineEnd": true
+			}
+		},
+		"comment.line": {
+			"167": {
+				"lineEnd": true
+			}
+		},
+		"comment.block.doc": {
+			"168": {
+				"mark": "*"
+			}
+		}
+	}
 }

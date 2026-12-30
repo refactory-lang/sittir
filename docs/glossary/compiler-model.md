@@ -5188,6 +5188,10 @@ Whether the node is a unit, read from its classification.
 
 Renders a regular expression as source: its literal when its source is ASCII (`isAscii`), else `new RegExp` over its source and flags written by `asciiJson`, which matches alike and has the same `source`. Every emitter that writes a regular expression as text goes through it: leaf guards, slot guards, sibling leads and the trivia run. The portable build emitter, which builds nodes rather than text, makes the same choice in `regexOf`.
 
+### `packages/codegen/src/compiler/model/leaf-pattern.ts::literalPrefixOf`
+
+The text every match of an anchored pattern begins with: its leading single characters, a repeat that needs at least one counted once, up to the first part that is a choice. Empty for a pattern it can't read.
+
 ### `packages/codegen/src/compiler/model/node-map.ts::isFixedTextValue`
 
 Whether a node or terminal value is fixed text.

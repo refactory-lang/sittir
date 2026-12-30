@@ -29,6 +29,7 @@ import {
 	commentedBuild,
 	decimalSpelling,
 	holdsNone,
+	marked,
 	noFormBuildsError,
 	refuseOtherPath,
 	refuseOtherValue,
@@ -188271,7 +188272,7 @@ const comment_block_doc$133 = (
 	input: PathInput<TypeScriptMap, 'comment.block.doc'>
 ): ReturnType<typeof b.commentBlock> => {
 	refuseUnheld('comment.block.doc', input, ['$value']);
-	const text = input.$value;
+	const text = marked(input.$value, '*');
 	if (!new RegExp('^/\\*\\*', 'u').test('/*' + text + '*/'))
 		throw new Error('portable build: the comment_block built for comment.block.doc does not read as comment.block.doc');
 	return b.commentBlock(text);

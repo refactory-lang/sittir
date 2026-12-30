@@ -9,7 +9,7 @@ import { draftArray, DraftList, isDraftArray, isKeptRun, ListChange, UNREAD, typ
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { flanksBeside, flanksOf, setFlanks } from './flanks.ts';
 import { admitEngines, editorOf, hydrateStored, inEngine, Part, type EngineHandle, type OpenDraft, type PartEdit, type TreeEngineHandle } from './engine-scope.ts';
-import { changeCount, currentStartOf, isBeingEdited, isChangedSince, isExpiredView, isLeafLiteral, LEAF_TEXT, noteChange, PLACED_WHILE_UPDATED, refuseExpired, resolveRoot, takeMembers, whileEditing, type RouteStep } from './handle.ts';
+import { changeCount, currentStartOf, HANDLE, isBeingEdited, isChangedSince, isExpiredView, isLeafLiteral, LEAF_TEXT, noteChange, PLACED_WHILE_UPDATED, refuseExpired, resolveRoot, takeMembers, whileEditing, type RouteStep } from './handle.ts';
 import { isPlaced, notePlace, placeOf, type LeafLiteral, type LeafPlace } from './leaf-literal.ts';
 import { holdsDecoration, type HoldsSlot, type ListViewWrapper } from './list-fills.ts';
 import { addRun, type ItemRun } from './list-runs.ts';
@@ -1475,6 +1475,18 @@ export function draftUpdate(open: OpenDraft, node: object, callback: unknown): v
 	storage.refuseUpdateInBuild();
 	if (isLeafLiteral(node)) updateLeaf(open, storage, node, callback);
 	else updateTree(open, heldTree(storage, node as AnyUntypedNode), callback);
+}
+
+export function commentPlacedLeaves(pending: readonly (readonly [leaf: object, change: (draft: unknown) => void])[]): void {
+	const leaves = pending.map(([held, change]) => {
+		const leaf = held as LeafLiteral;
+		const place = placeOf(leaf);
+		return { leaf, change, route: place === undefined ? undefined : routeOfPlace(storageOf(leaf[HANDLE]!), place) };
+	});
+	for (const { leaf, change, route } of leaves) {
+		if (route !== undefined) notePlace(leaf, currentStartOf(route.start), route.steps, NO_ITEM);
+		leaf.$update(change);
+	}
 }
 
 function updateLeaf(open: OpenDraft, storage: TreeStorage, leaf: LeafLiteral, callback: unknown): void {

@@ -84,7 +84,7 @@ const COMMENT_FORMS: Readonly<Record<string, readonly string[]>> = {
 	'comment.html': ['comment.html', 'comment.line']
 };
 
-const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'atLeast', 'commentLines', 'commentedBuild', 'decimalSpelling', 'holdsNone', 'literalValueIs', 'noFormBuildsError', 'partIs', 'refuseOtherPath', 'refuseOtherValue', 'refuseUnheld', 'respelled', 'spelledFrom', 'spelledValueIs', 'statedTextOf', 'statesOnly', 'textIsOneOf', 'textMatches', 'unbuilt', 'unrouted', 'unset'];
+const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'atLeast', 'commentLines', 'commentedBuild', 'decimalSpelling', 'holdsNone', 'literalValueIs', 'marked', 'noFormBuildsError', 'partIs', 'refuseOtherPath', 'refuseOtherValue', 'refuseUnheld', 'respelled', 'spelledFrom', 'spelledValueIs', 'statedTextOf', 'statesOnly', 'textIsOneOf', 'textMatches', 'unbuilt', 'unrouted', 'unset'];
 
 export function emitPortableModule(builders: B, input: PortableEmitInput<PortableBuildTable>, pin: string, kinds: PinnedKinds): { readonly program: Built<B['program']>; readonly diagnostics: readonly PortableEmitDiagnostic[] } {
 	const t = pinnedGapsOf(builders, pin);
@@ -1962,7 +1962,9 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				return when(not(call(dot(pattern, 'test'), whole)), raise(str(`portable build: the ${claim.kind} built for ${path} does not read as ${path}`)));
 			};
 			const refusesNumber = when(binary(t.unaryExpression({ operator: 'typeof', argument: text }), '!==', str('string')), unbuilt(`${path}.$value`, text));
-			return [constant('text', givenText(path, input())), ...(arm.numberTaken === true ? [refusesNumber] : []), ...(ownText === undefined ? [] : [readsOwnText(ownText)]), ret(formBuilt(path, arm, arm.builder, arm.slots, input, [entry]))];
+			const mark = table.commentTexts?.[path]?.[arm.kind]?.mark;
+			const given = givenText(path, input());
+			return [constant('text', mark === undefined ? given : call(id(uses('marked')), given, str(mark))), ...(arm.numberTaken === true ? [refusesNumber] : []), ...(ownText === undefined ? [] : [readsOwnText(ownText)]), ret(formBuilt(path, arm, arm.builder, arm.slots, input, [entry]))];
 		}
 		const unfilled = arm.presets.find(({ steps }) => steps.at(-1)!.mounted !== undefined && shapeOf(steps.at(-1)!.builder!) === 'text');
 		if (unfilled !== undefined && arm.slots.length === 0) return [ret(call(id(uses('missing')), str(`${path}.$value`)))];

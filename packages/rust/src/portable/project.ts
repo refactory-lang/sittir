@@ -3,6 +3,7 @@ import {
 	Carrying,
 	accessedValues,
 	asList,
+	betweenMarks,
 	blockedBy,
 	carry,
 	commented,
@@ -14280,7 +14281,7 @@ const comment_line$337 = (
 	const content_0 = node_content;
 	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
 	return content_texts.every((text: string | undefined) => text !== undefined)
-		? { $path: 'comment.line', $value: content_texts.join('') }
+		? { $path: 'comment.line', $value: betweenMarks(content_texts.join(''), '', true) }
 		: kept(node, { reason: 'text' }, carried);
 };
 const comment_line_doc$337 = (
@@ -14297,7 +14298,7 @@ const comment_line_doc$337 = (
 		valueText(item, fixedText)
 	);
 	return content_texts.every((text: string | undefined) => text !== undefined)
-		? { $path: 'comment.line.doc', $value: content_texts.join('') }
+		? { $path: 'comment.line.doc', $value: betweenMarks(content_texts.join(''), '', true) }
 		: kept(node, { reason: 'text' }, carried);
 };
 const comment_line_doc_inner$337 = (
@@ -14314,7 +14315,7 @@ const comment_line_doc_inner$337 = (
 		valueText(item, fixedText)
 	);
 	return content_texts.every((text: string | undefined) => text !== undefined)
-		? { $path: 'comment.line.doc.inner', $value: content_texts.join('') }
+		? { $path: 'comment.line.doc.inner', $value: betweenMarks(content_texts.join(''), '', true) }
 		: kept(node, { reason: 'text' }, carried);
 };
 const comment_text$168 = (
@@ -14326,8 +14327,17 @@ const comment_text$168 = (
 	_extra?: any
 ): any => {
 	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, true, 'comment.text', carried, isComment);
-	return spelledText(node, valueText(node, fixedText), mode, true, 'comment.text', carried, isComment);
+	if (own !== undefined)
+		return spelledText(node, betweenMarks(own, '', true), mode, true, 'comment.text', carried, isComment);
+	return spelledText(
+		node,
+		betweenMarks(valueText(node, fixedText), '', true),
+		mode,
+		true,
+		'comment.text',
+		carried,
+		isComment
+	);
 };
 const comment_text$167 = (
 	node: any,
@@ -14350,8 +14360,17 @@ const comment_text$157 = (
 	_extra?: any
 ): any => {
 	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, true, 'comment.text', carried, isComment);
-	return spelledText(node, valueText(node, fixedText), mode, true, 'comment.text', carried, isComment);
+	if (own !== undefined)
+		return spelledText(node, betweenMarks(own, '', true), mode, true, 'comment.text', carried, isComment);
+	return spelledText(
+		node,
+		betweenMarks(valueText(node, fixedText), '', true),
+		mode,
+		true,
+		'comment.text',
+		carried,
+		isComment
+	);
 };
 const comment_text$408 = (
 	node: any,
@@ -14362,8 +14381,17 @@ const comment_text$408 = (
 	_extra?: any
 ): any => {
 	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, true, 'comment.text', carried, isComment);
-	return spelledText(node, valueText(node, fixedText), mode, true, 'comment.text', carried, isComment);
+	if (own !== undefined)
+		return spelledText(node, betweenMarks(own, '', true), mode, true, 'comment.text', carried, isComment);
+	return spelledText(
+		node,
+		betweenMarks(valueText(node, fixedText), '', true),
+		mode,
+		true,
+		'comment.text',
+		carried,
+		isComment
+	);
 };
 const comment_text$413 = (
 	node: any,

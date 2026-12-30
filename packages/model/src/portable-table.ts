@@ -244,8 +244,14 @@ export function foldedKindsOf(folds: PortableBuildTable['folds'] = {}): FoldedKi
 	};
 }
 
+export interface PortableCommentText {
+	readonly mark?: string;
+	readonly lineEnd?: true;
+}
+
 export interface PortableBuildTable {
 	readonly builders: Readonly<Record<string, PortableCallShape>>;
+	readonly commentTexts?: Readonly<Record<string, Readonly<Record<number, PortableCommentText>>>>;
 	readonly options?: Readonly<Record<string, readonly string[]>>;
 	readonly branches?: Readonly<Record<string, PortableBranch>>;
 	readonly paths: Readonly<Record<string, PortableBuildPath>>;

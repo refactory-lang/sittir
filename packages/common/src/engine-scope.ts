@@ -160,25 +160,29 @@ export function inEngine<T>(handle: EngineHandle, fn: () => T): T {
 	}
 }
 
-let deferred: (() => void)[] | undefined;
+type PendingLeaf = readonly [leaf: object, change: (draft: unknown) => void];
 
-export function afterBuild(run: () => void): void {
-	(deferred ??= []).push(run);
+let frame: PendingLeaf[] | undefined;
+
+export function commentOncePlaced(leaf: object, change: (draft: unknown) => void): void {
+	(frame ??= []).push([leaf, change]);
 }
 
-export function deferredCount(): number {
-	return deferred?.length ?? 0;
-}
-
-export function dropDeferred(kept: number): void {
-	if (deferred !== undefined) deferred.length = kept;
-}
-
-export function runDeferred(building: () => boolean): void {
-	if (deferred === undefined || building()) return;
-	const queued = deferred;
-	deferred = undefined;
-	for (const run of queued) run();
+export function inBuildFrame<T>(build: () => T, stillBuilding: () => boolean, place: (pending: readonly PendingLeaf[]) => void): T {
+	const outer = frame;
+	frame = undefined;
+	try {
+		const built = build();
+		const made = frame as PendingLeaf[] | undefined;
+		frame = outer;
+		if (made !== undefined) {
+			if (stillBuilding()) (frame ??= []).push(...made);
+			else place(made);
+		}
+		return built;
+	} finally {
+		frame = outer;
+	}
 }
 
 export function currentHandle(): EngineHandle | undefined {

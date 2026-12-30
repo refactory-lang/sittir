@@ -19,14 +19,14 @@ const WRITTEN: readonly (readonly [grammar: string, path: string, value: string,
 	['typescript', 'literal.string.escape', 'n', '\\n'],
 	['typescript', 'comment.line', ' x', '// x'],
 	['typescript', 'comment.block', 'x', '/*x*/'],
-	['typescript', 'comment.block.doc', '* hello', '/** hello*/']
+	['typescript', 'comment.block.doc', ' hello', '/** hello*/']
 ];
 
 const REFUSED: readonly (readonly [grammar: string, path: string, value: string])[] = [
 	['rust', 'literal.string.escape', 'x4'],
 	['rust', 'literal.string.escape', 'u{}'],
 	['python', 'literal.string.escape', 'x4'],
-	['typescript', 'comment.block.doc', 'hello']
+	['typescript', 'comment.block.doc', 'a */ b']
 ];
 
 describe.each(['object', 'arena'] as const)('a path that builds its text through a content slot, on %s storage', (nodeStorage) => {

@@ -143,3 +143,114 @@ describe.each(['arena', 'object'] as const)('a portable read of a parsed node ed
 		expect(portable.project(statement.$trivia.with({ leading: ['// added'] }) as unknown as Built)).toMatchObject({ $trivia: added });
 	});
 });
+
+describe.each(['arena', 'object'] as const)('comments stay with the value they belong to, in %s storage', (nodeStorage) => {
+	let typescript: Engine;
+	let other: Engine;
+	let rust: Engine;
+	beforeAll(async () => {
+		typescript = (await createEngine(await languageByName('typescript'), { api: 'portable' as 'strict', nodeStorage })) as unknown as Engine;
+		other = (await createEngine(await languageByName('python'), { api: 'portable' as 'strict', nodeStorage })) as unknown as Engine;
+		rust = (await createEngine(await languageByName('rust'), { api: 'portable' as 'strict', nodeStorage })) as unknown as Engine;
+	});
+	afterAll(() => {
+		typescript[Symbol.dispose]();
+		other[Symbol.dispose]();
+		rust[Symbol.dispose]();
+	});
+
+	const rebuilt = (engine: Engine, source: string): string => String(engine.render(engine.build.file(engine.parse(source))));
+
+	it("keeps a nested call's comment when its function has one inside too", () => {
+		expect(rebuilt(typescript, 'function f(/* parameter */) { g(/* argument */); }\n')).toBe('function f(/* parameter */) {\n  g(/* argument */);\n}\n');
+	});
+
+	it.each(['f(/* a */ 1, /* b */ 2);\n', 'f(/* a */ x, /* b */ y);\n'])('builds two commented leaves of %j', (source) => {
+		expect(rebuilt(typescript, source)).toBe(source);
+	});
+
+	it("keeps a comment through a build another engine's build interrupts", () => {
+		const call = {
+			$path: 'expression.call',
+			callee: 'f',
+			get arguments() {
+				other.build.file({ $path: 'file', statements: [] });
+				return ['y'];
+			}
+		};
+		const commented = { $path: 'identifier', $value: 'x', $trivia: { leading: [{ $path: 'comment.block', $value: ' c ' }] } };
+		const built = typescript.build.file({ $path: 'file', statements: [{ $path: 'expression.call', callee: 'f', arguments: [commented, call] }] });
+		expect(String(typescript.render(built))).toBe('f(/* c */ x, f(y));\n');
+	});
+
+	it.each([
+		['m!(a /* c */ b);\n', ['identifier a', 'b']],
+		['m!(x => /* c */ y);\n', ['x', '=>', 'identifier y']]
+	])('reads the commented token of %j in its long form, and writes the comment back inside the group', (source, tokens) => {
+		const read = rust.parse(source) as unknown as { statements: [{ arguments: { tokens: unknown[]; $trivia?: unknown } }] };
+		const group = read.statements[0].arguments;
+		expect(group.tokens.map((token) => (typeof token === 'string' ? token : `${(token as { $path: string }).$path} ${(token as { $value: string }).$value}`))).toEqual(tokens);
+		expect(group.$trivia).toBeUndefined();
+		expect(rebuilt(rust, source)).toBe(source);
+	});
+
+	it.each([
+		[{ $path: 'comment.block', $value: null }, 'comment.block.$value takes text, not null'],
+		[{ $path: 'comment.line', $value: 7 }, 'comment.line.$value takes text, not 7'],
+		[{ $path: 'comment.line.doc', $value: 'd', extra: 1 }, 'comment.line.doc takes no extra']
+	])('refuses the comment %j by name in every language', (comment, message) => {
+		for (const engine of [typescript, other]) {
+			expect(() => engine.build.file({ $path: 'file', statements: [], $trivia: { inner: [comment] } })).toThrow(message);
+		}
+	});
+});
+
+describe("a doc comment's text stands between its marks", () => {
+	const engines = new Map<string, Engine>();
+	const engineOf = async (grammar: string): Promise<Engine> => {
+		if (!engines.has(grammar)) engines.set(grammar, (await createEngine(await languageByName(grammar), { api: 'portable' as 'strict' })) as unknown as Engine);
+		return engines.get(grammar)!;
+	};
+	afterAll(() => {
+		for (const engine of engines.values()) engine[Symbol.dispose]();
+	});
+	const call = (comment: object): object => ({ $path: 'file', statements: [{ $path: 'expression.call', callee: 'f', arguments: [], $trivia: { leading: [comment] } }] });
+
+	it.each([
+		['typescript', '/** bd */\nf();\n', { $path: 'comment.block.doc', $value: ' bd ' }],
+		['rust', '/// d\nfn f() {}\n', { $path: 'comment.line.doc', $value: ' d' }],
+		['csharp', '/// d\nclass A {}\n', { $path: 'comment.line.doc', $value: ' d' }],
+		['rust', '/** bd */\nfn f() {}\n', { $path: 'comment.block.doc', $value: ' bd ' }]
+	])('reads and writes back a %s doc comment in %j', async (grammar, source, comment) => {
+		const engine = await engineOf(grammar);
+		const read = engine.parse(source) as unknown as { statements: [{ $trivia: { leading: unknown[] } }] };
+		expect(read.statements[0].$trivia.leading).toEqual([comment]);
+		expect(String(engine.render(engine.build.file(read)))).toContain(source.slice(0, source.indexOf('\n')));
+	});
+
+	it.each([
+		['comment.line.doc', { typescript: '/** d */', rust: '/// d ', python: '# d ', go: '// d ', csharp: '/// d ' }],
+		['comment.block.doc', { typescript: '/** d */', rust: '/** d */', python: '# d ', go: '// d ' }]
+	])('writes a %s in every language', async (path, written) => {
+		for (const [grammar, text] of Object.entries(written)) {
+			const engine = await engineOf(grammar);
+			expect(String(engine.render(engine.build.file(call({ $path: path, $value: ' d ' })))), grammar).toContain(text);
+		}
+	});
+});
+
+describe.each(['arena', 'object'] as const)('every comment of a source is read exactly once, in %s storage', (nodeStorage) => {
+	const read = async (grammar: string, source: string): Promise<readonly string[]> => {
+		using engine = (await createEngine(await languageByName(grammar), { api: 'portable' as 'strict', nodeStorage })) as unknown as Engine;
+		return (JSON.stringify(engine.parse(source)).match(/"\$path":"comment\.[a-z.]+","\$value":"[^"]*"/g) ?? []).map((found) => found.slice(found.lastIndexOf(':"') + 2, -1));
+	};
+
+	it.each([
+		['rust', 'type F = fn(u8, /*i*/ u8);\n', ['i']],
+		['rust', 'type F = fn(A, /*i*/ u8);\n', ['i']],
+		['python', '# 1\nif a:\n  b\n# 2\nelif c:\n  d\n# 3\nelse:\n  f\n', [' 1', ' 2', ' 3']],
+		['python', 'if a:\n  b\n# 2\nelse:\n  f\n', [' 2']]
+	])('reads the comments of %s %j', async (grammar, source, comments) => {
+		expect([...(await read(grammar, source))].sort()).toEqual([...comments].sort());
+	});
+});

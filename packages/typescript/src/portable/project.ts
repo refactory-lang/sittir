@@ -3,6 +3,7 @@ import {
 	Carrying,
 	accessedValues,
 	asList,
+	betweenMarks,
 	blockedBy,
 	carry,
 	commented,
@@ -10391,7 +10392,7 @@ const comment_block_doc$133 = (
 	const content_0 = node_content;
 	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
 	return content_texts.every((text: string | undefined) => text !== undefined)
-		? { $path: 'comment.block.doc', $value: content_texts.join('') }
+		? { $path: 'comment.block.doc', $value: betweenMarks(content_texts.join(''), '*', false) }
 		: kept(node, { reason: 'text' }, carried);
 };
 const comment_html$173 = (
@@ -10403,8 +10404,17 @@ const comment_html$173 = (
 	_extra?: any
 ): any => {
 	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, true, 'comment.html', carried, isComment);
-	return spelledText(node, valueText(node, fixedText), mode, true, 'comment.html', carried, isComment);
+	if (own !== undefined)
+		return spelledText(node, betweenMarks(own, '', true), mode, true, 'comment.html', carried, isComment);
+	return spelledText(
+		node,
+		betweenMarks(valueText(node, fixedText), '', true),
+		mode,
+		true,
+		'comment.html',
+		carried,
+		isComment
+	);
 };
 const comment_line$132 = (
 	node: any,
@@ -10418,7 +10428,7 @@ const comment_line$132 = (
 	const content_0 = node_content;
 	const content_texts = asList(presentValue(content_0)).map((item: any) => valueText(item, fixedText));
 	return content_texts.every((text: string | undefined) => text !== undefined)
-		? { $path: 'comment.line', $value: content_texts.join('') }
+		? { $path: 'comment.line', $value: betweenMarks(content_texts.join(''), '', true) }
 		: kept(node, { reason: 'text' }, carried);
 };
 const declaration_export_namespace$194 = (

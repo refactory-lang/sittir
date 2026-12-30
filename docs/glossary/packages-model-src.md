@@ -3188,3 +3188,7 @@ The holder slot whose count divides this route's list slot, decided when the tab
 ### `packages/model/src/portable-table.ts::PortableSeat::part`
 
 The vocabulary path whose part a text seat's text reads as, stamped where the bindings say so of the captured kind (`#set! part`). The read gives the seat's text as `{ $path: part, $value: text }`. The build takes only that structure there, its `$value` spelled by the seat's pattern, and refuses bare text. So an arm with a part seat and an arm with a plain text seat of one slot never take each other's values, even where their patterns overlap.
+
+### `packages/model/src/portable-table.ts::PortableCommentText`
+
+What a comment kind's content holds beside the comment's text, under one comment path: a doc path's `mark`, which a read strips and a build writes back, and `lineEnd` for a kind that ends at a line break, which a read strips.

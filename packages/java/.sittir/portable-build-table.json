@@ -63928,5 +63928,17 @@
 			"false": "is a reserved word",
 			"null": "is a reserved word"
 		}
-	]
+	],
+	"commentTexts": {
+		"comment.line": {
+			"117": {
+				"lineEnd": true
+			}
+		},
+		"comment.block.doc": {
+			"118": {
+				"mark": "*"
+			}
+		}
+	}
 }

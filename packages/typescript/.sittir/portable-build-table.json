@@ -112576,5 +112576,22 @@
 			"object": 63,
 			"bigint": 72
 		}
-	]
+	],
+	"commentTexts": {
+		"comment.block.doc": {
+			"133": {
+				"mark": "*"
+			}
+		},
+		"comment.line": {
+			"132": {
+				"lineEnd": true
+			}
+		},
+		"comment.html": {
+			"173": {
+				"lineEnd": true
+			}
+		}
+	}
 }

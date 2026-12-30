@@ -465,6 +465,8 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			body.push(ret(keep(reason('scalar'))));
 			return;
 		}
+		const rule = arm.commentText;
+		const bare = (text: Expression): Expression => (rule === undefined ? text : call(value('betweenMarks'), text, str(rule.mark ?? ''), rule.lineEnd === true ? t.true : t.false));
 		if (built.content !== undefined) {
 			const content = built.content;
 			const { statements, last } = hopsOf(content, 'node', arm.kind, 'content');
@@ -474,10 +476,10 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			const opened = seatKeysOf(pendingSeatsOf(content.seats)).length === 0 ? present : seatedValue(present, content, arm.kind);
 			const texts = call(dot(call(value('asList'), opened), 'map'), lambda(call(value('valueText'), id('item'), fixed()), 'item'));
 			body.push(constant('content_texts', closers.length === 0 ? texts : t.array(spread(texts), spread(closerTextsOf(arm.kind, closers)))));
-			body.push(ret(ternary(call(dot(id('content_texts'), 'every'), lambda(binary(id('text'), '!==', id('undefined')), 'text')), object(pair('$path', str(arm.path)), pair('$value', call(dot(id('content_texts'), 'join'), str('')))), keep(reason('text')))));
+			body.push(ret(ternary(call(dot(id('content_texts'), 'every'), lambda(binary(id('text'), '!==', id('undefined')), 'text')), object(pair('$path', str(arm.path)), pair('$value', bare(call(dot(id('content_texts'), 'join'), str(''))))), keep(reason('text')))));
 			return;
 		}
-		const spelledText = (text: Expression) => call(value('spelledText'), id('node'), text, id('mode'), arm.textBuilt ? t.true : t.false, str(arm.path), id('carried'), ...(commentKinds.length === 0 ? [] : [id('isComment')]));
+		const spelledText = (text: Expression) => call(value('spelledText'), id('node'), bare(text), id('mode'), arm.textBuilt ? t.true : t.false, str(arm.path), id('carried'), ...(commentKinds.length === 0 ? [] : [id('isComment')]));
 		if (built.scalar === undefined) {
 			body.push(constant('own', call(value('nodeText'), id('node'))));
 			body.push(when(binary(id('own'), '!==', id('undefined')), ret(spelledText(id('own')))));

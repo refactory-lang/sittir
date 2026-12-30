@@ -30,9 +30,9 @@ import type {
 } from '@sittir/types';
 import { engineClosed, engineOpened } from './engine-census.ts';
 import { ParseErrors } from './parse-errors.ts';
-import { bindTree, deferredCount, dropDeferred, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, runDeferred, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
+import { bindTree, engineOf, foreignEngine, hydrateStored, inBuildFrame, inEngine, nodeStorageOf, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
 import { DraftSession, type TextCheck } from './draft.ts';
-import { draftCopy, draftUpdate } from './with-draft.ts';
+import { commentPlacedLeaves, draftCopy, draftUpdate } from './with-draft.ts';
 import { keepLayout, layoutShell } from './exemplars.ts';
 import { guardsOf, inLanguage as inLanguageOf, kindTestOf } from './language.ts';
 import { dataBytes, metricsEnabled, recordFfi } from './metrics.ts';
@@ -129,17 +129,7 @@ type BuilderCall = (builder: Builder, self: unknown, args: readonly unknown[], p
 function engineCall(handle: EngineHandle): BuilderCall {
 	const building = (): boolean => storageOf(handle).building;
 	return (builder, self, args) =>
-		inEngine(handle, () => {
-			const queued = deferredCount();
-			try {
-				const built = storageOf(handle).call((): unknown => handle.settle(Reflect.apply(builder, self, args)));
-				runDeferred(building);
-				return built;
-			} catch (cause) {
-				dropDeferred(queued);
-				throw cause;
-			}
-		});
+		inEngine(handle, () => inBuildFrame(() => storageOf(handle).call((): unknown => handle.settle(Reflect.apply(builder, self, args))), building, commentPlacedLeaves));
 }
 
 function draftCall(session: DraftSession): BuilderCall {

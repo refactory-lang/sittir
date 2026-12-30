@@ -16,7 +16,7 @@ import { emitPortableNodeModel } from './node-model.ts';
 import { familyCoverageOf } from './covered.ts';
 import { uncoveredListPresets } from './list-presets.ts';
 import type { Body } from '@sittir/model/render-body';
-import { ownTextClaimsOf, portableFactOf, presenceKeywordOf, readTestOf, slotsTestedPresent, slotSubjectOf } from './read-tests.ts';
+import { commentTextsOf, ownTextClaimsOf, portableFactOf, presenceKeywordOf, readTestOf, slotsTestedPresent, slotSubjectOf } from './read-tests.ts';
 import { emitPortableSurface, fixedTextsOf } from './surface.ts';
 import { claimedTextsOf } from './guarded-paths.ts';
 import { descendants, namespaceTree } from './namespaces.ts';
@@ -143,7 +143,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 		throw new Error(`portable: a preset whose route crosses a list is never one value to a read, so a claim or fact has to test what it writes; none does for ${uncovered.join('; ')}`);
 	const coverage = familyCoverageOf({ routes, nodeMap, table: build.table, readTest, kindEntries });
 	const map = emitPortableMap({ routes, input, nodeMap, kindEntries, readTest, table: build.table, claims: build.claims, holes: build.holes, presetCarried: build.presetCarried, covered: new Set([...coverage.map(({ entry }) => entry), ...[...routes.readEntries].flatMap(([kind, list]) => list.filter((entry) => !holdsChildTests(input.model, kind, entry.claim)))]), totalIntegerReads: build.totalIntegerReads, freeTextClosedBy: build.freeTextClosedBy, modifiers: new Map([...plansByKind].map(([kind, plans]) => [kind, [...plans.keys()]])) });
-	const table = withHeldSlots(build.table, map.slots);
+	const table = { ...withHeldSlots(build.table, map.slots), commentTexts: commentTextsOf(routes.readEntries, readTest, nodeMap) };
 	return {
 		emit: {
 			grammar: input.grammar,
