@@ -6,6 +6,11 @@ const kindLength = (namespaces: ReadonlySet<string>, facts: readonly string[]): 
 
 const NONE: ReadonlySet<string> = new Set();
 
+export const kindOfPath = (namespaces: ReadonlySet<string>, path: string): string => {
+	const segments = path.split('.');
+	return segments.slice(0, kindLength(namespaces, segments)).join('.');
+};
+
 export function pathHasFacts(namespaces: ReadonlySet<string>, path: string, read: string | undefined, nestedValues: ReadonlySet<string> = NONE): boolean {
 	if (read === undefined) return false;
 	const facts = path.split('.');

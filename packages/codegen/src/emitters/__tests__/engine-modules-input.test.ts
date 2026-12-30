@@ -42,6 +42,7 @@ describe('apiEmitInput', () => {
 			query: './portable/query.js',
 			build: './portable/build.js',
 			project: './portable/project.js',
+			structures: './portable/structures.js',
 			map: { module: './portable/map.js', name: 'PythonMap' }
 		});
 	});

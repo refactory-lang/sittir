@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const PACKAGE = resolve(import.meta.dirname, '../../../python');
-const PORTABLE_MODULE = /python\/src\/portable\/(?:build|index|is|paths|project|query)\.ts$/;
+const PORTABLE_MODULE = /python\/src\/portable\/(?:build|index|is|paths|project|query|structures)\.ts$/;
 
 async function bundled(contents: string): Promise<{ readonly upFront: readonly string[]; readonly later: readonly string[] }> {
 	const { metafile } = await build({
@@ -37,10 +37,10 @@ describe('what a bundle carries of the portable modules', () => {
 	it.each([
 		['the ordinary engine', '{}'],
 		['the strict engine', "{ api: 'strict' }"]
-	])('%s loads the guards up front, and what an engine or a portable engine reads later', async (_, options) => {
+	])('%s loads the guards up front, and what an engine or a portable surface reads later', async (_, options) => {
 		const { upFront, later } = await bundled(`import python from './src/index.ts';\nusing engine = await python.createEngine(${options});\nconsole.log(engine.parse('x').$type);\n`);
 		expect(upFront).toEqual(['is.ts', 'paths.ts']);
-		expect(later).toEqual(['build.ts', 'project.ts', 'query.ts']);
+		expect(later).toEqual(['build.ts', 'project.ts', 'query.ts', 'structures.ts']);
 	});
 
 	it('an ordinary engine that builds through the portable builders carries them, its guards and no projection', async () => {

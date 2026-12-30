@@ -147,7 +147,7 @@ The kind view a validator crosses data through (`KindView`), built from the engi
 
 ### `packages/tools/src/validate/common.ts::createPortableNativeEngine`
 
-A validator's portable engine, on the node storage and render options the run is given, with every built node's structure checked.
+A validator's portable surface, on the node storage and render options the run is given, with every built node's structure checked.
 
 ### `packages/tools/src/validate/common.ts::loadNativeRender`
 
@@ -1950,7 +1950,7 @@ The tokens of a parse tree that a differing tree must keep, in order (see `runPo
 
 ### `packages/tools/src/validate/portable-round-trip.ts::runPortableRoundTrip`
 
-Runs the round trip over a grammar's corpus entries and returns the result. The portable engine parses what it builds back: under arena storage a built record holds only nodes of its own engine, and a structure can keep a node. A strict engine parses each entry too, for the source's errors and to hear why a node is kept, which a portable parse doesn't say.
+Runs the round trip over a grammar's corpus entries and returns the result. The portable surface parses what it builds back: under arena storage a built record holds only nodes of its own engine, and a structure can keep a node. A strict engine parses each entry too, for the source's errors and to hear why a node is kept, which a portable parse doesn't say.
 
 An entry's tree matches when the reparsed render gives the same tree, or when a differing tree reads as an equal portable structure and has the same tokens in the same order; the second kind counts as spelling-normalized too. The tokens are the leaves of each parse tree with their exact text, a whitespace or line-break leaf included and a zero-width one not, without the grammar's unnamed `,` and `;` tokens and without the quote characters of a delimiter pair, which is a node's first and last token carrying the same quote; a prefix stays, and a quote that opens no pair, such as a rust lifetime's, stays. A token gained counts against the match as a lost one does, since a change of spelling such as rust's `crate` built as `pub(crate)` loses none. Comments are tokens, so a dropped or moved comment counts.
 

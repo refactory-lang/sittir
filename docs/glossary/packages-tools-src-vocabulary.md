@@ -123,6 +123,8 @@ The augmentation.
 - **Levels:** every level gets `type Any<G>`, the union of its arms.
 - **Facts a path keeps:** each value is declared in its namespace (`AccessLevel.Public<G, K>`), and each path a fact gives as an interface that extends `gate.RefinedBy` with the kind that takes the value and the value.
 - **Paths:** `Paths<G>` holds each kind at its path, gated on all of its `gates` (`gate.In<G, features.A & features.B, V.Q<G>>`).
+- **Flags:** `FeatureOf` maps each feature's flag to its marker, so a contract written as flags is completed to the features those markers extend.
+- **The contract tree:** `PathTree<G, M>` nests every vocabulary path, alias paths included, by segment: its build function, its guard or its kind, as `M` says. A guard's `$path` is open under the kind of the path, and of what its aliases reach (`portableKindOfPath`), because a value outside the contract can hold more facts than the contract names; its members leave out the ones `unfit-restated.json` lists for any kind the guard holds for.
 
 Entries are grouped by the module of their top-level namespace and nested into namespace blocks by `nest`. The imports name only what the file uses.
 
@@ -222,3 +224,39 @@ The members a kind restates, which become its `Kind::restated`: those declared a
 ### `packages/tools/src/vocabulary/plan.ts::crossingsOf`
 
 Lists what crosses a sub-grammar boundary in the vocabulary plan: an alias whose target lies at another level than its own path, and a slot whose type spells kinds of two levels outside an `AnyWith` type. Declaration, expression and statement make up the host level; macro, pattern and type are each a level of their own. The plan carries the list as `crossings`, which `vocabulary-features --check` prints without failing, since a crossing is a finding to weigh rather than a drift.
+
+### `packages/tools/src/vocabulary/builds.ts::LanguagePaths`
+
+What one language with a portable surface does at the vocabulary's paths: the features it composes, the paths its `portableBuild` has a function at (`built`), and the paths whose guard answers true for some bare text (`takingText`).
+
+### `packages/tools/src/vocabulary/builds.ts::WithheldBuild`
+
+A path some language that composes it does not build, with those languages, and whether any language builds it.
+
+### `packages/tools/src/vocabulary/builds.ts::UnbuiltPaths`
+
+Withheld paths split in two: `refinedOnly`, a grouping built through a path beneath it, and `unbuilt`, a path nothing is built at or beneath.
+
+### `packages/tools/src/vocabulary/builds.ts::WithheldReport`
+
+The generated list of withheld builds. `builtByNone` holds the paths no language with the feature builds. `builtByOthers` holds, per language, the paths it does not build and another does; a language that has a feature has all of it, so each of those is a gap, and their number only falls.
+
+### `packages/tools/src/vocabulary/builds.ts::languagePaths`
+
+Reads each language's built paths from its generated `portable/build.ts`, and asks the guards of its portable surface (`portable/structures.ts` over `portable/is.ts`) which paths take a text, so both are decided in one place. The candidate texts are the fixed and claimed texts of the language's committed portable tables, which are every text a guard can answer. Every grammar with bindings and a composition counts, stable or not, because each has a portable surface that `withFeatures` can widen. The generated files must be current: regenerate the grammars before the vocabulary.
+
+### `packages/tools/src/vocabulary/builds.ts::withheldBuilds`
+
+The kind paths a contract may not offer to build. A language composes a path when it has each of the path's gates.
+
+### `packages/tools/src/vocabulary/builds.ts::withheldReport`
+
+Sorts the withheld builds into `WithheldReport`. For `builtByNone`, a path is `refinedOnly` when any language builds beneath it; per language, when that language does.
+
+### `packages/tools/src/vocabulary/write.ts::WITHHELD_BUILDS`
+
+The generated file that lists the withheld builds.
+
+### `packages/tools/src/vocabulary/write.ts::languageTables`
+
+The `LanguageFeatures`, `NotBuilt` and `TakesText` augmentations, from which a contract's type works out the builds it offers and the members its guards keep. A vocabulary that no language composes gets neither.
