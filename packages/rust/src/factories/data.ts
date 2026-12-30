@@ -92,8 +92,6 @@ export function buildExpressionStatement$data(
 	value: Admit<
 		| T.ExpressionStatementTerminated
 		| T.UnsafeBlock
-		| T.AsyncBlock
-		| T.GenBlock
 		| T.TryBlock
 		| T.Block
 		| T.IfExpression
@@ -2070,8 +2068,8 @@ export function buildClosureParametersElements$data(
 				case 326:
 				case 321:
 				case 322:
-				case 497:
-				case 500:
+				case 498:
+				case 501:
 				case 440:
 				case 441:
 				case 429:

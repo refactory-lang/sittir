@@ -327,7 +327,7 @@ describe('a copy shown as its source', () => {
 		};
 		const { nodeMap, generatedIdTables } = assemblePredicted(await evaluateTempGrammar(upstream, `rules: { holder: ($) => ${holder} }`));
 		hydrateSlotRefs(nodeMap);
-		return { nodeMap, kindEntries: collectKindEntries(nodeMap, generatedIdTables) };
+		return { nodeMap, generatedIdTables, kindEntries: collectKindEntries(nodeMap, generatedIdTables) };
 	};
 	const assembledWith = async (holder: string, pair = PAIR): Promise<NodeMap> => (await assembledRowsWith(holder, pair)).nodeMap;
 	const NESTED_PAIR = "seq('(', field('left', choice($.word, $.other, $.pair)), optional(field('right', $.word)), ')')";
@@ -340,6 +340,21 @@ describe('a copy shown as its source', () => {
 		expect(pair.foldedKinds?.map((kind) => kind.kind)).toEqual(['pair', '_pair_holder']);
 		expect([copy.foldedInto, copy.userFacing, pair.foldedInto]).toEqual([pair, false, undefined]);
 		expect(heldBy(nodeMap, 'holder', 'pair')).toEqual([['pair', '_pair_holder']]);
+	});
+
+	it('stands beside its source where every place that holds it holds its source too: it folds whole, its source keeps no kind under it, the slot holds the source once, and the bindings model carries the fact', async () => {
+		const { nodeMap, generatedIdTables } = await assembledRowsWith("seq('h', field('pair', choice($.pair, replace(copy($.pair), 'left:', $.word))))");
+		const pair = nodeMap.nodes.get('pair')!;
+		const copy = nodeMap.nodes.get('_pair_holder')!;
+		expect([copy.standsBesideSource, copy.foldsWhole, copy.foldedInto, copy.userFacing, pair.foldedKinds]).toEqual([true, true, pair, false, undefined]);
+		expect(heldBy(nodeMap, 'holder', 'pair')).toEqual([['pair', undefined]]);
+		const model = slotModelOf(buildNodeModel(nodeMap, generatedIdTables), { rules: {}, supertypes: [] });
+		expect([model.get('pair')!.standsBesideSource, model.get('_pair_holder')!.standsBesideSource]).toEqual([undefined, true]);
+	});
+
+	it('is refused when it narrows its source and stands beside it in one place and without it in another, since one text would read as either kind', async () => {
+		const holder = "seq('h', field('pair', choice($.pair, $._narrow)), field('next', $._narrow)), _narrow: ($) => replace(copy($.pair), 'left:', $.word)";
+		await expect(assembledWith(holder)).rejects.toThrow(/shown-copy-beside-source-in-part: _pair_narrow is shown as pair and narrows it, and it stands beside pair at holder\.pair but without it at holder\.next/);
 	});
 
 	it("lets a bare input reach the source only through the copy's slots", async () => {
@@ -432,7 +447,7 @@ describe('a copy shown as its source', () => {
 		await expect(linked('$.inner')).rejects.toThrow(/shown-copy-not-narrowing: _outer_user is shown as outer but does not narrow it: inner holds any inner, where the source slot holds only _inner_outer/);
 	});
 
-	it('is held beside its source by a supertype that shows both', async () => {
+	it('is its source where a supertype shows both, since the supertype is the only place that holds it', async () => {
 		const upstream = {
 			extras: '/\\s/',
 			supertypes: '$.either',
@@ -440,7 +455,12 @@ describe('a copy shown as its source', () => {
 		};
 		const { nodeMap } = assemblePredicted(await evaluateTempGrammar(upstream, `rules: { either: ($) => choice($.pair, replace(copy($.pair), 'left:', $.word), $.other) }`));
 		const { subtypes } = storageNodeOf(nodeMap.nodes.get('either')!) as AssembledSupertype;
-		expect(subtypes.map((ref) => foldedKindOf(ref, nodeMap)?.kind)).toEqual(['pair', '_pair_either', undefined]);
+		expect(subtypes.map((ref) => [storageKindOfRef(ref.node), foldedKindOf(ref, nodeMap)?.kind])).toEqual([
+			['pair', undefined],
+			['pair', undefined],
+			['other', undefined]
+		]);
+		expect(nodeMap.nodes.get('_pair_either')!.standsBesideSource).toBe(true);
 	});
 
 	describe('where its source slot holds a copy too', () => {
