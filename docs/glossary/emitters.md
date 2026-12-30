@@ -10733,8 +10733,8 @@ Whether a separated list's builder takes an options object: a separator kind to 
 
 The keys a list's options object may carry, `separator` and/or `delimiter`,
 derived once from the surface flags. The strict factory's options-first test,
-the coercer's options split, the list's `$with` option setters
-and the base list type's option storage
+the coercer's options split, the return type of a seat over a list,
+the list's `$with` option setters and the base list type's option storage
 (`listOptionStorageSignatures`) all read it, so they never disagree on what
 counts as an option.
 
@@ -13220,7 +13220,7 @@ The slots a fold's builder gives values for, in the order its config lists them:
 
 ### `packages/codegen/src/emitters/factories.ts::FoldInput`
 
-Where a fold builder's input holds its slots: `slots`, each slot in a type parameter of its own (the strict builders); `config`, one config, or the value of the slot the builder takes directly (`direct`); `value`, one slot's value or a config holding it; `items`, a list builder's arguments, with whether options may lead them (`options`) and whether a lone config may hold them under the slot's key (`keyed`).
+Where a fold builder's input holds its slots: `slots`, each slot in a type parameter of its own (the strict builders); `config`, one config, or the value of the slot the builder takes directly (`direct`); `value`, one slot's value or a config holding it; `items`, a list builder's arguments, with the option keys an object that leads them may hold, none where the list takes no options (`options`), and whether a lone config may hold them under the slot's key (`keyed`).
 
 ### `packages/codegen/src/emitters/factories.ts::foldBuiltType`
 
@@ -13228,7 +13228,7 @@ The return type of a fold's builder, strict or loose, or `undefined` for a kind 
 
 ### `packages/codegen/src/emitters/factories.ts::foldItemsBuiltType`
 
-The return type of a fold's builder that takes a list's items as its arguments (`foldBuiltType` over `FoldItems`), or `undefined` for a kind that is no fold. `items` is the kind whose builder takes the items: the node itself for a list, or the list it forwards to. That kind decides whether an options object may lead the arguments. `keyed` says whether a lone config may hold the items under the slot's key, which the loose builders take and the strict ones don't. The loose coercers and both surfaces' seats (`polymorphs.ts::seatedDeclarationOf`) write the type through it.
+The return type of a fold's builder that takes a list's items as its arguments (`foldBuiltType` over `FoldItems`), or `undefined` for a kind that is no fold. `items` is the kind whose builder takes the items: the node itself for a list, or the list it forwards to. That kind decides which option keys an object that leads the arguments may hold (`listOptionKeys` or `leadingOptionsOf`), and `FoldItems` takes those keys: a seat also takes a group config as an item, and only an object whose keys are all options is skipped. Coercers and seats pass the same keys. `keyed` says whether a lone config may hold the items under the slot's key, which the loose builders take and the strict ones don't. The loose coercers and both surfaces' seats (`polymorphs.ts::seatedDeclarationOf`) write the type through it.
 
 ### `packages/codegen/src/emitters/factories.ts::forwardedFoldType`
 

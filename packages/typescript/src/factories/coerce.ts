@@ -12840,7 +12840,7 @@ export function coerceToImportSpecifiers(
 export function coerceToFormalParametersElements<const A extends T.FormalParametersElements.LooseArgs>(
 	...input: A & RefuseUndeclared<A, T.FormalParametersElements.LooseArgs>
 ): FoldBuilt<
-	FoldItems<A, TSKindId.FormalParametersElements, 'items', true, true>,
+	FoldItems<A, TSKindId.FormalParametersElements, 'items', 'delimiter', true>,
 	TSKindId.FormalParametersElements,
 	T.FoldFacts
 >;
@@ -16147,7 +16147,11 @@ export function coerceToThisType(_input?: T.ThisType.Loose): typeof F.buildThisT
 
 export function coerceToOrTypeExpression<const A extends T.OrTypeExpression.LooseArgs>(
 	...input: A & RefuseUndeclared<A, T.OrTypeExpression.LooseArgs>
-): FoldBuilt<FoldItems<A, TSKindId.OrTypeExpression, 'types', true, true>, TSKindId.OrTypeExpression, T.FoldFacts>;
+): FoldBuilt<
+	FoldItems<A, TSKindId.OrTypeExpression, 'types', 'delimiter', true>,
+	TSKindId.OrTypeExpression,
+	T.FoldFacts
+>;
 
 export function coerceToOrTypeExpression(...input: T.OrTypeExpression.LooseArgs): T.OrTypeExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.OrTypeExpression, input, undefined, true);
@@ -16185,7 +16189,11 @@ export function coerceToOrTypeExpression(...input: T.OrTypeExpression.LooseArgs)
 
 export function coerceToAndTypeExpression<const A extends T.AndTypeExpression.LooseArgs>(
 	...input: A & RefuseUndeclared<A, T.AndTypeExpression.LooseArgs>
-): FoldBuilt<FoldItems<A, TSKindId.AndTypeExpression, 'types', true, true>, TSKindId.AndTypeExpression, T.FoldFacts>;
+): FoldBuilt<
+	FoldItems<A, TSKindId.AndTypeExpression, 'types', 'delimiter', true>,
+	TSKindId.AndTypeExpression,
+	T.FoldFacts
+>;
 
 export function coerceToAndTypeExpression(...input: T.AndTypeExpression.LooseArgs): T.AndTypeExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.AndTypeExpression, input, undefined, true);

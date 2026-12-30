@@ -13512,7 +13512,11 @@ export function coerceToUseClauses(...input: T.UseClauses.LooseArgs): ReturnType
 
 export function coerceToParametersElements<const A extends T.ParametersElements.LooseArgs>(
 	...input: A & RefuseUndeclared<A, T.ParametersElements.LooseArgs>
-): FoldBuilt<FoldItems<A, TSKindId.ParametersElements, 'items', true, true>, TSKindId.ParametersElements, T.FoldFacts>;
+): FoldBuilt<
+	FoldItems<A, TSKindId.ParametersElements, 'items', 'delimiter', true>,
+	TSKindId.ParametersElements,
+	T.FoldFacts
+>;
 
 export function coerceToParametersElements(...input: T.ParametersElements.LooseArgs): T.ParametersElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ParametersElements, input, undefined, true);
