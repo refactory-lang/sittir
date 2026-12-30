@@ -1,5 +1,4 @@
 import { existsSync } from 'node:fs';
-import type * as TS from 'web-tree-sitter';
 import { corpusDir, loadCorpusEntries } from '../../../corpus.ts';
 import { collectGeneratedKindEntries, type BuiltParser, type GeneratedIdTables, type GeneratedKindEntry } from '../../../dsl/symbol-table.ts';
 import { modelKindOfEntry } from '@sittir/model/symbol-table';
@@ -40,7 +39,6 @@ import {
 	leavesOf,
 	type LexEvent,
 	memberBefore,
-	ownerIsAbove,
 	ParseOracle,
 	parsesAsBuilt,
 	readsToken,
@@ -49,6 +47,7 @@ import {
 	SPACE_IN_HIDDEN_TOKEN,
 	SPACE_IS_PARSE_ERROR,
 	spaceIsPadding,
+	standsAtSeam,
 	statesReading
 } from './oracle.ts';
 import { readParserTables } from './parser-tables.ts';
@@ -386,13 +385,13 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 		}
 		return states;
 	};
-	const readIn = (check: JoinCheck, events: readonly LexEvent[], end: number, leaf: TS.Node | undefined): Set<number> =>
+	const readIn = (check: JoinCheck, events: readonly LexEvent[], end: number, atSeam: boolean): Set<number> =>
 		statesReading(events, {
 			end,
 			symbol: tables.names[check.symbol]!,
 			state: check.state,
 			seamStates: seamStatesOf(check),
-			owned: leaf !== undefined && ownerIsAbove(tables, check.seam, leaf),
+			atSeam,
 			lookaheads: view.lookaheads,
 			isValid: lookaheadValid
 		});
@@ -439,7 +438,7 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 			if (!asBuilt) {
 				const events = oracle.lexEvents(spaced.text);
 				const nextAt = spaced.seam + SEAM_SPACE.length;
-				const reached = readIn(check, events, spaced.seam, leaves.find((leaf) => leaf.endIndex === spaced.seam)).has(check.state);
+				const reached = readIn(check, events, spaced.seam, false).has(check.state);
 				if (!reached || readsToken(events, nextAt, nextAt + check.next.length)) return fail(check, reached ? REFUSED_IN_STATE : REFUSED_AT_SEAM);
 				check.verdict = 'unread';
 				return;
@@ -468,7 +467,7 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 			check.after = memberBefore(rules, check.seam, before, after);
 			return;
 		}
-		const hits = readIn(check, events, before.endIndex, after);
+		const hits = readIn(check, events, before.endIndex, standsAtSeam(view, check.seam, before, after));
 		hits.add(before.parseState);
 		for (const hit of hits) {
 			const key = checkKey(check, hit);

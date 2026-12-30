@@ -756,10 +756,6 @@ export const querySlots: QuerySlots = Object.freeze({
 		['attributes', 0, undefined, '_attributes'],
 		['content', 1, undefined, '_content']
 	],
-	450: [
-		['callee', 0, undefined, '_callee'],
-		['arguments', 1, undefined, '_arguments']
-	],
 	451: [
 		['element', 0, undefined, '_element'],
 		['length', 1, undefined, '_length']
@@ -1559,11 +1555,10 @@ const kinds98: readonly number[] = [
 ];
 const kinds99: readonly number[] = [81];
 const kinds100: readonly number[] = [349];
-const kinds101: readonly number[] = [422];
-const kinds102: readonly number[] = [222, 223, 224];
-const kinds103: readonly number[] = [233, 459];
-const kinds104: readonly number[] = [460];
-const kinds105: readonly number[] = [462];
+const kinds101: readonly number[] = [222, 223, 224];
+const kinds102: readonly number[] = [233, 459];
+const kinds103: readonly number[] = [460];
+const kinds104: readonly number[] = [462];
 export const querySlotKinds: QuerySlotKinds = (kind, slot) => {
 	switch (kind) {
 		case 179:
@@ -3078,15 +3073,6 @@ export const querySlotKinds: QuerySlotKinds = (kind, slot) => {
 				default:
 					return [];
 			}
-		case 450:
-			switch (slot) {
-				case 'callee':
-					return kinds45;
-				case 'arguments':
-					return kinds101;
-				default:
-					return [];
-			}
 		case 451:
 			switch (slot) {
 				case 'element':
@@ -3128,7 +3114,7 @@ export const querySlotKinds: QuerySlotKinds = (kind, slot) => {
 				case 'attributeItems':
 					return kinds11;
 				case 'content':
-					return kinds102;
+					return kinds101;
 				default:
 					return [];
 			}
@@ -3151,16 +3137,16 @@ export const querySlotKinds: QuerySlotKinds = (kind, slot) => {
 				case 'attributes':
 					return kinds11;
 				case 'content':
-					return kinds103;
+					return kinds102;
 				default:
 					return [];
 			}
 		case 461:
 			switch (slot) {
 				case 'receiver':
-					return kinds104;
+					return kinds103;
 				case 'parametersElementsReceiverGroup':
-					return kinds105;
+					return kinds104;
 				default:
 					return [];
 			}

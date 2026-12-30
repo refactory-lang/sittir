@@ -2220,7 +2220,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		return shows.length === 0 ? undefined : Object.fromEntries(shows);
 	};
 	for (const node of nodeMap.nodes.values()) {
-		if (node.kindId === undefined) continue;
+		if (node.kindId === undefined || node.standsBesideSource === true) continue;
 		const at = (slots[node.kindId] ??= {});
 		const numbers = nodeSlotNumbers(node, nodeMap);
 		const modelled = modelNode(model, node.kind)?.slots ?? [];

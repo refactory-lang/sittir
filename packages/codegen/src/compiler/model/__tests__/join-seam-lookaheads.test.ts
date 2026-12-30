@@ -48,7 +48,7 @@ describe('lookaheadsBefore', () => {
 });
 
 describe('statesReading', () => {
-	const closurePipe = { end: 7, symbol: '|', lookaheads, seamStates: new Set([26, 218, 350]), owned: true };
+	const closurePipe = { end: 7, symbol: '|', lookaheads, seamStates: new Set([26, 218, 350]), atSeam: true };
 
 	it('counts the state that read the lookahead, where the token was read at the same seam', () => {
 		expect([...statesReading(breakThenClosure, { ...closurePipe, state: 26, isValid: validIn(26) })].sort()).toEqual([218, 26]);
@@ -63,13 +63,13 @@ describe('statesReading', () => {
 	});
 
 	it('leaves out the state where the token was read at another seam: a borrow is no witness for a binary operator', () => {
-		const binaryAmpersand = { end: 8, symbol: '&', lookaheads, seamStates: new Set([25, 700]), owned: true };
+		const binaryAmpersand = { end: 8, symbol: '&', lookaheads, seamStates: new Set([25, 700]), atSeam: true };
 		expect([...statesReading(returnThenBorrows, { ...binaryAmpersand, state: 25, isValid: validIn(25) })]).toEqual([208]);
 	});
 
 	it('leaves out the state where the text parsed without the owner of the seam above the token, although a state of the seam read it', () => {
-		const lowerBoundedRange = { end: 9, symbol: '..', lookaheads, seamStates: new Set([25, 208]), owned: false };
+		const lowerBoundedRange = { end: 9, symbol: '..', lookaheads, seamStates: new Set([25, 208]), atSeam: false };
 		expect([...statesReading(returnThenRanges, { ...lowerBoundedRange, state: 25, isValid: validIn(25) })]).toEqual([208]);
-		expect([...statesReading(returnThenRanges, { ...lowerBoundedRange, owned: true, state: 25, isValid: validIn(25) })].sort()).toEqual([208, 25]);
+		expect([...statesReading(returnThenRanges, { ...lowerBoundedRange, atSeam: true, state: 25, isValid: validIn(25) })].sort()).toEqual([208, 25]);
 	});
 });

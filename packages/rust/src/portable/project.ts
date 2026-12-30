@@ -4987,8 +4987,6 @@ const read_arguments = (node: any): any => {
 			return storedRead(node, nativeSlots[318]!.arguments!, 'arguments', '_arguments');
 		case 380:
 			return node.arguments();
-		case 450:
-			return node.arguments();
 		case 501:
 			return node.arguments();
 		case 502:

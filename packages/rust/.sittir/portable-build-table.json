@@ -143808,21 +143808,6 @@
 				}
 			}
 		},
-		"450": {
-			"callee": {
-				"number": 0,
-				"kinds": [
-					1,
-					263
-				]
-			},
-			"arguments": {
-				"number": 1,
-				"kinds": [
-					422
-				]
-			}
-		},
 		"451": {
 			"element": {
 				"number": 0,

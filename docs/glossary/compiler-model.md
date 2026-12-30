@@ -5969,15 +5969,19 @@ Whether a member of an owner's rule can match no child at all, so the alignment 
 
 ### `packages/codegen/src/compiler/model/join-seams/oracle.ts::ownerNode`
 
-The nearest ancestor of `next` whose grammar type is the owner the seam key names, or null when there is none.
-
-### `packages/codegen/src/compiler/model/join-seams/oracle.ts::ownerIsAbove`
-
-Whether the owner the seam key names is above a leaf of a parsed text (`ownerNode`). An owner the tree never shows (a hidden rule) passes, since no node can be found for it. A corpus witness counts for a seam only when it holds, and so does the state a `lookahead` credits (`statesReading`).
+The nearest ancestor of `next` whose grammar type is the owner the seam key names, or null when there is none. A corpus witness counts for a seam only when that owner is above the leaf; an owner the tree never shows (a hidden rule) is exempt, since no node can be found for it.
 
 ### `packages/codegen/src/compiler/model/join-seams/oracle.ts::memberBefore`
 
-The member of the seam's owner that holds the token before the seam, as `owner:members.i`. It finds the owner node above `next` and walks its children against the owner rule's `SEQ` members in order: a field by name, a literal by text, a symbol or alias by type, passing over nullable members, a repeat taking a run of children. The result is the member holding `previous`, when `next` starts the member the seam key names and the previous member comes before it. A seam key that is not a member of a `SEQ` root, or children that do not align, give undefined: the witness then counts for the whole seam.
+The member of the seam's owner that holds the token before the seam, as `owner:members.i`. It finds the owner node above `next` and aligns its children with the owner rule's `SEQ` members (`membersBeside`). The result is the member holding `previous`, when `next` starts the member the seam key names and the previous member comes before it. A seam key that is not a member of a `SEQ` root, or children that do not align, give undefined: the witness then counts for the whole seam.
+
+### `packages/codegen/src/compiler/model/join-seams/oracle.ts::standsAtSeam`
+
+Whether two neighbouring leaves of a parsed text meet at the seam the key names: the lowest node that holds both is the seam's owner, and `next` begins the member of the owner's `SEQ` the key names (its first index, where the key goes on into that member). An owner higher up is not enough. In `a .. (.. ..)` the last two `..` stand under a bounded range, but they meet in the range nested in it, and say nothing about the bounded range's own operator. Children that do not align with the owner's rule answer no. An owner the tree never shows (a hidden rule) passes, since no node can be found for it, so there the state alone decides (`statesReading`).
+
+### `packages/codegen/src/compiler/model/join-seams/oracle.ts::membersBeside`
+
+The members of the owner's `SEQ` that hold `previous` and begin with `next`, found by walking the node's children against the members in order: a field by name, a literal by text, a symbol or alias by type, passing over nullable members, a repeat taking a run of children. Undefined when the rule is no `SEQ` or its children do not align.
 
 ### `packages/codegen/src/compiler/model/join-seams/oracle.ts::parsesAsBuilt`
 
@@ -5993,13 +5997,13 @@ The `lookahead` externals the log shows read, with no width, where the token tha
 
 ### `packages/codegen/src/compiler/model/join-seams/oracle.ts::TokenRead`
 
-What `statesReading` asks about one token of a built text: where it ends, its symbol, the state of the check that asks, the states in which the walk has that symbol at the check's seam (`seamStates`), whether the seam's owner is above the token in the parsed text (`owned`), the grammar's `lookahead` externals, and whether one of them is valid in a state.
+What `statesReading` asks about one token of a built text: where it ends, its symbol, the state of the check that asks, the states in which the walk has that symbol at the check's seam (`seamStates`), whether the two tokens meet at that seam in the parsed text (`atSeam`), the grammar's `lookahead` externals, and whether one of them is valid in a state.
 
 ### `packages/codegen/src/compiler/model/join-seams/oracle.ts::statesReading`
 
 The parse states that read a token of a built text: those the log shows lexing it, and the asking check's own state where a `lookahead` stood before the token. A scanner emits a `lookahead` from the text ahead alone, wherever the token is valid, so the same text gets it in every state that takes it, and the token is read right after it. Rust's `break || b` reads `_before_operand` in the state after `break` and the first `|` in the next one. The same holds for a state the parser only passes by reductions, which the log never shows lexing: after `if a {}` as a statement, `|| b` gets the `lookahead` in the block's last state, and the state after the `if` takes it as well.
 
-The check's state counts only where the token was read at the check's seam: in a state the walk gives the seam for that symbol, and with the seam's owner above the token in the parsed text (`ownerIsAbove`). After `return`, the text `& &a` reads two borrows, and it says nothing about a binary `&` before a borrow, which the walk also has in the state after `return`. The text `return .. ..` reads `..` in a state the walk gives a lower-bounded range, but it parses as an upper-bounded range, so it says nothing about the lower-bounded one. Such a check stays unbuildable, and the seam keeps the mark its other states prove.
+The check's state counts only where the token was read at the check's seam: in a state the walk gives the seam for that symbol, and with the two tokens meeting at the seam in the parsed text (`standsAtSeam`). A text with a parse error at the seam credits no state this way, since its tree can't show where the tokens meet. After `return`, the text `& &a` reads two borrows, and it says nothing about a binary `&` before a borrow, which the walk also has in the state after `return`. The text `return .. ..` reads `..` in a state the walk gives a lower-bounded range, but it parses as an upper-bounded range, so it says nothing about the lower-bounded one. Such a check stays unbuildable, and the seam keeps the mark its other states prove.
 
 Without the first rule, every check in a state where a `lookahead` is valid stays unbuildable, and a seam that no other state proves keeps an unproven arm.
 
@@ -9012,7 +9016,7 @@ Whether this copy, folded into its source, admits just the kinds its source does
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::standsBesideSource`
 
-Whether this copy, shown as its source, stands beside that source in every place that holds it: each slot, list or supertype listing that admits the copy admits the source too, directly or through a supertype. `compiler/alias-envelopes.ts::linkCopyFolds` stamps it. Such a copy exists for the parser alone, as rust's brace macro that ends a statement does (`m! { a } *c;` is a macro call and then `*c`). A node read as it is a node of its source: the copy folds whole and is no kind under its source. The fact is written into the node model, and the bindings model carries it (`bindings/facts.ts::ModelNode`), so that the copy is no form of its source and no kind a claim on its source matches (`bindings/routes.ts::formOfItsSource`, `shownKinds`): no path gets a guard, form or builder for it. Its slots are also no place a portable builder is chosen by (`emitters/overlays/portable/build.ts`): rust's copy holds a token group in braces alone, and counted as a place it would make braces the only form a bare `macro.group` builds. The grammar bindings still write its fields' names as its source's, since the parser's rule has fields of its own.
+Whether this copy, shown as its source, stands beside that source in every place that holds it: each slot, list or supertype listing that admits the copy admits the source too, directly or through a supertype. `compiler/alias-envelopes.ts::linkCopyFolds` stamps it. Such a copy exists for the parser alone, as rust's brace macro that ends a statement does (`m! { a } *c;` is a macro call and then `*c`). A node read as it is a node of its source: the copy folds whole and is no kind under its source. The fact is written into the node model, and the bindings model carries it (`bindings/facts.ts::ModelNode`), so that the copy is no form of its source and no kind a claim on its source matches (`bindings/routes.ts::formOfItsSource`, `shownKinds`): no path gets a guard, form or builder for it. The engine stamps its nodes with the source's kind id, so the tables a reader looks a kind up in (`querySlots`, the portable table's `slots`) have no row for it. Its slots are also no place a portable builder is chosen by (`emitters/overlays/portable/build.ts`): rust's copy holds a token group in braces alone, and counted as a place it would make braces the only form a bare `macro.group` builds. The grammar bindings still write its fields' names as its source's, since the parser's rule has fields of its own.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::foldPlace`
 
