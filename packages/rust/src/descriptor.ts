@@ -4,8 +4,8 @@ import type {
 	BuilderMode,
 	CreateEngineOptions,
 	Engine as EngineOf,
-	PortableEngine,
-	PortableEngineOptions,
+	PortableSurface,
+	PortableSurfaceOptions,
 	PortableLanguage
 } from '@sittir/types';
 import type { RustAPI } from './api.js';
@@ -43,13 +43,13 @@ export function createEngine<
 >(options?: CreateEngineOptions<RustAPI, R, M>): Promise<EngineOf<RustAPI, M>>;
 
 export function createEngine<const R extends RustAPI['options'] = RustAPI['options']>(
-	options: PortableEngineOptions<RustAPI, R>
-): Promise<PortableEngine<RustAPI>>;
+	options: PortableSurfaceOptions<RustAPI, R>
+): Promise<PortableSurface<RustAPI>>;
 
 export function createEngine(
-	options?: CreateEngineOptions<RustAPI, RustAPI['options'], BuilderMode> | PortableEngineOptions<RustAPI>
-): Promise<EngineOf<RustAPI, BuilderMode> | PortableEngine<RustAPI>> {
-	return import('@sittir/common').then<EngineOf<RustAPI, BuilderMode> | PortableEngine<RustAPI>>((m) =>
+	options?: CreateEngineOptions<RustAPI, RustAPI['options'], BuilderMode> | PortableSurfaceOptions<RustAPI>
+): Promise<EngineOf<RustAPI, BuilderMode> | PortableSurface<RustAPI>> {
+	return import('@sittir/common').then<EngineOf<RustAPI, BuilderMode> | PortableSurface<RustAPI>>((m) =>
 		options?.api === 'portable' ? m.createEngine(rust, options) : m.createEngine(rust, options)
 	);
 }
