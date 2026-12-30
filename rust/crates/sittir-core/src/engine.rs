@@ -979,6 +979,24 @@ pub trait Backing<G: EngineGrammar>: Sized {
         crate::layout::StoredLayout { slots: count(slots) }
     }
 
+    /// The nodes under `index` and `index` itself, in pre-order, that may
+    /// hold a side: every one, unless the backer can name fewer without
+    /// asking each.
+    ///
+    /// # Errors
+    ///
+    /// What the walk of the nodes under `index` refuses.
+    fn side_candidates(&self, index: NodeIndex) -> Result<Vec<Kid>, String> {
+        let mut nodes = self.nodes();
+        let mut found = vec![nodes.kid(index)];
+        self.each_descendant_under(&mut nodes, index, &[], None, None, u32::MAX, None, &mut |_, _, item| {
+            if let Descendant::Node(kid) = item {
+                found.push(kid);
+            }
+        })?;
+        Ok(found)
+    }
+
     /// The byte spans, as `[start, end, …]` in pre-order, of the node at
     /// `index` and of each node under it that holds a comment or `ERROR` on a
     /// side of its own or of a unit child. A side of layout alone is none.
@@ -987,13 +1005,7 @@ pub trait Backing<G: EngineGrammar>: Sized {
     ///
     /// What the walk of the nodes under `index` refuses.
     fn side_owners_under(&self, index: NodeIndex) -> Result<Vec<u32>, String> {
-        let mut nodes = self.nodes();
-        let mut found = vec![nodes.kid(index)];
-        self.each_descendant_under(&mut nodes, index, &[], None, None, u32::MAX, None, &mut |_, _, item| {
-            if let Descendant::Node(kid) = item {
-                found.push(kid);
-            }
-        })?;
+        let found = self.side_candidates(index)?;
         let mut lookups = lookups(self);
         let ctx = self.read_ctx();
         let mut owners = Vec::new();
@@ -1048,6 +1060,21 @@ impl<G: EngineGrammar> Backing<G> for ParsedTree<G> {
     const KEEPS_BLANK_ROWS: bool = true;
     const PLACED_AT_PARSE: bool = false;
     const OVER_RECORDS: bool = false;
+
+    /// The nodes the placement gave an entry, and their parents, which hold
+    /// the sides of their unit children.
+    fn side_candidates(&self, index: NodeIndex) -> Result<Vec<Kid>, String> {
+        let placement = self.placed_trivia();
+        let mut nodes = self.nodes();
+        let under = nodes.kid(index);
+        let within = under.index..under.index + under.count;
+        let mut held = std::collections::BTreeSet::new();
+        for ((at, _), _) in placement.tables().flat_map(crate::trivia_table::Table::sides) {
+            held.insert(at);
+            held.extend(nodes.parent(at));
+        }
+        Ok(held.into_iter().filter(|at| within.contains(at)).map(|at| nodes.kid(at)).collect())
+    }
 
     fn grammar(&self) -> G {
         self.grammar

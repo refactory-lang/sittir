@@ -151,7 +151,6 @@
 		},
 		"unread": [
 			"clause.import.wildcard",
-			"comment.line",
 			"declaration.constant",
 			"declaration.import.specifier",
 			"declaration.member.accessor.getter",
@@ -336,12 +335,6 @@
 			"onlyBuild": {}
 		},
 		"unread": [
-			"comment.block",
-			"comment.block.doc",
-			"comment.block.doc.inner",
-			"comment.line",
-			"comment.line.doc",
-			"comment.line.doc.inner",
 			"declaration.constant.private",
 			"declaration.constant.public",
 			"declaration.constant.public.restricted",
@@ -480,9 +473,6 @@
 	"typescript": {
 		"onlyType": {
 			"a number that isn't whole, or a text the grammar's pattern refuses: the type says number or string": {
-				"comment.block.doc.$value, only a string": [
-					"portable build: the comment_block built for comment.block.doc does not read as comment.block.doc"
-				],
 				"comment.html, a bare string": [
 					"html_comment: text does not match pattern: a"
 				],
@@ -711,7 +701,6 @@
 			"comment.block",
 			"comment.block.doc",
 			"comment.html",
-			"comment.line",
 			"declaration.import.namespace",
 			"declaration.member.accessor.getter",
 			"declaration.member.accessor.getter.private",
@@ -856,9 +845,6 @@
 			"a number that isn't whole, or a text the grammar's pattern refuses: the type says number or string": {
 				"comment.block.$value, only a string": [
 					"block_comment.content: text does not match pattern: a"
-				],
-				"comment.block.doc.$value, only a string": [
-					"portable build: the block_comment built for comment.block.doc does not read as comment.block.doc"
 				],
 				"literal.number.integer.$value, only a number": [
 					"decimal_integer_literal.content: text does not match pattern: 1.5"
@@ -1080,9 +1066,6 @@
 		},
 		"unread": [
 			"clause.case.label.default",
-			"comment.block",
-			"comment.block.doc",
-			"comment.line",
 			"declaration.constant",
 			"declaration.constant.private",
 			"declaration.constant.public",
@@ -1569,8 +1552,6 @@
 		},
 		"unread": [
 			"clause.case.label.default",
-			"comment.block",
-			"comment.line",
 			"declaration.constant.public",
 			"declaration.function",
 			"declaration.function.public",
@@ -1647,12 +1628,6 @@
 			"a number that isn't whole, or a text the grammar's pattern refuses: the type says number or string": {
 				"comment.block.$value, only a string": [
 					"comment_arm2.content: text does not match pattern: a"
-				],
-				"comment.block.doc.$value, only a string": [
-					"portable build: the comment_arm2 built for comment.block.doc does not read as comment.block.doc"
-				],
-				"comment.line.doc.$value, only a string": [
-					"portable build: the comment_arm1 built for comment.line.doc does not read as comment.line.doc"
 				],
 				"literal.number.integer.$value, only a number": [
 					"integer_literal_decimal.content: text does not match pattern: 1.5"
@@ -2311,9 +2286,7 @@
 			"clause.bounds.unmanaged",
 			"clause.bounds.value_type",
 			"clause.case.label.default",
-			"comment.block",
 			"comment.block.doc",
-			"comment.line",
 			"comment.line.doc",
 			"declaration.constant.private.protected",
 			"declaration.constant.protected",
