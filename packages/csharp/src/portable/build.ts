@@ -327957,7 +327957,7 @@ const comment_block$168 = (input: PathInput<CsharpMap, 'comment.block'>): Return
 const comment_block_doc$168 = (input: PathInput<CsharpMap, 'comment.block.doc'>): ReturnType<typeof b.commentArm2> => {
 	refuseUnheld('comment.block.doc', input, ['$value']);
 	const text = input.$value;
-	if (!new RegExp('^/\\*\\*', 'u').test('/*' + text + '/'))
+	if (!new RegExp('^/\\*\\*[^*/]', 'u').test('/*' + text + '*/'))
 		throw new Error('portable build: the comment_arm2 built for comment.block.doc does not read as comment.block.doc');
 	return b.commentArm2(text);
 };
@@ -327969,7 +327969,7 @@ const comment_line$167 = (input: PathInput<CsharpMap, 'comment.line'>): ReturnTy
 const comment_line_doc$167 = (input: PathInput<CsharpMap, 'comment.line.doc'>): ReturnType<typeof b.commentArm1> => {
 	refuseUnheld('comment.line.doc', input, ['$value']);
 	const text = input.$value;
-	if (!new RegExp('^///', 'u').test('//' + text + ''))
+	if (!new RegExp('^///([^/]|$)', 'u').test('//' + text + ''))
 		throw new Error('portable build: the comment_arm1 built for comment.line.doc does not read as comment.line.doc');
 	return b.commentArm1(text);
 };

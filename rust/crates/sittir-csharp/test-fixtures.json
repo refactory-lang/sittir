@@ -141967,7 +141967,7 @@
                               251,
                               {
                                 "$type": 168,
-                                "_content": " Only a comment\n    #if NOPE\n    *"
+                                "_content": " Only a comment\n    #if NOPE\n    "
                               }
                             ]
                           }
@@ -142058,7 +142058,7 @@
                           251,
                           {
                             "$type": 168,
-                            "_content": " Only a comment\n    #if NOPE\n    *"
+                            "_content": " Only a comment\n    #if NOPE\n    "
                           }
                         ]
                       }
@@ -142143,7 +142143,7 @@
                         251,
                         {
                           "$type": 168,
-                          "_content": " Only a comment\n    #if NOPE\n    *"
+                          "_content": " Only a comment\n    #if NOPE\n    "
                         }
                       ]
                     }
@@ -142221,7 +142221,7 @@
                       251,
                       {
                         "$type": 168,
-                        "_content": " Only a comment\n    #if NOPE\n    *"
+                        "_content": " Only a comment\n    #if NOPE\n    "
                       }
                     ]
                   }
@@ -142294,7 +142294,7 @@
                   251,
                   {
                     "$type": 168,
-                    "_content": " Only a comment\n    #if NOPE\n    *"
+                    "_content": " Only a comment\n    #if NOPE\n    "
                   }
                 ]
               }
@@ -142362,7 +142362,7 @@
                 251,
                 {
                   "$type": 168,
-                  "_content": " Only a comment\n    #if NOPE\n    *"
+                  "_content": " Only a comment\n    #if NOPE\n    "
                 }
               ]
             }

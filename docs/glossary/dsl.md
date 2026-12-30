@@ -9404,6 +9404,14 @@ A rule writer: returns the rule without a label naming `kind` as its own variant
 
 A rule with empty-choice records added at given nodes within it: `records` maps a node of the rule (by identity) to the records it gains (`withEmptyChoices`). Only the path from the root to each such node is copied; every other node is shared with the input. It is the counterpart of `clearedEmptyChoicesWithin`, and `wire/wire.ts::wireRegisterMintedRule` uses it to place a second mint's records on the nodes of the kept rule that match theirs.
 
+### `packages/codegen/src/dsl/shared-comments.ts::blockCommentText`
+
+What stands between the marks of a `/* … */` comment that doesn't nest: any text without `*/` in it. Upstream's grammars write the token as `/*`, a pattern that takes the last `*`, and `/`, so the text they give ends in `*`. The pair of this and `blockCommentEnd` reads the same comments and leaves the whole end to the end mark.
+
+### `packages/codegen/src/dsl/shared-comments.ts::blockCommentEnd`
+
+The end mark of a `/* … */` comment, `*/` as one string (`blockCommentText`).
+
 ### `packages/codegen/src/dsl/shared-numbers.ts::decimalExponent`
 
 The exponent of a decimal float as the grammars that write one spell it: `marker` (`e` or `E`), an optional `exponent_sign`, and `exponent`, the digits the grammar passes, since the languages differ only in where a digit separator may stand. The three field names are what lets a build write the number's parts.

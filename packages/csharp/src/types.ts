@@ -40304,8 +40304,8 @@ export namespace CommentArm2 {
 	}
 	export type Loose = LooseFor<TSKindId.CommentArm2>;
 	export type LooseConfig = LooseConfigFor<TSKindId.CommentArm2>;
-	export type BuildArgs = [content: string, affix?: true] | [text: `/*${string}/`, affix: false];
-	export type LooseArgs = [content: string, affix?: true] | [text: `/*${string}/`, affix: false];
+	export type BuildArgs = [content: string, affix?: true] | [text: `/*${string}*/`, affix: false];
+	export type LooseArgs = [content: string, affix?: true] | [text: `/*${string}*/`, affix: false];
 	export type Kind = TSKindId.CommentArm2;
 }
 

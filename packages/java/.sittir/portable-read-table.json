@@ -4213,7 +4213,7 @@
 						"via": [],
 						"plan": {
 							"op": "match",
-							"pattern": "^/\\*\\*",
+							"pattern": "^/\\*\\*[^/]",
 							"self": true
 						}
 					}
