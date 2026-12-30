@@ -2388,7 +2388,7 @@ How a grammar's nodes read as vocabulary paths: the kinds of each path, each kin
 
 ### `packages/model/src/portable-read-table.ts::PortablePath`
 
-The kinds read at or under a path; whether the path is a namespace or an alias, which name no kind of their own; and what the aliases the language holds there reach.
+The kinds read at or under a path; the `$path`s of the structures its guard holds for (`structurePaths`, as `structurePathsAt` states them); whether the path is a namespace or an alias, which name no kind of their own; and what the aliases the language holds there reach.
 
 ### `packages/model/src/portable-read-table.ts::PortableReadEntry`
 
@@ -2409,6 +2409,10 @@ How each slot of a kind, by accessor, tests each modifier the kinds it holds dec
 ### `packages/model/src/grammars.ts::PORTABLE_IS_FILE`
 
 Where a grammar package keeps its portable guards and kinds: `portable/is.ts`, which its descriptor imports.
+
+### `packages/model/src/grammars.ts::PORTABLE_STRUCTURES_FILE`
+
+Where a grammar package keeps the tests of structures its portable surface adds to its guards: `portable/structures.ts`. It is written with the guards module, from the same input, and a grammar with no portable table has none.
 
 ### `packages/model/src/grammars.ts::PORTABLE_QUERY_FILE`
 
@@ -2484,6 +2488,10 @@ The first code point of a set, the pick that makes `shortestPathFrom` answer the
 ### `packages/model/src/pattern-automaton.ts::shortestPathFrom`
 
 A shortest string that leads from `start` to an accepting state, found breadth first, or `undefined` when none is reachable. `pick` chooses the character written for each edge, so a caller can ask for the lowest code point or for a printable one.
+
+### `packages/model/src/path-facts.ts::kindOfPath`
+
+The part of a path that names its kind, as `pathHasFacts` reads it: the root segment, the namespaces after it and the segment that names the kind. What follows are facts.
 
 ### `packages/model/src/path-facts.ts::pathHasFacts`
 
