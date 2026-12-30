@@ -28,14 +28,15 @@ const noRead = (): never => {
 };
 const NO_READS: Pick<
 	Records,
-	'read' | 'parse' | 'query' | 'snapshotLayouts' | 'slotLayouts' | 'slotSeparator'
+	'read' | 'parse' | 'query' | 'snapshotLayouts' | 'slotLayouts' | 'slotSeparator' | 'sideOwners'
 > = {
 	read: () => undefined,
 	parse: noRead,
 	query: { descendants: noRead, planHolds: noRead },
 	snapshotLayouts: noRead,
 	slotLayouts: noRead,
-	slotSeparator: noRead
+	slotSeparator: noRead,
+	sideOwners: noRead
 };
 type Views = ConstructorParameters<typeof Arena>[3];
 const NO_VIEWS: Views = { words: {}, places: {}, leaves: {} };

@@ -33385,8 +33385,8 @@ const readContainer193 = (node: any, carried: ((node: any, carry: any) => unknow
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
 		);
-	const opened = open57(node);
-	const found = opened === unfit || Array.isArray(opened) ? undefined : opened;
+	const opened = openedOr(node, open57);
+	const found = opened === node || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
 	const seated =
 		found === undefined
@@ -33454,8 +33454,8 @@ const readContainer194 = (node: any, carried: ((node: any, carry: any) => unknow
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
 		);
-	const opened = open58(node);
-	const found = opened === unfit || Array.isArray(opened) ? undefined : opened;
+	const opened = openedOr(node, open58);
+	const found = opened === node || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
 	const seated =
 		found === undefined
@@ -33483,8 +33483,8 @@ const readContainer445 = (node: any, carried: ((node: any, carry: any) => unknow
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
 		);
 	const element = accessedValues(node, 'pattern')[0];
-	const opened = open59(node);
-	const found = opened === unfit || Array.isArray(opened) ? undefined : opened;
+	const opened = openedOr(node, open59);
+	const found = opened === node || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
 	const seated =
 		found === undefined
@@ -33658,8 +33658,8 @@ const readContainer182 = (node: any, carried: ((node: any, carry: any) => unknow
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
 		);
-	const opened = open60(node);
-	const found = opened === unfit || Array.isArray(opened) ? undefined : opened;
+	const opened = openedOr(node, open60);
+	const found = opened === node || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
 	const seated =
 		found === undefined
@@ -33687,8 +33687,8 @@ const readContainer405 = (node: any, carried: ((node: any, carry: any) => unknow
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
 		);
 	const element = accessedValues(node, 'expression')[0];
-	const opened = open61(node);
-	const found = opened === unfit || Array.isArray(opened) ? undefined : opened;
+	const opened = openedOr(node, open61);
+	const found = opened === node || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
 	const seated =
 		found === undefined
@@ -33788,8 +33788,8 @@ const readContainer433 = (node: any, carried: ((node: any, carry: any) => unknow
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
 		);
 	const element = accessedValues(node, 'expression')[0];
-	const opened = open62(node);
-	const found = opened === unfit || Array.isArray(opened) ? undefined : opened;
+	const opened = openedOr(node, open62);
+	const found = opened === node || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
 	const seated =
 		found === undefined
@@ -33828,8 +33828,8 @@ const readContainer192 = (node: any, carried: ((node: any, carry: any) => unknow
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
 		);
 	const element = accessedValues(node, 'content')[0];
-	const opened = open63(node);
-	const found = opened === unfit || Array.isArray(opened) ? undefined : opened;
+	const opened = openedOr(node, open63);
+	const found = opened === node || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
 	const seated =
 		found === undefined

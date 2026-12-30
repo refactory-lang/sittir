@@ -6,7 +6,7 @@ import { decodeIndex, isCoordinate, type NodeLayoutWire, type ReadIdentity, type
 import { assertHoldsTree, copyTreeToken, holdsTree, holdTreeOn, nodeNameOf, releaseTreeOn, treeOf, treeStandsAsRead, treeTokenOf, type TreeToken } from './tree-token.ts';
 import { forEachTriviaList, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 import { arenaRefOf, handleArenaOf, refuseReleasedLeaf, siteOf, type ArenaRef } from './built-ref.ts';
-import { refuseOtherEngine, type Arena } from './built-arena.ts';
+import { refuseOtherEngine, type Arena, type SideOwners } from './built-arena.ts';
 import { dataOf, HANDLE_FIELDS, hasHolder, isLeafHandle, isRecordPosition, LINK, RELEASE_COUNT, resolveRoot, type LeafHandle, type RecordHandle, type Routed, type RoutedCoordinate } from './handle.ts';
 import { DATA_READ } from './data-read.ts';
 import { hydrateStored, ownerOf } from './engine-scope.ts';
@@ -123,11 +123,12 @@ export function parseErrorsOf(node: object): readonly ErrorRegion[] | undefined 
 	return tree.arena.errorsOf(tree.arena.readOfView(node)) as readonly ErrorRegion[];
 }
 
-export function mayHoldExtras(node: object): boolean {
+export function sideOwnersOf(node: object): SideOwners | undefined {
 	const tree = treeOf(node);
+	if (tree === undefined || !treeStandsAsRead(node)) return undefined;
+	if (tree.arena === undefined) return tree.sideOwners?.();
 	const at = coordinateOf(node);
-	if (tree?.arena === undefined || at === undefined || !('$node' in at)) return tree?.holdsExtras?.() ?? true;
-	return tree.arena.holdsExtrasOf(tree.arena.readOfView(node));
+	return at === undefined || !('$node' in at) ? undefined : tree.arena.sideOwnersOf(tree.arena.readOfView(node));
 }
 
 /** The trivia a node owns: its layout's, read or written. */

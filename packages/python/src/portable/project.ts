@@ -13676,8 +13676,8 @@ const readContainer189 = (node: any, carried: ((node: any, carry: any) => unknow
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
 		);
-	const opened = open55(node);
-	const found = opened === unfit || Array.isArray(opened) ? undefined : opened;
+	const opened = openedOr(node, open55);
+	const found = opened === node || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
 	const seated = found === undefined ? undefined : mapped(unwrapped, (held: any) => spelledToken(held, 287, '_'));
 	const result =
@@ -13700,8 +13700,8 @@ const readContainer190 = (node: any, carried: ((node: any, carry: any) => unknow
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
 		);
 	const element = accessedValues(node, 'content')[0];
-	const opened = open56(node);
-	const found = opened === unfit || Array.isArray(opened) ? undefined : opened;
+	const opened = openedOr(node, open56);
+	const found = opened === node || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
 	const seated = found === undefined ? undefined : mapped(unwrapped, (held: any) => spelledToken(held, 287, '_'));
 	const result =
@@ -13725,8 +13725,8 @@ const readContainer145 = (node: any, carried: ((node: any, carry: any) => unknow
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
 		);
-	const opened = open57(node);
-	const found = opened === unfit || Array.isArray(opened) ? undefined : opened;
+	const opened = openedOr(node, open57);
+	const found = opened === node || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
 	const seated =
 		found === undefined
@@ -13757,8 +13757,8 @@ const readContainer148 = (node: any, carried: ((node: any, carry: any) => unknow
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
 		);
-	const opened = open58(node);
-	const found = opened === unfit || Array.isArray(opened) ? undefined : opened;
+	const opened = openedOr(node, open58);
+	const found = opened === node || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
 	const seated =
 		found === undefined
@@ -13826,8 +13826,8 @@ const readContainer229 = (node: any, carried: ((node: any, carry: any) => unknow
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
 		);
-	const opened = open59(node);
-	const found = opened === unfit || Array.isArray(opened) ? undefined : opened;
+	const opened = openedOr(node, open59);
+	const found = opened === node || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
 	const seated = found === undefined ? undefined : mapped(unwrapped, (held: any) => leafText(held, [1], isComment));
 	const result =
@@ -13886,8 +13886,8 @@ const readContainer378 = (node: any, carried: ((node: any, carry: any) => unknow
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
 		);
-	const opened = open16(node);
-	const found = opened === unfit || Array.isArray(opened) ? undefined : opened;
+	const opened = openedOr(node, open16);
+	const found = opened === node || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
 	const seated = found === undefined ? undefined : mapped(unwrapped, (held: any) => leafText(held, [1], isComment));
 	const result =
@@ -13909,8 +13909,8 @@ const readContainer271 = (node: any, carried: ((node: any, carry: any) => unknow
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
 		);
-	const opened = open23(node);
-	const found = opened === unfit || Array.isArray(opened) ? undefined : opened;
+	const opened = openedOr(node, open23);
+	const found = opened === node || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
 	const seated = found === undefined ? undefined : mapped(unwrapped, (held: any) => leafText(held, [1], isComment));
 	const result =
@@ -13932,8 +13932,8 @@ const readContainer269 = (node: any, carried: ((node: any, carry: any) => unknow
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
 		);
-	const opened = open60(node);
-	const found = opened === unfit || Array.isArray(opened) ? undefined : opened;
+	const opened = openedOr(node, open60);
+	const found = opened === node || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
 	const seated = found === undefined ? undefined : mapped(unwrapped, (held: any) => leafText(held, [1], isComment));
 	const result =
@@ -13955,8 +13955,8 @@ const readContainer159 = (node: any, carried: ((node: any, carry: any) => unknow
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
 		);
-	const opened = open61(node);
-	const found = opened === unfit || Array.isArray(opened) ? undefined : opened;
+	const opened = openedOr(node, open61);
+	const found = opened === node || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
 	const seated = found === undefined ? undefined : unwrapped;
 	const result =
@@ -13978,8 +13978,8 @@ const readContainer309 = (node: any, carried: ((node: any, carry: any) => unknow
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
 		);
-	const opened = open62(node);
-	const found = opened === unfit || Array.isArray(opened) ? undefined : opened;
+	const opened = openedOr(node, open62);
+	const found = opened === node || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
 	const seated = found === undefined ? undefined : unwrapped;
 	const result =
@@ -14001,8 +14001,8 @@ const readContainer319 = (node: any, carried: ((node: any, carry: any) => unknow
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
 		);
-	const opened = open63(node);
-	const found = opened === unfit || Array.isArray(opened) ? undefined : opened;
+	const opened = openedOr(node, open63);
+	const found = opened === node || Array.isArray(opened) ? undefined : opened;
 	const unwrapped = found instanceof Carrying ? found.element : found;
 	const seated = found === undefined ? undefined : mapped(unwrapped, (held: any) => leafText(held, [1], isComment));
 	const result =

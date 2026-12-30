@@ -810,8 +810,8 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 				);
 			if (container.held.length === 0) {
 				const pending = containerSeatsOf(container.seats);
-				body.push(constant('opened', call(id(openerOf(pending, [container.kind], container.kind)), id('node'))));
-				body.push(constant('found', ternary(or([binary(id('opened'), '===', value('unfit')), call(dot(id('Array'), 'isArray'), id('opened'))]), id('undefined'), id('opened'))));
+				body.push(constant('opened', call(value('openedOr'), id('node'), id(openerOf(pending, [container.kind], container.kind)))));
+				body.push(constant('found', ternary(or([binary(id('opened'), '===', id('node')), call(dot(id('Array'), 'isArray'), id('opened'))]), id('undefined'), id('opened'))));
 				body.push(constant('unwrapped', ternary(binary(id('found'), 'instanceof', value('Carrying')), dot(id('found'), 'element'), id('found'))));
 				body.push(constant('seated', ternary(binary(id('found'), '===', id('undefined')), id('undefined'), spellingOf(unwrapping, id('unwrapped')))));
 				const unread = unreadSlot(unreadInContainer(container.kind, pending), (accessor) => slotRead('node', container.kind, accessor));

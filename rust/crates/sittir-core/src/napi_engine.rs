@@ -500,11 +500,12 @@ macro_rules! napi_engine {
             with_live_node(&env, tree_id, index, |parsed, index| Ok(parsed.slot_separator(index)))
         }
 
-        /// Whether the source of tree `treeId` holds an extra, such as a
-        /// comment. Refuses a tree that is not live.
+        /// The byte spans, as `[start, end, …]` in pre-order, of the nodes of
+        /// tree `treeId` that hold a comment or `ERROR` on a side
+        /// (`ParsedTree::side_owners`). Refuses a tree that is not live.
         #[::napi_derive::napi]
-        pub fn holds_extras(env: ::napi::Env, tree_id: $crate::types::TreeId) -> ::napi::Result<bool> {
-            with_live_tree(&env, tree_id, |parsed| Ok(parsed.holds_extras()))
+        pub fn side_owners(env: ::napi::Env, tree_id: $crate::types::TreeId) -> ::napi::Result<::napi::bindgen_prelude::Uint32Array> {
+            with_live_tree(&env, tree_id, |parsed| parsed.side_owners().map(::napi::bindgen_prelude::Uint32Array::new).map_err(::napi::Error::from_reason))
         }
 
         /// A snapshot's layout of the node at `index` of the live tree
@@ -1095,6 +1096,13 @@ macro_rules! napi_engine {
             #[::napi_derive::napi(ts_return_type = "{ slots: number }")]
             pub fn arena_stored_layout(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64, #[napi(ts_arg_type = "readonly [number, number] | undefined")] read: $crate::napi_engine::RouteRead) -> ::napi::Result<$crate::layout::StoredLayout> {
                 with_read_node(engine, node, read, |tree, _| Ok(tree.stored_layout()))
+            }
+
+            /// `sideOwners` for the node a read left that the key `node` names,
+            /// and every node under it.
+            #[::napi_derive::napi]
+            pub fn arena_side_owners(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64, #[napi(ts_arg_type = "readonly [number, number] | undefined")] read: $crate::napi_engine::RouteRead) -> ::napi::Result<::napi::bindgen_prelude::Uint32Array> {
+                with_read_node(engine, node, read, |tree, index| tree.side_owners(index).map(::napi::bindgen_prelude::Uint32Array::new).map_err(::napi::Error::from_reason))
             }
 
             /// `slotSeparator` for the node a read left that the key `node` names.

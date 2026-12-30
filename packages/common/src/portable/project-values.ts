@@ -1,3 +1,4 @@
+import type { SideOwners } from '../built-arena.ts';
 import { hexFloatValue, holdsDecimal, holdsHexFloat, integerValue } from '../number.ts';
 import type { ErrorRegion, NodeTrivia, PortableCarried, PortableCarry, UnitSidesWire } from '@sittir/types';
 import { coordinateOf, nodeText, parseErrorsOf, sidesOf, unitSidesOf } from '../node-data.ts';
@@ -38,7 +39,7 @@ export const openedIn = (held: unknown, open: Open, many: boolean): unknown =>
 export const openedOr = (item: unknown, open: Open): unknown => {
 	const found = open(item);
 	if (found === unfit) return item;
-	if (!commentFree && found !== item && isNode(item)) lend(item, found);
+	if (owners?.length !== 0 && found !== item && isNode(item)) lend(item, found);
 	return found;
 };
 
@@ -53,7 +54,7 @@ let whole = new Set<object>();
 let marks: Lender[] | undefined;
 
 const lend = (wrapper: { readonly $type: number }, found: unknown): void => {
-	const commented = sidesOf(wrapper) !== undefined;
+	const commented = ownsSides(wrapper) && sidesOf(wrapper) !== undefined;
 	if (hasKind(found)) {
 		if (!commented && (marks === undefined || marks.length === 0)) return;
 		lentTo.set(found, [...(marks ?? []), ...(commented ? [{ wrapper, mark: false }] : [])]);
@@ -160,16 +161,43 @@ export const erred = (node: { readonly $type: number }): boolean => {
 	return holdsError(sidesOf(node) ?? {}) || (unitSidesOf(node) ?? []).some(holdsError) || holdsMissing(node, errors);
 };
 
-let commentFree = false;
+let owners: SideOwners | undefined;
 
-export const readFresh = <T>(mayHoldComments: boolean, read: () => T): T => {
-	const outer = commentFree;
-	commentFree = !mayHoldComments;
+export const readOwned = <T>(sideOwners: SideOwners | undefined, read: () => T): T => {
+	const outer = owners;
+	owners = sideOwners;
 	try {
 		return read();
 	} finally {
-		commentFree = outer;
+		owners = outer;
 	}
+};
+
+const firstFrom = (spans: SideOwners, start: number): number => {
+	let low = 0;
+	let high = spans.length >> 1;
+	while (low < high) {
+		const mid = (low + high) >> 1;
+		if (spans[mid << 1]! < start) low = mid + 1;
+		else high = mid;
+	}
+	return low << 1;
+};
+
+const ownsSides = (node: object): boolean => {
+	if (owners === undefined) return true;
+	const span = coordinateOf(node)?.$span;
+	if (span === undefined) return true;
+	for (let at = firstFrom(owners, span.start); at < owners.length && owners[at] === span.start; at += 2) if (owners[at + 1] === span.end) return true;
+	return false;
+};
+
+const holdsOwner = (node: object): boolean => {
+	if (owners === undefined) return true;
+	const span = coordinateOf(node)?.$span;
+	if (span === undefined) return true;
+	const at = firstFrom(owners, span.start);
+	return at < owners.length && owners[at]! <= span.end;
 };
 
 let handedOn = new Set<object>();
@@ -258,6 +286,7 @@ const commentsOn = (node: object, isComment: (kind: number) => boolean): Comment
 };
 
 const ownCommentsOn = (node: object, isComment: (kind: number) => boolean): Comments | undefined => {
+	if (!ownsSides(node)) return undefined;
 	const sides = sidesOf(node);
 	if (sides === undefined) return undefined;
 	const handle = handleOf(node);
@@ -285,6 +314,7 @@ const shownUnder = (node: { readonly $type: number }): readonly Structured[] => 
 const UNIT_SIDES = ['leading', 'trailing'] as const;
 
 const takeUnitComments = (node: object, holder: Structured, isComment: (kind: number) => boolean, read: ReadComment): void => {
+	if (!ownsSides(node)) return;
 	for (const unit of unitSidesOf(node) ?? []) {
 		for (const side of UNIT_SIDES) {
 			if (unit[side] === undefined) continue;
@@ -295,6 +325,7 @@ const takeUnitComments = (node: object, holder: Structured, isComment: (kind: nu
 };
 
 const takeConsumed = (node: { readonly $type: number }, holder: Structured, isComment: (kind: number) => boolean, read: ReadComment): void => {
+	if (!holdsOwner(node)) return;
 	takeUnitComments(node, holder, isComment, read);
 	for (const row of rowsOf(node)) {
 		for (const item of itemsAt(node, row)) {
@@ -312,12 +343,13 @@ const takeConsumed = (node: { readonly $type: number }, holder: Structured, isCo
 };
 
 export const commented = <T>(node: { readonly $type: number }, result: T, isComment: (kind: number) => boolean, read: CommentReader, carried: PortableCarried | undefined): T => {
-	if (commentFree || (result as unknown) === node || !isStructured(result)) return result;
+	if (owners?.length === 0 || (result as unknown) === node || !isStructured(result)) return result;
 	const readComment: ReadComment = (entry) => read(entry, carried, 1);
 	takeConsumed(node, result, isComment, readComment);
 	const own = commentsOn(node, isComment);
 	if (own !== undefined) {
-		for (const side of TRIVIA_SIDES) if (own[side] !== undefined) attach(result, side, own[side].map(readComment), side === 'leading');
+		const given = lent.has(node) ? (['inner'] as const) : TRIVIA_SIDES;
+		for (const side of given) if (own[side] !== undefined) attach(result, side, own[side].map(readComment), side === 'leading');
 		for (const { wrapper } of lentTo.get(node) ?? []) lent.add(wrapper);
 	}
 	shownAs.set(node, result);
@@ -357,7 +389,7 @@ export const spelledText = <T extends { readonly $type: number }>(node: T, text:
 	return built ? { $path: path, $value: text } : kept(node, { reason: 'text' }, carried);
 };
 
-const holdsComment = (node: object, isComment: (kind: number) => boolean): boolean => !commentFree && commentsOn(node, isComment) !== undefined;
+const holdsComment = (node: object, isComment: (kind: number) => boolean): boolean => owners?.length !== 0 && commentsOn(node, isComment) !== undefined;
 
 export { nodeText };
 

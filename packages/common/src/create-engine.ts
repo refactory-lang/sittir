@@ -40,8 +40,8 @@ import { checkHoisted, checkInput, checkRow, checkTexts, verifyStructure, type N
 import { Arena, type BuiltViews } from './built-arena.ts';
 import { viewingErrors } from './error-view.ts';
 import { ObjectStorage, objectsOf, type NodeData } from './object-storage.ts';
-import { mayHoldExtras } from './node-data.ts';
-import { readFresh } from './portable/project-values.ts';
+import { sideOwnersOf } from './node-data.ts';
+import { readOwned } from './portable/project-values.ts';
 import { isCoordinate, type TreeHandle } from './read.ts';
 import { childView } from './stored-slot.ts';
 import { storedNodeOf } from './stored-node.ts';
@@ -614,7 +614,7 @@ async function assemblePortableSurface<API extends PortableLanguageAPI>(language
 	const projected: PortableSurface<API>['project'] = (node, carried) => {
 		const foreign = foreignEngine(node, engine);
 		if (foreign !== undefined) throw new Error(`cannot project a ${foreign.language.name} node through a ${language.name} engine`);
-		return readFresh(mayHoldExtras(node), () => project(node, carried)) as ReturnType<PortableSurface<API>['project']>;
+		return readOwned(sideOwnersOf(node), () => project(node, carried)) as ReturnType<PortableSurface<API>['project']>;
 	};
 	const parse: PortableSurface<API>['parse'] = (source, parseOptions) => {
 		const root = engine.parse(source, parseOptions);

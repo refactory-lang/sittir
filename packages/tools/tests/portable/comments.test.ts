@@ -142,6 +142,36 @@ describe.each(['arena', 'object'] as const)('a portable read of a parsed node ed
 		const statement = direct.parse(source).statements()[0]!;
 		expect(portable.project(statement.$trivia.with({ leading: ['// added'] }) as unknown as Built)).toMatchObject({ $trivia: added });
 	});
+
+	it('loses a comment an edit removed, though it was read before the edit', () => {
+		const file = direct.parse('function f() {\n  // old\n  a();\n}\n');
+		expect(JSON.stringify(portable.project(file as unknown as Built))).toContain(' old');
+		const inside = file.$query().$descendants.ofType(direct.kinds['ExpressionStatement']!).at(0);
+		inside.$update((draft) => void draft.$trivia.with({ leading: [] }));
+		expect(JSON.stringify(portable.project(file as unknown as Built))).not.toContain('$trivia');
+	});
+
+	it('finds a comment on a built node placed in it', () => {
+		const file = direct.parse(source);
+		const made = direct.parse('b();\n').statements()[0]!.$trivia.with({ leading: ['// added'] });
+		file.$update((draft) => void draft.statements.push(made));
+		expect(portable.project(file as unknown as Built)).toMatchObject({ statements: [{}, { $trivia: added }] });
+	});
+
+	it('keeps the comment of a statement projected alone, over a call or over a bare name', () => {
+		const file = direct.parse('// lead\na();\nfoo; // tail\n');
+		expect(portable.project(file.statements()[0] as unknown as Built)).toMatchObject({ $path: 'expression.call', $trivia: { leading: [{ $path: 'comment.line', $value: ' lead' }] } });
+		expect(portable.project(file.statements()[1] as unknown as Built)).toEqual({ $path: 'identifier', $value: 'foo', $trivia: { trailing: [{ $path: 'comment.line', $value: ' tail' }] } });
+	});
+
+	it('reads each part of it with its own comments, before and after an edit of another part', () => {
+		const file = direct.parse('a();\n// two\nb();\n');
+		const second = { leading: [{ $path: 'comment.line', $value: ' two' }] };
+		expect(portable.project(file.statements()[1] as unknown as Built)).toMatchObject({ $trivia: second });
+		file.statements()[0]!.$update((draft) => void draft.$trivia.with({ leading: ['// added'] }));
+		expect(portable.project(file.statements()[1] as unknown as Built)).toMatchObject({ $trivia: second });
+		expect(portable.project(file.statements()[0] as unknown as Built)).toMatchObject({ $trivia: added });
+	});
 });
 
 describe.each(['arena', 'object'] as const)('comments stay with the value they belong to, in %s storage', (nodeStorage) => {
@@ -249,8 +279,50 @@ describe.each(['arena', 'object'] as const)('every comment of a source is read e
 		['rust', 'type F = fn(u8, /*i*/ u8);\n', ['i']],
 		['rust', 'type F = fn(A, /*i*/ u8);\n', ['i']],
 		['python', '# 1\nif a:\n  b\n# 2\nelif c:\n  d\n# 3\nelse:\n  f\n', [' 1', ' 2', ' 3']],
-		['python', 'if a:\n  b\n# 2\nelse:\n  f\n', [' 2']]
+		['python', 'if a:\n  b\n# 2\nelse:\n  f\n', [' 2']],
+		['typescript', '// c\nfoo\n// d\n', [' c', ' d']],
+		['typescript', '\n// c\n', [' c']],
+		['python', '\n# c\n', [' c']],
+		['typescript', 'class C {\n  // first\n  a: string;\n  // last\n}\n', [' first', ' last']]
 	])('reads the comments of %s %j', async (grammar, source, comments) => {
 		expect([...(await read(grammar, source))].sort()).toEqual([...comments].sort());
+	});
+});
+
+describe('a comment the target cannot write is refused by name', () => {
+	it('names the comment, its path and the reason', async () => {
+		using typescript = (await createEngine(await languageByName('typescript'), { api: 'portable' as 'strict' })) as unknown as Engine;
+		const file = { $path: 'file', statements: [], $trivia: { inner: [{ $path: 'comment.block', $value: ' a */ b ' }] } };
+		expect(() => typescript.build.file(file)).toThrow('the comment.block " a */ b " can\'t be written here: ');
+	});
+});
+
+describe('a comment carried into another language leaves the code meaning what it did', () => {
+	const engines = new Map<string, Engine>();
+	beforeAll(async () => {
+		for (const grammar of ['typescript', 'rust', 'python', 'go']) engines.set(grammar, (await createEngine(await languageByName(grammar), { api: 'portable' as 'strict' })) as unknown as Engine);
+	});
+	afterAll(() => engines.forEach((engine) => engine[Symbol.dispose]()));
+
+	const uncommented = (structure: unknown): object => JSON.parse(JSON.stringify(structure, (key, value: unknown) => (key === '$trivia' ? undefined : value))) as object;
+	const written = (to: string, structure: unknown): string => String(engines.get(to)!.render(engines.get(to)!.build.file(structure as object)));
+	const carried = (from: string, to: string, source: string): { out: string; bare: string } => {
+		const read = engines.get(from)!.parse(source);
+		return { out: written(to, read), bare: written(to, uncommented(read)) };
+	};
+	const meaning = (grammar: string, source: string): string => written(grammar, uncommented(engines.get(grammar)!.parse(source)));
+
+	it.fails.each([
+		['rust', 'python', 'fn f() -> u8 {\n    return /* n */ x;\n}\n'],
+		['typescript', 'python', 'function f() {\n  return /* n */ x;\n}\n'],
+		['rust', 'typescript', 'fn f() -> u8 {\n    return // n\n        x;\n}\n']
+	])('a returned value from %s to %s', (from, to, source) => {
+		const { out, bare } = carried(from, to, source);
+		expect(meaning(to, out)).toBe(bare);
+	});
+
+	it.fails('does not end a Go line after an operand the next line continues', () => {
+		const { out } = carried('rust', 'go', 'fn f() {\n    g(a // n\n        + b);\n}\n');
+		expect(out).not.toMatch(/\ba \/\/ n\n/);
 	});
 });

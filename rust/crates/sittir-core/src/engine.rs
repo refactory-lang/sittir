@@ -979,6 +979,37 @@ pub trait Backing<G: EngineGrammar>: Sized {
         crate::layout::StoredLayout { slots: count(slots) }
     }
 
+    /// The byte spans, as `[start, end, …]` in pre-order, of the node at
+    /// `index` and of each node under it that holds a comment or `ERROR` on a
+    /// side of its own or of a unit child. A side of layout alone is none.
+    ///
+    /// # Errors
+    ///
+    /// What the walk of the nodes under `index` refuses.
+    fn side_owners_under(&self, index: NodeIndex) -> Result<Vec<u32>, String> {
+        let mut nodes = self.nodes();
+        let mut found = vec![nodes.kid(index)];
+        self.each_descendant_under(&mut nodes, index, &[], None, None, u32::MAX, None, &mut |_, _, item| {
+            if let Descendant::Node(kid) = item {
+                found.push(kid);
+            }
+        })?;
+        let mut lookups = lookups(self);
+        let ctx = self.read_ctx();
+        let mut owners = Vec::new();
+        for kid in found {
+            if self.holds_no_side(kid.index) {
+                continue;
+            }
+            let own = [TriviaSide::Leading, TriviaSide::Trailing, TriviaSide::Inner].into_iter().any(|side| !lookups.seated(kid.index, side, false).is_empty());
+            if own || !self.unit_sides(kid.index).is_empty() {
+                let span = ctx.span_at(kid.index, kid.span());
+                owners.extend([span.start, span.end]);
+            }
+        }
+        Ok(owners)
+    }
+
     /// The entries of `side` of the node at `index`, each as a value. An
     /// extra is its coordinate, an
     /// `ERROR` its kind and source text, and a layout run its whitespace
@@ -1143,6 +1174,15 @@ pub struct Records<'a, G: EngineGrammar> {
 
 #[cfg(feature = "arena")]
 impl<G: EngineGrammar> Records<'_, G> {
+    /// `Backing::side_owners_under`.
+    ///
+    /// # Errors
+    ///
+    /// As `Backing::side_owners_under`.
+    pub fn side_owners(&self, index: NodeIndex) -> Result<Vec<u32>, String> {
+        Backing::side_owners_under(self, index)
+    }
+
     /// The id this call gives the node `name` names; none for a name no
     /// record of the source holds a node of.
     #[must_use]
@@ -1736,9 +1776,21 @@ impl<G: EngineGrammar> ParsedTree<G> {
         error_regions(&mut self.tree_nodes())
     }
 
-    /// Whether the source holds an extra, such as a comment.
-    #[must_use]
-    pub fn holds_extras(&self) -> bool {
+    /// `Backing::side_owners_under` of the root; none, without the walk, for
+    /// a source that holds no extra.
+    ///
+    /// # Errors
+    ///
+    /// As `side_owners_under`.
+    pub fn side_owners(&self) -> Result<Vec<u32>, String> {
+        if self.holds_extras() {
+            Backing::side_owners_under(self, NodeIndex::ROOT)
+        } else {
+            Ok(Vec::new())
+        }
+    }
+
+    fn holds_extras(&self) -> bool {
         let mut cursor = self.tree().walk();
         loop {
             if cursor.node().is_extra() {

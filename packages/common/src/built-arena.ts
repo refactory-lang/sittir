@@ -43,6 +43,7 @@ export interface BuiltText {
 }
 
 export type WritableWords = Uint32Array;
+export type SideOwners = Uint32Array;
 
 export interface BuiltWords {
 	readonly data: WritableWords;
@@ -114,7 +115,10 @@ export interface ArenaRecords extends Required<Pick<TreeHandle, 'snapshotLayouts
 	entryText(entry: number, start?: number, end?: number, limit?: number): string;
 	parse(source: string | object, options?: ParseOptions): ParsedRecords;
 	readonly query: TreeQuery;
+	sideOwners(node: number, read: ReadIdentity): SideOwners;
 }
+
+const NO_OWNERS: SideOwners = new Uint32Array();
 
 interface CountAt {
 	readonly counts: Uint8Array;
@@ -567,10 +571,11 @@ export class Arena {
 	readonly #read: ArenaRecords['read'];
 	readonly #entryText: ArenaRecords['entryText'];
 	readonly #parse: ArenaRecords['parse'];
+	readonly #sideOwners: ArenaRecords['sideOwners'];
 	readonly #parsedChunks: (WritableWords | Uint8Array | undefined)[] = [];
 	readonly #roots = new Map<number, RouteRoot>();
 	readonly #errors = new Map<number, readonly unknown[]>();
-	readonly #bare = new Set<number>();
+	readonly #owners = new Map<number, number | SideOwners>();
 	readonly #allocations: number[] = [];
 	readonly #pool = new Map<string, number>();
 	readonly #poolTexts: (string[] | undefined)[] = [];
@@ -616,7 +621,7 @@ export class Arena {
 	readonly #follows = (view: object): void => this.#follow(view as RecordHandle);
 
 	constructor(records: ArenaRecords, wrap: Wrap, handle: TreeEngineHandle, views: BuiltViews) {
-		const { format, owner, kinds, words, textRefs, bump, copy, copiedChanged, standing, release, reserve, cross, crossKeepingFailure, onFreed, read, entryText, parse, query, snapshotLayouts, slotLayouts, slotSeparator } = records;
+		const { format, owner, kinds, words, textRefs, bump, copy, copiedChanged, standing, release, reserve, cross, crossKeepingFailure, onFreed, read, entryText, parse, query, snapshotLayouts, slotLayouts, slotSeparator, sideOwners } = records;
 		const bytes = builderBytes.get(records);
 		if (bytes === undefined) throw new Error("an arena's records carry no grant of its builder chunks");
 		this.format = format;
@@ -640,6 +645,7 @@ export class Arena {
 		this.#read = read;
 		this.#entryText = entryText;
 		this.#parse = parse;
+		this.#sideOwners = sideOwners;
 		this.#wrap = wrap;
 		this.#handle = handle;
 		this.#views = views;
@@ -1591,7 +1597,7 @@ export class Arena {
 		const read = readOfLink(start);
 		if (read === undefined) return;
 		this.#errors.delete(read[0]);
-		this.#bare.delete(read[0]);
+		this.#owners.delete(read[0]);
 		this.drop(read[0], this.format.held.side);
 	}
 
@@ -3652,7 +3658,7 @@ export class Arena {
 		if (this.#commits.length > 0) this.#recordMinted(root, this.#chunk(root, 1));
 		const regions = Object.freeze(errors);
 		if (regions.length > 0) this.#errors.set(read, regions);
-		if (!extras) this.#bare.add(read);
+		this.#owners.set(read, extras ? root : NO_OWNERS);
 		return this.#documentView(root, start, regions);
 	}
 
@@ -3665,12 +3671,16 @@ export class Arena {
 		return view;
 	}
 
-	/** The ERROR and MISSING regions of the source of `read`: none for a source that parsed cleanly, nor once the read is given back. */
-	holdsExtrasOf(read: ReadIdentity | undefined): boolean {
-		if (read === undefined || this.#allocations[chunkOf(read[0], this.format)] !== read[1]) return true;
-		return !this.#bare.has(read[0]);
+	sideOwnersOf(read: ReadIdentity | undefined): SideOwners | undefined {
+		if (read === undefined || this.#allocations[chunkOf(read[0], this.format)] !== read[1]) return undefined;
+		const held = this.#owners.get(read[0]);
+		if (typeof held !== 'number') return held;
+		const owners = this.#sideOwners(held, read);
+		this.#owners.set(read[0], owners);
+		return owners;
 	}
 
+	/** The ERROR and MISSING regions of the source of `read`: none for a source that parsed cleanly, nor once the read is given back. */
 	errorsOf(read: ReadIdentity | undefined): readonly unknown[] {
 		if (read === undefined || this.#allocations[chunkOf(read[0], this.format)] !== read[1]) return NO_ERRORS;
 		return this.#errors.get(read[0]) ?? NO_ERRORS;

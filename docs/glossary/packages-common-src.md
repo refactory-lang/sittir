@@ -2217,9 +2217,9 @@ A node's layout as it crosses to native code as `$_layout`: the trivia that cros
 
 `NodeDataLayout` as native code takes it: a changed node's base slice crosses as its coordinate and its rows as one flat list (`NodeBaseWire`), where the node holds the table they stand in (`NodeBase`).
 
-### `packages/common/src/node-data.ts::mayHoldExtras`
+### `packages/common/src/node-data.ts::sideOwnersOf`
 
-Whether the source a parsed node came from may hold an extra, such as a comment, as its parse recorded: an arena read keeps the fact for each read, and a tree in object storage is asked once and remembers, since its source does not change. `true` where nothing says otherwise, so a built node and a read given back answer `true`. A node an edit has changed, directly or under it, holds no parsed tree and answers `true` too, which is what lets a reader skip comment work on a `false`.
+The byte spans, as `[start, end, …]` ordered by start, of the nodes of the source `node` was parsed from that hold a comment or `ERROR` on a side: empty for a source that holds none, so a reader looks for comments only where the list says. `undefined` where the list does not describe the node, and every node has to be asked: a built node, a node an edit has changed or that stands under an edited root, and a read given back. An arena read asks once and keeps the list with the read, and a tree in object storage keeps it with its handle, since a parsed source does not change.
 
 ### `packages/common/src/record-cell.ts::unpackedSite`
 
@@ -3257,11 +3257,11 @@ Gives the structure a node read as the comments the direct API holds for it, in 
 
 It also takes the comments of the nodes under it that neither read as a structure of their own nor were kept whole (`takeConsumed`): a wrapper with no path, a body whose statements the holder holds, a node read as a list or as bare text. What such a node leads goes to the first structure under it and what it trails to the last, and to the holder's own `leading` or `trailing` where no structure stands under it; its `inner` goes to the holder's `inner`. A comment beside a bare token goes to the holder's side of the same name.
 
-A wrapper a reader opens to one node lends that node its comments (`openedOr`), so a commented name reads in its long form and keeps them. A wrapper around a mark, such as `=>`, lends both its sides as `leading` to the next node in the same list. A lender's comments are taken once: by the node that read them, else by the walk above.
+A wrapper a reader opens to one node lends that node its comments (`openedOr`), so a commented name reads in its long form and keeps them. A wrapper opened by its parent and a wrapper read as itself (`project` on a statement) lend the same way; one that has lent then gives only its `inner`, so nothing is taken twice. A wrapper around a mark, such as `=>`, lends both its sides as `leading` to the next node in the same list. A lender's comments are taken once: by the node that read them, else by the walk above.
 
-### `packages/common/src/portable/project-values.ts::readFresh`
+### `packages/common/src/portable/project-values.ts::readOwned`
 
-Runs a projection told whether the node it reads may hold a comment, which `mayHoldExtras` answers. Where it can hold none, `commented` returns at once, so reading a parsed file without comments does no work for them: asking is what keeps `portable.project` of such a node as fast as a reader with no comment hooks.
+Runs a projection told which nodes own comments (`sideOwnersOf`). With a list, a node's sides are asked for only where the list holds its span, and the walk over consumed nodes skips any node with no listed start inside it, so the work follows the number of comments rather than of nodes; an empty list asks nothing. Without one, every node is asked.
 
 ### `packages/common/src/portable/project-values.ts::rowsOf`
 
@@ -4088,9 +4088,13 @@ One case is found wrong. A comment inside a token that is held as its kind alone
 
 The changed records the last `copy` copied, each one's address and then its copy's. A changed record's replaced ranges stand in a table under its address, so the arena gives each copy rows of its own from these pairs. `copy` says how many there are, and this is only asked when there are any.
 
-### `packages/common/src/built-arena.ts::Arena::holdsExtrasOf`
+### `packages/common/src/built-arena.ts::Arena::sideOwnersOf`
 
-Whether the parse of `read` placed an extra: `false` only for a read that placed none and whose record still lies in the chunk allocation it named.
+`node-data.ts::sideOwnersOf` for the read `read`: asked of the engine on first use, from the read's root, and kept until the read is given back. A parse that placed no extra keeps an empty list and never asks. `undefined` once the read's chunk allocation no longer holds it.
+
+### `packages/common/src/built-arena.ts::SideOwners`
+
+The byte spans, as `[start, end, …]` in pre-order, of a tree's nodes that hold a comment or `ERROR` on a side. The addon answers it (`sideOwners`, `arenaSideOwners`) so that a projection asks only those nodes for their sides.
 
 ### `packages/common/src/object-storage.ts::SlotChange`
 

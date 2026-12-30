@@ -152,6 +152,16 @@ const notComments = (given: unknown): never => {
 	throw new Error(`$trivia takes comment structures on leading, trailing and inner, not ${JSON.stringify(given)}`);
 };
 
+const written = (comment: CommentNodes, entry: unknown): readonly unknown[] => {
+	try {
+		return comment(entry);
+	} catch (cause) {
+		const { $path, $value } = entry as { readonly $path?: string; readonly $value?: string };
+		if ($path === undefined) throw cause;
+		throw new Error(`the ${$path} ${JSON.stringify($value ?? '')} can't be written here: ${(cause as Error).message}`, { cause });
+	}
+};
+
 const commentGiven = (entry: object): void => {
 	const { $path, $value, ...rest } = entry as Readonly<Record<string, unknown>>;
 	if ($path === undefined) return;
@@ -175,7 +185,7 @@ export const commentedBuild = <N>(node: N, input: unknown, comment: CommentNodes
 	const given = typeof input === 'object' && input !== null ? (input as { readonly $trivia?: unknown }).$trivia : undefined;
 	if (given === undefined) return node;
 	const trivia = sidesGiven(given);
-	const nodesOf = (side: TriviaSideName): unknown[] => (trivia[side] ?? []).flatMap(comment);
+	const nodesOf = (side: TriviaSideName): unknown[] => (trivia[side] ?? []).flatMap((entry) => written(comment, entry));
 	if (isLeafLiteral(node)) {
 		const leading = [...nodesOf('leading'), ...nodesOf('inner')];
 		const trailing = nodesOf('trailing');
