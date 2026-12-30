@@ -2604,12 +2604,16 @@ const { [k]: v } = o;
 class C {
   [k] = 1;
   [m]() {}
-  get x() { return 1; }
+  get x() {
+    return 1;
+  }
   set [g](v) {}
 }
+
 abstract class A {
   abstract [m](): void;
 }
+
 interface I {
   [Symbol.iterator](): T;
   [k]: number;

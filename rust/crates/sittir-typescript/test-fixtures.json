@@ -152617,6 +152617,13 @@
           "_terminator": 48
         },
         {
+          "$_layout": {
+            "trivia": {
+              "trailing": [
+                181
+              ]
+            }
+          },
           "$type": 248,
           "_attributes": [],
           "_body": {
@@ -152751,6 +152758,13 @@
           "_terminator": 170
         },
         {
+          "$_layout": {
+            "trivia": {
+              "trailing": [
+                181
+              ]
+            }
+          },
           "$type": 313,
           "_attributes": [],
           "_body": {
@@ -152862,7 +152876,7 @@
     },
     "kind": "render",
     "pattern": "program",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -152871,7 +152885,7 @@
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "program",
-    "sourceIn": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n",
+    "sourceIn": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n",
     "wrappedOffset": 0,
     "wrappedText": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
@@ -152965,7 +152979,7 @@
     },
     "kind": "render",
     "pattern": "lexical_declaration",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -153026,7 +153040,7 @@
     },
     "kind": "render",
     "pattern": "lexical_declaration",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -153122,7 +153136,7 @@
     },
     "kind": "render",
     "pattern": "variable_declarator_plain",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -153176,7 +153190,7 @@
     },
     "kind": "render",
     "pattern": "variable_declarator_plain",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -153265,7 +153279,7 @@
     },
     "kind": "render",
     "pattern": "object",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -153351,7 +153365,7 @@
     },
     "kind": "render",
     "pattern": "object_properties",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -153383,7 +153397,7 @@
     },
     "kind": "render",
     "pattern": "pair",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -153427,7 +153441,7 @@
     },
     "kind": "render",
     "pattern": "pair",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -153464,7 +153478,7 @@
     },
     "kind": "render",
     "pattern": "pair",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -153489,7 +153503,7 @@
     },
     "kind": "render",
     "pattern": "computed_property_name",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -153526,7 +153540,7 @@
     },
     "kind": "render",
     "pattern": "computed_property_name",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -153556,7 +153570,7 @@
     },
     "kind": "render",
     "pattern": "computed_property_name",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -153581,7 +153595,7 @@
     },
     "kind": "render",
     "pattern": "computed_property_name",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -153606,7 +153620,7 @@
     },
     "kind": "render",
     "pattern": "computed_property_name",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -153631,7 +153645,7 @@
     },
     "kind": "render",
     "pattern": "computed_property_name",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -153656,7 +153670,7 @@
     },
     "kind": "render",
     "pattern": "computed_property_name",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -153681,7 +153695,7 @@
     },
     "kind": "render",
     "pattern": "computed_property_name",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -153714,7 +153728,7 @@
     },
     "kind": "render",
     "pattern": "computed_property_name",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -153739,7 +153753,7 @@
     },
     "kind": "render",
     "pattern": "computed_property_name",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -153773,7 +153787,7 @@
     },
     "kind": "render",
     "pattern": "call_expression_call",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -153800,7 +153814,7 @@
     },
     "kind": "render",
     "pattern": "arguments",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -153827,7 +153841,7 @@
     },
     "kind": "render",
     "pattern": "string_double",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -153874,7 +153888,7 @@
     },
     "kind": "render",
     "pattern": "object_pattern",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -153918,7 +153932,7 @@
     },
     "kind": "render",
     "pattern": "object_pattern_properties",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -153953,7 +153967,7 @@
     },
     "kind": "render",
     "pattern": "pair_pattern",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -153978,7 +153992,7 @@
     },
     "kind": "render",
     "pattern": "_lhs_expression",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -154003,7 +154017,7 @@
     },
     "kind": "render",
     "pattern": "_lhs_expression",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -154155,7 +154169,7 @@
     },
     "kind": "render",
     "pattern": "class_declaration",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -154164,7 +154178,7 @@
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "class_declaration",
-    "sourceIn": "class C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}",
+    "sourceIn": "class C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}",
     "wrappedOffset": 0,
     "wrappedText": "class C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n"
   },
@@ -154298,7 +154312,7 @@
     },
     "kind": "render",
     "pattern": "class_body",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -154307,7 +154321,7 @@
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "class_body",
-    "sourceIn": "{\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}",
+    "sourceIn": "{\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}",
     "wrappedOffset": 9,
     "wrappedText": "class _C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}"
   },
@@ -154345,7 +154359,7 @@
     },
     "kind": "render",
     "pattern": "class_body",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -154387,7 +154401,7 @@
     },
     "kind": "render",
     "pattern": "class_body_member_declaration",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -154429,7 +154443,7 @@
     },
     "kind": "render",
     "pattern": "class_body_member_declaration",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -154467,7 +154481,7 @@
     },
     "kind": "render",
     "pattern": "public_field_definition_plain",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -154514,7 +154528,7 @@
     },
     "kind": "render",
     "pattern": "class_body_member_method",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -154560,7 +154574,7 @@
     },
     "kind": "render",
     "pattern": "class_body_member_method",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -154569,7 +154583,7 @@
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "class_body_member_method",
-    "sourceIn": "get x() { return 1; }",
+    "sourceIn": "get x() {\n    return 1;\n  }",
     "wrappedOffset": 11,
     "wrappedText": "class _C { get x() {\n  return 1;\n}\n }"
   },
@@ -154617,7 +154631,7 @@
     },
     "kind": "render",
     "pattern": "class_body_member_method",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -154659,7 +154673,7 @@
     },
     "kind": "render",
     "pattern": "method_definition_plain",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -154680,7 +154694,7 @@
     },
     "kind": "render",
     "pattern": "formal_parameters",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -154701,7 +154715,7 @@
     },
     "kind": "render",
     "pattern": "formal_parameters",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -154722,7 +154736,7 @@
     },
     "kind": "render",
     "pattern": "formal_parameters",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -154745,7 +154759,7 @@
     },
     "kind": "render",
     "pattern": "statement_block",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -154777,7 +154791,7 @@
     },
     "kind": "render",
     "pattern": "statement_block",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -154786,7 +154800,7 @@
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "statement_block",
-    "sourceIn": "{ return 1; }",
+    "sourceIn": "{\n    return 1;\n  }",
     "wrappedOffset": 0,
     "wrappedText": "{\n  return 1;\n}\n"
   },
@@ -154800,7 +154814,7 @@
     },
     "kind": "render",
     "pattern": "statement_block",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -154841,7 +154855,7 @@
     },
     "kind": "render",
     "pattern": "method_definition_getter",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -154850,7 +154864,7 @@
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "method_definition_getter",
-    "sourceIn": "get x() { return 1; }",
+    "sourceIn": "get x() {\n    return 1;\n  }",
     "wrappedOffset": 11,
     "wrappedText": "class _C { get x() {\n  return 1;\n}\n }"
   },
@@ -154867,7 +154881,7 @@
     },
     "kind": "render",
     "pattern": "return_statement",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -154919,7 +154933,7 @@
     },
     "kind": "render",
     "pattern": "method_definition_setter",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -154954,7 +154968,7 @@
     },
     "kind": "render",
     "pattern": "setter_parameters",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -154985,7 +154999,7 @@
     },
     "kind": "render",
     "pattern": "setter_parameter",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -155040,7 +155054,7 @@
     },
     "kind": "render",
     "pattern": "abstract_class_declaration",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -155078,7 +155092,7 @@
     },
     "kind": "render",
     "pattern": "abstract_method_signature_plain",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -155100,7 +155114,7 @@
     },
     "kind": "render",
     "pattern": "type_annotation",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -155125,7 +155139,7 @@
     },
     "kind": "render",
     "pattern": "type_annotation",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -155147,7 +155161,7 @@
     },
     "kind": "render",
     "pattern": "type_annotation",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -155236,7 +155250,7 @@
     },
     "kind": "render",
     "pattern": "interface_declaration",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -155318,7 +155332,7 @@
     },
     "kind": "render",
     "pattern": "interface_body",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -155397,7 +155411,7 @@
     },
     "kind": "render",
     "pattern": "object_type_content",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -155449,7 +155463,7 @@
     },
     "kind": "render",
     "pattern": "method_signature_plain",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -155479,7 +155493,7 @@
     },
     "kind": "render",
     "pattern": "member_expression",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
@@ -155515,7 +155529,7 @@
     },
     "kind": "render",
     "pattern": "property_signature",
-    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() { return 1; }\n  set [g](v) {}\n}\nabstract class A {\n  abstract [m](): void;\n}\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
   },
   {
     "edits": [],
