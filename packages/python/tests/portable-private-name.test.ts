@@ -9,6 +9,7 @@ describe.each(['arena', 'object'] as const)('a python name read for its text, ho
 	const forms = [
 		['text', (text: string): unknown => text],
 		['structure', (text: string): unknown => ({ $path: 'identifier.simple', $value: text })],
+		["structure at the family's path", (text: string): unknown => ({ $path: 'identifier', $value: text })],
 		['built node', (text: string): unknown => runtime.build({ $path: 'identifier', $value: text })]
 	] as const;
 	const cases = [

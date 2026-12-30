@@ -1,5 +1,5 @@
 import { posix } from 'node:path';
-import { ANY_WITH, type DeclaredKind, type Feature, type DeclaredSlot, type PathFacts, type Synonyms, type VocabularyAlias, type VocabularySource, aliasTargets, byCodepoint, camel, declaredAliases, HOST_NAMESPACES, isKind, lineageOf, namePaths, NEVER, pathChildren, SUB_GRAMMARS } from '@sittir/codegen/bindings';
+import { ANY_WITH, type DeclaredKind, type Feature, type DeclaredSlot, type PathFacts, type Synonyms, type VocabularyAlias, type VocabularySource, aliasTargets, byCodepoint, camel, declaredAliases, declaresDefaultForm, HOST_NAMESPACES, isKind, lineageOf, namePaths, NEVER, pathChildren, SUB_GRAMMARS } from '@sittir/codegen/bindings';
 
 export interface Kind {
 	readonly qname: string;
@@ -9,6 +9,7 @@ export interface Kind {
 	readonly gates: readonly Feature[];
 	readonly value?: string;
 	readonly text: boolean;
+	readonly defaultForm?: true;
 	readonly restated: readonly string[];
 }
 
@@ -102,7 +103,7 @@ export function plan(source: VocabularySource): Plan {
 		const parent = d.parent === undefined ? undefined : pathOf.get(d.parent)?.path;
 		if (d.parent !== undefined && parent === undefined) issues.push(`${d.path} extends ${d.parent}, which is not a kind`);
 		if (parent !== undefined && (parent === d.path || !under(d.path, parent))) issues.push(`${d.path} extends ${parent}, which is not a level above it`);
-		const kind: Kind = { qname: d.qname, path: d.path, parent, feature, gates: [], ...(value === undefined ? {} : { value }), text: d.text === true, restated: [] };
+		const kind: Kind = { qname: d.qname, path: d.path, parent, feature, gates: [], ...(value === undefined ? {} : { value }), text: d.text === true, ...(declaresDefaultForm(d) ? { defaultForm: true as const } : {}), restated: [] };
 		kinds.set(d.path, kind);
 		byQname.set(d.qname, kind);
 		for (const slot of d.slots) declare(d.path, { gated: false, by: feature, slot });

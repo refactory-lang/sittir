@@ -2407,8 +2407,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				found.push([{ code: 'portable-emit-unfit-slot', path, message: `its value builds as ${untargeted}, which has no build at the root` }, undefined]);
 				continue;
 			}
-			const { text } = build;
-			tracked(identifierOf(path), () => rooted(path, text === undefined ? pathInputType(path) : typeRef(uses('HeadInput'), input.map, t.literalType(str(text)), t.literalType(str(path))), valueChoice(path, build, id('input'))));
+			tracked(identifierOf(path), () => rooted(path, pathInputType(path), valueChoice(path, build, id('input'))));
 		}
 	} while (settle() || grew);
 	for (const [key, slots] of settled) deps.set(`${key}$Slots`, new Set([...slots].flatMap((slot) => [...(slotItems.get(key)?.get(slot) ?? []), ...[unheld.get(key)?.get(slot) ?? []].flat().map((group) => `${group}$Slots`)])));
@@ -2470,7 +2469,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				? [exported.$trivia.leading(header)]
 				: [
 						t.importStatement.clauseFrom({ importClause: t.importClause(t.namedImports(t.importSpecifier.as({ export: 'ir', name: 'b' }))), source: str(input.imports.builders) }).$trivia.leading(header),
-						typeImport(['ArmInput', 'BuildInput', 'HeadInput', 'PathInput', 'StatedInput', 'StructureInput', 'TailInput', 'Text', 'Unmapped', 'WrappedBuild'].filter((name) => live.has(name)), input.imports.vocabulary),
+						typeImport(['ArmInput', 'BuildInput', 'PathInput', 'StatedInput', 'StructureInput', 'TailInput', 'Text', 'Unmapped', 'WrappedBuild'].filter((name) => live.has(name)), input.imports.vocabulary),
 						typeImport([input.map, ...copyNames], input.imports.map),
 						...(surfaceNames.length === 0 ? [] : [typeImport(surfaceNames, input.imports.surface)]),
 						...(live.has('SupertypeSurface') ? [typeImport(['BoundByKindId'], input.imports.types)] : []),

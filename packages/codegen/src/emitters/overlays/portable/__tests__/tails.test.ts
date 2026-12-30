@@ -44,6 +44,14 @@ describe("a slot's tails", () => {
 		]);
 	});
 
+	it("takes a default form by the head's path in a slot the map gives no tails, and gives that slot no other tail", () => {
+		const headOf = (path: string): string | undefined => (path === 'identifier.simple' ? 'identifier' : undefined);
+		const every = new Map([['declaration.member.method.special', new Map([['name', set(['identifier.simple', 'identifier.qualified'])], ['parameters', set(['declaration.parameter'])]])]]);
+		expect(mapTailsOf(new Map(), new Set(), new Set(['identifier.simple', 'identifier.qualified', 'declaration.parameter']), headOf, every)).toEqual([
+			['declaration.member.method.special', [['name', [['identifier.simple', 'identifier']]]]]
+		]);
+	});
+
 	it('fails generation when a tail is the full name of another path in the grammar', () => {
 		const slots = new Map([['statement.return', new Map([['expression', set(['expression.member', 'expression.call'])]])]]);
 		expect(mapTailsOf(slots, new Set(['statement.return', 'expression.member', 'expression.call']), new Set(['expression.member', 'expression.call']))).toEqual([

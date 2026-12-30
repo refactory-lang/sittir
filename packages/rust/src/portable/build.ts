@@ -3,7 +3,6 @@ import { ir as b } from '../ir-strict.js';
 import type {
 	ArmInput,
 	BuildInput,
-	HeadInput,
 	PathInput,
 	StatedInput,
 	TailInput,
@@ -213223,7 +213222,7 @@ const type_primitive_string = (input: PathInput<RustMap, 'type.primitive.string'
 	refuseOtherPath('type.primitive.string', input, ['str']);
 	return type_primitive_string$76(input);
 };
-const identifier = (input: HeadInput<RustMap, 'identifier.simple', 'identifier'>) => {
+const identifier = (input: PathInput<RustMap, 'identifier'>) => {
 	refuseOtherPath('identifier', input, true);
 	refuseUnheld('identifier', input, ['$value']);
 	if (typeof input === 'string') return identifier_simple(input);

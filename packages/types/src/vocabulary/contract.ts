@@ -24,6 +24,8 @@ export interface NotBuiltBy<L> {
 
 export interface TakesText {}
 
+export interface DefaultForms {}
+
 export type Holding<C> = { [L in keyof LanguageFeatures]: keyof C & keyof FeatureOf extends LanguageFeatures[L] ? L : never }[keyof LanguageFeatures];
 
 /** The vocabulary's map for every language that has the features the flags `C` stand for. */

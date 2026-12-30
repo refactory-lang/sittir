@@ -30639,6 +30639,9 @@ declare module './contract.ts' {
 		readonly 'type.primitive.void': 'csharp' | 'java' | 'typescript';
 		readonly 'type.receiver': 'typescript';
 	}
+	interface DefaultForms {
+		readonly identifier: 'identifier.simple';
+	}
 	interface PathTree<G extends GrammarMap, M extends TreeMode> {
 		readonly argument: PathAt<G, 'argument', M, 'argument' | `argument.${string}`> & {
 			readonly input: PathAt<G, 'argument.input', M, 'argument.input' | `argument.input.${string}`>;

@@ -25150,6 +25150,7 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
 				readonly 'literal.string.unicode': 'unicode';
 			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'identifier.simple': 'simple' | 'identifier';

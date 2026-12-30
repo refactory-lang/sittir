@@ -2141,6 +2141,10 @@ Whether a vocabulary path carries a text-valued `$value`: the path is a kind tha
 
 The flags a path declares in the vocabulary: its slots typed as a flag, or none when the vocabulary has no such kind. It is the one derivation of a path's declared flags: the flag paths, the portable emitter's input, the build table's `PortableBuildPath.flags` and the feature guard all read it. The build table carries it whether or not an arm builds the flag, so a refused key can say it is a flag of the path.
 
+### `packages/codegen/src/bindings/vocabulary.ts::declaresDefaultForm`
+
+Whether a declared kind is marked as its family's default form: its heritage names `DefaultForm`. The vocabulary's kinds and the vocabulary generator's plan both read the marker here.
+
 ### `packages/codegen/src/bindings/vocabulary.ts::headOf`
 
 The path above a family's default form, or undefined for any other path. The vocabulary declares the default form by the marker `DefaultForm` in the kind's heritage. A build takes the head's path for the form, at the root (`PortableValueBuild::text`) and in a slot (`mapTailsOf`).

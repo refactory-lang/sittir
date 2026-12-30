@@ -301,7 +301,9 @@ const DEFAULT_FORM = 'DefaultForm';
 
 const TEXT_VALUE: VocabularySlot = { optional: false, modifier: false, text: true };
 
-export const headOf = (vocabulary: Pick<Vocabulary, 'kinds'>, path: string): string | undefined => (vocabulary.kinds.get(path)?.defaultForm === true ? path.slice(0, path.lastIndexOf('.')) : undefined);
+export const declaresDefaultForm = ({ heritage }: Pick<DeclaredKind, 'heritage'>): boolean => heritage.includes(DEFAULT_FORM);
+
+export const headOf = (vocabulary: { readonly kinds: ReadonlyMap<string, Pick<VocabularyKind, 'defaultForm'>> }, path: string): string | undefined => (vocabulary.kinds.get(path)?.defaultForm === true ? path.slice(0, path.lastIndexOf('.')) : undefined);
 
 export const textKind = (vocabulary: Vocabulary, path: string): boolean => vocabulary.kinds.get(path)?.text === true;
 
@@ -468,7 +470,7 @@ export async function readVocabulary(dir: string): Promise<Vocabulary> {
 	for (const d of declared) {
 		const feature = featureOf.get(d.qname);
 		const owner = ownerOf.get(d.path);
-		kinds.set(d.path, { name: d.qname, own: own.get(d.qname) ?? new Map(), parent: pathOf(d.parent), ...(d.text === true ? { text: true as const } : {}), ...(d.heritage.includes(DEFAULT_FORM) ? { defaultForm: true as const } : {}), ...(feature === undefined ? {} : { feature }), ...(owner === undefined ? {} : { owner }) });
+		kinds.set(d.path, { name: d.qname, own: own.get(d.qname) ?? new Map(), parent: pathOf(d.parent), ...(d.text === true ? { text: true as const } : {}), ...(declaresDefaultForm(d) ? { defaultForm: true as const } : {}), ...(feature === undefined ? {} : { feature }), ...(owner === undefined ? {} : { owner }) });
 	}
 	const textFamilies = new Set([...kinds].flatMap(([path, kind]) => (kind.own.get('$value')?.text === true ? (headOf({ kinds }, path) ?? []) : [])));
 	const slotsWithin = (composed: ReadonlySet<string> | undefined) => (path: string): ReadonlyMap<string, VocabularySlot> => {

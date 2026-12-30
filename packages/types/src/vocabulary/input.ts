@@ -1,4 +1,5 @@
 import type { AtMostOneArray } from '../index.ts';
+import type { DefaultForms } from './contract.ts';
 import type { Formed, FormsRead, GrammarMap, NodesAt, OnlyText, Paths, Read, Valued } from './map.ts';
 import type { Missing, NamedModifiers } from './utils.ts';
 
@@ -48,13 +49,15 @@ export type InputOf<R, G extends GrammarMap> = _Inputs<NamedModifiers<G, Formed<
 
 export type StructureInput<G extends GrammarMap, P extends keyof Paths<G>, A extends string = never> = _Inputs<NamedModifiers<G, FormsRead<G, P, A>>, G>;
 
-export type BuildInput<G extends GrammarMap, P extends keyof Paths<G>, A extends string = never> = StructureInput<G, P, A> | Valued<G, Paths<G>[P]> | OnlyText<G, P>;
+type DefaultFormOf<G extends GrammarMap, P extends keyof DefaultForms> = DefaultForms[P] & keyof Paths<G>;
+
+export type BuildInput<G extends GrammarMap, P extends keyof Paths<G>, A extends string = never> = P extends keyof DefaultForms
+	? TailInput<G, DefaultFormOf<G, P>, P> | Valued<G, Paths<G>[DefaultFormOf<G, P>]> | OnlyText<G, DefaultFormOf<G, P>>
+	: StructureInput<G, P, A> | Valued<G, Paths<G>[P]> | OnlyText<G, P>;
 
 export type TailInput<G extends GrammarMap, P extends keyof Paths<G>, S, A extends string = never> = Tailed<NamedModifiers<G, FormsRead<G, P, A>>, G, S>;
 
 type Headed<R, G extends GrammarMap, H> = R extends { readonly $path: unknown } ? Members<R, G> & { readonly $path?: H } : never;
-
-export type HeadInput<G extends GrammarMap, P extends keyof Paths<G>, H extends string> = Headed<NamedModifiers<G, FormsRead<G, P, never>>, G, H> | Valued<G, Paths<G>[P]> | OnlyText<G, P>;
 
 type TextRead<G extends GrammarMap, P> = P extends keyof G['overrides'] ? (G['overrides'][P] extends { readonly $text: infer T } ? T : never) : never;
 
@@ -74,7 +77,7 @@ export type ArmInput<I, S> = I extends { readonly $type: unknown } ? I : { reado
 
 export type PathInput<G extends GrammarMap, P extends keyof Paths<G>, S = never, A extends string = never> =
 	| BuildInput<G, P, A>
-	| Pathless<NamedModifiers<G, FormsRead<G, P, A>>, G>
+	| (P extends keyof DefaultForms ? Headed<NamedModifiers<G, FormsRead<G, DefaultFormOf<G, P>, never>>, G, P> : Pathless<NamedModifiers<G, FormsRead<G, P, A>>, G>)
 	| TailInput<G, P, S, A>
 	| TextRead<G, P>;
 

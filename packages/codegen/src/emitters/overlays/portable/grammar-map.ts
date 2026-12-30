@@ -577,13 +577,16 @@ export function tailsOf(admitted: readonly string[], viewed: ReadonlySet<string>
 export const spellingsOf = (tails: readonly (readonly [admitted: string, spelling: string])[]): Readonly<Record<string, readonly string[]>> =>
 	Object.fromEntries([...Map.groupBy(tails, ([admitted]) => admitted)].map(([admitted, at]) => [admitted, at.map(([, spelling]) => spelling)]));
 
-export function mapTailsOf(slots: ReadonlyMap<string, ReadonlyMap<string, ExactSet>>, grammarPaths: ReadonlySet<string>, viewed: ReadonlySet<string>, headOf: (path: string) => string | undefined = () => undefined): MapTails {
-	return [...slots].flatMap(([path, sets]) => {
-		const tailed = [...sets].flatMap(([slot, set]) => {
-			const heads = set.kinds.flatMap((admitted) => {
-				const head = viewed.has(admitted) ? headOf(admitted) : undefined;
-				return head === undefined || set.kinds.includes(head) ? [] : [[admitted, head] as const];
-			});
+export function mapTailsOf(slots: ReadonlyMap<string, ReadonlyMap<string, ExactSet>>, grammarPaths: ReadonlySet<string>, viewed: ReadonlySet<string>, headOf: (path: string) => string | undefined = () => undefined, every: ReadonlyMap<string, ReadonlyMap<string, ExactSet>> = slots): MapTails {
+	const headsOf = ({ kinds }: ExactSet) =>
+		kinds.flatMap((admitted) => {
+			const head = viewed.has(admitted) ? headOf(admitted) : undefined;
+			return head === undefined || kinds.includes(head) ? [] : [[admitted, head] as const];
+		});
+	return [...every].sort(([a], [b]) => byCodepoint(a, b)).flatMap(([path, sets]) => {
+		const tailed = [...sets].sort(([a], [b]) => byCodepoint(a, b)).flatMap(([slot, set]) => {
+			const heads = headsOf(set);
+			if (slots.get(path)?.has(slot) !== true) return heads.length === 0 ? [] : [[slot, heads] as const];
 			const tails = tailsOf(set.kinds, viewed, heads.map(([, head]) => head));
 			for (const [admitted, tail] of tails)
 				if (grammarPaths.has(tail))
@@ -679,7 +682,7 @@ export function emitGrammarMap(mapInput: PortableMapInput, exact: ExactSets): Gr
 		admitted.length === 0
 			? 'never'
 			: [`Exclude<${map}['nodes'][${q(child)}], { readonly $type: ${admitted[0]![0]}['$type'] }>`, ...admitted.map(narrowingTypeOf).flatMap((type) => [`SupertypeSurface<${type}, T.BoundByKindId>`, `SupertypeSurface<${type}, T.ParsedByKindId>`])].join(' | ');
-	const tails = mapTailsOf(slots, new Set([...reads.readPaths, ...slots.keys(), ...[...slots.values()].flatMap((sets) => [...sets.values()].flatMap((set) => set.kinds))]), new Set(reads.viewed), (path) => headOf(input.vocabulary, path));
+	const tails = mapTailsOf(slots, new Set([...reads.readPaths, ...slots.keys(), ...[...slots.values()].flatMap((sets) => [...sets.values()].flatMap((set) => set.kinds))]), new Set(reads.viewed), (path) => headOf(input.vocabulary, path), exact.slots);
 	lines.push(
 		'\t};',
 		'\treadonly inputs: {',

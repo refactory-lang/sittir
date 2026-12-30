@@ -3,7 +3,6 @@ import { ir as b } from '../ir-strict.js';
 import type {
 	ArmInput,
 	BuildInput,
-	HeadInput,
 	PathInput,
 	StatedInput,
 	StructureInput,
@@ -179450,7 +179449,7 @@ const type_template = (
 	refuseOtherPath('type.template', input);
 	return type_template$342(input);
 };
-const identifier = (input: HeadInput<TypeScriptMap, 'identifier.simple', 'identifier'>) => {
+const identifier = (input: PathInput<TypeScriptMap, 'identifier'>) => {
 	refuseOtherPath('identifier', input, true);
 	refuseUnheld('identifier', input, ['$value']);
 	if (typeof input === 'string') return identifier_simple(input);
