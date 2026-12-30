@@ -84,8 +84,11 @@ describe('a builder that forwards its arguments to the list it holds, where some
 		expect(loose.slice(0, -1)).toEqual(['T.EmptyHeld', built("FoldItems<A, TSKindId.Held, \"items\", false, true>"), built("FoldGiven<I, TSKindId.Held, \"items\">")]);
 	});
 
-	it('keeps the narrowed return where the list also takes the config of a group it holds, in both APIs', async () => {
-		const seated = RULES.replace('choice($.word, $.count)', 'choice($.word, $.count, $.pair)').concat(", pair: ($) => seq(field('left', $.word), ':', field('right', $.word))");
+	it.each([
+		{ rules: RULES, options: 'false' },
+		{ rules: RULES.replace("repeat(seq(',', field('item', $._each)))", "repeat(seq(',', field('item', $._each))), optional(',')"), options: '"delimiter"' }
+	])('keeps the narrowed return for group configs in both APIs with options $options', async ({ rules, options }) => {
+		const seated = rules.replace('choice($.word, $.count)', 'choice($.word, $.count, $.pair)').concat(", pair: ($) => seq(field('left', $.word), ':', field('right', $.word))");
 		const raw = await evaluateTempGrammar({ extras: '/\\s/', rules: seated }, "edits: { pair: { '.': group() } }", {
 			bindings: "edits: { narrow: { 'held:': ($) => edit(copy('held'), { 'items:': edit(copy('items'), { 'item:': narrow.except($.count) }) }) } }"
 		});
@@ -93,7 +96,7 @@ describe('a builder that forwards its arguments to the list it holds, where some
 		hydrateSlotRefs(nodeMap);
 		const { loose, strict } = emitBuilderNamespace(nodeMap);
 		const returnOf = (text: string, name: string): string => new RegExp(`export const ${name}\\$seated: (.*?) = (?:K|withEmptyForm)`).exec(text.replace(/\s+/g, ' '))?.[1]?.split(') => ').at(-1) ?? 'no such builder';
-		const built = (kind: string, keyed: boolean): string => `FoldBuilt<FoldItems<A, TSKindId.${kind}, "items", false, ${keyed}>, TSKindId.${kind}, T.FoldFacts>`;
+		const built = (kind: string, keyed: boolean): string => `FoldBuilt<FoldItems<A, TSKindId.${kind}, "items", ${options}, ${keyed}>, TSKindId.${kind}, T.FoldFacts>`;
 		expect(returnOf(strict, 'items')).toBe(built('Items', false));
 		expect(returnOf(loose, 'items')).toBe(built('Items', true));
 		expect(returnOf(strict, 'held')).toBe(`${built('Held', false)}>`);

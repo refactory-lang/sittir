@@ -69,6 +69,7 @@ export interface PortableSlotRoute {
 	readonly multiple: boolean;
 	readonly minimum?: 1 | 2;
 	readonly emptyContainer?: true;
+	readonly emptiable?: true;
 	readonly list?: boolean;
 	readonly readsAsList?: true;
 	readonly seats: readonly PortableSeat[];
@@ -279,6 +280,27 @@ export const readsEmptyWhenAbsent = (arms: readonly Pick<PortableBuildArm, 'slot
 		const routes = arm.slots.filter((route) => route.name === name);
 		return routes.length > 0 && routes.every((route) => route.list === true) && !keptApart(routes);
 	});
+
+export const emptyListsKeptApart = ({ arms, heldSlots = [] }: Pick<PortableBuildPath, 'arms' | 'heldSlots'>): readonly string[] => {
+	const routesOf = (arm: PortableBuildArm, name: string): readonly PortableSlotRoute[] => builtSlots(arm).filter((route) => route.name === name);
+	const namesOf = (arm: PortableBuildArm): ReadonlySet<string> => new Set(builtSlots(arm).map((route) => route.name));
+	const kindsAt = (arm: PortableBuildArm, name: string): readonly number[] => routesOf(arm, name).flatMap((route) => route.seats.flatMap((seat) => seat.kinds));
+	const holdsAlike = (arm: PortableBuildArm, other: PortableBuildArm, name: string): boolean => {
+		const kinds = kindsAt(other, name);
+		return kinds.length === 0 || kindsAt(arm, name).some((kind) => kinds.includes(kind));
+	};
+	const standsWithout = (arm: PortableBuildArm, other: PortableBuildArm, name: string): boolean => {
+		const rest = [...namesOf(arm)].filter((slot) => slot !== name);
+		const others = namesOf(other);
+		return other.text === undefined && others.size === rest.length && rest.every((slot) => others.has(slot) && holdsAlike(arm, other, slot));
+	};
+	const keptBy = (arm: PortableBuildArm, name: string): boolean => {
+		const routes = routesOf(arm, name);
+		if (routes.length === 0 || !routes.every((route) => route.list === true)) return false;
+		return keptApart(routes) || (!heldSlots.includes(name) && routes.some((route) => route.emptiable === true) && arms.some((other) => standsWithout(arm, other, name)));
+	};
+	return [...new Set(arms.flatMap((arm) => [...namesOf(arm)]))].filter((name) => arms.some((arm) => keptBy(arm, name)));
+};
 
 export const takesTextValue = (table: PortableBuildTable, arm: PortableBuildArm): boolean => arm.content !== undefined || textBuilt(table, arm);
 

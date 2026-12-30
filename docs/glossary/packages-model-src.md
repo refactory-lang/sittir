@@ -2388,7 +2388,7 @@ How a grammar's nodes read as vocabulary paths: the kinds of each path, each kin
 
 ### `packages/model/src/portable-read-table.ts::PortablePath`
 
-The kinds read at or under a path; whether the path is a namespace or an alias, which name no kind of their own; and what the aliases the language holds there reach.
+The kinds read at or under a path; the `$path`s of the structures its guard holds for (`structurePaths`, as `structurePathsAt` states them); whether the path is a namespace or an alias, which name no kind of their own; and what the aliases the language holds there reach.
 
 ### `packages/model/src/portable-read-table.ts::PortableReadEntry`
 
@@ -2409,6 +2409,10 @@ How each slot of a kind, by accessor, tests each modifier the kinds it holds dec
 ### `packages/model/src/grammars.ts::PORTABLE_IS_FILE`
 
 Where a grammar package keeps its portable guards and kinds: `portable/is.ts`, which its descriptor imports.
+
+### `packages/model/src/grammars.ts::PORTABLE_STRUCTURES_FILE`
+
+Where a grammar package keeps the tests of structures its portable surface adds to its guards: `portable/structures.ts`. It is written with the guards module, from the same input, and a grammar with no portable table has none.
 
 ### `packages/model/src/grammars.ts::PORTABLE_QUERY_FILE`
 
@@ -2485,6 +2489,10 @@ The first code point of a set, the pick that makes `shortestPathFrom` answer the
 
 A shortest string that leads from `start` to an accepting state, found breadth first, or `undefined` when none is reachable. `pick` chooses the character written for each edge, so a caller can ask for the lowest code point or for a printable one.
 
+### `packages/model/src/path-facts.ts::kindOfPath`
+
+The part of a path that names its kind, as `pathHasFacts` reads it: the root segment, the namespaces after it and the segment that names the kind. What follows are facts.
+
 ### `packages/model/src/path-facts.ts::pathHasFacts`
 
 Whether a read path names every fact in a guard path, given the vocabulary's namespaces: the guard's kind matches, that is its root segment, any namespaces after the root and the segment that names the kind, and each remaining whole segment occurs in order, allowing other refinement facts between them. So `declaration.member.signature` does not read `declaration.member.method.signature`, a namespace guard such as `declaration.member` reads every kind beneath it, and a path with several modifiers has the facts of each path holding some of them in order. A fact that is the second half of one of `nestedValues` counts only when the guard names the first half too: `.protected` doesn't read `.private.protected`, which is one access level. A claim's `refines` stamp leaves `nestedValues` out, since the claim of `private protected` tests everything the claim of `protected` tests. An absent read path matches nothing. Common's run time asks it over the generated `vocabularyNamespaces` (`portablePathHasFacts`); codegen's bindings ask it over `Vocabulary.namespaces` for a kind's read entries' `refines` stamp (`stampRefinements`) and a claim's base (`basePathOf`). It imports nothing, so the pinned reader and the pinned type program read it from the checkout.
@@ -2504,6 +2512,10 @@ Whether an absent slot of a path builds as the empty list: every arm of the path
 ### `packages/model/src/portable-table.ts::keptApart`
 
 Whether a read of a slot keeps a missing container apart from an empty one, over all the routes one arm has to it: some route is stamped `emptyContainer`, and no route without the stamp repeats its items. Where such a plain route stands beside the stamped one, the list is there whether or not the container is, so its absence is `[]`: java's enum reads its `members` from the constants and from the declarations after the `;`, and `enum E {}` and `enum E { ; }` both have none. A plain route that holds one item doesn't settle it: an `if` without an `else` has no `alternative`, though an `else if` reaches the slot by a route of its own.
+
+### `packages/model/src/portable-table.ts::emptyListsKeptApart`
+
+The list slots of one path whose `[]` this grammar tells apart from no slot, so that there `[]` says a part is written. A slot is named when one arm's routes to it are all lists, and either the arm keeps a missing container of it apart (`keptApart`), or the list can be written with no items (`emptiable`) and another arm is the same form without it: it routes the same other slots, holding kinds in common, and takes no text. That second case is python's `@cache` beside `@cache()`. Two arms that differ in more than the list are two forms, not one code with and without a part, so java's `this(x)`, which has `typeArguments`, says nothing about `f(x)`. A list a surrounding node holds (`heldSlots`) is not named by the second case, since the arm without a route reads it too.
 
 ### `packages/model/src/portable-table.ts::readableModifiers`
 
@@ -3084,6 +3096,10 @@ Set on a keyword preset whose slot is a presence slot: the keyword alone in that
 ### `packages/model/src/portable-table.ts::PortableSlotRoute::emptyContainer`
 
 Set where the route reaches its list through a container that may be left out and the list may be empty there, or through a grammar slot with another form that holds no route of this list, so a missing container and an empty one are different values: typescript's `namespace M {}` and `declare module "m";`, `new Foo()` beside `new Foo`, and a lambda's `() => {}` beside `x => x + 1`. The read leaves the slot absent when the container is absent and reads `[]` when it is present and empty, instead of reading every absent list as `[]`; the build makes the empty container for `[]` and leaves it out for an absent slot. Where the arm cannot leave the container out, it refuses an absent slot: typescript's `expression.call.construct` needs its `arguments`, and `new Foo` is the bare path. A list the grammar requires non-empty is stamped only where a container further out may stand empty: the list's own container and one around it may both be left out, and the innermost kind that is there and empty has a path of its own. Go's `else { }` holds a `statement.block` with no statement list in it, so it reads `[]` and an `if` without an `else` has no `alternative`; an empty list then leaves out the inner container alone (`leftOutWhenEmpty`). A container with no path is only the place where its list stands, and an empty one means the same as none: go's `func f() () {}`, rust's `where {}` and python's `class A():` read `[]` with or without it and are built without it. Elsewhere a present container of such a list always holds an element. A slot with another route that repeats its items without the stamp reads `[]` all the same (`keptApart`). An unstamped list reads `[]` when absent and leaves the container out for `[]`. Codegen stamps it in the walk that stamps `minimum` (`build.ts::emitPortableBuild`).
+
+### `packages/model/src/portable-table.ts::PortableSlotRoute::emptiable`
+
+Stamped on a list route when a node the list is written in, on the way to it, can be written with nothing in it (`standsEmpty`): `()`, `{}`, `<>`. Without it, `[]` from a read of this route only ever means that the list was not written, as typescript's `typeArguments` is, whose `<>` is not a form.
 
 ### `packages/model/src/portable-table.ts::leftOutWhenEmpty`
 

@@ -3,12 +3,24 @@
 		"argument": {
 			"ids": [
 				433
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"argument"
+				],
+				"also": []
+			}
 		},
 		"attribute": {
 			"ids": [
 				195
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"attribute"
+				],
+				"also": []
+			}
 		},
 		"clause": {
 			"ids": [
@@ -23,77 +35,155 @@
 				249,
 				229,
 				231
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"clause"
+				],
+				"also": []
+			}
 		},
 		"clause.bounds": {
 			"ids": [
 				219,
 				220,
 				249
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"clause.bounds"
+				],
+				"also": []
+			}
 		},
 		"clause.bounds.higher_ranked": {
 			"ids": [
 				219
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"clause.bounds.higher_ranked"
+				],
+				"also": []
+			}
 		},
 		"clause.bounds.removed": {
 			"ids": [
 				220
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"clause.bounds.removed"
+				],
+				"also": []
+			}
 		},
 		"clause.bounds.use": {
 			"ids": [
 				249
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"clause.bounds.use"
+				],
+				"also": []
+			}
 		},
 		"clause.case": {
 			"ids": [
 				295,
 				407,
 				406
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"clause.case"
+				],
+				"also": []
+			}
 		},
 		"clause.case.match": {
 			"ids": [
 				295,
 				407,
 				406
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"clause.case.match"
+				],
+				"also": []
+			}
 		},
 		"clause.import": {
 			"ids": [
 				228,
 				229,
 				231
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"clause.import"
+				],
+				"also": []
+			}
 		},
 		"clause.import.list": {
 			"ids": [
 				228,
 				229
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"clause.import.list"
+				],
+				"also": []
+			}
 		},
 		"clause.import.list.scoped": {
 			"ids": [
 				228
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"clause.import.list.scoped"
+				],
+				"also": []
+			}
 		},
 		"clause.import.wildcard": {
 			"ids": [
 				231
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"clause.import.wildcard"
+				],
+				"also": []
+			}
 		},
 		"clause.let": {
 			"ids": [
 				289,
 				288
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"clause.let"
+				],
+				"also": []
+			}
 		},
 		"clause.let.chain": {
 			"ids": [
 				289
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"clause.let.chain"
+				],
+				"also": []
+			}
 		},
 		"comment": {
 			"ids": [
@@ -104,37 +194,79 @@
 				337,
 				408,
 				157
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"comment"
+				],
+				"also": []
+			}
 		},
 		"comment.block": {
 			"ids": [
 				340
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"comment.block"
+				],
+				"also": []
+			}
 		},
 		"comment.block.doc": {
 			"ids": [
 				340
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"comment.block.doc"
+				],
+				"also": []
+			}
 		},
 		"comment.block.doc.inner": {
 			"ids": [
 				340
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"comment.block.doc.inner"
+				],
+				"also": []
+			}
 		},
 		"comment.line": {
 			"ids": [
 				337
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"comment.line"
+				],
+				"also": []
+			}
 		},
 		"comment.line.doc": {
 			"ids": [
 				337
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"comment.line.doc"
+				],
+				"also": []
+			}
 		},
 		"comment.line.doc.inner": {
 			"ids": [
 				337
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"comment.line.doc.inner"
+				],
+				"also": []
+			}
 		},
 		"comment.text": {
 			"ids": [
@@ -143,7 +275,13 @@
 				168,
 				408,
 				157
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"comment.text"
+				],
+				"also": []
+			}
 		},
 		"declaration": {
 			"ids": [
@@ -187,6 +325,14 @@
 				230,
 				234
 			],
+			"structurePaths": {
+				"under": [
+					"attribute",
+					"declaration",
+					"expression.call.macro"
+				],
+				"also": []
+			},
 			"targets": [
 				"attribute",
 				"declaration.constant",
@@ -197,200 +343,470 @@
 		"declaration.constant": {
 			"ids": [
 				208
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.constant"
+				],
+				"also": []
+			}
 		},
 		"declaration.constant.private": {
 			"ids": [
 				208
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.constant.private"
+				],
+				"also": []
+			}
 		},
 		"declaration.constant.public": {
 			"ids": [
 				208
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.constant.public"
+				],
+				"also": []
+			}
 		},
 		"declaration.constant.public.internal": {
 			"ids": [
 				208
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.constant.public.internal"
+				],
+				"also": []
+			}
 		},
 		"declaration.constant.public.restricted": {
 			"ids": [
 				208
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.constant.public.restricted"
+				],
+				"also": []
+			}
 		},
 		"declaration.extension": {
 			"ids": [
 				215
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.extension"
+				],
+				"also": []
+			}
 		},
 		"declaration.function": {
 			"ids": [
 				211,
 				212
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.function"
+				],
+				"also": []
+			}
 		},
 		"declaration.function.extern": {
 			"ids": [
 				211,
 				212
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.function.extern"
+				],
+				"also": [
+					"declaration.function.signature.extern",
+					"declaration.function.signature.extern.private",
+					"declaration.function.signature.extern.public",
+					"declaration.function.signature.extern.public.internal",
+					"declaration.function.signature.extern.public.restricted"
+				]
+			}
 		},
 		"declaration.function.extern.private": {
 			"ids": [
 				211,
 				212
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.function.extern.private"
+				],
+				"also": [
+					"declaration.function.signature.extern.private"
+				]
+			}
 		},
 		"declaration.function.extern.public": {
 			"ids": [
 				211,
 				212
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.function.extern.public"
+				],
+				"also": [
+					"declaration.function.signature.extern.public",
+					"declaration.function.signature.extern.public.internal",
+					"declaration.function.signature.extern.public.restricted"
+				]
+			}
 		},
 		"declaration.function.extern.public.internal": {
 			"ids": [
 				211,
 				212
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.function.extern.public.internal"
+				],
+				"also": [
+					"declaration.function.signature.extern.public.internal"
+				]
+			}
 		},
 		"declaration.function.extern.public.restricted": {
 			"ids": [
 				211,
 				212
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.function.extern.public.restricted"
+				],
+				"also": [
+					"declaration.function.signature.extern.public.restricted"
+				]
+			}
 		},
 		"declaration.function.private": {
 			"ids": [
 				211,
 				212
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.function.private"
+				],
+				"also": [
+					"declaration.function.extern.private",
+					"declaration.function.signature.extern.private",
+					"declaration.function.signature.private"
+				]
+			}
 		},
 		"declaration.function.public": {
 			"ids": [
 				211,
 				212
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.function.public"
+				],
+				"also": [
+					"declaration.function.extern.public",
+					"declaration.function.extern.public.internal",
+					"declaration.function.extern.public.restricted",
+					"declaration.function.signature.extern.public",
+					"declaration.function.signature.extern.public.internal",
+					"declaration.function.signature.extern.public.restricted",
+					"declaration.function.signature.public",
+					"declaration.function.signature.public.internal",
+					"declaration.function.signature.public.restricted"
+				]
+			}
 		},
 		"declaration.function.public.internal": {
 			"ids": [
 				211,
 				212
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.function.public.internal"
+				],
+				"also": [
+					"declaration.function.extern.public.internal",
+					"declaration.function.signature.extern.public.internal",
+					"declaration.function.signature.public.internal"
+				]
+			}
 		},
 		"declaration.function.public.restricted": {
 			"ids": [
 				211,
 				212
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.function.public.restricted"
+				],
+				"also": [
+					"declaration.function.extern.public.restricted",
+					"declaration.function.signature.extern.public.restricted",
+					"declaration.function.signature.public.restricted"
+				]
+			}
 		},
 		"declaration.function.signature": {
 			"ids": [
 				212
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.function.signature"
+				],
+				"also": []
+			}
 		},
 		"declaration.function.signature.extern": {
 			"ids": [
 				212
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.function.signature.extern"
+				],
+				"also": []
+			}
 		},
 		"declaration.function.signature.extern.private": {
 			"ids": [
 				212
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.function.signature.extern.private"
+				],
+				"also": []
+			}
 		},
 		"declaration.function.signature.extern.public": {
 			"ids": [
 				212
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.function.signature.extern.public"
+				],
+				"also": []
+			}
 		},
 		"declaration.function.signature.extern.public.internal": {
 			"ids": [
 				212
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.function.signature.extern.public.internal"
+				],
+				"also": []
+			}
 		},
 		"declaration.function.signature.extern.public.restricted": {
 			"ids": [
 				212
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.function.signature.extern.public.restricted"
+				],
+				"also": []
+			}
 		},
 		"declaration.function.signature.private": {
 			"ids": [
 				212
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.function.signature.private"
+				],
+				"also": [
+					"declaration.function.signature.extern.private"
+				]
+			}
 		},
 		"declaration.function.signature.public": {
 			"ids": [
 				212
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.function.signature.public"
+				],
+				"also": [
+					"declaration.function.signature.extern.public",
+					"declaration.function.signature.extern.public.internal",
+					"declaration.function.signature.extern.public.restricted"
+				]
+			}
 		},
 		"declaration.function.signature.public.internal": {
 			"ids": [
 				212
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.function.signature.public.internal"
+				],
+				"also": [
+					"declaration.function.signature.extern.public.internal"
+				]
+			}
 		},
 		"declaration.function.signature.public.restricted": {
 			"ids": [
 				212
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.function.signature.public.restricted"
+				],
+				"also": [
+					"declaration.function.signature.extern.public.restricted"
+				]
+			}
 		},
 		"declaration.import": {
 			"ids": [
 				207,
 				230
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.import"
+				],
+				"also": []
+			}
 		},
 		"declaration.import.package": {
 			"ids": [
 				207
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.import.package"
+				],
+				"also": []
+			}
 		},
 		"declaration.import.package.private": {
 			"ids": [
 				207
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.import.package.private"
+				],
+				"also": []
+			}
 		},
 		"declaration.import.package.public": {
 			"ids": [
 				207
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.import.package.public"
+				],
+				"also": []
+			}
 		},
 		"declaration.import.package.public.internal": {
 			"ids": [
 				207
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.import.package.public.internal"
+				],
+				"also": []
+			}
 		},
 		"declaration.import.package.public.restricted": {
 			"ids": [
 				207
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.import.package.public.restricted"
+				],
+				"also": []
+			}
 		},
 		"declaration.import.specifier": {
 			"ids": [
 				230
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.import.specifier"
+				],
+				"also": []
+			}
 		},
 		"declaration.macro": {
 			"ids": [
 				427,
 				426,
 				425
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.macro"
+				],
+				"also": []
+			}
 		},
 		"declaration.macro.brace": {
 			"ids": [
 				427
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.macro.brace"
+				],
+				"also": []
+			}
 		},
 		"declaration.macro.bracket": {
 			"ids": [
 				426
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.macro.bracket"
+				],
+				"also": []
+			}
 		},
 		"declaration.macro.paren": {
 			"ids": [
 				425
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.macro.paren"
+				],
+				"also": []
+			}
 		},
 		"declaration.member": {
 			"ids": [
@@ -405,6 +821,16 @@
 				504,
 				210
 			],
+			"structurePaths": {
+				"under": [
+					"attribute",
+					"declaration.constant",
+					"declaration.member",
+					"declaration.type.type_alias",
+					"expression.call.macro"
+				],
+				"also": []
+			},
 			"namespace": true,
 			"targets": [
 				"attribute",
@@ -417,6 +843,13 @@
 			"ids": [
 				195
 			],
+			"structurePaths": {
+				"under": [
+					"attribute",
+					"declaration.member.attribute"
+				],
+				"also": []
+			},
 			"namespace": true,
 			"targets": [
 				"attribute"
@@ -426,6 +859,13 @@
 			"ids": [
 				208
 			],
+			"structurePaths": {
+				"under": [
+					"declaration.constant",
+					"declaration.member.constant"
+				],
+				"also": []
+			},
 			"namespace": true,
 			"targets": [
 				"declaration.constant"
@@ -434,112 +874,294 @@
 		"declaration.member.enum_member": {
 			"ids": [
 				203
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.enum_member"
+				],
+				"also": []
+			}
 		},
 		"declaration.member.enum_member.private": {
 			"ids": [
 				203
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.enum_member.private"
+				],
+				"also": [
+					"declaration.member.enum_member.struct.private",
+					"declaration.member.enum_member.tuple.private"
+				]
+			}
 		},
 		"declaration.member.enum_member.public": {
 			"ids": [
 				203
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.enum_member.public"
+				],
+				"also": [
+					"declaration.member.enum_member.struct.public",
+					"declaration.member.enum_member.struct.public.internal",
+					"declaration.member.enum_member.struct.public.restricted",
+					"declaration.member.enum_member.tuple.public",
+					"declaration.member.enum_member.tuple.public.internal",
+					"declaration.member.enum_member.tuple.public.restricted"
+				]
+			}
 		},
 		"declaration.member.enum_member.public.internal": {
 			"ids": [
 				203
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.enum_member.public.internal"
+				],
+				"also": [
+					"declaration.member.enum_member.struct.public.internal",
+					"declaration.member.enum_member.tuple.public.internal"
+				]
+			}
 		},
 		"declaration.member.enum_member.public.restricted": {
 			"ids": [
 				203
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.enum_member.public.restricted"
+				],
+				"also": [
+					"declaration.member.enum_member.struct.public.restricted",
+					"declaration.member.enum_member.tuple.public.restricted"
+				]
+			}
 		},
 		"declaration.member.enum_member.struct": {
 			"ids": [
 				203
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.enum_member.struct"
+				],
+				"also": []
+			}
 		},
 		"declaration.member.enum_member.struct.private": {
 			"ids": [
 				203
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.enum_member.struct.private"
+				],
+				"also": []
+			}
 		},
 		"declaration.member.enum_member.struct.public": {
 			"ids": [
 				203
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.enum_member.struct.public"
+				],
+				"also": []
+			}
 		},
 		"declaration.member.enum_member.struct.public.internal": {
 			"ids": [
 				203
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.enum_member.struct.public.internal"
+				],
+				"also": []
+			}
 		},
 		"declaration.member.enum_member.struct.public.restricted": {
 			"ids": [
 				203
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.enum_member.struct.public.restricted"
+				],
+				"also": []
+			}
 		},
 		"declaration.member.enum_member.tuple": {
 			"ids": [
 				203
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.enum_member.tuple"
+				],
+				"also": []
+			}
 		},
 		"declaration.member.enum_member.tuple.private": {
 			"ids": [
 				203
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.enum_member.tuple.private"
+				],
+				"also": []
+			}
 		},
 		"declaration.member.enum_member.tuple.public": {
 			"ids": [
 				203
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.enum_member.tuple.public"
+				],
+				"also": []
+			}
 		},
 		"declaration.member.enum_member.tuple.public.internal": {
 			"ids": [
 				203
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.enum_member.tuple.public.internal"
+				],
+				"also": []
+			}
 		},
 		"declaration.member.enum_member.tuple.public.restricted": {
 			"ids": [
 				203
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.enum_member.tuple.public.restricted"
+				],
+				"also": []
+			}
 		},
 		"declaration.member.field": {
 			"ids": [
 				434,
 				205
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.field"
+				],
+				"also": []
+			}
 		},
 		"declaration.member.field.private": {
 			"ids": [
 				434,
 				205
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.field.private"
+				],
+				"also": [
+					"declaration.member.field.definite.private",
+					"declaration.member.field.definite.private.protected",
+					"declaration.member.field.event.extern.private",
+					"declaration.member.field.event.extern.private.protected",
+					"declaration.member.field.event.private",
+					"declaration.member.field.event.private.protected",
+					"declaration.member.field.optional.private",
+					"declaration.member.field.optional.private.protected",
+					"declaration.member.field.signature.private",
+					"declaration.member.field.signature.private.protected"
+				]
+			}
 		},
 		"declaration.member.field.public": {
 			"ids": [
 				434,
 				205
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.field.public"
+				],
+				"also": [
+					"declaration.member.field.definite.public",
+					"declaration.member.field.definite.public.internal",
+					"declaration.member.field.definite.public.restricted",
+					"declaration.member.field.event.extern.public",
+					"declaration.member.field.event.extern.public.internal",
+					"declaration.member.field.event.extern.public.restricted",
+					"declaration.member.field.event.public",
+					"declaration.member.field.event.public.internal",
+					"declaration.member.field.event.public.restricted",
+					"declaration.member.field.optional.public",
+					"declaration.member.field.optional.public.internal",
+					"declaration.member.field.optional.public.restricted",
+					"declaration.member.field.signature.public",
+					"declaration.member.field.signature.public.internal",
+					"declaration.member.field.signature.public.restricted"
+				]
+			}
 		},
 		"declaration.member.field.public.internal": {
 			"ids": [
 				434,
 				205
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.field.public.internal"
+				],
+				"also": [
+					"declaration.member.field.definite.public.internal",
+					"declaration.member.field.event.extern.public.internal",
+					"declaration.member.field.event.public.internal",
+					"declaration.member.field.optional.public.internal",
+					"declaration.member.field.signature.public.internal"
+				]
+			}
 		},
 		"declaration.member.field.public.restricted": {
 			"ids": [
 				434,
 				205
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.field.public.restricted"
+				],
+				"also": [
+					"declaration.member.field.definite.public.restricted",
+					"declaration.member.field.event.extern.public.restricted",
+					"declaration.member.field.event.public.restricted",
+					"declaration.member.field.optional.public.restricted",
+					"declaration.member.field.signature.public.restricted"
+				]
+			}
 		},
 		"declaration.member.macro": {
 			"ids": [
 				259
 			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.macro",
+					"expression.call.macro"
+				],
+				"also": []
+			},
 			"namespace": true,
 			"targets": [
 				"expression.call.macro"
@@ -549,227 +1171,723 @@
 			"ids": [
 				502,
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method"
+				],
+				"also": []
+			}
 		},
 		"declaration.member.method.extern": {
 			"ids": [
 				502,
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.extern"
+				],
+				"also": [
+					"declaration.member.method.signature.extern",
+					"declaration.member.method.signature.extern.private",
+					"declaration.member.method.signature.extern.private.protected",
+					"declaration.member.method.signature.extern.private_name",
+					"declaration.member.method.signature.extern.protected",
+					"declaration.member.method.signature.extern.protected.internal",
+					"declaration.member.method.signature.extern.public",
+					"declaration.member.method.signature.extern.public.internal",
+					"declaration.member.method.signature.extern.public.restricted",
+					"declaration.member.method.signature.static.extern",
+					"declaration.member.method.signature.static.extern.private",
+					"declaration.member.method.signature.static.extern.private.protected",
+					"declaration.member.method.signature.static.extern.private_name",
+					"declaration.member.method.signature.static.extern.protected",
+					"declaration.member.method.signature.static.extern.protected.internal",
+					"declaration.member.method.signature.static.extern.public",
+					"declaration.member.method.signature.static.extern.public.internal",
+					"declaration.member.method.signature.static.extern.public.restricted",
+					"declaration.member.method.static.extern",
+					"declaration.member.method.static.extern.private",
+					"declaration.member.method.static.extern.private.protected",
+					"declaration.member.method.static.extern.private_name",
+					"declaration.member.method.static.extern.protected",
+					"declaration.member.method.static.extern.protected.internal",
+					"declaration.member.method.static.extern.public",
+					"declaration.member.method.static.extern.public.internal",
+					"declaration.member.method.static.extern.public.restricted"
+				]
+			}
 		},
 		"declaration.member.method.extern.private": {
 			"ids": [
 				502,
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.extern.private"
+				],
+				"also": [
+					"declaration.member.method.signature.extern.private",
+					"declaration.member.method.signature.extern.private.protected",
+					"declaration.member.method.signature.static.extern.private",
+					"declaration.member.method.signature.static.extern.private.protected",
+					"declaration.member.method.static.extern.private",
+					"declaration.member.method.static.extern.private.protected"
+				]
+			}
 		},
 		"declaration.member.method.extern.public": {
 			"ids": [
 				502,
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.extern.public"
+				],
+				"also": [
+					"declaration.member.method.signature.extern.public",
+					"declaration.member.method.signature.extern.public.internal",
+					"declaration.member.method.signature.extern.public.restricted",
+					"declaration.member.method.signature.static.extern.public",
+					"declaration.member.method.signature.static.extern.public.internal",
+					"declaration.member.method.signature.static.extern.public.restricted",
+					"declaration.member.method.static.extern.public",
+					"declaration.member.method.static.extern.public.internal",
+					"declaration.member.method.static.extern.public.restricted"
+				]
+			}
 		},
 		"declaration.member.method.extern.public.internal": {
 			"ids": [
 				502,
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.extern.public.internal"
+				],
+				"also": [
+					"declaration.member.method.signature.extern.public.internal",
+					"declaration.member.method.signature.static.extern.public.internal",
+					"declaration.member.method.static.extern.public.internal"
+				]
+			}
 		},
 		"declaration.member.method.extern.public.restricted": {
 			"ids": [
 				502,
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.extern.public.restricted"
+				],
+				"also": [
+					"declaration.member.method.signature.extern.public.restricted",
+					"declaration.member.method.signature.static.extern.public.restricted",
+					"declaration.member.method.static.extern.public.restricted"
+				]
+			}
 		},
 		"declaration.member.method.private": {
 			"ids": [
 				502,
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.private"
+				],
+				"also": [
+					"declaration.member.method.class.private",
+					"declaration.member.method.class.private.protected",
+					"declaration.member.method.extern.private",
+					"declaration.member.method.extern.private.protected",
+					"declaration.member.method.signature.abstract.private",
+					"declaration.member.method.signature.abstract.private.protected",
+					"declaration.member.method.signature.extern.private",
+					"declaration.member.method.signature.extern.private.protected",
+					"declaration.member.method.signature.private",
+					"declaration.member.method.signature.private.protected",
+					"declaration.member.method.signature.static.extern.private",
+					"declaration.member.method.signature.static.extern.private.protected",
+					"declaration.member.method.signature.static.private",
+					"declaration.member.method.signature.static.private.protected",
+					"declaration.member.method.static.extern.private",
+					"declaration.member.method.static.extern.private.protected",
+					"declaration.member.method.static.private",
+					"declaration.member.method.static.private.protected"
+				]
+			}
 		},
 		"declaration.member.method.public": {
 			"ids": [
 				502,
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.public"
+				],
+				"also": [
+					"declaration.member.method.class.public",
+					"declaration.member.method.class.public.internal",
+					"declaration.member.method.class.public.restricted",
+					"declaration.member.method.extern.public",
+					"declaration.member.method.extern.public.internal",
+					"declaration.member.method.extern.public.restricted",
+					"declaration.member.method.signature.abstract.public",
+					"declaration.member.method.signature.abstract.public.internal",
+					"declaration.member.method.signature.abstract.public.restricted",
+					"declaration.member.method.signature.extern.public",
+					"declaration.member.method.signature.extern.public.internal",
+					"declaration.member.method.signature.extern.public.restricted",
+					"declaration.member.method.signature.public",
+					"declaration.member.method.signature.public.internal",
+					"declaration.member.method.signature.public.restricted",
+					"declaration.member.method.signature.static.extern.public",
+					"declaration.member.method.signature.static.extern.public.internal",
+					"declaration.member.method.signature.static.extern.public.restricted",
+					"declaration.member.method.signature.static.public",
+					"declaration.member.method.signature.static.public.internal",
+					"declaration.member.method.signature.static.public.restricted",
+					"declaration.member.method.static.extern.public",
+					"declaration.member.method.static.extern.public.internal",
+					"declaration.member.method.static.extern.public.restricted",
+					"declaration.member.method.static.public",
+					"declaration.member.method.static.public.internal",
+					"declaration.member.method.static.public.restricted"
+				]
+			}
 		},
 		"declaration.member.method.public.internal": {
 			"ids": [
 				502,
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.public.internal"
+				],
+				"also": [
+					"declaration.member.method.class.public.internal",
+					"declaration.member.method.extern.public.internal",
+					"declaration.member.method.signature.abstract.public.internal",
+					"declaration.member.method.signature.extern.public.internal",
+					"declaration.member.method.signature.public.internal",
+					"declaration.member.method.signature.static.extern.public.internal",
+					"declaration.member.method.signature.static.public.internal",
+					"declaration.member.method.static.extern.public.internal",
+					"declaration.member.method.static.public.internal"
+				]
+			}
 		},
 		"declaration.member.method.public.restricted": {
 			"ids": [
 				502,
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.public.restricted"
+				],
+				"also": [
+					"declaration.member.method.class.public.restricted",
+					"declaration.member.method.extern.public.restricted",
+					"declaration.member.method.signature.abstract.public.restricted",
+					"declaration.member.method.signature.extern.public.restricted",
+					"declaration.member.method.signature.public.restricted",
+					"declaration.member.method.signature.static.extern.public.restricted",
+					"declaration.member.method.signature.static.public.restricted",
+					"declaration.member.method.static.extern.public.restricted",
+					"declaration.member.method.static.public.restricted"
+				]
+			}
 		},
 		"declaration.member.method.signature": {
 			"ids": [
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.signature"
+				],
+				"also": []
+			}
 		},
 		"declaration.member.method.signature.extern": {
 			"ids": [
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.signature.extern"
+				],
+				"also": [
+					"declaration.member.method.signature.static.extern",
+					"declaration.member.method.signature.static.extern.private",
+					"declaration.member.method.signature.static.extern.private.protected",
+					"declaration.member.method.signature.static.extern.private_name",
+					"declaration.member.method.signature.static.extern.protected",
+					"declaration.member.method.signature.static.extern.protected.internal",
+					"declaration.member.method.signature.static.extern.public",
+					"declaration.member.method.signature.static.extern.public.internal",
+					"declaration.member.method.signature.static.extern.public.restricted"
+				]
+			}
 		},
 		"declaration.member.method.signature.extern.private": {
 			"ids": [
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.signature.extern.private"
+				],
+				"also": [
+					"declaration.member.method.signature.static.extern.private",
+					"declaration.member.method.signature.static.extern.private.protected"
+				]
+			}
 		},
 		"declaration.member.method.signature.extern.public": {
 			"ids": [
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.signature.extern.public"
+				],
+				"also": [
+					"declaration.member.method.signature.static.extern.public",
+					"declaration.member.method.signature.static.extern.public.internal",
+					"declaration.member.method.signature.static.extern.public.restricted"
+				]
+			}
 		},
 		"declaration.member.method.signature.extern.public.internal": {
 			"ids": [
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.signature.extern.public.internal"
+				],
+				"also": [
+					"declaration.member.method.signature.static.extern.public.internal"
+				]
+			}
 		},
 		"declaration.member.method.signature.extern.public.restricted": {
 			"ids": [
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.signature.extern.public.restricted"
+				],
+				"also": [
+					"declaration.member.method.signature.static.extern.public.restricted"
+				]
+			}
 		},
 		"declaration.member.method.signature.private": {
 			"ids": [
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.signature.private"
+				],
+				"also": [
+					"declaration.member.method.signature.abstract.private",
+					"declaration.member.method.signature.abstract.private.protected",
+					"declaration.member.method.signature.extern.private",
+					"declaration.member.method.signature.extern.private.protected",
+					"declaration.member.method.signature.static.extern.private",
+					"declaration.member.method.signature.static.extern.private.protected",
+					"declaration.member.method.signature.static.private",
+					"declaration.member.method.signature.static.private.protected"
+				]
+			}
 		},
 		"declaration.member.method.signature.public": {
 			"ids": [
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.signature.public"
+				],
+				"also": [
+					"declaration.member.method.signature.abstract.public",
+					"declaration.member.method.signature.abstract.public.internal",
+					"declaration.member.method.signature.abstract.public.restricted",
+					"declaration.member.method.signature.extern.public",
+					"declaration.member.method.signature.extern.public.internal",
+					"declaration.member.method.signature.extern.public.restricted",
+					"declaration.member.method.signature.static.extern.public",
+					"declaration.member.method.signature.static.extern.public.internal",
+					"declaration.member.method.signature.static.extern.public.restricted",
+					"declaration.member.method.signature.static.public",
+					"declaration.member.method.signature.static.public.internal",
+					"declaration.member.method.signature.static.public.restricted"
+				]
+			}
 		},
 		"declaration.member.method.signature.public.internal": {
 			"ids": [
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.signature.public.internal"
+				],
+				"also": [
+					"declaration.member.method.signature.abstract.public.internal",
+					"declaration.member.method.signature.extern.public.internal",
+					"declaration.member.method.signature.static.extern.public.internal",
+					"declaration.member.method.signature.static.public.internal"
+				]
+			}
 		},
 		"declaration.member.method.signature.public.restricted": {
 			"ids": [
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.signature.public.restricted"
+				],
+				"also": [
+					"declaration.member.method.signature.abstract.public.restricted",
+					"declaration.member.method.signature.extern.public.restricted",
+					"declaration.member.method.signature.static.extern.public.restricted",
+					"declaration.member.method.signature.static.public.restricted"
+				]
+			}
 		},
 		"declaration.member.method.signature.static": {
 			"ids": [
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.signature.static"
+				],
+				"also": []
+			}
 		},
 		"declaration.member.method.signature.static.extern": {
 			"ids": [
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.signature.static.extern"
+				],
+				"also": []
+			}
 		},
 		"declaration.member.method.signature.static.extern.private": {
 			"ids": [
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.signature.static.extern.private"
+				],
+				"also": []
+			}
 		},
 		"declaration.member.method.signature.static.extern.public": {
 			"ids": [
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.signature.static.extern.public"
+				],
+				"also": []
+			}
 		},
 		"declaration.member.method.signature.static.extern.public.internal": {
 			"ids": [
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.signature.static.extern.public.internal"
+				],
+				"also": []
+			}
 		},
 		"declaration.member.method.signature.static.extern.public.restricted": {
 			"ids": [
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.signature.static.extern.public.restricted"
+				],
+				"also": []
+			}
 		},
 		"declaration.member.method.signature.static.private": {
 			"ids": [
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.signature.static.private"
+				],
+				"also": [
+					"declaration.member.method.signature.static.extern.private",
+					"declaration.member.method.signature.static.extern.private.protected"
+				]
+			}
 		},
 		"declaration.member.method.signature.static.public": {
 			"ids": [
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.signature.static.public"
+				],
+				"also": [
+					"declaration.member.method.signature.static.extern.public",
+					"declaration.member.method.signature.static.extern.public.internal",
+					"declaration.member.method.signature.static.extern.public.restricted"
+				]
+			}
 		},
 		"declaration.member.method.signature.static.public.internal": {
 			"ids": [
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.signature.static.public.internal"
+				],
+				"also": [
+					"declaration.member.method.signature.static.extern.public.internal"
+				]
+			}
 		},
 		"declaration.member.method.signature.static.public.restricted": {
 			"ids": [
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.signature.static.public.restricted"
+				],
+				"also": [
+					"declaration.member.method.signature.static.extern.public.restricted"
+				]
+			}
 		},
 		"declaration.member.method.static": {
 			"ids": [
 				502,
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.static"
+				],
+				"also": [
+					"declaration.member.method.signature.static",
+					"declaration.member.method.signature.static.extern",
+					"declaration.member.method.signature.static.extern.private",
+					"declaration.member.method.signature.static.extern.private.protected",
+					"declaration.member.method.signature.static.extern.private_name",
+					"declaration.member.method.signature.static.extern.protected",
+					"declaration.member.method.signature.static.extern.protected.internal",
+					"declaration.member.method.signature.static.extern.public",
+					"declaration.member.method.signature.static.extern.public.internal",
+					"declaration.member.method.signature.static.extern.public.restricted",
+					"declaration.member.method.signature.static.private",
+					"declaration.member.method.signature.static.private.protected",
+					"declaration.member.method.signature.static.private_name",
+					"declaration.member.method.signature.static.protected",
+					"declaration.member.method.signature.static.protected.internal",
+					"declaration.member.method.signature.static.public",
+					"declaration.member.method.signature.static.public.internal",
+					"declaration.member.method.signature.static.public.restricted"
+				]
+			}
 		},
 		"declaration.member.method.static.extern": {
 			"ids": [
 				502,
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.static.extern"
+				],
+				"also": [
+					"declaration.member.method.signature.static.extern",
+					"declaration.member.method.signature.static.extern.private",
+					"declaration.member.method.signature.static.extern.private.protected",
+					"declaration.member.method.signature.static.extern.private_name",
+					"declaration.member.method.signature.static.extern.protected",
+					"declaration.member.method.signature.static.extern.protected.internal",
+					"declaration.member.method.signature.static.extern.public",
+					"declaration.member.method.signature.static.extern.public.internal",
+					"declaration.member.method.signature.static.extern.public.restricted"
+				]
+			}
 		},
 		"declaration.member.method.static.extern.private": {
 			"ids": [
 				502,
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.static.extern.private"
+				],
+				"also": [
+					"declaration.member.method.signature.static.extern.private",
+					"declaration.member.method.signature.static.extern.private.protected"
+				]
+			}
 		},
 		"declaration.member.method.static.extern.public": {
 			"ids": [
 				502,
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.static.extern.public"
+				],
+				"also": [
+					"declaration.member.method.signature.static.extern.public",
+					"declaration.member.method.signature.static.extern.public.internal",
+					"declaration.member.method.signature.static.extern.public.restricted"
+				]
+			}
 		},
 		"declaration.member.method.static.extern.public.internal": {
 			"ids": [
 				502,
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.static.extern.public.internal"
+				],
+				"also": [
+					"declaration.member.method.signature.static.extern.public.internal"
+				]
+			}
 		},
 		"declaration.member.method.static.extern.public.restricted": {
 			"ids": [
 				502,
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.static.extern.public.restricted"
+				],
+				"also": [
+					"declaration.member.method.signature.static.extern.public.restricted"
+				]
+			}
 		},
 		"declaration.member.method.static.private": {
 			"ids": [
 				502,
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.static.private"
+				],
+				"also": [
+					"declaration.member.method.signature.static.extern.private",
+					"declaration.member.method.signature.static.extern.private.protected",
+					"declaration.member.method.signature.static.private",
+					"declaration.member.method.signature.static.private.protected",
+					"declaration.member.method.static.extern.private",
+					"declaration.member.method.static.extern.private.protected"
+				]
+			}
 		},
 		"declaration.member.method.static.public": {
 			"ids": [
 				502,
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.static.public"
+				],
+				"also": [
+					"declaration.member.method.signature.static.extern.public",
+					"declaration.member.method.signature.static.extern.public.internal",
+					"declaration.member.method.signature.static.extern.public.restricted",
+					"declaration.member.method.signature.static.public",
+					"declaration.member.method.signature.static.public.internal",
+					"declaration.member.method.signature.static.public.restricted",
+					"declaration.member.method.static.extern.public",
+					"declaration.member.method.static.extern.public.internal",
+					"declaration.member.method.static.extern.public.restricted"
+				]
+			}
 		},
 		"declaration.member.method.static.public.internal": {
 			"ids": [
 				502,
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.static.public.internal"
+				],
+				"also": [
+					"declaration.member.method.signature.static.extern.public.internal",
+					"declaration.member.method.signature.static.public.internal",
+					"declaration.member.method.static.extern.public.internal"
+				]
+			}
 		},
 		"declaration.member.method.static.public.restricted": {
 			"ids": [
 				502,
 				504
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.method.static.public.restricted"
+				],
+				"also": [
+					"declaration.member.method.signature.static.extern.public.restricted",
+					"declaration.member.method.signature.static.public.restricted",
+					"declaration.member.method.static.extern.public.restricted"
+				]
+			}
 		},
 		"declaration.member.type_alias": {
 			"ids": [
 				217,
 				210
 			],
+			"structurePaths": {
+				"under": [
+					"declaration.member.type_alias",
+					"declaration.type.type_alias"
+				],
+				"also": []
+			},
 			"namespace": true,
 			"targets": [
 				"declaration.type.type_alias"
@@ -780,36 +1898,82 @@
 				197,
 				396,
 				397
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.module"
+				],
+				"also": []
+			}
 		},
 		"declaration.module.foreign": {
 			"ids": [
 				197
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.module.foreign"
+				],
+				"also": []
+			}
 		},
 		"declaration.module.private": {
 			"ids": [
 				396,
 				397
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.module.private"
+				],
+				"also": [
+					"declaration.module.file_scoped.private"
+				]
+			}
 		},
 		"declaration.module.public": {
 			"ids": [
 				396,
 				397
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.module.public"
+				],
+				"also": [
+					"declaration.module.file_scoped.public",
+					"declaration.module.file_scoped.public.internal",
+					"declaration.module.file_scoped.public.restricted"
+				]
+			}
 		},
 		"declaration.module.public.internal": {
 			"ids": [
 				396,
 				397
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.module.public.internal"
+				],
+				"also": [
+					"declaration.module.file_scoped.public.internal"
+				]
+			}
 		},
 		"declaration.module.public.restricted": {
 			"ids": [
 				396,
 				397
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.module.public.restricted"
+				],
+				"also": [
+					"declaration.module.file_scoped.public.restricted"
+				]
+			}
 		},
 		"declaration.parameter": {
 			"ids": [
@@ -820,19 +1984,37 @@
 				458,
 				233,
 				234
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.parameter"
+				],
+				"also": []
+			}
 		},
 		"declaration.parameter.receiver": {
 			"ids": [
 				235,
 				458,
 				233
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.parameter.receiver"
+				],
+				"also": []
+			}
 		},
 		"declaration.parameter.variadic": {
 			"ids": [
 				234
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.parameter.variadic"
+				],
+				"also": []
+			}
 		},
 		"declaration.type": {
 			"ids": [
@@ -845,246 +2027,550 @@
 				210,
 				200
 			],
+			"structurePaths": {
+				"under": [
+					"declaration.type"
+				],
+				"also": []
+			},
 			"namespace": true
 		},
 		"declaration.type.enum": {
 			"ids": [
 				201
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.enum"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.enum.private": {
 			"ids": [
 				201
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.enum.private"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.enum.public": {
 			"ids": [
 				201
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.enum.public"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.enum.public.internal": {
 			"ids": [
 				201
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.enum.public.internal"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.enum.public.restricted": {
 			"ids": [
 				201
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.enum.public.restricted"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.interface": {
 			"ids": [
 				216
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.interface"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.interface.trait": {
 			"ids": [
 				216
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.interface.trait"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.interface.trait.private": {
 			"ids": [
 				216
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.interface.trait.private"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.interface.trait.public": {
 			"ids": [
 				216
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.interface.trait.public"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.interface.trait.public.internal": {
 			"ids": [
 				216
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.interface.trait.public.internal"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.interface.trait.public.restricted": {
 			"ids": [
 				216
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.interface.trait.public.restricted"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.struct": {
 			"ids": [
 				452,
 				453,
 				454
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.struct"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.struct.private": {
 			"ids": [
 				452,
 				453,
 				454
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.struct.private"
+				],
+				"also": [
+					"declaration.type.struct.record.private",
+					"declaration.type.struct.record.private.file",
+					"declaration.type.struct.record.private.protected",
+					"declaration.type.struct.tuple.private",
+					"declaration.type.struct.tuple.private.file",
+					"declaration.type.struct.tuple.private.protected",
+					"declaration.type.struct.unit.private",
+					"declaration.type.struct.unit.private.file",
+					"declaration.type.struct.unit.private.protected"
+				]
+			}
 		},
 		"declaration.type.struct.public": {
 			"ids": [
 				452,
 				453,
 				454
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.struct.public"
+				],
+				"also": [
+					"declaration.type.struct.record.public",
+					"declaration.type.struct.record.public.internal",
+					"declaration.type.struct.record.public.restricted",
+					"declaration.type.struct.tuple.public",
+					"declaration.type.struct.tuple.public.internal",
+					"declaration.type.struct.tuple.public.restricted",
+					"declaration.type.struct.unit.public",
+					"declaration.type.struct.unit.public.internal",
+					"declaration.type.struct.unit.public.restricted"
+				]
+			}
 		},
 		"declaration.type.struct.public.internal": {
 			"ids": [
 				452,
 				453,
 				454
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.struct.public.internal"
+				],
+				"also": [
+					"declaration.type.struct.record.public.internal",
+					"declaration.type.struct.tuple.public.internal",
+					"declaration.type.struct.unit.public.internal"
+				]
+			}
 		},
 		"declaration.type.struct.public.restricted": {
 			"ids": [
 				452,
 				453,
 				454
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.struct.public.restricted"
+				],
+				"also": [
+					"declaration.type.struct.record.public.restricted",
+					"declaration.type.struct.tuple.public.restricted",
+					"declaration.type.struct.unit.public.restricted"
+				]
+			}
 		},
 		"declaration.type.struct.tuple": {
 			"ids": [
 				453
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.struct.tuple"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.struct.tuple.private": {
 			"ids": [
 				453
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.struct.tuple.private"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.struct.tuple.public": {
 			"ids": [
 				453
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.struct.tuple.public"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.struct.tuple.public.internal": {
 			"ids": [
 				453
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.struct.tuple.public.internal"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.struct.tuple.public.restricted": {
 			"ids": [
 				453
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.struct.tuple.public.restricted"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.struct.unit": {
 			"ids": [
 				454
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.struct.unit"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.struct.unit.private": {
 			"ids": [
 				454
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.struct.unit.private"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.struct.unit.public": {
 			"ids": [
 				454
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.struct.unit.public"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.struct.unit.public.internal": {
 			"ids": [
 				454
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.struct.unit.public.internal"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.struct.unit.public.restricted": {
 			"ids": [
 				454
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.struct.unit.public.restricted"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.type_alias": {
 			"ids": [
 				217,
 				210
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.type_alias"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.type_alias.associated": {
 			"ids": [
 				217
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.type_alias.associated"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.type_alias.private": {
 			"ids": [
 				210
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.type_alias.private"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.type_alias.public": {
 			"ids": [
 				210
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.type_alias.public"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.type_alias.public.internal": {
 			"ids": [
 				210
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.type_alias.public.internal"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.type_alias.public.restricted": {
 			"ids": [
 				210
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.type_alias.public.restricted"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.union": {
 			"ids": [
 				200
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.union"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.union.private": {
 			"ids": [
 				200
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.union.private"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.union.public": {
 			"ids": [
 				200
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.union.public"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.union.public.internal": {
 			"ids": [
 				200
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.union.public.internal"
+				],
+				"also": []
+			}
 		},
 		"declaration.type.union.public.restricted": {
 			"ids": [
 				200
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type.union.public.restricted"
+				],
+				"also": []
+			}
 		},
 		"declaration.type_parameter": {
 			"ids": [
 				222,
 				224,
 				223
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type_parameter"
+				],
+				"also": []
+			}
 		},
 		"declaration.type_parameter.lifetime": {
 			"ids": [
 				224
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type_parameter.lifetime"
+				],
+				"also": []
+			}
 		},
 		"declaration.type_parameter.value": {
 			"ids": [
 				222
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.type_parameter.value"
+				],
+				"also": []
+			}
 		},
 		"declaration.variable": {
 			"ids": [
 				225,
 				209
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.variable"
+				],
+				"also": []
+			}
 		},
 		"declaration.variable.private": {
 			"ids": [
 				209
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.variable.private"
+				],
+				"also": []
+			}
 		},
 		"declaration.variable.public": {
 			"ids": [
 				209
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.variable.public"
+				],
+				"also": []
+			}
 		},
 		"declaration.variable.public.internal": {
 			"ids": [
 				209
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.variable.public.internal"
+				],
+				"also": []
+			}
 		},
 		"declaration.variable.public.restricted": {
 			"ids": [
 				209
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.variable.public.restricted"
+				],
+				"also": []
+			}
 		},
 		"element": {
 			"ids": [
@@ -1096,51 +2582,105 @@
 				251,
 				394,
 				395
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"element"
+				],
+				"also": []
+			}
 		},
 		"element.attributed": {
 			"ids": [
 				374
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"element.attributed"
+				],
+				"also": []
+			}
 		},
 		"element.predicate": {
 			"ids": [
 				394,
 				395
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"element.predicate"
+				],
+				"also": []
+			}
 		},
 		"element.predicate.lifetime": {
 			"ids": [
 				394
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"element.predicate.lifetime"
+				],
+				"also": []
+			}
 		},
 		"element.struct": {
 			"ids": [
 				286,
 				285,
 				284
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"element.struct"
+				],
+				"also": []
+			}
 		},
 		"element.struct.base": {
 			"ids": [
 				286
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"element.struct.base"
+				],
+				"also": []
+			}
 		},
 		"element.struct.field": {
 			"ids": [
 				285,
 				284
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"element.struct.field"
+				],
+				"also": []
+			}
 		},
 		"element.type_argument": {
 			"ids": [
 				435
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"element.type_argument"
+				],
+				"also": []
+			}
 		},
 		"element.type_binding": {
 			"ids": [
 				251
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"element.type_binding"
+				],
+				"also": []
+			}
 		},
 		"expression": {
 			"ids": [
@@ -1221,6 +2761,21 @@
 				297,
 				275
 			],
+			"structurePaths": {
+				"under": [
+					"expression",
+					"identifier",
+					"literal",
+					"statement.block",
+					"statement.break",
+					"statement.continue",
+					"statement.if",
+					"statement.loop",
+					"statement.match",
+					"statement.return"
+				],
+				"also": []
+			},
 			"targets": [
 				"identifier",
 				"literal",
@@ -1237,191 +2792,413 @@
 			"ids": [
 				271,
 				272
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.assignment"
+				],
+				"also": []
+			}
 		},
 		"expression.assignment.compound": {
 			"ids": [
 				272
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.assignment.compound"
+				],
+				"also": []
+			}
 		},
 		"expression.assignment.compound.add": {
 			"ids": [
 				272
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.assignment.compound.add"
+				],
+				"also": []
+			}
 		},
 		"expression.assignment.compound.bitwise_and": {
 			"ids": [
 				272
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.assignment.compound.bitwise_and"
+				],
+				"also": []
+			}
 		},
 		"expression.assignment.compound.bitwise_or": {
 			"ids": [
 				272
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.assignment.compound.bitwise_or"
+				],
+				"also": []
+			}
 		},
 		"expression.assignment.compound.bitwise_xor": {
 			"ids": [
 				272
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.assignment.compound.bitwise_xor"
+				],
+				"also": []
+			}
 		},
 		"expression.assignment.compound.divide": {
 			"ids": [
 				272
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.assignment.compound.divide"
+				],
+				"also": []
+			}
 		},
 		"expression.assignment.compound.modulo": {
 			"ids": [
 				272
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.assignment.compound.modulo"
+				],
+				"also": []
+			}
 		},
 		"expression.assignment.compound.multiply": {
 			"ids": [
 				272
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.assignment.compound.multiply"
+				],
+				"also": []
+			}
 		},
 		"expression.assignment.compound.shift_left": {
 			"ids": [
 				272
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.assignment.compound.shift_left"
+				],
+				"also": []
+			}
 		},
 		"expression.assignment.compound.shift_right": {
 			"ids": [
 				272
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.assignment.compound.shift_right"
+				],
+				"also": []
+			}
 		},
 		"expression.assignment.compound.subtract": {
 			"ids": [
 				272
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.assignment.compound.subtract"
+				],
+				"also": []
+			}
 		},
 		"expression.await": {
 			"ids": [
 				307
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.await"
+				],
+				"also": []
+			}
 		},
 		"expression.binary": {
 			"ids": [
 				270
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary"
+				],
+				"also": []
+			}
 		},
 		"expression.binary.arithmetic": {
 			"ids": [
 				270
 			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.arithmetic"
+				],
+				"also": []
+			},
 			"namespace": true
 		},
 		"expression.binary.arithmetic.add": {
 			"ids": [
 				270
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.arithmetic.add"
+				],
+				"also": []
+			}
 		},
 		"expression.binary.arithmetic.divide": {
 			"ids": [
 				270
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.arithmetic.divide"
+				],
+				"also": []
+			}
 		},
 		"expression.binary.arithmetic.modulo": {
 			"ids": [
 				270
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.arithmetic.modulo"
+				],
+				"also": []
+			}
 		},
 		"expression.binary.arithmetic.multiply": {
 			"ids": [
 				270
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.arithmetic.multiply"
+				],
+				"also": []
+			}
 		},
 		"expression.binary.arithmetic.subtract": {
 			"ids": [
 				270
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.arithmetic.subtract"
+				],
+				"also": []
+			}
 		},
 		"expression.binary.bitwise": {
 			"ids": [
 				270
 			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.bitwise"
+				],
+				"also": []
+			},
 			"namespace": true
 		},
 		"expression.binary.bitwise.and": {
 			"ids": [
 				270
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.bitwise.and"
+				],
+				"also": []
+			}
 		},
 		"expression.binary.bitwise.or": {
 			"ids": [
 				270
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.bitwise.or"
+				],
+				"also": []
+			}
 		},
 		"expression.binary.bitwise.xor": {
 			"ids": [
 				270
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.bitwise.xor"
+				],
+				"also": []
+			}
 		},
 		"expression.binary.comparison": {
 			"ids": [
 				270
 			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.comparison"
+				],
+				"also": []
+			},
 			"namespace": true
 		},
 		"expression.binary.comparison.equal": {
 			"ids": [
 				270
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.comparison.equal"
+				],
+				"also": []
+			}
 		},
 		"expression.binary.comparison.greater": {
 			"ids": [
 				270
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.comparison.greater"
+				],
+				"also": []
+			}
 		},
 		"expression.binary.comparison.greater_equal": {
 			"ids": [
 				270
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.comparison.greater_equal"
+				],
+				"also": []
+			}
 		},
 		"expression.binary.comparison.less": {
 			"ids": [
 				270
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.comparison.less"
+				],
+				"also": []
+			}
 		},
 		"expression.binary.comparison.less_equal": {
 			"ids": [
 				270
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.comparison.less_equal"
+				],
+				"also": []
+			}
 		},
 		"expression.binary.comparison.not_equal": {
 			"ids": [
 				270
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.comparison.not_equal"
+				],
+				"also": []
+			}
 		},
 		"expression.binary.logical": {
 			"ids": [
 				270
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.logical"
+				],
+				"also": []
+			}
 		},
 		"expression.binary.logical.and": {
 			"ids": [
 				270
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.logical.and"
+				],
+				"also": []
+			}
 		},
 		"expression.binary.logical.or": {
 			"ids": [
 				270
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.logical.or"
+				],
+				"also": []
+			}
 		},
 		"expression.binary.shift": {
 			"ids": [
 				270
 			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.shift"
+				],
+				"also": []
+			},
 			"namespace": true
 		},
 		"expression.binary.shift.left": {
 			"ids": [
 				270
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.shift.left"
+				],
+				"also": []
+			}
 		},
 		"expression.binary.shift.right": {
 			"ids": [
 				270
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.binary.shift.right"
+				],
+				"also": []
+			}
 		},
 		"expression.block": {
 			"ids": [
@@ -1433,6 +3210,13 @@
 				312,
 				309
 			],
+			"structurePaths": {
+				"under": [
+					"expression.block",
+					"statement.block"
+				],
+				"also": []
+			},
 			"namespace": true,
 			"targets": [
 				"statement.block"
@@ -1442,6 +3226,13 @@
 			"ids": [
 				304
 			],
+			"structurePaths": {
+				"under": [
+					"expression.break",
+					"statement.break"
+				],
+				"also": []
+			},
 			"namespace": true,
 			"targets": [
 				"statement.break"
@@ -1451,32 +3242,68 @@
 			"ids": [
 				276,
 				259
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.call"
+				],
+				"also": []
+			}
 		},
 		"expression.call.macro": {
 			"ids": [
 				259
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.call.macro"
+				],
+				"also": []
+			}
 		},
 		"expression.call.member": {
 			"ids": [
 				276
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.call.member"
+				],
+				"also": []
+			}
 		},
 		"expression.call.qualified": {
 			"ids": [
 				276
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.call.qualified"
+				],
+				"also": []
+			}
 		},
 		"expression.cast": {
 			"ids": [
 				273
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.cast"
+				],
+				"also": []
+			}
 		},
 		"expression.cast.conversion": {
 			"ids": [
 				273
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.cast.conversion"
+				],
+				"also": []
+			}
 		},
 		"expression.collection": {
 			"ids": [
@@ -1485,33 +3312,70 @@
 				282,
 				280
 			],
+			"structurePaths": {
+				"under": [
+					"expression.collection"
+				],
+				"also": []
+			},
 			"namespace": true
 		},
 		"expression.collection.list": {
 			"ids": [
 				451,
 				450
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.collection.list"
+				],
+				"also": []
+			}
 		},
 		"expression.collection.list.repeat": {
 			"ids": [
 				450
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.collection.list.repeat"
+				],
+				"also": []
+			}
 		},
 		"expression.collection.struct": {
 			"ids": [
 				282
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.collection.struct"
+				],
+				"also": []
+			}
 		},
 		"expression.collection.tuple": {
 			"ids": [
 				280
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.collection.tuple"
+				],
+				"also": []
+			}
 		},
 		"expression.continue": {
 			"ids": [
 				305
 			],
+			"structurePaths": {
+				"under": [
+					"expression.continue",
+					"statement.continue"
+				],
+				"also": []
+			},
 			"namespace": true,
 			"targets": [
 				"statement.continue"
@@ -1530,6 +3394,13 @@
 				503,
 				129
 			],
+			"structurePaths": {
+				"under": [
+					"expression.identifier",
+					"identifier"
+				],
+				"also": []
+			},
 			"namespace": true,
 			"targets": [
 				"identifier"
@@ -1539,6 +3410,13 @@
 			"ids": [
 				287
 			],
+			"structurePaths": {
+				"under": [
+					"expression.if",
+					"statement.if"
+				],
+				"also": []
+			},
 			"namespace": true,
 			"targets": [
 				"statement.if"
@@ -1547,13 +3425,25 @@
 		"expression.instantiation": {
 			"ids": [
 				245
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.instantiation"
+				],
+				"also": []
+			}
 		},
 		"expression.lambda": {
 			"ids": [
 				381,
 				382
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.lambda"
+				],
+				"also": []
+			}
 		},
 		"expression.literal": {
 			"ids": [
@@ -1580,6 +3470,13 @@
 				332,
 				118
 			],
+			"structurePaths": {
+				"under": [
+					"expression.literal",
+					"literal"
+				],
+				"also": []
+			},
 			"namespace": true,
 			"targets": [
 				"literal"
@@ -1591,6 +3488,13 @@
 				298,
 				297
 			],
+			"structurePaths": {
+				"under": [
+					"expression.loop",
+					"statement.loop"
+				],
+				"also": []
+			},
 			"namespace": true,
 			"targets": [
 				"statement.loop"
@@ -1600,6 +3504,13 @@
 			"ids": [
 				292
 			],
+			"structurePaths": {
+				"under": [
+					"expression.match",
+					"statement.match"
+				],
+				"also": []
+			},
 			"namespace": true,
 			"targets": [
 				"statement.match"
@@ -1608,17 +3519,35 @@
 		"expression.member": {
 			"ids": [
 				308
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.member"
+				],
+				"also": []
+			}
 		},
 		"expression.parenthesized": {
 			"ids": [
 				279
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.parenthesized"
+				],
+				"also": []
+			}
 		},
 		"expression.propagate": {
 			"ids": [
 				268
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.propagate"
+				],
+				"also": []
+			}
 		},
 		"expression.range": {
 			"ids": [
@@ -1626,7 +3555,13 @@
 				402,
 				404,
 				403
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.range"
+				],
+				"also": []
+			}
 		},
 		"expression.range.exclusive": {
 			"ids": [
@@ -1634,18 +3569,36 @@
 				402,
 				404,
 				403
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.range.exclusive"
+				],
+				"also": []
+			}
 		},
 		"expression.range.inclusive": {
 			"ids": [
 				401,
 				403
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.range.inclusive"
+				],
+				"also": []
+			}
 		},
 		"expression.range.inclusive.legacy": {
 			"ids": [
 				401
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.range.inclusive.legacy"
+				],
+				"also": []
+			}
 		},
 		"expression.reference": {
 			"ids": [
@@ -1653,12 +3606,25 @@
 				385,
 				383,
 				384
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.reference"
+				],
+				"also": []
+			}
 		},
 		"expression.return": {
 			"ids": [
 				274
 			],
+			"structurePaths": {
+				"under": [
+					"expression.return",
+					"statement.return"
+				],
+				"also": []
+			},
 			"namespace": true,
 			"targets": [
 				"statement.return"
@@ -1667,42 +3633,90 @@
 		"expression.subscript": {
 			"ids": [
 				306
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.subscript"
+				],
+				"also": []
+			}
 		},
 		"expression.unary": {
 			"ids": [
 				267
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.unary"
+				],
+				"also": []
+			}
 		},
 		"expression.unary.deref": {
 			"ids": [
 				267
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.unary.deref"
+				],
+				"also": []
+			}
 		},
 		"expression.unary.negation": {
 			"ids": [
 				267
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.unary.negation"
+				],
+				"also": []
+			}
 		},
 		"expression.unary.not": {
 			"ids": [
 				267
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.unary.not"
+				],
+				"also": []
+			}
 		},
 		"expression.unit": {
 			"ids": [
 				281
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.unit"
+				],
+				"also": []
+			}
 		},
 		"expression.yield": {
 			"ids": [
 				275
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"expression.yield"
+				],
+				"also": []
+			}
 		},
 		"file": {
 			"ids": [
 				179
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"file"
+				],
+				"also": []
+			}
 		},
 		"identifier": {
 			"ids": [
@@ -1716,29 +3730,59 @@
 				128,
 				503,
 				129
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"identifier"
+				],
+				"also": []
+			}
 		},
 		"identifier.label": {
 			"ids": [
 				303
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"identifier.label"
+				],
+				"also": []
+			}
 		},
 		"identifier.lifetime": {
 			"ids": [
 				240
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"identifier.lifetime"
+				],
+				"also": []
+			}
 		},
 		"identifier.qualified": {
 			"ids": [
 				263,
 				265,
 				264
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"identifier.qualified"
+				],
+				"also": []
+			}
 		},
 		"identifier.receiver": {
 			"ids": [
 				128
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"identifier.receiver"
+				],
+				"also": []
+			}
 		},
 		"identifier.simple": {
 			"ids": [
@@ -1746,7 +3790,13 @@
 				1,
 				503,
 				129
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"identifier.simple"
+				],
+				"also": []
+			}
 		},
 		"literal": {
 			"ids": [
@@ -1772,23 +3822,47 @@
 				159,
 				332,
 				118
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"literal"
+				],
+				"also": []
+			}
 		},
 		"literal.boolean": {
 			"ids": [
 				119,
 				118
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"literal.boolean"
+				],
+				"also": []
+			}
 		},
 		"literal.boolean.false": {
 			"ids": [
 				119
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"literal.boolean.false"
+				],
+				"also": []
+			}
 		},
 		"literal.boolean.true": {
 			"ids": [
 				118
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"literal.boolean.true"
+				],
+				"also": []
+			}
 		},
 		"literal.character": {
 			"ids": [
@@ -1798,7 +3872,13 @@
 				151,
 				150,
 				147
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"literal.character"
+				],
+				"also": []
+			}
 		},
 		"literal.number": {
 			"ids": [
@@ -1808,12 +3888,24 @@
 				144,
 				146,
 				330
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"literal.number"
+				],
+				"also": []
+			}
 		},
 		"literal.number.float": {
 			"ids": [
 				164
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"literal.number.float"
+				],
+				"also": []
+			}
 		},
 		"literal.number.integer": {
 			"ids": [
@@ -1821,27 +3913,66 @@
 				143,
 				144,
 				146
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"literal.number.integer"
+				],
+				"also": []
+			}
 		},
 		"literal.number.integer.binary": {
 			"ids": [
 				145
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"literal.number.integer.binary"
+				],
+				"also": [
+					"literal.number.integer.big.binary",
+					"literal.number.integer.imaginary.binary"
+				]
+			}
 		},
 		"literal.number.integer.hex": {
 			"ids": [
 				144
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"literal.number.integer.hex"
+				],
+				"also": [
+					"literal.number.integer.big.hex",
+					"literal.number.integer.imaginary.hex"
+				]
+			}
 		},
 		"literal.number.integer.octal": {
 			"ids": [
 				146
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"literal.number.integer.octal"
+				],
+				"also": [
+					"literal.number.integer.big.octal",
+					"literal.number.integer.imaginary.octal"
+				]
+			}
 		},
 		"literal.number.negative": {
 			"ids": [
 				330
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"literal.number.negative"
+				],
+				"also": []
+			}
 		},
 		"literal.string": {
 			"ids": [
@@ -1853,29 +3984,59 @@
 				162,
 				159,
 				332
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"literal.string"
+				],
+				"also": []
+			}
 		},
 		"literal.string.bytes": {
 			"ids": [
 				333,
 				332
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"literal.string.bytes"
+				],
+				"also": []
+			}
 		},
 		"literal.string.bytes.raw": {
 			"ids": [
 				333
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"literal.string.bytes.raw"
+				],
+				"also": []
+			}
 		},
 		"literal.string.c": {
 			"ids": [
 				333,
 				332
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"literal.string.c"
+				],
+				"also": []
+			}
 		},
 		"literal.string.c.raw": {
 			"ids": [
 				333
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"literal.string.c.raw"
+				],
+				"also": []
+			}
 		},
 		"literal.string.escape": {
 			"ids": [
@@ -1883,18 +4044,44 @@
 				153,
 				155,
 				154
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"literal.string.escape"
+				],
+				"also": []
+			}
 		},
 		"literal.string.raw": {
 			"ids": [
 				333
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"literal.string.raw"
+				],
+				"also": [
+					"literal.string.bytes.raw",
+					"literal.string.bytes.raw.multiline",
+					"literal.string.c.raw",
+					"literal.string.interpolated.deferred.raw",
+					"literal.string.interpolated.deferred.raw.multiline",
+					"literal.string.interpolated.raw",
+					"literal.string.interpolated.raw.multiline"
+				]
+			}
 		},
 		"literal.string.text": {
 			"ids": [
 				162,
 				159
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"literal.string.text"
+				],
+				"also": []
+			}
 		},
 		"macro": {
 			"ids": [
@@ -1912,158 +4099,332 @@
 				416,
 				415,
 				414
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro"
+				],
+				"also": []
+			}
 		},
 		"macro.clause": {
 			"ids": [
 				184
 			],
+			"structurePaths": {
+				"under": [
+					"macro.clause"
+				],
+				"also": []
+			},
 			"namespace": true
 		},
 		"macro.clause.case": {
 			"ids": [
 				184
 			],
+			"structurePaths": {
+				"under": [
+					"macro.clause.case"
+				],
+				"also": []
+			},
 			"namespace": true
 		},
 		"macro.clause.case.match": {
 			"ids": [
 				184
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro.clause.case.match"
+				],
+				"also": []
+			}
 		},
 		"macro.group": {
 			"ids": [
 				422,
 				421,
 				420
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro.group"
+				],
+				"also": []
+			}
 		},
 		"macro.group.brace": {
 			"ids": [
 				422
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro.group.brace"
+				],
+				"also": []
+			}
 		},
 		"macro.group.bracket": {
 			"ids": [
 				421
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro.group.bracket"
+				],
+				"also": []
+			}
 		},
 		"macro.group.paren": {
 			"ids": [
 				420
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro.group.paren"
+				],
+				"also": []
+			}
 		},
 		"macro.identifier": {
 			"ids": [
 				131,
 				187
 			],
+			"structurePaths": {
+				"under": [
+					"macro.identifier"
+				],
+				"also": []
+			},
 			"namespace": true
 		},
 		"macro.identifier.metavariable": {
 			"ids": [
 				131,
 				187
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro.identifier.metavariable"
+				],
+				"also": []
+			}
 		},
 		"macro.identifier.metavariable.block": {
 			"ids": [
 				187
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro.identifier.metavariable.block"
+				],
+				"also": []
+			}
 		},
 		"macro.identifier.metavariable.expression": {
 			"ids": [
 				187
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro.identifier.metavariable.expression"
+				],
+				"also": []
+			}
 		},
 		"macro.identifier.metavariable.expression.edition_2021": {
 			"ids": [
 				187
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro.identifier.metavariable.expression.edition_2021"
+				],
+				"also": []
+			}
 		},
 		"macro.identifier.metavariable.identifier": {
 			"ids": [
 				187
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro.identifier.metavariable.identifier"
+				],
+				"also": []
+			}
 		},
 		"macro.identifier.metavariable.item": {
 			"ids": [
 				187
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro.identifier.metavariable.item"
+				],
+				"also": []
+			}
 		},
 		"macro.identifier.metavariable.lifetime": {
 			"ids": [
 				187
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro.identifier.metavariable.lifetime"
+				],
+				"also": []
+			}
 		},
 		"macro.identifier.metavariable.literal": {
 			"ids": [
 				187
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro.identifier.metavariable.literal"
+				],
+				"also": []
+			}
 		},
 		"macro.identifier.metavariable.meta": {
 			"ids": [
 				187
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro.identifier.metavariable.meta"
+				],
+				"also": []
+			}
 		},
 		"macro.identifier.metavariable.path": {
 			"ids": [
 				187
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro.identifier.metavariable.path"
+				],
+				"also": []
+			}
 		},
 		"macro.identifier.metavariable.pattern": {
 			"ids": [
 				187
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro.identifier.metavariable.pattern"
+				],
+				"also": []
+			}
 		},
 		"macro.identifier.metavariable.pattern.parameter": {
 			"ids": [
 				187
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro.identifier.metavariable.pattern.parameter"
+				],
+				"also": []
+			}
 		},
 		"macro.identifier.metavariable.statement": {
 			"ids": [
 				187
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro.identifier.metavariable.statement"
+				],
+				"also": []
+			}
 		},
 		"macro.identifier.metavariable.token_tree": {
 			"ids": [
 				187
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro.identifier.metavariable.token_tree"
+				],
+				"also": []
+			}
 		},
 		"macro.identifier.metavariable.type": {
 			"ids": [
 				187
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro.identifier.metavariable.type"
+				],
+				"also": []
+			}
 		},
 		"macro.identifier.metavariable.visibility": {
 			"ids": [
 				187
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro.identifier.metavariable.visibility"
+				],
+				"also": []
+			}
 		},
 		"macro.repetition": {
 			"ids": [
 				191,
 				188
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro.repetition"
+				],
+				"also": []
+			}
 		},
 		"macro.repetition.one_or_more": {
 			"ids": [
 				191,
 				188
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro.repetition.one_or_more"
+				],
+				"also": []
+			}
 		},
 		"macro.repetition.zero_or_more": {
 			"ids": [
 				191,
 				188
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro.repetition.zero_or_more"
+				],
+				"also": []
+			}
 		},
 		"macro.repetition.zero_or_one": {
 			"ids": [
 				191,
 				188
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro.repetition.zero_or_one"
+				],
+				"also": []
+			}
 		},
 		"macro.token_tree": {
 			"ids": [
@@ -2073,25 +4434,49 @@
 				416,
 				415,
 				414
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro.token_tree"
+				],
+				"also": []
+			}
 		},
 		"macro.token_tree.brace": {
 			"ids": [
 				419,
 				416
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro.token_tree.brace"
+				],
+				"also": []
+			}
 		},
 		"macro.token_tree.bracket": {
 			"ids": [
 				418,
 				415
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro.token_tree.bracket"
+				],
+				"also": []
+			}
 		},
 		"macro.token_tree.paren": {
 			"ids": [
 				417,
 				414
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"macro.token_tree.paren"
+				],
+				"also": []
+			}
 		},
 		"pattern": {
 			"ids": [
@@ -2148,6 +4533,14 @@
 				318,
 				440
 			],
+			"structurePaths": {
+				"under": [
+					"identifier",
+					"literal",
+					"pattern"
+				],
+				"also": []
+			},
 			"targets": [
 				"identifier",
 				"literal",
@@ -2160,6 +4553,12 @@
 				322,
 				324
 			],
+			"structurePaths": {
+				"under": [
+					"pattern.declaration"
+				],
+				"also": []
+			},
 			"namespace": true
 		},
 		"pattern.declaration.variable": {
@@ -2167,7 +4566,13 @@
 				325,
 				322,
 				324
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.declaration.variable"
+				],
+				"also": []
+			}
 		},
 		"pattern.element": {
 			"ids": [
@@ -2175,6 +4580,12 @@
 				423,
 				321
 			],
+			"structurePaths": {
+				"under": [
+					"pattern.element"
+				],
+				"also": []
+			},
 			"namespace": true
 		},
 		"pattern.element.struct": {
@@ -2182,18 +4593,36 @@
 				424,
 				423,
 				321
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.element.struct"
+				],
+				"also": []
+			}
 		},
 		"pattern.element.struct.base": {
 			"ids": [
 				321
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.element.struct.base"
+				],
+				"also": []
+			}
 		},
 		"pattern.element.struct.field": {
 			"ids": [
 				424,
 				423
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.element.struct.field"
+				],
+				"also": []
+			}
 		},
 		"pattern.expression": {
 			"ids": [
@@ -2210,24 +4639,48 @@
 				316,
 				318
 			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression"
+				],
+				"also": []
+			},
 			"namespace": true
 		},
 		"pattern.expression.binary": {
 			"ids": [
 				444
 			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.binary"
+				],
+				"also": []
+			},
 			"namespace": true
 		},
 		"pattern.expression.binary.logical": {
 			"ids": [
 				444
 			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.binary.logical"
+				],
+				"also": []
+			},
 			"namespace": true
 		},
 		"pattern.expression.binary.logical.or": {
 			"ids": [
 				444
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.binary.logical.or"
+				],
+				"also": []
+			}
 		},
 		"pattern.expression.call": {
 			"ids": [
@@ -2235,75 +4688,153 @@
 				319,
 				318
 			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.call"
+				],
+				"also": []
+			},
 			"namespace": true
 		},
 		"pattern.expression.call.construct": {
 			"ids": [
 				319,
 				318
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.call.construct"
+				],
+				"also": []
+			}
 		},
 		"pattern.expression.call.macro": {
 			"ids": [
 				500
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.call.macro"
+				],
+				"also": []
+			}
 		},
 		"pattern.expression.collection": {
 			"ids": [
 				317,
 				316
 			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.collection"
+				],
+				"also": []
+			},
 			"namespace": true
 		},
 		"pattern.expression.collection.list": {
 			"ids": [
 				317
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.collection.list"
+				],
+				"also": []
+			}
 		},
 		"pattern.expression.collection.tuple": {
 			"ids": [
 				316
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.collection.tuple"
+				],
+				"also": []
+			}
 		},
 		"pattern.expression.instantiation": {
 			"ids": [
 				315
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.instantiation"
+				],
+				"also": []
+			}
 		},
 		"pattern.expression.parenthesized": {
 			"ids": [
 				441
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.parenthesized"
+				],
+				"also": []
+			}
 		},
 		"pattern.expression.range": {
 			"ids": [
 				429,
 				430,
 				428
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.range"
+				],
+				"also": []
+			}
 		},
 		"pattern.expression.range.exclusive": {
 			"ids": [
 				429,
 				430,
 				428
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.range.exclusive"
+				],
+				"also": []
+			}
 		},
 		"pattern.expression.range.inclusive": {
 			"ids": [
 				429,
 				428
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.range.inclusive"
+				],
+				"also": []
+			}
 		},
 		"pattern.expression.range.inclusive.legacy": {
 			"ids": [
 				429
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.range.inclusive.legacy"
+				],
+				"also": []
+			}
 		},
 		"pattern.expression.reference": {
 			"ids": [
 				326
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.reference"
+				],
+				"also": []
+			}
 		},
 		"pattern.identifier": {
 			"ids": [
@@ -2318,6 +4849,13 @@
 				503,
 				129
 			],
+			"structurePaths": {
+				"under": [
+					"identifier",
+					"pattern.identifier"
+				],
+				"also": []
+			},
 			"namespace": true,
 			"targets": [
 				"identifier"
@@ -2348,6 +4886,13 @@
 				332,
 				118
 			],
+			"structurePaths": {
+				"under": [
+					"literal",
+					"pattern.literal"
+				],
+				"also": []
+			},
 			"namespace": true,
 			"targets": [
 				"literal"
@@ -2357,6 +4902,13 @@
 			"ids": [
 				444
 			],
+			"structurePaths": {
+				"under": [
+					"pattern.expression.binary.logical.or",
+					"pattern.or"
+				],
+				"also": []
+			},
 			"namespace": true,
 			"targets": [
 				"pattern.expression.binary.logical.or"
@@ -2366,23 +4918,47 @@
 			"ids": [
 				497
 			],
+			"structurePaths": {
+				"under": [
+					"pattern.statement"
+				],
+				"also": []
+			},
 			"namespace": true
 		},
 		"pattern.statement.block": {
 			"ids": [
 				497
 			],
+			"structurePaths": {
+				"under": [
+					"pattern.statement.block"
+				],
+				"also": []
+			},
 			"namespace": true
 		},
 		"pattern.statement.block.const": {
 			"ids": [
 				497
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.statement.block.const"
+				],
+				"also": []
+			}
 		},
 		"pattern.wildcard": {
 			"ids": [
 				440
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"pattern.wildcard"
+				],
+				"also": []
+			}
 		},
 		"statement": {
 			"ids": [
@@ -2503,6 +5079,17 @@
 				297,
 				275
 			],
+			"structurePaths": {
+				"under": [
+					"attribute",
+					"declaration",
+					"expression",
+					"identifier",
+					"literal",
+					"statement"
+				],
+				"also": []
+			},
 			"targets": [
 				"attribute",
 				"declaration",
@@ -2525,6 +5112,13 @@
 			"ids": [
 				195
 			],
+			"structurePaths": {
+				"under": [
+					"attribute",
+					"statement.attribute"
+				],
+				"also": []
+			},
 			"namespace": true,
 			"targets": [
 				"attribute"
@@ -2539,42 +5133,90 @@
 				373,
 				312,
 				309
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"statement.block"
+				],
+				"also": []
+			}
 		},
 		"statement.block.async": {
 			"ids": [
 				310
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"statement.block.async"
+				],
+				"also": []
+			}
 		},
 		"statement.block.const": {
 			"ids": [
 				300
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"statement.block.const"
+				],
+				"also": []
+			}
 		},
 		"statement.block.generator": {
 			"ids": [
 				311
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"statement.block.generator"
+				],
+				"also": []
+			}
 		},
 		"statement.block.try": {
 			"ids": [
 				312
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"statement.block.try"
+				],
+				"also": []
+			}
 		},
 		"statement.block.unsafe": {
 			"ids": [
 				309
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"statement.block.unsafe"
+				],
+				"also": []
+			}
 		},
 		"statement.break": {
 			"ids": [
 				304
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"statement.break"
+				],
+				"also": []
+			}
 		},
 		"statement.continue": {
 			"ids": [
 				305
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"statement.continue"
+				],
+				"also": []
+			}
 		},
 		"statement.declaration": {
 			"ids": [
@@ -2618,6 +5260,15 @@
 				230,
 				234
 			],
+			"structurePaths": {
+				"under": [
+					"attribute",
+					"declaration",
+					"expression.call.macro",
+					"statement.declaration"
+				],
+				"also": []
+			},
 			"namespace": true,
 			"targets": [
 				"attribute",
@@ -2630,7 +5281,13 @@
 		"statement.empty": {
 			"ids": [
 				181
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"statement.empty"
+				],
+				"also": []
+			}
 		},
 		"statement.expression": {
 			"ids": [
@@ -2711,6 +5368,22 @@
 				297,
 				275
 			],
+			"structurePaths": {
+				"under": [
+					"expression",
+					"identifier",
+					"literal",
+					"statement.block",
+					"statement.break",
+					"statement.continue",
+					"statement.expression",
+					"statement.if",
+					"statement.loop",
+					"statement.match",
+					"statement.return"
+				],
+				"also": []
+			},
 			"namespace": true,
 			"targets": [
 				"expression",
@@ -2728,59 +5401,125 @@
 		"statement.if": {
 			"ids": [
 				287
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"statement.if"
+				],
+				"also": []
+			}
 		},
 		"statement.import": {
 			"ids": [
 				226
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"statement.import"
+				],
+				"also": []
+			}
 		},
 		"statement.import.private": {
 			"ids": [
 				226
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"statement.import.private"
+				],
+				"also": []
+			}
 		},
 		"statement.import.public": {
 			"ids": [
 				226
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"statement.import.public"
+				],
+				"also": []
+			}
 		},
 		"statement.import.public.internal": {
 			"ids": [
 				226
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"statement.import.public.internal"
+				],
+				"also": []
+			}
 		},
 		"statement.import.public.restricted": {
 			"ids": [
 				226
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"statement.import.public.restricted"
+				],
+				"also": []
+			}
 		},
 		"statement.loop": {
 			"ids": [
 				299,
 				298,
 				297
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"statement.loop"
+				],
+				"also": []
+			}
 		},
 		"statement.loop.for_each": {
 			"ids": [
 				299
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"statement.loop.for_each"
+				],
+				"also": []
+			}
 		},
 		"statement.loop.while": {
 			"ids": [
 				297
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"statement.loop.while"
+				],
+				"also": []
+			}
 		},
 		"statement.match": {
 			"ids": [
 				292
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"statement.match"
+				],
+				"also": []
+			}
 		},
 		"statement.return": {
 			"ids": [
 				274
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"statement.return"
+				],
+				"also": []
+			}
 		},
 		"type": {
 			"ids": [
@@ -2853,6 +5592,14 @@
 				244,
 				72
 			],
+			"structurePaths": {
+				"under": [
+					"identifier",
+					"literal",
+					"type"
+				],
+				"also": []
+			},
 			"targets": [
 				"identifier",
 				"literal"
@@ -2861,18 +5608,36 @@
 		"type.abstract": {
 			"ids": [
 				255
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.abstract"
+				],
+				"also": []
+			}
 		},
 		"type.dynamic": {
 			"ids": [
 				248,
 				256
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.dynamic"
+				],
+				"also": []
+			}
 		},
 		"type.dynamic.bare": {
 			"ids": [
 				248
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.dynamic.bare"
+				],
+				"also": []
+			}
 		},
 		"type.expression": {
 			"ids": [
@@ -2891,18 +5656,36 @@
 				367,
 				243,
 				244
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.expression"
+				],
+				"also": []
+			}
 		},
 		"type.expression.call": {
 			"ids": [
 				501
 			],
+			"structurePaths": {
+				"under": [
+					"type.expression.call"
+				],
+				"also": []
+			},
 			"namespace": true
 		},
 		"type.expression.call.macro": {
 			"ids": [
 				501
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.expression.call.macro"
+				],
+				"also": []
+			}
 		},
 		"type.expression.collection": {
 			"ids": [
@@ -2910,74 +5693,152 @@
 				367,
 				243
 			],
+			"structurePaths": {
+				"under": [
+					"type.expression.collection"
+				],
+				"also": []
+			},
 			"namespace": true
 		},
 		"type.expression.collection.list": {
 			"ids": [
 				241,
 				367
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.expression.collection.list"
+				],
+				"also": []
+			}
 		},
 		"type.expression.collection.list.sized": {
 			"ids": [
 				241
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.expression.collection.list.sized"
+				],
+				"also": []
+			}
 		},
 		"type.expression.collection.tuple": {
 			"ids": [
 				243
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.expression.collection.tuple"
+				],
+				"also": []
+			}
 		},
 		"type.expression.function": {
 			"ids": [
 				393,
 				392
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.expression.function"
+				],
+				"also": []
+			}
 		},
 		"type.expression.function.extern": {
 			"ids": [
 				393
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.expression.function.extern"
+				],
+				"also": []
+			}
 		},
 		"type.expression.instantiation": {
 			"ids": [
 				246,
 				247
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.expression.instantiation"
+				],
+				"also": []
+			}
 		},
 		"type.expression.instantiation.turbofish": {
 			"ids": [
 				247
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.expression.instantiation.turbofish"
+				],
+				"also": []
+			}
 		},
 		"type.expression.member": {
 			"ids": [
 				239
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.expression.member"
+				],
+				"also": []
+			}
 		},
 		"type.expression.parenthesized": {
 			"ids": [
 				437,
 				365
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.expression.parenthesized"
+				],
+				"also": []
+			}
 		},
 		"type.expression.reference": {
 			"ids": [
 				398,
 				399,
 				252
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.expression.reference"
+				],
+				"also": []
+			}
 		},
 		"type.expression.reference.raw": {
 			"ids": [
 				398,
 				399
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.expression.reference.raw"
+				],
+				"also": []
+			}
 		},
 		"type.expression.unit": {
 			"ids": [
 				244
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.expression.unit"
+				],
+				"also": []
+			}
 		},
 		"type.identifier": {
 			"ids": [
@@ -2992,6 +5853,13 @@
 				503,
 				129
 			],
+			"structurePaths": {
+				"under": [
+					"identifier",
+					"type.identifier"
+				],
+				"also": []
+			},
 			"namespace": true,
 			"targets": [
 				"identifier"
@@ -3022,6 +5890,13 @@
 				332,
 				118
 			],
+			"structurePaths": {
+				"under": [
+					"literal",
+					"type.literal"
+				],
+				"also": []
+			},
 			"namespace": true,
 			"targets": [
 				"literal"
@@ -3047,33 +5922,69 @@
 				67,
 				61,
 				72
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.primitive"
+				],
+				"also": []
+			}
 		},
 		"type.primitive.boolean": {
 			"ids": [
 				75
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.primitive.boolean"
+				],
+				"also": []
+			}
 		},
 		"type.primitive.character": {
 			"ids": [
 				77
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.primitive.character"
+				],
+				"also": []
+			}
 		},
 		"type.primitive.floating": {
 			"ids": [
 				73,
 				74
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.primitive.floating"
+				],
+				"also": []
+			}
 		},
 		"type.primitive.floating.float32": {
 			"ids": [
 				73
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.primitive.floating.float32"
+				],
+				"also": []
+			}
 		},
 		"type.primitive.floating.float64": {
 			"ids": [
 				74
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.primitive.floating.float64"
+				],
+				"also": []
+			}
 		},
 		"type.primitive.integral": {
 			"ids": [
@@ -3089,53 +6000,107 @@
 				67,
 				61,
 				72
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.primitive.integral"
+				],
+				"also": []
+			}
 		},
 		"type.primitive.integral.int128": {
 			"ids": [
 				70,
 				69
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.primitive.integral.int128"
+				],
+				"also": []
+			}
 		},
 		"type.primitive.integral.int16": {
 			"ids": [
 				64,
 				63
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.primitive.integral.int16"
+				],
+				"also": []
+			}
 		},
 		"type.primitive.integral.int32": {
 			"ids": [
 				66,
 				65
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.primitive.integral.int32"
+				],
+				"also": []
+			}
 		},
 		"type.primitive.integral.int64": {
 			"ids": [
 				68,
 				67
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.primitive.integral.int64"
+				],
+				"also": []
+			}
 		},
 		"type.primitive.integral.int8": {
 			"ids": [
 				62,
 				61
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.primitive.integral.int8"
+				],
+				"also": []
+			}
 		},
 		"type.primitive.integral.size": {
 			"ids": [
 				71,
 				72
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.primitive.integral.size"
+				],
+				"also": []
+			}
 		},
 		"type.primitive.never": {
 			"ids": [
 				254
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.primitive.never"
+				],
+				"also": []
+			}
 		},
 		"type.primitive.string": {
 			"ids": [
 				76
-			]
+			],
+			"structurePaths": {
+				"under": [
+					"type.primitive.string"
+				],
+				"also": []
+			}
 		}
 	},
 	"entries": {

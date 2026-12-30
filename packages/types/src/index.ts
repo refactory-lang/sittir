@@ -45,9 +45,10 @@ export type {
 	PortableCarry,
 	PortableModules,
 	PortableGuard,
+	PortableSurfaceGuards,
 	PortableKind,
 	PortableNamespace,
-	PortableSurface
+	PortableTypes
 } from './portable.ts';
 export type { PortableDecimalParts, StepAnchor } from './query-plan.ts';
 import type { Admit, ListItems, NodeMarker, WithRefusedWords } from './node-surface.ts';
@@ -1662,8 +1663,9 @@ export type {
 	FacetOf,
 	EngineIdentity,
 	CreateEngineOptions,
-	PortableEngine,
-	PortableEngineOptions,
+	PortableSurface,
+	PortableSurfaceOptions,
+	WithFeatures,
 	PortableLanguage,
 	PortableLanguageAPI,
 	EngineOptions,
@@ -1744,3 +1746,4 @@ type NumericRefusals<I, Bare extends boolean | undefined, W extends Readonly<Rec
 export type RefuseNumeric<I, Bare extends boolean | undefined, W extends Readonly<Record<string, boolean>>> = [NumericRefusals<I, Bare, W>] extends [never]
 	? unknown
 	: { readonly refused: NumericRefusals<I, Bare, W> };
+export type { FeatureContract, NotBuiltBy, PathGuard, PathTree, Unnarrowed } from './vocabulary/contract.ts';

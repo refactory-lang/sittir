@@ -91,6 +91,8 @@ describe('container captures', () => {
 			modifiers: new Set(['async']),
 			synonyms: { levels: new Map(), modifiers: new Map([['async', ['concurrent']]]) },
 			slots: (path) => kinds.get(path)?.own ?? new Map(),
+			slotsOfEveryComposition: (path) => kinds.get(path)?.own ?? new Map(),
+			emptyListsKeptApart: new Map(),
 			featuresOf: () => new Set(),
 			composedAs: () => built
 		};

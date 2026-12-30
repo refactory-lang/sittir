@@ -281,7 +281,7 @@ Parsed with `adoptStyle: true`, a file's own indentation, and the line breaks at
 its start and end, become the engine's options, so edits are indented like the
 file around them.
 
-#### Portable engine
+#### Portable surface
 
 `python.createEngine({ api: 'portable' })` returns an engine over the
 cross-language vocabulary, mapped through each grammar's bindings overlay. It

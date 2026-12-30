@@ -90144,10 +90144,487 @@ const type_expression_instantiation_nullable$231_type$type = (value: string) => 
 		return b.type(b.identifier(admittedWord(value, refusedWords0, 'Type.content')));
 	return b.type(b.identifier(admittedWord(value, refusedWords0, 'Type.content')));
 };
+const argument_named$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'python lacks the feature RustDeclarations';
+		default:
+			return undefined;
+	}
+};
+const attribute$lacked = (slot: string) => {
+	switch (slot) {
+		case 'typeArguments':
+			return 'python lacks the feature TypeScriptTypes';
+		default:
+			return undefined;
+	}
+};
+const clause_case_match$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'python lacks the feature RustDeclarations';
+		default:
+			return undefined;
+	}
+};
+const clause_catch$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'python lacks the feature JavaStatements';
+		default:
+			return undefined;
+	}
+};
+const declaration_constant$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'python lacks the feature ConstantAttributes';
+		case 'declarators':
+			return 'python lacks the feature ConstantDeclaratorLists';
+		case 'names':
+		case 'values':
+			return 'python lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_function$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return null;
+		case 'bounds':
+			return 'python lacks the feature WhereClauses';
+		case 'results':
+			return 'python lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_accessor_getter$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const declaration_member_accessor_setter$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const declaration_member_constructor$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return null;
+		case 'thrown':
+			return 'python lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return null;
+		case 'bounds':
+			return 'python lacks the feature WhereClauses';
+		case 'dimensions':
+			return 'python lacks the feature ArrayDimensions';
+		case 'results':
+			return 'python lacks the feature GoDeclarations';
+		case 'thrown':
+			return 'python lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_class$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return null;
+		case 'bounds':
+			return 'python lacks the feature WhereClauses';
+		case 'dimensions':
+			return 'python lacks the feature ArrayDimensions';
+		case 'results':
+			return 'python lacks the feature GoDeclarations';
+		case 'thrown':
+			return 'python lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_class_private_name$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return null;
+		case 'bounds':
+			return 'python lacks the feature WhereClauses';
+		case 'dimensions':
+			return 'python lacks the feature ArrayDimensions';
+		case 'results':
+			return 'python lacks the feature GoDeclarations';
+		case 'thrown':
+			return 'python lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_private_name$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return null;
+		case 'bounds':
+			return 'python lacks the feature WhereClauses';
+		case 'dimensions':
+			return 'python lacks the feature ArrayDimensions';
+		case 'results':
+			return 'python lacks the feature GoDeclarations';
+		case 'thrown':
+			return 'python lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_special$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return null;
+		case 'bounds':
+			return 'python lacks the feature WhereClauses';
+		case 'dimensions':
+			return 'python lacks the feature ArrayDimensions';
+		case 'results':
+			return 'python lacks the feature GoDeclarations';
+		case 'thrown':
+			return 'python lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_static$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return null;
+		case 'bounds':
+			return 'python lacks the feature WhereClauses';
+		case 'dimensions':
+			return 'python lacks the feature ArrayDimensions';
+		case 'results':
+			return 'python lacks the feature GoDeclarations';
+		case 'thrown':
+			return 'python lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_static_private_name$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return null;
+		case 'bounds':
+			return 'python lacks the feature WhereClauses';
+		case 'dimensions':
+			return 'python lacks the feature ArrayDimensions';
+		case 'results':
+			return 'python lacks the feature GoDeclarations';
+		case 'thrown':
+			return 'python lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_parameter$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'python lacks the feature FieldAttributes';
+		case 'dimensions':
+			return 'python lacks the feature ArrayDimensions';
+		case 'names':
+			return 'python lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_class$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return null;
+		case 'bounds':
+			return 'python lacks the feature ClassWhereClauses';
+		case 'implements':
+			return 'python lacks the feature InterfaceConformance';
+		case 'permitting':
+			return 'python lacks the feature JavaDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_parameter$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'python lacks the feature EnumMemberAttributes';
+		case 'names':
+			return 'python lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_parameter_parameters$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'python lacks the feature EnumMemberAttributes';
+		case 'names':
+			return 'python lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_parameter_variadic$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'python lacks the feature EnumMemberAttributes';
+		case 'names':
+			return 'python lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_type_alias$lacked = (slot: string) => {
+	switch (slot) {
+		case 'bounds':
+			return 'python lacks the feature ItemWhereClauses';
+		default:
+			return undefined;
+	}
+};
+const declaration_variable$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'python lacks the feature JavaDeclarations';
+		case 'declarators':
+			return 'python lacks the feature DeclaratorLists';
+		case 'dimensions':
+			return 'python lacks the feature ArrayDimensions';
+		case 'names':
+		case 'values':
+			return 'python lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const expression_assignment$lacked = (slot: string) => {
+	switch (slot) {
+		case 'targets':
+		case 'values':
+			return 'python lacks the feature GoExpressions';
+		default:
+			return undefined;
+	}
+};
+const expression_assignment_compound_add$lacked = (slot: string) => {
+	switch (slot) {
+		case 'targets':
+		case 'values':
+			return 'python lacks the feature GoExpressions';
+		default:
+			return undefined;
+	}
+};
+const expression_assignment_compound_bitwise_and$lacked = (slot: string) => {
+	switch (slot) {
+		case 'targets':
+		case 'values':
+			return 'python lacks the feature GoExpressions';
+		default:
+			return undefined;
+	}
+};
+const expression_assignment_compound_bitwise_or$lacked = (slot: string) => {
+	switch (slot) {
+		case 'targets':
+		case 'values':
+			return 'python lacks the feature GoExpressions';
+		default:
+			return undefined;
+	}
+};
+const expression_assignment_compound_bitwise_xor$lacked = (slot: string) => {
+	switch (slot) {
+		case 'targets':
+		case 'values':
+			return 'python lacks the feature GoExpressions';
+		default:
+			return undefined;
+	}
+};
+const expression_assignment_compound_divide$lacked = (slot: string) => {
+	switch (slot) {
+		case 'targets':
+		case 'values':
+			return 'python lacks the feature GoExpressions';
+		default:
+			return undefined;
+	}
+};
+const expression_assignment_compound_exponent$lacked = (slot: string) => {
+	switch (slot) {
+		case 'targets':
+		case 'values':
+			return 'python lacks the feature GoExpressions';
+		default:
+			return undefined;
+	}
+};
+const expression_assignment_compound_floor_divide$lacked = (slot: string) => {
+	switch (slot) {
+		case 'targets':
+		case 'values':
+			return 'python lacks the feature GoExpressions';
+		default:
+			return undefined;
+	}
+};
+const expression_assignment_compound_matrix_multiply$lacked = (slot: string) => {
+	switch (slot) {
+		case 'targets':
+		case 'values':
+			return 'python lacks the feature GoExpressions';
+		default:
+			return undefined;
+	}
+};
+const expression_assignment_compound_modulo$lacked = (slot: string) => {
+	switch (slot) {
+		case 'targets':
+		case 'values':
+			return 'python lacks the feature GoExpressions';
+		default:
+			return undefined;
+	}
+};
+const expression_assignment_compound_multiply$lacked = (slot: string) => {
+	switch (slot) {
+		case 'targets':
+		case 'values':
+			return 'python lacks the feature GoExpressions';
+		default:
+			return undefined;
+	}
+};
+const expression_assignment_compound_shift_left$lacked = (slot: string) => {
+	switch (slot) {
+		case 'targets':
+		case 'values':
+			return 'python lacks the feature GoExpressions';
+		default:
+			return undefined;
+	}
+};
+const expression_assignment_compound_shift_right$lacked = (slot: string) => {
+	switch (slot) {
+		case 'targets':
+		case 'values':
+			return 'python lacks the feature GoExpressions';
+		default:
+			return undefined;
+	}
+};
+const expression_assignment_compound_subtract$lacked = (slot: string) => {
+	switch (slot) {
+		case 'targets':
+		case 'values':
+			return 'python lacks the feature GoExpressions';
+		default:
+			return undefined;
+	}
+};
+const expression_call_member$lacked = (slot: string) => {
+	switch (slot) {
+		case 'typeArguments':
+			return 'python lacks the feature GenericCalls';
+		default:
+			return undefined;
+	}
+};
+const expression_collection_list$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'python lacks the feature JavaExpressions';
+		case 'dimensions':
+		case 'lengths':
+			return 'python lacks the feature ArrayCreationExpressions';
+		default:
+			return undefined;
+	}
+};
+const expression_lambda$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'python lacks the feature CsharpExpressions';
+		case 'typeParameters':
+			return 'python lacks the feature GenericLambdas';
+		default:
+			return undefined;
+	}
+};
+const literal_string_concatenated$lacked = (slot: string) => {
+	switch (slot) {
+		case 'elements':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const literal_string_escape$lacked = (slot: string) => {
+	switch (slot) {
+		case 'elements':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const literal_string_text$lacked = (slot: string) => {
+	switch (slot) {
+		case 'elements':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const pattern_element_struct_field$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'python lacks the feature RustDeclarations';
+		default:
+			return undefined;
+	}
+};
+const statement_resource$lacked = (slot: string) => {
+	switch (slot) {
+		case 'handlers':
+			return 'python lacks the feature JavaStatements';
+		default:
+			return undefined;
+	}
+};
+const statement_return$lacked = (slot: string) => {
+	switch (slot) {
+		case 'values':
+			return 'python lacks the feature GoStatements';
+		default:
+			return undefined;
+	}
+};
 const argument_named$235 = (
 	input: ArmInput<PathInput<PythonMap, 'argument.named', 'named'>, argument_named$Slots>
 ): ReturnType<typeof b.keywordArgument> => {
-	refuseUnheld('argument.named', input, ['parameter', 'value']);
+	refuseUnheld('argument.named', input, ['parameter', 'value'], [], [], argument_named$lacked);
 	return b.keywordArgument({
 		parameter: argument_named$235_parameter(input.parameter),
 		value: argument_named$235_value(input.value)
@@ -90156,13 +90633,13 @@ const argument_named$235 = (
 const attribute$326 = (
 	input: ArmInput<PathInput<PythonMap, 'attribute'>, attribute$Slots>
 ): ReturnType<typeof b.decoratorPlain> => {
-	refuseUnheld('attribute', input, ['path']);
+	refuseUnheld('attribute', input, ['path'], [], [], attribute$lacked);
 	return b.decoratorPlain(input.path === undefined ? missing('attribute.path') : attribute$326_path(input.path));
 };
 const attribute$327 = (
 	input: ArmInput<PathInput<PythonMap, 'attribute'>, attribute$Slots>
 ): ReturnType<typeof b.decoratorCall> => {
-	refuseUnheld('attribute', input, ['arguments', 'path']);
+	refuseUnheld('attribute', input, ['arguments', 'path'], [], [], attribute$lacked);
 	if (input.arguments === undefined) return missing('attribute.arguments');
 	const arguments$first = (input.arguments ?? [])[0];
 	const arguments$rest = (input.arguments ?? []).slice(1);
@@ -90181,7 +90658,7 @@ const attribute$327 = (
 const attribute$328 = (
 	input: ArmInput<PathInput<PythonMap, 'attribute'>, attribute$Slots>
 ): ReturnType<typeof b.decoratorExpression> => {
-	refuseUnheld('attribute', input, ['expression']);
+	refuseUnheld('attribute', input, ['expression'], [], [], attribute$lacked);
 	return b.decoratorExpression(
 		input.expression === undefined ? missing('attribute.expression') : attribute$328_expression(input.expression)
 	);
@@ -90189,7 +90666,7 @@ const attribute$328 = (
 const clause_case_match$162 = (
 	input: ArmInput<PathInput<PythonMap, 'clause.case.match'>, clause_case_match$Slots>
 ): ReturnType<typeof b.caseClause> => {
-	refuseUnheld('clause.case.match', input, ['guard', 'pattern', 'statements']);
+	refuseUnheld('clause.case.match', input, ['guard', 'pattern', 'statements'], [], [], clause_case_match$lacked);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.caseClause({
@@ -90208,7 +90685,7 @@ const clause_case_match$162 = (
 const clause_catch$166 = (
 	input: ArmInput<PathInput<PythonMap, 'clause.catch'>, clause_catch$Slots>
 ): ReturnType<typeof b.exceptClause> => {
-	refuseUnheld('clause.catch', input, ['name', 'statements', 'type'], ['group']);
+	refuseUnheld('clause.catch', input, ['name', 'statements', 'type'], ['group'], [], clause_catch$lacked);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	const type$first = (listed(input.type) ? input.type : [])[0];
@@ -90322,7 +90799,7 @@ const comment_line$73 = (input: PathInput<PythonMap, 'comment.line'>): ReturnTyp
 const declaration_constant$302 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
 ): ReturnType<typeof b.assignmentUntyped> => {
-	refuseUnheld('declaration.constant', input, ['name', 'value']);
+	refuseUnheld('declaration.constant', input, ['name', 'value'], [], [], declaration_constant$lacked);
 	if (input.name === undefined) return missing('declaration.constant.name');
 	if (!textMatches(input.name, /^[A-Z][A-Z_0-9]*$/u))
 		throw new Error('portable build: declaration.constant with the stated name does not read as declaration.constant');
@@ -90340,7 +90817,7 @@ const declaration_constant$302 = (
 const declaration_constant$303 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
 ): ReturnType<typeof b.assignmentUninitialized> => {
-	refuseUnheld('declaration.constant', input, ['name', 'type']);
+	refuseUnheld('declaration.constant', input, ['name', 'type'], [], [], declaration_constant$lacked);
 	if (input.name === undefined) return missing('declaration.constant.name');
 	if (!textMatches(input.name, /^[A-Z][A-Z_0-9]*$/u))
 		throw new Error('portable build: declaration.constant with the stated name does not read as declaration.constant');
@@ -90357,7 +90834,7 @@ const declaration_constant$303 = (
 const declaration_constant$304 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
 ): ReturnType<typeof b.assignmentTyped> => {
-	refuseUnheld('declaration.constant', input, ['name', 'type', 'value']);
+	refuseUnheld('declaration.constant', input, ['name', 'type', 'value'], [], [], declaration_constant$lacked);
 	if (input.name === undefined) return missing('declaration.constant.name');
 	if (!textMatches(input.name, /^[A-Z][A-Z_0-9]*$/u))
 		throw new Error('portable build: declaration.constant with the stated name does not read as declaration.constant');
@@ -90380,7 +90857,9 @@ const declaration_function$171 = (
 		'declaration.function',
 		input,
 		['attributes', 'doc', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
-		['async']
+		['async'],
+		[],
+		declaration_function$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.function.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -90436,7 +90915,9 @@ const declaration_function$335 = (
 		'declaration.function',
 		input,
 		['attributes', 'doc', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
-		['async']
+		['async'],
+		[],
+		declaration_function$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.function.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -90495,7 +90976,9 @@ const declaration_function$380 = (
 		'declaration.function',
 		input,
 		['attributes', 'doc', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
-		['async']
+		['async'],
+		[],
+		declaration_function$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.function.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -90588,7 +91071,8 @@ const declaration_member_accessor_getter$380 = (
 		input,
 		['attributes', 'doc', 'name', 'statements', 'type', 'typeParameters'],
 		['async', 'override'],
-		['getter', 'override']
+		['getter', 'override'],
+		declaration_member_accessor_getter$lacked
 	);
 	if (input.$at?.override !== undefined && !(input.$modifiers ?? []).includes('override'))
 		return unset('declaration.member.accessor.getter', 'override');
@@ -90647,7 +91131,8 @@ const declaration_member_accessor_setter$380 = (
 		input,
 		['attributes', 'doc', 'name', 'parameter', 'returnType', 'statements', 'typeParameters'],
 		['async', 'override'],
-		['override', 'setter']
+		['override', 'setter'],
+		declaration_member_accessor_setter$lacked
 	);
 	if (input.$at?.override !== undefined && !(input.$modifiers ?? []).includes('override'))
 		return unset('declaration.member.accessor.setter', 'override');
@@ -90715,7 +91200,9 @@ const declaration_member_constructor$335 = (
 		'declaration.member.constructor',
 		input,
 		['attributes', 'doc', 'parameters', 'returnType', 'statements', 'typeParameters'],
-		['async']
+		['async'],
+		[],
+		declaration_member_constructor$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -90772,7 +91259,8 @@ const declaration_member_method$380 = (
 		input,
 		['attributes', 'doc', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
 		['async', 'override'],
-		['override']
+		['override'],
+		declaration_member_method$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.parameters');
 	if (input.$at?.override !== undefined && !(input.$modifiers ?? []).includes('override'))
@@ -90838,7 +91326,8 @@ const declaration_member_method_class$380 = (
 		input,
 		['attributes', 'doc', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
 		['async', 'override'],
-		['class', 'override']
+		['class', 'override'],
+		declaration_member_method_class$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.class.parameters');
 	if (input.$at?.override !== undefined && !(input.$modifiers ?? []).includes('override'))
@@ -90905,7 +91394,8 @@ const declaration_member_method_class_private_name$380 = (
 		input,
 		['attributes', 'doc', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
 		['async', 'override'],
-		['class', 'override']
+		['class', 'override'],
+		declaration_member_method_class_private_name$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.class.private_name.parameters');
 	if (input.$at?.override !== undefined && !(input.$modifiers ?? []).includes('override'))
@@ -90982,7 +91472,8 @@ const declaration_member_method_private_name$380 = (
 		input,
 		['attributes', 'doc', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
 		['async', 'override'],
-		['override']
+		['override'],
+		declaration_member_method_private_name$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.private_name.parameters');
 	if (input.$at?.override !== undefined && !(input.$modifiers ?? []).includes('override'))
@@ -91063,7 +91554,8 @@ const declaration_member_method_special$380 = (
 		input,
 		['attributes', 'doc', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
 		['async', 'override'],
-		['override']
+		['override'],
+		declaration_member_method_special$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.special.parameters');
 	if (input.$at?.override !== undefined && !(input.$modifiers ?? []).includes('override'))
@@ -91130,7 +91622,8 @@ const declaration_member_method_special$380$1 = (
 		input,
 		['attributes', 'doc', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
 		['async', 'override'],
-		['override']
+		['override'],
+		declaration_member_method_special$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.special.parameters');
 	if (input.$at?.override !== undefined && !(input.$modifiers ?? []).includes('override'))
@@ -91200,7 +91693,8 @@ const declaration_member_method_static$380 = (
 		input,
 		['attributes', 'doc', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
 		['async', 'override'],
-		['override', 'static']
+		['override', 'static'],
+		declaration_member_method_static$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.parameters');
 	if (input.$at?.override !== undefined && !(input.$modifiers ?? []).includes('override'))
@@ -91271,7 +91765,8 @@ const declaration_member_method_static_private_name$380 = (
 		input,
 		['attributes', 'doc', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
 		['async', 'override'],
-		['override', 'static']
+		['override', 'static'],
+		declaration_member_method_static_private_name$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.private_name.parameters');
 	if (input.$at?.override !== undefined && !(input.$modifiers ?? []).includes('override'))
@@ -91344,7 +91839,7 @@ const declaration_member_method_static_private_name$380 = (
 const declaration_parameter$204 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.parameter', 'parameter'>, declaration_parameter$Slots>
 ): ReturnType<typeof b.defaultParameter> => {
-	refuseUnheld('declaration.parameter', input, ['default', 'name']);
+	refuseUnheld('declaration.parameter', input, ['default', 'name'], [], [], declaration_parameter$lacked);
 	return b.defaultParameter({
 		name: input.name === undefined ? missing('declaration.parameter.name') : declaration_parameter$204_name(input.name),
 		default:
@@ -91356,7 +91851,7 @@ const declaration_parameter$204 = (
 const declaration_parameter$205 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.parameter', 'parameter'>, declaration_parameter$Slots>
 ): ReturnType<typeof b.typedDefaultParameter> => {
-	refuseUnheld('declaration.parameter', input, ['default', 'name', 'type']);
+	refuseUnheld('declaration.parameter', input, ['default', 'name', 'type'], [], [], declaration_parameter$lacked);
 	return b.typedDefaultParameter({
 		name: input.name === undefined ? missing('declaration.parameter.name') : declaration_parameter$205_name(input.name),
 		type: input.type === undefined ? missing('declaration.parameter.type') : declaration_parameter$205_type(input.type),
@@ -91369,7 +91864,7 @@ const declaration_parameter$205 = (
 const declaration_parameter$228 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.parameter', 'parameter'>, declaration_parameter$Slots>
 ): ReturnType<typeof b.typedParameter> => {
-	refuseUnheld('declaration.parameter', input, ['name', 'type']);
+	refuseUnheld('declaration.parameter', input, ['name', 'type'], [], [], declaration_parameter$lacked);
 	return b.typedParameter({
 		name: input.name === undefined ? missing('declaration.parameter.name') : declaration_parameter$228_name(input.name),
 		type: input.type === undefined ? missing('declaration.parameter.type') : declaration_parameter$228_type(input.type)
@@ -91378,7 +91873,14 @@ const declaration_parameter$228 = (
 const declaration_type_class$180 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.type.class', 'class' | 'type.class'>, declaration_type_class$Slots>
 ): ReturnType<typeof b.classDefinition> => {
-	refuseUnheld('declaration.type.class', input, ['attributes', 'bases', 'doc', 'members', 'name', 'typeParameters']);
+	refuseUnheld(
+		'declaration.type.class',
+		input,
+		['attributes', 'bases', 'doc', 'members', 'name', 'typeParameters'],
+		[],
+		[],
+		declaration_type_class$lacked
+	);
 	if (input.members === undefined) return missing('declaration.type.class.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -91430,7 +91932,14 @@ const declaration_type_parameter$331 = (
 		declaration_type_parameter$Slots
 	>
 ): ReturnType<typeof b.typeParamTypeVar> => {
-	refuseUnheld('declaration.type_parameter', input, ['bounds', 'default', 'name']);
+	refuseUnheld(
+		'declaration.type_parameter',
+		input,
+		['bounds', 'default', 'name'],
+		[],
+		[],
+		declaration_type_parameter$lacked
+	);
 	const bounds$only = declaration_type_parameter$331_bounds$only(input.bounds);
 	if (bounds$only !== undefined || (input.bounds ?? []).length === 0)
 		return b.typeParamTypeVar({
@@ -91451,7 +91960,14 @@ const declaration_type_parameter_parameters$333 = (
 		declaration_type_parameter_parameters$Slots
 	>
 ): ReturnType<typeof b.typeParamParamSpec> => {
-	refuseUnheld('declaration.type_parameter.parameters', input, ['default', 'name']);
+	refuseUnheld(
+		'declaration.type_parameter.parameters',
+		input,
+		['default', 'name'],
+		[],
+		[],
+		declaration_type_parameter_parameters$lacked
+	);
 	return b.typeParamParamSpec({
 		name: declaration_type_parameter_parameters$333_name(input.name),
 		default: input.default === undefined ? undefined : declaration_type_parameter_parameters$333_default(input.default)
@@ -91463,7 +91979,14 @@ const declaration_type_parameter_variadic$332 = (
 		declaration_type_parameter_variadic$Slots
 	>
 ): ReturnType<typeof b.typeParamTypeVarTuple> => {
-	refuseUnheld('declaration.type_parameter.variadic', input, ['default', 'name']);
+	refuseUnheld(
+		'declaration.type_parameter.variadic',
+		input,
+		['default', 'name'],
+		[],
+		[],
+		declaration_type_parameter_variadic$lacked
+	);
 	return b.typeParamTypeVarTuple({
 		name: declaration_type_parameter_variadic$332_name(input.name),
 		default: input.default === undefined ? undefined : declaration_type_parameter_variadic$332_default(input.default)
@@ -91472,7 +91995,14 @@ const declaration_type_parameter_variadic$332 = (
 const declaration_type_type_alias$179 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
 ): ReturnType<typeof b.typeAliasStatement> => {
-	refuseUnheld('declaration.type.type_alias', input, ['name', 'typeParameters', 'value']);
+	refuseUnheld(
+		'declaration.type.type_alias',
+		input,
+		['name', 'typeParameters', 'value'],
+		[],
+		[],
+		declaration_type_type_alias$lacked
+	);
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	return b.typeAliasStatement({
@@ -91501,7 +92031,7 @@ const declaration_type_type_alias$179 = (
 const declaration_variable$302 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
 ): ReturnType<typeof b.assignmentUntyped> => {
-	refuseUnheld('declaration.variable', input, ['name', 'value']);
+	refuseUnheld('declaration.variable', input, ['name', 'value'], [], [], declaration_variable$lacked);
 	if (textMatches(input.name, /^[A-Z][A-Z_0-9]*$/u))
 		throw new Error('portable build: declaration.variable with the stated name does not read as declaration.variable');
 	return b.assignmentUntyped({
@@ -91513,7 +92043,7 @@ const declaration_variable$302 = (
 const declaration_variable$303 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
 ): ReturnType<typeof b.assignmentUninitialized> => {
-	refuseUnheld('declaration.variable', input, ['name', 'type']);
+	refuseUnheld('declaration.variable', input, ['name', 'type'], [], [], declaration_variable$lacked);
 	if (textMatches(input.name, /^[A-Z][A-Z_0-9]*$/u))
 		throw new Error('portable build: declaration.variable with the stated name does not read as declaration.variable');
 	return b.assignmentUninitialized({
@@ -91524,7 +92054,7 @@ const declaration_variable$303 = (
 const declaration_variable$304 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
 ): ReturnType<typeof b.assignmentTyped> => {
-	refuseUnheld('declaration.variable', input, ['name', 'type', 'value']);
+	refuseUnheld('declaration.variable', input, ['name', 'type', 'value'], [], [], declaration_variable$lacked);
 	if (textMatches(input.name, /^[A-Z][A-Z_0-9]*$/u))
 		throw new Error('portable build: declaration.variable with the stated name does not read as declaration.variable');
 	return b.assignmentTyped({
@@ -91685,7 +92215,7 @@ const element_spread_parenthesized$182 = (
 const expression_assignment$149 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
 ): ReturnType<typeof b.namedExpression> => {
-	refuseUnheld('expression.assignment', input, ['left', 'right']);
+	refuseUnheld('expression.assignment', input, ['left', 'right'], [], [], expression_assignment$lacked);
 	return b.namedExpression({
 		left: input.left === undefined ? missing('expression.assignment.left') : expression_assignment$149_left(input.left),
 		right:
@@ -91698,7 +92228,14 @@ const expression_assignment_compound_add$220 = (
 		expression_assignment_compound_add$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
-	refuseUnheld('expression.assignment.compound.add', input, ['left', 'right']);
+	refuseUnheld(
+		'expression.assignment.compound.add',
+		input,
+		['left', 'right'],
+		[],
+		[],
+		expression_assignment_compound_add$lacked
+	);
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_add$220_left(input.left),
 		right: expression_assignment_compound_add$220_right(input.right),
@@ -91711,7 +92248,14 @@ const expression_assignment_compound_bitwise_and$220 = (
 		expression_assignment_compound_bitwise_and$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
-	refuseUnheld('expression.assignment.compound.bitwise_and', input, ['left', 'right']);
+	refuseUnheld(
+		'expression.assignment.compound.bitwise_and',
+		input,
+		['left', 'right'],
+		[],
+		[],
+		expression_assignment_compound_bitwise_and$lacked
+	);
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_bitwise_and$220_left(input.left),
 		right: expression_assignment_compound_bitwise_and$220_right(input.right),
@@ -91724,7 +92268,14 @@ const expression_assignment_compound_bitwise_or$220 = (
 		expression_assignment_compound_bitwise_or$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
-	refuseUnheld('expression.assignment.compound.bitwise_or', input, ['left', 'right']);
+	refuseUnheld(
+		'expression.assignment.compound.bitwise_or',
+		input,
+		['left', 'right'],
+		[],
+		[],
+		expression_assignment_compound_bitwise_or$lacked
+	);
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_bitwise_or$220_left(input.left),
 		right: expression_assignment_compound_bitwise_or$220_right(input.right),
@@ -91737,7 +92288,14 @@ const expression_assignment_compound_bitwise_xor$220 = (
 		expression_assignment_compound_bitwise_xor$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
-	refuseUnheld('expression.assignment.compound.bitwise_xor', input, ['left', 'right']);
+	refuseUnheld(
+		'expression.assignment.compound.bitwise_xor',
+		input,
+		['left', 'right'],
+		[],
+		[],
+		expression_assignment_compound_bitwise_xor$lacked
+	);
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_bitwise_xor$220_left(input.left),
 		right: expression_assignment_compound_bitwise_xor$220_right(input.right),
@@ -91750,7 +92308,14 @@ const expression_assignment_compound_divide$220 = (
 		expression_assignment_compound_divide$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
-	refuseUnheld('expression.assignment.compound.divide', input, ['left', 'right']);
+	refuseUnheld(
+		'expression.assignment.compound.divide',
+		input,
+		['left', 'right'],
+		[],
+		[],
+		expression_assignment_compound_divide$lacked
+	);
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_divide$220_left(input.left),
 		right: expression_assignment_compound_divide$220_right(input.right),
@@ -91763,7 +92328,14 @@ const expression_assignment_compound_exponent$220 = (
 		expression_assignment_compound_exponent$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
-	refuseUnheld('expression.assignment.compound.exponent', input, ['left', 'right']);
+	refuseUnheld(
+		'expression.assignment.compound.exponent',
+		input,
+		['left', 'right'],
+		[],
+		[],
+		expression_assignment_compound_exponent$lacked
+	);
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_exponent$220_left(input.left),
 		right: expression_assignment_compound_exponent$220_right(input.right),
@@ -91776,7 +92348,14 @@ const expression_assignment_compound_floor_divide$220 = (
 		expression_assignment_compound_floor_divide$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
-	refuseUnheld('expression.assignment.compound.floor_divide', input, ['left', 'right']);
+	refuseUnheld(
+		'expression.assignment.compound.floor_divide',
+		input,
+		['left', 'right'],
+		[],
+		[],
+		expression_assignment_compound_floor_divide$lacked
+	);
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_floor_divide$220_left(input.left),
 		right: expression_assignment_compound_floor_divide$220_right(input.right),
@@ -91789,7 +92368,14 @@ const expression_assignment_compound_matrix_multiply$220 = (
 		expression_assignment_compound_matrix_multiply$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
-	refuseUnheld('expression.assignment.compound.matrix_multiply', input, ['left', 'right']);
+	refuseUnheld(
+		'expression.assignment.compound.matrix_multiply',
+		input,
+		['left', 'right'],
+		[],
+		[],
+		expression_assignment_compound_matrix_multiply$lacked
+	);
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_matrix_multiply$220_left(input.left),
 		right: expression_assignment_compound_matrix_multiply$220_right(input.right),
@@ -91802,7 +92388,14 @@ const expression_assignment_compound_modulo$220 = (
 		expression_assignment_compound_modulo$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
-	refuseUnheld('expression.assignment.compound.modulo', input, ['left', 'right']);
+	refuseUnheld(
+		'expression.assignment.compound.modulo',
+		input,
+		['left', 'right'],
+		[],
+		[],
+		expression_assignment_compound_modulo$lacked
+	);
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_modulo$220_left(input.left),
 		right: expression_assignment_compound_modulo$220_right(input.right),
@@ -91815,7 +92408,14 @@ const expression_assignment_compound_multiply$220 = (
 		expression_assignment_compound_multiply$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
-	refuseUnheld('expression.assignment.compound.multiply', input, ['left', 'right']);
+	refuseUnheld(
+		'expression.assignment.compound.multiply',
+		input,
+		['left', 'right'],
+		[],
+		[],
+		expression_assignment_compound_multiply$lacked
+	);
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_multiply$220_left(input.left),
 		right: expression_assignment_compound_multiply$220_right(input.right),
@@ -91828,7 +92428,14 @@ const expression_assignment_compound_shift_left$220 = (
 		expression_assignment_compound_shift_left$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
-	refuseUnheld('expression.assignment.compound.shift_left', input, ['left', 'right']);
+	refuseUnheld(
+		'expression.assignment.compound.shift_left',
+		input,
+		['left', 'right'],
+		[],
+		[],
+		expression_assignment_compound_shift_left$lacked
+	);
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_shift_left$220_left(input.left),
 		right: expression_assignment_compound_shift_left$220_right(input.right),
@@ -91841,7 +92448,14 @@ const expression_assignment_compound_shift_right$220 = (
 		expression_assignment_compound_shift_right$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
-	refuseUnheld('expression.assignment.compound.shift_right', input, ['left', 'right']);
+	refuseUnheld(
+		'expression.assignment.compound.shift_right',
+		input,
+		['left', 'right'],
+		[],
+		[],
+		expression_assignment_compound_shift_right$lacked
+	);
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_shift_right$220_left(input.left),
 		right: expression_assignment_compound_shift_right$220_right(input.right),
@@ -91854,7 +92468,14 @@ const expression_assignment_compound_subtract$220 = (
 		expression_assignment_compound_subtract$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignment> => {
-	refuseUnheld('expression.assignment.compound.subtract', input, ['left', 'right']);
+	refuseUnheld(
+		'expression.assignment.compound.subtract',
+		input,
+		['left', 'right'],
+		[],
+		[],
+		expression_assignment_compound_subtract$lacked
+	);
 	return b.augmentedAssignment({
 		left: expression_assignment_compound_subtract$220_left(input.left),
 		right: expression_assignment_compound_subtract$220_right(input.right),
@@ -92430,7 +93051,7 @@ const expression_call_member$227 = (
 		expression_call_member$Slots
 	>
 ): ReturnType<typeof b.call> => {
-	refuseUnheld('expression.call.member', input, ['arguments', 'callee']);
+	refuseUnheld('expression.call.member', input, ['arguments', 'callee'], [], [], expression_call_member$lacked);
 	if (input.arguments === undefined) return missing('expression.call.member.arguments');
 	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
 	const arguments$rest = (listed(input.arguments) ? input.arguments : []).slice(1);
@@ -92454,7 +93075,7 @@ const expression_collection_list$236 = (
 		expression_collection_list$Slots
 	>
 ): ReturnType<typeof b.list> => {
-	refuseUnheld('expression.collection.list', input, ['elements']);
+	refuseUnheld('expression.collection.list', input, ['elements'], [], [], expression_collection_list$lacked);
 	const elements$first = (input.elements ?? [])[0];
 	const elements$rest = (input.elements ?? []).slice(1);
 	return b.list(
@@ -92715,7 +93336,7 @@ const expression_interpolation_format$257 = (
 const expression_lambda$218 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 ): ReturnType<typeof b.lambda> => {
-	refuseUnheld('expression.lambda', input, ['body', 'parameters']);
+	refuseUnheld('expression.lambda', input, ['body', 'parameters'], [], [], expression_lambda$lacked);
 	const parameters$first = (listed(input.parameters) ? input.parameters : [])[0];
 	const parameters$rest = (listed(input.parameters) ? input.parameters : []).slice(1);
 	return b.lambda({
@@ -93084,7 +93705,7 @@ const literal_string_concatenated$250 = (
 		literal_string_concatenated$Slots
 	>
 ): ReturnType<typeof b.concatenatedString> => {
-	refuseUnheld('literal.string.concatenated', input, ['strings']);
+	refuseUnheld('literal.string.concatenated', input, ['strings'], [], [], literal_string_concatenated$lacked);
 	if (input.strings === undefined) return missing('literal.string.concatenated.strings');
 	return b.concatenatedString(
 		...atLeast(
@@ -93097,28 +93718,28 @@ const literal_string_concatenated$250 = (
 const literal_string_escape$105 = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceUnicodeFixed> => {
-	refuseUnheld('literal.string.escape', input, ['$value']);
+	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	const text = typeof input === 'string' ? input : input.$value;
 	return b.escapeSequenceUnicodeFixed(text);
 };
 const literal_string_escape$106 = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceUnicodeWide> => {
-	refuseUnheld('literal.string.escape', input, ['$value']);
+	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	const text = typeof input === 'string' ? input : input.$value;
 	return b.escapeSequenceUnicodeWide(text);
 };
 const literal_string_escape$107 = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceHex> => {
-	refuseUnheld('literal.string.escape', input, ['$value']);
+	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	const text = typeof input === 'string' ? input : input.$value;
 	return b.escapeSequenceHex(text);
 };
 const literal_string_escape$108 = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceOctal> => {
-	refuseUnheld('literal.string.escape', input, ['$value']);
+	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	const text = typeof input === 'string' ? input : input.$value;
 	if (typeof text !== 'string') return unbuilt('literal.string.escape.$value', text);
 	return b.escapeSequenceOctal(text);
@@ -93126,28 +93747,28 @@ const literal_string_escape$108 = (
 const literal_string_escape$109 = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceLineBreak> => {
-	refuseUnheld('literal.string.escape', input, ['$value']);
+	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	const text = typeof input === 'string' ? input : input.$value;
 	return b.escapeSequenceLineBreak(text);
 };
 const literal_string_escape$110 = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceSimple> => {
-	refuseUnheld('literal.string.escape', input, ['$value']);
+	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	const text = typeof input === 'string' ? input : input.$value;
 	return b.escapeSequenceSimple(text);
 };
 const literal_string_escape$111 = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceNamed> => {
-	refuseUnheld('literal.string.escape', input, ['$value']);
+	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	const text = typeof input === 'string' ? input : input.$value;
 	return b.escapeSequenceNamed(text);
 };
 const literal_string_escape$127 = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeInterpolation> => {
-	refuseUnheld('literal.string.escape', input, ['$value']);
+	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	return b.escapeInterpolation(typeof input === 'string' ? input : input.$value);
 };
 const literal_string_interpolated$251 = (
@@ -93275,7 +93896,7 @@ const literal_string_raw_multiline$251 = (
 const literal_string_text$126 = (
 	input: PathInput<PythonMap, 'literal.string.text', 'text'>
 ): ReturnType<typeof b.stringFragment> => {
-	refuseUnheld('literal.string.text', input, ['$value']);
+	refuseUnheld('literal.string.text', input, ['$value'], [], [], literal_string_text$lacked);
 	return b.stringFragment(typeof input === 'string' ? input : input.$value);
 };
 const literal_string_unicode$251 = (
@@ -93346,7 +93967,14 @@ const pattern_element_spread_map$301 = (
 const pattern_element_struct_field$195 = (
 	input: ArmInput<PathInput<PythonMap, 'pattern.element.struct.field', 'field'>, pattern_element_struct_field$Slots>
 ): ReturnType<typeof b.keywordPattern> => {
-	refuseUnheld('pattern.element.struct.field', input, ['member', 'pattern']);
+	refuseUnheld(
+		'pattern.element.struct.field',
+		input,
+		['member', 'pattern'],
+		[],
+		[],
+		pattern_element_struct_field$lacked
+	);
 	const pattern$given = input.pattern;
 	if (
 		typeof pattern$given === 'object' &&
@@ -93927,7 +94555,7 @@ const statement_print$286 = (
 const statement_resource$168 = (
 	input: ArmInput<PathInput<PythonMap, 'statement.resource', 'resource'>, statement_resource$Slots>
 ): ReturnType<typeof b.withStatement> => {
-	refuseUnheld('statement.resource', input, ['resources', 'statements'], ['async']);
+	refuseUnheld('statement.resource', input, ['resources', 'statements'], ['async'], [], statement_resource$lacked);
 	if (input.resources === undefined) return missing('statement.resource.resources');
 	const resources$first = (input.resources ?? [])[0];
 	const resources$rest = (input.resources ?? []).slice(1);
@@ -93960,7 +94588,7 @@ const statement_resource$168 = (
 const statement_return$151 = (
 	input: ArmInput<PathInput<PythonMap, 'statement.return', 'return'>, statement_return$Slots>
 ): ReturnType<typeof b.returnStatement> => {
-	refuseUnheld('statement.return', input, ['expression']);
+	refuseUnheld('statement.return', input, ['expression'], [], [], statement_return$lacked);
 	return b.returnStatement(
 		input.expression === undefined ? undefined : statement_return$151_expression(input.expression)
 	);

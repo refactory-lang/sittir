@@ -10733,8 +10733,8 @@ Whether a separated list's builder takes an options object: a separator kind to 
 
 The keys a list's options object may carry, `separator` and/or `delimiter`,
 derived once from the surface flags. The strict factory's options-first test,
-the coercer's options split, the list's `$with` option setters
-and the base list type's option storage
+the coercer's options split, the return type of a seat over a list,
+the list's `$with` option setters and the base list type's option storage
 (`listOptionStorageSignatures`) all read it, so they never disagree on what
 counts as an option.
 
@@ -13178,7 +13178,7 @@ The slots a fold's builder gives values for, in the order its config lists them:
 
 ### `packages/codegen/src/emitters/factories.ts::FoldInput`
 
-Where a fold builder's input holds its slots: `slots`, each slot in a type parameter of its own (the strict builders); `config`, one config, or the value of the slot the builder takes directly (`direct`); `value`, one slot's value or a config holding it; `items`, a list builder's arguments, with whether options may lead them (`options`) and whether a lone config may hold them under the slot's key (`keyed`).
+Where a fold builder's input holds its slots: `slots`, each slot in a type parameter of its own (the strict builders); `config`, one config, or the value of the slot the builder takes directly (`direct`); `value`, one slot's value or a config holding it; `items`, a list builder's arguments, with the option keys an object that leads them may hold, none where the list takes no options (`options`), and whether a lone config may hold them under the slot's key (`keyed`).
 
 ### `packages/codegen/src/emitters/factories.ts::foldBuiltType`
 
@@ -13186,7 +13186,7 @@ The return type of a fold's builder, strict or loose, or `undefined` for a kind 
 
 ### `packages/codegen/src/emitters/factories.ts::foldItemsBuiltType`
 
-The return type of a fold's builder that takes a list's items as its arguments (`foldBuiltType` over `FoldItems`), or `undefined` for a kind that is no fold. `items` is the kind whose builder takes the items: the node itself for a list, or the list it forwards to. That kind decides whether an options object may lead the arguments. `keyed` says whether a lone config may hold the items under the slot's key, which the loose builders take and the strict ones don't. The loose coercers and both surfaces' seats (`polymorphs.ts::seatedDeclarationOf`) write the type through it.
+The return type of a fold's builder that takes a list's items as its arguments (`foldBuiltType` over `FoldItems`), or `undefined` for a kind that is no fold. `items` is the kind whose builder takes the items: the node itself for a list, or the list it forwards to. That kind decides which option keys an object that leads the arguments may hold (`listOptionKeys` or `leadingOptionsOf`), and `FoldItems` takes those keys: a seat also takes a group config as an item, and only an object whose keys are all options is skipped. Coercers and seats pass the same keys. `keyed` says whether a lone config may hold the items under the slot's key, which the loose builders take and the strict ones don't. The loose coercers and both surfaces' seats (`polymorphs.ts::seatedDeclarationOf`) write the type through it.
 
 ### `packages/codegen/src/emitters/factories.ts::forwardedFoldType`
 
@@ -13557,6 +13557,18 @@ What a grammar's guards module (`portable/is.ts`) is emitted from: its paths, an
 ### `packages/codegen/src/emitters/inputs/portable-is.ts::GuardedPath`
 
 One path a guard is written for: the kinds that decide it, those of which only some nodes read there, and, where there are any of those, the name of its test, which the guards module declares and the query module imports. `texts` are the texts a claim reads there, which no kind spells (`guarded-paths.ts::textsClaimedAt`).
+
+### `packages/codegen/src/emitters/inputs/portable-structures.ts::PortableStructuresEmitInput`
+
+What a grammar's structures module (`portable/structures.ts`) is emitted from: the paths the language reads, and `unread`, the other paths of the contract's tree, each with the `$path`s its guard holds for, whether it is a namespace, and the read paths that state its facts (`readsStating`).
+
+### `packages/codegen/src/emitters/inputs/portable-structures.ts::StructuredPath`
+
+A path and the `$path`s of the structures its guard holds for.
+
+### `packages/codegen/src/emitters/pinned/portable-structures.ts::emitPortableStructures`
+
+Writes a grammar's structures module through the pinned builders: `portableStructures(is, kinds)`, the guards of the portable surface, which is the language's guard at each path wrapped so that it also holds for a structure with a `$path` of that path (`structureGuard`). A path's test is `pathsUnder` of the path, or, where an alias or facts in another order add to it, an arrow that tests each root and listed `$path`. A path of the contract's tree that the language has no spelling of gets, in place of a language guard, its guards at the read paths that state the path's facts, or `unreadGuard` where none does, and in the surface's `kinds` a `pathKind` or `namespaceKind`, so both trees of a contract are whole on every language. `kinds` rewrites only the branches that hold such a path and spreads the rest from the language's. It is a module of its own so that only a program that makes a portable surface loads it.
 
 ### `packages/codegen/src/emitters/inputs/portable-is.ts::GuardedKind`
 

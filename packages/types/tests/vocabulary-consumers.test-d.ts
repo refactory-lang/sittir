@@ -28,6 +28,7 @@ import type {
 	Identifier,
 	Literal,
 	Missing,
+	MultiwayBranch,
 	OptionalMembers,
 	Pattern,
 	ScopedVisibility,
@@ -44,19 +45,26 @@ import type { Paths } from '../src/vocabulary/map.ts';
 type Core = Contract<{}>;
 
 // An ordinary function needs a name and parameters, nothing accessor-shaped.
-export function fn(name: Identifier.Any<Core>): Declaration.Function<Core> {
+export function fn(name: Declaration.Function<Core>['name']): Declaration.Function<Core> {
+	return { $path: 'declaration.function', name, parameters: [] };
+}
+
+// A level union is everything the vocabulary has at a level, so it holds kinds a contract lacks, and a slot refuses it: what
+// a place holds is named by indexing the place.
+export function anyName(name: Identifier.Any<Core>): Declaration.Function<Core> {
+	// @ts-expect-error `Identifier.Any<Core>` holds a qualified alias, which `Core` lacks
 	return { $path: 'declaration.function', name, parameters: [] };
 }
 
 // A method without an accessor is a plain method, and every method has a name and parameters.
-export function method(name: Identifier.Any<Core>): Declaration.Member.Method<Core> {
+export function method(name: Declaration.Member.Method<Core>['name']): Declaration.Member.Method<Core> {
 	return { $path: 'declaration.member.method', name, parameters: [] };
 }
 export function nameless(): Declaration.Member.Method<Core> {
 	// @ts-expect-error a method supplies its name
 	return { $path: 'declaration.member.method', parameters: [] };
 }
-export function parameterless(name: Identifier.Any<Core>): Declaration.Member.Method<Core> {
+export function parameterless(name: Declaration.Member.Method<Core>['name']): Declaration.Member.Method<Core> {
 	// @ts-expect-error a method supplies its parameters
 	return { $path: 'declaration.member.method', name };
 }
@@ -95,11 +103,11 @@ export const bareOptional: Paths<Bare>['declaration.member.field.optional'] = {
 };
 
 // An owner's access level is its refinement kind, and no slot holds the level. A deeper level refines it further.
-export function crateFn(name: Identifier.Any<Composed>): Declaration.Function.Public.Internal<Composed> {
+export function crateFn(name: Declaration.Function.Public.Internal<Composed>['name']): Declaration.Function.Public.Internal<Composed> {
 	return { $path: 'declaration.function.public.internal', name, parameters: [] };
 }
 export const anyPublic: Declaration.Function.Public.Any<Composed> = crateFn({ $path: 'identifier.simple', $value: 'f' });
-export function privateFn(name: Identifier.Any<Composed>): Declaration.Function.Private<Composed> {
+export function privateFn(name: Declaration.Function.Private<Composed>['name']): Declaration.Function.Private<Composed> {
 	return {
 		$path: 'declaration.function.private',
 		name,
@@ -109,7 +117,7 @@ export function privateFn(name: Identifier.Any<Composed>): Declaration.Function.
 	};
 }
 // The restricted level adds the path it names, and every owner's restricted refinement has it.
-export function superFn(name: Identifier.Any<Composed>, path: Identifier.Any<Composed>): Declaration.Function.Public.Restricted<Composed> {
+export function superFn(name: Declaration.Function.Public.Restricted<Composed>['name'], path: Declaration.Function.Public.Restricted<Composed>['path']): Declaration.Function.Public.Restricted<Composed> {
 	return { $path: 'declaration.function.public.restricted', name, parameters: [], path };
 }
 // @ts-expect-error a restricted level names where it reaches
@@ -137,10 +145,10 @@ export const bareAsync: Declaration.Function<Bare> = {
 };
 
 // A call carries no operator; a binary expression carries no arguments.
-export function call(callee: Identifier.Any<Core>): Expression.Call<Core> {
+export function call(callee: Expression.Call<Core>['callee']): Expression.Call<Core> {
 	return { $path: 'expression.call', callee, arguments: [] };
 }
-export function binary(left: Identifier.Any<Core>, right: Identifier.Any<Core>): Expression.Binary<Core> {
+export function binary(left: Expression.Binary<Core>['left'], right: Expression.Binary<Core>['right']): Expression.Binary<Core> {
 	return { $path: 'expression.binary', left, right };
 }
 
@@ -156,14 +164,14 @@ export function restatedAdd(): Expression.Binary.Arithmetic.Add<Core> {
 	};
 }
 // The unrefined binary expression keeps the operator it reads.
-export function unrefined(left: Identifier.Any<Core>, right: Identifier.Any<Core>): Expression.Binary<Core> {
+export function unrefined(left: Expression.Binary<Core>['left'], right: Expression.Binary<Core>['right']): Expression.Binary<Core> {
 	return { $path: 'expression.binary', left, operator: '+', right };
 }
 
-export function equal(left: Identifier.Any<Core>, right: Identifier.Any<Core>): Expression.Binary.Comparison.Equal<Core> {
+export function equal(left: Expression.Binary.Comparison.Equal<Core>['left'], right: Expression.Binary.Comparison.Equal<Core>['right']): Expression.Binary.Comparison.Equal<Core> {
 	return { $path: 'expression.binary.comparison.equal', left, right };
 }
-export function restatedEqual(left: Identifier.Any<Core>, right: Identifier.Any<Core>): Expression.Binary.Comparison.Equal<Core> {
+export function restatedEqual(left: Expression.Binary.Comparison.Equal<Core>['left'], right: Expression.Binary.Comparison.Equal<Core>['right']): Expression.Binary.Comparison.Equal<Core> {
 	return {
 		...equal(left, right),
 		// @ts-expect-error the equality refinement has no operator slot
@@ -172,10 +180,10 @@ export function restatedEqual(left: Identifier.Any<Core>, right: Identifier.Any<
 }
 
 // Equality is strict in every language; typescript's coercing `==` is a comparison of its own, never an equality.
-export function looseEqual(left: Identifier.Any<Core>, right: Identifier.Any<Core>): Expression.Binary.Comparison.LooseEqual<Core> {
+export function looseEqual(left: Expression.Binary.Comparison.LooseEqual<Core>['left'], right: Expression.Binary.Comparison.LooseEqual<Core>['right']): Expression.Binary.Comparison.LooseEqual<Core> {
 	return { $path: 'expression.binary.comparison.loose_equal', left, right };
 }
-export function looseAsEqual(left: Identifier.Any<Core>, right: Identifier.Any<Core>): Expression.Binary.Comparison.Equal<Core> {
+export function looseAsEqual(left: Expression.Binary.Comparison.LooseEqual<Core>['left'], right: Expression.Binary.Comparison.LooseEqual<Core>['right']): Expression.Binary.Comparison.Equal<Core> {
 	// @ts-expect-error a coercing comparison is not an equality
 	return { $path: 'expression.binary.comparison.loose_equal', left, right };
 }
@@ -221,28 +229,30 @@ export function declaredModuleAsFile(m: Declaration.Module<Core>): File<Core> {
 }
 
 // A loop family: the shared for-each is a refinement of loop, needs its subject, and holds its statements.
-export function forEach(iterable: Identifier.Any<Targets>, statements: Statement.Loop.ForEach<Targets>['statements']): Statement.Loop.ForEach<Targets> {
+export function forEach(iterable: Statement.Loop.ForEach<Targets>['iterable'], statements: Statement.Loop.ForEach<Targets>['statements']): Statement.Loop.ForEach<Targets> {
 	return { $path: 'statement.loop.for_each', iterable, statements };
 }
-export function forEachBody(iterable: Identifier.Any<Targets>, body: Statement.Block<Targets>): Statement.Loop.ForEach<Targets> {
+export function forEachBody(iterable: Statement.Loop.ForEach<Targets>['iterable'], body: Statement.Block<Targets>): Statement.Loop.ForEach<Targets> {
 	// @ts-expect-error a loop holds its statements, not a block
 	return { $path: 'statement.loop.for_each', iterable, body };
 }
 
+type Switching = Contract<MultiwayBranch>;
+
 // A switch holds its cases, each naming its labels, and its default is a case labelled by the default label; a match case is no clause of a switch.
-export function switchCases(labels: Clause.Case.Switch<Core>['labels']): Statement.Switch<Core>['cases'] {
+export function switchCases(labels: Clause.Case.Switch<Switching>['labels']): Statement.Switch<Switching>['cases'] {
 	return [
 		{ $path: 'clause.case.switch', labels },
 		{ $path: 'clause.case.switch', labels: [{ $path: 'clause.case.label.default' }] }
 	];
 }
-export function matchInSwitch(c: Clause.Case.Match<Core>): Statement.Switch<Core>['cases'] {
+export function matchInSwitch(c: Clause.Case.Match<Switching>): Statement.Switch<Switching>['cases'] {
 	// @ts-expect-error a match case is no clause of a switch
 	return [c];
 }
 
 // A handler is one kind in every language: it names what it binds and the type it catches, and holds its statements.
-export function handler(name: Identifier.Any<Core>, type: Type.Any<Core>, statements: NonNullable<Clause.Catch<Core>['statements']>): Clause.Catch<Core> {
+export function handler(name: Clause.Catch<Core>['name'], type: Clause.Catch<Core>['type'], statements: NonNullable<Clause.Catch<Core>['statements']>): Clause.Catch<Core> {
 	return { $path: 'clause.catch', name, type, statements };
 }
 export function handlerException(c: Clause.Catch<Core>): unknown {
@@ -253,7 +263,7 @@ export function handlerException(c: Clause.Catch<Core>): unknown {
 // A slot reads as its default under a contract: a kind of its namespace, the text of a token it admits, or an unclaimed
 // kind's low-level node, told apart by `typeof` and `$path`.
 export function nameKind(f: Declaration.Function<Core>): string {
-	const name: Identifier.Any<Core> | Unmapped = f.name;
+	const name: Declaration.Function<Core>['name'] = f.name;
 	return typeof name === 'string' ? name : '$path' in name ? name.$path : 'unmapped';
 }
 
@@ -287,13 +297,13 @@ export function unchecked(any: Text<Core, 'type.primitive.unchecked'>): Type.Pri
 
 // A hole in a list literal or list pattern is null, and only a context composing elisions admits one.
 type Elided = Contract<Elisions>;
-export function elided(x: Expression.Any<Elided>, p: Pattern.Any<Elided>): readonly [Expression.Collection.List<Elided>, Pattern.Expression.Collection.List<Elided>] {
+export function elided(x: NonNullable<Expression.Collection.List<Elided>['elements']>[number], p: NonNullable<Pattern.Expression.Collection.List<Elided>['elements']>[number]): readonly [Expression.Collection.List<Elided>, Pattern.Expression.Collection.List<Elided>] {
 	return [
 		{ $path: 'expression.collection.list', elements: [x, null, x] },
 		{ $path: 'pattern.expression.collection.list', elements: [p, null, p] }
 	];
 }
-export function unelided(x: Expression.Any<Bare>): Expression.Collection.List<Bare> {
+export function unelided(x: NonNullable<Expression.Collection.List<Bare>['elements']>[number]): Expression.Collection.List<Bare> {
 	// @ts-expect-error a context without elisions has no holes
 	return { $path: 'expression.collection.list', elements: [x, null, x] };
 }

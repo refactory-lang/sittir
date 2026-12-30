@@ -945,6 +945,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	let slotFunctions: Functions = new Map();
 	let itemTypes = new Map<string, ItemType>();
 	let armFunctions: Functions = new Map();
+	let lackedFunctions: Functions = new Map();
 	let writtenCases = new Map<string, SwitchCases>();
 	let grew = false;
 
@@ -2150,20 +2151,32 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const texts = textInputs.has(path) || input.valueBuilds?.[path]?.text !== undefined ? [t.true] : input.fixedTexts?.[path] === undefined ? [] : [t.array(...input.fixedTexts[path].map(str))];
 		return t.expressionStatement(call(id(uses('refuseOtherPath')), str(path), value, ...texts));
 	};
-	const unheldGuard = (path: string, value: Primary, ...held: readonly (readonly string[])[]): Statement => {
-		const lists = held.map((names) => [...names].sort());
-		while (lists.at(-1)?.length === 0) lists.pop();
-		return t.expressionStatement(call(id(uses('refuseUnheld')), str(path), value, ...lists.map((names) => t.array(...names.map(str)))));
+	const lackedOf = (path: string): string | undefined => {
+		const reasons = new Map<string, string | null>([...heldLists(path).map((name) => [name, null] as const), ...Object.entries(input.lackedLists?.[path] ?? {})]);
+		if (reasons.size === 0) return undefined;
+		const name = `${identifierOf(path)}$lacked`;
+		if (!lackedFunctions.has(name)) {
+			const slotsBy = new Map<string | null, string[]>();
+			for (const [slot, why] of sorted([...reasons], ([slot]) => slot)) (slotsBy.get(why) ?? slotsBy.set(why, []).get(why)!).push(slot);
+			const cases = [...slotsBy].flatMap(([why, slots]) => slots.map((slot, i) => t.switchCase({ labels: str(slot), statements: i === slots.length - 1 ? [ret(why === null ? t.null : str(why))] : [] })));
+			const choice = t.switchStatement({ value: paren(id('slot')), body: t.switchBody(...cases, t.switchDefault({ statements: [ret(id('undefined'))] })) });
+			lackedFunctions.set(name, [constant(name, arrow('slot', stringType, block(choice)))]);
+		}
+		return uses(name);
+	};
+	const unheldGuard = (path: string, value: Primary, slots: readonly string[], modifiers: readonly string[] = [], facts: readonly string[] = []): Statement => {
+		const lists = [slots, modifiers, facts].map((names) => [...names].sort());
+		const lacked = lackedOf(path);
+		if (lacked === undefined) while (lists.at(-1)?.length === 0) lists.pop();
+		return t.expressionStatement(call(id(uses('refuseUnheld')), str(path), value, ...lists.map((names) => t.array(...names.map(str))), ...(lacked === undefined ? [] : [id(lacked)])));
 	};
 	const unheldGuards = (path: string, arm: PortableBuildArm, value: Primary = id(uses('input'))): Statement[] => {
 		const slots = new Set([...arm.slots.flatMap((slot) => [slot.name, ...(slot.split === undefined ? [] : [slot.split])]), ...(arm.template?.holes ?? []), ...Object.values(arm.modifiers).flatMap((step) => step.template?.holes ?? []), ...arm.when.flatMap((test) => ('empty' in test ? test.empty : 'spelled' in test ? [test.spelled] : [])), ...ownedNames(path, arm), ...(arm.valueless === true ? [] : ['$value'])]);
 		const modifiers = writtenModifiers(arm);
 		const facts = sorted(arm.facts ?? [], (fact) => fact.name);
 		const own = arm.when.some((test) => 'literal' in test) ? undefined : (arm.literal?.value ?? arm.fixedText);
-		const unheld = heldLists(path).filter((name) => !slots.has(name));
 		return [
-			...unheld.map((name) => when(holdsItems(dot(value, name), '!=='), ret(call(id(uses('unrouted')), str(path), str(name))))),
-			unheldGuard(path, value, [...slots, ...unheld], modifiers, facts.map((fact) => fact.name)),
+			unheldGuard(path, value, [...slots], modifiers, facts.map((fact) => fact.name)),
 			...neededGuards(path, neededBy(path, arm), value),
 			...(own === undefined ? [] : [t.expressionStatement(call(id(uses('refuseOtherValue')), str(path), value, literalOf(own)))]),
 			...facts.flatMap(({ name, modifier }) => (modifier === undefined ? [] : [when(and([binary(atOf(value, name), '!==', id('undefined')), not(flagged(value, modifier))])!, ret(call(id(uses('unset')), str(path), str(name))))]))
@@ -2331,6 +2344,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		slotItems = new Map();
 		groupMembers = new Map();
 		armFunctions = new Map();
+		lackedFunctions = new Map();
 		writtenCases = new Map();
 		deps = new Map();
 		pathFunctions = [];
@@ -2483,6 +2497,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 						...unions.aliases().map(([name, held]) => declared(name, [held])),
 						...slotsDeclarations,
 						...kept(slotFunctions),
+						...kept(lackedFunctions),
 						...kept(armFunctions),
 						...pathFunctions,
 						exported

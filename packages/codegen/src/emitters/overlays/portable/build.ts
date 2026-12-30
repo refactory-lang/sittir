@@ -40,7 +40,7 @@ import { wordLeafKinds } from '../../../compiler/model/reserved-wordsets.ts';
 import { fixedTextKinds, kindDiscriminantExprForId } from '../../kind-discriminant.ts';
 import { findKindEntry, type KindEnumEntry } from '../../../compiler/model/kind-discriminant.ts';
 import { membershipKindsOf } from '../../membership.ts';
-import { finalSeatOf } from '../../shared.ts';
+import { finalSeatOf, standsEmpty } from '../../shared.ts';
 import { registeredSlots } from '../../../compiler/model/shared.ts';
 import { coOptionalBranchOfNode } from '../../../compiler/model/factories.ts';
 import { admitsOnlyWhitespace, lineEndingsOf } from '../../../compiler/model/line-endings.ts';
@@ -960,6 +960,15 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		const records = seats.map((seat) => seatRecord(seat, { name: route.name, ...listed, reads }));
 		const emptiness = emptinessOf(route.path, seats, siblings.filter((other) => other.name === route.name), guaranteed, buildsOnlyItem({ name: route.name, steps: reached, multiple, ...listed, seats: records }));
 		const leftOut = takesSome && emptiness.minimum === undefined;
+		const descent = seats.slice(0, Math.max(0, seats.findIndex((seat) => seat.many)));
+		const passed = [
+			...route.path.map((step, i) => [step.owner, i === 0 ? undefined : slotOf(route.path![i - 1]!.owner, route.path![i - 1]!.slot)] as const),
+			...descent.flatMap((seat) => admitted(seat.slot).map((kind) => [kind, seat.slot] as const))
+		];
+		const emptiable = (route.list === true || route.readsAsList === true) && passed.some(([kind, holder]) => {
+			const node = nodeOf(kind);
+			return node !== undefined && standsEmpty(node, { nodeMap }, holder);
+		});
 		const steps = reads === undefined ? reached : endingIn(reached, { ...orderIn(slot, reads), ...(leftOut ? { optional: true as const } : {}) });
 		return {
 			slot: {
@@ -967,6 +976,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 				steps,
 				multiple,
 				...emptiness,
+				...(emptiable ? { emptiable: true as const } : {}),
 				...listed,
 				...(route.readsAsList === true ? { readsAsList: true as const } : {}),
 				seats: records,
