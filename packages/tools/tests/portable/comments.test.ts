@@ -199,6 +199,39 @@ describe.each(['arena', 'object'] as const)('comments stay with the value they b
 		expect(rebuilt(typescript, source)).toBe(source);
 	});
 
+	interface Calls {
+		readonly expression: { call(structure: object): { $update(change: () => void): void } };
+	}
+	const noted = { $path: 'identifier', $value: 'x', $trivia: { leading: [{ $path: 'comment.block', $value: ' c ' }] } };
+	const calling = (callee: string, ...given: readonly unknown[]): object => ({ $path: 'expression.call', callee, arguments: given });
+
+	it('keeps the comment of a build a getter starts before the outer build has one', () => {
+		let nested: unknown;
+		const outer = {
+			$path: 'expression.call',
+			callee: 'f',
+			get arguments() {
+				nested = (typescript.build as unknown as Calls).expression.call(calling('g', noted));
+				return ['y'];
+			}
+		};
+		const built = typescript.build.file({ $path: 'file', statements: [outer] });
+		expect(String(typescript.render(nested as Built))).toBe('g(/* c */ x)');
+		expect(String(typescript.render(built))).toBe('f(y);\n');
+	});
+
+	it.fails('leaves a node given to a build editable when another item of it has a comment', () => {
+		const { expression } = typescript.build as unknown as Calls;
+		const given = expression.call(calling('g'));
+		expression.call(calling('f', given, noted));
+		expect(() => given.$update(() => {})).not.toThrow();
+	});
+
+	it("refuses a file's inner comment where the file has statements, and writes it in no call", () => {
+		const file = { $path: 'file', statements: [calling('f'), calling('g')], $trivia: { inner: [{ $path: 'comment.block', $value: ' c ' }] } };
+		expect(() => typescript.render(typescript.build.file(file))).toThrow('program is not empty');
+	});
+
 	it("keeps a comment through a build another engine's build interrupts", () => {
 		const call = {
 			$path: 'expression.call',
@@ -266,6 +299,18 @@ describe("a doc comment's text stands between its marks", () => {
 			const engine = await engineOf(grammar);
 			expect(String(engine.render(engine.build.file(call({ $path: path, $value: ' d ' })))), grammar).toContain(text);
 		}
+	});
+
+	it.each(['typescript', 'rust'])('takes a doc comment with no $value in %s as one with no text', async (grammar) => {
+		const engine = await engineOf(grammar);
+		const outcome = (comment: object): string => {
+			try {
+				return String(engine.render(engine.build.file({ $path: 'file', statements: [], $trivia: { inner: [comment] } })));
+			} catch (cause) {
+				return (cause as Error).message;
+			}
+		};
+		for (const $path of ['comment.line.doc', 'comment.block.doc']) expect(outcome({ $path })).toBe(outcome({ $path, $value: '' }));
 	});
 });
 

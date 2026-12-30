@@ -188067,14 +188067,14 @@ const attribute$287$body = (
 const attribute$287 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'attribute'>, attribute$Slots>
 ): ReturnType<typeof b.decorator> => {
-	return commentedBuild(attribute$287$body(input), input, commentNodes);
+	return commentedBuild(attribute$287$body(input), input, commentNodes, structureKinds);
 };
 const clause_case_label_default$424$body = (input: PathInput<TypeScriptMap, 'clause.case.label.default'>) => {
 	refuseUnheld('clause.case.label.default', input);
 	return 424;
 };
 const clause_case_label_default$424 = (input: PathInput<TypeScriptMap, 'clause.case.label.default'>) => {
-	return commentedBuild(clause_case_label_default$424$body(input), input, commentNodes);
+	return commentedBuild(clause_case_label_default$424$body(input), input, commentNodes, structureKinds);
 };
 const clause_case_switch$232$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'clause.case.switch'>, clause_case_switch$Slots>
@@ -188094,7 +188094,7 @@ const clause_case_switch$232$body = (
 const clause_case_switch$232 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'clause.case.switch'>, clause_case_switch$Slots>
 ): ReturnType<typeof b.switchCase> => {
-	return commentedBuild(clause_case_switch$232$body(input), input, commentNodes);
+	return commentedBuild(clause_case_switch$232$body(input), input, commentNodes, structureKinds);
 };
 const clause_case_switch$233$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'clause.case.switch'>, clause_case_switch$Slots>
@@ -188105,7 +188105,7 @@ const clause_case_switch$233$body = (
 const clause_case_switch$233 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'clause.case.switch'>, clause_case_switch$Slots>
 ): ReturnType<typeof b.switchDefault> => {
-	return commentedBuild(clause_case_switch$233$body(input), input, commentNodes);
+	return commentedBuild(clause_case_switch$233$body(input), input, commentNodes, structureKinds);
 };
 const clause_catch$234$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'clause.catch'>, clause_catch$Slots>
@@ -188143,7 +188143,7 @@ const clause_catch$234$body = (
 const clause_catch$234 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'clause.catch'>, clause_catch$Slots>
 ): ReturnType<typeof b.catchClause> => {
-	return commentedBuild(clause_catch$234$body(input), input, commentNodes);
+	return commentedBuild(clause_catch$234$body(input), input, commentNodes, structureKinds);
 };
 const clause_extends$309$body = (
 	input: PathInput<TypeScriptMap, 'clause.extends'>
@@ -188153,7 +188153,7 @@ const clause_extends$309$body = (
 	return b.extendsClause(...atLeast('clause.extends.types', 1, (input.types ?? []).map(clause_extends$309_types)));
 };
 const clause_extends$309 = (input: PathInput<TypeScriptMap, 'clause.extends'>): ReturnType<typeof b.extendsClause> => {
-	return commentedBuild(clause_extends$309$body(input), input, commentNodes);
+	return commentedBuild(clause_extends$309$body(input), input, commentNodes, structureKinds);
 };
 const clause_extends_type$320$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'clause.extends.type'>, clause_extends_type$Slots>
@@ -188167,7 +188167,7 @@ const clause_extends_type$320$body = (
 const clause_extends_type$320 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'clause.extends.type'>, clause_extends_type$Slots>
 ): ReturnType<typeof b.extendsTypeClause> => {
-	return commentedBuild(clause_extends_type$320$body(input), input, commentNodes);
+	return commentedBuild(clause_extends_type$320$body(input), input, commentNodes, structureKinds);
 };
 const clause_implements$311$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'clause.implements'>, clause_implements$Slots>
@@ -188181,7 +188181,7 @@ const clause_implements$311$body = (
 const clause_implements$311 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'clause.implements'>, clause_implements$Slots>
 ): ReturnType<typeof b.implementsClause> => {
-	return commentedBuild(clause_implements$311$body(input), input, commentNodes);
+	return commentedBuild(clause_implements$311$body(input), input, commentNodes, structureKinds);
 };
 const clause_import_attributes$206$body = (
 	input: ArmInput<
@@ -188208,7 +188208,7 @@ const clause_import_attributes$206 = (
 		clause_import_attributes$206$Slots
 	>
 ): ReturnType<typeof b.importAttribute> => {
-	return commentedBuild(clause_import_attributes$206$body(input), input, commentNodes);
+	return commentedBuild(clause_import_attributes$206$body(input), input, commentNodes, structureKinds);
 };
 const clause_import_attributes$399$body = (
 	input: ArmInput<
@@ -188234,7 +188234,7 @@ const clause_import_attributes$399 = (
 		clause_import_attributes$399$Slots
 	>
 ): ReturnType<typeof b.importTypeAttributes> => {
-	return commentedBuild(clause_import_attributes$399$body(input), input, commentNodes);
+	return commentedBuild(clause_import_attributes$399$body(input), input, commentNodes, structureKinds);
 };
 const clause_import_attributes_legacy$206$body = (
 	input: ArmInput<
@@ -188261,7 +188261,7 @@ const clause_import_attributes_legacy$206 = (
 		clause_import_attributes_legacy$Slots
 	>
 ): ReturnType<typeof b.importAttribute> => {
-	return commentedBuild(clause_import_attributes_legacy$206$body(input), input, commentNodes);
+	return commentedBuild(clause_import_attributes_legacy$206$body(input), input, commentNodes, structureKinds);
 };
 const comment_block$133 = (input: PathInput<TypeScriptMap, 'comment.block'>): ReturnType<typeof b.commentBlock> => {
 	refuseUnheld('comment.block', input, ['$value']);
@@ -188295,7 +188295,7 @@ const declaration_export_namespace$194$body = (
 const declaration_export_namespace$194 = (
 	input: PathInput<TypeScriptMap, 'declaration.export.namespace', 'namespace'>
 ): ReturnType<typeof b.namespaceExport> => {
-	return commentedBuild(declaration_export_namespace$194$body(input), input, commentNodes);
+	return commentedBuild(declaration_export_namespace$194$body(input), input, commentNodes, structureKinds);
 };
 const declaration_export_specifier$196$body = (
 	input: PathInput<TypeScriptMap, 'declaration.export.specifier', 'specifier'>
@@ -188310,7 +188310,7 @@ const declaration_export_specifier$196$body = (
 const declaration_export_specifier$196 = (
 	input: PathInput<TypeScriptMap, 'declaration.export.specifier', 'specifier'>
 ): ReturnType<typeof b.exportSpecifier> => {
-	return commentedBuild(declaration_export_specifier$196$body(input), input, commentNodes);
+	return commentedBuild(declaration_export_specifier$196$body(input), input, commentNodes, structureKinds);
 };
 const declaration_export_specifier$392$body = (
 	input: PathInput<TypeScriptMap, 'declaration.export.specifier', 'specifier'>
@@ -188325,7 +188325,7 @@ const declaration_export_specifier$392$body = (
 const declaration_export_specifier$392 = (
 	input: PathInput<TypeScriptMap, 'declaration.export.specifier', 'specifier'>
 ): ReturnType<typeof b.reexportSpecifier> => {
-	return commentedBuild(declaration_export_specifier$392$body(input), input, commentNodes);
+	return commentedBuild(declaration_export_specifier$392$body(input), input, commentNodes, structureKinds);
 };
 const declaration_function$251$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.function', 'function'>, declaration_function$Slots>
@@ -188417,7 +188417,7 @@ const declaration_function$251$body = (
 const declaration_function$251 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.function', 'function'>, declaration_function$Slots>
 ): ReturnType<typeof b.functionDeclaration> => {
-	return commentedBuild(declaration_function$251$body(input), input, commentNodes);
+	return commentedBuild(declaration_function$251$body(input), input, commentNodes, structureKinds);
 };
 const declaration_function$253$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.function', 'function'>, declaration_function$Slots>
@@ -188509,7 +188509,7 @@ const declaration_function$253$body = (
 const declaration_function$253 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.function', 'function'>, declaration_function$Slots>
 ): ReturnType<typeof b.generatorFunctionDeclaration> => {
-	return commentedBuild(declaration_function$253$body(input), input, commentNodes);
+	return commentedBuild(declaration_function$253$body(input), input, commentNodes, structureKinds);
 };
 const declaration_function_signature$304$body = (
 	input: ArmInput<
@@ -188603,7 +188603,7 @@ const declaration_function_signature$304 = (
 		declaration_function_signature$Slots
 	>
 ): ReturnType<typeof b.functionSignature> => {
-	return commentedBuild(declaration_function_signature$304$body(input), input, commentNodes);
+	return commentedBuild(declaration_function_signature$304$body(input), input, commentNodes, structureKinds);
 };
 const declaration_import_alias$491$body = (
 	input: PathInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
@@ -188620,7 +188620,7 @@ const declaration_import_alias$491$body = (
 const declaration_import_alias$491 = (
 	input: PathInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
 ): ReturnType<typeof b.importAliasEntityName> => {
-	return commentedBuild(declaration_import_alias$491$body(input), input, commentNodes);
+	return commentedBuild(declaration_import_alias$491$body(input), input, commentNodes, structureKinds);
 };
 const declaration_import_alias$492$body = (
 	input: PathInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
@@ -188638,7 +188638,7 @@ const declaration_import_alias$492$body = (
 const declaration_import_alias$492 = (
 	input: PathInput<TypeScriptMap, 'declaration.import.alias', 'alias'>
 ): ReturnType<typeof b.importAliasExternalModuleReference> => {
-	return commentedBuild(declaration_import_alias$492$body(input), input, commentNodes);
+	return commentedBuild(declaration_import_alias$492$body(input), input, commentNodes, structureKinds);
 };
 const declaration_import_clause$201$body = (
 	input: PathInput<TypeScriptMap, 'declaration.import.clause'>
@@ -188693,7 +188693,7 @@ const declaration_import_clause$201$body = (
 const declaration_import_clause$201 = (
 	input: PathInput<TypeScriptMap, 'declaration.import.clause'>
 ): ReturnType<typeof b.importClause> => {
-	return commentedBuild(declaration_import_clause$201$body(input), input, commentNodes);
+	return commentedBuild(declaration_import_clause$201$body(input), input, commentNodes, structureKinds);
 };
 const declaration_import_namespace$203$body = (
 	input: PathInput<TypeScriptMap, 'declaration.import.namespace', 'namespace'>
@@ -188708,7 +188708,7 @@ const declaration_import_namespace$203$body = (
 const declaration_import_namespace$203 = (
 	input: PathInput<TypeScriptMap, 'declaration.import.namespace', 'namespace'>
 ): ReturnType<typeof b.namespaceImport> => {
-	return commentedBuild(declaration_import_namespace$203$body(input), input, commentNodes);
+	return commentedBuild(declaration_import_namespace$203$body(input), input, commentNodes, structureKinds);
 };
 const declaration_import_specifier$205$body = (
 	input: PathInput<TypeScriptMap, 'declaration.import.specifier', 'specifier'>
@@ -188723,7 +188723,7 @@ const declaration_import_specifier$205$body = (
 const declaration_import_specifier$205 = (
 	input: PathInput<TypeScriptMap, 'declaration.import.specifier', 'specifier'>
 ): ReturnType<typeof b.importSpecifier> => {
-	return commentedBuild(declaration_import_specifier$205$body(input), input, commentNodes);
+	return commentedBuild(declaration_import_specifier$205$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_accessor_getter$485$body = (
 	input: ArmInput<
@@ -188767,7 +188767,7 @@ const declaration_member_accessor_getter$485 = (
 		declaration_member_accessor_getter$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionGetter> => {
-	return commentedBuild(declaration_member_accessor_getter$485$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_accessor_getter$485$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_accessor_getter_private$485$body = (
 	input: ArmInput<
@@ -188812,7 +188812,12 @@ const declaration_member_accessor_getter_private$485 = (
 		declaration_member_accessor_getter_private$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionGetter> => {
-	return commentedBuild(declaration_member_accessor_getter_private$485$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_accessor_getter_private$485$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_accessor_getter_private_name$485$body = (
 	input: ArmInput<
@@ -188857,7 +188862,12 @@ const declaration_member_accessor_getter_private_name$485 = (
 		declaration_member_accessor_getter_private_name$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionGetter> => {
-	return commentedBuild(declaration_member_accessor_getter_private_name$485$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_accessor_getter_private_name$485$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_accessor_getter_protected$485$body = (
 	input: ArmInput<
@@ -188902,7 +188912,12 @@ const declaration_member_accessor_getter_protected$485 = (
 		declaration_member_accessor_getter_protected$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionGetter> => {
-	return commentedBuild(declaration_member_accessor_getter_protected$485$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_accessor_getter_protected$485$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_accessor_getter_public$485$body = (
 	input: ArmInput<
@@ -188947,7 +188962,7 @@ const declaration_member_accessor_getter_public$485 = (
 		declaration_member_accessor_getter_public$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionGetter> => {
-	return commentedBuild(declaration_member_accessor_getter_public$485$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_accessor_getter_public$485$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_accessor_getter_signature$488$body = (
 	input: ArmInput<
@@ -188983,7 +188998,12 @@ const declaration_member_accessor_getter_signature$488 = (
 		declaration_member_accessor_getter_signature$Slots
 	>
 ): ReturnType<typeof b.methodSignatureGetter> => {
-	return commentedBuild(declaration_member_accessor_getter_signature$488$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_accessor_getter_signature$488$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_accessor_getter_signature_abstract$494$body = (
 	input: ArmInput<
@@ -189019,7 +189039,12 @@ const declaration_member_accessor_getter_signature_abstract$494 = (
 		declaration_member_accessor_getter_signature_abstract$Slots
 	>
 ): ReturnType<typeof b.abstractMethodSignatureGetter> => {
-	return commentedBuild(declaration_member_accessor_getter_signature_abstract$494$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_accessor_getter_signature_abstract$494$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_accessor_getter_signature_abstract_private$494$body = (
 	input: ArmInput<
@@ -189069,7 +189094,8 @@ const declaration_member_accessor_getter_signature_abstract_private$494 = (
 	return commentedBuild(
 		declaration_member_accessor_getter_signature_abstract_private$494$body(input),
 		input,
-		commentNodes
+		commentNodes,
+		structureKinds
 	);
 };
 const declaration_member_accessor_getter_signature_abstract_protected$494$body = (
@@ -189120,7 +189146,8 @@ const declaration_member_accessor_getter_signature_abstract_protected$494 = (
 	return commentedBuild(
 		declaration_member_accessor_getter_signature_abstract_protected$494$body(input),
 		input,
-		commentNodes
+		commentNodes,
+		structureKinds
 	);
 };
 const declaration_member_accessor_getter_signature_abstract_public$494$body = (
@@ -189171,7 +189198,8 @@ const declaration_member_accessor_getter_signature_abstract_public$494 = (
 	return commentedBuild(
 		declaration_member_accessor_getter_signature_abstract_public$494$body(input),
 		input,
-		commentNodes
+		commentNodes,
+		structureKinds
 	);
 };
 const declaration_member_accessor_getter_signature_private$488$body = (
@@ -189210,7 +189238,12 @@ const declaration_member_accessor_getter_signature_private$488 = (
 		declaration_member_accessor_getter_signature_private$Slots
 	>
 ): ReturnType<typeof b.methodSignatureGetter> => {
-	return commentedBuild(declaration_member_accessor_getter_signature_private$488$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_accessor_getter_signature_private$488$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_accessor_getter_signature_private_name$488$body = (
 	input: ArmInput<
@@ -189254,7 +189287,12 @@ const declaration_member_accessor_getter_signature_private_name$488 = (
 		declaration_member_accessor_getter_signature_private_name$Slots
 	>
 ): ReturnType<typeof b.methodSignatureGetter> => {
-	return commentedBuild(declaration_member_accessor_getter_signature_private_name$488$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_accessor_getter_signature_private_name$488$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_accessor_getter_signature_protected$488$body = (
 	input: ArmInput<
@@ -189294,7 +189332,12 @@ const declaration_member_accessor_getter_signature_protected$488 = (
 		declaration_member_accessor_getter_signature_protected$Slots
 	>
 ): ReturnType<typeof b.methodSignatureGetter> => {
-	return commentedBuild(declaration_member_accessor_getter_signature_protected$488$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_accessor_getter_signature_protected$488$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_accessor_getter_signature_public$488$body = (
 	input: ArmInput<
@@ -189332,7 +189375,12 @@ const declaration_member_accessor_getter_signature_public$488 = (
 		declaration_member_accessor_getter_signature_public$Slots
 	>
 ): ReturnType<typeof b.methodSignatureGetter> => {
-	return commentedBuild(declaration_member_accessor_getter_signature_public$488$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_accessor_getter_signature_public$488$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_accessor_setter$486$body = (
 	input: ArmInput<
@@ -189380,7 +189428,7 @@ const declaration_member_accessor_setter$486 = (
 		declaration_member_accessor_setter$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionSetter> => {
-	return commentedBuild(declaration_member_accessor_setter$486$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_accessor_setter$486$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_accessor_setter_private$486$body = (
 	input: ArmInput<
@@ -189429,7 +189477,12 @@ const declaration_member_accessor_setter_private$486 = (
 		declaration_member_accessor_setter_private$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionSetter> => {
-	return commentedBuild(declaration_member_accessor_setter_private$486$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_accessor_setter_private$486$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_accessor_setter_private_name$486$body = (
 	input: ArmInput<
@@ -189478,7 +189531,12 @@ const declaration_member_accessor_setter_private_name$486 = (
 		declaration_member_accessor_setter_private_name$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionSetter> => {
-	return commentedBuild(declaration_member_accessor_setter_private_name$486$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_accessor_setter_private_name$486$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_accessor_setter_protected$486$body = (
 	input: ArmInput<
@@ -189527,7 +189585,12 @@ const declaration_member_accessor_setter_protected$486 = (
 		declaration_member_accessor_setter_protected$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionSetter> => {
-	return commentedBuild(declaration_member_accessor_setter_protected$486$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_accessor_setter_protected$486$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_accessor_setter_public$486$body = (
 	input: ArmInput<
@@ -189576,7 +189639,7 @@ const declaration_member_accessor_setter_public$486 = (
 		declaration_member_accessor_setter_public$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionSetter> => {
-	return commentedBuild(declaration_member_accessor_setter_public$486$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_accessor_setter_public$486$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_accessor_setter_signature$489$body = (
 	input: ArmInput<
@@ -189616,7 +189679,12 @@ const declaration_member_accessor_setter_signature$489 = (
 		declaration_member_accessor_setter_signature$Slots
 	>
 ): ReturnType<typeof b.methodSignatureSetter> => {
-	return commentedBuild(declaration_member_accessor_setter_signature$489$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_accessor_setter_signature$489$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_accessor_setter_signature_abstract$495$body = (
 	input: ArmInput<
@@ -189651,7 +189719,12 @@ const declaration_member_accessor_setter_signature_abstract$495 = (
 		declaration_member_accessor_setter_signature_abstract$Slots
 	>
 ): ReturnType<typeof b.abstractMethodSignatureSetter> => {
-	return commentedBuild(declaration_member_accessor_setter_signature_abstract$495$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_accessor_setter_signature_abstract$495$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_accessor_setter_signature_abstract_private$495$body = (
 	input: ArmInput<
@@ -189700,7 +189773,8 @@ const declaration_member_accessor_setter_signature_abstract_private$495 = (
 	return commentedBuild(
 		declaration_member_accessor_setter_signature_abstract_private$495$body(input),
 		input,
-		commentNodes
+		commentNodes,
+		structureKinds
 	);
 };
 const declaration_member_accessor_setter_signature_abstract_protected$495$body = (
@@ -189750,7 +189824,8 @@ const declaration_member_accessor_setter_signature_abstract_protected$495 = (
 	return commentedBuild(
 		declaration_member_accessor_setter_signature_abstract_protected$495$body(input),
 		input,
-		commentNodes
+		commentNodes,
+		structureKinds
 	);
 };
 const declaration_member_accessor_setter_signature_abstract_public$495$body = (
@@ -189800,7 +189875,8 @@ const declaration_member_accessor_setter_signature_abstract_public$495 = (
 	return commentedBuild(
 		declaration_member_accessor_setter_signature_abstract_public$495$body(input),
 		input,
-		commentNodes
+		commentNodes,
+		structureKinds
 	);
 };
 const declaration_member_accessor_setter_signature_private$489$body = (
@@ -189842,7 +189918,12 @@ const declaration_member_accessor_setter_signature_private$489 = (
 		declaration_member_accessor_setter_signature_private$Slots
 	>
 ): ReturnType<typeof b.methodSignatureSetter> => {
-	return commentedBuild(declaration_member_accessor_setter_signature_private$489$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_accessor_setter_signature_private$489$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_accessor_setter_signature_private_name$489$body = (
 	input: ArmInput<
@@ -189887,7 +189968,12 @@ const declaration_member_accessor_setter_signature_private_name$489 = (
 		declaration_member_accessor_setter_signature_private_name$Slots
 	>
 ): ReturnType<typeof b.methodSignatureSetter> => {
-	return commentedBuild(declaration_member_accessor_setter_signature_private_name$489$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_accessor_setter_signature_private_name$489$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_accessor_setter_signature_protected$489$body = (
 	input: ArmInput<
@@ -189928,7 +190014,12 @@ const declaration_member_accessor_setter_signature_protected$489 = (
 		declaration_member_accessor_setter_signature_protected$Slots
 	>
 ): ReturnType<typeof b.methodSignatureSetter> => {
-	return commentedBuild(declaration_member_accessor_setter_signature_protected$489$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_accessor_setter_signature_protected$489$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_accessor_setter_signature_public$489$body = (
 	input: ArmInput<
@@ -189969,7 +190060,12 @@ const declaration_member_accessor_setter_signature_public$489 = (
 		declaration_member_accessor_setter_signature_public$Slots
 	>
 ): ReturnType<typeof b.methodSignatureSetter> => {
-	return commentedBuild(declaration_member_accessor_setter_signature_public$489$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_accessor_setter_signature_public$489$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_constructor$408$body = (
 	input: ArmInput<
@@ -190014,7 +190110,7 @@ const declaration_member_constructor$408 = (
 		declaration_member_constructor$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
-	return commentedBuild(declaration_member_constructor$408$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_constructor$408$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_constructor_private$408$body = (
 	input: ArmInput<
@@ -190060,7 +190156,7 @@ const declaration_member_constructor_private$408 = (
 		declaration_member_constructor_private$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
-	return commentedBuild(declaration_member_constructor_private$408$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_constructor_private$408$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_constructor_protected$408$body = (
 	input: ArmInput<
@@ -190106,7 +190202,7 @@ const declaration_member_constructor_protected$408 = (
 		declaration_member_constructor_protected$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
-	return commentedBuild(declaration_member_constructor_protected$408$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_constructor_protected$408$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_constructor_public$408$body = (
 	input: ArmInput<
@@ -190152,7 +190248,7 @@ const declaration_member_constructor_public$408 = (
 		declaration_member_constructor_public$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
-	return commentedBuild(declaration_member_constructor_public$408$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_constructor_public$408$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_constructor_signature$409$body = (
 	input: ArmInput<
@@ -190189,7 +190285,7 @@ const declaration_member_constructor_signature$409 = (
 		declaration_member_constructor_signature$Slots
 	>
 ): ReturnType<typeof b.constructorSignature> => {
-	return commentedBuild(declaration_member_constructor_signature$409$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_constructor_signature$409$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_constructor_signature_private$409$body = (
 	input: ArmInput<
@@ -190227,7 +190323,12 @@ const declaration_member_constructor_signature_private$409 = (
 		declaration_member_constructor_signature_private$Slots
 	>
 ): ReturnType<typeof b.constructorSignature> => {
-	return commentedBuild(declaration_member_constructor_signature_private$409$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_constructor_signature_private$409$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_constructor_signature_protected$409$body = (
 	input: ArmInput<
@@ -190269,7 +190370,12 @@ const declaration_member_constructor_signature_protected$409 = (
 		declaration_member_constructor_signature_protected$Slots
 	>
 ): ReturnType<typeof b.constructorSignature> => {
-	return commentedBuild(declaration_member_constructor_signature_protected$409$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_constructor_signature_protected$409$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_constructor_signature_public$409$body = (
 	input: ArmInput<
@@ -190307,7 +190413,12 @@ const declaration_member_constructor_signature_public$409 = (
 		declaration_member_constructor_signature_public$Slots
 	>
 ): ReturnType<typeof b.constructorSignature> => {
-	return commentedBuild(declaration_member_constructor_signature_public$409$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_constructor_signature_public$409$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_enum_member$323$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.enum_member'>, declaration_member_enum_member$Slots>
@@ -190331,7 +190442,7 @@ const declaration_member_enum_member$323$body = (
 const declaration_member_enum_member$323 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.enum_member'>, declaration_member_enum_member$Slots>
 ): ReturnType<typeof b.enumAssignment> => {
-	return commentedBuild(declaration_member_enum_member$323$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_enum_member$323$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_enum_member$378$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.enum_member'>, declaration_member_enum_member$Slots>
@@ -190342,7 +190453,7 @@ const declaration_member_enum_member$378$body = (
 const declaration_member_enum_member$378 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.enum_member'>, declaration_member_enum_member$Slots>
 ): ReturnType<typeof b.enumBodyElementName> => {
-	return commentedBuild(declaration_member_enum_member$378$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_enum_member$378$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_field$496$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.field', 'field'>, declaration_member_field$Slots>
@@ -190377,7 +190488,7 @@ const declaration_member_field$496$body = (
 const declaration_member_field$496 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.field', 'field'>, declaration_member_field$Slots>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
-	return commentedBuild(declaration_member_field$496$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_field$496$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_field_definite$496$body = (
 	input: ArmInput<
@@ -190419,7 +190530,7 @@ const declaration_member_field_definite$496 = (
 		declaration_member_field_definite$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
-	return commentedBuild(declaration_member_field_definite$496$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_field_definite$496$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_field_definite_private$496$body = (
 	input: ArmInput<
@@ -190462,7 +190573,7 @@ const declaration_member_field_definite_private$496 = (
 		declaration_member_field_definite_private$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
-	return commentedBuild(declaration_member_field_definite_private$496$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_field_definite_private$496$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_field_definite_private_name$496$body = (
 	input: ArmInput<
@@ -190500,7 +190611,12 @@ const declaration_member_field_definite_private_name$496 = (
 		declaration_member_field_definite_private_name$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
-	return commentedBuild(declaration_member_field_definite_private_name$496$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_field_definite_private_name$496$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_field_definite_protected$496$body = (
 	input: ArmInput<
@@ -190543,7 +190659,12 @@ const declaration_member_field_definite_protected$496 = (
 		declaration_member_field_definite_protected$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
-	return commentedBuild(declaration_member_field_definite_protected$496$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_field_definite_protected$496$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_field_definite_public$496$body = (
 	input: ArmInput<
@@ -190586,7 +190707,7 @@ const declaration_member_field_definite_public$496 = (
 		declaration_member_field_definite_public$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
-	return commentedBuild(declaration_member_field_definite_public$496$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_field_definite_public$496$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_field_optional$496$body = (
 	input: ArmInput<
@@ -190628,7 +190749,7 @@ const declaration_member_field_optional$496 = (
 		declaration_member_field_optional$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
-	return commentedBuild(declaration_member_field_optional$496$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_field_optional$496$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_field_optional_private$496$body = (
 	input: ArmInput<
@@ -190671,7 +190792,7 @@ const declaration_member_field_optional_private$496 = (
 		declaration_member_field_optional_private$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
-	return commentedBuild(declaration_member_field_optional_private$496$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_field_optional_private$496$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_field_optional_private_name$496$body = (
 	input: ArmInput<
@@ -190709,7 +190830,12 @@ const declaration_member_field_optional_private_name$496 = (
 		declaration_member_field_optional_private_name$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
-	return commentedBuild(declaration_member_field_optional_private_name$496$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_field_optional_private_name$496$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_field_optional_protected$496$body = (
 	input: ArmInput<
@@ -190752,7 +190878,12 @@ const declaration_member_field_optional_protected$496 = (
 		declaration_member_field_optional_protected$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
-	return commentedBuild(declaration_member_field_optional_protected$496$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_field_optional_protected$496$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_field_optional_public$496$body = (
 	input: ArmInput<
@@ -190795,7 +190926,7 @@ const declaration_member_field_optional_public$496 = (
 		declaration_member_field_optional_public$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
-	return commentedBuild(declaration_member_field_optional_public$496$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_field_optional_public$496$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_field_private$496$body = (
 	input: ArmInput<
@@ -190837,7 +190968,7 @@ const declaration_member_field_private$496 = (
 		declaration_member_field_private$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
-	return commentedBuild(declaration_member_field_private$496$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_field_private$496$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_field_private_name$496$body = (
 	input: ArmInput<
@@ -190873,7 +191004,7 @@ const declaration_member_field_private_name$496 = (
 		declaration_member_field_private_name$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
-	return commentedBuild(declaration_member_field_private_name$496$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_field_private_name$496$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_field_protected$496$body = (
 	input: ArmInput<
@@ -190915,7 +191046,7 @@ const declaration_member_field_protected$496 = (
 		declaration_member_field_protected$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
-	return commentedBuild(declaration_member_field_protected$496$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_field_protected$496$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_field_public$496$body = (
 	input: ArmInput<
@@ -190957,7 +191088,7 @@ const declaration_member_field_public$496 = (
 		declaration_member_field_public$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
-	return commentedBuild(declaration_member_field_public$496$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_field_public$496$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_field_signature$361$body = (
 	input: ArmInput<
@@ -190993,7 +191124,7 @@ const declaration_member_field_signature$361 = (
 		declaration_member_field_signature$Slots
 	>
 ): ReturnType<typeof b.propertySignature> => {
-	return commentedBuild(declaration_member_field_signature$361$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_field_signature$361$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_field_signature_private$361$body = (
 	input: ArmInput<
@@ -191030,7 +191161,12 @@ const declaration_member_field_signature_private$361 = (
 		declaration_member_field_signature_private$Slots
 	>
 ): ReturnType<typeof b.propertySignature> => {
-	return commentedBuild(declaration_member_field_signature_private$361$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_field_signature_private$361$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_field_signature_private_name$361$body = (
 	input: ArmInput<
@@ -191061,7 +191197,12 @@ const declaration_member_field_signature_private_name$361 = (
 		declaration_member_field_signature_private_name$Slots
 	>
 ): ReturnType<typeof b.propertySignature> => {
-	return commentedBuild(declaration_member_field_signature_private_name$361$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_field_signature_private_name$361$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_field_signature_protected$361$body = (
 	input: ArmInput<
@@ -191098,7 +191239,12 @@ const declaration_member_field_signature_protected$361 = (
 		declaration_member_field_signature_protected$Slots
 	>
 ): ReturnType<typeof b.propertySignature> => {
-	return commentedBuild(declaration_member_field_signature_protected$361$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_field_signature_protected$361$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_field_signature_public$361$body = (
 	input: ArmInput<
@@ -191135,7 +191281,7 @@ const declaration_member_field_signature_public$361 = (
 		declaration_member_field_signature_public$Slots
 	>
 ): ReturnType<typeof b.propertySignature> => {
-	return commentedBuild(declaration_member_field_signature_public$361$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_field_signature_public$361$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_method$484$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.method', 'method'>, declaration_member_method$Slots>
@@ -191255,7 +191401,7 @@ const declaration_member_method$484$body = (
 const declaration_member_method$484 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.method', 'method'>, declaration_member_method$Slots>
 ): ReturnType<typeof b.methodDefinitionPlain> => {
-	return commentedBuild(declaration_member_method$484$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_method$484$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_method_private$484$body = (
 	input: ArmInput<
@@ -191383,7 +191529,7 @@ const declaration_member_method_private$484 = (
 		declaration_member_method_private$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionPlain> => {
-	return commentedBuild(declaration_member_method_private$484$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_method_private$484$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_method_private_name$484$body = (
 	input: ArmInput<
@@ -191503,7 +191649,7 @@ const declaration_member_method_private_name$484 = (
 		declaration_member_method_private_name$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionPlain> => {
-	return commentedBuild(declaration_member_method_private_name$484$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_method_private_name$484$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_method_protected$484$body = (
 	input: ArmInput<
@@ -191635,7 +191781,7 @@ const declaration_member_method_protected$484 = (
 		declaration_member_method_protected$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionPlain> => {
-	return commentedBuild(declaration_member_method_protected$484$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_method_protected$484$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_method_public$484$body = (
 	input: ArmInput<
@@ -191763,7 +191909,7 @@ const declaration_member_method_public$484 = (
 		declaration_member_method_public$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionPlain> => {
-	return commentedBuild(declaration_member_method_public$484$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_method_public$484$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_method_signature$487$body = (
 	input: ArmInput<
@@ -191879,7 +192025,7 @@ const declaration_member_method_signature$487 = (
 		declaration_member_method_signature$Slots
 	>
 ): ReturnType<typeof b.methodSignaturePlain> => {
-	return commentedBuild(declaration_member_method_signature$487$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_method_signature$487$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_method_signature_abstract$493$body = (
 	input: ArmInput<
@@ -191991,7 +192137,12 @@ const declaration_member_method_signature_abstract$493 = (
 		declaration_member_method_signature_abstract$Slots
 	>
 ): ReturnType<typeof b.abstractMethodSignaturePlain> => {
-	return commentedBuild(declaration_member_method_signature_abstract$493$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_method_signature_abstract$493$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_method_signature_abstract_private$493$body = (
 	input: ArmInput<
@@ -192117,7 +192268,12 @@ const declaration_member_method_signature_abstract_private$493 = (
 		declaration_member_method_signature_abstract_private$Slots
 	>
 ): ReturnType<typeof b.abstractMethodSignaturePlain> => {
-	return commentedBuild(declaration_member_method_signature_abstract_private$493$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_method_signature_abstract_private$493$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_method_signature_abstract_protected$493$body = (
 	input: ArmInput<
@@ -192244,7 +192400,12 @@ const declaration_member_method_signature_abstract_protected$493 = (
 		declaration_member_method_signature_abstract_protected$Slots
 	>
 ): ReturnType<typeof b.abstractMethodSignaturePlain> => {
-	return commentedBuild(declaration_member_method_signature_abstract_protected$493$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_method_signature_abstract_protected$493$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_method_signature_abstract_public$493$body = (
 	input: ArmInput<
@@ -192362,7 +192523,12 @@ const declaration_member_method_signature_abstract_public$493 = (
 		declaration_member_method_signature_abstract_public$Slots
 	>
 ): ReturnType<typeof b.abstractMethodSignaturePlain> => {
-	return commentedBuild(declaration_member_method_signature_abstract_public$493$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_method_signature_abstract_public$493$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_method_signature_private$487$body = (
 	input: ArmInput<
@@ -192480,7 +192646,12 @@ const declaration_member_method_signature_private$487 = (
 		declaration_member_method_signature_private$Slots
 	>
 ): ReturnType<typeof b.methodSignaturePlain> => {
-	return commentedBuild(declaration_member_method_signature_private$487$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_method_signature_private$487$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_method_signature_private_name$487$body = (
 	input: ArmInput<
@@ -192590,7 +192761,12 @@ const declaration_member_method_signature_private_name$487 = (
 		declaration_member_method_signature_private_name$Slots
 	>
 ): ReturnType<typeof b.methodSignaturePlain> => {
-	return commentedBuild(declaration_member_method_signature_private_name$487$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_method_signature_private_name$487$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_method_signature_protected$487$body = (
 	input: ArmInput<
@@ -192708,7 +192884,12 @@ const declaration_member_method_signature_protected$487 = (
 		declaration_member_method_signature_protected$Slots
 	>
 ): ReturnType<typeof b.methodSignaturePlain> => {
-	return commentedBuild(declaration_member_method_signature_protected$487$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_method_signature_protected$487$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_method_signature_public$487$body = (
 	input: ArmInput<
@@ -192826,7 +193007,12 @@ const declaration_member_method_signature_public$487 = (
 		declaration_member_method_signature_public$Slots
 	>
 ): ReturnType<typeof b.methodSignaturePlain> => {
-	return commentedBuild(declaration_member_method_signature_public$487$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_method_signature_public$487$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_method_signature_static$487$body = (
 	input: ArmInput<
@@ -192944,7 +193130,12 @@ const declaration_member_method_signature_static$487 = (
 		declaration_member_method_signature_static$Slots
 	>
 ): ReturnType<typeof b.methodSignaturePlain> => {
-	return commentedBuild(declaration_member_method_signature_static$487$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_method_signature_static$487$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_method_signature_static_private$487$body = (
 	input: ArmInput<
@@ -193076,7 +193267,12 @@ const declaration_member_method_signature_static_private$487 = (
 		declaration_member_method_signature_static_private$Slots
 	>
 ): ReturnType<typeof b.methodSignaturePlain> => {
-	return commentedBuild(declaration_member_method_signature_static_private$487$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_method_signature_static_private$487$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_method_signature_static_private_name$487$body = (
 	input: ArmInput<
@@ -193201,7 +193397,12 @@ const declaration_member_method_signature_static_private_name$487 = (
 		declaration_member_method_signature_static_private_name$Slots
 	>
 ): ReturnType<typeof b.methodSignaturePlain> => {
-	return commentedBuild(declaration_member_method_signature_static_private_name$487$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_method_signature_static_private_name$487$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_method_signature_static_protected$487$body = (
 	input: ArmInput<
@@ -193333,7 +193534,12 @@ const declaration_member_method_signature_static_protected$487 = (
 		declaration_member_method_signature_static_protected$Slots
 	>
 ): ReturnType<typeof b.methodSignaturePlain> => {
-	return commentedBuild(declaration_member_method_signature_static_protected$487$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_method_signature_static_protected$487$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_method_signature_static_public$487$body = (
 	input: ArmInput<
@@ -193465,7 +193671,12 @@ const declaration_member_method_signature_static_public$487 = (
 		declaration_member_method_signature_static_public$Slots
 	>
 ): ReturnType<typeof b.methodSignaturePlain> => {
-	return commentedBuild(declaration_member_method_signature_static_public$487$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_method_signature_static_public$487$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_method_static$484$body = (
 	input: ArmInput<
@@ -193593,7 +193804,7 @@ const declaration_member_method_static$484 = (
 		declaration_member_method_static$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionPlain> => {
-	return commentedBuild(declaration_member_method_static$484$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_method_static$484$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_method_static_private$484$body = (
 	input: ArmInput<
@@ -193727,7 +193938,7 @@ const declaration_member_method_static_private$484 = (
 		declaration_member_method_static_private$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionPlain> => {
-	return commentedBuild(declaration_member_method_static_private$484$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_method_static_private$484$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_method_static_private_name$484$body = (
 	input: ArmInput<
@@ -193865,7 +194076,12 @@ const declaration_member_method_static_private_name$484 = (
 		declaration_member_method_static_private_name$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionPlain> => {
-	return commentedBuild(declaration_member_method_static_private_name$484$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_method_static_private_name$484$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_method_static_protected$484$body = (
 	input: ArmInput<
@@ -194007,7 +194223,12 @@ const declaration_member_method_static_protected$484 = (
 		declaration_member_method_static_protected$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionPlain> => {
-	return commentedBuild(declaration_member_method_static_protected$484$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_method_static_protected$484$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_method_static_public$484$body = (
 	input: ArmInput<
@@ -194141,7 +194362,7 @@ const declaration_member_method_static_public$484 = (
 		declaration_member_method_static_public$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionPlain> => {
-	return commentedBuild(declaration_member_method_static_public$484$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_method_static_public$484$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_property$497$body = (
 	input: ArmInput<
@@ -194175,7 +194396,7 @@ const declaration_member_property$497 = (
 		declaration_member_property$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
-	return commentedBuild(declaration_member_property$497$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_property$497$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_property_definite$498$body = (
 	input: ArmInput<
@@ -194212,7 +194433,7 @@ const declaration_member_property_definite$498 = (
 		declaration_member_property_definite$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessorDefinite> => {
-	return commentedBuild(declaration_member_property_definite$498$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_property_definite$498$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_property_definite_private$498$body = (
 	input: ArmInput<
@@ -194250,7 +194471,12 @@ const declaration_member_property_definite_private$498 = (
 		declaration_member_property_definite_private$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessorDefinite> => {
-	return commentedBuild(declaration_member_property_definite_private$498$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_property_definite_private$498$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_property_definite_private_name$498$body = (
 	input: ArmInput<
@@ -194282,7 +194508,12 @@ const declaration_member_property_definite_private_name$498 = (
 		declaration_member_property_definite_private_name$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessorDefinite> => {
-	return commentedBuild(declaration_member_property_definite_private_name$498$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_property_definite_private_name$498$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_property_definite_protected$498$body = (
 	input: ArmInput<
@@ -194320,7 +194551,12 @@ const declaration_member_property_definite_protected$498 = (
 		declaration_member_property_definite_protected$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessorDefinite> => {
-	return commentedBuild(declaration_member_property_definite_protected$498$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_property_definite_protected$498$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_property_definite_public$498$body = (
 	input: ArmInput<
@@ -194358,7 +194594,12 @@ const declaration_member_property_definite_public$498 = (
 		declaration_member_property_definite_public$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessorDefinite> => {
-	return commentedBuild(declaration_member_property_definite_public$498$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_property_definite_public$498$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_property_private$497$body = (
 	input: ArmInput<
@@ -194393,7 +194634,7 @@ const declaration_member_property_private$497 = (
 		declaration_member_property_private$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
-	return commentedBuild(declaration_member_property_private$497$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_property_private$497$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_property_private_name$497$body = (
 	input: ArmInput<
@@ -194424,7 +194665,7 @@ const declaration_member_property_private_name$497 = (
 		declaration_member_property_private_name$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
-	return commentedBuild(declaration_member_property_private_name$497$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_property_private_name$497$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_property_protected$497$body = (
 	input: ArmInput<
@@ -194459,7 +194700,7 @@ const declaration_member_property_protected$497 = (
 		declaration_member_property_protected$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
-	return commentedBuild(declaration_member_property_protected$497$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_property_protected$497$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_property_public$497$body = (
 	input: ArmInput<
@@ -194494,7 +194735,7 @@ const declaration_member_property_public$497 = (
 		declaration_member_property_public$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
-	return commentedBuild(declaration_member_property_public$497$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_property_public$497$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_property_signature_abstract$497$body = (
 	input: ArmInput<
@@ -194530,7 +194771,12 @@ const declaration_member_property_signature_abstract$497 = (
 		declaration_member_property_signature_abstract$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
-	return commentedBuild(declaration_member_property_signature_abstract$497$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_property_signature_abstract$497$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_property_signature_abstract_private$497$body = (
 	input: ArmInput<
@@ -194580,7 +194826,12 @@ const declaration_member_property_signature_abstract_private$497 = (
 		declaration_member_property_signature_abstract_private$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
-	return commentedBuild(declaration_member_property_signature_abstract_private$497$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_property_signature_abstract_private$497$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_property_signature_abstract_protected$497$body = (
 	input: ArmInput<
@@ -194630,7 +194881,12 @@ const declaration_member_property_signature_abstract_protected$497 = (
 		declaration_member_property_signature_abstract_protected$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
-	return commentedBuild(declaration_member_property_signature_abstract_protected$497$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_property_signature_abstract_protected$497$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_property_signature_abstract_public$497$body = (
 	input: ArmInput<
@@ -194678,7 +194934,12 @@ const declaration_member_property_signature_abstract_public$497 = (
 		declaration_member_property_signature_abstract_public$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
-	return commentedBuild(declaration_member_property_signature_abstract_public$497$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_member_property_signature_abstract_public$497$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_member_signature_call$360$body = (
 	input: ArmInput<
@@ -194761,7 +195022,7 @@ const declaration_member_signature_call$360 = (
 		declaration_member_signature_call$Slots
 	>
 ): Built$CallSignature.Bound => {
-	return commentedBuild(declaration_member_signature_call$360$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_signature_call$360$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_signature_construct$366$body = (
 	input: ArmInput<
@@ -194806,7 +195067,7 @@ const declaration_member_signature_construct$366 = (
 		declaration_member_signature_construct$Slots
 	>
 ): ReturnType<typeof b.constructSignature> => {
-	return commentedBuild(declaration_member_signature_construct$366$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_signature_construct$366$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_signature_index$367$body = (
 	input: ArmInput<
@@ -194834,7 +195095,7 @@ const declaration_member_signature_index$367 = (
 		declaration_member_signature_index$Slots
 	>
 ): ReturnType<typeof b.indexSignature> => {
-	return commentedBuild(declaration_member_signature_index$367$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_signature_index$367$body(input), input, commentNodes, structureKinds);
 };
 const declaration_member_static_block$291$body = (
 	input: ArmInput<
@@ -194861,7 +195122,7 @@ const declaration_member_static_block$291 = (
 		declaration_member_static_block$Slots
 	>
 ): ReturnType<typeof b.classStaticBlock> => {
-	return commentedBuild(declaration_member_static_block$291$body(input), input, commentNodes);
+	return commentedBuild(declaration_member_static_block$291$body(input), input, commentNodes, structureKinds);
 };
 const declaration_module$315$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
@@ -194878,7 +195139,7 @@ const declaration_module$315$body = (
 const declaration_module$315 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
 ): ReturnType<typeof b.internalModule> => {
-	return commentedBuild(declaration_module$315$body(input), input, commentNodes);
+	return commentedBuild(declaration_module$315$body(input), input, commentNodes, structureKinds);
 };
 const declaration_module_external$314$body = (
 	input: ArmInput<
@@ -194908,7 +195169,7 @@ const declaration_module_external$314 = (
 		declaration_module_external$Slots
 	>
 ): ReturnType<typeof b.module> => {
-	return commentedBuild(declaration_module_external$314$body(input), input, commentNodes);
+	return commentedBuild(declaration_module_external$314$body(input), input, commentNodes, structureKinds);
 };
 const declaration_module_global$388$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.module.global', 'global'>, declaration_module_global$Slots>
@@ -194928,7 +195189,7 @@ const declaration_module_global$388$body = (
 const declaration_module_global$388 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.module.global', 'global'>, declaration_module_global$Slots>
 ): ReturnType<typeof b.globalModuleDeclaration> => {
-	return commentedBuild(declaration_module_global$388$body(input), input, commentNodes);
+	return commentedBuild(declaration_module_global$388$body(input), input, commentNodes, structureKinds);
 };
 const declaration_parameter$327$body = (
 	input: ArmInput<
@@ -194959,7 +195220,7 @@ const declaration_parameter$327 = (
 		declaration_parameter$328_327_478$Slots
 	>
 ): Built$RequiredParameter.Bound => {
-	return commentedBuild(declaration_parameter$327$body(input), input, commentNodes);
+	return commentedBuild(declaration_parameter$327$body(input), input, commentNodes, structureKinds);
 };
 const declaration_parameter$328$body = (
 	input: ArmInput<
@@ -194990,7 +195251,7 @@ const declaration_parameter$328 = (
 		declaration_parameter$328_327_478$Slots
 	>
 ): ReturnType<typeof b.optionalParameter> => {
-	return commentedBuild(declaration_parameter$328$body(input), input, commentNodes);
+	return commentedBuild(declaration_parameter$328$body(input), input, commentNodes, structureKinds);
 };
 const declaration_parameter$461$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.parameter', 'parameter'>, declaration_parameter$461$Slots>
@@ -195015,7 +195276,7 @@ const declaration_parameter$461$body = (
 const declaration_parameter$461 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.parameter', 'parameter'>, declaration_parameter$461$Slots>
 ): ReturnType<typeof b.setterParameter> => {
-	return commentedBuild(declaration_parameter$461$body(input), input, commentNodes);
+	return commentedBuild(declaration_parameter$461$body(input), input, commentNodes, structureKinds);
 };
 const declaration_parameter$478$body = (
 	input: ArmInput<
@@ -195046,7 +195307,7 @@ const declaration_parameter$478 = (
 		declaration_parameter$328_327_478$Slots
 	>
 ): Built$RequiredParameter.Bound => {
-	return commentedBuild(declaration_parameter$478$body(input), input, commentNodes);
+	return commentedBuild(declaration_parameter$478$body(input), input, commentNodes, structureKinds);
 };
 const declaration_parameter_private$327$body = (
 	input: ArmInput<
@@ -195081,7 +195342,7 @@ const declaration_parameter_private$327 = (
 		declaration_parameter_private$328_327_478$Slots
 	>
 ): Built$RequiredParameter.Bound => {
-	return commentedBuild(declaration_parameter_private$327$body(input), input, commentNodes);
+	return commentedBuild(declaration_parameter_private$327$body(input), input, commentNodes, structureKinds);
 };
 const declaration_parameter_private$328$body = (
 	input: ArmInput<
@@ -195116,7 +195377,7 @@ const declaration_parameter_private$328 = (
 		declaration_parameter_private$328_327_478$Slots
 	>
 ): ReturnType<typeof b.optionalParameter> => {
-	return commentedBuild(declaration_parameter_private$328$body(input), input, commentNodes);
+	return commentedBuild(declaration_parameter_private$328$body(input), input, commentNodes, structureKinds);
 };
 const declaration_parameter_private$461$body = (
 	input: ArmInput<
@@ -195150,7 +195411,7 @@ const declaration_parameter_private$461 = (
 		declaration_parameter_private$461$Slots
 	>
 ): ReturnType<typeof b.setterParameter> => {
-	return commentedBuild(declaration_parameter_private$461$body(input), input, commentNodes);
+	return commentedBuild(declaration_parameter_private$461$body(input), input, commentNodes, structureKinds);
 };
 const declaration_parameter_private$478$body = (
 	input: ArmInput<
@@ -195185,7 +195446,7 @@ const declaration_parameter_private$478 = (
 		declaration_parameter_private$328_327_478$Slots
 	>
 ): Built$RequiredParameter.Bound => {
-	return commentedBuild(declaration_parameter_private$478$body(input), input, commentNodes);
+	return commentedBuild(declaration_parameter_private$478$body(input), input, commentNodes, structureKinds);
 };
 const declaration_parameter_protected$327$body = (
 	input: ArmInput<
@@ -195220,7 +195481,7 @@ const declaration_parameter_protected$327 = (
 		declaration_parameter_protected$328_327_478$Slots
 	>
 ): Built$RequiredParameter.Bound => {
-	return commentedBuild(declaration_parameter_protected$327$body(input), input, commentNodes);
+	return commentedBuild(declaration_parameter_protected$327$body(input), input, commentNodes, structureKinds);
 };
 const declaration_parameter_protected$328$body = (
 	input: ArmInput<
@@ -195255,7 +195516,7 @@ const declaration_parameter_protected$328 = (
 		declaration_parameter_protected$328_327_478$Slots
 	>
 ): ReturnType<typeof b.optionalParameter> => {
-	return commentedBuild(declaration_parameter_protected$328$body(input), input, commentNodes);
+	return commentedBuild(declaration_parameter_protected$328$body(input), input, commentNodes, structureKinds);
 };
 const declaration_parameter_protected$461$body = (
 	input: ArmInput<
@@ -195289,7 +195550,7 @@ const declaration_parameter_protected$461 = (
 		declaration_parameter_protected$461$Slots
 	>
 ): ReturnType<typeof b.setterParameter> => {
-	return commentedBuild(declaration_parameter_protected$461$body(input), input, commentNodes);
+	return commentedBuild(declaration_parameter_protected$461$body(input), input, commentNodes, structureKinds);
 };
 const declaration_parameter_protected$478$body = (
 	input: ArmInput<
@@ -195324,7 +195585,7 @@ const declaration_parameter_protected$478 = (
 		declaration_parameter_protected$328_327_478$Slots
 	>
 ): Built$RequiredParameter.Bound => {
-	return commentedBuild(declaration_parameter_protected$478$body(input), input, commentNodes);
+	return commentedBuild(declaration_parameter_protected$478$body(input), input, commentNodes, structureKinds);
 };
 const declaration_parameter_public$327$body = (
 	input: ArmInput<
@@ -195359,7 +195620,7 @@ const declaration_parameter_public$327 = (
 		declaration_parameter_public$328_327_478$Slots
 	>
 ): Built$RequiredParameter.Bound => {
-	return commentedBuild(declaration_parameter_public$327$body(input), input, commentNodes);
+	return commentedBuild(declaration_parameter_public$327$body(input), input, commentNodes, structureKinds);
 };
 const declaration_parameter_public$328$body = (
 	input: ArmInput<
@@ -195394,7 +195655,7 @@ const declaration_parameter_public$328 = (
 		declaration_parameter_public$328_327_478$Slots
 	>
 ): ReturnType<typeof b.optionalParameter> => {
-	return commentedBuild(declaration_parameter_public$328$body(input), input, commentNodes);
+	return commentedBuild(declaration_parameter_public$328$body(input), input, commentNodes, structureKinds);
 };
 const declaration_parameter_public$461$body = (
 	input: ArmInput<
@@ -195428,7 +195689,7 @@ const declaration_parameter_public$461 = (
 		declaration_parameter_public$461$Slots
 	>
 ): ReturnType<typeof b.setterParameter> => {
-	return commentedBuild(declaration_parameter_public$461$body(input), input, commentNodes);
+	return commentedBuild(declaration_parameter_public$461$body(input), input, commentNodes, structureKinds);
 };
 const declaration_parameter_public$478$body = (
 	input: ArmInput<
@@ -195463,7 +195724,7 @@ const declaration_parameter_public$478 = (
 		declaration_parameter_public$328_327_478$Slots
 	>
 ): Built$RequiredParameter.Bound => {
-	return commentedBuild(declaration_parameter_public$478$body(input), input, commentNodes);
+	return commentedBuild(declaration_parameter_public$478$body(input), input, commentNodes, structureKinds);
 };
 const declaration_parameter_receiver$514$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
@@ -195487,7 +195748,7 @@ const declaration_parameter_receiver$514$body = (
 const declaration_parameter_receiver$514 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
 ): ReturnType<typeof b.receiverParameterDeclaration> => {
-	return commentedBuild(declaration_parameter_receiver$514$body(input), input, commentNodes);
+	return commentedBuild(declaration_parameter_receiver$514$body(input), input, commentNodes, structureKinds);
 };
 const declaration_type_class$248$body = (
 	input: ArmInput<
@@ -195584,7 +195845,7 @@ const declaration_type_class$248 = (
 		declaration_type_class$Slots
 	>
 ): ReturnType<typeof b.classDeclaration> => {
-	return commentedBuild(declaration_type_class$248$body(input), input, commentNodes);
+	return commentedBuild(declaration_type_class$248$body(input), input, commentNodes, structureKinds);
 };
 const declaration_type_class$313$body = (
 	input: ArmInput<
@@ -195681,7 +195942,7 @@ const declaration_type_class$313 = (
 		declaration_type_class$Slots
 	>
 ): ReturnType<typeof b.abstractClassDeclaration> => {
-	return commentedBuild(declaration_type_class$313$body(input), input, commentNodes);
+	return commentedBuild(declaration_type_class$313$body(input), input, commentNodes, structureKinds);
 };
 const declaration_type_enum$321$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
@@ -195706,7 +195967,7 @@ const declaration_type_enum$321$body = (
 const declaration_type_enum$321 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 ): ReturnType<typeof b.enumDeclaration> => {
-	return commentedBuild(declaration_type_enum$321$body(input), input, commentNodes);
+	return commentedBuild(declaration_type_enum$321$body(input), input, commentNodes, structureKinds);
 };
 const declaration_type_interface$319$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
@@ -195759,7 +196020,7 @@ const declaration_type_interface$319$body = (
 const declaration_type_interface$319 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 ): ReturnType<typeof b.interfaceDeclaration> => {
-	return commentedBuild(declaration_type_interface$319$body(input), input, commentNodes);
+	return commentedBuild(declaration_type_interface$319$body(input), input, commentNodes, structureKinds);
 };
 const declaration_type_parameter$363$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
@@ -195793,7 +196054,7 @@ const declaration_type_parameter$363$body = (
 const declaration_type_parameter$363 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
 ): ReturnType<typeof b.typeParameter> => {
-	return commentedBuild(declaration_type_parameter$363$body(input), input, commentNodes);
+	return commentedBuild(declaration_type_parameter$363$body(input), input, commentNodes, structureKinds);
 };
 const declaration_type_type_alias$324$body = (
 	input: ArmInput<
@@ -195840,7 +196101,7 @@ const declaration_type_type_alias$324 = (
 		declaration_type_type_alias$Slots
 	>
 ): ReturnType<typeof b.typeAliasDeclaration> => {
-	return commentedBuild(declaration_type_type_alias$324$body(input), input, commentNodes);
+	return commentedBuild(declaration_type_type_alias$324$body(input), input, commentNodes, structureKinds);
 };
 const declaration_variable$211$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable', 'variable'>, declaration_variable$211$Slots>
@@ -195866,7 +196127,7 @@ const declaration_variable$211$body = (
 const declaration_variable$211 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable', 'variable'>, declaration_variable$211$Slots>
 ): ReturnType<typeof b.usingDeclaration> => {
-	return commentedBuild(declaration_variable$211$body(input), input, commentNodes);
+	return commentedBuild(declaration_variable$211$body(input), input, commentNodes, structureKinds);
 };
 const declaration_variable$418$body = (
 	input: PathInput<TypeScriptMap, 'declaration.variable', 'variable'>
@@ -195879,7 +196140,7 @@ const declaration_variable$418$body = (
 const declaration_variable$418 = (
 	input: PathInput<TypeScriptMap, 'declaration.variable', 'variable'>
 ): ReturnType<typeof b.forBinding> => {
-	return commentedBuild(declaration_variable$418$body(input), input, commentNodes);
+	return commentedBuild(declaration_variable$418$body(input), input, commentNodes, structureKinds);
 };
 const declaration_variable$443$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable', 'variable'>, declaration_variable$444_443$Slots>
@@ -195894,7 +196155,7 @@ const declaration_variable$443$body = (
 const declaration_variable$443 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable', 'variable'>, declaration_variable$444_443$Slots>
 ): ReturnType<typeof b.variableDeclaratorPlain> => {
-	return commentedBuild(declaration_variable$443$body(input), input, commentNodes);
+	return commentedBuild(declaration_variable$443$body(input), input, commentNodes, structureKinds);
 };
 const declaration_variable$444$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable', 'variable'>, declaration_variable$444_443$Slots>
@@ -195908,7 +196169,7 @@ const declaration_variable$444$body = (
 const declaration_variable$444 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable', 'variable'>, declaration_variable$444_443$Slots>
 ): ReturnType<typeof b.variableDeclaratorDefinite> => {
-	return commentedBuild(declaration_variable$444$body(input), input, commentNodes);
+	return commentedBuild(declaration_variable$444$body(input), input, commentNodes, structureKinds);
 };
 const declaration_variable$449$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable', 'variable'>, declaration_variable$449$Slots>
@@ -195935,7 +196196,7 @@ const declaration_variable$449$body = (
 const declaration_variable$449 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable', 'variable'>, declaration_variable$449$Slots>
 ): ReturnType<typeof b.forDeclarationDisposable> => {
-	return commentedBuild(declaration_variable$449$body(input), input, commentNodes);
+	return commentedBuild(declaration_variable$449$body(input), input, commentNodes, structureKinds);
 };
 const declaration_variable$452$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable', 'variable'>, declaration_variable$452$Slots>
@@ -195961,7 +196222,7 @@ const declaration_variable$452$body = (
 const declaration_variable$452 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable', 'variable'>, declaration_variable$452$Slots>
 ): ReturnType<typeof b.forInitializerDisposable> => {
-	return commentedBuild(declaration_variable$452$body(input), input, commentNodes);
+	return commentedBuild(declaration_variable$452$body(input), input, commentNodes, structureKinds);
 };
 const declaration_variable_constant$210$body = (
 	input: ArmInput<
@@ -195986,7 +196247,7 @@ const declaration_variable_constant$210 = (
 		declaration_variable_constant$Slots
 	>
 ): ReturnType<typeof b.lexicalDeclaration> => {
-	return commentedBuild(declaration_variable_constant$210$body(input), input, commentNodes);
+	return commentedBuild(declaration_variable_constant$210$body(input), input, commentNodes, structureKinds);
 };
 const declaration_variable_constant$448$body = (
 	input: ArmInput<
@@ -196010,7 +196271,7 @@ const declaration_variable_constant$448 = (
 		declaration_variable_constant$448$Slots
 	>
 ): ReturnType<typeof b.forDeclarationBlockScoped> => {
-	return commentedBuild(declaration_variable_constant$448$body(input), input, commentNodes);
+	return commentedBuild(declaration_variable_constant$448$body(input), input, commentNodes, structureKinds);
 };
 const declaration_variable_constant$450$body = (
 	input: ArmInput<
@@ -196035,7 +196296,7 @@ const declaration_variable_constant$450 = (
 		declaration_variable_constant$450$Slots
 	>
 ): ReturnType<typeof b.forInitializerBlockScoped> => {
-	return commentedBuild(declaration_variable_constant$450$body(input), input, commentNodes);
+	return commentedBuild(declaration_variable_constant$450$body(input), input, commentNodes, structureKinds);
 };
 const declaration_variable_pattern$418$body = (
 	input: ArmInput<
@@ -196052,7 +196313,7 @@ const declaration_variable_pattern$418 = (
 		declaration_variable_pattern$418$Slots
 	>
 ): ReturnType<typeof b.forBinding> => {
-	return commentedBuild(declaration_variable_pattern$418$body(input), input, commentNodes);
+	return commentedBuild(declaration_variable_pattern$418$body(input), input, commentNodes, structureKinds);
 };
 const declaration_variable_pattern$443$body = (
 	input: ArmInput<
@@ -196080,7 +196341,7 @@ const declaration_variable_pattern$443 = (
 		declaration_variable_pattern$Slots
 	>
 ): ReturnType<typeof b.variableDeclaratorPlain> => {
-	return commentedBuild(declaration_variable_pattern$443$body(input), input, commentNodes);
+	return commentedBuild(declaration_variable_pattern$443$body(input), input, commentNodes, structureKinds);
 };
 const declaration_variable_reassignable$210$body = (
 	input: ArmInput<
@@ -196112,7 +196373,7 @@ const declaration_variable_reassignable$210 = (
 		declaration_variable_reassignable$Slots
 	>
 ): ReturnType<typeof b.lexicalDeclaration> => {
-	return commentedBuild(declaration_variable_reassignable$210$body(input), input, commentNodes);
+	return commentedBuild(declaration_variable_reassignable$210$body(input), input, commentNodes, structureKinds);
 };
 const declaration_variable_reassignable$448$body = (
 	input: ArmInput<
@@ -196143,7 +196404,7 @@ const declaration_variable_reassignable$448 = (
 		declaration_variable_reassignable$448$Slots
 	>
 ): ReturnType<typeof b.forDeclarationBlockScoped> => {
-	return commentedBuild(declaration_variable_reassignable$448$body(input), input, commentNodes);
+	return commentedBuild(declaration_variable_reassignable$448$body(input), input, commentNodes, structureKinds);
 };
 const declaration_variable_reassignable$450$body = (
 	input: ArmInput<
@@ -196175,7 +196436,7 @@ const declaration_variable_reassignable$450 = (
 		declaration_variable_reassignable$450$Slots
 	>
 ): ReturnType<typeof b.forInitializerBlockScoped> => {
-	return commentedBuild(declaration_variable_reassignable$450$body(input), input, commentNodes);
+	return commentedBuild(declaration_variable_reassignable$450$body(input), input, commentNodes, structureKinds);
 };
 const declaration_variable_reassignable_function_scoped$209$body = (
 	input: ArmInput<
@@ -196206,7 +196467,12 @@ const declaration_variable_reassignable_function_scoped$209 = (
 		declaration_variable_reassignable_function_scoped$Slots
 	>
 ): ReturnType<typeof b.variableDeclaration> => {
-	return commentedBuild(declaration_variable_reassignable_function_scoped$209$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_variable_reassignable_function_scoped$209$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_variable_reassignable_function_scoped$447$body = (
 	input: ArmInput<
@@ -196238,7 +196504,12 @@ const declaration_variable_reassignable_function_scoped$447 = (
 		declaration_variable_reassignable_function_scoped$447$Slots
 	>
 ): ReturnType<typeof b.forDeclarationFunctionScoped> => {
-	return commentedBuild(declaration_variable_reassignable_function_scoped$447$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_variable_reassignable_function_scoped$447$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const declaration_variable_reassignable_function_scoped$451$body = (
 	input: ArmInput<
@@ -196269,7 +196540,12 @@ const declaration_variable_reassignable_function_scoped$451 = (
 		declaration_variable_reassignable_function_scoped$451$Slots
 	>
 ): ReturnType<typeof b.forInitializerFunctionScoped> => {
-	return commentedBuild(declaration_variable_reassignable_function_scoped$451$body(input), input, commentNodes);
+	return commentedBuild(
+		declaration_variable_reassignable_function_scoped$451$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const element_pair$295$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'element.pair', 'pair'>, element_pair$Slots>
@@ -196288,7 +196564,7 @@ const element_pair$295$body = (
 const element_pair$295 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'element.pair', 'pair'>, element_pair$Slots>
 ): Built$Pair.Bound => {
-	return commentedBuild(element_pair$295$body(input), input, commentNodes);
+	return commentedBuild(element_pair$295$body(input), input, commentNodes, structureKinds);
 };
 const element_pair$473$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'element.pair', 'pair'>, element_pair$473$Slots>
@@ -196302,7 +196578,7 @@ const element_pair$473$body = (
 const element_pair$473 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'element.pair', 'pair'>, element_pair$473$Slots>
 ): SupertypeSurface<Pair$473, BoundByKindId> => {
-	return commentedBuild(element_pair$473$body(input), input, commentNodes);
+	return commentedBuild(element_pair$473$body(input), input, commentNodes, structureKinds);
 };
 const element_spread$269$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'element.spread', 'spread'>, element_spread$Slots>
@@ -196317,7 +196593,7 @@ const element_spread$269$body = (
 const element_spread$269 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'element.spread', 'spread'>, element_spread$Slots>
 ): ReturnType<typeof b.spreadElement> => {
-	return commentedBuild(element_spread$269$body(input), input, commentNodes);
+	return commentedBuild(element_spread$269$body(input), input, commentNodes, structureKinds);
 };
 const element_template_substitution$341$body = (
 	input: ArmInput<
@@ -196334,7 +196610,7 @@ const element_template_substitution$341 = (
 		element_template_substitution$Slots
 	>
 ): ReturnType<typeof b.templateType> => {
-	return commentedBuild(element_template_substitution$341$body(input), input, commentNodes);
+	return commentedBuild(element_template_substitution$341$body(input), input, commentNodes, structureKinds);
 };
 const expression_assignment$264$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
@@ -196349,7 +196625,7 @@ const expression_assignment$264$body = (
 const expression_assignment$264 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
 ): ReturnType<typeof b.assignmentExpression> => {
-	return commentedBuild(expression_assignment$264$body(input), input, commentNodes);
+	return commentedBuild(expression_assignment$264$body(input), input, commentNodes, structureKinds);
 };
 const expression_assignment_compound_add$266$body = (
 	input: ArmInput<
@@ -196377,7 +196653,7 @@ const expression_assignment_compound_add$266 = (
 		expression_assignment_compound_add$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	return commentedBuild(expression_assignment_compound_add$266$body(input), input, commentNodes);
+	return commentedBuild(expression_assignment_compound_add$266$body(input), input, commentNodes, structureKinds);
 };
 const expression_assignment_compound_and$266$body = (
 	input: ArmInput<
@@ -196405,7 +196681,7 @@ const expression_assignment_compound_and$266 = (
 		expression_assignment_compound_and$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	return commentedBuild(expression_assignment_compound_and$266$body(input), input, commentNodes);
+	return commentedBuild(expression_assignment_compound_and$266$body(input), input, commentNodes, structureKinds);
 };
 const expression_assignment_compound_bitwise_and$266$body = (
 	input: ArmInput<
@@ -196433,7 +196709,12 @@ const expression_assignment_compound_bitwise_and$266 = (
 		expression_assignment_compound_bitwise_and$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	return commentedBuild(expression_assignment_compound_bitwise_and$266$body(input), input, commentNodes);
+	return commentedBuild(
+		expression_assignment_compound_bitwise_and$266$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const expression_assignment_compound_bitwise_or$266$body = (
 	input: ArmInput<
@@ -196461,7 +196742,7 @@ const expression_assignment_compound_bitwise_or$266 = (
 		expression_assignment_compound_bitwise_or$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	return commentedBuild(expression_assignment_compound_bitwise_or$266$body(input), input, commentNodes);
+	return commentedBuild(expression_assignment_compound_bitwise_or$266$body(input), input, commentNodes, structureKinds);
 };
 const expression_assignment_compound_bitwise_xor$266$body = (
 	input: ArmInput<
@@ -196489,7 +196770,12 @@ const expression_assignment_compound_bitwise_xor$266 = (
 		expression_assignment_compound_bitwise_xor$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	return commentedBuild(expression_assignment_compound_bitwise_xor$266$body(input), input, commentNodes);
+	return commentedBuild(
+		expression_assignment_compound_bitwise_xor$266$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const expression_assignment_compound_coalesce$266$body = (
 	input: ArmInput<
@@ -196517,7 +196803,7 @@ const expression_assignment_compound_coalesce$266 = (
 		expression_assignment_compound_coalesce$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	return commentedBuild(expression_assignment_compound_coalesce$266$body(input), input, commentNodes);
+	return commentedBuild(expression_assignment_compound_coalesce$266$body(input), input, commentNodes, structureKinds);
 };
 const expression_assignment_compound_divide$266$body = (
 	input: ArmInput<
@@ -196545,7 +196831,7 @@ const expression_assignment_compound_divide$266 = (
 		expression_assignment_compound_divide$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	return commentedBuild(expression_assignment_compound_divide$266$body(input), input, commentNodes);
+	return commentedBuild(expression_assignment_compound_divide$266$body(input), input, commentNodes, structureKinds);
 };
 const expression_assignment_compound_exponent$266$body = (
 	input: ArmInput<
@@ -196573,7 +196859,7 @@ const expression_assignment_compound_exponent$266 = (
 		expression_assignment_compound_exponent$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	return commentedBuild(expression_assignment_compound_exponent$266$body(input), input, commentNodes);
+	return commentedBuild(expression_assignment_compound_exponent$266$body(input), input, commentNodes, structureKinds);
 };
 const expression_assignment_compound_modulo$266$body = (
 	input: ArmInput<
@@ -196601,7 +196887,7 @@ const expression_assignment_compound_modulo$266 = (
 		expression_assignment_compound_modulo$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	return commentedBuild(expression_assignment_compound_modulo$266$body(input), input, commentNodes);
+	return commentedBuild(expression_assignment_compound_modulo$266$body(input), input, commentNodes, structureKinds);
 };
 const expression_assignment_compound_multiply$266$body = (
 	input: ArmInput<
@@ -196629,7 +196915,7 @@ const expression_assignment_compound_multiply$266 = (
 		expression_assignment_compound_multiply$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	return commentedBuild(expression_assignment_compound_multiply$266$body(input), input, commentNodes);
+	return commentedBuild(expression_assignment_compound_multiply$266$body(input), input, commentNodes, structureKinds);
 };
 const expression_assignment_compound_or$266$body = (
 	input: ArmInput<
@@ -196657,7 +196943,7 @@ const expression_assignment_compound_or$266 = (
 		expression_assignment_compound_or$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	return commentedBuild(expression_assignment_compound_or$266$body(input), input, commentNodes);
+	return commentedBuild(expression_assignment_compound_or$266$body(input), input, commentNodes, structureKinds);
 };
 const expression_assignment_compound_shift_left$266$body = (
 	input: ArmInput<
@@ -196685,7 +196971,7 @@ const expression_assignment_compound_shift_left$266 = (
 		expression_assignment_compound_shift_left$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	return commentedBuild(expression_assignment_compound_shift_left$266$body(input), input, commentNodes);
+	return commentedBuild(expression_assignment_compound_shift_left$266$body(input), input, commentNodes, structureKinds);
 };
 const expression_assignment_compound_shift_right$266$body = (
 	input: ArmInput<
@@ -196713,7 +196999,12 @@ const expression_assignment_compound_shift_right$266 = (
 		expression_assignment_compound_shift_right$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	return commentedBuild(expression_assignment_compound_shift_right$266$body(input), input, commentNodes);
+	return commentedBuild(
+		expression_assignment_compound_shift_right$266$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const expression_assignment_compound_shift_right_unsigned$266$body = (
 	input: ArmInput<
@@ -196741,7 +197032,12 @@ const expression_assignment_compound_shift_right_unsigned$266 = (
 		expression_assignment_compound_shift_right_unsigned$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	return commentedBuild(expression_assignment_compound_shift_right_unsigned$266$body(input), input, commentNodes);
+	return commentedBuild(
+		expression_assignment_compound_shift_right_unsigned$266$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const expression_assignment_compound_subtract$266$body = (
 	input: ArmInput<
@@ -196769,7 +197065,7 @@ const expression_assignment_compound_subtract$266 = (
 		expression_assignment_compound_subtract$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	return commentedBuild(expression_assignment_compound_subtract$266$body(input), input, commentNodes);
+	return commentedBuild(expression_assignment_compound_subtract$266$body(input), input, commentNodes, structureKinds);
 };
 const expression_await$260$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.await', 'await'>, expression_await$Slots>
@@ -196780,7 +197076,7 @@ const expression_await$260$body = (
 const expression_await$260 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.await', 'await'>, expression_await$Slots>
 ): ReturnType<typeof b.awaitExpression> => {
-	return commentedBuild(expression_await$260$body(input), input, commentNodes);
+	return commentedBuild(expression_await$260$body(input), input, commentNodes, structureKinds);
 };
 const expression_binary_arithmetic_add$423$body = (
 	input: ArmInput<
@@ -196807,7 +197103,7 @@ const expression_binary_arithmetic_add$423 = (
 		expression_binary_arithmetic_add$Slots
 	>
 ): ReturnType<typeof b.binaryExpressionDefault> => {
-	return commentedBuild(expression_binary_arithmetic_add$423$body(input), input, commentNodes);
+	return commentedBuild(expression_binary_arithmetic_add$423$body(input), input, commentNodes, structureKinds);
 };
 const expression_binary_arithmetic_divide$423$body = (
 	input: ArmInput<
@@ -196834,7 +197130,7 @@ const expression_binary_arithmetic_divide$423 = (
 		expression_binary_arithmetic_divide$Slots
 	>
 ): ReturnType<typeof b.binaryExpressionDefault> => {
-	return commentedBuild(expression_binary_arithmetic_divide$423$body(input), input, commentNodes);
+	return commentedBuild(expression_binary_arithmetic_divide$423$body(input), input, commentNodes, structureKinds);
 };
 const expression_binary_arithmetic_exponent$423$body = (
 	input: ArmInput<
@@ -196861,7 +197157,7 @@ const expression_binary_arithmetic_exponent$423 = (
 		expression_binary_arithmetic_exponent$Slots
 	>
 ): ReturnType<typeof b.binaryExpressionDefault> => {
-	return commentedBuild(expression_binary_arithmetic_exponent$423$body(input), input, commentNodes);
+	return commentedBuild(expression_binary_arithmetic_exponent$423$body(input), input, commentNodes, structureKinds);
 };
 const expression_binary_arithmetic_modulo$423$body = (
 	input: ArmInput<
@@ -196888,7 +197184,7 @@ const expression_binary_arithmetic_modulo$423 = (
 		expression_binary_arithmetic_modulo$Slots
 	>
 ): ReturnType<typeof b.binaryExpressionDefault> => {
-	return commentedBuild(expression_binary_arithmetic_modulo$423$body(input), input, commentNodes);
+	return commentedBuild(expression_binary_arithmetic_modulo$423$body(input), input, commentNodes, structureKinds);
 };
 const expression_binary_arithmetic_multiply$423$body = (
 	input: ArmInput<
@@ -196915,7 +197211,7 @@ const expression_binary_arithmetic_multiply$423 = (
 		expression_binary_arithmetic_multiply$Slots
 	>
 ): ReturnType<typeof b.binaryExpressionDefault> => {
-	return commentedBuild(expression_binary_arithmetic_multiply$423$body(input), input, commentNodes);
+	return commentedBuild(expression_binary_arithmetic_multiply$423$body(input), input, commentNodes, structureKinds);
 };
 const expression_binary_arithmetic_subtract$423$body = (
 	input: ArmInput<
@@ -196942,7 +197238,7 @@ const expression_binary_arithmetic_subtract$423 = (
 		expression_binary_arithmetic_subtract$Slots
 	>
 ): ReturnType<typeof b.binaryExpressionDefault> => {
-	return commentedBuild(expression_binary_arithmetic_subtract$423$body(input), input, commentNodes);
+	return commentedBuild(expression_binary_arithmetic_subtract$423$body(input), input, commentNodes, structureKinds);
 };
 const expression_binary_bitwise_and$423$body = (
 	input: ArmInput<
@@ -196969,7 +197265,7 @@ const expression_binary_bitwise_and$423 = (
 		expression_binary_bitwise_and$Slots
 	>
 ): ReturnType<typeof b.binaryExpressionDefault> => {
-	return commentedBuild(expression_binary_bitwise_and$423$body(input), input, commentNodes);
+	return commentedBuild(expression_binary_bitwise_and$423$body(input), input, commentNodes, structureKinds);
 };
 const expression_binary_bitwise_or$423$body = (
 	input: ArmInput<
@@ -196996,7 +197292,7 @@ const expression_binary_bitwise_or$423 = (
 		expression_binary_bitwise_or$Slots
 	>
 ): ReturnType<typeof b.binaryExpressionDefault> => {
-	return commentedBuild(expression_binary_bitwise_or$423$body(input), input, commentNodes);
+	return commentedBuild(expression_binary_bitwise_or$423$body(input), input, commentNodes, structureKinds);
 };
 const expression_binary_bitwise_xor$423$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
@@ -197017,7 +197313,7 @@ const expression_binary_bitwise_xor$423$body = (
 const expression_binary_bitwise_xor$423 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
 ): ReturnType<typeof b.binaryExpressionDefault> => {
-	return commentedBuild(expression_binary_bitwise_xor$423$body(input), input, commentNodes);
+	return commentedBuild(expression_binary_bitwise_xor$423$body(input), input, commentNodes, structureKinds);
 };
 const expression_binary_coalesce$423$body = (
 	input: ArmInput<
@@ -197044,7 +197340,7 @@ const expression_binary_coalesce$423 = (
 		expression_binary_coalesce$Slots
 	>
 ): ReturnType<typeof b.binaryExpressionDefault> => {
-	return commentedBuild(expression_binary_coalesce$423$body(input), input, commentNodes);
+	return commentedBuild(expression_binary_coalesce$423$body(input), input, commentNodes, structureKinds);
 };
 const expression_binary_comparison_equal$423$body = (
 	input: ArmInput<
@@ -197071,7 +197367,7 @@ const expression_binary_comparison_equal$423 = (
 		expression_binary_comparison_equal$Slots
 	>
 ): ReturnType<typeof b.binaryExpressionDefault> => {
-	return commentedBuild(expression_binary_comparison_equal$423$body(input), input, commentNodes);
+	return commentedBuild(expression_binary_comparison_equal$423$body(input), input, commentNodes, structureKinds);
 };
 const expression_binary_comparison_greater$423$body = (
 	input: ArmInput<
@@ -197098,7 +197394,7 @@ const expression_binary_comparison_greater$423 = (
 		expression_binary_comparison_greater$Slots
 	>
 ): ReturnType<typeof b.binaryExpressionDefault> => {
-	return commentedBuild(expression_binary_comparison_greater$423$body(input), input, commentNodes);
+	return commentedBuild(expression_binary_comparison_greater$423$body(input), input, commentNodes, structureKinds);
 };
 const expression_binary_comparison_greater_equal$423$body = (
 	input: ArmInput<
@@ -197125,7 +197421,12 @@ const expression_binary_comparison_greater_equal$423 = (
 		expression_binary_comparison_greater_equal$Slots
 	>
 ): ReturnType<typeof b.binaryExpressionDefault> => {
-	return commentedBuild(expression_binary_comparison_greater_equal$423$body(input), input, commentNodes);
+	return commentedBuild(
+		expression_binary_comparison_greater_equal$423$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const expression_binary_comparison_less$423$body = (
 	input: ArmInput<
@@ -197152,7 +197453,7 @@ const expression_binary_comparison_less$423 = (
 		expression_binary_comparison_less$Slots
 	>
 ): ReturnType<typeof b.binaryExpressionDefault> => {
-	return commentedBuild(expression_binary_comparison_less$423$body(input), input, commentNodes);
+	return commentedBuild(expression_binary_comparison_less$423$body(input), input, commentNodes, structureKinds);
 };
 const expression_binary_comparison_less_equal$423$body = (
 	input: ArmInput<
@@ -197179,7 +197480,7 @@ const expression_binary_comparison_less_equal$423 = (
 		expression_binary_comparison_less_equal$Slots
 	>
 ): ReturnType<typeof b.binaryExpressionDefault> => {
-	return commentedBuild(expression_binary_comparison_less_equal$423$body(input), input, commentNodes);
+	return commentedBuild(expression_binary_comparison_less_equal$423$body(input), input, commentNodes, structureKinds);
 };
 const expression_binary_comparison_loose_equal$423$body = (
 	input: ArmInput<
@@ -197206,7 +197507,7 @@ const expression_binary_comparison_loose_equal$423 = (
 		expression_binary_comparison_loose_equal$Slots
 	>
 ): ReturnType<typeof b.binaryExpressionDefault> => {
-	return commentedBuild(expression_binary_comparison_loose_equal$423$body(input), input, commentNodes);
+	return commentedBuild(expression_binary_comparison_loose_equal$423$body(input), input, commentNodes, structureKinds);
 };
 const expression_binary_comparison_loose_not_equal$423$body = (
 	input: ArmInput<
@@ -197233,7 +197534,12 @@ const expression_binary_comparison_loose_not_equal$423 = (
 		expression_binary_comparison_loose_not_equal$Slots
 	>
 ): ReturnType<typeof b.binaryExpressionDefault> => {
-	return commentedBuild(expression_binary_comparison_loose_not_equal$423$body(input), input, commentNodes);
+	return commentedBuild(
+		expression_binary_comparison_loose_not_equal$423$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const expression_binary_comparison_not_equal$423$body = (
 	input: ArmInput<
@@ -197260,7 +197566,7 @@ const expression_binary_comparison_not_equal$423 = (
 		expression_binary_comparison_not_equal$Slots
 	>
 ): ReturnType<typeof b.binaryExpressionDefault> => {
-	return commentedBuild(expression_binary_comparison_not_equal$423$body(input), input, commentNodes);
+	return commentedBuild(expression_binary_comparison_not_equal$423$body(input), input, commentNodes, structureKinds);
 };
 const expression_binary_logical_and$423$body = (
 	input: ArmInput<
@@ -197287,7 +197593,7 @@ const expression_binary_logical_and$423 = (
 		expression_binary_logical_and$Slots
 	>
 ): ReturnType<typeof b.binaryExpressionDefault> => {
-	return commentedBuild(expression_binary_logical_and$423$body(input), input, commentNodes);
+	return commentedBuild(expression_binary_logical_and$423$body(input), input, commentNodes, structureKinds);
 };
 const expression_binary_logical_or$423$body = (
 	input: ArmInput<
@@ -197314,7 +197620,7 @@ const expression_binary_logical_or$423 = (
 		expression_binary_logical_or$Slots
 	>
 ): ReturnType<typeof b.binaryExpressionDefault> => {
-	return commentedBuild(expression_binary_logical_or$423$body(input), input, commentNodes);
+	return commentedBuild(expression_binary_logical_or$423$body(input), input, commentNodes, structureKinds);
 };
 const expression_binary_membership_in$422$body = (
 	input: ArmInput<
@@ -197340,7 +197646,7 @@ const expression_binary_membership_in$422 = (
 		expression_binary_membership_in$Slots
 	>
 ): ReturnType<typeof b.binaryExpressionIn> => {
-	return commentedBuild(expression_binary_membership_in$422$body(input), input, commentNodes);
+	return commentedBuild(expression_binary_membership_in$422$body(input), input, commentNodes, structureKinds);
 };
 const expression_binary_membership_instanceof$423$body = (
 	input: ArmInput<
@@ -197367,7 +197673,7 @@ const expression_binary_membership_instanceof$423 = (
 		expression_binary_membership_instanceof$Slots
 	>
 ): ReturnType<typeof b.binaryExpressionDefault> => {
-	return commentedBuild(expression_binary_membership_instanceof$423$body(input), input, commentNodes);
+	return commentedBuild(expression_binary_membership_instanceof$423$body(input), input, commentNodes, structureKinds);
 };
 const expression_binary_shift_left$423$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
@@ -197388,7 +197694,7 @@ const expression_binary_shift_left$423$body = (
 const expression_binary_shift_left$423 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
 ): ReturnType<typeof b.binaryExpressionDefault> => {
-	return commentedBuild(expression_binary_shift_left$423$body(input), input, commentNodes);
+	return commentedBuild(expression_binary_shift_left$423$body(input), input, commentNodes, structureKinds);
 };
 const expression_binary_shift_right$423$body = (
 	input: ArmInput<
@@ -197415,7 +197721,7 @@ const expression_binary_shift_right$423 = (
 		expression_binary_shift_right$Slots
 	>
 ): ReturnType<typeof b.binaryExpressionDefault> => {
-	return commentedBuild(expression_binary_shift_right$423$body(input), input, commentNodes);
+	return commentedBuild(expression_binary_shift_right$423$body(input), input, commentNodes, structureKinds);
 };
 const expression_binary_shift_right_unsigned$423$body = (
 	input: ArmInput<
@@ -197442,7 +197748,7 @@ const expression_binary_shift_right_unsigned$423 = (
 		expression_binary_shift_right_unsigned$Slots
 	>
 ): ReturnType<typeof b.binaryExpressionDefault> => {
-	return commentedBuild(expression_binary_shift_right_unsigned$423$body(input), input, commentNodes);
+	return commentedBuild(expression_binary_shift_right_unsigned$423$body(input), input, commentNodes, structureKinds);
 };
 const expression_call$433$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
@@ -197478,7 +197784,7 @@ const expression_call$433$body = (
 const expression_call$433 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
 ): ReturnType<typeof b.callExpressionCall> => {
-	return commentedBuild(expression_call$433$body(input), input, commentNodes);
+	return commentedBuild(expression_call$433$body(input), input, commentNodes, structureKinds);
 };
 const expression_call$435$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
@@ -197514,7 +197820,7 @@ const expression_call$435$body = (
 const expression_call$435 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
 ): ReturnType<typeof b.callExpressionMember> => {
-	return commentedBuild(expression_call$435$body(input), input, commentNodes);
+	return commentedBuild(expression_call$435$body(input), input, commentNodes, structureKinds);
 };
 const expression_call_construct$259$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
@@ -197549,7 +197855,7 @@ const expression_call_construct$259$body = (
 const expression_call_construct$259 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
 ): ReturnType<typeof b.newExpression> => {
-	return commentedBuild(expression_call_construct$259$body(input), input, commentNodes);
+	return commentedBuild(expression_call_construct$259$body(input), input, commentNodes, structureKinds);
 };
 const expression_call_construct_bare$259$body = (
 	input: ArmInput<
@@ -197589,14 +197895,14 @@ const expression_call_construct_bare$259 = (
 		expression_call_construct_bare$Slots
 	>
 ): ReturnType<typeof b.newExpression> => {
-	return commentedBuild(expression_call_construct_bare$259$body(input), input, commentNodes);
+	return commentedBuild(expression_call_construct_bare$259$body(input), input, commentNodes, structureKinds);
 };
 const expression_call_import$199$body = (input: PathInput<TypeScriptMap, 'expression.call.import'>) => {
 	refuseUnheld('expression.call.import', input, [], [], [], expression_call_import$lacked);
 	return 199;
 };
 const expression_call_import$199 = (input: PathInput<TypeScriptMap, 'expression.call.import'>) => {
-	return commentedBuild(expression_call_import$199$body(input), input, commentNodes);
+	return commentedBuild(expression_call_import$199$body(input), input, commentNodes, structureKinds);
 };
 const expression_call_member$433$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
@@ -197630,7 +197936,7 @@ const expression_call_member$433$body = (
 const expression_call_member$433 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
 ): ReturnType<typeof b.callExpressionCall> => {
-	return commentedBuild(expression_call_member$433$body(input), input, commentNodes);
+	return commentedBuild(expression_call_member$433$body(input), input, commentNodes, structureKinds);
 };
 const expression_call_template$434$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
@@ -197644,7 +197950,7 @@ const expression_call_template$434$body = (
 const expression_call_template$434 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
 ): ReturnType<typeof b.callExpressionTemplateCall> => {
-	return commentedBuild(expression_call_template$434$body(input), input, commentNodes);
+	return commentedBuild(expression_call_template$434$body(input), input, commentNodes, structureKinds);
 };
 const expression_cast_assertion$306$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
@@ -197658,7 +197964,7 @@ const expression_cast_assertion$306$body = (
 const expression_cast_assertion$306 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
 ): ReturnType<typeof b.asExpression> => {
-	return commentedBuild(expression_cast_assertion$306$body(input), input, commentNodes);
+	return commentedBuild(expression_cast_assertion$306$body(input), input, commentNodes, structureKinds);
 };
 const expression_cast_assertion_angle_bracket$305$body = (
 	input: ArmInput<
@@ -197678,7 +197984,7 @@ const expression_cast_assertion_angle_bracket$305 = (
 		expression_cast_assertion_angle_bracket$Slots
 	>
 ): ReturnType<typeof b.typeAssertion> => {
-	return commentedBuild(expression_cast_assertion_angle_bracket$305$body(input), input, commentNodes);
+	return commentedBuild(expression_cast_assertion_angle_bracket$305$body(input), input, commentNodes, structureKinds);
 };
 const expression_cast_non_null$301$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
@@ -197689,7 +197995,7 @@ const expression_cast_non_null$301$body = (
 const expression_cast_non_null$301 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
 ): ReturnType<typeof b.nonNullExpression> => {
-	return commentedBuild(expression_cast_non_null$301$body(input), input, commentNodes);
+	return commentedBuild(expression_cast_non_null$301$body(input), input, commentNodes, structureKinds);
 };
 const expression_cast_satisfies$307$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.cast.satisfies', 'satisfies'>, expression_cast_satisfies$Slots>
@@ -197703,7 +198009,7 @@ const expression_cast_satisfies$307$body = (
 const expression_cast_satisfies$307 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.cast.satisfies', 'satisfies'>, expression_cast_satisfies$Slots>
 ): ReturnType<typeof b.satisfiesExpression> => {
-	return commentedBuild(expression_cast_satisfies$307$body(input), input, commentNodes);
+	return commentedBuild(expression_cast_satisfies$307$body(input), input, commentNodes, structureKinds);
 };
 const expression_class$247$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.class', 'class'>, expression_class$Slots>
@@ -197779,7 +198085,7 @@ const expression_class$247$body = (
 const expression_class$247 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.class', 'class'>, expression_class$Slots>
 ): ReturnType<typeof b.class> => {
-	return commentedBuild(expression_class$247$body(input), input, commentNodes);
+	return commentedBuild(expression_class$247$body(input), input, commentNodes, structureKinds);
 };
 const expression_collection_list$244$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
@@ -197790,7 +198096,7 @@ const expression_collection_list$244$body = (
 const expression_collection_list$244 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
 ): ReturnType<typeof b.array> => {
-	return commentedBuild(expression_collection_list$244$body(input), input, commentNodes);
+	return commentedBuild(expression_collection_list$244$body(input), input, commentNodes, structureKinds);
 };
 const expression_collection_object$240$body = (
 	input: ArmInput<
@@ -197816,7 +198122,7 @@ const expression_collection_object$240 = (
 		expression_collection_object$Slots
 	>
 ): ReturnType<typeof b.object> => {
-	return commentedBuild(expression_collection_object$240$body(input), input, commentNodes);
+	return commentedBuild(expression_collection_object$240$body(input), input, commentNodes, structureKinds);
 };
 const expression_conditional$270$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
@@ -197831,7 +198137,7 @@ const expression_conditional$270$body = (
 const expression_conditional$270 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 ): ReturnType<typeof b.ternaryExpression> => {
-	return commentedBuild(expression_conditional$270$body(input), input, commentNodes);
+	return commentedBuild(expression_conditional$270$body(input), input, commentNodes, structureKinds);
 };
 const expression_function$250$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
@@ -197923,7 +198229,7 @@ const expression_function$250$body = (
 const expression_function$250 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
 ): ReturnType<typeof b.functionExpression> => {
-	return commentedBuild(expression_function$250$body(input), input, commentNodes);
+	return commentedBuild(expression_function$250$body(input), input, commentNodes, structureKinds);
 };
 const expression_function$252$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
@@ -198015,7 +198321,7 @@ const expression_function$252$body = (
 const expression_function$252 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
 ): ReturnType<typeof b.generatorFunction> => {
-	return commentedBuild(expression_function$252$body(input), input, commentNodes);
+	return commentedBuild(expression_function$252$body(input), input, commentNodes, structureKinds);
 };
 const expression_instantiation$308$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
@@ -198038,7 +198344,7 @@ const expression_instantiation$308$body = (
 const expression_instantiation$308 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 ): ReturnType<typeof b.instantiationExpression> => {
-	return commentedBuild(expression_instantiation$308$body(input), input, commentNodes);
+	return commentedBuild(expression_instantiation$308$body(input), input, commentNodes, structureKinds);
 };
 const expression_instantiation$350$body = (
 	input: ArmInput<
@@ -198067,7 +198373,7 @@ const expression_instantiation$350 = (
 		expression_instantiation$350$Slots
 	>
 ): ReturnType<typeof b.typeQueryInstantiationExpression> => {
-	return commentedBuild(expression_instantiation$350$body(input), input, commentNodes);
+	return commentedBuild(expression_instantiation$350$body(input), input, commentNodes, structureKinds);
 };
 const expression_interpolation$277$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.interpolation', 'interpolation'>, expression_interpolation$Slots>
@@ -198082,7 +198388,7 @@ const expression_interpolation$277$body = (
 const expression_interpolation$277 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.interpolation', 'interpolation'>, expression_interpolation$Slots>
 ): ReturnType<typeof b.templateSubstitution> => {
-	return commentedBuild(expression_interpolation$277$body(input), input, commentNodes);
+	return commentedBuild(expression_interpolation$277$body(input), input, commentNodes, structureKinds);
 };
 const expression_lambda$254$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
@@ -198213,7 +198519,7 @@ const expression_lambda$254$body = (
 const expression_lambda$254 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 ): ReturnType<typeof b.arrowFunction> => {
-	return commentedBuild(expression_lambda$254$body(input), input, commentNodes);
+	return commentedBuild(expression_lambda$254$body(input), input, commentNodes, structureKinds);
 };
 const expression_member$261$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
@@ -198233,21 +198539,21 @@ const expression_member$261$body = (
 const expression_member$261 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.member', 'member'>, expression_member$Slots>
 ): ReturnType<typeof b.memberExpression> => {
-	return commentedBuild(expression_member$261$body(input), input, commentNodes);
+	return commentedBuild(expression_member$261$body(input), input, commentNodes, structureKinds);
 };
 const expression_meta$445$body = (input: PathInput<TypeScriptMap, 'expression.meta'>) => {
 	refuseUnheld('expression.meta', input, ['$value']);
 	return 445;
 };
 const expression_meta$445 = (input: PathInput<TypeScriptMap, 'expression.meta'>) => {
-	return commentedBuild(expression_meta$445$body(input), input, commentNodes);
+	return commentedBuild(expression_meta$445$body(input), input, commentNodes, structureKinds);
 };
 const expression_meta$446$body = (input: PathInput<TypeScriptMap, 'expression.meta'>) => {
 	refuseUnheld('expression.meta', input, ['$value']);
 	return 446;
 };
 const expression_meta$446 = (input: PathInput<TypeScriptMap, 'expression.meta'>) => {
-	return commentedBuild(expression_meta$446$body(input), input, commentNodes);
+	return commentedBuild(expression_meta$446$body(input), input, commentNodes, structureKinds);
 };
 const expression_parenthesized$236$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -198258,7 +198564,7 @@ const expression_parenthesized$236$body = (
 const expression_parenthesized$236 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
 ): ReturnType<typeof b.parenthesizedExpression> => {
-	return commentedBuild(expression_parenthesized$236$body(input), input, commentNodes);
+	return commentedBuild(expression_parenthesized$236$body(input), input, commentNodes, structureKinds);
 };
 const expression_sequence$274$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.sequence', 'sequence'>, expression_sequence$Slots>
@@ -198272,7 +198578,7 @@ const expression_sequence$274$body = (
 const expression_sequence$274 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.sequence', 'sequence'>, expression_sequence$Slots>
 ): ReturnType<typeof b.sequenceExpression> => {
-	return commentedBuild(expression_sequence$274$body(input), input, commentNodes);
+	return commentedBuild(expression_sequence$274$body(input), input, commentNodes, structureKinds);
 };
 const expression_subscript$262$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
@@ -198288,7 +198594,7 @@ const expression_subscript$262$body = (
 const expression_subscript$262 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
 ): ReturnType<typeof b.subscriptExpression> => {
-	return commentedBuild(expression_subscript$262$body(input), input, commentNodes);
+	return commentedBuild(expression_subscript$262$body(input), input, commentNodes, structureKinds);
 };
 const expression_unary_bitwise_not$272$body = (
 	input: ArmInput<
@@ -198305,7 +198611,7 @@ const expression_unary_bitwise_not$272 = (
 		expression_unary_bitwise_not$Slots
 	>
 ): ReturnType<typeof b.unaryExpression> => {
-	return commentedBuild(expression_unary_bitwise_not$272$body(input), input, commentNodes);
+	return commentedBuild(expression_unary_bitwise_not$272$body(input), input, commentNodes, structureKinds);
 };
 const expression_unary_delete$272$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.unary.delete', 'delete'>, expression_unary_delete$Slots>
@@ -198316,7 +198622,7 @@ const expression_unary_delete$272$body = (
 const expression_unary_delete$272 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.unary.delete', 'delete'>, expression_unary_delete$Slots>
 ): ReturnType<typeof b.unaryExpression> => {
-	return commentedBuild(expression_unary_delete$272$body(input), input, commentNodes);
+	return commentedBuild(expression_unary_delete$272$body(input), input, commentNodes, structureKinds);
 };
 const expression_unary_negation$272$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
@@ -198327,7 +198633,7 @@ const expression_unary_negation$272$body = (
 const expression_unary_negation$272 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
 ): ReturnType<typeof b.unaryExpression> => {
-	return commentedBuild(expression_unary_negation$272$body(input), input, commentNodes);
+	return commentedBuild(expression_unary_negation$272$body(input), input, commentNodes, structureKinds);
 };
 const expression_unary_not$272$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
@@ -198338,7 +198644,7 @@ const expression_unary_not$272$body = (
 const expression_unary_not$272 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
 ): ReturnType<typeof b.unaryExpression> => {
-	return commentedBuild(expression_unary_not$272$body(input), input, commentNodes);
+	return commentedBuild(expression_unary_not$272$body(input), input, commentNodes, structureKinds);
 };
 const expression_unary_plus$272$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
@@ -198349,7 +198655,7 @@ const expression_unary_plus$272$body = (
 const expression_unary_plus$272 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
 ): ReturnType<typeof b.unaryExpression> => {
-	return commentedBuild(expression_unary_plus$272$body(input), input, commentNodes);
+	return commentedBuild(expression_unary_plus$272$body(input), input, commentNodes, structureKinds);
 };
 const expression_unary_typeof$272$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.unary.typeof', 'typeof'>, expression_unary_typeof$Slots>
@@ -198360,7 +198666,7 @@ const expression_unary_typeof$272$body = (
 const expression_unary_typeof$272 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.unary.typeof', 'typeof'>, expression_unary_typeof$Slots>
 ): ReturnType<typeof b.unaryExpression> => {
-	return commentedBuild(expression_unary_typeof$272$body(input), input, commentNodes);
+	return commentedBuild(expression_unary_typeof$272$body(input), input, commentNodes, structureKinds);
 };
 const expression_unary_void$272$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.unary.void', 'void'>, expression_unary_void$Slots>
@@ -198371,7 +198677,7 @@ const expression_unary_void$272$body = (
 const expression_unary_void$272 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.unary.void', 'void'>, expression_unary_void$Slots>
 ): ReturnType<typeof b.unaryExpression> => {
-	return commentedBuild(expression_unary_void$272$body(input), input, commentNodes);
+	return commentedBuild(expression_unary_void$272$body(input), input, commentNodes, structureKinds);
 };
 const expression_update_decrement$438$body = (
 	input: ArmInput<
@@ -198391,7 +198697,7 @@ const expression_update_decrement$438 = (
 		expression_update_decrement$Slots
 	>
 ): ReturnType<typeof b.updateExpressionPostfix> => {
-	return commentedBuild(expression_update_decrement$438$body(input), input, commentNodes);
+	return commentedBuild(expression_update_decrement$438$body(input), input, commentNodes, structureKinds);
 };
 const expression_update_decrement$439$body = (
 	input: ArmInput<
@@ -198411,7 +198717,7 @@ const expression_update_decrement$439 = (
 		expression_update_decrement$Slots
 	>
 ): ReturnType<typeof b.updateExpressionPrefix> => {
-	return commentedBuild(expression_update_decrement$439$body(input), input, commentNodes);
+	return commentedBuild(expression_update_decrement$439$body(input), input, commentNodes, structureKinds);
 };
 const expression_update_increment$438$body = (
 	input: ArmInput<
@@ -198431,7 +198737,7 @@ const expression_update_increment$438 = (
 		expression_update_increment$Slots
 	>
 ): ReturnType<typeof b.updateExpressionPostfix> => {
-	return commentedBuild(expression_update_increment$438$body(input), input, commentNodes);
+	return commentedBuild(expression_update_increment$438$body(input), input, commentNodes, structureKinds);
 };
 const expression_update_increment$439$body = (
 	input: ArmInput<
@@ -198451,7 +198757,7 @@ const expression_update_increment$439 = (
 		expression_update_increment$Slots
 	>
 ): ReturnType<typeof b.updateExpressionPrefix> => {
-	return commentedBuild(expression_update_increment$439$body(input), input, commentNodes);
+	return commentedBuild(expression_update_increment$439$body(input), input, commentNodes, structureKinds);
 };
 const expression_yield$239$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.yield', 'yield'>, expression_yield$Slots>
@@ -198464,7 +198770,7 @@ const expression_yield$239$body = (
 const expression_yield$239 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.yield', 'yield'>, expression_yield$Slots>
 ): ReturnType<typeof b.yieldExpression> => {
-	return commentedBuild(expression_yield$239$body(input), input, commentNodes);
+	return commentedBuild(expression_yield$239$body(input), input, commentNodes, structureKinds);
 };
 const expression_yield_delegate$239$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
@@ -198475,7 +198781,7 @@ const expression_yield_delegate$239$body = (
 const expression_yield_delegate$239 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
 ): ReturnType<typeof b.yieldExpression> => {
-	return commentedBuild(expression_yield_delegate$239$body(input), input, commentNodes);
+	return commentedBuild(expression_yield_delegate$239$body(input), input, commentNodes, structureKinds);
 };
 const file$192$body = (input: ArmInput<PathInput<TypeScriptMap, 'file'>, file$Slots>): ReturnType<typeof b.program> => {
 	refuseUnheld('file', input, ['shebang', 'statements']);
@@ -198485,21 +198791,21 @@ const file$192$body = (input: ArmInput<PathInput<TypeScriptMap, 'file'>, file$Sl
 	});
 };
 const file$192 = (input: ArmInput<PathInput<TypeScriptMap, 'file'>, file$Slots>): ReturnType<typeof b.program> => {
-	return commentedBuild(file$192$body(input), input, commentNodes);
+	return commentedBuild(file$192$body(input), input, commentNodes, structureKinds);
 };
 const identifier$1$body = (input: PathInput<TypeScriptMap, 'identifier'>): ReturnType<typeof b.identifier> => {
 	refuseUnheld('identifier', input, ['$value']);
 	return b.identifier(typeof input === 'string' ? input : input.$value);
 };
 const identifier$1 = (input: PathInput<TypeScriptMap, 'identifier'>): ReturnType<typeof b.identifier> => {
-	return commentedBuild(identifier$1$body(input), input, commentNodes);
+	return commentedBuild(identifier$1$body(input), input, commentNodes, structureKinds);
 };
 const identifier$7$body = (input: PathInput<TypeScriptMap, 'identifier'>) => {
 	refuseUnheld('identifier', input, ['$value']);
 	return 7;
 };
 const identifier$7 = (input: PathInput<TypeScriptMap, 'identifier'>) => {
-	return commentedBuild(identifier$7$body(input), input, commentNodes);
+	return commentedBuild(identifier$7$body(input), input, commentNodes, structureKinds);
 };
 const identifier_qualified$246$body = (
 	input: PathInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
@@ -198516,7 +198822,7 @@ const identifier_qualified$246$body = (
 const identifier_qualified$246 = (
 	input: PathInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 ): Built$QualifiedIdentifier.Bound => {
-	return commentedBuild(identifier_qualified$246$body(input), input, commentNodes);
+	return commentedBuild(identifier_qualified$246$body(input), input, commentNodes, structureKinds);
 };
 const identifier_qualified$318$body = (
 	input: PathInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
@@ -198533,7 +198839,7 @@ const identifier_qualified$318$body = (
 const identifier_qualified$318 = (
 	input: PathInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 ): Built$QualifiedIdentifier.Bound => {
-	return commentedBuild(identifier_qualified$318$body(input), input, commentNodes);
+	return commentedBuild(identifier_qualified$318$body(input), input, commentNodes, structureKinds);
 };
 const identifier_qualified$348$body = (
 	input: PathInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
@@ -198551,7 +198857,7 @@ const identifier_qualified$348$body = (
 const identifier_qualified$348 = (
 	input: PathInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 ): ReturnType<typeof b.typeQueryMemberExpression> => {
-	return commentedBuild(identifier_qualified$348$body(input), input, commentNodes);
+	return commentedBuild(identifier_qualified$348$body(input), input, commentNodes, structureKinds);
 };
 const identifier_qualified$475$body = (
 	input: PathInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
@@ -198568,7 +198874,7 @@ const identifier_qualified$475$body = (
 const identifier_qualified$475 = (
 	input: PathInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 ): Built$QualifiedIdentifier.Bound => {
-	return commentedBuild(identifier_qualified$475$body(input), input, commentNodes);
+	return commentedBuild(identifier_qualified$475$body(input), input, commentNodes, structureKinds);
 };
 const identifier_qualified$482$body = (
 	input: PathInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
@@ -198585,7 +198891,7 @@ const identifier_qualified$482$body = (
 const identifier_qualified$482 = (
 	input: PathInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 ): Built$QualifiedIdentifier.Bound => {
-	return commentedBuild(identifier_qualified$482$body(input), input, commentNodes);
+	return commentedBuild(identifier_qualified$482$body(input), input, commentNodes, structureKinds);
 };
 const identifier_qualified$483$body = (
 	input: PathInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
@@ -198602,7 +198908,7 @@ const identifier_qualified$483$body = (
 const identifier_qualified$483 = (
 	input: PathInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 ): Built$QualifiedIdentifier.Bound => {
-	return commentedBuild(identifier_qualified$483$body(input), input, commentNodes);
+	return commentedBuild(identifier_qualified$483$body(input), input, commentNodes, structureKinds);
 };
 const identifier_receiver$281$body = (input: PathInput<TypeScriptMap, 'identifier.receiver'>) => {
 	refuseUnheld('identifier.receiver', input, ['$value']);
@@ -198610,7 +198916,7 @@ const identifier_receiver$281$body = (input: PathInput<TypeScriptMap, 'identifie
 	return 281;
 };
 const identifier_receiver$281 = (input: PathInput<TypeScriptMap, 'identifier.receiver'>) => {
-	return commentedBuild(identifier_receiver$281$body(input), input, commentNodes);
+	return commentedBuild(identifier_receiver$281$body(input), input, commentNodes, structureKinds);
 };
 const identifier_super$282$body = (input: PathInput<TypeScriptMap, 'identifier.super'>) => {
 	refuseUnheld('identifier.super', input, ['$value']);
@@ -198618,7 +198924,7 @@ const identifier_super$282$body = (input: PathInput<TypeScriptMap, 'identifier.s
 	return 282;
 };
 const identifier_super$282 = (input: PathInput<TypeScriptMap, 'identifier.super'>) => {
-	return commentedBuild(identifier_super$282$body(input), input, commentNodes);
+	return commentedBuild(identifier_super$282$body(input), input, commentNodes, structureKinds);
 };
 const literal_boolean_false$284$body = (input: PathInput<TypeScriptMap, 'literal.boolean.false', 'false'>) => {
 	refuseUnheld('literal.boolean.false', input, ['$value']);
@@ -198626,7 +198932,7 @@ const literal_boolean_false$284$body = (input: PathInput<TypeScriptMap, 'literal
 	return 284;
 };
 const literal_boolean_false$284 = (input: PathInput<TypeScriptMap, 'literal.boolean.false', 'false'>) => {
-	return commentedBuild(literal_boolean_false$284$body(input), input, commentNodes);
+	return commentedBuild(literal_boolean_false$284$body(input), input, commentNodes, structureKinds);
 };
 const literal_boolean_true$283$body = (input: PathInput<TypeScriptMap, 'literal.boolean.true', 'true'>) => {
 	refuseUnheld('literal.boolean.true', input, ['$value']);
@@ -198634,21 +198940,21 @@ const literal_boolean_true$283$body = (input: PathInput<TypeScriptMap, 'literal.
 	return 283;
 };
 const literal_boolean_true$283 = (input: PathInput<TypeScriptMap, 'literal.boolean.true', 'true'>) => {
-	return commentedBuild(literal_boolean_true$283$body(input), input, commentNodes);
+	return commentedBuild(literal_boolean_true$283$body(input), input, commentNodes, structureKinds);
 };
 const literal_null$285$body = (input: PathInput<TypeScriptMap, 'literal.null', 'null'>) => {
 	refuseUnheld('literal.null', input);
 	return 285;
 };
 const literal_null$285 = (input: PathInput<TypeScriptMap, 'literal.null', 'null'>) => {
-	return commentedBuild(literal_null$285$body(input), input, commentNodes);
+	return commentedBuild(literal_null$285$body(input), input, commentNodes, structureKinds);
 };
 const literal_null_undefined$117$body = (input: PathInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>) => {
 	refuseUnheld('literal.null.undefined', input);
 	return 117;
 };
 const literal_null_undefined$117 = (input: PathInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>) => {
-	return commentedBuild(literal_null_undefined$117$body(input), input, commentNodes);
+	return commentedBuild(literal_null_undefined$117$body(input), input, commentNodes, structureKinds);
 };
 const literal_number$135$body = (
 	input: PathInput<TypeScriptMap, 'literal.number'>
@@ -198678,7 +198984,7 @@ const literal_number$135$body = (
 const literal_number$135 = (
 	input: PathInput<TypeScriptMap, 'literal.number'>
 ): ReturnType<typeof b.numberFloatPoint> => {
-	return commentedBuild(literal_number$135$body(input), input, commentNodes);
+	return commentedBuild(literal_number$135$body(input), input, commentNodes, structureKinds);
 };
 const literal_number$139$body = (
 	input: PathInput<TypeScriptMap, 'literal.number'>
@@ -198688,7 +198994,7 @@ const literal_number$139$body = (
 	return typeof value === 'bigint' ? b.number.decimal(value) : b.number.decimal(value);
 };
 const literal_number$139 = (input: PathInput<TypeScriptMap, 'literal.number'>): ReturnType<typeof b.number.decimal> => {
-	return commentedBuild(literal_number$139$body(input), input, commentNodes);
+	return commentedBuild(literal_number$139$body(input), input, commentNodes, structureKinds);
 };
 const literal_number$145$body = (
 	input: PathInput<TypeScriptMap, 'literal.number'>
@@ -198699,7 +199005,7 @@ const literal_number$145$body = (
 const literal_number$145 = (
 	input: PathInput<TypeScriptMap, 'literal.number'>
 ): ReturnType<typeof b.numberBigintDecimal> => {
-	return commentedBuild(literal_number$145$body(input), input, commentNodes);
+	return commentedBuild(literal_number$145$body(input), input, commentNodes, structureKinds);
 };
 const literal_number_float$135$body = (
 	input: PathInput<TypeScriptMap, 'literal.number.float', 'float'>
@@ -198729,7 +199035,7 @@ const literal_number_float$135$body = (
 const literal_number_float$135 = (
 	input: PathInput<TypeScriptMap, 'literal.number.float', 'float'>
 ): ReturnType<typeof b.numberFloatPoint> => {
-	return commentedBuild(literal_number_float$135$body(input), input, commentNodes);
+	return commentedBuild(literal_number_float$135$body(input), input, commentNodes, structureKinds);
 };
 const literal_number_float_leading_point$136$body = (
 	input: PathInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
@@ -198753,7 +199059,7 @@ const literal_number_float_leading_point$136$body = (
 const literal_number_float_leading_point$136 = (
 	input: PathInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
 ): ReturnType<typeof b.numberFloatLeadingPoint> => {
-	return commentedBuild(literal_number_float_leading_point$136$body(input), input, commentNodes);
+	return commentedBuild(literal_number_float_leading_point$136$body(input), input, commentNodes, structureKinds);
 };
 const literal_number_float_scientific$137$body = (
 	input: PathInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
@@ -198775,7 +199081,7 @@ const literal_number_float_scientific$137$body = (
 const literal_number_float_scientific$137 = (
 	input: PathInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
 ): ReturnType<typeof b.numberFloatScientific> => {
-	return commentedBuild(literal_number_float_scientific$137$body(input), input, commentNodes);
+	return commentedBuild(literal_number_float_scientific$137$body(input), input, commentNodes, structureKinds);
 };
 const literal_number_integer$139$body = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer', 'integer'>
@@ -198787,7 +199093,7 @@ const literal_number_integer$139$body = (
 const literal_number_integer$139 = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer', 'integer'>
 ): ReturnType<typeof b.number.decimal> => {
-	return commentedBuild(literal_number_integer$139$body(input), input, commentNodes);
+	return commentedBuild(literal_number_integer$139$body(input), input, commentNodes, structureKinds);
 };
 const literal_number_integer_big$145$body = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
@@ -198798,7 +199104,7 @@ const literal_number_integer_big$145$body = (
 const literal_number_integer_big$145 = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
 ): ReturnType<typeof b.numberBigintDecimal> => {
-	return commentedBuild(literal_number_integer_big$145$body(input), input, commentNodes);
+	return commentedBuild(literal_number_integer_big$145$body(input), input, commentNodes, structureKinds);
 };
 const literal_number_integer_big_binary$143$body = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
@@ -198809,7 +199115,7 @@ const literal_number_integer_big_binary$143$body = (
 const literal_number_integer_big_binary$143 = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
 ): ReturnType<typeof b.numberBigintBinary> => {
-	return commentedBuild(literal_number_integer_big_binary$143$body(input), input, commentNodes);
+	return commentedBuild(literal_number_integer_big_binary$143$body(input), input, commentNodes, structureKinds);
 };
 const literal_number_integer_big_hex$142$body = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
@@ -198820,7 +199126,7 @@ const literal_number_integer_big_hex$142$body = (
 const literal_number_integer_big_hex$142 = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
 ): ReturnType<typeof b.numberBigintHex> => {
-	return commentedBuild(literal_number_integer_big_hex$142$body(input), input, commentNodes);
+	return commentedBuild(literal_number_integer_big_hex$142$body(input), input, commentNodes, structureKinds);
 };
 const literal_number_integer_big_octal$144$body = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
@@ -198831,7 +199137,7 @@ const literal_number_integer_big_octal$144$body = (
 const literal_number_integer_big_octal$144 = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
 ): ReturnType<typeof b.numberBigintOctal> => {
-	return commentedBuild(literal_number_integer_big_octal$144$body(input), input, commentNodes);
+	return commentedBuild(literal_number_integer_big_octal$144$body(input), input, commentNodes, structureKinds);
 };
 const literal_number_integer_binary$140$body = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
@@ -198843,7 +199149,7 @@ const literal_number_integer_binary$140$body = (
 const literal_number_integer_binary$140 = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
 ): ReturnType<typeof b.numberBinary> => {
-	return commentedBuild(literal_number_integer_binary$140$body(input), input, commentNodes);
+	return commentedBuild(literal_number_integer_binary$140$body(input), input, commentNodes, structureKinds);
 };
 const literal_number_integer_hex$134$body = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
@@ -198855,7 +199161,7 @@ const literal_number_integer_hex$134$body = (
 const literal_number_integer_hex$134 = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
 ): ReturnType<typeof b.numberHex> => {
-	return commentedBuild(literal_number_integer_hex$134$body(input), input, commentNodes);
+	return commentedBuild(literal_number_integer_hex$134$body(input), input, commentNodes, structureKinds);
 };
 const literal_number_integer_octal$141$body = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
@@ -198867,7 +199173,7 @@ const literal_number_integer_octal$141$body = (
 const literal_number_integer_octal$141 = (
 	input: PathInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
 ): ReturnType<typeof b.numberOctal> => {
-	return commentedBuild(literal_number_integer_octal$141$body(input), input, commentNodes);
+	return commentedBuild(literal_number_integer_octal$141$body(input), input, commentNodes, structureKinds);
 };
 const literal_number_negative$420$354$body = (
 	input: PathInput<TypeScriptMap, 'literal.number.negative', 'negative'>
@@ -198878,7 +199184,7 @@ const literal_number_negative$420$354$body = (
 const literal_number_negative$420$354 = (
 	input: PathInput<TypeScriptMap, 'literal.number.negative', 'negative'>
 ): ReturnType<typeof b.literalType.negativeNumber> => {
-	return commentedBuild(literal_number_negative$420$354$body(input), input, commentNodes);
+	return commentedBuild(literal_number_negative$420$354$body(input), input, commentNodes, structureKinds);
 };
 const literal_regex$278$body = (
 	input: PathInput<TypeScriptMap, 'literal.regex', 'regex'>
@@ -198890,7 +199196,7 @@ const literal_regex$278$body = (
 	});
 };
 const literal_regex$278 = (input: PathInput<TypeScriptMap, 'literal.regex', 'regex'>): ReturnType<typeof b.regex> => {
-	return commentedBuild(literal_regex$278$body(input), input, commentNodes);
+	return commentedBuild(literal_regex$278$body(input), input, commentNodes, structureKinds);
 };
 const literal_regex_flags$115$body = (
 	input: PathInput<TypeScriptMap, 'literal.regex.flags'>
@@ -198901,7 +199207,7 @@ const literal_regex_flags$115$body = (
 const literal_regex_flags$115 = (
 	input: PathInput<TypeScriptMap, 'literal.regex.flags'>
 ): ReturnType<typeof b.regexFlags> => {
-	return commentedBuild(literal_regex_flags$115$body(input), input, commentNodes);
+	return commentedBuild(literal_regex_flags$115$body(input), input, commentNodes, structureKinds);
 };
 const literal_regex_pattern$114$body = (
 	input: PathInput<TypeScriptMap, 'literal.regex.pattern'>
@@ -198912,7 +199218,7 @@ const literal_regex_pattern$114$body = (
 const literal_regex_pattern$114 = (
 	input: PathInput<TypeScriptMap, 'literal.regex.pattern'>
 ): ReturnType<typeof b.regexPattern> => {
-	return commentedBuild(literal_regex_pattern$114$body(input), input, commentNodes);
+	return commentedBuild(literal_regex_pattern$114$body(input), input, commentNodes, structureKinds);
 };
 const literal_string$436$body = (
 	input: PathInput<TypeScriptMap, 'literal.string', 'string'>
@@ -198923,7 +199229,7 @@ const literal_string$436$body = (
 const literal_string$436 = (
 	input: PathInput<TypeScriptMap, 'literal.string', 'string'>
 ): ReturnType<typeof b.stringDouble> => {
-	return commentedBuild(literal_string$436$body(input), input, commentNodes);
+	return commentedBuild(literal_string$436$body(input), input, commentNodes, structureKinds);
 };
 const literal_string$437$body = (
 	input: PathInput<TypeScriptMap, 'literal.string', 'string'>
@@ -198934,7 +199240,7 @@ const literal_string$437$body = (
 const literal_string$437 = (
 	input: PathInput<TypeScriptMap, 'literal.string', 'string'>
 ): ReturnType<typeof b.stringSingle> => {
-	return commentedBuild(literal_string$437$body(input), input, commentNodes);
+	return commentedBuild(literal_string$437$body(input), input, commentNodes, structureKinds);
 };
 const literal_string_escape$109$body = (
 	input: PathInput<TypeScriptMap, 'literal.string.escape', 'escape'>
@@ -198947,7 +199253,7 @@ const literal_string_escape$109$body = (
 const literal_string_escape$109 = (
 	input: PathInput<TypeScriptMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequence> => {
-	return commentedBuild(literal_string_escape$109$body(input), input, commentNodes);
+	return commentedBuild(literal_string_escape$109$body(input), input, commentNodes, structureKinds);
 };
 const literal_string_interpolated$276$body = (
 	input: ArmInput<
@@ -198964,7 +199270,7 @@ const literal_string_interpolated$276 = (
 		literal_string_interpolated$Slots
 	>
 ): ReturnType<typeof b.templateString> => {
-	return commentedBuild(literal_string_interpolated$276$body(input), input, commentNodes);
+	return commentedBuild(literal_string_interpolated$276$body(input), input, commentNodes, structureKinds);
 };
 const literal_string_text$107$body = (
 	input: PathInput<TypeScriptMap, 'literal.string.text', 'text'>
@@ -198975,7 +199281,7 @@ const literal_string_text$107$body = (
 const literal_string_text$107 = (
 	input: PathInput<TypeScriptMap, 'literal.string.text', 'text'>
 ): ReturnType<typeof b.unescapedDoubleStringFragment> => {
-	return commentedBuild(literal_string_text$107$body(input), input, commentNodes);
+	return commentedBuild(literal_string_text$107$body(input), input, commentNodes, structureKinds);
 };
 const literal_string_text$108$body = (
 	input: PathInput<TypeScriptMap, 'literal.string.text', 'text'>
@@ -198986,7 +199292,7 @@ const literal_string_text$108$body = (
 const literal_string_text$108 = (
 	input: PathInput<TypeScriptMap, 'literal.string.text', 'text'>
 ): ReturnType<typeof b.unescapedSingleStringFragment> => {
-	return commentedBuild(literal_string_text$108$body(input), input, commentNodes);
+	return commentedBuild(literal_string_text$108$body(input), input, commentNodes, structureKinds);
 };
 const literal_string_text$171$body = (
 	input: PathInput<TypeScriptMap, 'literal.string.text', 'text'>
@@ -198997,7 +199303,7 @@ const literal_string_text$171$body = (
 const literal_string_text$171 = (
 	input: PathInput<TypeScriptMap, 'literal.string.text', 'text'>
 ): ReturnType<typeof b.templateChars> => {
-	return commentedBuild(literal_string_text$171$body(input), input, commentNodes);
+	return commentedBuild(literal_string_text$171$body(input), input, commentNodes, structureKinds);
 };
 const pattern_element_pair$296$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'pattern.element.pair', 'pair'>, pattern_element_pair$Slots>
@@ -199017,7 +199323,7 @@ const pattern_element_pair$296$body = (
 const pattern_element_pair$296 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'pattern.element.pair', 'pair'>, pattern_element_pair$Slots>
 ): ReturnType<typeof b.pairPattern> => {
-	return commentedBuild(pattern_element_pair$296$body(input), input, commentNodes);
+	return commentedBuild(pattern_element_pair$296$body(input), input, commentNodes, structureKinds);
 };
 const pattern_element_spread$293$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$Slots>
@@ -199028,7 +199334,7 @@ const pattern_element_spread$293$body = (
 const pattern_element_spread$293 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$Slots>
 ): ReturnType<typeof b.restPattern> => {
-	return commentedBuild(pattern_element_spread$293$body(input), input, commentNodes);
+	return commentedBuild(pattern_element_spread$293$body(input), input, commentNodes, structureKinds);
 };
 const pattern_expression_assignment$242$body = (
 	input: ArmInput<
@@ -199048,7 +199354,7 @@ const pattern_expression_assignment$242 = (
 		pattern_expression_assignment$242$Slots
 	>
 ): ReturnType<typeof b.assignmentPattern> => {
-	return commentedBuild(pattern_expression_assignment$242$body(input), input, commentNodes);
+	return commentedBuild(pattern_expression_assignment$242$body(input), input, commentNodes, structureKinds);
 };
 const pattern_expression_assignment$243$body = (
 	input: ArmInput<
@@ -199068,7 +199374,7 @@ const pattern_expression_assignment$243 = (
 		pattern_expression_assignment$243$Slots
 	>
 ): ReturnType<typeof b.objectAssignmentPattern> => {
-	return commentedBuild(pattern_expression_assignment$243$body(input), input, commentNodes);
+	return commentedBuild(pattern_expression_assignment$243$body(input), input, commentNodes, structureKinds);
 };
 const pattern_expression_collection_list$245$body = (
 	input: ArmInput<
@@ -199085,7 +199391,7 @@ const pattern_expression_collection_list$245 = (
 		pattern_expression_collection_list$Slots
 	>
 ): ReturnType<typeof b.arrayPattern> => {
-	return commentedBuild(pattern_expression_collection_list$245$body(input), input, commentNodes);
+	return commentedBuild(pattern_expression_collection_list$245$body(input), input, commentNodes, structureKinds);
 };
 const pattern_expression_collection_object$241$body = (
 	input: ArmInput<
@@ -199111,7 +199417,7 @@ const pattern_expression_collection_object$241 = (
 		pattern_expression_collection_object$Slots
 	>
 ): ReturnType<typeof b.objectPattern> => {
-	return commentedBuild(pattern_expression_collection_object$241$body(input), input, commentNodes);
+	return commentedBuild(pattern_expression_collection_object$241$body(input), input, commentNodes, structureKinds);
 };
 const statement_block$213$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.block', 'block'>, statement_block$Slots>
@@ -199122,7 +199428,7 @@ const statement_block$213$body = (
 const statement_block$213 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.block', 'block'>, statement_block$Slots>
 ): ReturnType<typeof b.statementBlock> => {
-	return commentedBuild(statement_block$213$body(input), input, commentNodes);
+	return commentedBuild(statement_block$213$body(input), input, commentNodes, structureKinds);
 };
 const statement_break$224$body = (
 	input: PathInput<TypeScriptMap, 'statement.break', 'break'>
@@ -199133,7 +199439,7 @@ const statement_break$224$body = (
 const statement_break$224 = (
 	input: PathInput<TypeScriptMap, 'statement.break', 'break'>
 ): ReturnType<typeof b.breakStatement> => {
-	return commentedBuild(statement_break$224$body(input), input, commentNodes);
+	return commentedBuild(statement_break$224$body(input), input, commentNodes, structureKinds);
 };
 const statement_continue$225$body = (
 	input: PathInput<TypeScriptMap, 'statement.continue', 'continue'>
@@ -199144,7 +199450,7 @@ const statement_continue$225$body = (
 const statement_continue$225 = (
 	input: PathInput<TypeScriptMap, 'statement.continue', 'continue'>
 ): ReturnType<typeof b.continueStatement> => {
-	return commentedBuild(statement_continue$225$body(input), input, commentNodes);
+	return commentedBuild(statement_continue$225$body(input), input, commentNodes, structureKinds);
 };
 const statement_debugger$226$body = (
 	input: PathInput<TypeScriptMap, 'statement.debugger', 'debugger'>
@@ -199155,14 +199461,14 @@ const statement_debugger$226$body = (
 const statement_debugger$226 = (
 	input: PathInput<TypeScriptMap, 'statement.debugger', 'debugger'>
 ): ReturnType<typeof b.debuggerStatement> => {
-	return commentedBuild(statement_debugger$226$body(input), input, commentNodes);
+	return commentedBuild(statement_debugger$226$body(input), input, commentNodes, structureKinds);
 };
 const statement_empty$229$body = (input: PathInput<TypeScriptMap, 'statement.empty'>) => {
 	refuseUnheld('statement.empty', input);
 	return 229;
 };
 const statement_empty$229 = (input: PathInput<TypeScriptMap, 'statement.empty'>) => {
-	return commentedBuild(statement_empty$229$body(input), input, commentNodes);
+	return commentedBuild(statement_empty$229$body(input), input, commentNodes, structureKinds);
 };
 const statement_export$432$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
@@ -199175,7 +199481,7 @@ const statement_export$432$body = (
 const statement_export$432 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
 ): ReturnType<typeof b.exportStatementNamespaceExport> => {
-	return commentedBuild(statement_export$432$body(input), input, commentNodes);
+	return commentedBuild(statement_export$432$body(input), input, commentNodes, structureKinds);
 };
 const statement_export$501$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
@@ -199196,7 +199502,7 @@ const statement_export$501$body = (
 const statement_export$501 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
 ): ReturnType<typeof b.exportDeclarationNamed> => {
-	return commentedBuild(statement_export$501$body(input), input, commentNodes);
+	return commentedBuild(statement_export$501$body(input), input, commentNodes, structureKinds);
 };
 const statement_export$502$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
@@ -199218,7 +199524,7 @@ const statement_export$502$body = (
 const statement_export$502 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
 ): ReturnType<typeof b.exportDeclarationFrom> => {
-	return commentedBuild(statement_export$502$body(input), input, commentNodes);
+	return commentedBuild(statement_export$502$body(input), input, commentNodes, structureKinds);
 };
 const statement_export$503$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
@@ -199240,7 +199546,7 @@ const statement_export$503$body = (
 const statement_export$503 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
 ): ReturnType<typeof b.exportDeclarationNamespace> => {
-	return commentedBuild(statement_export$503$body(input), input, commentNodes);
+	return commentedBuild(statement_export$503$body(input), input, commentNodes, structureKinds);
 };
 const statement_export$504$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
@@ -199254,7 +199560,7 @@ const statement_export$504$body = (
 const statement_export$504 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
 ): ReturnType<typeof b.exportDeclarationAll> => {
-	return commentedBuild(statement_export$504$body(input), input, commentNodes);
+	return commentedBuild(statement_export$504$body(input), input, commentNodes, structureKinds);
 };
 const statement_export$507$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
@@ -199271,7 +199577,7 @@ const statement_export$507$body = (
 const statement_export$507 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
 ): ReturnType<typeof b.exportedDeclarationPlain> => {
-	return commentedBuild(statement_export$507$body(input), input, commentNodes);
+	return commentedBuild(statement_export$507$body(input), input, commentNodes, structureKinds);
 };
 const statement_export_assignment$505$body = (
 	input: ArmInput<
@@ -199291,7 +199597,7 @@ const statement_export_assignment$505 = (
 		statement_export_assignment$Slots
 	>
 ): ReturnType<typeof b.exportAssignmentDefault> => {
-	return commentedBuild(statement_export_assignment$505$body(input), input, commentNodes);
+	return commentedBuild(statement_export_assignment$505$body(input), input, commentNodes, structureKinds);
 };
 const statement_export_assignment$506$body = (
 	input: ArmInput<
@@ -199308,7 +199614,7 @@ const statement_export_assignment$506 = (
 		statement_export_assignment$Slots
 	>
 ): ReturnType<typeof b.exportAssignmentEquals> => {
-	return commentedBuild(statement_export_assignment$506$body(input), input, commentNodes);
+	return commentedBuild(statement_export_assignment$506$body(input), input, commentNodes, structureKinds);
 };
 const statement_export_default$508$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export.default', 'default'>, statement_export_default$Slots>
@@ -199332,7 +199638,7 @@ const statement_export_default$508$body = (
 const statement_export_default$508 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export.default', 'default'>, statement_export_default$Slots>
 ): ReturnType<typeof b.exportedDeclarationDefault> => {
-	return commentedBuild(statement_export_default$508$body(input), input, commentNodes);
+	return commentedBuild(statement_export_default$508$body(input), input, commentNodes, structureKinds);
 };
 const statement_if$215$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.if', 'if'>, statement_if$Slots>
@@ -199372,7 +199678,7 @@ const statement_if$215$body = (
 const statement_if$215 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.if', 'if'>, statement_if$Slots>
 ): ReturnType<typeof b.ifStatement> => {
-	return commentedBuild(statement_if$215$body(input), input, commentNodes);
+	return commentedBuild(statement_if$215$body(input), input, commentNodes, structureKinds);
 };
 const statement_import$200$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.import', 'import'>, statement_import$Slots>
@@ -199411,7 +199717,7 @@ const statement_import$200$body = (
 const statement_import$200 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.import', 'import'>, statement_import$Slots>
 ): ReturnType<typeof b.importStatement> => {
-	return commentedBuild(statement_import$200$body(input), input, commentNodes);
+	return commentedBuild(statement_import$200$body(input), input, commentNodes, structureKinds);
 };
 const statement_labeled$230$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
@@ -199425,7 +199731,7 @@ const statement_labeled$230$body = (
 const statement_labeled$230 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
 ): ReturnType<typeof b.labeledStatement> => {
-	return commentedBuild(statement_labeled$230$body(input), input, commentNodes);
+	return commentedBuild(statement_labeled$230$body(input), input, commentNodes, structureKinds);
 };
 const statement_loop_counted$217$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.counted', 'counted'>, statement_loop_counted$Slots>
@@ -199462,7 +199768,7 @@ const statement_loop_counted$217$body = (
 const statement_loop_counted$217 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.counted', 'counted'>, statement_loop_counted$Slots>
 ): ReturnType<typeof b.forStatement> => {
-	return commentedBuild(statement_loop_counted$217$body(input), input, commentNodes);
+	return commentedBuild(statement_loop_counted$217$body(input), input, commentNodes, structureKinds);
 };
 const statement_loop_do_while$221$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.do_while', 'do_while'>, statement_loop_do_while$Slots>
@@ -199484,7 +199790,7 @@ const statement_loop_do_while$221$body = (
 const statement_loop_do_while$221 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.do_while', 'do_while'>, statement_loop_do_while$Slots>
 ): ReturnType<typeof b.doStatement> => {
-	return commentedBuild(statement_loop_do_while$221$body(input), input, commentNodes);
+	return commentedBuild(statement_loop_do_while$221$body(input), input, commentNodes, structureKinds);
 };
 const statement_loop_for_each$218$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
@@ -199522,7 +199828,7 @@ const statement_loop_for_each$218$body = (
 const statement_loop_for_each$218 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
 ): ReturnType<typeof b.forInStatement> => {
-	return commentedBuild(statement_loop_for_each$218$body(input), input, commentNodes);
+	return commentedBuild(statement_loop_for_each$218$body(input), input, commentNodes, structureKinds);
 };
 const statement_loop_for_each_enumerate$218$body = (
 	input: ArmInput<
@@ -199566,7 +199872,7 @@ const statement_loop_for_each_enumerate$218 = (
 		statement_loop_for_each_enumerate$Slots
 	>
 ): ReturnType<typeof b.forInStatement> => {
-	return commentedBuild(statement_loop_for_each_enumerate$218$body(input), input, commentNodes);
+	return commentedBuild(statement_loop_for_each_enumerate$218$body(input), input, commentNodes, structureKinds);
 };
 const statement_loop_while$220$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
@@ -199595,7 +199901,7 @@ const statement_loop_while$220$body = (
 const statement_loop_while$220 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
 ): ReturnType<typeof b.whileStatement> => {
-	return commentedBuild(statement_loop_while$220$body(input), input, commentNodes);
+	return commentedBuild(statement_loop_while$220$body(input), input, commentNodes, structureKinds);
 };
 const statement_return$227$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.return', 'return'>, statement_return$Slots>
@@ -199608,7 +199914,7 @@ const statement_return$227$body = (
 const statement_return$227 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.return', 'return'>, statement_return$Slots>
 ): ReturnType<typeof b.returnStatement> => {
-	return commentedBuild(statement_return$227$body(input), input, commentNodes);
+	return commentedBuild(statement_return$227$body(input), input, commentNodes, structureKinds);
 };
 const statement_scope$223$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.scope', 'scope'>, statement_scope$Slots>
@@ -199622,7 +199928,7 @@ const statement_scope$223$body = (
 const statement_scope$223 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.scope', 'scope'>, statement_scope$Slots>
 ): ReturnType<typeof b.withStatement> => {
-	return commentedBuild(statement_scope$223$body(input), input, commentNodes);
+	return commentedBuild(statement_scope$223$body(input), input, commentNodes, structureKinds);
 };
 const statement_switch$216$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.switch', 'switch'>, statement_switch$Slots>
@@ -199641,7 +199947,7 @@ const statement_switch$216$body = (
 const statement_switch$216 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.switch', 'switch'>, statement_switch$Slots>
 ): ReturnType<typeof b.switchStatement> => {
-	return commentedBuild(statement_switch$216$body(input), input, commentNodes);
+	return commentedBuild(statement_switch$216$body(input), input, commentNodes, structureKinds);
 };
 const statement_throw$228$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.throw', 'throw'>, statement_throw$Slots>
@@ -199656,7 +199962,7 @@ const statement_throw$228$body = (
 const statement_throw$228 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.throw', 'throw'>, statement_throw$Slots>
 ): ReturnType<typeof b.throwStatement> => {
-	return commentedBuild(statement_throw$228$body(input), input, commentNodes);
+	return commentedBuild(statement_throw$228$body(input), input, commentNodes, structureKinds);
 };
 const statement_try$222$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.try', 'try'>, statement_try$Slots>
@@ -199686,7 +199992,7 @@ const statement_try$222$body = (
 const statement_try$222 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.try', 'try'>, statement_try$Slots>
 ): ReturnType<typeof b.tryStatement> => {
-	return commentedBuild(statement_try$222$body(input), input, commentNodes);
+	return commentedBuild(statement_try$222$body(input), input, commentNodes, structureKinds);
 };
 const type_declaration_type_parameter$343$body = (
 	input: ArmInput<
@@ -199706,7 +200012,7 @@ const type_declaration_type_parameter$343 = (
 		type_declaration_type_parameter$Slots
 	>
 ): ReturnType<typeof b.inferType> => {
-	return commentedBuild(type_declaration_type_parameter$343$body(input), input, commentNodes);
+	return commentedBuild(type_declaration_type_parameter$343$body(input), input, commentNodes, structureKinds);
 };
 const type_declaration_type_parameter$403$body = (
 	input: ArmInput<
@@ -199729,7 +200035,7 @@ const type_declaration_type_parameter$403 = (
 		type_declaration_type_parameter$403$Slots
 	>
 ): ReturnType<typeof b.mappedTypeTypeParameter> => {
-	return commentedBuild(type_declaration_type_parameter$403$body(input), input, commentNodes);
+	return commentedBuild(type_declaration_type_parameter$403$body(input), input, commentNodes, structureKinds);
 };
 const type_element_spread$337$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.element.spread', 'spread'>, type_element_spread$Slots>
@@ -199740,7 +200046,7 @@ const type_element_spread$337$body = (
 const type_element_spread$337 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.element.spread', 'spread'>, type_element_spread$Slots>
 ): ReturnType<typeof b.restType> => {
-	return commentedBuild(type_element_spread$337$body(input), input, commentNodes);
+	return commentedBuild(type_element_spread$337$body(input), input, commentNodes, structureKinds);
 };
 const type_element_tuple_member$334$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.element.tuple.member', 'member'>, type_element_tuple_member$Slots>
@@ -199757,7 +200063,7 @@ const type_element_tuple_member$334$body = (
 const type_element_tuple_member$334 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.element.tuple.member', 'member'>, type_element_tuple_member$Slots>
 ): ReturnType<typeof b.tupleParameter> => {
-	return commentedBuild(type_element_tuple_member$334$body(input), input, commentNodes);
+	return commentedBuild(type_element_tuple_member$334$body(input), input, commentNodes, structureKinds);
 };
 const type_element_tuple_member_optional$335$body = (
 	input: ArmInput<
@@ -199780,7 +200086,7 @@ const type_element_tuple_member_optional$335 = (
 		type_element_tuple_member_optional$Slots
 	>
 ): ReturnType<typeof b.optionalTupleParameter> => {
-	return commentedBuild(type_element_tuple_member_optional$335$body(input), input, commentNodes);
+	return commentedBuild(type_element_tuple_member_optional$335$body(input), input, commentNodes, structureKinds);
 };
 const type_element_tuple_member_optional$336$body = (
 	input: ArmInput<
@@ -199797,7 +200103,7 @@ const type_element_tuple_member_optional$336 = (
 		type_element_tuple_member_optional$Slots
 	>
 ): ReturnType<typeof b.optionalType> => {
-	return commentedBuild(type_element_tuple_member_optional$336$body(input), input, commentNodes);
+	return commentedBuild(type_element_tuple_member_optional$336$body(input), input, commentNodes, structureKinds);
 };
 const type_expression_binary_logical_and$455$body = (
 	input: ArmInput<
@@ -199821,7 +200127,7 @@ const type_expression_binary_logical_and$455 = (
 		type_expression_binary_logical_and$Slots
 	>
 ): Built$AndTypeExpression.Bound => {
-	return commentedBuild(type_expression_binary_logical_and$455$body(input), input, commentNodes);
+	return commentedBuild(type_expression_binary_logical_and$455$body(input), input, commentNodes, structureKinds);
 };
 const type_expression_binary_logical_or$453$body = (
 	input: ArmInput<
@@ -199845,7 +200151,7 @@ const type_expression_binary_logical_or$453 = (
 		type_expression_binary_logical_or$Slots
 	>
 ): Built$OrTypeExpression.Bound => {
-	return commentedBuild(type_expression_binary_logical_or$453$body(input), input, commentNodes);
+	return commentedBuild(type_expression_binary_logical_or$453$body(input), input, commentNodes, structureKinds);
 };
 const type_expression_call_import$402$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.expression.call.import', 'import'>, type_expression_call_import$Slots>
@@ -199875,7 +200181,7 @@ const type_expression_call_import$402$body = (
 const type_expression_call_import$402 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.expression.call.import', 'import'>, type_expression_call_import$Slots>
 ): ReturnType<typeof b.importType> => {
-	return commentedBuild(type_expression_call_import$402$body(input), input, commentNodes);
+	return commentedBuild(type_expression_call_import$402$body(input), input, commentNodes, structureKinds);
 };
 const type_expression_collection_list$368$body = (
 	input: ArmInput<
@@ -199896,7 +200202,7 @@ const type_expression_collection_list$368 = (
 		type_expression_collection_list$Slots
 	>
 ): ReturnType<typeof b.arrayType> => {
-	return commentedBuild(type_expression_collection_list$368$body(input), input, commentNodes);
+	return commentedBuild(type_expression_collection_list$368$body(input), input, commentNodes, structureKinds);
 };
 const type_expression_collection_object$359$body = (
 	input: ArmInput<
@@ -199922,7 +200228,7 @@ const type_expression_collection_object$359 = (
 		type_expression_collection_object$Slots
 	>
 ): ReturnType<typeof b.objectType> => {
-	return commentedBuild(type_expression_collection_object$359$body(input), input, commentNodes);
+	return commentedBuild(type_expression_collection_object$359$body(input), input, commentNodes, structureKinds);
 };
 const type_expression_collection_tuple$369$body = (
 	input: ArmInput<
@@ -199948,7 +200254,7 @@ const type_expression_collection_tuple$369 = (
 		type_expression_collection_tuple$Slots
 	>
 ): ReturnType<typeof b.tupleType> => {
-	return commentedBuild(type_expression_collection_tuple$369$body(input), input, commentNodes);
+	return commentedBuild(type_expression_collection_tuple$369$body(input), input, commentNodes, structureKinds);
 };
 const type_expression_comprehension_map$407$body = (
 	input: ArmInput<
@@ -199970,7 +200276,7 @@ const type_expression_comprehension_map$407 = (
 		type_expression_comprehension_map$Slots
 	>
 ): ReturnType<typeof b.mappedType> => {
-	return commentedBuild(type_expression_comprehension_map$407$body(input), input, commentNodes);
+	return commentedBuild(type_expression_comprehension_map$407$body(input), input, commentNodes, structureKinds);
 };
 const type_expression_comprehension_map_mutable$407$body = (
 	input: ArmInput<
@@ -199996,7 +200302,7 @@ const type_expression_comprehension_map_mutable$407 = (
 		type_expression_comprehension_map_mutable$Slots
 	>
 ): ReturnType<typeof b.mappedType> => {
-	return commentedBuild(type_expression_comprehension_map_mutable$407$body(input), input, commentNodes);
+	return commentedBuild(type_expression_comprehension_map_mutable$407$body(input), input, commentNodes, structureKinds);
 };
 const type_expression_comprehension_map_mutable_optional$407$body = (
 	input: ArmInput<
@@ -200025,7 +200331,12 @@ const type_expression_comprehension_map_mutable_optional$407 = (
 		type_expression_comprehension_map_mutable_optional$Slots
 	>
 ): ReturnType<typeof b.mappedType> => {
-	return commentedBuild(type_expression_comprehension_map_mutable_optional$407$body(input), input, commentNodes);
+	return commentedBuild(
+		type_expression_comprehension_map_mutable_optional$407$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const type_expression_comprehension_map_mutable_required$407$body = (
 	input: ArmInput<
@@ -200054,7 +200365,12 @@ const type_expression_comprehension_map_mutable_required$407 = (
 		type_expression_comprehension_map_mutable_required$Slots
 	>
 ): ReturnType<typeof b.mappedType> => {
-	return commentedBuild(type_expression_comprehension_map_mutable_required$407$body(input), input, commentNodes);
+	return commentedBuild(
+		type_expression_comprehension_map_mutable_required$407$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const type_expression_comprehension_map_optional$407$body = (
 	input: ArmInput<
@@ -200082,7 +200398,12 @@ const type_expression_comprehension_map_optional$407 = (
 		type_expression_comprehension_map_optional$Slots
 	>
 ): ReturnType<typeof b.mappedType> => {
-	return commentedBuild(type_expression_comprehension_map_optional$407$body(input), input, commentNodes);
+	return commentedBuild(
+		type_expression_comprehension_map_optional$407$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const type_expression_comprehension_map_readonly$407$body = (
 	input: ArmInput<
@@ -200110,7 +200431,12 @@ const type_expression_comprehension_map_readonly$407 = (
 		type_expression_comprehension_map_readonly$Slots
 	>
 ): ReturnType<typeof b.mappedType> => {
-	return commentedBuild(type_expression_comprehension_map_readonly$407$body(input), input, commentNodes);
+	return commentedBuild(
+		type_expression_comprehension_map_readonly$407$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const type_expression_comprehension_map_readonly_optional$407$body = (
 	input: ArmInput<
@@ -200139,7 +200465,12 @@ const type_expression_comprehension_map_readonly_optional$407 = (
 		type_expression_comprehension_map_readonly_optional$Slots
 	>
 ): ReturnType<typeof b.mappedType> => {
-	return commentedBuild(type_expression_comprehension_map_readonly_optional$407$body(input), input, commentNodes);
+	return commentedBuild(
+		type_expression_comprehension_map_readonly_optional$407$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const type_expression_comprehension_map_readonly_required$407$body = (
 	input: ArmInput<
@@ -200168,7 +200499,12 @@ const type_expression_comprehension_map_readonly_required$407 = (
 		type_expression_comprehension_map_readonly_required$Slots
 	>
 ): ReturnType<typeof b.mappedType> => {
-	return commentedBuild(type_expression_comprehension_map_readonly_required$407$body(input), input, commentNodes);
+	return commentedBuild(
+		type_expression_comprehension_map_readonly_required$407$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const type_expression_comprehension_map_required$407$body = (
 	input: ArmInput<
@@ -200196,7 +200532,12 @@ const type_expression_comprehension_map_required$407 = (
 		type_expression_comprehension_map_required$Slots
 	>
 ): ReturnType<typeof b.mappedType> => {
-	return commentedBuild(type_expression_comprehension_map_required$407$body(input), input, commentNodes);
+	return commentedBuild(
+		type_expression_comprehension_map_required$407$body(input),
+		input,
+		commentNodes,
+		structureKinds
+	);
 };
 const type_expression_conditional$344$body = (
 	input: ArmInput<
@@ -200218,7 +200559,7 @@ const type_expression_conditional$344 = (
 		type_expression_conditional$Slots
 	>
 ): ReturnType<typeof b.conditionalType> => {
-	return commentedBuild(type_expression_conditional$344$body(input), input, commentNodes);
+	return commentedBuild(type_expression_conditional$344$body(input), input, commentNodes, structureKinds);
 };
 const type_expression_function$373$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
@@ -200306,7 +200647,7 @@ const type_expression_function$373$body = (
 const type_expression_function$373 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
 ): ReturnType<typeof b.functionType> => {
-	return commentedBuild(type_expression_function$373$body(input), input, commentNodes);
+	return commentedBuild(type_expression_function$373$body(input), input, commentNodes, structureKinds);
 };
 const type_expression_function_constructor$339$body = (
 	input: ArmInput<
@@ -200358,7 +200699,7 @@ const type_expression_function_constructor$339 = (
 		type_expression_function_constructor$Slots
 	>
 ): ReturnType<typeof b.constructorType> => {
-	return commentedBuild(type_expression_function_constructor$339$body(input), input, commentNodes);
+	return commentedBuild(type_expression_function_constructor$339$body(input), input, commentNodes, structureKinds);
 };
 const type_expression_instantiation$345$body = (
 	input: ArmInput<
@@ -200390,7 +200731,7 @@ const type_expression_instantiation$345 = (
 		type_expression_instantiation$Slots
 	>
 ): ReturnType<typeof b.genericType> => {
-	return commentedBuild(type_expression_instantiation$345$body(input), input, commentNodes);
+	return commentedBuild(type_expression_instantiation$345$body(input), input, commentNodes, structureKinds);
 };
 const type_expression_parenthesized$356$body = (
 	input: ArmInput<
@@ -200407,7 +200748,7 @@ const type_expression_parenthesized$356 = (
 		type_expression_parenthesized$Slots
 	>
 ): ReturnType<typeof b.parenthesizedType> => {
-	return commentedBuild(type_expression_parenthesized$356$body(input), input, commentNodes);
+	return commentedBuild(type_expression_parenthesized$356$body(input), input, commentNodes, structureKinds);
 };
 const type_expression_subscript$353$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.expression.subscript', 'subscript'>, type_expression_subscript$Slots>
@@ -200421,7 +200762,7 @@ const type_expression_subscript$353$body = (
 const type_expression_subscript$353 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.expression.subscript', 'subscript'>, type_expression_subscript$Slots>
 ): ReturnType<typeof b.lookupType> => {
-	return commentedBuild(type_expression_subscript$353$body(input), input, commentNodes);
+	return commentedBuild(type_expression_subscript$353$body(input), input, commentNodes, structureKinds);
 };
 const type_expression_unary_keyof$352$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.expression.unary.keyof', 'keyof'>, type_expression_unary_keyof$Slots>
@@ -200432,7 +200773,7 @@ const type_expression_unary_keyof$352$body = (
 const type_expression_unary_keyof$352 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.expression.unary.keyof', 'keyof'>, type_expression_unary_keyof$Slots>
 ): ReturnType<typeof b.indexTypeQuery> => {
-	return commentedBuild(type_expression_unary_keyof$352$body(input), input, commentNodes);
+	return commentedBuild(type_expression_unary_keyof$352$body(input), input, commentNodes, structureKinds);
 };
 const type_expression_unary_readonly$370$body = (
 	input: ArmInput<
@@ -200449,7 +200790,7 @@ const type_expression_unary_readonly$370 = (
 		type_expression_unary_readonly$Slots
 	>
 ): ReturnType<typeof b.readonlyType> => {
-	return commentedBuild(type_expression_unary_readonly$370$body(input), input, commentNodes);
+	return commentedBuild(type_expression_unary_readonly$370$body(input), input, commentNodes, structureKinds);
 };
 const type_expression_unary_typeof$351$body = (
 	input: ArmInput<
@@ -200466,14 +200807,14 @@ const type_expression_unary_typeof$351 = (
 		type_expression_unary_typeof$Slots
 	>
 ): ReturnType<typeof b.typeQuery> => {
-	return commentedBuild(type_expression_unary_typeof$351$body(input), input, commentNodes);
+	return commentedBuild(type_expression_unary_typeof$351$body(input), input, commentNodes, structureKinds);
 };
 const type_expression_unary_unique$126$body = (input: PathInput<TypeScriptMap, 'type.expression.unary.unique'>) => {
 	refuseUnheld('type.expression.unary.unique', input);
 	return 126;
 };
 const type_expression_unary_unique$126 = (input: PathInput<TypeScriptMap, 'type.expression.unary.unique'>) => {
-	return commentedBuild(type_expression_unary_unique$126$body(input), input, commentNodes);
+	return commentedBuild(type_expression_unary_unique$126$body(input), input, commentNodes, structureKinds);
 };
 const type_predicate$331$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.predicate', 'predicate'>, type_predicate$Slots>
@@ -200503,7 +200844,7 @@ const type_predicate$331$body = (
 const type_predicate$331 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.predicate', 'predicate'>, type_predicate$Slots>
 ): ReturnType<typeof b.asserts> => {
-	return commentedBuild(type_predicate$331$body(input), input, commentNodes);
+	return commentedBuild(type_predicate$331$body(input), input, commentNodes, structureKinds);
 };
 const type_predicate$346$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.predicate', 'predicate'>, type_predicate$Slots>
@@ -200520,91 +200861,91 @@ const type_predicate$346$body = (
 const type_predicate$346 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.predicate', 'predicate'>, type_predicate$Slots>
 ): ReturnType<typeof b.typePredicate> => {
-	return commentedBuild(type_predicate$346$body(input), input, commentNodes);
+	return commentedBuild(type_predicate$346$body(input), input, commentNodes, structureKinds);
 };
 const type_primitive$126$body = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 126;
 };
 const type_primitive$126 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$126$body(input), input, commentNodes);
+	return commentedBuild(type_primitive$126$body(input), input, commentNodes, structureKinds);
 };
 const type_primitive$127$body = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 127;
 };
 const type_primitive$127 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$127$body(input), input, commentNodes);
+	return commentedBuild(type_primitive$127$body(input), input, commentNodes, structureKinds);
 };
 const type_primitive$128$body = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 128;
 };
 const type_primitive$128 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$128$body(input), input, commentNodes);
+	return commentedBuild(type_primitive$128$body(input), input, commentNodes, structureKinds);
 };
 const type_primitive$39$body = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 39;
 };
 const type_primitive$39 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$39$body(input), input, commentNodes);
+	return commentedBuild(type_primitive$39$body(input), input, commentNodes, structureKinds);
 };
 const type_primitive$58$body = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 58;
 };
 const type_primitive$58 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$58$body(input), input, commentNodes);
+	return commentedBuild(type_primitive$58$body(input), input, commentNodes, structureKinds);
 };
 const type_primitive$59$body = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 59;
 };
 const type_primitive$59 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$59$body(input), input, commentNodes);
+	return commentedBuild(type_primitive$59$body(input), input, commentNodes, structureKinds);
 };
 const type_primitive$60$body = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 60;
 };
 const type_primitive$60 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$60$body(input), input, commentNodes);
+	return commentedBuild(type_primitive$60$body(input), input, commentNodes, structureKinds);
 };
 const type_primitive$61$body = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 61;
 };
 const type_primitive$61 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$61$body(input), input, commentNodes);
+	return commentedBuild(type_primitive$61$body(input), input, commentNodes, structureKinds);
 };
 const type_primitive$62$body = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 62;
 };
 const type_primitive$62 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$62$body(input), input, commentNodes);
+	return commentedBuild(type_primitive$62$body(input), input, commentNodes, structureKinds);
 };
 const type_primitive$63$body = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 63;
 };
 const type_primitive$63 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$63$body(input), input, commentNodes);
+	return commentedBuild(type_primitive$63$body(input), input, commentNodes, structureKinds);
 };
 const type_primitive$72$body = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 72;
 };
 const type_primitive$72 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$72$body(input), input, commentNodes);
+	return commentedBuild(type_primitive$72$body(input), input, commentNodes, structureKinds);
 };
 const type_primitive_boolean$60$body = (input: PathInput<TypeScriptMap, 'type.primitive.boolean'>) => {
 	refuseUnheld('type.primitive.boolean', input);
 	return 60;
 };
 const type_primitive_boolean$60 = (input: PathInput<TypeScriptMap, 'type.primitive.boolean'>) => {
-	return commentedBuild(type_primitive_boolean$60$body(input), input, commentNodes);
+	return commentedBuild(type_primitive_boolean$60$body(input), input, commentNodes, structureKinds);
 };
 const type_primitive_floating_float64$59$body = (
 	input: PathInput<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -200613,70 +200954,70 @@ const type_primitive_floating_float64$59$body = (
 	return 59;
 };
 const type_primitive_floating_float64$59 = (input: PathInput<TypeScriptMap, 'type.primitive.floating.float64'>) => {
-	return commentedBuild(type_primitive_floating_float64$59$body(input), input, commentNodes);
+	return commentedBuild(type_primitive_floating_float64$59$body(input), input, commentNodes, structureKinds);
 };
 const type_primitive_integral_big$72$body = (input: PathInput<TypeScriptMap, 'type.primitive.integral.big'>) => {
 	refuseUnheld('type.primitive.integral.big', input);
 	return 72;
 };
 const type_primitive_integral_big$72 = (input: PathInput<TypeScriptMap, 'type.primitive.integral.big'>) => {
-	return commentedBuild(type_primitive_integral_big$72$body(input), input, commentNodes);
+	return commentedBuild(type_primitive_integral_big$72$body(input), input, commentNodes, structureKinds);
 };
 const type_primitive_never$128$body = (input: PathInput<TypeScriptMap, 'type.primitive.never'>) => {
 	refuseUnheld('type.primitive.never', input);
 	return 128;
 };
 const type_primitive_never$128 = (input: PathInput<TypeScriptMap, 'type.primitive.never'>) => {
-	return commentedBuild(type_primitive_never$128$body(input), input, commentNodes);
+	return commentedBuild(type_primitive_never$128$body(input), input, commentNodes, structureKinds);
 };
 const type_primitive_object$63$body = (input: PathInput<TypeScriptMap, 'type.primitive.object'>) => {
 	refuseUnheld('type.primitive.object', input);
 	return 63;
 };
 const type_primitive_object$63 = (input: PathInput<TypeScriptMap, 'type.primitive.object'>) => {
-	return commentedBuild(type_primitive_object$63$body(input), input, commentNodes);
+	return commentedBuild(type_primitive_object$63$body(input), input, commentNodes, structureKinds);
 };
 const type_primitive_string$61$body = (input: PathInput<TypeScriptMap, 'type.primitive.string'>) => {
 	refuseUnheld('type.primitive.string', input);
 	return 61;
 };
 const type_primitive_string$61 = (input: PathInput<TypeScriptMap, 'type.primitive.string'>) => {
-	return commentedBuild(type_primitive_string$61$body(input), input, commentNodes);
+	return commentedBuild(type_primitive_string$61$body(input), input, commentNodes, structureKinds);
 };
 const type_primitive_symbol$62$body = (input: PathInput<TypeScriptMap, 'type.primitive.symbol'>) => {
 	refuseUnheld('type.primitive.symbol', input);
 	return 62;
 };
 const type_primitive_symbol$62 = (input: PathInput<TypeScriptMap, 'type.primitive.symbol'>) => {
-	return commentedBuild(type_primitive_symbol$62$body(input), input, commentNodes);
+	return commentedBuild(type_primitive_symbol$62$body(input), input, commentNodes, structureKinds);
 };
 const type_primitive_unchecked$58$body = (input: PathInput<TypeScriptMap, 'type.primitive.unchecked'>) => {
 	refuseUnheld('type.primitive.unchecked', input);
 	return 58;
 };
 const type_primitive_unchecked$58 = (input: PathInput<TypeScriptMap, 'type.primitive.unchecked'>) => {
-	return commentedBuild(type_primitive_unchecked$58$body(input), input, commentNodes);
+	return commentedBuild(type_primitive_unchecked$58$body(input), input, commentNodes, structureKinds);
 };
 const type_primitive_unknown$127$body = (input: PathInput<TypeScriptMap, 'type.primitive.unknown'>) => {
 	refuseUnheld('type.primitive.unknown', input);
 	return 127;
 };
 const type_primitive_unknown$127 = (input: PathInput<TypeScriptMap, 'type.primitive.unknown'>) => {
-	return commentedBuild(type_primitive_unknown$127$body(input), input, commentNodes);
+	return commentedBuild(type_primitive_unknown$127$body(input), input, commentNodes, structureKinds);
 };
 const type_primitive_void$39$body = (input: PathInput<TypeScriptMap, 'type.primitive.void'>) => {
 	refuseUnheld('type.primitive.void', input);
 	return 39;
 };
 const type_primitive_void$39 = (input: PathInput<TypeScriptMap, 'type.primitive.void'>) => {
-	return commentedBuild(type_primitive_void$39$body(input), input, commentNodes);
+	return commentedBuild(type_primitive_void$39$body(input), input, commentNodes, structureKinds);
 };
 const type_receiver$552$body = (input: PathInput<TypeScriptMap, 'type.receiver'>) => {
 	refuseUnheld('type.receiver', input);
 	return 552;
 };
 const type_receiver$552 = (input: PathInput<TypeScriptMap, 'type.receiver'>) => {
-	return commentedBuild(type_receiver$552$body(input), input, commentNodes);
+	return commentedBuild(type_receiver$552$body(input), input, commentNodes, structureKinds);
 };
 const type_template$342$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.template', 'template'>, type_template$Slots>
@@ -200687,7 +201028,7 @@ const type_template$342$body = (
 const type_template$342 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.template', 'template'>, type_template$Slots>
 ): ReturnType<typeof b.templateLiteralType> => {
-	return commentedBuild(type_template$342$body(input), input, commentNodes);
+	return commentedBuild(type_template$342$body(input), input, commentNodes, structureKinds);
 };
 const attribute = (
 	input: ArmInput<PathInput<TypeScriptMap, 'attribute'>, attribute$Slots>
@@ -203661,6 +204002,18 @@ const literal_boolean = (input: PathInput<TypeScriptMap, 'literal.boolean'>) => 
 		return literal_boolean_false({ $path: 'literal.boolean.false', $value: input.$value, $trivia: input.$trivia });
 	throw noFormBuildsError('typescript', 'literal.boolean', input, []);
 };
+const structureKinds = [
+	1, 7, 39, 58, 59, 60, 61, 62, 63, 72, 107, 108, 109, 114, 115, 117, 126, 127, 128, 134, 135, 136, 137, 138, 139, 140,
+	141, 142, 143, 144, 145, 171, 192, 194, 196, 199, 200, 201, 203, 205, 206, 209, 210, 211, 213, 215, 216, 217, 218,
+	220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 232, 233, 234, 236, 239, 240, 241, 242, 243, 244, 245, 246,
+	247, 248, 250, 251, 252, 253, 254, 259, 260, 261, 262, 264, 266, 269, 270, 272, 274, 276, 277, 278, 281, 282, 283,
+	284, 285, 287, 291, 293, 295, 296, 301, 304, 305, 306, 307, 308, 309, 311, 313, 314, 315, 318, 319, 320, 321, 323,
+	324, 327, 328, 331, 334, 335, 336, 337, 339, 341, 342, 343, 344, 345, 346, 348, 350, 351, 352, 353, 354, 356, 359,
+	360, 361, 363, 366, 367, 368, 369, 370, 373, 378, 388, 392, 399, 402, 403, 407, 408, 409, 418, 420, 422, 423, 424,
+	432, 433, 434, 435, 436, 437, 438, 439, 443, 444, 445, 446, 447, 448, 449, 450, 451, 452, 453, 455, 461, 473, 475,
+	478, 480, 482, 483, 484, 485, 486, 487, 488, 489, 491, 492, 493, 494, 495, 496, 497, 498, 501, 502, 503, 504, 505,
+	506, 507, 508, 514, 552
+];
 const commentNodes = (comment: any) => {
 	if (comment.$path === undefined) return [comment];
 	switch (comment.$path) {

@@ -1062,9 +1062,17 @@ impl<G: EngineGrammar> Backing<G> for ParsedTree<G> {
     const OVER_RECORDS: bool = false;
 
     /// The nodes the placement gave an entry, and their parents, which hold
-    /// the sides of their unit children.
+    /// the sides of their unit children; none for a source that holds no
+    /// extra. Only the layout owners around the extras and `ERROR`s are
+    /// placed.
     fn side_candidates(&self, index: NodeIndex) -> Result<Vec<Kid>, String> {
-        let placement = self.placed_trivia();
+        let (entries, holds_extra) = self.entries_met();
+        if !holds_extra {
+            return Ok(Vec::new());
+        }
+        let grammar = self.grammar;
+        self.trivia.place_around(crate::trivia_table::Source { nodes: &mut self.nodes(), routes: &|nodes: &mut dyn Nodes<'_>, at: &Kid| grammar.slot_routes(nodes, at) }, &entries);
+        let placement = &self.trivia;
         let mut nodes = self.nodes();
         let under = nodes.kid(index);
         let within = under.index..under.index + under.count;
@@ -1803,38 +1811,38 @@ impl<G: EngineGrammar> ParsedTree<G> {
         error_regions(&mut self.tree_nodes())
     }
 
-    /// `Backing::side_owners_under` of the root; none, without the walk, for
-    /// a source that holds no extra.
+    /// `Backing::side_owners_under` of the root.
     ///
     /// # Errors
     ///
     /// As `side_owners_under`.
     pub fn side_owners(&self) -> Result<Vec<u32>, String> {
-        if self.holds_extras() {
-            Backing::side_owners_under(self, NodeIndex::ROOT)
-        } else {
-            Ok(Vec::new())
-        }
+        Backing::side_owners_under(self, NodeIndex::ROOT)
     }
 
-    fn holds_extras(&self) -> bool {
+    /// The extras and `ERROR`s no other of them holds, in pre-order, and
+    /// whether one is an extra.
+    fn entries_met(&self) -> (Vec<NodeIndex>, bool) {
+        let (mut met, mut holds_extra) = (Vec::new(), false);
         let mut cursor = self.tree().walk();
         loop {
-            if cursor.node().is_extra() {
-                return true;
+            let node = cursor.node();
+            let entry = node.is_extra() || crate::nodes::shown_as_error(crate::read::display_id(&node));
+            if entry {
+                met.push(crate::read::index_of(&cursor));
+                holds_extra |= node.is_extra();
             }
-            if cursor.goto_first_child() {
+            if !entry && cursor.goto_first_child() {
                 continue;
             }
             while !cursor.goto_next_sibling() {
                 if !cursor.goto_parent() {
-                    return false;
+                    return (met, holds_extra);
                 }
             }
         }
     }
 }
-
 
 impl<G: EngineGrammar> ParsedTree<G> {
     /// The node at `index` read into `T`, `depth` levels down, seating no
@@ -3912,6 +3920,19 @@ mod tests {
         assert_eq!(tree.trivia.heap_bytes(), tree.trivia.walked_bytes(), "some layout owners placed");
         let _ = tree.placed_trivia();
         assert_eq!(tree.trivia.heap_bytes(), tree.trivia.walked_bytes(), "every layout owner placed");
+    }
+
+    #[test]
+    fn a_tree_names_the_owners_a_full_placement_gives_and_places_only_around_its_comments() {
+        let plain = "fn plain(a: u8) -> u8 {\n    let x = [a, 2, 3];\n    x.len();\n    a\n}\n".repeat(8);
+        let source = format!("// a\nfn f() {{\n    let v = [\n        1, // b\n        /* c */ 2,\n    ];\n    g(/* d */)\n        .h(); // e\n}}\n{plain}mod m {{\n    fn b() -> u8 {{ 0 }} // f\n    // g\n}}\n");
+        let (around, _) = parsed(&source);
+        let owners = around.side_owners().expect("owners");
+        let (whole, _) = parsed(&source);
+        let _ = whole.placed_trivia();
+        assert_ne!(owners, [] as [u32; 0]);
+        assert_eq!(owners, whole.side_owners().expect("owners"));
+        assert!(around.trivia.steps() < whole.trivia.steps(), "{} of {} children stepped through", around.trivia.steps(), whole.trivia.steps());
     }
 
     #[test]

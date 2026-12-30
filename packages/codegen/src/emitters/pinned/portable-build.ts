@@ -2235,7 +2235,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const body = `${name}$body`;
 		armFunctions.set(name, [
 			constant(body, arrow(parameter, type, block(...statements), returns)),
-			constant(name, arrow('input', type, block(ret(call(id('commentedBuild'), call(id(body), id('input')), id('input'), id('commentNodes')))), returns))
+			constant(name, arrow('input', type, block(ret(call(id('commentedBuild'), call(id(body), id('input')), id('input'), id('commentNodes'), id('structureKinds')))), returns))
 		]);
 	};
 
@@ -2455,6 +2455,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				return [t.switchCase({ labels: str(form), statements: [ret(nodes)] })];
 			});
 			const choice = t.switchStatement({ value: paren(dot(comment, '$path')), body: t.switchBody(...cases, t.switchDefault({ statements: [unbuilt('$trivia', comment)] })) });
+			const built = [...new Set([...armsByKind].flatMap(([kind, arms]) => arms.flatMap(([path, arm]) => (path.startsWith('comment') ? [] : [kind, ...(arm.mounted === undefined ? [] : [arm.mounted.holder])]))))];
+			commentNodes.push(constant('structureKinds', t.array(...built.sort((a, b) => a - b).map((kind) => num(kind)))));
 			commentNodes.push(constant('commentNodes', arrow('comment', kinds.AnyKeyword as never, block(when(binary(dot(comment, '$path'), '===', id('undefined')), ret(t.array(comment))), choice))));
 		});
 	for (const [key, slots] of settled) deps.set(`${key}$Slots`, new Set([...slots].flatMap((slot) => [...(slotItems.get(key)?.get(slot) ?? []), ...[unheld.get(key)?.get(slot) ?? []].flat().map((group) => `${group}$Slots`)])));

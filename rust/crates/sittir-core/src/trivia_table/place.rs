@@ -472,6 +472,13 @@ impl Placement {
         self.with(source, |placer| placer.place_all());
     }
 
+    /// Place the layout owners that hold the entries at `entries`, extras and
+    /// `ERROR`s no other entry holds, and no other: the tables then name
+    /// every node one of them is a side of.
+    pub fn place_around(&self, source: Source<'_, '_>, entries: &[NodeIndex]) {
+        self.with(source, |placer| placer.place_around(entries));
+    }
+
     /// Every table published so far, in the order the layout owners were
     /// placed.
     pub fn tables(&self) -> impl Iterator<Item = &Table> + '_ {
@@ -892,6 +899,19 @@ impl<'t> Placer<'t, '_, '_> {
                 EMPTY
             }
             slot => slot,
+        }
+    }
+
+    /// Place the layout owner of the gap each of `entries` stands in: that of
+    /// its parent.
+    fn place_around(&mut self, entries: &[NodeIndex]) {
+        for &entry in entries {
+            if !self.walked(entry) {
+                continue;
+            }
+            let Some(holder) = self.parent(entry) else { continue };
+            let owner = self.layout_owner_of(holder);
+            self.place_gaps_of(owner);
         }
     }
 

@@ -171,18 +171,19 @@ export function commentOncePlaced(leaf: object, change: (draft: unknown) => void
 export function inBuildFrame<T>(build: () => T, stillBuilding: () => boolean, place: (pending: readonly PendingLeaf[]) => void): T {
 	const outer = frame;
 	frame = undefined;
+	let built: T;
+	let made: PendingLeaf[] | undefined;
 	try {
-		const built = build();
-		const made = frame as PendingLeaf[] | undefined;
-		frame = outer;
-		if (made !== undefined) {
-			if (stillBuilding()) (frame ??= []).push(...made);
-			else place(made);
-		}
-		return built;
+		built = build();
+		made = frame as PendingLeaf[] | undefined;
 	} finally {
 		frame = outer;
 	}
+	if (made !== undefined) {
+		if (stillBuilding()) (frame ??= []).push(...made);
+		else place(made);
+	}
+	return built;
 }
 
 export function currentHandle(): EngineHandle | undefined {
