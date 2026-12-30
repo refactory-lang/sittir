@@ -2541,8 +2541,10 @@ impl<G: EngineGrammar, B: Backing<G>> SourceTable for Seating<'_, G, B> {
 // ─── Engine ──────────────────────────────────────────────────────────────────
 
 /// The arena an engine's reads and builders write, and the buffers JavaScript
-/// reads its chunks through: whatever frees a chunk detaches its buffers in
-/// the same call. The engine alone owns both.
+/// reads its chunks through: a freed chunk keeps its memory, under its
+/// buffers, until JavaScript was told of it (`ArenaChunks::told`), and the
+/// memory a later chunk does not take is detached from them. The engine
+/// alone owns both.
 pub struct BuiltArena {
     #[cfg(feature = "arena")]
     pub(crate) chunks: crate::arena::ArenaChunks,

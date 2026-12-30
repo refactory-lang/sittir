@@ -1141,8 +1141,10 @@ macro_rules! napi_engine {
             /// wrote. A chunk's memory never moves while the
             /// chunk lives, so a view taken once stays good and shows every
             /// later write: the entries a later read appends past an earlier
-            /// one's in the open chunk they share. Freeing the chunk, or
-            /// disposing the engine, detaches both. Refuses an engine already disposed
+            /// one's in the open chunk they share. A freed chunk's views
+            /// stand over its memory until JavaScript was told of it, and
+            /// are detached once no chunk took that memory; disposing the
+            /// engine detaches both. Refuses an engine already disposed
             /// and a runtime that does not allow external array buffers.
             #[::napi_derive::napi(ts_return_type = "{ allocation: number; data: Uint32Array; meta: Uint8Array } | { allocation: number; refs: Uint32Array; meta: Uint8Array } | { allocation: number; meta: Uint8Array } | null")]
             pub fn read_words(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env, chunk: f64) -> ::napi::Result<Option<$crate::napi_engine::Made>> {
@@ -1270,10 +1272,12 @@ macro_rules! napi_engine {
             /// meta, freed, sealed }`, its number, the allocation identity
             /// that hand-out of the number took, a `Uint32Array` over its
             /// native memory, which the builders write records into, a
-            /// `Uint8Array` over its counts' meta (`count`), the chunks
-            /// freed since the last chunk was made, and the chunk this one
+            /// `Uint8Array` over its counts' meta (`count`), the freed
+            /// chunks JavaScript was not told of, and the chunk this one
             /// sealed with a `Uint8Array` over its meta, now sized for the
-            /// entries it holds, the old one detached. `own`, a chunk one
+            /// entries it holds. `told` is as `arenaRelease` takes it.
+            /// A call that fails leaves the open chunk open and frees
+            /// none. `own`, a chunk one
             /// entry takes whole, which seals none and leaves the open one
             /// open (`ArenaChunks::alloc_own_words`). A trivia entry this
             /// engine's store answers renders from it. Refuses an empty
@@ -1281,10 +1285,11 @@ macro_rules! napi_engine {
             /// disposed, and a runtime that does not allow external array
             /// buffers.
             #[::napi_derive::napi(ts_return_type = "{ chunk: number; allocation: number; data: Uint32Array; meta: Uint8Array; freed: number[]; sealed?: { chunk: number; meta: Uint8Array } }")]
-            pub fn arena_words(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env, length: f64, own: bool) -> ::napi::Result<$crate::napi_engine::Made> {
+            pub fn arena_words(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env, length: f64, own: bool, told: Option<f64>) -> ::napi::Result<$crate::napi_engine::Made> {
                 let mut engine = engine.enter("arenaWords")?;
                 let length: u32 = $crate::napi_engine::checked_whole(length, "length")?;
-                $crate::napi_engine::built_chunk(&env, engine.arena_mut(), $crate::arena::ChunkKind::Words, length, own)
+                let told = $crate::napi_engine::told_of(told)?;
+                $crate::napi_engine::built_chunk(&env, engine.arena_mut(), $crate::arena::ChunkKind::Words, length, own, told)
             }
 
             /// The chunk of the built arena's strings that builders append
@@ -1294,10 +1299,11 @@ macro_rules! napi_engine {
             /// words, its `data` a `Uint8Array`; its meta holds the cell
             /// count, then the bytes written, where the next entry goes.
             #[::napi_derive::napi(ts_return_type = "{ chunk: number; allocation: number; data: Uint8Array; meta: Uint8Array; freed: number[] }")]
-            pub fn arena_bytes(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env, least: f64) -> ::napi::Result<$crate::napi_engine::Made> {
+            pub fn arena_bytes(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env, least: f64, told: Option<f64>) -> ::napi::Result<$crate::napi_engine::Made> {
                 let mut engine = engine.enter("arenaBytes")?;
                 let least: u32 = $crate::napi_engine::checked_whole(least, "least")?;
-                $crate::napi_engine::built_chunk(&env, engine.arena_mut(), $crate::arena::ChunkKind::Strings, least, false)
+                let told = $crate::napi_engine::told_of(told)?;
+                $crate::napi_engine::built_chunk(&env, engine.arena_mut(), $crate::arena::ChunkKind::Strings, least, false, told)
             }
 
             /// The `TextRef` chunk builders append their leaves' whole
@@ -1307,10 +1313,11 @@ macro_rules! napi_engine {
             /// holds the chunk's count, then the words written, where the
             /// next `TextRef` goes.
             #[::napi_derive::napi(ts_return_type = "{ chunk: number; allocation: number; data: Uint32Array; meta: Uint8Array; freed: number[] }")]
-            pub fn arena_text_refs(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env, least: f64) -> ::napi::Result<$crate::napi_engine::Made> {
+            pub fn arena_text_refs(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env, least: f64, told: Option<f64>) -> ::napi::Result<$crate::napi_engine::Made> {
                 let mut engine = engine.enter("arenaTextRefs")?;
                 let least: u32 = $crate::napi_engine::checked_whole(least, "least")?;
-                $crate::napi_engine::built_chunk(&env, engine.arena_mut(), $crate::arena::ChunkKind::TextRefs, least, false)
+                let told = $crate::napi_engine::told_of(told)?;
+                $crate::napi_engine::built_chunk(&env, engine.arena_mut(), $crate::arena::ChunkKind::TextRefs, least, false, told)
             }
 
             /// Takes `more` counts more of the built entry at `address`,
@@ -1331,22 +1338,28 @@ macro_rules! napi_engine {
             /// `HELD_DROPPED` set beside it when the caller already dropped
             /// the entry's count to zero. Any other entry gives back one
             /// count. An entry whose count reaches zero releases what it
-            /// holds, and a chunk left holding nothing live is freed and its
-            /// buffers detached. Refuses a batch of an odd length and an
+            /// holds, and a chunk left holding nothing live is freed, its
+            /// memory kept until JavaScript was told of it. Refuses a batch of an odd length and an
             /// unknown form before releasing any entry; otherwise releases
             /// every entry and refuses with the first of a count below zero,
             /// an address no entry starts at, and an engine already disposed.
-            /// Answers the chunks freed since JavaScript was last told, a
-            /// read's or a builder's, or null when there are none; a refused
-            /// batch answers none and leaves them to be told next.
+            /// `told` is how many freed chunks JavaScript was told of so far,
+            /// by this call's answers and the chunk answers' (`arenaWords`):
+            /// the memory and the numbers of those are handed out again from
+            /// here on, and of no chunk freed since. Answers the freed
+            /// chunks JavaScript was not told of, a read's or a builder's,
+            /// the one freed first first, or null when there are none; a
+            /// refused batch answers none, and the next answer names them.
             #[::napi_derive::napi]
-            pub fn arena_release(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env, batch: ::napi::bindgen_prelude::Float64Array) -> ::napi::Result<Option<Vec<u32>>> {
+            pub fn arena_release(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env, batch: ::napi::bindgen_prelude::Float64Array, told: Option<f64>) -> ::napi::Result<Option<Vec<u32>>> {
                 let mut engine = engine.enter("arenaRelease")?;
+                let told = $crate::napi_engine::told_of(told)?;
                 let entries = $crate::napi_engine::released_entries(&batch)?;
+                $crate::napi_engine::told(engine.arena_mut(), told);
                 let released = engine.built_mut().release_batch(entries).map_err(|e| ::napi::Error::from_reason(e.to_string()));
                 $crate::napi_engine::settle(&env, engine.arena_mut())?;
                 released?;
-                Ok($crate::napi_engine::take_freed(engine.arena_mut()))
+                Ok($crate::napi_engine::untold(engine.arena_mut()))
             }
 
             /// Copies what each pair of `batch` names, a cell and its form, a
@@ -1418,12 +1431,16 @@ macro_rules! napi_engine {
             /// from the event loop once chunks were freed: the memory of
             /// freed chunks no chunk took since is given up, at most
             /// `budget` buffers, each detached and then left to its
-            /// finalizer. Answers whether another turn has work.
+            /// finalizer. `told` is as `arenaRelease` takes it. Answers
+            /// `{ more, freed }`: whether another turn has work, and the
+            /// freed chunks JavaScript was not told of.
             #[cfg(feature = "arena")]
             #[::napi_derive::napi]
-            pub fn arena_drain(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env, budget: f64) -> ::napi::Result<bool> {
+            pub fn arena_drain(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env, budget: f64, told: Option<f64>) -> ::napi::Result<$crate::napi_engine::Drained> {
                 let budget = $crate::napi_engine::checked_whole(budget, "budget")?;
+                let told = $crate::napi_engine::told_of(told)?;
                 let mut engine = engine.enter("arenaDrain")?;
+                $crate::napi_engine::told(engine.arena_mut(), told);
                 $crate::napi_engine::drain(&env, engine.arena_mut(), budget)
             }
 
@@ -1918,8 +1935,7 @@ pub fn check_external_buffers(env: &napi::Env) -> napi::Result<()> {
 /// The buffers made over one arena's chunk memory, each under the number
 /// the memory names it by (`Mem::Exported`) and pinned, so the memory its
 /// finalizer owns stands while the arena uses it; those given up and still
-/// to detach; the bytes of the arena's memory reported to V8; and the
-/// chunks freed since JavaScript was last told.
+/// to detach; and the bytes of the arena's memory reported to V8.
 #[cfg(feature = "arena")]
 pub struct Buffers {
     pins: std::collections::HashMap<crate::arena::BufferId, Pin, crate::heap::IndexState>,
@@ -1931,13 +1947,12 @@ pub struct Buffers {
     /// The env the pins were made in, for an arena collected with them.
     env: napi::sys::napi_env,
     reported: Reported,
-    unreported: Vec<u32>,
 }
 
 #[cfg(feature = "arena")]
 impl Default for Buffers {
     fn default() -> Self {
-        Self { pins: std::collections::HashMap::default(), made: 0, retiring: Vec::new(), lost: false, env: std::ptr::null_mut(), reported: Reported::default(), unreported: Vec::new() }
+        Self { pins: std::collections::HashMap::default(), made: 0, retiring: Vec::new(), lost: false, env: std::ptr::null_mut(), reported: Reported::default() }
     }
 }
 
@@ -1975,7 +1990,7 @@ unsafe impl Send for Buffers {}
 #[cfg(feature = "arena")]
 impl std::fmt::Debug for Buffers {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("Buffers").field("pins", &self.pins.len()).field("retiring", &self.retiring).field("reported", &self.reported.0).field("unreported", &self.unreported).finish_non_exhaustive()
+        f.debug_struct("Buffers").field("pins", &self.pins.len()).field("retiring", &self.retiring).field("reported", &self.reported.0).finish_non_exhaustive()
     }
 }
 
@@ -2175,16 +2190,20 @@ impl napi::bindgen_prelude::TypeName for Made {
 /// Answers `{ chunk, allocation, data, meta, freed, sealed }`: its number,
 /// the allocation identity that hand-out of the number took
 /// (`ArenaChunks::allocation`), the typed arrays over it and its meta, held
-/// weakly in the arena's buffers and reported to V8, the chunks freed since
-/// JavaScript was last told, and the word chunk it sealed with its new meta,
-/// the old one detached.
+/// weakly in the arena's buffers and reported to V8, the freed chunks
+/// JavaScript was not told of, and the word chunk it sealed with its new
+/// meta. `told` is how many freed chunks JavaScript was told of
+/// (`ArenaChunks::told`). A call that fails undoes the opening
+/// (`ArenaChunks::undo_open`): the chunk the new one replaced is open
+/// again, and none is freed.
 ///
 /// # Errors
 ///
 /// What `ArenaChunks` refuses, a chunk of units, which no builder opens,
 /// and what `Buffers::view` does.
 #[cfg(feature = "arena")]
-pub fn built_chunk(env: &napi::Env, arena: &mut crate::engine::BuiltArena, kind: crate::arena::ChunkKind, length: u32, own: bool) -> napi::Result<Made> {
+pub fn built_chunk(env: &napi::Env, arena: &mut crate::engine::BuiltArena, kind: crate::arena::ChunkKind, length: u32, own: bool, told: u64) -> napi::Result<Made> {
+    arena.chunks.told(told);
     let made = chunk_made(*env, arena, kind, length, own);
     release_lost(*env, arena);
     made
@@ -2207,17 +2226,30 @@ fn chunk_made(env: napi::Env, arena: &mut crate::engine::BuiltArena, kind: crate
     let env = &env;
     let refused = |e: crate::arena::ArenaError| napi::Error::from_reason(e.to_string());
     let crate::engine::BuiltArena { chunks, buffers } = arena;
-    let (chunk, sealed) = match kind {
-        ChunkKind::Strings => chunks.open_strings(length).map(|made| (made.chunk, made.sealed.map(|(sealed, _)| sealed))),
-        ChunkKind::TextRefs => chunks.open_text_refs(length).map(|made| (made.chunk, made.sealed.map(|(sealed, _)| sealed))),
+    let open = match kind {
+        ChunkKind::Strings => chunks.open_chunk(1),
+        ChunkKind::TextRefs => chunks.open_chunk(2),
+        ChunkKind::Words | ChunkKind::Units => None,
+    };
+    chunks.defer_open();
+    let opened = match kind {
+        ChunkKind::Strings => chunks.open_strings(length).map(|made| (made.chunk, None)),
+        ChunkKind::TextRefs => chunks.open_text_refs(length).map(|made| (made.chunk, None)),
         ChunkKind::Words if own => chunks.alloc_own_words(length).map(|made| (made.chunk, None)),
         ChunkKind::Words => chunks.open_words(length).map(|(made, replaced)| (made.chunk, replaced)),
-        ChunkKind::Units => return Err(napi::Error::from_reason("no builder opens chunk 0, which holds no memory")),
-    }
-    .map_err(refused)?;
+        ChunkKind::Units => Err(crate::arena::ArenaError::Unwritable("no builder opens chunk 0, which holds no memory")),
+    };
+    let (chunk, sealed) = match opened {
+        Ok(opened) => opened,
+        Err(e) => {
+            chunks.undo_open(None);
+            return Err(refused(e));
+        }
+    };
     let viewed = chunk_views(*env, chunks, buffers, kind, chunk, sealed);
-    if viewed.is_err() {
-        chunks.retire_unused(chunk);
+    match viewed {
+        Ok(_) => chunks.keep_open(),
+        Err(_) => chunks.undo_open((open != Some(chunk)).then_some(chunk)),
     }
     viewed
 }
@@ -2232,8 +2264,9 @@ fn chunk_made(env: napi::Env, arena: &mut crate::engine::BuiltArena, kind: crate
 /// meta JavaScript reads.
 #[cfg(feature = "arena")]
 fn chunk_views(env: napi::Env, chunks: &mut crate::arena::ArenaChunks, buffers: &mut Buffers, kind: crate::arena::ChunkKind, chunk: u32, replaced: Option<u32>) -> napi::Result<Made> {
-    let mut sized = replaced.and_then(|replaced| chunks.sized_meta(replaced).map(|meta| (replaced, meta)));
-    let answered = chunk_answer(env, chunks, buffers, kind, chunk, sized.as_mut().map(|(replaced, meta)| (*replaced, meta)));
+    let dead = chunks.replaced_dead();
+    let mut sized = replaced.filter(|&replaced| dead != Some(replaced)).and_then(|replaced| chunks.sized_meta(replaced).map(|meta| (replaced, meta)));
+    let answered = chunk_answer(env, chunks, buffers, kind, chunk, sized.as_mut().map(|(replaced, meta)| (*replaced, meta)), dead);
     match (sized, &answered) {
         (Some((replaced, meta)), Ok(_)) => chunks.seal(replaced, meta),
         (Some((_, meta)), Err(_)) => chunks.unseal(meta),
@@ -2245,7 +2278,7 @@ fn chunk_views(env: napi::Env, chunks: &mut crate::arena::ArenaChunks, buffers: 
 /// The answer of `chunk_views`, `sealed` the chunk it is about to seal with
 /// the meta that chunk is to take.
 #[cfg(feature = "arena")]
-fn chunk_answer(env: napi::Env, chunks: &mut crate::arena::ArenaChunks, buffers: &mut Buffers, kind: crate::arena::ChunkKind, chunk: u32, sealed: Option<(u32, &mut crate::arena::Mem<u8>)>) -> napi::Result<Made> {
+fn chunk_answer(env: napi::Env, chunks: &mut crate::arena::ArenaChunks, buffers: &mut Buffers, kind: crate::arena::ChunkKind, chunk: u32, sealed: Option<(u32, &mut crate::arena::Mem<u8>)>, dead: Option<u32>) -> napi::Result<Made> {
     use crate::arena::ChunkKind;
     use napi::JsValue;
     let env = &env;
@@ -2275,7 +2308,9 @@ fn chunk_answer(env: napi::Env, chunks: &mut crate::arena::ArenaChunks, buffers:
     napi::bindgen_prelude::JsObjectValue::set_named_property(&mut object, "allocation", allocation.0)?;
     napi::bindgen_prelude::JsObjectValue::set_named_property(&mut object, "data", data)?;
     napi::bindgen_prelude::JsObjectValue::set_named_property(&mut object, "meta", meta)?;
-    napi::bindgen_prelude::JsObjectValue::set_named_property(&mut object, "freed", std::mem::take(&mut buffers.unreported))?;
+    let mut freed = chunks.untold();
+    freed.extend(dead);
+    napi::bindgen_prelude::JsObjectValue::set_named_property(&mut object, "freed", freed)?;
     Ok(Made(object.raw()))
 }
 
@@ -2305,10 +2340,10 @@ pub fn arena_memory(env: &napi::Env, built: &crate::arena::ArenaChunks, builders
     Ok(Made(object.raw()))
 }
 
-/// Detaches the buffers over each chunk `arena` freed
-/// since the last call, and reports its memory now to V8. Every call that
-/// can free a chunk ends here, so no buffer over a freed chunk outlives the
-/// call that freed it.
+/// Detaches the buffers over the spare memory `arena` keeps past its bound
+/// (`ArenaChunks::settle_spares`), and reports to V8 the memory it keeps
+/// now (`ArenaChunks::kept_bytes`). Every call that can free a chunk ends
+/// here.
 ///
 /// # Errors
 ///
@@ -2320,9 +2355,8 @@ pub fn settle(env: &napi::Env, arena: &mut crate::engine::BuiltArena) -> napi::R
 
 #[cfg(feature = "arena")]
 fn settle_buffers(env: napi::Env, chunks: &mut crate::arena::ArenaChunks, buffers: &mut Buffers) -> napi::Result<()> {
-    buffers.unreported.append(&mut chunks.take_freed());
     let retired = buffers.retire_given(&env, chunks.settle_spares());
-    buffers.report(&env, chunks.allocated_bytes())?;
+    buffers.report(&env, chunks.kept_bytes())?;
     retired
 }
 
@@ -2336,11 +2370,44 @@ fn settle_buffers(env: napi::Env, chunks: &mut crate::arena::ArenaChunks, buffer
 /// A status napi refuses with; the buffers that failed wait for the next
 /// turn.
 #[cfg(feature = "arena")]
-pub fn drain(env: &napi::Env, arena: &mut crate::engine::BuiltArena, budget: usize) -> napi::Result<bool> {
+pub fn drain(env: &napi::Env, arena: &mut crate::engine::BuiltArena, budget: usize) -> napi::Result<Drained> {
     let given = arena.chunks.drain_spares(budget);
     arena.buffers.retire_given(env, given)?;
-    Ok(arena.chunks.spares_wait() || !arena.buffers.retiring.is_empty())
+    arena.buffers.report(env, arena.chunks.kept_bytes())?;
+    let freed = arena.chunks.untold();
+    Ok(Drained { more: !freed.is_empty() || arena.chunks.spares_wait() || !arena.buffers.retiring.is_empty(), freed })
 }
+
+/// What `arenaDrain` answers: whether another turn has work, and the freed
+/// chunks JavaScript was not told of (`ArenaChunks::untold`).
+#[cfg(feature = "arena")]
+#[napi_derive::napi(object)]
+pub struct Drained {
+    pub more: bool,
+    pub freed: Vec<u32>,
+}
+
+/// How many freed chunks a caller says JavaScript was told of: none for a
+/// caller that says nothing, so that no freed memory is handed out again on
+/// its word.
+///
+/// # Errors
+///
+/// A count that is no whole number.
+pub fn told_of(told: Option<f64>) -> napi::Result<u64> {
+    told.map_or(Ok(0), |told| checked_whole(told, "told"))
+}
+
+/// Takes JavaScript's word that it was told of `told` freed chunks of
+/// `arena` (`ArenaChunks::told`).
+#[cfg(feature = "arena")]
+pub fn told(arena: &mut crate::engine::BuiltArena, told: u64) {
+    arena.chunks.told(told);
+}
+
+/// Without the arena no chunk is freed.
+#[cfg(not(feature = "arena"))]
+pub fn told(_arena: &mut crate::engine::BuiltArena, _told: u64) {}
 
 /// Without the arena no chunk is freed.
 ///
@@ -2352,19 +2419,19 @@ pub fn settle(_env: &napi::Env, _arena: &mut crate::engine::BuiltArena) -> napi:
     Ok(())
 }
 
-/// The chunks `arena` freed since JavaScript was last told, now told, or
-/// `None` when there are none.
+/// The freed chunks of `arena` JavaScript was not told of
+/// (`ArenaChunks::untold`), or `None` when there are none.
 #[cfg(feature = "arena")]
 #[must_use]
-pub fn take_freed(arena: &mut crate::engine::BuiltArena) -> Option<Vec<u32>> {
-    let freed = std::mem::take(&mut arena.buffers.unreported);
+pub fn untold(arena: &mut crate::engine::BuiltArena) -> Option<Vec<u32>> {
+    let freed = arena.chunks.untold();
     (!freed.is_empty()).then_some(freed)
 }
 
 /// Without the arena no chunk is freed.
 #[cfg(not(feature = "arena"))]
 #[must_use]
-pub fn take_freed(_arena: &mut crate::engine::BuiltArena) -> Option<Vec<u32>> {
+pub fn untold(_arena: &mut crate::engine::BuiltArena) -> Option<Vec<u32>> {
     None
 }
 
@@ -2619,7 +2686,7 @@ where
 /// The buffers JavaScript reads chunk `chunk` of `store`'s built arena
 /// through, for a chunk it holds none of yet: `{ data, meta }` for a words
 /// chunk, `{ refs, meta }` for a `TextRef` chunk, and `{ meta }` alone for a
-/// string chunk, whose bytes only the builder that opened it holds; the meta held weakly, so freeing the chunk detaches it. Each
+/// string chunk, whose bytes only the builder that opened it holds; the meta held weakly, and detached once its chunk is freed and no chunk took its memory. Each
 /// carries `allocation`, the chunk's allocation identity
 /// (`ArenaChunks::allocation`).
 ///

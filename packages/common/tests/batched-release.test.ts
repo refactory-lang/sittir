@@ -17,6 +17,7 @@ function recording(refusal?: Error) {
 		arenaRelease: (_: object, batch: Float64Array) => {
 			calls.push(['arenaRelease', [...batch]]);
 			if (refusal !== undefined) throw refusal;
+			return null;
 		},
 		arenaRender: call('arenaRender'),
 		arenaMemory: call('arenaMemory')

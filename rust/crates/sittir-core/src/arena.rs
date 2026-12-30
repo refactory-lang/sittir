@@ -546,7 +546,8 @@ pub type ReadShape = (ShapeOf, fn(KindId) -> bool);
 /// (`count`). Word and string chunks take their numbers from one count, so a
 /// built cell's chunk tells its form; chunk 0 is none, since a cell in it is
 /// a unit. A freed chunk's number comes back only once every number has been
-/// handed out. The latest chunk of each form up to `CHUNK_WORDS` units is
+/// handed out, and neither it nor the chunk's memory before JavaScript was
+/// told of the chunk (`told`). The latest chunk of each form up to `CHUNK_WORDS` units is
 /// open, and builders append to it; a chunk is freed once it is sealed and
 /// holds nothing live. Native code reads every element of a chunk, so an
 /// element no builder wrote reads as zero, and every word is untrusted.
@@ -557,7 +558,22 @@ pub struct ArenaChunks {
     released: bool,
     open: [Option<u32>; 3],
     free: std::collections::VecDeque<u32>,
-    freed: Vec<u32>,
+    /// The chunks let go of that JavaScript was not yet told of, the one
+    /// freed first at the front, each with its memory: neither its memory
+    /// nor its number is handed out again before JavaScript was told
+    /// (`told`). Empty in an arena no JavaScript reads.
+    untold: std::collections::VecDeque<(u32, ArenaChunk)>,
+    /// How many freed chunks JavaScript was told of (`told`).
+    told: u64,
+    /// Whether the chunk JavaScript asks for is still to be kept or undone
+    /// (`defer_open`), and then the form it opened in and the open chunk it
+    /// replaced there, once it opened one.
+    deferring: bool,
+    replaced: Option<(usize, Option<u32>)>,
+    /// How many of the numbers given back a test has read
+    /// (`count::tests::freed_numbers`).
+    #[cfg(test)]
+    freed_read: usize,
     overflow: HashMap<u32, u32, crate::heap::IndexState>,
     /// The string chunk open for reads' sources, and its bytes used.
     sources: Option<(u32, u32)>,
@@ -608,7 +624,9 @@ impl ArenaChunks {
     /// An arena whose records' shapes are `shape`'s: the grammar's stamps.
     #[must_use]
     pub fn new(shape: ShapeOf) -> Self {
-        Self { chunks: vec![None], shape, released: false, open: [None; 3], free: std::collections::VecDeque::new(), freed: Vec::new(), overflow: HashMap::default(), sources: None, reads: None, text_refs: None, pool: hashbrown::HashTable::new(), facts: HashMap::default(), pool_hasher: std::hash::RandomState::new(), bytes: 0, javascript_opens_builder_chunks: false, allocations: vec![AllocationIdentity(0)], next_allocation: 1, copying: copy::Copying::default(), spare: Spares::default(), calls: Box::default() }
+        Self { chunks: vec![None], shape, released: false, open: [None; 3], free: std::collections::VecDeque::new(), untold: std::collections::VecDeque::new(), told: 0, deferring: false, replaced: None,
+            #[cfg(test)]
+            freed_read: 0, overflow: HashMap::default(), sources: None, reads: None, text_refs: None, pool: hashbrown::HashTable::new(), facts: HashMap::default(), pool_hasher: std::hash::RandomState::new(), bytes: 0, javascript_opens_builder_chunks: false, allocations: vec![AllocationIdentity(0)], next_allocation: 1, copying: copy::Copying::default(), spare: Spares::default(), calls: Box::default() }
     }
 
     /// A new shared words chunk of `len` words, zeroed, which builders
@@ -720,26 +738,112 @@ impl ArenaChunks {
         self.chunks[chunk as usize] = Some(built);
     }
 
-    /// Lets go of chunk `chunk`, no longer counting its bytes.
+    /// Lets go of chunk `chunk`, no longer counting its bytes. In an arena
+    /// JavaScript reads, its memory and its number wait until JavaScript
+    /// was told of it (`told`); in any other they are the next chunk's to
+    /// take.
     fn drop_chunk(&mut self, chunk: u32) {
         if let Some(built) = self.chunks.get_mut(chunk as usize).and_then(Option::take) {
             self.bytes -= built.byte_len();
-            match built {
-                ArenaChunk::Words { mem, counts } => {
-                    self.spare.words.put(mem);
-                    self.spare.bytes.put(counts.into_meta());
-                }
-                ArenaChunk::Bytes { mem, cells } => {
-                    self.spare.bytes.put(mem);
-                    self.spare.bytes.put(cells);
-                }
-                ArenaChunk::TextRefs { mem, meta } => {
-                    self.spare.words.put(mem);
-                    self.spare.bytes.put(meta);
-                }
+            if self.javascript_opens_builder_chunks {
+                self.untold.push_back((chunk, built));
+            } else {
+                self.give_back(chunk, built);
             }
-            self.freed.push(chunk);
         }
+    }
+
+    /// Gives the memory `built` took to the spare memory and its number
+    /// `chunk` to those handed out again.
+    fn give_back(&mut self, chunk: u32, built: ArenaChunk) {
+        match built {
+            ArenaChunk::Words { mem, counts } => {
+                self.spare.words.put(mem);
+                self.spare.bytes.put(counts.into_meta());
+            }
+            ArenaChunk::Bytes { mem, cells } => {
+                self.spare.bytes.put(mem);
+                self.spare.bytes.put(cells);
+            }
+            ArenaChunk::TextRefs { mem, meta } => {
+                self.spare.words.put(mem);
+                self.spare.bytes.put(meta);
+            }
+        }
+        self.free.push_back(chunk);
+    }
+
+    /// Takes JavaScript's word that it was told of `told` freed chunks in
+    /// all: the memory and the number of each are handed out again from
+    /// here on. A count past those freed tells of them all.
+    pub fn told(&mut self, told: u64) {
+        while self.told < told {
+            let Some((chunk, built)) = self.untold.pop_front() else { return };
+            self.give_back(chunk, built);
+            self.told += 1;
+        }
+    }
+
+    /// The freed chunks JavaScript was not yet told of, by number, the one
+    /// freed first first.
+    #[must_use]
+    pub fn untold(&self) -> Vec<u32> {
+        self.untold.iter().map(|&(chunk, _)| chunk).collect()
+    }
+
+    /// Whether a freed chunk waits for JavaScript to be told of it.
+    #[must_use]
+    pub fn untold_waits(&self) -> bool {
+        !self.untold.is_empty()
+    }
+
+    /// Leaves the open chunk the next chunk replaces as it is, until
+    /// `keep_open` or `undo_open`: for a caller that may still fail to tell
+    /// JavaScript of the new chunk.
+    pub fn defer_open(&mut self) {
+        self.deferring = true;
+        self.replaced = None;
+    }
+
+    /// The chunk the one opened since `defer_open` replaced as the open
+    /// one, when it holds nothing live and so is freed by `keep_open`.
+    #[must_use]
+    pub fn replaced_dead(&mut self) -> Option<u32> {
+        let (_, replaced) = self.replaced?;
+        replaced.filter(|&replaced| self.holds_nothing(replaced))
+    }
+
+    /// Keeps the chunk opened since `defer_open`: the one it replaced is
+    /// sealed, and freed when it holds nothing live (`seal_check`).
+    pub fn keep_open(&mut self) {
+        self.deferring = false;
+        if let Some((_, Some(replaced))) = self.replaced.take() {
+            self.seal_check(replaced);
+        }
+    }
+
+    /// Undoes the opening of chunk `made` since `defer_open`, of which
+    /// JavaScript was not told: the chunk it replaced is the open one again,
+    /// and `made`'s memory and number are the next chunk's to take. `None`
+    /// for an asking that made no chunk.
+    pub fn undo_open(&mut self, made: Option<u32>) {
+        self.deferring = false;
+        let replaced = self.replaced.take();
+        let Some(made) = made else { return };
+        if let Some((form, replaced)) = replaced {
+            self.open[form] = replaced;
+        }
+        if let Some(built) = self.chunks.get_mut(made as usize).and_then(Option::take) {
+            self.bytes -= built.byte_len();
+            self.give_back(made, built);
+        }
+    }
+
+    /// The open chunk builders append to in form `form`: words (0), strings
+    /// (1) or `TextRef`s (2).
+    #[must_use]
+    pub fn open_chunk(&self, form: usize) -> Option<u32> {
+        self.open[form]
     }
 
     /// The memory of the words chunk `chunk`.
@@ -845,7 +949,7 @@ impl ArenaChunks {
         if least > STRING_CHUNK_BYTES {
             return None;
         }
-        self.open[1].and_then(|chunk| self.strings_chunk(chunk)).filter(|open| open.mem.len() - count::strings_written(open.meta) as usize >= least as usize)
+        self.open[1].and_then(|chunk| self.strings_chunk(chunk)).filter(|open| open.mem.len().saturating_sub(count::strings_written(open.meta) as usize) >= least as usize)
     }
 
     /// Writes `text` into the open `TextRef` chunk, or a new one when it has
@@ -1038,7 +1142,12 @@ impl ArenaChunks {
         if !shared {
             return None;
         }
-        let sealed = self.open[form].replace(chunk)?;
+        let sealed = self.open[form].replace(chunk);
+        if self.deferring {
+            self.replaced = Some((form, sealed));
+            return sealed;
+        }
+        let sealed = sealed?;
         self.seal_check(sealed);
         Some(sealed)
     }
@@ -1053,11 +1162,6 @@ impl ArenaChunks {
     #[must_use]
     pub fn calls(&self) -> CallsAt {
         CallsAt::of(&self.calls)
-    }
-
-    /// The chunks the arena let go of since the last call, by number.
-    pub fn take_freed(&mut self) -> Vec<u32> {
-        std::mem::take(&mut self.freed)
     }
 
     /// Settles the spare memory: past the bytes kept waiting
@@ -1123,6 +1227,7 @@ impl ArenaChunks {
         self.overflow.clear();
         self.facts.clear();
         self.spare = Spares::default();
+        self.untold.clear();
         std::mem::take(&mut self.bytes)
     }
 
@@ -1130,6 +1235,13 @@ impl ArenaChunks {
     #[must_use]
     pub fn allocated_bytes(&self) -> usize {
         self.bytes
+    }
+
+    /// The bytes the arena keeps: its chunks', those of the freed chunks
+    /// JavaScript was not yet told of, and the spare memory's.
+    #[must_use]
+    pub fn kept_bytes(&self) -> usize {
+        self.bytes + self.untold.iter().map(|(_, built)| built.byte_len()).sum::<usize>() + self.spare.words.bytes() + self.spare.bytes.bytes()
     }
 
     /// The entries not yet released in the word chunks `chunks` names, each

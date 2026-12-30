@@ -344,7 +344,7 @@ fn a_copy_reads_on_when_its_original_s_chunks_are_freed_and_their_numbers_come_b
     arena.reads = None;
     let copy = copy_all(&mut arena, &[tree.records[NODE]]).expect("copied")[0];
     let node = spelled(&arena, copy).0;
-    arena.take_freed();
+    freed_numbers(&mut arena);
     tree.release(&mut arena);
     assert_eq!(freed_numbers(&mut arena), [tree.side.chunk()], "the parsed records, not the source or the TextRefs, which the copy names");
     arena.chunks.resize_with(MAX_BUILT_CHUNKS as usize, || None);

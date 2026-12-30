@@ -9,6 +9,7 @@ import { createRequire } from 'node:module';
 import { setFlagsFromString } from 'node:v8';
 import { runInNewContext } from 'node:vm';
 import rust from '../../../rust/src/index.ts';
+import { standingWordsOf } from '../../src/built-arena.ts';
 import { arenaRefOf } from '../../src/built-ref.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -16,6 +17,9 @@ const addon = createRequire(import.meta.url)('../../../rust/native/index.cjs') a
 let handle: object | undefined;
 const createEngine = addon.createEngine;
 addon.createEngine = (...args: unknown[]): object => (handle = createEngine(...args) as object);
+let refusing = false;
+const arenaRelease = addon.arenaRelease;
+addon.arenaRelease = (engine: object, batch: Float64Array, told: number): unknown => arenaRelease(engine, refusing ? Float64Array.of(...batch, 1, 0) : batch, told);
 
 interface Counts {
 	readonly made: number;
@@ -57,9 +61,19 @@ const LONG = Array.from({ length: 1000 }, (_, i) => `fn name_${i}(a: u32) -> u32
 const WORDS = 64;
 const CHUNK_WORDS = 1 << 14;
 const SPARES = 280;
+const MARK = 0xabcd;
+
+let told = 0;
+
+/** A chunk of words asked of the addon as the engine asks: with the count of freed chunks its answers told of so far. */
+function words(length: number): { chunk: number; data: Uint32Array; meta: Uint8Array; freed: number[] } {
+	const answer = addon.arenaWords(handle, length, false, told) as { chunk: number; data: Uint32Array; meta: Uint8Array; freed: number[] };
+	told += answer.freed.length;
+	return answer;
+}
 
 function open(length: number): unknown {
-	const { chunk, data } = addon.arenaWords(handle, length, false) as { chunk: number; data: Uint32Array };
+	const { chunk, data } = words(length);
 	const zeros = data.length === length && data.every((word) => word === 0);
 	data.fill(7);
 	return { chunk, zeros };
@@ -117,7 +131,7 @@ const scenarios: Record<string, () => Promise<object>> = {
 		const refused: string[] = [];
 		for (let n = 0; n < SPARES; n++) {
 			try {
-				views.push((addon.arenaWords(handle, CHUNK_WORDS - n, false) as { data: Uint32Array }).data);
+				views.push(words(CHUNK_WORDS - n).data);
 			} catch (error) {
 				refused.push(`${n}: ${(error as Error).message}`);
 			}
@@ -158,6 +172,49 @@ const scenarios: Record<string, () => Promise<object>> = {
 		await finalized();
 		return { at, refused, both, before, with2, after, empty, freed, freedHeld, end: counts() };
 	},
+	// An open chunk that holds nothing, then a longer one asked for twice,
+	// which replaces it: what the arena holds around the first asking, and
+	// the chunks the second says were freed.
+	async reopen() {
+		await parsed();
+		const memory = (): number => (addon.arenaMemory(handle, new Float64Array(0)) as { chunks: number }).chunks;
+		const held = words(WORDS);
+		held.data.fill(7);
+		const at = counts();
+		const before = memory();
+		const first = tried(() => open(2 * WORDS));
+		const after = memory();
+		const kept = held.data.length === WORDS && held.data.every((word) => word === 7);
+		const second = tried(() => words(2 * WORDS).freed);
+		addon.dispose(handle);
+		await finalized();
+		return { at, chunk: held.chunk, before, first, after, kept, second, end: counts() };
+	},
+	// A read whose release frees its chunks and is then refused, so that
+	// JavaScript is not told of them; its words are overwritten from
+	// JavaScript, and a second read of a text as long follows.
+	async refuse() {
+		const engine = await rust.createEngine({ nodeStorage: 'arena' });
+		const names = (root: any): string => `${root.statements().length} ${root.statements().at(-1).name().$text()}`;
+		const first = engine.parse(LONG) as any;
+		const read = names(first);
+		const { arena, at: record } = arenaRefOf(first)!;
+		const words = standingWordsOf(arena, record!) as unknown as Uint32Array;
+		const at = counts();
+		refusing = true;
+		const released = tried(() => {
+			first[Symbol.dispose]();
+			return String(first);
+		});
+		refusing = false;
+		const length = words.length;
+		words.fill(MARK);
+		const second = tried(() => names(engine.parse(LONG.replaceAll('name_', 'nome_'))));
+		const kept = words.length === length && words.every((word) => word === MARK);
+		engine.dispose();
+		await finalized();
+		return { at, read, released, length, second, kept, end: counts() };
+	},
 	// A chunk a release freed, whose memory the turns after it give up with
 	// no further call into the engine.
 	async turn() {
@@ -181,7 +238,7 @@ const scenarios: Record<string, () => Promise<object>> = {
 	// arena then finds gone.
 	async transfer() {
 		const { root } = await parsed();
-		const { data } = addon.arenaWords(handle, WORDS, false) as { data: Uint32Array };
+		const { data } = words(WORDS);
 		data.fill(7);
 		const kept = new Uint32Array((data.buffer as ArrayBuffer).transfer());
 		const first = tried(() => open(WORDS));
@@ -190,6 +247,19 @@ const scenarios: Record<string, () => Promise<object>> = {
 		const disposed = tried(() => addon.dispose(handle));
 		await finalized();
 		return { emptied: data.length === 0, first, second, printed, disposed, kept: kept.length === WORDS && kept.every((word) => word === 7) };
+	},
+	// The buffer under a chunk's counts given to another owner from
+	// JavaScript, which the arena then finds gone.
+	async transferCounts() {
+		const { root } = await parsed();
+		const { meta } = words(WORDS);
+		const kept = new Uint8Array((meta.buffer as ArrayBuffer).transfer());
+		const first = tried(() => open(WORDS));
+		const second = tried(() => open(WORDS));
+		const printed = tried(() => String(root));
+		const disposed = tried(() => addon.dispose(handle));
+		await finalized();
+		return { emptied: meta.length === 0, first, second, printed, disposed, kept: kept.length > 0 };
 	},
 	// An engine nothing names any more, never disposed.
 	async collect() {

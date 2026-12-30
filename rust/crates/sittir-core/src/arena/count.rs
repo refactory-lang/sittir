@@ -91,31 +91,37 @@ fn malformed(what: &'static str, word: u32) -> ArenaError {
     ArenaError::Malformed { what, word }
 }
 
-/// The native-endian `u32` at byte `at` of `bytes`: one load, inlined or not.
+/// The native-endian `u32` at byte `at` of `bytes`: one load, inlined or
+/// not. Zero past the bytes: a meta whose buffer is gone reads as empty
+/// (`Mem::at`), and the arena refuses its next call.
 #[inline]
 pub(super) fn read_u32(bytes: &[u8], at: usize) -> u32 {
-    u32::from_ne_bytes(*bytes[at..].first_chunk().expect("a word inside the bytes"))
+    bytes.get(at..).and_then(<[u8]>::first_chunk).map_or(0, |word| u32::from_ne_bytes(*word))
 }
 
 /// Writes `value` native-endian at byte `at` of `bytes`: one store, inlined
-/// or not.
+/// or not. Nothing past the bytes, as `read_u32` reads zero there.
 #[inline]
 pub(super) fn write_u32(bytes: &mut [u8], at: usize, value: u32) {
-    *bytes[at..].first_chunk_mut().expect("a word inside the bytes") = value.to_ne_bytes();
+    if let Some(word) = bytes.get_mut(at..).and_then(<[u8]>::first_chunk_mut) {
+        *word = value.to_ne_bytes();
+    }
 }
 
 /// The native-endian `u16` at byte `at` of `bytes`, as `read_u32` reads a
 /// `u32`.
 #[inline]
 fn read_u16(bytes: &[u8], at: usize) -> u16 {
-    u16::from_ne_bytes(*bytes[at..].first_chunk().expect("a half-word inside the bytes"))
+    bytes.get(at..).and_then(<[u8]>::first_chunk).map_or(0, |half| u16::from_ne_bytes(*half))
 }
 
 /// Writes `value` native-endian at byte `at` of `bytes`, as `write_u32`
 /// writes a `u32`.
 #[inline]
 fn write_u16(bytes: &mut [u8], at: usize, value: u16) {
-    *bytes[at..].first_chunk_mut().expect("a half-word inside the bytes") = value.to_ne_bytes();
+    if let Some(half) = bytes.get_mut(at..).and_then(<[u8]>::first_chunk_mut) {
+        *half = value.to_ne_bytes();
+    }
 }
 
 /// The bytes builders wrote into the string chunk whose meta is `cells`.
@@ -1159,27 +1165,11 @@ impl ArenaChunks {
         Ok(())
     }
 
-    /// Lets go of chunk `chunk`, just made, when no buffer could be made
-    /// over it for JavaScript (`seal_check`): one that is open stays, for
-    /// the next call to take.
-    pub fn retire_unused(&mut self, chunk: u32) {
-        self.seal_check(chunk);
-    }
-
     /// Frees chunk `chunk` when it is sealed and holds nothing live: a shared
     /// chunk builders append to (`open`), or the `TextRef` chunk native
     /// writers append to, is open until a new one replaces it.
     pub(super) fn seal_check(&mut self, chunk: u32) {
-        if self.open.contains(&Some(chunk)) || self.text_refs == Some(chunk) {
-            return;
-        }
-        let dead = match self.chunks.get_mut(chunk as usize) {
-            Some(Some(ArenaChunk::Words { counts, .. })) => counts.live() == 0,
-            // SAFETY: as `CountTable::bytes`.
-            Some(Some(ArenaChunk::Bytes { cells: meta, .. } | ArenaChunk::TextRefs { meta, .. })) => read_u32(unsafe { meta.slice() }, LIVE) == 0,
-            _ => false,
-        };
-        if !dead {
+        if self.open.contains(&Some(chunk)) || self.text_refs == Some(chunk) || !self.holds_nothing(chunk) {
             return;
         }
         self.drop_chunk(chunk);
@@ -1190,7 +1180,16 @@ impl ArenaChunks {
             self.reads = None;
         }
         self.overflow.retain(|&at, _| Address(at).chunk() != chunk);
-        self.free.push_back(chunk);
+    }
+
+    /// Whether chunk `chunk` lives and holds nothing live.
+    pub(super) fn holds_nothing(&mut self, chunk: u32) -> bool {
+        match self.chunks.get_mut(chunk as usize) {
+            Some(Some(ArenaChunk::Words { counts, .. })) => counts.live() == 0,
+            // SAFETY: as `CountTable::bytes`.
+            Some(Some(ArenaChunk::Bytes { cells: meta, .. } | ArenaChunk::TextRefs { meta, .. })) => read_u32(unsafe { meta.slice() }, LIVE) == 0,
+            _ => false,
+        }
     }
 }
 
@@ -1215,9 +1214,56 @@ pub(crate) mod tests {
         }
     }
 
-    /// The numbers of the chunks `arena` freed since the last call.
+    /// The numbers of the chunks `arena` freed since the last call, while
+    /// none was handed out again.
     pub(in crate::arena) fn freed_numbers(arena: &mut ArenaChunks) -> Vec<u32> {
-        arena.take_freed()
+        let freed = arena.free.iter().skip(arena.freed_read).copied().collect();
+        arena.freed_read = arena.free.len();
+        freed
+    }
+
+    #[test]
+    fn a_freed_chunk_s_memory_and_number_wait_until_javascript_was_told_of_it() {
+        use crate::arena::BufferId;
+        let mut arena = ArenaChunks::new(shape);
+        arena.open_builder_chunks_in_javascript();
+        let first = arena.alloc_own_words(64).expect("a chunk");
+        let _owner = arena.words_part(first.chunk).expect("its words").export(BufferId(1)).expect("new memory");
+        let at = first.mem.as_ptr();
+        arena.seal_check(first.chunk);
+        assert!(arena.chunks[first.chunk as usize].is_none(), "sealed with nothing live, it is freed");
+        assert_eq!(arena.untold(), [first.chunk]);
+        let second = arena.alloc_own_words(64).expect("a chunk");
+        assert_ne!(second.mem.as_ptr(), at, "a chunk of its length does not take its memory");
+        assert!(arena.free.is_empty(), "nor is its number handed out");
+        arena.told(1);
+        assert_eq!((arena.untold(), arena.free.iter().copied().collect::<Vec<_>>()), (vec![], vec![first.chunk]));
+        let third = arena.alloc_own_words(64).expect("a chunk");
+        assert_eq!((third.mem.as_ptr(), arena.words_part(third.chunk).expect("its words").buffer()), (at, Some(BufferId(1))), "told, the next chunk of its length takes it with its buffer");
+        arena.told(9);
+        assert!(arena.untold().is_empty(), "a count past those freed tells of them all");
+    }
+
+    #[test]
+    fn an_opening_undone_leaves_the_chunk_it_replaced_open_and_frees_nothing_javascript_is_told_of() {
+        let mut arena = ArenaChunks::new(shape);
+        arena.open_builder_chunks_in_javascript();
+        arena.defer_open();
+        let (open, _) = arena.open_words(64).expect("a chunk");
+        arena.keep_open();
+        let before = arena.allocated_bytes();
+        arena.defer_open();
+        let (made, replaced) = arena.open_words(128).expect("a chunk");
+        assert_eq!((replaced, arena.replaced_dead()), (Some(open.chunk), Some(open.chunk)), "the open chunk holds nothing");
+        arena.undo_open(Some(made.chunk));
+        assert_eq!((arena.open_chunk(0), arena.allocated_bytes()), (Some(open.chunk), before));
+        assert!(arena.chunks[open.chunk as usize].is_some() && arena.chunks[made.chunk as usize].is_none());
+        assert!(arena.untold().is_empty(), "JavaScript never heard of the chunk undone");
+        assert_eq!(arena.free, [made.chunk]);
+        arena.defer_open();
+        let (again, _) = arena.open_words(128).expect("a chunk");
+        arena.keep_open();
+        assert_eq!((arena.open_chunk(0), arena.untold()), (Some(again.chunk), vec![open.chunk]), "kept, the opening frees the chunk it replaced");
     }
 
     /// A built arena JavaScript's builders would write: entries placed in

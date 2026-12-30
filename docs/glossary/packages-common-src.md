@@ -554,7 +554,19 @@ Frees the chunks of the engine a handle owns and detaches every buffer over them
 
 ### `packages/common/src/engine.ts::NativeModuleLike::arenaDrain`
 
-One cleanup turn over the engine a handle owns: gives up the memory of at most `budget` freed chunks that no chunk took, detaches their buffers, tries again each buffer an earlier call could not detach, and answers whether work is left. It throws the first refusal once every buffer was tried.
+One cleanup turn over the engine a handle owns: gives up the memory of at most `budget` freed chunks that no chunk took, detaches their buffers, and tries again each buffer an earlier call could not detach. `told` is the count `arenaRelease` takes. It answers `more`, whether work is left, and `freed`, the freed chunks JavaScript was not told of yet, so a chunk freed in a call that told nothing (a refused release, a read, a copy) reaches the arena's sweep within a turn. It throws the first refusal once every buffer was tried.
+
+### `packages/common/src/engine.ts::NativeModuleLike::arenaRelease`
+
+The crossing of a batch of releases to the engine a handle owns. Its last argument, `told`, is how many freed chunks the engine's answers have named so far (those of `arenaRelease`, `arenaWords`, `arenaBytes`, `arenaTextRefs` and `arenaDrain`). Native code keeps the memory and the number of a freed chunk until that count covers it, and only then lets another chunk take them: while JavaScript has not heard of a freed chunk its arrays still stand over that chunk's memory, and its arena still names the chunk. An answer that was lost, because the call threw, is named again by the next answer, since the count did not move. A caller that passes no count tells of none.
+
+### `packages/common/src/engine.ts::NativeModuleLike::arenaWords`
+
+`NativeEngineLike.arenaWords` on the engine a handle owns, with `told` as `NativeModuleLike.arenaRelease` takes it. A call that fails after native code made the chunk undoes the opening: the chunk the new one replaced is the open one again and none is freed, so the arena's own record of its open chunk stays true.
+
+### `packages/common/src/engine.ts::NativeModuleLike::arenaTextRefs`
+
+`NativeEngineLike.arenaTextRefs` on the engine a handle owns, with `told` and a failed call as `NativeModuleLike.arenaWords` has them.
 
 ### `packages/common/src/engine.ts::NativeEngineLike`
 
@@ -1574,7 +1586,7 @@ Names the function each crossing of releases hands the chunks it freed to. The b
 
 ### `packages/common/src/engine.ts::NativeEngineLike::drainLater`
 
-Asks for one cleanup turn of the event loop, after the call that asked has left the engine: the turn enters the engine once (`NativeModuleLike.arenaDrain`) and gives up freed chunk memory no chunk took, under one budget a turn. A turn that leaves work asks for the next. A turn the engine refuses, such as one in which a buffer would not detach, asks for the next too, eight times in a row at most, so what failed is tried again with no further call; past that it waits for the next freed chunk, the next call that settles the engine, or disposal. One turn waits at a time, it does not keep the process alive, and it holds the engine's handle weakly, so a collected or disposed engine has none. Absent when the addon has no `arenaDrain` and where the runtime has no `setImmediate`.
+Asks for one cleanup turn of the event loop, after the call that asked has left the engine: the turn enters the engine once (`NativeModuleLike.arenaDrain`) and gives up freed chunk memory no chunk took, under one budget a turn. A turn names the freed chunks the arena was not told of, which it sweeps, and carries back how many it was told of, which lets native code reuse their memory. A turn that leaves work asks for the next. A turn the engine refuses, such as one in which a buffer would not detach, asks for the next too, eight times in a row at most, so what failed is tried again with no further call; past that it waits for the next freed chunk, the next call that settles the engine, or disposal. One turn waits at a time, it does not keep the process alive, and it holds the engine's handle weakly, so a collected or disposed engine has none. Absent when the addon has no `arenaDrain` and where the runtime has no `setImmediate`.
 
 ### `packages/common/src/engine.ts::NativeEngineLike::readEntryText`
 

@@ -710,7 +710,10 @@ export class Arena {
 			RELEASED_WORDS,
 			{ first: format.firstChunkWords },
 			format,
-			(chunk, meta) => Object.assign(this.#tables[chunk]!, countViews(meta, this.#words.chunks[chunk]!.length))
+			(chunk, meta) => {
+				Object.assign(this.#tables[chunk]!, countViews(meta, this.#words.chunks[chunk]!.length));
+				this.#drainLater();
+			}
 		);
 		const marks: Marks = {
 			at: (chunk) => this.#cells[chunk]?.[STRINGS_WRITTEN_WORD] ?? 0,
