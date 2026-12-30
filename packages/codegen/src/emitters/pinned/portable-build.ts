@@ -74,7 +74,7 @@ class NamesUnwritten extends Error {
 const sameSlots = (a: NarrowedSlots, b: NarrowedSlots): boolean =>
 	a.size === b.size && [...a].every(([key, slots]) => b.get(key)?.size === slots.size && [...slots].every((slot) => b.get(key)!.has(slot)));
 
-const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'atLeast', 'decimalSpelling', 'holdsNone', 'literalValueIs', 'noFormBuildsError', 'partIs', 'refuseOtherPath', 'refuseOtherValue', 'refuseUnheld', 'respelled', 'spelledFrom', 'spelledValueIs', 'statedTextOf', 'statesOnly', 'textIsOneOf', 'textMatches', 'unbuilt', 'unrouted', 'unset'];
+const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'atLeast', 'decimalSpelling', 'holdsNone', 'literalValueIs', 'noFormBuildsError', 'partIs', 'refuseItems', 'refuseOtherPath', 'refuseOtherValue', 'refuseUnheld', 'respelled', 'spelledFrom', 'spelledValueIs', 'statedTextOf', 'statesOnly', 'textIsOneOf', 'textMatches', 'unbuilt', 'unrouted', 'unset'];
 
 export function emitPortableModule(builders: B, input: PortableEmitInput<PortableBuildTable>, pin: string, kinds: PinnedKinds): { readonly program: Built<B['program']>; readonly diagnostics: readonly PortableEmitDiagnostic[] } {
 	const t = pinnedGapsOf(builders, pin);
@@ -2160,10 +2160,11 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const modifiers = writtenModifiers(arm);
 		const facts = sorted(arm.facts ?? [], (fact) => fact.name);
 		const own = arm.when.some((test) => 'literal' in test) ? undefined : (arm.literal?.value ?? arm.fixedText);
-		const unheld = heldLists(path).filter((name) => !slots.has(name));
+		const lacked = Object.entries(input.lackedLists?.[path] ?? {});
+		const unheld = [...heldLists(path).map((name) => [name, null] as const), ...lacked].filter(([name]) => !slots.has(name));
 		return [
-			...unheld.map((name) => when(holdsItems(dot(value, name), '!=='), ret(call(id(uses('unrouted')), str(path), str(name))))),
-			unheldGuard(path, value, [...slots, ...unheld], modifiers, facts.map((fact) => fact.name)),
+			...unheld.map(([name, why]) => t.expressionStatement(call(id(uses('refuseItems')), str(path), value, str(name), ...(why === null ? [] : [str(why)])))),
+			unheldGuard(path, value, [...slots, ...unheld.map(([name]) => name)], modifiers, facts.map((fact) => fact.name)),
 			...neededGuards(path, neededBy(path, arm), value),
 			...(own === undefined ? [] : [t.expressionStatement(call(id(uses('refuseOtherValue')), str(path), value, literalOf(own)))]),
 			...facts.flatMap(({ name, modifier }) => (modifier === undefined ? [] : [when(and([binary(atOf(value, name), '!==', id('undefined')), not(flagged(value, modifier))])!, ret(call(id(uses('unset')), str(path), str(name))))]))

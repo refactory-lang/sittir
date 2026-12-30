@@ -68,9 +68,15 @@ export const noFormBuildsError = (language: string, path: string, given: object 
 	return new Error(`portable build: no ${language} form of ${path} builds this structure (${stated.join(', ')})${needed.length === 0 ? '' : `; it needs ${needed.join(', or ')}`}`);
 };
 
-export const unrouted = (owner: string, slot: string): never => {
-	throw new Error(`${owner} has no slot ${slot}`);
+export const unrouted = (owner: string, slot: string, why?: string): never => {
+	throw new Error(`${owner} has no slot ${slot}${why === undefined ? '' : `: ${why}`}`);
 };
+
+export function refuseItems(owner: string, structure: unknown, slot: string, why?: string): void {
+	if (typeof structure !== 'object' || structure === null) return;
+	const value = (structure as Readonly<Record<string, unknown>>)[slot];
+	if (value !== undefined && !(Array.isArray(value) && value.length === 0)) unrouted(owner, slot, why);
+}
 
 export const unbuilt = (owner: string, value: { readonly $path?: string } | null | undefined): never => {
 	if (value === null) throw new Error(`${owner} takes no null. A null is a hole, which only a list that has holes takes; the null literal is { $path: 'literal.null' }`);

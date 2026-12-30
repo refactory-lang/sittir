@@ -29,6 +29,7 @@ import {
 	decimalSpelling,
 	holdsNone,
 	noFormBuildsError,
+	refuseItems,
 	refuseOtherPath,
 	refuseOtherValue,
 	refuseUnheld,
@@ -186492,7 +186493,8 @@ const clause_case_switch$233 = (
 const clause_catch$234 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'clause.catch'>, clause_catch$Slots>
 ): ReturnType<typeof b.catchClause> => {
-	refuseUnheld('clause.catch', input, ['name', 'statements', 'type']);
+	refuseItems('clause.catch', input, 'attributes', 'typescript lacks the feature JavaStatements');
+	refuseUnheld('clause.catch', input, ['attributes', 'name', 'statements', 'type']);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	if (!(input.type === undefined || (listed(input.type) && input.type.length < 1)) && !(input.name !== undefined))
@@ -186653,10 +186655,13 @@ const declaration_export_specifier$392 = (
 const declaration_function$251 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.function', 'function'>, declaration_function$Slots>
 ): ReturnType<typeof b.functionDeclaration> => {
+	refuseItems('declaration.function', input, 'attributes', 'typescript lacks the feature FunctionAttributes');
+	refuseItems('declaration.function', input, 'bounds', 'typescript lacks the feature WhereClauses');
+	refuseItems('declaration.function', input, 'results', 'typescript lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.function',
 		input,
-		['name', 'parameters', 'receiver', 'returnType', 'statements', 'typeParameters'],
+		['attributes', 'bounds', 'name', 'parameters', 'receiver', 'results', 'returnType', 'statements', 'typeParameters'],
 		['async']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.parameters');
@@ -186738,10 +186743,13 @@ const declaration_function$251 = (
 const declaration_function$253 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.function', 'function'>, declaration_function$Slots>
 ): ReturnType<typeof b.generatorFunctionDeclaration> => {
+	refuseItems('declaration.function', input, 'attributes', 'typescript lacks the feature FunctionAttributes');
+	refuseItems('declaration.function', input, 'bounds', 'typescript lacks the feature WhereClauses');
+	refuseItems('declaration.function', input, 'results', 'typescript lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.function',
 		input,
-		['name', 'parameters', 'receiver', 'returnType', 'statements', 'typeParameters'],
+		['attributes', 'bounds', 'name', 'parameters', 'receiver', 'results', 'returnType', 'statements', 'typeParameters'],
 		['async', 'generator']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.parameters');
@@ -186826,10 +186834,14 @@ const declaration_function_signature$304 = (
 		declaration_function_signature$Slots
 	>
 ): ReturnType<typeof b.functionSignature> => {
+	refuseItems('declaration.function.signature', input, 'attributes', 'typescript lacks the feature FunctionAttributes');
+	refuseItems('declaration.function.signature', input, 'bounds', 'typescript lacks the feature WhereClauses');
+	refuseItems('declaration.function.signature', input, 'results', 'typescript lacks the feature GoDeclarations');
+	refuseItems('declaration.function.signature', input, 'statements');
 	refuseUnheld(
 		'declaration.function.signature',
 		input,
-		['name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		['attributes', 'bounds', 'name', 'parameters', 'receiver', 'results', 'returnType', 'statements', 'typeParameters'],
 		['async']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.signature.parameters');
@@ -187005,10 +187017,16 @@ const declaration_member_accessor_getter$485 = (
 		declaration_member_accessor_getter$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionGetter> => {
+	refuseItems(
+		'declaration.member.accessor.getter',
+		input,
+		'typeParameters',
+		'typescript lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.getter',
 		input,
-		['attributes', 'name', 'statements', 'type'],
+		['attributes', 'name', 'statements', 'type', 'typeParameters'],
 		['computed', 'override', 'static']
 	);
 	const statements$first = (input.statements ?? [])[0];
@@ -187039,10 +187057,16 @@ const declaration_member_accessor_getter_private$485 = (
 		declaration_member_accessor_getter_private$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionGetter> => {
+	refuseItems(
+		'declaration.member.accessor.getter.private',
+		input,
+		'typeParameters',
+		'typescript lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.getter.private',
 		input,
-		['attributes', 'name', 'statements', 'type'],
+		['attributes', 'name', 'statements', 'type', 'typeParameters'],
 		['computed', 'override', 'static']
 	);
 	const statements$first = (input.statements ?? [])[0];
@@ -187074,10 +187098,16 @@ const declaration_member_accessor_getter_private_name$485 = (
 		declaration_member_accessor_getter_private_name$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionGetter> => {
+	refuseItems(
+		'declaration.member.accessor.getter.private_name',
+		input,
+		'typeParameters',
+		'typescript lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.getter.private_name',
 		input,
-		['attributes', 'name', 'statements', 'type'],
+		['attributes', 'name', 'statements', 'type', 'typeParameters'],
 		['override', 'static']
 	);
 	const statements$first = (input.statements ?? [])[0];
@@ -187109,10 +187139,16 @@ const declaration_member_accessor_getter_protected$485 = (
 		declaration_member_accessor_getter_protected$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionGetter> => {
+	refuseItems(
+		'declaration.member.accessor.getter.protected',
+		input,
+		'typeParameters',
+		'typescript lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.getter.protected',
 		input,
-		['attributes', 'name', 'statements', 'type'],
+		['attributes', 'name', 'statements', 'type', 'typeParameters'],
 		['computed', 'override', 'static']
 	);
 	const statements$first = (input.statements ?? [])[0];
@@ -187144,10 +187180,16 @@ const declaration_member_accessor_getter_public$485 = (
 		declaration_member_accessor_getter_public$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionGetter> => {
+	refuseItems(
+		'declaration.member.accessor.getter.public',
+		input,
+		'typeParameters',
+		'typescript lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.getter.public',
 		input,
-		['attributes', 'name', 'statements', 'type'],
+		['attributes', 'name', 'statements', 'type', 'typeParameters'],
 		['computed', 'override', 'static']
 	);
 	const statements$first = (input.statements ?? [])[0];
@@ -187179,10 +187221,18 @@ const declaration_member_accessor_getter_signature$488 = (
 		declaration_member_accessor_getter_signature$Slots
 	>
 ): ReturnType<typeof b.methodSignatureGetter> => {
+	refuseItems('declaration.member.accessor.getter.signature', input, 'attributes');
+	refuseItems('declaration.member.accessor.getter.signature', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.getter.signature',
+		input,
+		'typeParameters',
+		'typescript lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.getter.signature',
 		input,
-		['name', 'type'],
+		['attributes', 'name', 'statements', 'type', 'typeParameters'],
 		['computed', 'override', 'static']
 	);
 	return b.methodSignatureGetter({
@@ -187205,10 +187255,18 @@ const declaration_member_accessor_getter_signature_abstract$494 = (
 		declaration_member_accessor_getter_signature_abstract$Slots
 	>
 ): ReturnType<typeof b.abstractMethodSignatureGetter> => {
+	refuseItems('declaration.member.accessor.getter.signature.abstract', input, 'attributes');
+	refuseItems('declaration.member.accessor.getter.signature.abstract', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.getter.signature.abstract',
+		input,
+		'typeParameters',
+		'typescript lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.getter.signature.abstract',
 		input,
-		['name', 'type'],
+		['attributes', 'name', 'statements', 'type', 'typeParameters'],
 		['computed', 'override']
 	);
 	return b.abstractMethodSignatureGetter({
@@ -187235,10 +187293,18 @@ const declaration_member_accessor_getter_signature_abstract_private$494 = (
 		declaration_member_accessor_getter_signature_abstract_private$Slots
 	>
 ): ReturnType<typeof b.abstractMethodSignatureGetter> => {
+	refuseItems('declaration.member.accessor.getter.signature.abstract.private', input, 'attributes');
+	refuseItems('declaration.member.accessor.getter.signature.abstract.private', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.getter.signature.abstract.private',
+		input,
+		'typeParameters',
+		'typescript lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.getter.signature.abstract.private',
 		input,
-		['name', 'type'],
+		['attributes', 'name', 'statements', 'type', 'typeParameters'],
 		['computed', 'override']
 	);
 	return b.abstractMethodSignatureGetter({
@@ -187268,10 +187334,18 @@ const declaration_member_accessor_getter_signature_abstract_protected$494 = (
 		declaration_member_accessor_getter_signature_abstract_protected$Slots
 	>
 ): ReturnType<typeof b.abstractMethodSignatureGetter> => {
+	refuseItems('declaration.member.accessor.getter.signature.abstract.protected', input, 'attributes');
+	refuseItems('declaration.member.accessor.getter.signature.abstract.protected', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.getter.signature.abstract.protected',
+		input,
+		'typeParameters',
+		'typescript lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.getter.signature.abstract.protected',
 		input,
-		['name', 'type'],
+		['attributes', 'name', 'statements', 'type', 'typeParameters'],
 		['computed', 'override']
 	);
 	return b.abstractMethodSignatureGetter({
@@ -187301,10 +187375,18 @@ const declaration_member_accessor_getter_signature_abstract_public$494 = (
 		declaration_member_accessor_getter_signature_abstract_public$Slots
 	>
 ): ReturnType<typeof b.abstractMethodSignatureGetter> => {
+	refuseItems('declaration.member.accessor.getter.signature.abstract.public', input, 'attributes');
+	refuseItems('declaration.member.accessor.getter.signature.abstract.public', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.getter.signature.abstract.public',
+		input,
+		'typeParameters',
+		'typescript lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.getter.signature.abstract.public',
 		input,
-		['name', 'type'],
+		['attributes', 'name', 'statements', 'type', 'typeParameters'],
 		['computed', 'override']
 	);
 	return b.abstractMethodSignatureGetter({
@@ -187330,10 +187412,18 @@ const declaration_member_accessor_getter_signature_private$488 = (
 		declaration_member_accessor_getter_signature_private$Slots
 	>
 ): ReturnType<typeof b.methodSignatureGetter> => {
+	refuseItems('declaration.member.accessor.getter.signature.private', input, 'attributes');
+	refuseItems('declaration.member.accessor.getter.signature.private', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.getter.signature.private',
+		input,
+		'typeParameters',
+		'typescript lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.getter.signature.private',
 		input,
-		['name', 'type'],
+		['attributes', 'name', 'statements', 'type', 'typeParameters'],
 		['computed', 'override', 'static']
 	);
 	return b.methodSignatureGetter({
@@ -187362,10 +187452,18 @@ const declaration_member_accessor_getter_signature_private_name$488 = (
 		declaration_member_accessor_getter_signature_private_name$Slots
 	>
 ): ReturnType<typeof b.methodSignatureGetter> => {
+	refuseItems('declaration.member.accessor.getter.signature.private_name', input, 'attributes');
+	refuseItems('declaration.member.accessor.getter.signature.private_name', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.getter.signature.private_name',
+		input,
+		'typeParameters',
+		'typescript lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.getter.signature.private_name',
 		input,
-		['name', 'type'],
+		['attributes', 'name', 'statements', 'type', 'typeParameters'],
 		['override', 'static']
 	);
 	return b.methodSignatureGetter({
@@ -187388,10 +187486,18 @@ const declaration_member_accessor_getter_signature_protected$488 = (
 		declaration_member_accessor_getter_signature_protected$Slots
 	>
 ): ReturnType<typeof b.methodSignatureGetter> => {
+	refuseItems('declaration.member.accessor.getter.signature.protected', input, 'attributes');
+	refuseItems('declaration.member.accessor.getter.signature.protected', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.getter.signature.protected',
+		input,
+		'typeParameters',
+		'typescript lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.getter.signature.protected',
 		input,
-		['name', 'type'],
+		['attributes', 'name', 'statements', 'type', 'typeParameters'],
 		['computed', 'override', 'static']
 	);
 	return b.methodSignatureGetter({
@@ -187418,10 +187524,18 @@ const declaration_member_accessor_getter_signature_public$488 = (
 		declaration_member_accessor_getter_signature_public$Slots
 	>
 ): ReturnType<typeof b.methodSignatureGetter> => {
+	refuseItems('declaration.member.accessor.getter.signature.public', input, 'attributes');
+	refuseItems('declaration.member.accessor.getter.signature.public', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.getter.signature.public',
+		input,
+		'typeParameters',
+		'typescript lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.getter.signature.public',
 		input,
-		['name', 'type'],
+		['attributes', 'name', 'statements', 'type', 'typeParameters'],
 		['computed', 'override', 'static']
 	);
 	return b.methodSignatureGetter({
@@ -187446,10 +187560,16 @@ const declaration_member_accessor_setter$486 = (
 		declaration_member_accessor_setter$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionSetter> => {
+	refuseItems(
+		'declaration.member.accessor.setter',
+		input,
+		'typeParameters',
+		'typescript lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.setter',
 		input,
-		['attributes', 'name', 'parameter', 'statements'],
+		['attributes', 'name', 'parameter', 'statements', 'typeParameters'],
 		['computed', 'override', 'static']
 	);
 	const statements$first = (input.statements ?? [])[0];
@@ -187484,10 +187604,16 @@ const declaration_member_accessor_setter_private$486 = (
 		declaration_member_accessor_setter_private$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionSetter> => {
+	refuseItems(
+		'declaration.member.accessor.setter.private',
+		input,
+		'typeParameters',
+		'typescript lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.setter.private',
 		input,
-		['attributes', 'name', 'parameter', 'statements'],
+		['attributes', 'name', 'parameter', 'statements', 'typeParameters'],
 		['computed', 'override', 'static']
 	);
 	const statements$first = (input.statements ?? [])[0];
@@ -187523,10 +187649,16 @@ const declaration_member_accessor_setter_private_name$486 = (
 		declaration_member_accessor_setter_private_name$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionSetter> => {
+	refuseItems(
+		'declaration.member.accessor.setter.private_name',
+		input,
+		'typeParameters',
+		'typescript lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.setter.private_name',
 		input,
-		['attributes', 'name', 'parameter', 'statements'],
+		['attributes', 'name', 'parameter', 'statements', 'typeParameters'],
 		['override', 'static']
 	);
 	const statements$first = (input.statements ?? [])[0];
@@ -187562,10 +187694,16 @@ const declaration_member_accessor_setter_protected$486 = (
 		declaration_member_accessor_setter_protected$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionSetter> => {
+	refuseItems(
+		'declaration.member.accessor.setter.protected',
+		input,
+		'typeParameters',
+		'typescript lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.setter.protected',
 		input,
-		['attributes', 'name', 'parameter', 'statements'],
+		['attributes', 'name', 'parameter', 'statements', 'typeParameters'],
 		['computed', 'override', 'static']
 	);
 	const statements$first = (input.statements ?? [])[0];
@@ -187601,10 +187739,16 @@ const declaration_member_accessor_setter_public$486 = (
 		declaration_member_accessor_setter_public$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionSetter> => {
+	refuseItems(
+		'declaration.member.accessor.setter.public',
+		input,
+		'typeParameters',
+		'typescript lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.setter.public',
 		input,
-		['attributes', 'name', 'parameter', 'statements'],
+		['attributes', 'name', 'parameter', 'statements', 'typeParameters'],
 		['computed', 'override', 'static']
 	);
 	const statements$first = (input.statements ?? [])[0];
@@ -187640,10 +187784,18 @@ const declaration_member_accessor_setter_signature$489 = (
 		declaration_member_accessor_setter_signature$Slots
 	>
 ): ReturnType<typeof b.methodSignatureSetter> => {
+	refuseItems('declaration.member.accessor.setter.signature', input, 'attributes');
+	refuseItems('declaration.member.accessor.setter.signature', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.setter.signature',
+		input,
+		'typeParameters',
+		'typescript lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.setter.signature',
 		input,
-		['name', 'parameter'],
+		['attributes', 'name', 'parameter', 'statements', 'typeParameters'],
 		['computed', 'override', 'static']
 	);
 	return b.methodSignatureSetter({
@@ -187670,10 +187822,18 @@ const declaration_member_accessor_setter_signature_abstract$495 = (
 		declaration_member_accessor_setter_signature_abstract$Slots
 	>
 ): ReturnType<typeof b.abstractMethodSignatureSetter> => {
+	refuseItems('declaration.member.accessor.setter.signature.abstract', input, 'attributes');
+	refuseItems('declaration.member.accessor.setter.signature.abstract', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.setter.signature.abstract',
+		input,
+		'typeParameters',
+		'typescript lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.setter.signature.abstract',
 		input,
-		['name', 'parameter'],
+		['attributes', 'name', 'parameter', 'statements', 'typeParameters'],
 		['computed', 'override']
 	);
 	return b.abstractMethodSignatureSetter({
@@ -187699,10 +187859,18 @@ const declaration_member_accessor_setter_signature_abstract_private$495 = (
 		declaration_member_accessor_setter_signature_abstract_private$Slots
 	>
 ): ReturnType<typeof b.abstractMethodSignatureSetter> => {
+	refuseItems('declaration.member.accessor.setter.signature.abstract.private', input, 'attributes');
+	refuseItems('declaration.member.accessor.setter.signature.abstract.private', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.setter.signature.abstract.private',
+		input,
+		'typeParameters',
+		'typescript lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.setter.signature.abstract.private',
 		input,
-		['name', 'parameter'],
+		['attributes', 'name', 'parameter', 'statements', 'typeParameters'],
 		['computed', 'override']
 	);
 	return b.abstractMethodSignatureSetter({
@@ -187731,10 +187899,18 @@ const declaration_member_accessor_setter_signature_abstract_protected$495 = (
 		declaration_member_accessor_setter_signature_abstract_protected$Slots
 	>
 ): ReturnType<typeof b.abstractMethodSignatureSetter> => {
+	refuseItems('declaration.member.accessor.setter.signature.abstract.protected', input, 'attributes');
+	refuseItems('declaration.member.accessor.setter.signature.abstract.protected', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.setter.signature.abstract.protected',
+		input,
+		'typeParameters',
+		'typescript lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.setter.signature.abstract.protected',
 		input,
-		['name', 'parameter'],
+		['attributes', 'name', 'parameter', 'statements', 'typeParameters'],
 		['computed', 'override']
 	);
 	return b.abstractMethodSignatureSetter({
@@ -187763,10 +187939,18 @@ const declaration_member_accessor_setter_signature_abstract_public$495 = (
 		declaration_member_accessor_setter_signature_abstract_public$Slots
 	>
 ): ReturnType<typeof b.abstractMethodSignatureSetter> => {
+	refuseItems('declaration.member.accessor.setter.signature.abstract.public', input, 'attributes');
+	refuseItems('declaration.member.accessor.setter.signature.abstract.public', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.setter.signature.abstract.public',
+		input,
+		'typeParameters',
+		'typescript lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.setter.signature.abstract.public',
 		input,
-		['name', 'parameter'],
+		['attributes', 'name', 'parameter', 'statements', 'typeParameters'],
 		['computed', 'override']
 	);
 	return b.abstractMethodSignatureSetter({
@@ -187791,10 +187975,18 @@ const declaration_member_accessor_setter_signature_private$489 = (
 		declaration_member_accessor_setter_signature_private$Slots
 	>
 ): ReturnType<typeof b.methodSignatureSetter> => {
+	refuseItems('declaration.member.accessor.setter.signature.private', input, 'attributes');
+	refuseItems('declaration.member.accessor.setter.signature.private', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.setter.signature.private',
+		input,
+		'typeParameters',
+		'typescript lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.setter.signature.private',
 		input,
-		['name', 'parameter'],
+		['attributes', 'name', 'parameter', 'statements', 'typeParameters'],
 		['computed', 'override', 'static']
 	);
 	return b.methodSignatureSetter({
@@ -187826,10 +188018,18 @@ const declaration_member_accessor_setter_signature_private_name$489 = (
 		declaration_member_accessor_setter_signature_private_name$Slots
 	>
 ): ReturnType<typeof b.methodSignatureSetter> => {
+	refuseItems('declaration.member.accessor.setter.signature.private_name', input, 'attributes');
+	refuseItems('declaration.member.accessor.setter.signature.private_name', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.setter.signature.private_name',
+		input,
+		'typeParameters',
+		'typescript lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.setter.signature.private_name',
 		input,
-		['name', 'parameter'],
+		['attributes', 'name', 'parameter', 'statements', 'typeParameters'],
 		['override', 'static']
 	);
 	return b.methodSignatureSetter({
@@ -187853,10 +188053,18 @@ const declaration_member_accessor_setter_signature_protected$489 = (
 		declaration_member_accessor_setter_signature_protected$Slots
 	>
 ): ReturnType<typeof b.methodSignatureSetter> => {
+	refuseItems('declaration.member.accessor.setter.signature.protected', input, 'attributes');
+	refuseItems('declaration.member.accessor.setter.signature.protected', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.setter.signature.protected',
+		input,
+		'typeParameters',
+		'typescript lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.setter.signature.protected',
 		input,
-		['name', 'parameter'],
+		['attributes', 'name', 'parameter', 'statements', 'typeParameters'],
 		['computed', 'override', 'static']
 	);
 	return b.methodSignatureSetter({
@@ -187884,10 +188092,18 @@ const declaration_member_accessor_setter_signature_public$489 = (
 		declaration_member_accessor_setter_signature_public$Slots
 	>
 ): ReturnType<typeof b.methodSignatureSetter> => {
+	refuseItems('declaration.member.accessor.setter.signature.public', input, 'attributes');
+	refuseItems('declaration.member.accessor.setter.signature.public', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.setter.signature.public',
+		input,
+		'typeParameters',
+		'typescript lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.setter.signature.public',
 		input,
-		['name', 'parameter'],
+		['attributes', 'name', 'parameter', 'statements', 'typeParameters'],
 		['computed', 'override', 'static']
 	);
 	return b.methodSignatureSetter({
@@ -187915,7 +188131,25 @@ const declaration_member_constructor$408 = (
 		declaration_member_constructor$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
-	refuseUnheld('declaration.member.constructor', input, ['attributes', 'parameters', 'statements']);
+	refuseItems(
+		'declaration.member.constructor',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
+	refuseItems(
+		'declaration.member.constructor',
+		input,
+		'typeParameters',
+		'typescript lacks the feature GenericConstructors'
+	);
+	refuseUnheld('declaration.member.constructor', input, [
+		'attributes',
+		'parameters',
+		'statements',
+		'thrown',
+		'typeParameters'
+	]);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.parameters');
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
@@ -187945,7 +188179,25 @@ const declaration_member_constructor_private$408 = (
 		declaration_member_constructor_private$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
-	refuseUnheld('declaration.member.constructor.private', input, ['attributes', 'parameters', 'statements']);
+	refuseItems(
+		'declaration.member.constructor.private',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
+	refuseItems(
+		'declaration.member.constructor.private',
+		input,
+		'typeParameters',
+		'typescript lacks the feature GenericConstructors'
+	);
+	refuseUnheld('declaration.member.constructor.private', input, [
+		'attributes',
+		'parameters',
+		'statements',
+		'thrown',
+		'typeParameters'
+	]);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.private.parameters');
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
@@ -187976,7 +188228,25 @@ const declaration_member_constructor_protected$408 = (
 		declaration_member_constructor_protected$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
-	refuseUnheld('declaration.member.constructor.protected', input, ['attributes', 'parameters', 'statements']);
+	refuseItems(
+		'declaration.member.constructor.protected',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
+	refuseItems(
+		'declaration.member.constructor.protected',
+		input,
+		'typeParameters',
+		'typescript lacks the feature GenericConstructors'
+	);
+	refuseUnheld('declaration.member.constructor.protected', input, [
+		'attributes',
+		'parameters',
+		'statements',
+		'thrown',
+		'typeParameters'
+	]);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.protected.parameters');
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
@@ -188007,7 +188277,25 @@ const declaration_member_constructor_public$408 = (
 		declaration_member_constructor_public$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
-	refuseUnheld('declaration.member.constructor.public', input, ['attributes', 'parameters', 'statements']);
+	refuseItems(
+		'declaration.member.constructor.public',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
+	refuseItems(
+		'declaration.member.constructor.public',
+		input,
+		'typeParameters',
+		'typescript lacks the feature GenericConstructors'
+	);
+	refuseUnheld('declaration.member.constructor.public', input, [
+		'attributes',
+		'parameters',
+		'statements',
+		'thrown',
+		'typeParameters'
+	]);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.public.parameters');
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
@@ -188038,7 +188326,26 @@ const declaration_member_constructor_signature$409 = (
 		declaration_member_constructor_signature$Slots
 	>
 ): ReturnType<typeof b.constructorSignature> => {
-	refuseUnheld('declaration.member.constructor.signature', input, ['attributes', 'parameters']);
+	refuseItems('declaration.member.constructor.signature', input, 'statements');
+	refuseItems(
+		'declaration.member.constructor.signature',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
+	refuseItems(
+		'declaration.member.constructor.signature',
+		input,
+		'typeParameters',
+		'typescript lacks the feature GenericConstructors'
+	);
+	refuseUnheld('declaration.member.constructor.signature', input, [
+		'attributes',
+		'parameters',
+		'statements',
+		'thrown',
+		'typeParameters'
+	]);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.signature.parameters');
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
@@ -188060,7 +188367,26 @@ const declaration_member_constructor_signature_private$409 = (
 		declaration_member_constructor_signature_private$Slots
 	>
 ): ReturnType<typeof b.constructorSignature> => {
-	refuseUnheld('declaration.member.constructor.signature.private', input, ['attributes', 'parameters']);
+	refuseItems('declaration.member.constructor.signature.private', input, 'statements');
+	refuseItems(
+		'declaration.member.constructor.signature.private',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
+	refuseItems(
+		'declaration.member.constructor.signature.private',
+		input,
+		'typeParameters',
+		'typescript lacks the feature GenericConstructors'
+	);
+	refuseUnheld('declaration.member.constructor.signature.private', input, [
+		'attributes',
+		'parameters',
+		'statements',
+		'thrown',
+		'typeParameters'
+	]);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.signature.private.parameters');
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
@@ -188083,7 +188409,26 @@ const declaration_member_constructor_signature_protected$409 = (
 		declaration_member_constructor_signature_protected$Slots
 	>
 ): ReturnType<typeof b.constructorSignature> => {
-	refuseUnheld('declaration.member.constructor.signature.protected', input, ['attributes', 'parameters']);
+	refuseItems('declaration.member.constructor.signature.protected', input, 'statements');
+	refuseItems(
+		'declaration.member.constructor.signature.protected',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
+	refuseItems(
+		'declaration.member.constructor.signature.protected',
+		input,
+		'typeParameters',
+		'typescript lacks the feature GenericConstructors'
+	);
+	refuseUnheld('declaration.member.constructor.signature.protected', input, [
+		'attributes',
+		'parameters',
+		'statements',
+		'thrown',
+		'typeParameters'
+	]);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.signature.protected.parameters');
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
@@ -188110,7 +188455,26 @@ const declaration_member_constructor_signature_public$409 = (
 		declaration_member_constructor_signature_public$Slots
 	>
 ): ReturnType<typeof b.constructorSignature> => {
-	refuseUnheld('declaration.member.constructor.signature.public', input, ['attributes', 'parameters']);
+	refuseItems('declaration.member.constructor.signature.public', input, 'statements');
+	refuseItems(
+		'declaration.member.constructor.signature.public',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
+	refuseItems(
+		'declaration.member.constructor.signature.public',
+		input,
+		'typeParameters',
+		'typescript lacks the feature GenericConstructors'
+	);
+	refuseUnheld('declaration.member.constructor.signature.public', input, [
+		'attributes',
+		'parameters',
+		'statements',
+		'thrown',
+		'typeParameters'
+	]);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.signature.public.parameters');
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
@@ -188130,7 +188494,14 @@ const declaration_member_constructor_signature_public$409 = (
 const declaration_member_enum_member$323 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.enum_member'>, declaration_member_enum_member$Slots>
 ): ReturnType<typeof b.enumAssignment> => {
-	refuseUnheld('declaration.member.enum_member', input, ['name', 'value']);
+	refuseItems(
+		'declaration.member.enum_member',
+		input,
+		'attributes',
+		'typescript lacks the feature EnumMemberAttributes'
+	);
+	refuseItems('declaration.member.enum_member', input, 'fields');
+	refuseUnheld('declaration.member.enum_member', input, ['attributes', 'fields', 'name', 'value']);
 	return b.enumAssignment({
 		name: declaration_member_enum_member$323_name(input.name),
 		value:
@@ -188142,16 +188513,25 @@ const declaration_member_enum_member$323 = (
 const declaration_member_enum_member$378 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.enum_member'>, declaration_member_enum_member$Slots>
 ): ReturnType<typeof b.enumBodyElementName> => {
-	refuseUnheld('declaration.member.enum_member', input, ['name']);
+	refuseItems(
+		'declaration.member.enum_member',
+		input,
+		'attributes',
+		'typescript lacks the feature EnumMemberAttributes'
+	);
+	refuseItems('declaration.member.enum_member', input, 'fields');
+	refuseUnheld('declaration.member.enum_member', input, ['attributes', 'fields', 'name']);
 	return b.enumBodyElementName(declaration_member_enum_member$378_name(input.name));
 };
 const declaration_member_field$496 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.field', 'field'>, declaration_member_field$Slots>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
+	refuseItems('declaration.member.field', input, 'declarators', 'typescript lacks the feature FieldDeclaratorLists');
+	refuseItems('declaration.member.field', input, 'names', 'typescript lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.member.field',
 		input,
-		['attributes', 'name', 'type', 'value'],
+		['attributes', 'declarators', 'name', 'names', 'type', 'value'],
 		['abstract', 'ambient', 'computed', 'override', 'readonly', 'static']
 	);
 	return b.publicFieldDefinitionPlain({
@@ -188179,10 +188559,17 @@ const declaration_member_field_definite$496 = (
 		declaration_member_field_definite$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
+	refuseItems(
+		'declaration.member.field.definite',
+		input,
+		'declarators',
+		'typescript lacks the feature FieldDeclaratorLists'
+	);
+	refuseItems('declaration.member.field.definite', input, 'names', 'typescript lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.member.field.definite',
 		input,
-		['attributes', 'name', 'type', 'value'],
+		['attributes', 'declarators', 'name', 'names', 'type', 'value'],
 		['abstract', 'ambient', 'computed', 'override', 'readonly', 'static']
 	);
 	return b.publicFieldDefinitionPlain({
@@ -188211,10 +188598,22 @@ const declaration_member_field_definite_private$496 = (
 		declaration_member_field_definite_private$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
+	refuseItems(
+		'declaration.member.field.definite.private',
+		input,
+		'declarators',
+		'typescript lacks the feature FieldDeclaratorLists'
+	);
+	refuseItems(
+		'declaration.member.field.definite.private',
+		input,
+		'names',
+		'typescript lacks the feature GoDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.field.definite.private',
 		input,
-		['attributes', 'name', 'type', 'value'],
+		['attributes', 'declarators', 'name', 'names', 'type', 'value'],
 		['abstract', 'ambient', 'computed', 'override', 'readonly', 'static']
 	);
 	return b.publicFieldDefinitionPlain({
@@ -188244,10 +188643,22 @@ const declaration_member_field_definite_private_name$496 = (
 		declaration_member_field_definite_private_name$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
+	refuseItems(
+		'declaration.member.field.definite.private_name',
+		input,
+		'declarators',
+		'typescript lacks the feature FieldDeclaratorLists'
+	);
+	refuseItems(
+		'declaration.member.field.definite.private_name',
+		input,
+		'names',
+		'typescript lacks the feature GoDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.field.definite.private_name',
 		input,
-		['attributes', 'name', 'type', 'value'],
+		['attributes', 'declarators', 'name', 'names', 'type', 'value'],
 		['override', 'readonly', 'static']
 	);
 	return b.publicFieldDefinitionPlain({
@@ -188272,10 +188683,22 @@ const declaration_member_field_definite_protected$496 = (
 		declaration_member_field_definite_protected$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
+	refuseItems(
+		'declaration.member.field.definite.protected',
+		input,
+		'declarators',
+		'typescript lacks the feature FieldDeclaratorLists'
+	);
+	refuseItems(
+		'declaration.member.field.definite.protected',
+		input,
+		'names',
+		'typescript lacks the feature GoDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.field.definite.protected',
 		input,
-		['attributes', 'name', 'type', 'value'],
+		['attributes', 'declarators', 'name', 'names', 'type', 'value'],
 		['abstract', 'ambient', 'computed', 'override', 'readonly', 'static']
 	);
 	return b.publicFieldDefinitionPlain({
@@ -188305,10 +188728,22 @@ const declaration_member_field_definite_public$496 = (
 		declaration_member_field_definite_public$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
+	refuseItems(
+		'declaration.member.field.definite.public',
+		input,
+		'declarators',
+		'typescript lacks the feature FieldDeclaratorLists'
+	);
+	refuseItems(
+		'declaration.member.field.definite.public',
+		input,
+		'names',
+		'typescript lacks the feature GoDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.field.definite.public',
 		input,
-		['attributes', 'name', 'type', 'value'],
+		['attributes', 'declarators', 'name', 'names', 'type', 'value'],
 		['abstract', 'ambient', 'computed', 'override', 'readonly', 'static']
 	);
 	return b.publicFieldDefinitionPlain({
@@ -188338,10 +188773,17 @@ const declaration_member_field_optional$496 = (
 		declaration_member_field_optional$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
+	refuseItems(
+		'declaration.member.field.optional',
+		input,
+		'declarators',
+		'typescript lacks the feature FieldDeclaratorLists'
+	);
+	refuseItems('declaration.member.field.optional', input, 'names', 'typescript lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.member.field.optional',
 		input,
-		['attributes', 'name', 'type', 'value'],
+		['attributes', 'declarators', 'name', 'names', 'type', 'value'],
 		['abstract', 'ambient', 'computed', 'override', 'readonly', 'static']
 	);
 	return b.publicFieldDefinitionPlain({
@@ -188370,10 +188812,22 @@ const declaration_member_field_optional_private$496 = (
 		declaration_member_field_optional_private$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
+	refuseItems(
+		'declaration.member.field.optional.private',
+		input,
+		'declarators',
+		'typescript lacks the feature FieldDeclaratorLists'
+	);
+	refuseItems(
+		'declaration.member.field.optional.private',
+		input,
+		'names',
+		'typescript lacks the feature GoDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.field.optional.private',
 		input,
-		['attributes', 'name', 'type', 'value'],
+		['attributes', 'declarators', 'name', 'names', 'type', 'value'],
 		['abstract', 'ambient', 'computed', 'override', 'readonly', 'static']
 	);
 	return b.publicFieldDefinitionPlain({
@@ -188403,10 +188857,22 @@ const declaration_member_field_optional_private_name$496 = (
 		declaration_member_field_optional_private_name$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
+	refuseItems(
+		'declaration.member.field.optional.private_name',
+		input,
+		'declarators',
+		'typescript lacks the feature FieldDeclaratorLists'
+	);
+	refuseItems(
+		'declaration.member.field.optional.private_name',
+		input,
+		'names',
+		'typescript lacks the feature GoDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.field.optional.private_name',
 		input,
-		['attributes', 'name', 'type', 'value'],
+		['attributes', 'declarators', 'name', 'names', 'type', 'value'],
 		['override', 'readonly', 'static']
 	);
 	return b.publicFieldDefinitionPlain({
@@ -188431,10 +188897,22 @@ const declaration_member_field_optional_protected$496 = (
 		declaration_member_field_optional_protected$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
+	refuseItems(
+		'declaration.member.field.optional.protected',
+		input,
+		'declarators',
+		'typescript lacks the feature FieldDeclaratorLists'
+	);
+	refuseItems(
+		'declaration.member.field.optional.protected',
+		input,
+		'names',
+		'typescript lacks the feature GoDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.field.optional.protected',
 		input,
-		['attributes', 'name', 'type', 'value'],
+		['attributes', 'declarators', 'name', 'names', 'type', 'value'],
 		['abstract', 'ambient', 'computed', 'override', 'readonly', 'static']
 	);
 	return b.publicFieldDefinitionPlain({
@@ -188464,10 +188942,22 @@ const declaration_member_field_optional_public$496 = (
 		declaration_member_field_optional_public$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
+	refuseItems(
+		'declaration.member.field.optional.public',
+		input,
+		'declarators',
+		'typescript lacks the feature FieldDeclaratorLists'
+	);
+	refuseItems(
+		'declaration.member.field.optional.public',
+		input,
+		'names',
+		'typescript lacks the feature GoDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.field.optional.public',
 		input,
-		['attributes', 'name', 'type', 'value'],
+		['attributes', 'declarators', 'name', 'names', 'type', 'value'],
 		['abstract', 'ambient', 'computed', 'override', 'readonly', 'static']
 	);
 	return b.publicFieldDefinitionPlain({
@@ -188497,10 +188987,17 @@ const declaration_member_field_private$496 = (
 		declaration_member_field_private$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
+	refuseItems(
+		'declaration.member.field.private',
+		input,
+		'declarators',
+		'typescript lacks the feature FieldDeclaratorLists'
+	);
+	refuseItems('declaration.member.field.private', input, 'names', 'typescript lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.member.field.private',
 		input,
-		['attributes', 'name', 'type', 'value'],
+		['attributes', 'declarators', 'name', 'names', 'type', 'value'],
 		['abstract', 'ambient', 'computed', 'override', 'readonly', 'static']
 	);
 	return b.publicFieldDefinitionPlain({
@@ -188529,10 +189026,17 @@ const declaration_member_field_private_name$496 = (
 		declaration_member_field_private_name$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
+	refuseItems(
+		'declaration.member.field.private_name',
+		input,
+		'declarators',
+		'typescript lacks the feature FieldDeclaratorLists'
+	);
+	refuseItems('declaration.member.field.private_name', input, 'names', 'typescript lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.member.field.private_name',
 		input,
-		['attributes', 'name', 'type', 'value'],
+		['attributes', 'declarators', 'name', 'names', 'type', 'value'],
 		['override', 'readonly', 'static']
 	);
 	return b.publicFieldDefinitionPlain({
@@ -188555,10 +189059,17 @@ const declaration_member_field_protected$496 = (
 		declaration_member_field_protected$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
+	refuseItems(
+		'declaration.member.field.protected',
+		input,
+		'declarators',
+		'typescript lacks the feature FieldDeclaratorLists'
+	);
+	refuseItems('declaration.member.field.protected', input, 'names', 'typescript lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.member.field.protected',
 		input,
-		['attributes', 'name', 'type', 'value'],
+		['attributes', 'declarators', 'name', 'names', 'type', 'value'],
 		['abstract', 'ambient', 'computed', 'override', 'readonly', 'static']
 	);
 	return b.publicFieldDefinitionPlain({
@@ -188587,10 +189098,17 @@ const declaration_member_field_public$496 = (
 		declaration_member_field_public$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionPlain> => {
+	refuseItems(
+		'declaration.member.field.public',
+		input,
+		'declarators',
+		'typescript lacks the feature FieldDeclaratorLists'
+	);
+	refuseItems('declaration.member.field.public', input, 'names', 'typescript lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.member.field.public',
 		input,
-		['attributes', 'name', 'type', 'value'],
+		['attributes', 'declarators', 'name', 'names', 'type', 'value'],
 		['abstract', 'ambient', 'computed', 'override', 'readonly', 'static']
 	);
 	return b.publicFieldDefinitionPlain({
@@ -188619,10 +189137,18 @@ const declaration_member_field_signature$361 = (
 		declaration_member_field_signature$Slots
 	>
 ): ReturnType<typeof b.propertySignature> => {
+	refuseItems('declaration.member.field.signature', input, 'attributes');
+	refuseItems(
+		'declaration.member.field.signature',
+		input,
+		'declarators',
+		'typescript lacks the feature FieldDeclaratorLists'
+	);
+	refuseItems('declaration.member.field.signature', input, 'names', 'typescript lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.member.field.signature',
 		input,
-		['name', 'type'],
+		['attributes', 'declarators', 'name', 'names', 'type'],
 		['computed', 'optional', 'override', 'readonly', 'static']
 	);
 	return b.propertySignature({
@@ -188645,10 +189171,23 @@ const declaration_member_field_signature_private$361 = (
 		declaration_member_field_signature_private$Slots
 	>
 ): ReturnType<typeof b.propertySignature> => {
+	refuseItems('declaration.member.field.signature.private', input, 'attributes');
+	refuseItems(
+		'declaration.member.field.signature.private',
+		input,
+		'declarators',
+		'typescript lacks the feature FieldDeclaratorLists'
+	);
+	refuseItems(
+		'declaration.member.field.signature.private',
+		input,
+		'names',
+		'typescript lacks the feature GoDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.field.signature.private',
 		input,
-		['name', 'type'],
+		['attributes', 'declarators', 'name', 'names', 'type'],
 		['computed', 'optional', 'override', 'readonly', 'static']
 	);
 	return b.propertySignature({
@@ -188672,10 +189211,23 @@ const declaration_member_field_signature_private_name$361 = (
 		declaration_member_field_signature_private_name$Slots
 	>
 ): ReturnType<typeof b.propertySignature> => {
+	refuseItems('declaration.member.field.signature.private_name', input, 'attributes');
+	refuseItems(
+		'declaration.member.field.signature.private_name',
+		input,
+		'declarators',
+		'typescript lacks the feature FieldDeclaratorLists'
+	);
+	refuseItems(
+		'declaration.member.field.signature.private_name',
+		input,
+		'names',
+		'typescript lacks the feature GoDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.field.signature.private_name',
 		input,
-		['name', 'type'],
+		['attributes', 'declarators', 'name', 'names', 'type'],
 		['optional', 'override', 'readonly', 'static']
 	);
 	return b.propertySignature({
@@ -188693,10 +189245,23 @@ const declaration_member_field_signature_protected$361 = (
 		declaration_member_field_signature_protected$Slots
 	>
 ): ReturnType<typeof b.propertySignature> => {
+	refuseItems('declaration.member.field.signature.protected', input, 'attributes');
+	refuseItems(
+		'declaration.member.field.signature.protected',
+		input,
+		'declarators',
+		'typescript lacks the feature FieldDeclaratorLists'
+	);
+	refuseItems(
+		'declaration.member.field.signature.protected',
+		input,
+		'names',
+		'typescript lacks the feature GoDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.field.signature.protected',
 		input,
-		['name', 'type'],
+		['attributes', 'declarators', 'name', 'names', 'type'],
 		['computed', 'optional', 'override', 'readonly', 'static']
 	);
 	return b.propertySignature({
@@ -188720,10 +189285,23 @@ const declaration_member_field_signature_public$361 = (
 		declaration_member_field_signature_public$Slots
 	>
 ): ReturnType<typeof b.propertySignature> => {
+	refuseItems('declaration.member.field.signature.public', input, 'attributes');
+	refuseItems(
+		'declaration.member.field.signature.public',
+		input,
+		'declarators',
+		'typescript lacks the feature FieldDeclaratorLists'
+	);
+	refuseItems(
+		'declaration.member.field.signature.public',
+		input,
+		'names',
+		'typescript lacks the feature GoDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.field.signature.public',
 		input,
-		['name', 'type'],
+		['attributes', 'declarators', 'name', 'names', 'type'],
 		['computed', 'optional', 'override', 'readonly', 'static']
 	);
 	return b.propertySignature({
@@ -188744,10 +189322,26 @@ const declaration_member_field_signature_public$361 = (
 const declaration_member_method$484 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.method', 'method'>, declaration_member_method$Slots>
 ): ReturnType<typeof b.methodDefinitionPlain> => {
+	refuseItems('declaration.member.method', input, 'bounds', 'typescript lacks the feature WhereClauses');
+	refuseItems('declaration.member.method', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.member.method', input, 'results', 'typescript lacks the feature GoDeclarations');
+	refuseItems('declaration.member.method', input, 'thrown', 'typescript lacks the feature ExceptionSpecifications');
 	refuseUnheld(
 		'declaration.member.method',
 		input,
-		['attributes', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'name',
+			'parameters',
+			'receiver',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'computed', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.parameters');
@@ -188860,10 +189454,31 @@ const declaration_member_method_private$484 = (
 		declaration_member_method_private$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionPlain> => {
+	refuseItems('declaration.member.method.private', input, 'bounds', 'typescript lacks the feature WhereClauses');
+	refuseItems('declaration.member.method.private', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.member.method.private', input, 'results', 'typescript lacks the feature GoDeclarations');
+	refuseItems(
+		'declaration.member.method.private',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.private',
 		input,
-		['attributes', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'name',
+			'parameters',
+			'receiver',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'computed', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.private.parameters');
@@ -188978,10 +189593,41 @@ const declaration_member_method_private_name$484 = (
 		declaration_member_method_private_name$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionPlain> => {
+	refuseItems('declaration.member.method.private_name', input, 'bounds', 'typescript lacks the feature WhereClauses');
+	refuseItems(
+		'declaration.member.method.private_name',
+		input,
+		'dimensions',
+		'typescript lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.private_name',
+		input,
+		'results',
+		'typescript lacks the feature GoDeclarations'
+	);
+	refuseItems(
+		'declaration.member.method.private_name',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.private_name',
 		input,
-		['attributes', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'name',
+			'parameters',
+			'receiver',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.private_name.parameters');
@@ -189088,10 +189734,36 @@ const declaration_member_method_protected$484 = (
 		declaration_member_method_protected$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionPlain> => {
+	refuseItems('declaration.member.method.protected', input, 'bounds', 'typescript lacks the feature WhereClauses');
+	refuseItems(
+		'declaration.member.method.protected',
+		input,
+		'dimensions',
+		'typescript lacks the feature ArrayDimensions'
+	);
+	refuseItems('declaration.member.method.protected', input, 'results', 'typescript lacks the feature GoDeclarations');
+	refuseItems(
+		'declaration.member.method.protected',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.protected',
 		input,
-		['attributes', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'name',
+			'parameters',
+			'receiver',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'computed', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.protected.parameters');
@@ -189210,10 +189882,31 @@ const declaration_member_method_public$484 = (
 		declaration_member_method_public$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionPlain> => {
+	refuseItems('declaration.member.method.public', input, 'bounds', 'typescript lacks the feature WhereClauses');
+	refuseItems('declaration.member.method.public', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.member.method.public', input, 'results', 'typescript lacks the feature GoDeclarations');
+	refuseItems(
+		'declaration.member.method.public',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.public',
 		input,
-		['attributes', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'name',
+			'parameters',
+			'receiver',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'computed', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.public.parameters');
@@ -189328,10 +190021,38 @@ const declaration_member_method_signature$487 = (
 		declaration_member_method_signature$Slots
 	>
 ): ReturnType<typeof b.methodSignaturePlain> => {
+	refuseItems('declaration.member.method.signature', input, 'attributes');
+	refuseItems('declaration.member.method.signature', input, 'bounds', 'typescript lacks the feature WhereClauses');
+	refuseItems(
+		'declaration.member.method.signature',
+		input,
+		'dimensions',
+		'typescript lacks the feature ArrayDimensions'
+	);
+	refuseItems('declaration.member.method.signature', input, 'results', 'typescript lacks the feature GoDeclarations');
+	refuseItems('declaration.member.method.signature', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature',
 		input,
-		['name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'name',
+			'parameters',
+			'receiver',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'computed', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.parameters');
@@ -189434,10 +190155,48 @@ const declaration_member_method_signature_abstract$493 = (
 		declaration_member_method_signature_abstract$Slots
 	>
 ): ReturnType<typeof b.abstractMethodSignaturePlain> => {
+	refuseItems('declaration.member.method.signature.abstract', input, 'attributes');
+	refuseItems(
+		'declaration.member.method.signature.abstract',
+		input,
+		'bounds',
+		'typescript lacks the feature WhereClauses'
+	);
+	refuseItems(
+		'declaration.member.method.signature.abstract',
+		input,
+		'dimensions',
+		'typescript lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.abstract',
+		input,
+		'results',
+		'typescript lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.abstract', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.abstract',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.abstract',
 		input,
-		['name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'name',
+			'parameters',
+			'receiver',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['computed', 'generator', 'optional', 'override']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.abstract.parameters');
@@ -189540,10 +190299,48 @@ const declaration_member_method_signature_abstract_private$493 = (
 		declaration_member_method_signature_abstract_private$Slots
 	>
 ): ReturnType<typeof b.abstractMethodSignaturePlain> => {
+	refuseItems('declaration.member.method.signature.abstract.private', input, 'attributes');
+	refuseItems(
+		'declaration.member.method.signature.abstract.private',
+		input,
+		'bounds',
+		'typescript lacks the feature WhereClauses'
+	);
+	refuseItems(
+		'declaration.member.method.signature.abstract.private',
+		input,
+		'dimensions',
+		'typescript lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.abstract.private',
+		input,
+		'results',
+		'typescript lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.abstract.private', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.abstract.private',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.abstract.private',
 		input,
-		['name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'name',
+			'parameters',
+			'receiver',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['computed', 'generator', 'optional', 'override']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.abstract.private.parameters');
@@ -189652,10 +190449,48 @@ const declaration_member_method_signature_abstract_protected$493 = (
 		declaration_member_method_signature_abstract_protected$Slots
 	>
 ): ReturnType<typeof b.abstractMethodSignaturePlain> => {
+	refuseItems('declaration.member.method.signature.abstract.protected', input, 'attributes');
+	refuseItems(
+		'declaration.member.method.signature.abstract.protected',
+		input,
+		'bounds',
+		'typescript lacks the feature WhereClauses'
+	);
+	refuseItems(
+		'declaration.member.method.signature.abstract.protected',
+		input,
+		'dimensions',
+		'typescript lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.abstract.protected',
+		input,
+		'results',
+		'typescript lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.abstract.protected', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.abstract.protected',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.abstract.protected',
 		input,
-		['name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'name',
+			'parameters',
+			'receiver',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['computed', 'generator', 'optional', 'override']
 	);
 	if (input.parameters === undefined)
@@ -189761,10 +190596,48 @@ const declaration_member_method_signature_abstract_public$493 = (
 		declaration_member_method_signature_abstract_public$Slots
 	>
 ): ReturnType<typeof b.abstractMethodSignaturePlain> => {
+	refuseItems('declaration.member.method.signature.abstract.public', input, 'attributes');
+	refuseItems(
+		'declaration.member.method.signature.abstract.public',
+		input,
+		'bounds',
+		'typescript lacks the feature WhereClauses'
+	);
+	refuseItems(
+		'declaration.member.method.signature.abstract.public',
+		input,
+		'dimensions',
+		'typescript lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.abstract.public',
+		input,
+		'results',
+		'typescript lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.abstract.public', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.abstract.public',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.abstract.public',
 		input,
-		['name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'name',
+			'parameters',
+			'receiver',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['computed', 'generator', 'optional', 'override']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.abstract.public.parameters');
@@ -189869,10 +190742,48 @@ const declaration_member_method_signature_private$487 = (
 		declaration_member_method_signature_private$Slots
 	>
 ): ReturnType<typeof b.methodSignaturePlain> => {
+	refuseItems('declaration.member.method.signature.private', input, 'attributes');
+	refuseItems(
+		'declaration.member.method.signature.private',
+		input,
+		'bounds',
+		'typescript lacks the feature WhereClauses'
+	);
+	refuseItems(
+		'declaration.member.method.signature.private',
+		input,
+		'dimensions',
+		'typescript lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.private',
+		input,
+		'results',
+		'typescript lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.private', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.private',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.private',
 		input,
-		['name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'name',
+			'parameters',
+			'receiver',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'computed', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.private.parameters');
@@ -189977,10 +190888,48 @@ const declaration_member_method_signature_private_name$487 = (
 		declaration_member_method_signature_private_name$Slots
 	>
 ): ReturnType<typeof b.methodSignaturePlain> => {
+	refuseItems('declaration.member.method.signature.private_name', input, 'attributes');
+	refuseItems(
+		'declaration.member.method.signature.private_name',
+		input,
+		'bounds',
+		'typescript lacks the feature WhereClauses'
+	);
+	refuseItems(
+		'declaration.member.method.signature.private_name',
+		input,
+		'dimensions',
+		'typescript lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.private_name',
+		input,
+		'results',
+		'typescript lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.private_name', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.private_name',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.private_name',
 		input,
-		['name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'name',
+			'parameters',
+			'receiver',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.private_name.parameters');
@@ -190077,10 +191026,48 @@ const declaration_member_method_signature_protected$487 = (
 		declaration_member_method_signature_protected$Slots
 	>
 ): ReturnType<typeof b.methodSignaturePlain> => {
+	refuseItems('declaration.member.method.signature.protected', input, 'attributes');
+	refuseItems(
+		'declaration.member.method.signature.protected',
+		input,
+		'bounds',
+		'typescript lacks the feature WhereClauses'
+	);
+	refuseItems(
+		'declaration.member.method.signature.protected',
+		input,
+		'dimensions',
+		'typescript lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.protected',
+		input,
+		'results',
+		'typescript lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.protected', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.protected',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.protected',
 		input,
-		['name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'name',
+			'parameters',
+			'receiver',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'computed', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.protected.parameters');
@@ -190185,10 +191172,48 @@ const declaration_member_method_signature_public$487 = (
 		declaration_member_method_signature_public$Slots
 	>
 ): ReturnType<typeof b.methodSignaturePlain> => {
+	refuseItems('declaration.member.method.signature.public', input, 'attributes');
+	refuseItems(
+		'declaration.member.method.signature.public',
+		input,
+		'bounds',
+		'typescript lacks the feature WhereClauses'
+	);
+	refuseItems(
+		'declaration.member.method.signature.public',
+		input,
+		'dimensions',
+		'typescript lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.public',
+		input,
+		'results',
+		'typescript lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.public', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.public',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.public',
 		input,
-		['name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'name',
+			'parameters',
+			'receiver',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'computed', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.public.parameters');
@@ -190293,10 +191318,48 @@ const declaration_member_method_signature_static$487 = (
 		declaration_member_method_signature_static$Slots
 	>
 ): ReturnType<typeof b.methodSignaturePlain> => {
+	refuseItems('declaration.member.method.signature.static', input, 'attributes');
+	refuseItems(
+		'declaration.member.method.signature.static',
+		input,
+		'bounds',
+		'typescript lacks the feature WhereClauses'
+	);
+	refuseItems(
+		'declaration.member.method.signature.static',
+		input,
+		'dimensions',
+		'typescript lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.static',
+		input,
+		'results',
+		'typescript lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.static', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.static',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.static',
 		input,
-		['name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'name',
+			'parameters',
+			'receiver',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'computed', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.static.parameters');
@@ -190405,10 +191468,48 @@ const declaration_member_method_signature_static_private$487 = (
 		declaration_member_method_signature_static_private$Slots
 	>
 ): ReturnType<typeof b.methodSignaturePlain> => {
+	refuseItems('declaration.member.method.signature.static.private', input, 'attributes');
+	refuseItems(
+		'declaration.member.method.signature.static.private',
+		input,
+		'bounds',
+		'typescript lacks the feature WhereClauses'
+	);
+	refuseItems(
+		'declaration.member.method.signature.static.private',
+		input,
+		'dimensions',
+		'typescript lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.static.private',
+		input,
+		'results',
+		'typescript lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.static.private', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.static.private',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.static.private',
 		input,
-		['name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'name',
+			'parameters',
+			'receiver',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'computed', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.static.private.parameters');
@@ -190523,10 +191624,48 @@ const declaration_member_method_signature_static_private_name$487 = (
 		declaration_member_method_signature_static_private_name$Slots
 	>
 ): ReturnType<typeof b.methodSignaturePlain> => {
+	refuseItems('declaration.member.method.signature.static.private_name', input, 'attributes');
+	refuseItems(
+		'declaration.member.method.signature.static.private_name',
+		input,
+		'bounds',
+		'typescript lacks the feature WhereClauses'
+	);
+	refuseItems(
+		'declaration.member.method.signature.static.private_name',
+		input,
+		'dimensions',
+		'typescript lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.static.private_name',
+		input,
+		'results',
+		'typescript lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.static.private_name', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.static.private_name',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.static.private_name',
 		input,
-		['name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'name',
+			'parameters',
+			'receiver',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined)
@@ -190634,10 +191773,48 @@ const declaration_member_method_signature_static_protected$487 = (
 		declaration_member_method_signature_static_protected$Slots
 	>
 ): ReturnType<typeof b.methodSignaturePlain> => {
+	refuseItems('declaration.member.method.signature.static.protected', input, 'attributes');
+	refuseItems(
+		'declaration.member.method.signature.static.protected',
+		input,
+		'bounds',
+		'typescript lacks the feature WhereClauses'
+	);
+	refuseItems(
+		'declaration.member.method.signature.static.protected',
+		input,
+		'dimensions',
+		'typescript lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.static.protected',
+		input,
+		'results',
+		'typescript lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.static.protected', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.static.protected',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.static.protected',
 		input,
-		['name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'name',
+			'parameters',
+			'receiver',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'computed', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.static.protected.parameters');
@@ -190752,10 +191929,48 @@ const declaration_member_method_signature_static_public$487 = (
 		declaration_member_method_signature_static_public$Slots
 	>
 ): ReturnType<typeof b.methodSignaturePlain> => {
+	refuseItems('declaration.member.method.signature.static.public', input, 'attributes');
+	refuseItems(
+		'declaration.member.method.signature.static.public',
+		input,
+		'bounds',
+		'typescript lacks the feature WhereClauses'
+	);
+	refuseItems(
+		'declaration.member.method.signature.static.public',
+		input,
+		'dimensions',
+		'typescript lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.static.public',
+		input,
+		'results',
+		'typescript lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.static.public', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.static.public',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.static.public',
 		input,
-		['name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'name',
+			'parameters',
+			'receiver',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'computed', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.static.public.parameters');
@@ -190866,10 +192081,31 @@ const declaration_member_method_static$484 = (
 		declaration_member_method_static$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionPlain> => {
+	refuseItems('declaration.member.method.static', input, 'bounds', 'typescript lacks the feature WhereClauses');
+	refuseItems('declaration.member.method.static', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.member.method.static', input, 'results', 'typescript lacks the feature GoDeclarations');
+	refuseItems(
+		'declaration.member.method.static',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.static',
 		input,
-		['attributes', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'name',
+			'parameters',
+			'receiver',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'computed', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.parameters');
@@ -190984,10 +192220,41 @@ const declaration_member_method_static_private$484 = (
 		declaration_member_method_static_private$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionPlain> => {
+	refuseItems('declaration.member.method.static.private', input, 'bounds', 'typescript lacks the feature WhereClauses');
+	refuseItems(
+		'declaration.member.method.static.private',
+		input,
+		'dimensions',
+		'typescript lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.static.private',
+		input,
+		'results',
+		'typescript lacks the feature GoDeclarations'
+	);
+	refuseItems(
+		'declaration.member.method.static.private',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.static.private',
 		input,
-		['attributes', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'name',
+			'parameters',
+			'receiver',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'computed', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.private.parameters');
@@ -191112,10 +192379,46 @@ const declaration_member_method_static_private_name$484 = (
 		declaration_member_method_static_private_name$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionPlain> => {
+	refuseItems(
+		'declaration.member.method.static.private_name',
+		input,
+		'bounds',
+		'typescript lacks the feature WhereClauses'
+	);
+	refuseItems(
+		'declaration.member.method.static.private_name',
+		input,
+		'dimensions',
+		'typescript lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.static.private_name',
+		input,
+		'results',
+		'typescript lacks the feature GoDeclarations'
+	);
+	refuseItems(
+		'declaration.member.method.static.private_name',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.static.private_name',
 		input,
-		['attributes', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'name',
+			'parameters',
+			'receiver',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.private_name.parameters');
@@ -191236,10 +192539,46 @@ const declaration_member_method_static_protected$484 = (
 		declaration_member_method_static_protected$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionPlain> => {
+	refuseItems(
+		'declaration.member.method.static.protected',
+		input,
+		'bounds',
+		'typescript lacks the feature WhereClauses'
+	);
+	refuseItems(
+		'declaration.member.method.static.protected',
+		input,
+		'dimensions',
+		'typescript lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.static.protected',
+		input,
+		'results',
+		'typescript lacks the feature GoDeclarations'
+	);
+	refuseItems(
+		'declaration.member.method.static.protected',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.static.protected',
 		input,
-		['attributes', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'name',
+			'parameters',
+			'receiver',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'computed', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.protected.parameters');
@@ -191360,10 +192699,41 @@ const declaration_member_method_static_public$484 = (
 		declaration_member_method_static_public$Slots
 	>
 ): ReturnType<typeof b.methodDefinitionPlain> => {
+	refuseItems('declaration.member.method.static.public', input, 'bounds', 'typescript lacks the feature WhereClauses');
+	refuseItems(
+		'declaration.member.method.static.public',
+		input,
+		'dimensions',
+		'typescript lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.static.public',
+		input,
+		'results',
+		'typescript lacks the feature GoDeclarations'
+	);
+	refuseItems(
+		'declaration.member.method.static.public',
+		input,
+		'thrown',
+		'typescript lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.static.public',
 		input,
-		['attributes', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'name',
+			'parameters',
+			'receiver',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'computed', 'generator', 'optional', 'override', 'readonly']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.public.parameters');
@@ -191510,7 +192880,18 @@ const declaration_member_property_definite$498 = (
 		declaration_member_property_definite$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessorDefinite> => {
-	refuseUnheld('declaration.member.property.definite', input, ['attributes', 'name', 'type'], ['computed', 'override']);
+	refuseItems(
+		'declaration.member.property.definite',
+		input,
+		'accessors',
+		'typescript lacks the feature PropertyAccessors'
+	);
+	refuseUnheld(
+		'declaration.member.property.definite',
+		input,
+		['accessors', 'attributes', 'name', 'type'],
+		['computed', 'override']
+	);
 	return b.publicFieldDefinitionAccessorDefinite({
 		attributes: (input.attributes ?? []).map(declaration_member_property_definite$498_attributes),
 		name:
@@ -191532,10 +192913,16 @@ const declaration_member_property_definite_private$498 = (
 		declaration_member_property_definite_private$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessorDefinite> => {
+	refuseItems(
+		'declaration.member.property.definite.private',
+		input,
+		'accessors',
+		'typescript lacks the feature PropertyAccessors'
+	);
 	refuseUnheld(
 		'declaration.member.property.definite.private',
 		input,
-		['attributes', 'name', 'type'],
+		['accessors', 'attributes', 'name', 'type'],
 		['computed', 'override']
 	);
 	return b.publicFieldDefinitionAccessorDefinite({
@@ -191560,10 +192947,16 @@ const declaration_member_property_definite_private_name$498 = (
 		declaration_member_property_definite_private_name$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessorDefinite> => {
+	refuseItems(
+		'declaration.member.property.definite.private_name',
+		input,
+		'accessors',
+		'typescript lacks the feature PropertyAccessors'
+	);
 	refuseUnheld(
 		'declaration.member.property.definite.private_name',
 		input,
-		['attributes', 'name', 'type'],
+		['accessors', 'attributes', 'name', 'type'],
 		['override']
 	);
 	return b.publicFieldDefinitionAccessorDefinite({
@@ -191582,10 +192975,16 @@ const declaration_member_property_definite_protected$498 = (
 		declaration_member_property_definite_protected$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessorDefinite> => {
+	refuseItems(
+		'declaration.member.property.definite.protected',
+		input,
+		'accessors',
+		'typescript lacks the feature PropertyAccessors'
+	);
 	refuseUnheld(
 		'declaration.member.property.definite.protected',
 		input,
-		['attributes', 'name', 'type'],
+		['accessors', 'attributes', 'name', 'type'],
 		['computed', 'override']
 	);
 	return b.publicFieldDefinitionAccessorDefinite({
@@ -191610,10 +193009,16 @@ const declaration_member_property_definite_public$498 = (
 		declaration_member_property_definite_public$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessorDefinite> => {
+	refuseItems(
+		'declaration.member.property.definite.public',
+		input,
+		'accessors',
+		'typescript lacks the feature PropertyAccessors'
+	);
 	refuseUnheld(
 		'declaration.member.property.definite.public',
 		input,
-		['attributes', 'name', 'type'],
+		['accessors', 'attributes', 'name', 'type'],
 		['computed', 'override']
 	);
 	return b.publicFieldDefinitionAccessorDefinite({
@@ -191665,10 +193070,16 @@ const declaration_member_property_private_name$497 = (
 		declaration_member_property_private_name$Slots
 	>
 ): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
+	refuseItems(
+		'declaration.member.property.private_name',
+		input,
+		'accessors',
+		'typescript lacks the feature PropertyAccessors'
+	);
 	refuseUnheld(
 		'declaration.member.property.private_name',
 		input,
-		['attributes', 'name', 'type', 'value'],
+		['accessors', 'attributes', 'name', 'type', 'value'],
 		['override', 'static']
 	);
 	return b.publicFieldDefinitionAccessor({
@@ -192028,7 +193439,8 @@ const declaration_member_static_block$291 = (
 const declaration_module$315 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.module', 'module'>, declaration_module$Slots>
 ): ReturnType<typeof b.internalModule> => {
-	refuseUnheld('declaration.module', input, ['name', 'statements']);
+	refuseItems('declaration.module', input, 'attributes', 'typescript lacks the feature JavaDeclarations');
+	refuseUnheld('declaration.module', input, ['attributes', 'name', 'statements']);
 	return b.internalModule({
 		name: input.name === undefined ? missing('declaration.module.name') : declaration_module$315_name(input.name),
 		body:
@@ -192043,7 +193455,8 @@ const declaration_module_external$314 = (
 		declaration_module_external$Slots
 	>
 ): ReturnType<typeof b.module> => {
-	refuseUnheld('declaration.module.external', input, ['name', 'statements']);
+	refuseItems('declaration.module.external', input, 'attributes', 'typescript lacks the feature JavaDeclarations');
+	refuseUnheld('declaration.module.external', input, ['attributes', 'name', 'statements']);
 	return b.module({
 		name: declaration_module_external$314_name(input.name),
 		body:
@@ -192055,7 +193468,8 @@ const declaration_module_external$314 = (
 const declaration_module_global$388 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.module.global', 'global'>, declaration_module_global$Slots>
 ): ReturnType<typeof b.globalModuleDeclaration> => {
-	refuseUnheld('declaration.module.global', input, ['statements']);
+	refuseItems('declaration.module.global', input, 'attributes', 'typescript lacks the feature JavaDeclarations');
+	refuseUnheld('declaration.module.global', input, ['attributes', 'statements']);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.globalModuleDeclaration(
@@ -192073,7 +193487,14 @@ const declaration_parameter$327 = (
 		declaration_parameter$328_327_478$Slots
 	>
 ): Built$RequiredParameter.Bound => {
-	refuseUnheld('declaration.parameter', input, ['attributes', 'default', 'name', 'type'], ['override', 'readonly']);
+	refuseItems('declaration.parameter', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.parameter', input, 'names', 'typescript lacks the feature GoDeclarations');
+	refuseUnheld(
+		'declaration.parameter',
+		input,
+		['attributes', 'default', 'dimensions', 'name', 'names', 'type'],
+		['override', 'readonly']
+	);
 	return b.requiredParameter({
 		attributes: (input.attributes ?? []).map(declaration_parameter$327_attributes),
 		name: input.name === undefined ? missing('declaration.parameter.name') : declaration_parameter$327_name(input.name),
@@ -192089,10 +193510,12 @@ const declaration_parameter$328 = (
 		declaration_parameter$328_327_478$Slots
 	>
 ): ReturnType<typeof b.optionalParameter> => {
+	refuseItems('declaration.parameter', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.parameter', input, 'names', 'typescript lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.parameter',
 		input,
-		['attributes', 'default', 'name', 'type'],
+		['attributes', 'default', 'dimensions', 'name', 'names', 'type'],
 		['optional', 'override', 'readonly']
 	);
 	return b.optionalParameter({
@@ -192107,7 +193530,14 @@ const declaration_parameter$328 = (
 const declaration_parameter$461 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.parameter', 'parameter'>, declaration_parameter$461$Slots>
 ): ReturnType<typeof b.setterParameter> => {
-	refuseUnheld('declaration.parameter', input, ['attributes', 'name', 'type'], ['override', 'readonly']);
+	refuseItems('declaration.parameter', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.parameter', input, 'names', 'typescript lacks the feature GoDeclarations');
+	refuseUnheld(
+		'declaration.parameter',
+		input,
+		['attributes', 'dimensions', 'name', 'names', 'type'],
+		['override', 'readonly']
+	);
 	return b.setterParameter({
 		decorators: (input.attributes ?? []).map(declaration_parameter$461_attributes),
 		pattern:
@@ -192123,7 +193553,14 @@ const declaration_parameter$478 = (
 		declaration_parameter$328_327_478$Slots
 	>
 ): Built$RequiredParameter.Bound => {
-	refuseUnheld('declaration.parameter', input, ['attributes', 'default', 'name', 'type'], ['override', 'readonly']);
+	refuseItems('declaration.parameter', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.parameter', input, 'names', 'typescript lacks the feature GoDeclarations');
+	refuseUnheld(
+		'declaration.parameter',
+		input,
+		['attributes', 'default', 'dimensions', 'name', 'names', 'type'],
+		['override', 'readonly']
+	);
 	return b.requiredParameter({
 		attributes: (input.attributes ?? []).map(declaration_parameter$478_attributes),
 		name: input.name === undefined ? missing('declaration.parameter.name') : declaration_parameter$478_name(input.name),
@@ -192139,10 +193576,12 @@ const declaration_parameter_private$327 = (
 		declaration_parameter_private$328_327_478$Slots
 	>
 ): Built$RequiredParameter.Bound => {
+	refuseItems('declaration.parameter.private', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.parameter.private', input, 'names', 'typescript lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.parameter.private',
 		input,
-		['attributes', 'default', 'name', 'type'],
+		['attributes', 'default', 'dimensions', 'name', 'names', 'type'],
 		['override', 'readonly']
 	);
 	return b.requiredParameter({
@@ -192164,10 +193603,12 @@ const declaration_parameter_private$328 = (
 		declaration_parameter_private$328_327_478$Slots
 	>
 ): ReturnType<typeof b.optionalParameter> => {
+	refuseItems('declaration.parameter.private', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.parameter.private', input, 'names', 'typescript lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.parameter.private',
 		input,
-		['attributes', 'default', 'name', 'type'],
+		['attributes', 'default', 'dimensions', 'name', 'names', 'type'],
 		['optional', 'override', 'readonly']
 	);
 	return b.optionalParameter({
@@ -192189,7 +193630,14 @@ const declaration_parameter_private$461 = (
 		declaration_parameter_private$461$Slots
 	>
 ): ReturnType<typeof b.setterParameter> => {
-	refuseUnheld('declaration.parameter.private', input, ['attributes', 'name', 'type'], ['override', 'readonly']);
+	refuseItems('declaration.parameter.private', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.parameter.private', input, 'names', 'typescript lacks the feature GoDeclarations');
+	refuseUnheld(
+		'declaration.parameter.private',
+		input,
+		['attributes', 'dimensions', 'name', 'names', 'type'],
+		['override', 'readonly']
+	);
 	return b.setterParameter({
 		decorators: (input.attributes ?? []).map(declaration_parameter_private$461_attributes),
 		pattern:
@@ -192208,10 +193656,12 @@ const declaration_parameter_private$478 = (
 		declaration_parameter_private$328_327_478$Slots
 	>
 ): Built$RequiredParameter.Bound => {
+	refuseItems('declaration.parameter.private', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.parameter.private', input, 'names', 'typescript lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.parameter.private',
 		input,
-		['attributes', 'default', 'name', 'type'],
+		['attributes', 'default', 'dimensions', 'name', 'names', 'type'],
 		['override', 'readonly']
 	);
 	return b.requiredParameter({
@@ -192233,10 +193683,12 @@ const declaration_parameter_protected$327 = (
 		declaration_parameter_protected$328_327_478$Slots
 	>
 ): Built$RequiredParameter.Bound => {
+	refuseItems('declaration.parameter.protected', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.parameter.protected', input, 'names', 'typescript lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.parameter.protected',
 		input,
-		['attributes', 'default', 'name', 'type'],
+		['attributes', 'default', 'dimensions', 'name', 'names', 'type'],
 		['override', 'readonly']
 	);
 	return b.requiredParameter({
@@ -192258,10 +193710,12 @@ const declaration_parameter_protected$328 = (
 		declaration_parameter_protected$328_327_478$Slots
 	>
 ): ReturnType<typeof b.optionalParameter> => {
+	refuseItems('declaration.parameter.protected', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.parameter.protected', input, 'names', 'typescript lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.parameter.protected',
 		input,
-		['attributes', 'default', 'name', 'type'],
+		['attributes', 'default', 'dimensions', 'name', 'names', 'type'],
 		['optional', 'override', 'readonly']
 	);
 	return b.optionalParameter({
@@ -192283,7 +193737,14 @@ const declaration_parameter_protected$461 = (
 		declaration_parameter_protected$461$Slots
 	>
 ): ReturnType<typeof b.setterParameter> => {
-	refuseUnheld('declaration.parameter.protected', input, ['attributes', 'name', 'type'], ['override', 'readonly']);
+	refuseItems('declaration.parameter.protected', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.parameter.protected', input, 'names', 'typescript lacks the feature GoDeclarations');
+	refuseUnheld(
+		'declaration.parameter.protected',
+		input,
+		['attributes', 'dimensions', 'name', 'names', 'type'],
+		['override', 'readonly']
+	);
 	return b.setterParameter({
 		decorators: (input.attributes ?? []).map(declaration_parameter_protected$461_attributes),
 		pattern:
@@ -192302,10 +193763,12 @@ const declaration_parameter_protected$478 = (
 		declaration_parameter_protected$328_327_478$Slots
 	>
 ): Built$RequiredParameter.Bound => {
+	refuseItems('declaration.parameter.protected', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.parameter.protected', input, 'names', 'typescript lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.parameter.protected',
 		input,
-		['attributes', 'default', 'name', 'type'],
+		['attributes', 'default', 'dimensions', 'name', 'names', 'type'],
 		['override', 'readonly']
 	);
 	return b.requiredParameter({
@@ -192327,10 +193790,12 @@ const declaration_parameter_public$327 = (
 		declaration_parameter_public$328_327_478$Slots
 	>
 ): Built$RequiredParameter.Bound => {
+	refuseItems('declaration.parameter.public', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.parameter.public', input, 'names', 'typescript lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.parameter.public',
 		input,
-		['attributes', 'default', 'name', 'type'],
+		['attributes', 'default', 'dimensions', 'name', 'names', 'type'],
 		['override', 'readonly']
 	);
 	return b.requiredParameter({
@@ -192352,10 +193817,12 @@ const declaration_parameter_public$328 = (
 		declaration_parameter_public$328_327_478$Slots
 	>
 ): ReturnType<typeof b.optionalParameter> => {
+	refuseItems('declaration.parameter.public', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.parameter.public', input, 'names', 'typescript lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.parameter.public',
 		input,
-		['attributes', 'default', 'name', 'type'],
+		['attributes', 'default', 'dimensions', 'name', 'names', 'type'],
 		['optional', 'override', 'readonly']
 	);
 	return b.optionalParameter({
@@ -192377,7 +193844,14 @@ const declaration_parameter_public$461 = (
 		declaration_parameter_public$461$Slots
 	>
 ): ReturnType<typeof b.setterParameter> => {
-	refuseUnheld('declaration.parameter.public', input, ['attributes', 'name', 'type'], ['override', 'readonly']);
+	refuseItems('declaration.parameter.public', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.parameter.public', input, 'names', 'typescript lacks the feature GoDeclarations');
+	refuseUnheld(
+		'declaration.parameter.public',
+		input,
+		['attributes', 'dimensions', 'name', 'names', 'type'],
+		['override', 'readonly']
+	);
 	return b.setterParameter({
 		decorators: (input.attributes ?? []).map(declaration_parameter_public$461_attributes),
 		pattern:
@@ -192396,10 +193870,12 @@ const declaration_parameter_public$478 = (
 		declaration_parameter_public$328_327_478$Slots
 	>
 ): Built$RequiredParameter.Bound => {
+	refuseItems('declaration.parameter.public', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.parameter.public', input, 'names', 'typescript lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.parameter.public',
 		input,
-		['attributes', 'default', 'name', 'type'],
+		['attributes', 'default', 'dimensions', 'name', 'names', 'type'],
 		['override', 'readonly']
 	);
 	return b.requiredParameter({
@@ -192418,7 +193894,14 @@ const declaration_parameter_public$478 = (
 const declaration_parameter_receiver$514 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
 ): ReturnType<typeof b.receiverParameterDeclaration> => {
-	refuseUnheld('declaration.parameter.receiver', input, ['attributes', 'default', 'type'], ['override', 'readonly']);
+	refuseItems('declaration.parameter.receiver', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.parameter.receiver', input, 'names', 'typescript lacks the feature GoDeclarations');
+	refuseUnheld(
+		'declaration.parameter.receiver',
+		input,
+		['attributes', 'default', 'dimensions', 'names', 'type'],
+		['override', 'readonly']
+	);
 	return b.receiverParameterDeclaration({
 		attributes: (input.attributes ?? []).map(declaration_parameter_receiver$514_attributes),
 		type: input.type === undefined ? undefined : declaration_parameter_receiver$514_type(input.type),
@@ -192433,12 +193916,18 @@ const declaration_type_class$248 = (
 		declaration_type_class$Slots
 	>
 ): ReturnType<typeof b.classDeclaration> => {
+	refuseItems('declaration.type.class', input, 'bases', 'typescript lacks the feature BaseLists');
+	refuseItems('declaration.type.class', input, 'bounds', 'typescript lacks the feature ClassWhereClauses');
+	refuseItems('declaration.type.class', input, 'permitting', 'typescript lacks the feature JavaDeclarations');
 	refuseUnheld('declaration.type.class', input, [
 		'attributes',
+		'bases',
+		'bounds',
 		'extends',
 		'implements',
 		'members',
 		'name',
+		'permitting',
 		'typeParameters'
 	]);
 	if (input.members === undefined) return missing('declaration.type.class.members');
@@ -192522,10 +194011,13 @@ const declaration_type_class$313 = (
 		declaration_type_class$Slots
 	>
 ): ReturnType<typeof b.abstractClassDeclaration> => {
+	refuseItems('declaration.type.class', input, 'bases', 'typescript lacks the feature BaseLists');
+	refuseItems('declaration.type.class', input, 'bounds', 'typescript lacks the feature ClassWhereClauses');
+	refuseItems('declaration.type.class', input, 'permitting', 'typescript lacks the feature JavaDeclarations');
 	refuseUnheld(
 		'declaration.type.class',
 		input,
-		['attributes', 'extends', 'implements', 'members', 'name', 'typeParameters'],
+		['attributes', 'bases', 'bounds', 'extends', 'implements', 'members', 'name', 'permitting', 'typeParameters'],
 		['abstract']
 	);
 	if (input.members === undefined) return missing('declaration.type.class.members');
@@ -192606,7 +194098,16 @@ const declaration_type_class$313 = (
 const declaration_type_enum$321 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 ): ReturnType<typeof b.enumDeclaration> => {
-	refuseUnheld('declaration.type.enum', input, ['members', 'name'], ['const']);
+	refuseItems('declaration.type.enum', input, 'attributes', 'typescript lacks the feature TypeAttributes');
+	refuseItems('declaration.type.enum', input, 'bounds', 'typescript lacks the feature ItemWhereClauses');
+	refuseItems('declaration.type.enum', input, 'implements', 'typescript lacks the feature EnumConformance');
+	refuseItems('declaration.type.enum', input, 'typeParameters', 'typescript lacks the feature GenericItems');
+	refuseUnheld(
+		'declaration.type.enum',
+		input,
+		['attributes', 'bounds', 'implements', 'members', 'name', 'typeParameters'],
+		['const']
+	);
 	if (input.members === undefined) return missing('declaration.type.enum.members');
 	const members$first = (input.members ?? [])[0];
 	const members$rest = (input.members ?? []).slice(1);
@@ -192626,7 +194127,18 @@ const declaration_type_enum$321 = (
 const declaration_type_interface$319 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 ): ReturnType<typeof b.interfaceDeclaration> => {
-	refuseUnheld('declaration.type.interface', input, ['extends', 'members', 'name', 'typeParameters']);
+	refuseItems('declaration.type.interface', input, 'attributes', 'typescript lacks the feature TypeAttributes');
+	refuseItems('declaration.type.interface', input, 'bounds', 'typescript lacks the feature WhereClauses');
+	refuseItems('declaration.type.interface', input, 'permitting', 'typescript lacks the feature JavaDeclarations');
+	refuseUnheld('declaration.type.interface', input, [
+		'attributes',
+		'bounds',
+		'extends',
+		'members',
+		'name',
+		'permitting',
+		'typeParameters'
+	]);
 	if (input.members === undefined) return missing('declaration.type.interface.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -192667,10 +194179,12 @@ const declaration_type_interface$319 = (
 const declaration_type_parameter$363 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
 ): ReturnType<typeof b.typeParameter> => {
+	refuseItems('declaration.type_parameter', input, 'attributes', 'typescript lacks the feature EnumMemberAttributes');
+	refuseItems('declaration.type_parameter', input, 'names', 'typescript lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.type_parameter',
 		input,
-		['bounds', 'default', 'name'],
+		['attributes', 'bounds', 'default', 'name', 'names'],
 		['const', 'contravariant', 'covariant']
 	);
 	const bounds$only = declaration_type_parameter$363_bounds$only(input.bounds);
@@ -192697,7 +194211,8 @@ const declaration_type_type_alias$324 = (
 		declaration_type_type_alias$Slots
 	>
 ): ReturnType<typeof b.typeAliasDeclaration> => {
-	refuseUnheld('declaration.type.type_alias', input, ['name', 'typeParameters', 'value']);
+	refuseItems('declaration.type.type_alias', input, 'bounds', 'typescript lacks the feature ItemWhereClauses');
+	refuseUnheld('declaration.type.type_alias', input, ['bounds', 'name', 'typeParameters', 'value']);
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	return b.typeAliasDeclaration({
@@ -192726,7 +194241,16 @@ const declaration_type_type_alias$324 = (
 const declaration_variable$211 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable', 'variable'>, declaration_variable$211$Slots>
 ): ReturnType<typeof b.usingDeclaration> => {
-	refuseUnheld('declaration.variable', input, ['declarators'], ['async', 'disposable']);
+	refuseItems('declaration.variable', input, 'attributes', 'typescript lacks the feature JavaDeclarations');
+	refuseItems('declaration.variable', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.variable', input, 'names', 'typescript lacks the feature GoDeclarations');
+	refuseItems('declaration.variable', input, 'values', 'typescript lacks the feature GoDeclarations');
+	refuseUnheld(
+		'declaration.variable',
+		input,
+		['attributes', 'declarators', 'dimensions', 'names', 'values'],
+		['async', 'disposable']
+	);
 	if (input.declarators === undefined) return missing('declaration.variable.declarators');
 	return b.usingDeclaration({
 		declarators: atLeast(
@@ -192740,7 +194264,11 @@ const declaration_variable$211 = (
 const declaration_variable$418 = (
 	input: PathInput<TypeScriptMap, 'declaration.variable', 'variable'>
 ): ReturnType<typeof b.forBinding> => {
-	refuseUnheld('declaration.variable', input, ['name']);
+	refuseItems('declaration.variable', input, 'attributes', 'typescript lacks the feature JavaDeclarations');
+	refuseItems('declaration.variable', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.variable', input, 'names', 'typescript lacks the feature GoDeclarations');
+	refuseItems('declaration.variable', input, 'values', 'typescript lacks the feature GoDeclarations');
+	refuseUnheld('declaration.variable', input, ['attributes', 'dimensions', 'name', 'names', 'values']);
 	return b.forBinding(
 		input.name === undefined ? missing('declaration.variable.name') : declaration_variable$418_name(input.name)
 	);
@@ -192748,7 +194276,11 @@ const declaration_variable$418 = (
 const declaration_variable$443 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable', 'variable'>, declaration_variable$444_443$Slots>
 ): ReturnType<typeof b.variableDeclaratorPlain> => {
-	refuseUnheld('declaration.variable', input, ['name', 'type', 'value']);
+	refuseItems('declaration.variable', input, 'attributes', 'typescript lacks the feature JavaDeclarations');
+	refuseItems('declaration.variable', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.variable', input, 'names', 'typescript lacks the feature GoDeclarations');
+	refuseItems('declaration.variable', input, 'values', 'typescript lacks the feature GoDeclarations');
+	refuseUnheld('declaration.variable', input, ['attributes', 'dimensions', 'name', 'names', 'type', 'value', 'values']);
 	return b.variableDeclaratorPlain({
 		name: input.name === undefined ? missing('declaration.variable.name') : declaration_variable$443_name(input.name),
 		type: input.type === undefined ? undefined : declaration_variable$443_type(input.type),
@@ -192758,7 +194290,16 @@ const declaration_variable$443 = (
 const declaration_variable$444 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable', 'variable'>, declaration_variable$444_443$Slots>
 ): ReturnType<typeof b.variableDeclaratorDefinite> => {
-	refuseUnheld('declaration.variable', input, ['name', 'type'], ['definite']);
+	refuseItems('declaration.variable', input, 'attributes', 'typescript lacks the feature JavaDeclarations');
+	refuseItems('declaration.variable', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.variable', input, 'names', 'typescript lacks the feature GoDeclarations');
+	refuseItems('declaration.variable', input, 'values', 'typescript lacks the feature GoDeclarations');
+	refuseUnheld(
+		'declaration.variable',
+		input,
+		['attributes', 'dimensions', 'name', 'names', 'type', 'values'],
+		['definite']
+	);
 	return b.variableDeclaratorDefinite({
 		name: input.name === undefined ? missing('declaration.variable.name') : declaration_variable$444_name(input.name),
 		type: input.type === undefined ? missing('declaration.variable.type') : declaration_variable$444_type(input.type)
@@ -192767,7 +194308,16 @@ const declaration_variable$444 = (
 const declaration_variable$449 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable', 'variable'>, declaration_variable$449$Slots>
 ): ReturnType<typeof b.forDeclarationDisposable> => {
-	refuseUnheld('declaration.variable', input, ['declarators'], ['async', 'disposable']);
+	refuseItems('declaration.variable', input, 'attributes', 'typescript lacks the feature JavaDeclarations');
+	refuseItems('declaration.variable', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.variable', input, 'names', 'typescript lacks the feature GoDeclarations');
+	refuseItems('declaration.variable', input, 'values', 'typescript lacks the feature GoDeclarations');
+	refuseUnheld(
+		'declaration.variable',
+		input,
+		['attributes', 'declarators', 'dimensions', 'names', 'values'],
+		['async', 'disposable']
+	);
 	if (input.declarators === undefined) return missing('declaration.variable.declarators');
 	const declarators$only = declaration_variable$449_declarators$only(input.declarators);
 	if (declarators$only !== undefined)
@@ -192782,7 +194332,16 @@ const declaration_variable$449 = (
 const declaration_variable$452 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable', 'variable'>, declaration_variable$452$Slots>
 ): ReturnType<typeof b.forInitializerDisposable> => {
-	refuseUnheld('declaration.variable', input, ['declarators'], ['async', 'disposable']);
+	refuseItems('declaration.variable', input, 'attributes', 'typescript lacks the feature JavaDeclarations');
+	refuseItems('declaration.variable', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.variable', input, 'names', 'typescript lacks the feature GoDeclarations');
+	refuseItems('declaration.variable', input, 'values', 'typescript lacks the feature GoDeclarations');
+	refuseUnheld(
+		'declaration.variable',
+		input,
+		['attributes', 'declarators', 'dimensions', 'names', 'values'],
+		['async', 'disposable']
+	);
 	if (input.declarators === undefined) return missing('declaration.variable.declarators');
 	return b.forInitializerDisposable({
 		declarators: atLeast(
@@ -192799,7 +194358,11 @@ const declaration_variable_constant$210 = (
 		declaration_variable_constant$Slots
 	>
 ): ReturnType<typeof b.lexicalDeclaration> => {
-	refuseUnheld('declaration.variable.constant', input, ['declarators']);
+	refuseItems('declaration.variable.constant', input, 'attributes', 'typescript lacks the feature JavaDeclarations');
+	refuseItems('declaration.variable.constant', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.variable.constant', input, 'names', 'typescript lacks the feature GoDeclarations');
+	refuseItems('declaration.variable.constant', input, 'values', 'typescript lacks the feature GoDeclarations');
+	refuseUnheld('declaration.variable.constant', input, ['attributes', 'declarators', 'dimensions', 'names', 'values']);
 	if (input.declarators === undefined) return missing('declaration.variable.constant.declarators');
 	return b.lexicalDeclaration({
 		declarators: atLeast(
@@ -192816,7 +194379,11 @@ const declaration_variable_constant$448 = (
 		declaration_variable_constant$448$Slots
 	>
 ): ReturnType<typeof b.forDeclarationBlockScoped> => {
-	refuseUnheld('declaration.variable.constant', input, ['declarators']);
+	refuseItems('declaration.variable.constant', input, 'attributes', 'typescript lacks the feature JavaDeclarations');
+	refuseItems('declaration.variable.constant', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.variable.constant', input, 'names', 'typescript lacks the feature GoDeclarations');
+	refuseItems('declaration.variable.constant', input, 'values', 'typescript lacks the feature GoDeclarations');
+	refuseUnheld('declaration.variable.constant', input, ['attributes', 'declarators', 'dimensions', 'names', 'values']);
 	if (input.declarators === undefined) return missing('declaration.variable.constant.declarators');
 	const declarators$only = declaration_variable_constant$448_declarators$only(input.declarators);
 	if (declarators$only !== undefined) return b.forDeclarationBlockScoped({ declarators: declarators$only, kind: 12 });
@@ -192832,7 +194399,11 @@ const declaration_variable_constant$450 = (
 		declaration_variable_constant$450$Slots
 	>
 ): ReturnType<typeof b.forInitializerBlockScoped> => {
-	refuseUnheld('declaration.variable.constant', input, ['declarators']);
+	refuseItems('declaration.variable.constant', input, 'attributes', 'typescript lacks the feature JavaDeclarations');
+	refuseItems('declaration.variable.constant', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.variable.constant', input, 'names', 'typescript lacks the feature GoDeclarations');
+	refuseItems('declaration.variable.constant', input, 'values', 'typescript lacks the feature GoDeclarations');
+	refuseUnheld('declaration.variable.constant', input, ['attributes', 'declarators', 'dimensions', 'names', 'values']);
 	if (input.declarators === undefined) return missing('declaration.variable.constant.declarators');
 	return b.forInitializerBlockScoped({
 		declarators: atLeast(
@@ -192849,7 +194420,19 @@ const declaration_variable_pattern$418 = (
 		declaration_variable_pattern$418$Slots
 	>
 ): ReturnType<typeof b.forBinding> => {
-	refuseUnheld('declaration.variable.pattern', input, ['name']);
+	refuseItems('declaration.variable.pattern', input, 'attributes', 'typescript lacks the feature JavaDeclarations');
+	refuseItems('declaration.variable.pattern', input, 'declarators');
+	refuseItems('declaration.variable.pattern', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.variable.pattern', input, 'names', 'typescript lacks the feature GoDeclarations');
+	refuseItems('declaration.variable.pattern', input, 'values', 'typescript lacks the feature GoDeclarations');
+	refuseUnheld('declaration.variable.pattern', input, [
+		'attributes',
+		'declarators',
+		'dimensions',
+		'name',
+		'names',
+		'values'
+	]);
 	return b.forBinding(declaration_variable_pattern$418_name(input.name));
 };
 const declaration_variable_pattern$443 = (
@@ -192858,7 +194441,21 @@ const declaration_variable_pattern$443 = (
 		declaration_variable_pattern$Slots
 	>
 ): ReturnType<typeof b.variableDeclaratorPlain> => {
-	refuseUnheld('declaration.variable.pattern', input, ['name', 'type', 'value']);
+	refuseItems('declaration.variable.pattern', input, 'attributes', 'typescript lacks the feature JavaDeclarations');
+	refuseItems('declaration.variable.pattern', input, 'declarators');
+	refuseItems('declaration.variable.pattern', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.variable.pattern', input, 'names', 'typescript lacks the feature GoDeclarations');
+	refuseItems('declaration.variable.pattern', input, 'values', 'typescript lacks the feature GoDeclarations');
+	refuseUnheld('declaration.variable.pattern', input, [
+		'attributes',
+		'declarators',
+		'dimensions',
+		'name',
+		'names',
+		'type',
+		'value',
+		'values'
+	]);
 	return b.variableDeclaratorPlain({
 		name: declaration_variable_pattern$443_name(input.name),
 		type: input.type === undefined ? undefined : declaration_variable_pattern$443_type(input.type),
@@ -192871,7 +194468,22 @@ const declaration_variable_reassignable$210 = (
 		declaration_variable_reassignable$Slots
 	>
 ): ReturnType<typeof b.lexicalDeclaration> => {
-	refuseUnheld('declaration.variable.reassignable', input, ['declarators']);
+	refuseItems(
+		'declaration.variable.reassignable',
+		input,
+		'attributes',
+		'typescript lacks the feature JavaDeclarations'
+	);
+	refuseItems('declaration.variable.reassignable', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.variable.reassignable', input, 'names', 'typescript lacks the feature GoDeclarations');
+	refuseItems('declaration.variable.reassignable', input, 'values', 'typescript lacks the feature GoDeclarations');
+	refuseUnheld('declaration.variable.reassignable', input, [
+		'attributes',
+		'declarators',
+		'dimensions',
+		'names',
+		'values'
+	]);
 	if (input.declarators === undefined) return missing('declaration.variable.reassignable.declarators');
 	return b.lexicalDeclaration({
 		declarators: atLeast(
@@ -192888,7 +194500,22 @@ const declaration_variable_reassignable$448 = (
 		declaration_variable_reassignable$448$Slots
 	>
 ): ReturnType<typeof b.forDeclarationBlockScoped> => {
-	refuseUnheld('declaration.variable.reassignable', input, ['declarators']);
+	refuseItems(
+		'declaration.variable.reassignable',
+		input,
+		'attributes',
+		'typescript lacks the feature JavaDeclarations'
+	);
+	refuseItems('declaration.variable.reassignable', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.variable.reassignable', input, 'names', 'typescript lacks the feature GoDeclarations');
+	refuseItems('declaration.variable.reassignable', input, 'values', 'typescript lacks the feature GoDeclarations');
+	refuseUnheld('declaration.variable.reassignable', input, [
+		'attributes',
+		'declarators',
+		'dimensions',
+		'names',
+		'values'
+	]);
 	if (input.declarators === undefined) return missing('declaration.variable.reassignable.declarators');
 	const declarators$only = declaration_variable_reassignable$448_declarators$only(input.declarators);
 	if (declarators$only !== undefined) return b.forDeclarationBlockScoped({ declarators: declarators$only, kind: 69 });
@@ -192904,7 +194531,22 @@ const declaration_variable_reassignable$450 = (
 		declaration_variable_reassignable$450$Slots
 	>
 ): ReturnType<typeof b.forInitializerBlockScoped> => {
-	refuseUnheld('declaration.variable.reassignable', input, ['declarators']);
+	refuseItems(
+		'declaration.variable.reassignable',
+		input,
+		'attributes',
+		'typescript lacks the feature JavaDeclarations'
+	);
+	refuseItems('declaration.variable.reassignable', input, 'dimensions', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('declaration.variable.reassignable', input, 'names', 'typescript lacks the feature GoDeclarations');
+	refuseItems('declaration.variable.reassignable', input, 'values', 'typescript lacks the feature GoDeclarations');
+	refuseUnheld('declaration.variable.reassignable', input, [
+		'attributes',
+		'declarators',
+		'dimensions',
+		'names',
+		'values'
+	]);
 	if (input.declarators === undefined) return missing('declaration.variable.reassignable.declarators');
 	return b.forInitializerBlockScoped({
 		declarators: atLeast(
@@ -192921,7 +194563,37 @@ const declaration_variable_reassignable_function_scoped$209 = (
 		declaration_variable_reassignable_function_scoped$Slots
 	>
 ): ReturnType<typeof b.variableDeclaration> => {
-	refuseUnheld('declaration.variable.reassignable.function_scoped', input, ['declarators']);
+	refuseItems(
+		'declaration.variable.reassignable.function_scoped',
+		input,
+		'attributes',
+		'typescript lacks the feature JavaDeclarations'
+	);
+	refuseItems(
+		'declaration.variable.reassignable.function_scoped',
+		input,
+		'dimensions',
+		'typescript lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.variable.reassignable.function_scoped',
+		input,
+		'names',
+		'typescript lacks the feature GoDeclarations'
+	);
+	refuseItems(
+		'declaration.variable.reassignable.function_scoped',
+		input,
+		'values',
+		'typescript lacks the feature GoDeclarations'
+	);
+	refuseUnheld('declaration.variable.reassignable.function_scoped', input, [
+		'attributes',
+		'declarators',
+		'dimensions',
+		'names',
+		'values'
+	]);
 	if (input.declarators === undefined) return missing('declaration.variable.reassignable.function_scoped.declarators');
 	return b.variableDeclaration(
 		...atLeast(
@@ -192937,7 +194609,37 @@ const declaration_variable_reassignable_function_scoped$447 = (
 		declaration_variable_reassignable_function_scoped$447$Slots
 	>
 ): ReturnType<typeof b.forDeclarationFunctionScoped> => {
-	refuseUnheld('declaration.variable.reassignable.function_scoped', input, ['declarators']);
+	refuseItems(
+		'declaration.variable.reassignable.function_scoped',
+		input,
+		'attributes',
+		'typescript lacks the feature JavaDeclarations'
+	);
+	refuseItems(
+		'declaration.variable.reassignable.function_scoped',
+		input,
+		'dimensions',
+		'typescript lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.variable.reassignable.function_scoped',
+		input,
+		'names',
+		'typescript lacks the feature GoDeclarations'
+	);
+	refuseItems(
+		'declaration.variable.reassignable.function_scoped',
+		input,
+		'values',
+		'typescript lacks the feature GoDeclarations'
+	);
+	refuseUnheld('declaration.variable.reassignable.function_scoped', input, [
+		'attributes',
+		'declarators',
+		'dimensions',
+		'names',
+		'values'
+	]);
 	if (input.declarators === undefined) return missing('declaration.variable.reassignable.function_scoped.declarators');
 	const declarators$only = declaration_variable_reassignable_function_scoped$447_declarators$only(input.declarators);
 	if (declarators$only !== undefined) return b.forDeclarationFunctionScoped(declarators$only);
@@ -192954,7 +194656,37 @@ const declaration_variable_reassignable_function_scoped$451 = (
 		declaration_variable_reassignable_function_scoped$451$Slots
 	>
 ): ReturnType<typeof b.forInitializerFunctionScoped> => {
-	refuseUnheld('declaration.variable.reassignable.function_scoped', input, ['declarators']);
+	refuseItems(
+		'declaration.variable.reassignable.function_scoped',
+		input,
+		'attributes',
+		'typescript lacks the feature JavaDeclarations'
+	);
+	refuseItems(
+		'declaration.variable.reassignable.function_scoped',
+		input,
+		'dimensions',
+		'typescript lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.variable.reassignable.function_scoped',
+		input,
+		'names',
+		'typescript lacks the feature GoDeclarations'
+	);
+	refuseItems(
+		'declaration.variable.reassignable.function_scoped',
+		input,
+		'values',
+		'typescript lacks the feature GoDeclarations'
+	);
+	refuseUnheld('declaration.variable.reassignable.function_scoped', input, [
+		'attributes',
+		'declarators',
+		'dimensions',
+		'names',
+		'values'
+	]);
 	if (input.declarators === undefined) return missing('declaration.variable.reassignable.function_scoped.declarators');
 	return b.forInitializerFunctionScoped(
 		...atLeast(
@@ -193009,7 +194741,9 @@ const element_template_substitution$341 = (
 const expression_assignment$264 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
 ): ReturnType<typeof b.assignmentExpression> => {
-	refuseUnheld('expression.assignment', input, ['left', 'right']);
+	refuseItems('expression.assignment', input, 'targets', 'typescript lacks the feature GoExpressions');
+	refuseItems('expression.assignment', input, 'values', 'typescript lacks the feature GoExpressions');
+	refuseUnheld('expression.assignment', input, ['left', 'right', 'targets', 'values']);
 	return b.assignmentExpression({
 		left: input.left === undefined ? missing('expression.assignment.left') : expression_assignment$264_left(input.left),
 		right:
@@ -193022,7 +194756,9 @@ const expression_assignment_compound_add$266 = (
 		expression_assignment_compound_add$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	refuseUnheld('expression.assignment.compound.add', input, ['left', 'right']);
+	refuseItems('expression.assignment.compound.add', input, 'targets', 'typescript lacks the feature GoExpressions');
+	refuseItems('expression.assignment.compound.add', input, 'values', 'typescript lacks the feature GoExpressions');
+	refuseUnheld('expression.assignment.compound.add', input, ['left', 'right', 'targets', 'values']);
 	return b.augmentedAssignmentExpression({
 		left: expression_assignment_compound_add$266_left(input.left),
 		right: expression_assignment_compound_add$266_right(input.right),
@@ -193035,7 +194771,9 @@ const expression_assignment_compound_and$266 = (
 		expression_assignment_compound_and$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	refuseUnheld('expression.assignment.compound.and', input, ['left', 'right']);
+	refuseItems('expression.assignment.compound.and', input, 'targets', 'typescript lacks the feature GoExpressions');
+	refuseItems('expression.assignment.compound.and', input, 'values', 'typescript lacks the feature GoExpressions');
+	refuseUnheld('expression.assignment.compound.and', input, ['left', 'right', 'targets', 'values']);
 	return b.augmentedAssignmentExpression({
 		left: expression_assignment_compound_and$266_left(input.left),
 		right: expression_assignment_compound_and$266_right(input.right),
@@ -193048,7 +194786,19 @@ const expression_assignment_compound_bitwise_and$266 = (
 		expression_assignment_compound_bitwise_and$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	refuseUnheld('expression.assignment.compound.bitwise_and', input, ['left', 'right']);
+	refuseItems(
+		'expression.assignment.compound.bitwise_and',
+		input,
+		'targets',
+		'typescript lacks the feature GoExpressions'
+	);
+	refuseItems(
+		'expression.assignment.compound.bitwise_and',
+		input,
+		'values',
+		'typescript lacks the feature GoExpressions'
+	);
+	refuseUnheld('expression.assignment.compound.bitwise_and', input, ['left', 'right', 'targets', 'values']);
 	return b.augmentedAssignmentExpression({
 		left: expression_assignment_compound_bitwise_and$266_left(input.left),
 		right: expression_assignment_compound_bitwise_and$266_right(input.right),
@@ -193061,7 +194811,19 @@ const expression_assignment_compound_bitwise_or$266 = (
 		expression_assignment_compound_bitwise_or$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	refuseUnheld('expression.assignment.compound.bitwise_or', input, ['left', 'right']);
+	refuseItems(
+		'expression.assignment.compound.bitwise_or',
+		input,
+		'targets',
+		'typescript lacks the feature GoExpressions'
+	);
+	refuseItems(
+		'expression.assignment.compound.bitwise_or',
+		input,
+		'values',
+		'typescript lacks the feature GoExpressions'
+	);
+	refuseUnheld('expression.assignment.compound.bitwise_or', input, ['left', 'right', 'targets', 'values']);
 	return b.augmentedAssignmentExpression({
 		left: expression_assignment_compound_bitwise_or$266_left(input.left),
 		right: expression_assignment_compound_bitwise_or$266_right(input.right),
@@ -193074,7 +194836,19 @@ const expression_assignment_compound_bitwise_xor$266 = (
 		expression_assignment_compound_bitwise_xor$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	refuseUnheld('expression.assignment.compound.bitwise_xor', input, ['left', 'right']);
+	refuseItems(
+		'expression.assignment.compound.bitwise_xor',
+		input,
+		'targets',
+		'typescript lacks the feature GoExpressions'
+	);
+	refuseItems(
+		'expression.assignment.compound.bitwise_xor',
+		input,
+		'values',
+		'typescript lacks the feature GoExpressions'
+	);
+	refuseUnheld('expression.assignment.compound.bitwise_xor', input, ['left', 'right', 'targets', 'values']);
 	return b.augmentedAssignmentExpression({
 		left: expression_assignment_compound_bitwise_xor$266_left(input.left),
 		right: expression_assignment_compound_bitwise_xor$266_right(input.right),
@@ -193087,7 +194861,14 @@ const expression_assignment_compound_coalesce$266 = (
 		expression_assignment_compound_coalesce$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	refuseUnheld('expression.assignment.compound.coalesce', input, ['left', 'right']);
+	refuseItems(
+		'expression.assignment.compound.coalesce',
+		input,
+		'targets',
+		'typescript lacks the feature GoExpressions'
+	);
+	refuseItems('expression.assignment.compound.coalesce', input, 'values', 'typescript lacks the feature GoExpressions');
+	refuseUnheld('expression.assignment.compound.coalesce', input, ['left', 'right', 'targets', 'values']);
 	return b.augmentedAssignmentExpression({
 		left: expression_assignment_compound_coalesce$266_left(input.left),
 		right: expression_assignment_compound_coalesce$266_right(input.right),
@@ -193100,7 +194881,9 @@ const expression_assignment_compound_divide$266 = (
 		expression_assignment_compound_divide$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	refuseUnheld('expression.assignment.compound.divide', input, ['left', 'right']);
+	refuseItems('expression.assignment.compound.divide', input, 'targets', 'typescript lacks the feature GoExpressions');
+	refuseItems('expression.assignment.compound.divide', input, 'values', 'typescript lacks the feature GoExpressions');
+	refuseUnheld('expression.assignment.compound.divide', input, ['left', 'right', 'targets', 'values']);
 	return b.augmentedAssignmentExpression({
 		left: expression_assignment_compound_divide$266_left(input.left),
 		right: expression_assignment_compound_divide$266_right(input.right),
@@ -193113,7 +194896,14 @@ const expression_assignment_compound_exponent$266 = (
 		expression_assignment_compound_exponent$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	refuseUnheld('expression.assignment.compound.exponent', input, ['left', 'right']);
+	refuseItems(
+		'expression.assignment.compound.exponent',
+		input,
+		'targets',
+		'typescript lacks the feature GoExpressions'
+	);
+	refuseItems('expression.assignment.compound.exponent', input, 'values', 'typescript lacks the feature GoExpressions');
+	refuseUnheld('expression.assignment.compound.exponent', input, ['left', 'right', 'targets', 'values']);
 	return b.augmentedAssignmentExpression({
 		left: expression_assignment_compound_exponent$266_left(input.left),
 		right: expression_assignment_compound_exponent$266_right(input.right),
@@ -193126,7 +194916,9 @@ const expression_assignment_compound_modulo$266 = (
 		expression_assignment_compound_modulo$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	refuseUnheld('expression.assignment.compound.modulo', input, ['left', 'right']);
+	refuseItems('expression.assignment.compound.modulo', input, 'targets', 'typescript lacks the feature GoExpressions');
+	refuseItems('expression.assignment.compound.modulo', input, 'values', 'typescript lacks the feature GoExpressions');
+	refuseUnheld('expression.assignment.compound.modulo', input, ['left', 'right', 'targets', 'values']);
 	return b.augmentedAssignmentExpression({
 		left: expression_assignment_compound_modulo$266_left(input.left),
 		right: expression_assignment_compound_modulo$266_right(input.right),
@@ -193139,7 +194931,14 @@ const expression_assignment_compound_multiply$266 = (
 		expression_assignment_compound_multiply$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	refuseUnheld('expression.assignment.compound.multiply', input, ['left', 'right']);
+	refuseItems(
+		'expression.assignment.compound.multiply',
+		input,
+		'targets',
+		'typescript lacks the feature GoExpressions'
+	);
+	refuseItems('expression.assignment.compound.multiply', input, 'values', 'typescript lacks the feature GoExpressions');
+	refuseUnheld('expression.assignment.compound.multiply', input, ['left', 'right', 'targets', 'values']);
 	return b.augmentedAssignmentExpression({
 		left: expression_assignment_compound_multiply$266_left(input.left),
 		right: expression_assignment_compound_multiply$266_right(input.right),
@@ -193152,7 +194951,9 @@ const expression_assignment_compound_or$266 = (
 		expression_assignment_compound_or$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	refuseUnheld('expression.assignment.compound.or', input, ['left', 'right']);
+	refuseItems('expression.assignment.compound.or', input, 'targets', 'typescript lacks the feature GoExpressions');
+	refuseItems('expression.assignment.compound.or', input, 'values', 'typescript lacks the feature GoExpressions');
+	refuseUnheld('expression.assignment.compound.or', input, ['left', 'right', 'targets', 'values']);
 	return b.augmentedAssignmentExpression({
 		left: expression_assignment_compound_or$266_left(input.left),
 		right: expression_assignment_compound_or$266_right(input.right),
@@ -193165,7 +194966,19 @@ const expression_assignment_compound_shift_left$266 = (
 		expression_assignment_compound_shift_left$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	refuseUnheld('expression.assignment.compound.shift_left', input, ['left', 'right']);
+	refuseItems(
+		'expression.assignment.compound.shift_left',
+		input,
+		'targets',
+		'typescript lacks the feature GoExpressions'
+	);
+	refuseItems(
+		'expression.assignment.compound.shift_left',
+		input,
+		'values',
+		'typescript lacks the feature GoExpressions'
+	);
+	refuseUnheld('expression.assignment.compound.shift_left', input, ['left', 'right', 'targets', 'values']);
 	return b.augmentedAssignmentExpression({
 		left: expression_assignment_compound_shift_left$266_left(input.left),
 		right: expression_assignment_compound_shift_left$266_right(input.right),
@@ -193178,7 +194991,19 @@ const expression_assignment_compound_shift_right$266 = (
 		expression_assignment_compound_shift_right$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	refuseUnheld('expression.assignment.compound.shift_right', input, ['left', 'right']);
+	refuseItems(
+		'expression.assignment.compound.shift_right',
+		input,
+		'targets',
+		'typescript lacks the feature GoExpressions'
+	);
+	refuseItems(
+		'expression.assignment.compound.shift_right',
+		input,
+		'values',
+		'typescript lacks the feature GoExpressions'
+	);
+	refuseUnheld('expression.assignment.compound.shift_right', input, ['left', 'right', 'targets', 'values']);
 	return b.augmentedAssignmentExpression({
 		left: expression_assignment_compound_shift_right$266_left(input.left),
 		right: expression_assignment_compound_shift_right$266_right(input.right),
@@ -193191,7 +195016,19 @@ const expression_assignment_compound_shift_right_unsigned$266 = (
 		expression_assignment_compound_shift_right_unsigned$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	refuseUnheld('expression.assignment.compound.shift_right_unsigned', input, ['left', 'right']);
+	refuseItems(
+		'expression.assignment.compound.shift_right_unsigned',
+		input,
+		'targets',
+		'typescript lacks the feature GoExpressions'
+	);
+	refuseItems(
+		'expression.assignment.compound.shift_right_unsigned',
+		input,
+		'values',
+		'typescript lacks the feature GoExpressions'
+	);
+	refuseUnheld('expression.assignment.compound.shift_right_unsigned', input, ['left', 'right', 'targets', 'values']);
 	return b.augmentedAssignmentExpression({
 		left: expression_assignment_compound_shift_right_unsigned$266_left(input.left),
 		right: expression_assignment_compound_shift_right_unsigned$266_right(input.right),
@@ -193204,7 +195041,14 @@ const expression_assignment_compound_subtract$266 = (
 		expression_assignment_compound_subtract$Slots
 	>
 ): ReturnType<typeof b.augmentedAssignmentExpression> => {
-	refuseUnheld('expression.assignment.compound.subtract', input, ['left', 'right']);
+	refuseItems(
+		'expression.assignment.compound.subtract',
+		input,
+		'targets',
+		'typescript lacks the feature GoExpressions'
+	);
+	refuseItems('expression.assignment.compound.subtract', input, 'values', 'typescript lacks the feature GoExpressions');
+	refuseUnheld('expression.assignment.compound.subtract', input, ['left', 'right', 'targets', 'values']);
 	return b.augmentedAssignmentExpression({
 		left: expression_assignment_compound_subtract$266_left(input.left),
 		right: expression_assignment_compound_subtract$266_right(input.right),
@@ -193750,7 +195594,8 @@ const expression_call$435 = (
 const expression_call_construct$259 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
 ): ReturnType<typeof b.newExpression> => {
-	refuseUnheld('expression.call.construct', input, ['arguments', 'callee', 'typeArguments']);
+	refuseItems('expression.call.construct', input, 'attributes', 'typescript lacks the feature JavaExpressions');
+	refuseUnheld('expression.call.construct', input, ['arguments', 'attributes', 'callee', 'typeArguments']);
 	if (input.arguments === undefined) return missing('expression.call.construct.arguments');
 	const typeArguments$first = (input.typeArguments ?? [])[0];
 	const typeArguments$rest = (input.typeArguments ?? []).slice(1);
@@ -193776,7 +195621,21 @@ const expression_call_construct_bare$259 = (
 		expression_call_construct_bare$Slots
 	>
 ): ReturnType<typeof b.newExpression> => {
-	refuseUnheld('expression.call.construct.bare', input, ['callee', 'typeArguments']);
+	refuseItems('expression.call.construct.bare', input, 'attributes', 'typescript lacks the feature JavaExpressions');
+	refuseItems(
+		'expression.call.construct.bare',
+		input,
+		'initializers',
+		'typescript lacks the feature ObjectInitializers'
+	);
+	refuseItems('expression.call.construct.bare', input, 'members', 'typescript lacks the feature JavaExpressions');
+	refuseUnheld('expression.call.construct.bare', input, [
+		'attributes',
+		'callee',
+		'initializers',
+		'members',
+		'typeArguments'
+	]);
 	const typeArguments$first = (input.typeArguments ?? [])[0];
 	const typeArguments$rest = (input.typeArguments ?? []).slice(1);
 	return b.newExpression({
@@ -193796,7 +195655,9 @@ const expression_call_construct_bare$259 = (
 	});
 };
 const expression_call_import$199 = (input: PathInput<TypeScriptMap, 'expression.call.import'>) => {
-	refuseUnheld('expression.call.import', input);
+	refuseItems('expression.call.import', input, 'arguments');
+	refuseItems('expression.call.import', input, 'typeArguments');
+	refuseUnheld('expression.call.import', input, ['arguments', 'typeArguments']);
 	return 199;
 };
 const expression_call_member$433 = (
@@ -193831,7 +195692,8 @@ const expression_call_member$433 = (
 const expression_call_template$434 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
 ): ReturnType<typeof b.callExpressionTemplateCall> => {
-	refuseUnheld('expression.call.template', input, ['arguments', 'callee']);
+	refuseItems('expression.call.template', input, 'typeArguments');
+	refuseUnheld('expression.call.template', input, ['arguments', 'callee', 'typeArguments']);
 	return b.callExpressionTemplateCall({
 		callee: expression_call_template$434_callee(input.callee),
 		arguments: expression_call_template$434_arguments(input.arguments)
@@ -193947,7 +195809,15 @@ const expression_class$247 = (
 const expression_collection_list$244 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
 ): ReturnType<typeof b.array> => {
-	refuseUnheld('expression.collection.list', input, ['elements']);
+	refuseItems('expression.collection.list', input, 'attributes', 'typescript lacks the feature JavaExpressions');
+	refuseItems(
+		'expression.collection.list',
+		input,
+		'dimensions',
+		'typescript lacks the feature ArrayCreationExpressions'
+	);
+	refuseItems('expression.collection.list', input, 'lengths', 'typescript lacks the feature ArrayCreationExpressions');
+	refuseUnheld('expression.collection.list', input, ['attributes', 'dimensions', 'elements', 'lengths']);
 	return b.array(...(input.elements ?? []).map(expression_collection_list$244_elements));
 };
 const expression_collection_object$240 = (
@@ -193981,10 +195851,11 @@ const expression_conditional$270 = (
 const expression_function$250 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
 ): ReturnType<typeof b.functionExpression> => {
+	refuseItems('expression.function', input, 'results', 'typescript lacks the feature GoDeclarations');
 	refuseUnheld(
 		'expression.function',
 		input,
-		['name', 'parameters', 'receiver', 'returnType', 'statements', 'typeParameters'],
+		['name', 'parameters', 'receiver', 'results', 'returnType', 'statements', 'typeParameters'],
 		['async']
 	);
 	if (input.statements === undefined) return missing('expression.function.statements');
@@ -194066,10 +195937,11 @@ const expression_function$250 = (
 const expression_function$252 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
 ): ReturnType<typeof b.generatorFunction> => {
+	refuseItems('expression.function', input, 'results', 'typescript lacks the feature GoDeclarations');
 	refuseUnheld(
 		'expression.function',
 		input,
-		['name', 'parameters', 'receiver', 'returnType', 'statements', 'typeParameters'],
+		['name', 'parameters', 'receiver', 'results', 'returnType', 'statements', 'typeParameters'],
 		['async', 'generator']
 	);
 	if (input.statements === undefined) return missing('expression.function.statements');
@@ -194200,10 +196072,11 @@ const expression_interpolation$277 = (
 const expression_lambda$254 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 ): ReturnType<typeof b.arrowFunction> => {
+	refuseItems('expression.lambda', input, 'attributes', 'typescript lacks the feature CsharpExpressions');
 	refuseUnheld(
 		'expression.lambda',
 		input,
-		['body', 'parameters', 'returnType', 'statements', 'typeParameters'],
+		['attributes', 'body', 'parameters', 'returnType', 'statements', 'typeParameters'],
 		['async']
 	);
 	if (input.parameters === undefined) return missing('expression.lambda.parameters');
@@ -194782,7 +196655,8 @@ const literal_string$437 = (
 const literal_string_escape$109 = (
 	input: PathInput<TypeScriptMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequence> => {
-	refuseUnheld('literal.string.escape', input, ['$value']);
+	refuseItems('literal.string.escape', input, 'elements');
+	refuseUnheld('literal.string.escape', input, ['$value', 'elements']);
 	const text = input.$value;
 	if (typeof text !== 'string') return unbuilt('literal.string.escape.$value', text);
 	return b.escapeSequence(text);
@@ -194799,19 +196673,22 @@ const literal_string_interpolated$276 = (
 const literal_string_text$107 = (
 	input: PathInput<TypeScriptMap, 'literal.string.text', 'text'>
 ): ReturnType<typeof b.unescapedDoubleStringFragment> => {
-	refuseUnheld('literal.string.text', input, ['$value']);
+	refuseItems('literal.string.text', input, 'elements');
+	refuseUnheld('literal.string.text', input, ['$value', 'elements']);
 	return b.unescapedDoubleStringFragment(typeof input === 'string' ? input : input.$value);
 };
 const literal_string_text$108 = (
 	input: PathInput<TypeScriptMap, 'literal.string.text', 'text'>
 ): ReturnType<typeof b.unescapedSingleStringFragment> => {
-	refuseUnheld('literal.string.text', input, ['$value']);
+	refuseItems('literal.string.text', input, 'elements');
+	refuseUnheld('literal.string.text', input, ['$value', 'elements']);
 	return b.unescapedSingleStringFragment(typeof input === 'string' ? input : input.$value);
 };
 const literal_string_text$171 = (
 	input: PathInput<TypeScriptMap, 'literal.string.text', 'text'>
 ): ReturnType<typeof b.templateChars> => {
-	refuseUnheld('literal.string.text', input, ['$value']);
+	refuseItems('literal.string.text', input, 'elements');
+	refuseUnheld('literal.string.text', input, ['$value', 'elements']);
 	return b.templateChars(typeof input === 'string' ? input : input.$value);
 };
 const pattern_element_pair$296 = (
@@ -195017,7 +196894,8 @@ const statement_export_assignment$506 = (
 const statement_export_default$508 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export.default', 'default'>, statement_export_default$Slots>
 ): ReturnType<typeof b.exportedDeclarationDefault> => {
-	refuseUnheld('statement.export.default', input, ['attributes', 'declaration']);
+	refuseItems('statement.export.default', input, 'names');
+	refuseUnheld('statement.export.default', input, ['attributes', 'declaration', 'names']);
 	return b.exportedDeclarationDefault({
 		attributes: (input.attributes ?? []).map(statement_export_default$508_attributes),
 		declaration:
@@ -195064,7 +196942,8 @@ const statement_if$215 = (
 const statement_import$200 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.import', 'import'>, statement_import$Slots>
 ): ReturnType<typeof b.importStatement> => {
-	refuseUnheld('statement.import', input, ['attributes', 'importClause', 'module'], ['typeOnly']);
+	refuseItems('statement.import', input, 'names', 'typescript lacks the feature ImportLists');
+	refuseUnheld('statement.import', input, ['attributes', 'importClause', 'module', 'names'], ['typeOnly']);
 	if (input.importClause === undefined)
 		return b.importStatement({
 			moduleSpecifier:
@@ -195100,7 +196979,17 @@ const statement_labeled$230 = (
 const statement_loop_counted$217 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.counted', 'counted'>, statement_loop_counted$Slots>
 ): ReturnType<typeof b.forStatement> => {
-	refuseUnheld('statement.loop.counted', input, ['condition', 'increment', 'initializer', 'label', 'statements']);
+	refuseItems('statement.loop.counted', input, 'increments', 'typescript lacks the feature CountedLoopLists');
+	refuseItems('statement.loop.counted', input, 'initializers', 'typescript lacks the feature CountedLoopLists');
+	refuseUnheld('statement.loop.counted', input, [
+		'condition',
+		'increment',
+		'increments',
+		'initializer',
+		'initializers',
+		'label',
+		'statements'
+	]);
 	if (input.statements === undefined) return missing('statement.loop.counted.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
@@ -195142,7 +197031,13 @@ const statement_loop_do_while$221 = (
 const statement_loop_for_each$218 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
 ): ReturnType<typeof b.forInStatement> => {
-	refuseUnheld('statement.loop.for_each', input, ['iterable', 'label', 'statements', 'target'], ['async']);
+	refuseItems('statement.loop.for_each', input, 'alternative', 'typescript lacks the feature PythonStatements');
+	refuseUnheld(
+		'statement.loop.for_each',
+		input,
+		['alternative', 'iterable', 'label', 'statements', 'target'],
+		['async']
+	);
 	if (input.statements === undefined) return missing('statement.loop.for_each.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
@@ -195171,7 +197066,18 @@ const statement_loop_for_each_enumerate$218 = (
 		statement_loop_for_each_enumerate$Slots
 	>
 ): ReturnType<typeof b.forInStatement> => {
-	refuseUnheld('statement.loop.for_each.enumerate', input, ['iterable', 'label', 'statements', 'target'], ['async']);
+	refuseItems(
+		'statement.loop.for_each.enumerate',
+		input,
+		'alternative',
+		'typescript lacks the feature PythonStatements'
+	);
+	refuseUnheld(
+		'statement.loop.for_each.enumerate',
+		input,
+		['alternative', 'iterable', 'label', 'statements', 'target'],
+		['async']
+	);
 	if (input.statements === undefined) return missing('statement.loop.for_each.enumerate.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
@@ -195197,7 +197103,8 @@ const statement_loop_for_each_enumerate$218 = (
 const statement_loop_while$220 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
 ): ReturnType<typeof b.whileStatement> => {
-	refuseUnheld('statement.loop.while', input, ['condition', 'label', 'statements']);
+	refuseItems('statement.loop.while', input, 'alternative', 'typescript lacks the feature PythonStatements');
+	refuseUnheld('statement.loop.while', input, ['alternative', 'condition', 'label', 'statements']);
 	if (input.statements === undefined) return missing('statement.loop.while.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
@@ -195214,7 +197121,8 @@ const statement_loop_while$220 = (
 const statement_return$227 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.return', 'return'>, statement_return$Slots>
 ): ReturnType<typeof b.returnStatement> => {
-	refuseUnheld('statement.return', input, ['expression']);
+	refuseItems('statement.return', input, 'values', 'typescript lacks the feature GoStatements');
+	refuseUnheld('statement.return', input, ['expression', 'values']);
 	return b.returnStatement(
 		input.expression === undefined ? undefined : statement_return$227_expression(input.expression)
 	);
@@ -195255,7 +197163,8 @@ const statement_throw$228 = (
 const statement_try$222 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.try', 'try'>, statement_try$Slots>
 ): ReturnType<typeof b.tryStatement> => {
-	refuseUnheld('statement.try', input, ['finalizer', 'handlers', 'statements']);
+	refuseItems('statement.try', input, 'alternative');
+	refuseUnheld('statement.try', input, ['alternative', 'finalizer', 'handlers', 'statements']);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	const handlers$only = statement_try$222_handlers$only(input.handlers);
@@ -195409,7 +197318,10 @@ const type_expression_collection_list$368 = (
 		type_expression_collection_list$Slots
 	>
 ): ReturnType<typeof b.arrayType> => {
-	refuseUnheld('type.expression.collection.list', input, ['element']);
+	refuseItems('type.expression.collection.list', input, 'attributes', 'typescript lacks the feature ArrayDimensions');
+	refuseItems('type.expression.collection.list', input, 'dimensions', 'typescript lacks the feature CsharpTypes');
+	refuseItems('type.expression.collection.list', input, 'lengths', 'typescript lacks the feature CsharpTypes');
+	refuseUnheld('type.expression.collection.list', input, ['attributes', 'dimensions', 'element', 'lengths']);
 	return b.arrayType(
 		input.element === undefined
 			? missing('type.expression.collection.list.element')
@@ -195645,7 +197557,14 @@ const type_expression_conditional$344 = (
 const type_expression_function$373 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
 ): ReturnType<typeof b.functionType> => {
-	refuseUnheld('type.expression.function', input, ['parameters', 'receiver', 'returnType', 'typeParameters']);
+	refuseItems('type.expression.function', input, 'results', 'typescript lacks the feature GoDeclarations');
+	refuseUnheld('type.expression.function', input, [
+		'parameters',
+		'receiver',
+		'results',
+		'returnType',
+		'typeParameters'
+	]);
 	if (input.parameters === undefined) return missing('type.expression.function.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -195724,7 +197643,13 @@ const type_expression_function_constructor$339 = (
 		type_expression_function_constructor$Slots
 	>
 ): ReturnType<typeof b.constructorType> => {
-	refuseUnheld('type.expression.function.constructor', input, ['parameters', 'type', 'typeParameters'], ['abstract']);
+	refuseItems('type.expression.function.constructor', input, 'results', 'typescript lacks the feature GoDeclarations');
+	refuseUnheld(
+		'type.expression.function.constructor',
+		input,
+		['parameters', 'results', 'type', 'typeParameters'],
+		['abstract']
+	);
 	if (input.parameters === undefined) return missing('type.expression.function.constructor.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);

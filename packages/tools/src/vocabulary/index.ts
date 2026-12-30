@@ -7,6 +7,7 @@ import { PORTABLE_MAP_FILE, type GrammarName } from '@sittir/model/grammars';
 import { type Plan, plan } from './plan.ts';
 import {
 	AUGMENTATION,
+	EMPTY_LISTS_KEPT_APART,
 	VOCABULARY_DIR,
 	type VocabularySource,
 	bindingGrammars,
@@ -27,7 +28,7 @@ import {
 	type UnfitRestated,
 	WITHHELD_BUILDS
 } from './write.ts';
-import { languagePaths, withheldBuilds, withheldReport } from './builds.ts';
+import { keptApartReport, languagePaths, withheldBuilds, withheldReport } from './builds.ts';
 
 export interface VocabularyFeaturesOptions {
 	readonly write?: boolean;
@@ -47,7 +48,10 @@ export async function generate(dir: string = VOCABULARY_DIR): Promise<Generated>
 	if (p.issues.length > 0) return { plan: p, files };
 	const languages = await languagePaths(source);
 	files.set(AUGMENTATION, await formatSource(join(dir, AUGMENTATION), augmentation(source, p, unfitRestated(dir), languages)));
-	if (languages.length > 0) files.set(WITHHELD_BUILDS, `${JSON.stringify(withheldReport(withheldBuilds(p, languages), languages), null, '\t')}\n`);
+	if (languages.length > 0) {
+		files.set(WITHHELD_BUILDS, `${JSON.stringify(withheldReport(withheldBuilds(p, languages), languages), null, '\t')}\n`);
+		files.set(EMPTY_LISTS_KEPT_APART, `${JSON.stringify(keptApartReport(languages), null, '\t')}\n`);
+	}
 	files.set(FEATURES_INDEX, await formatSource(join(dir, FEATURES_INDEX), featuresIndex(p)));
 	for (const [file, text] of restatedSources(dir, p)) files.set(file, text);
 	for (const [file, text] of restatedTests(dir, source, p)) files.set(file, await formatSource(join(dir, file), text));

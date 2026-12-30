@@ -13,6 +13,7 @@ import {
 	holdsNone,
 	noFormBuildsError,
 	partIs,
+	refuseItems,
 	refuseOtherPath,
 	refuseOtherValue,
 	refuseUnheld,
@@ -78218,7 +78219,8 @@ const comment_line$102 = (input: PathInput<GoMap, 'comment.line'>): ReturnType<t
 const declaration_constant$152 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.constant', 'constant'>, declaration_constant$152$Slots>
 ): ReturnType<typeof b.constDeclaration> => {
-	refuseUnheld('declaration.constant', input, ['declarators']);
+	refuseItems('declaration.constant', input, 'attributes', 'go lacks the feature ConstantAttributes');
+	refuseUnheld('declaration.constant', input, ['attributes', 'declarators']);
 	if (input.declarators === undefined) return missing('declaration.constant.declarators');
 	const declarators$first = (input.declarators ?? [])[0];
 	const declarators$rest = (input.declarators ?? []).slice(1);
@@ -78240,7 +78242,8 @@ const declaration_constant$152 = (
 const declaration_constant$277 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.constant', 'constant'>, declaration_constant$277_278$Slots>
 ): ReturnType<typeof b.constSpecImplicit> => {
-	refuseUnheld('declaration.constant', input, ['names']);
+	refuseItems('declaration.constant', input, 'attributes', 'go lacks the feature ConstantAttributes');
+	refuseUnheld('declaration.constant', input, ['attributes', 'names']);
 	if (input.names === undefined) return missing('declaration.constant.names');
 	return b.constSpecImplicit(
 		...atLeast('declaration.constant.names', 1, (input.names ?? []).map(declaration_constant$277_names))
@@ -78249,7 +78252,8 @@ const declaration_constant$277 = (
 const declaration_constant$278 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.constant', 'constant'>, declaration_constant$277_278$Slots>
 ): ReturnType<typeof b.constSpecExplicit> => {
-	refuseUnheld('declaration.constant', input, ['names', 'type', 'values']);
+	refuseItems('declaration.constant', input, 'attributes', 'go lacks the feature ConstantAttributes');
+	refuseUnheld('declaration.constant', input, ['attributes', 'names', 'type', 'values']);
 	if (input.names === undefined) return missing('declaration.constant.names');
 	if (input.values === undefined) return missing('declaration.constant.values');
 	return b.constSpecExplicit({
@@ -78263,7 +78267,9 @@ const declaration_constant$278 = (
 const declaration_constant_private$277 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.constant.private', 'private'>, declaration_constant_private$Slots>
 ): ReturnType<typeof b.constSpecImplicit> => {
-	refuseUnheld('declaration.constant.private', input, ['names']);
+	refuseItems('declaration.constant.private', input, 'attributes', 'go lacks the feature ConstantAttributes');
+	refuseItems('declaration.constant.private', input, 'declarators');
+	refuseUnheld('declaration.constant.private', input, ['attributes', 'declarators', 'names']);
 	if (input.names === undefined) return missing('declaration.constant.private.names');
 	if (input.names === undefined) return missing('declaration.constant.private.names');
 	if (!textMatches(input.names, /^[a-z_]/u))
@@ -78281,7 +78287,9 @@ const declaration_constant_private$277 = (
 const declaration_constant_private$278 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.constant.private', 'private'>, declaration_constant_private$Slots>
 ): ReturnType<typeof b.constSpecExplicit> => {
-	refuseUnheld('declaration.constant.private', input, ['names', 'type', 'values']);
+	refuseItems('declaration.constant.private', input, 'attributes', 'go lacks the feature ConstantAttributes');
+	refuseItems('declaration.constant.private', input, 'declarators');
+	refuseUnheld('declaration.constant.private', input, ['attributes', 'declarators', 'names', 'type', 'values']);
 	if (input.names === undefined) return missing('declaration.constant.private.names');
 	if (input.values === undefined) return missing('declaration.constant.private.values');
 	if (input.names === undefined) return missing('declaration.constant.private.names');
@@ -78312,7 +78320,9 @@ const declaration_constant_private$278 = (
 const declaration_constant_public$277 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.constant.public', 'public'>, declaration_constant_public$Slots>
 ): ReturnType<typeof b.constSpecImplicit> => {
-	refuseUnheld('declaration.constant.public', input, ['names']);
+	refuseItems('declaration.constant.public', input, 'attributes', 'go lacks the feature ConstantAttributes');
+	refuseItems('declaration.constant.public', input, 'declarators');
+	refuseUnheld('declaration.constant.public', input, ['attributes', 'declarators', 'names']);
 	if (input.names === undefined) return missing('declaration.constant.public.names');
 	if (input.names === undefined) return missing('declaration.constant.public.names');
 	if (!textMatches(input.names, /^[A-Z]/u))
@@ -78326,7 +78336,9 @@ const declaration_constant_public$277 = (
 const declaration_constant_public$278 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.constant.public', 'public'>, declaration_constant_public$Slots>
 ): ReturnType<typeof b.constSpecExplicit> => {
-	refuseUnheld('declaration.constant.public', input, ['names', 'type', 'values']);
+	refuseItems('declaration.constant.public', input, 'attributes', 'go lacks the feature ConstantAttributes');
+	refuseItems('declaration.constant.public', input, 'declarators');
+	refuseUnheld('declaration.constant.public', input, ['attributes', 'declarators', 'names', 'type', 'values']);
 	if (input.names === undefined) return missing('declaration.constant.public.names');
 	if (input.values === undefined) return missing('declaration.constant.public.values');
 	if (input.names === undefined) return missing('declaration.constant.public.names');
@@ -78353,7 +78365,17 @@ const declaration_constant_public$278 = (
 const declaration_function$157 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.function'>, declaration_function$Slots>
 ): ReturnType<typeof b.functionDeclaration> => {
-	refuseUnheld('declaration.function', input, ['name', 'parameters', 'results', 'statements', 'typeParameters']);
+	refuseItems('declaration.function', input, 'attributes', 'go lacks the feature FunctionAttributes');
+	refuseItems('declaration.function', input, 'bounds', 'go lacks the feature WhereClauses');
+	refuseUnheld('declaration.function', input, [
+		'attributes',
+		'bounds',
+		'name',
+		'parameters',
+		'results',
+		'statements',
+		'typeParameters'
+	]);
 	if (input.parameters === undefined) return missing('declaration.function.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -78441,7 +78463,11 @@ const declaration_function_private$157 = (
 		declaration_function_private$Slots
 	>
 ): ReturnType<typeof b.functionDeclaration> => {
+	refuseItems('declaration.function.private', input, 'attributes', 'go lacks the feature FunctionAttributes');
+	refuseItems('declaration.function.private', input, 'bounds', 'go lacks the feature WhereClauses');
 	refuseUnheld('declaration.function.private', input, [
+		'attributes',
+		'bounds',
 		'name',
 		'parameters',
 		'results',
@@ -78545,7 +78571,17 @@ const declaration_function_private$157 = (
 const declaration_function_public$157 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.function.public', 'function.public'>, declaration_function_public$Slots>
 ): ReturnType<typeof b.functionDeclaration> => {
-	refuseUnheld('declaration.function.public', input, ['name', 'parameters', 'results', 'statements', 'typeParameters']);
+	refuseItems('declaration.function.public', input, 'attributes', 'go lacks the feature FunctionAttributes');
+	refuseItems('declaration.function.public', input, 'bounds', 'go lacks the feature WhereClauses');
+	refuseUnheld('declaration.function.public', input, [
+		'attributes',
+		'bounds',
+		'name',
+		'parameters',
+		'results',
+		'statements',
+		'typeParameters'
+	]);
 	if (input.parameters === undefined) return missing('declaration.function.public.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -78642,7 +78678,18 @@ const declaration_function_signature$157 = (
 		declaration_function_signature$Slots
 	>
 ): ReturnType<typeof b.functionDeclaration> => {
-	refuseUnheld('declaration.function.signature', input, ['name', 'parameters', 'results', 'typeParameters']);
+	refuseItems('declaration.function.signature', input, 'attributes', 'go lacks the feature FunctionAttributes');
+	refuseItems('declaration.function.signature', input, 'bounds', 'go lacks the feature WhereClauses');
+	refuseItems('declaration.function.signature', input, 'statements');
+	refuseUnheld('declaration.function.signature', input, [
+		'attributes',
+		'bounds',
+		'name',
+		'parameters',
+		'results',
+		'statements',
+		'typeParameters'
+	]);
 	if (input.parameters === undefined) return missing('declaration.function.signature.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -78724,7 +78771,18 @@ const declaration_function_signature_private$157 = (
 		declaration_function_signature_private$Slots
 	>
 ): ReturnType<typeof b.functionDeclaration> => {
-	refuseUnheld('declaration.function.signature.private', input, ['name', 'parameters', 'results', 'typeParameters']);
+	refuseItems('declaration.function.signature.private', input, 'attributes', 'go lacks the feature FunctionAttributes');
+	refuseItems('declaration.function.signature.private', input, 'bounds', 'go lacks the feature WhereClauses');
+	refuseItems('declaration.function.signature.private', input, 'statements');
+	refuseUnheld('declaration.function.signature.private', input, [
+		'attributes',
+		'bounds',
+		'name',
+		'parameters',
+		'results',
+		'statements',
+		'typeParameters'
+	]);
 	if (input.parameters === undefined) return missing('declaration.function.signature.private.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -78807,7 +78865,18 @@ const declaration_function_signature_public$157 = (
 		declaration_function_signature_public$Slots
 	>
 ): ReturnType<typeof b.functionDeclaration> => {
-	refuseUnheld('declaration.function.signature.public', input, ['name', 'parameters', 'results', 'typeParameters']);
+	refuseItems('declaration.function.signature.public', input, 'attributes', 'go lacks the feature FunctionAttributes');
+	refuseItems('declaration.function.signature.public', input, 'bounds', 'go lacks the feature WhereClauses');
+	refuseItems('declaration.function.signature.public', input, 'statements');
+	refuseUnheld('declaration.function.signature.public', input, [
+		'attributes',
+		'bounds',
+		'name',
+		'parameters',
+		'results',
+		'statements',
+		'typeParameters'
+	]);
 	if (input.parameters === undefined) return missing('declaration.function.signature.public.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -78895,7 +78964,9 @@ const declaration_import_namespace$148 = (
 const declaration_member_field$280 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.member.field', 'field'>, declaration_member_field$Slots>
 ): ReturnType<typeof b.fieldDeclarationNamed> => {
-	refuseUnheld('declaration.member.field', input, ['names', 'tag', 'type']);
+	refuseItems('declaration.member.field', input, 'attributes', 'go lacks the feature FieldAttributes');
+	refuseItems('declaration.member.field', input, 'declarators', 'go lacks the feature FieldDeclaratorLists');
+	refuseUnheld('declaration.member.field', input, ['attributes', 'declarators', 'names', 'tag', 'type']);
 	if (input.names === undefined) return missing('declaration.member.field.names');
 	return b.fieldDeclarationNamed({
 		names: atLeast('declaration.member.field.names', 1, (input.names ?? []).map(declaration_member_field$280_names)),
@@ -78909,7 +78980,9 @@ const declaration_member_field$280 = (
 const declaration_member_field$281 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.member.field', 'field'>, declaration_member_field$Slots>
 ): ReturnType<typeof b.fieldDeclarationEmbedded> => {
-	refuseUnheld('declaration.member.field', input, ['tag', 'type']);
+	refuseItems('declaration.member.field', input, 'attributes', 'go lacks the feature FieldAttributes');
+	refuseItems('declaration.member.field', input, 'declarators', 'go lacks the feature FieldDeclaratorLists');
+	refuseUnheld('declaration.member.field', input, ['attributes', 'declarators', 'tag', 'type']);
 	return b.fieldDeclarationEmbedded({
 		type:
 			input.type === undefined
@@ -78924,7 +78997,9 @@ const declaration_member_field_private$280 = (
 		declaration_member_field_private$Slots
 	>
 ): ReturnType<typeof b.fieldDeclarationNamed> => {
-	refuseUnheld('declaration.member.field.private', input, ['names', 'tag', 'type']);
+	refuseItems('declaration.member.field.private', input, 'attributes', 'go lacks the feature FieldAttributes');
+	refuseItems('declaration.member.field.private', input, 'declarators', 'go lacks the feature FieldDeclaratorLists');
+	refuseUnheld('declaration.member.field.private', input, ['attributes', 'declarators', 'names', 'tag', 'type']);
 	if (input.names === undefined) return missing('declaration.member.field.private.names');
 	if (input.names === undefined) return missing('declaration.member.field.private.names');
 	if (!textMatches(input.names, /^[a-z_]/u))
@@ -78951,7 +79026,9 @@ const declaration_member_field_private$280 = (
 const declaration_member_field_public$280 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.member.field.public', 'public'>, declaration_member_field_public$Slots>
 ): ReturnType<typeof b.fieldDeclarationNamed> => {
-	refuseUnheld('declaration.member.field.public', input, ['names', 'tag', 'type']);
+	refuseItems('declaration.member.field.public', input, 'attributes', 'go lacks the feature FieldAttributes');
+	refuseItems('declaration.member.field.public', input, 'declarators', 'go lacks the feature FieldDeclaratorLists');
+	refuseUnheld('declaration.member.field.public', input, ['attributes', 'declarators', 'names', 'tag', 'type']);
 	if (input.names === undefined) return missing('declaration.member.field.public.names');
 	if (input.names === undefined) return missing('declaration.member.field.public.names');
 	if (!textMatches(input.names, /^[A-Z]/u))
@@ -78974,12 +79051,20 @@ const declaration_member_field_public$280 = (
 const declaration_member_method$158 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.member.method', 'method'>, declaration_member_method$Slots>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems('declaration.member.method', input, 'attributes', 'go lacks the feature ClassAttributes');
+	refuseItems('declaration.member.method', input, 'bounds', 'go lacks the feature WhereClauses');
+	refuseItems('declaration.member.method', input, 'dimensions', 'go lacks the feature ArrayDimensions');
+	refuseItems('declaration.member.method', input, 'thrown', 'go lacks the feature ExceptionSpecifications');
 	refuseUnheld('declaration.member.method', input, [
+		'attributes',
+		'bounds',
+		'dimensions',
 		'name',
 		'parameters',
 		'receiver',
 		'results',
 		'statements',
+		'thrown',
 		'typeParameters'
 	]);
 	if (input.parameters === undefined) return missing('declaration.member.method.parameters');
@@ -79083,12 +79168,20 @@ const declaration_member_method_private$158 = (
 		declaration_member_method_private$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems('declaration.member.method.private', input, 'attributes', 'go lacks the feature ClassAttributes');
+	refuseItems('declaration.member.method.private', input, 'bounds', 'go lacks the feature WhereClauses');
+	refuseItems('declaration.member.method.private', input, 'dimensions', 'go lacks the feature ArrayDimensions');
+	refuseItems('declaration.member.method.private', input, 'thrown', 'go lacks the feature ExceptionSpecifications');
 	refuseUnheld('declaration.member.method.private', input, [
+		'attributes',
+		'bounds',
+		'dimensions',
 		'name',
 		'parameters',
 		'receiver',
 		'results',
 		'statements',
+		'thrown',
 		'typeParameters'
 	]);
 	if (input.parameters === undefined) return missing('declaration.member.method.private.parameters');
@@ -79201,12 +79294,20 @@ const declaration_member_method_public$158 = (
 		declaration_member_method_public$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems('declaration.member.method.public', input, 'attributes', 'go lacks the feature ClassAttributes');
+	refuseItems('declaration.member.method.public', input, 'bounds', 'go lacks the feature WhereClauses');
+	refuseItems('declaration.member.method.public', input, 'dimensions', 'go lacks the feature ArrayDimensions');
+	refuseItems('declaration.member.method.public', input, 'thrown', 'go lacks the feature ExceptionSpecifications');
 	refuseUnheld('declaration.member.method.public', input, [
+		'attributes',
+		'bounds',
+		'dimensions',
 		'name',
 		'parameters',
 		'receiver',
 		'results',
 		'statements',
+		'thrown',
 		'typeParameters'
 	]);
 	if (input.parameters === undefined) return missing('declaration.member.method.public.parameters');
@@ -79315,11 +79416,21 @@ const declaration_member_method_signature$158 = (
 		declaration_member_method_signature$158$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems('declaration.member.method.signature', input, 'attributes', 'go lacks the feature ClassAttributes');
+	refuseItems('declaration.member.method.signature', input, 'bounds', 'go lacks the feature WhereClauses');
+	refuseItems('declaration.member.method.signature', input, 'dimensions', 'go lacks the feature ArrayDimensions');
+	refuseItems('declaration.member.method.signature', input, 'statements');
+	refuseItems('declaration.member.method.signature', input, 'thrown', 'go lacks the feature ExceptionSpecifications');
 	refuseUnheld('declaration.member.method.signature', input, [
+		'attributes',
+		'bounds',
+		'dimensions',
 		'name',
 		'parameters',
 		'receiver',
 		'results',
+		'statements',
+		'thrown',
 		'typeParameters'
 	]);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.parameters');
@@ -79413,7 +79524,21 @@ const declaration_member_method_signature$181 = (
 		declaration_member_method_signature$181$Slots
 	>
 ): ReturnType<typeof b.methodElem> => {
-	refuseUnheld('declaration.member.method.signature', input, ['name', 'parameters', 'results']);
+	refuseItems('declaration.member.method.signature', input, 'attributes', 'go lacks the feature ClassAttributes');
+	refuseItems('declaration.member.method.signature', input, 'bounds', 'go lacks the feature WhereClauses');
+	refuseItems('declaration.member.method.signature', input, 'dimensions', 'go lacks the feature ArrayDimensions');
+	refuseItems('declaration.member.method.signature', input, 'statements');
+	refuseItems('declaration.member.method.signature', input, 'thrown', 'go lacks the feature ExceptionSpecifications');
+	refuseUnheld('declaration.member.method.signature', input, [
+		'attributes',
+		'bounds',
+		'dimensions',
+		'name',
+		'parameters',
+		'results',
+		'statements',
+		'thrown'
+	]);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.parameters');
 	const parameters$last = (input.parameters ?? []).at(-1);
 	const parameters$before = (input.parameters ?? []).slice(0, -1);
@@ -79461,11 +79586,36 @@ const declaration_member_method_signature_private$158 = (
 		declaration_member_method_signature_private$158$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.private',
+		input,
+		'attributes',
+		'go lacks the feature ClassAttributes'
+	);
+	refuseItems('declaration.member.method.signature.private', input, 'bounds', 'go lacks the feature WhereClauses');
+	refuseItems(
+		'declaration.member.method.signature.private',
+		input,
+		'dimensions',
+		'go lacks the feature ArrayDimensions'
+	);
+	refuseItems('declaration.member.method.signature.private', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.private',
+		input,
+		'thrown',
+		'go lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld('declaration.member.method.signature.private', input, [
+		'attributes',
+		'bounds',
+		'dimensions',
 		'name',
 		'parameters',
 		'receiver',
 		'results',
+		'statements',
+		'thrown',
 		'typeParameters'
 	]);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.private.parameters');
@@ -79560,7 +79710,36 @@ const declaration_member_method_signature_private$181 = (
 		declaration_member_method_signature_private$181$Slots
 	>
 ): ReturnType<typeof b.methodElem> => {
-	refuseUnheld('declaration.member.method.signature.private', input, ['name', 'parameters', 'results']);
+	refuseItems(
+		'declaration.member.method.signature.private',
+		input,
+		'attributes',
+		'go lacks the feature ClassAttributes'
+	);
+	refuseItems('declaration.member.method.signature.private', input, 'bounds', 'go lacks the feature WhereClauses');
+	refuseItems(
+		'declaration.member.method.signature.private',
+		input,
+		'dimensions',
+		'go lacks the feature ArrayDimensions'
+	);
+	refuseItems('declaration.member.method.signature.private', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.private',
+		input,
+		'thrown',
+		'go lacks the feature ExceptionSpecifications'
+	);
+	refuseUnheld('declaration.member.method.signature.private', input, [
+		'attributes',
+		'bounds',
+		'dimensions',
+		'name',
+		'parameters',
+		'results',
+		'statements',
+		'thrown'
+	]);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.private.parameters');
 	const parameters$last = (input.parameters ?? []).at(-1);
 	const parameters$before = (input.parameters ?? []).slice(0, -1);
@@ -79617,11 +79796,36 @@ const declaration_member_method_signature_public$158 = (
 		declaration_member_method_signature_public$158$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.public',
+		input,
+		'attributes',
+		'go lacks the feature ClassAttributes'
+	);
+	refuseItems('declaration.member.method.signature.public', input, 'bounds', 'go lacks the feature WhereClauses');
+	refuseItems(
+		'declaration.member.method.signature.public',
+		input,
+		'dimensions',
+		'go lacks the feature ArrayDimensions'
+	);
+	refuseItems('declaration.member.method.signature.public', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.public',
+		input,
+		'thrown',
+		'go lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld('declaration.member.method.signature.public', input, [
+		'attributes',
+		'bounds',
+		'dimensions',
 		'name',
 		'parameters',
 		'receiver',
 		'results',
+		'statements',
+		'thrown',
 		'typeParameters'
 	]);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.public.parameters');
@@ -79712,7 +79916,36 @@ const declaration_member_method_signature_public$181 = (
 		declaration_member_method_signature_public$181$Slots
 	>
 ): ReturnType<typeof b.methodElem> => {
-	refuseUnheld('declaration.member.method.signature.public', input, ['name', 'parameters', 'results']);
+	refuseItems(
+		'declaration.member.method.signature.public',
+		input,
+		'attributes',
+		'go lacks the feature ClassAttributes'
+	);
+	refuseItems('declaration.member.method.signature.public', input, 'bounds', 'go lacks the feature WhereClauses');
+	refuseItems(
+		'declaration.member.method.signature.public',
+		input,
+		'dimensions',
+		'go lacks the feature ArrayDimensions'
+	);
+	refuseItems('declaration.member.method.signature.public', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.public',
+		input,
+		'thrown',
+		'go lacks the feature ExceptionSpecifications'
+	);
+	refuseUnheld('declaration.member.method.signature.public', input, [
+		'attributes',
+		'bounds',
+		'dimensions',
+		'name',
+		'parameters',
+		'results',
+		'statements',
+		'thrown'
+	]);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.public.parameters');
 	const parameters$last = (input.parameters ?? []).at(-1);
 	const parameters$before = (input.parameters ?? []).slice(0, -1);
@@ -79762,7 +79995,9 @@ const declaration_member_method_signature_public$181 = (
 const declaration_parameter$162 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.parameter', 'parameter'>, declaration_parameter$297_162$Slots>
 ): Built$ParameterDeclaration.Bound => {
-	refuseUnheld('declaration.parameter', input, ['names', 'type']);
+	refuseItems('declaration.parameter', input, 'attributes', 'go lacks the feature FieldAttributes');
+	refuseItems('declaration.parameter', input, 'dimensions', 'go lacks the feature ArrayDimensions');
+	refuseUnheld('declaration.parameter', input, ['attributes', 'dimensions', 'names', 'type']);
 	return b.parameterDeclaration({
 		names: (input.names ?? []).map(declaration_parameter$162_names),
 		type: input.type === undefined ? missing('declaration.parameter.type') : declaration_parameter$162_type(input.type)
@@ -79771,7 +80006,9 @@ const declaration_parameter$162 = (
 const declaration_parameter$297 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.parameter', 'parameter'>, declaration_parameter$297_162$Slots>
 ): SupertypeSurface<ParameterDeclaration$297, BoundByKindId> => {
-	refuseUnheld('declaration.parameter', input, ['names', 'type']);
+	refuseItems('declaration.parameter', input, 'attributes', 'go lacks the feature FieldAttributes');
+	refuseItems('declaration.parameter', input, 'dimensions', 'go lacks the feature ArrayDimensions');
+	refuseUnheld('declaration.parameter', input, ['attributes', 'dimensions', 'names', 'type']);
 	return b.parameterDeclaration({
 		type: input.type === undefined ? missing('declaration.parameter.type') : declaration_parameter$297_type(input.type)
 	});
@@ -79779,7 +80016,10 @@ const declaration_parameter$297 = (
 const declaration_parameter_variadic$163 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.parameter.variadic', 'variadic'>, declaration_parameter_variadic$Slots>
 ): ReturnType<typeof b.variadicParameterDeclaration> => {
-	refuseUnheld('declaration.parameter.variadic', input, ['name', 'type']);
+	refuseItems('declaration.parameter.variadic', input, 'attributes', 'go lacks the feature FieldAttributes');
+	refuseItems('declaration.parameter.variadic', input, 'dimensions', 'go lacks the feature ArrayDimensions');
+	refuseItems('declaration.parameter.variadic', input, 'names');
+	refuseUnheld('declaration.parameter.variadic', input, ['attributes', 'dimensions', 'name', 'names', 'type']);
 	return b.variadicParameterDeclaration({
 		name: input.name === undefined ? undefined : declaration_parameter_variadic$163_name(input.name),
 		type:
@@ -79880,7 +80120,18 @@ const declaration_type_definition_public$166 = (
 const declaration_type_interface$166 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 ): ReturnType<typeof b.typeSpec> => {
-	refuseUnheld('declaration.type.interface', input, ['extends', 'members', 'name', 'typeParameters']);
+	refuseItems('declaration.type.interface', input, 'attributes', 'go lacks the feature TypeAttributes');
+	refuseItems('declaration.type.interface', input, 'bounds', 'go lacks the feature WhereClauses');
+	refuseItems('declaration.type.interface', input, 'permitting', 'go lacks the feature JavaDeclarations');
+	refuseUnheld('declaration.type.interface', input, [
+		'attributes',
+		'bounds',
+		'extends',
+		'members',
+		'name',
+		'permitting',
+		'typeParameters'
+	]);
 	if (input.members === undefined) return missing('declaration.type.interface.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -79935,7 +80186,18 @@ const declaration_type_interface_private$166 = (
 		declaration_type_interface_private$Slots
 	>
 ): ReturnType<typeof b.typeSpec> => {
-	refuseUnheld('declaration.type.interface.private', input, ['extends', 'members', 'name', 'typeParameters']);
+	refuseItems('declaration.type.interface.private', input, 'attributes', 'go lacks the feature TypeAttributes');
+	refuseItems('declaration.type.interface.private', input, 'bounds', 'go lacks the feature WhereClauses');
+	refuseItems('declaration.type.interface.private', input, 'permitting', 'go lacks the feature JavaDeclarations');
+	refuseUnheld('declaration.type.interface.private', input, [
+		'attributes',
+		'bounds',
+		'extends',
+		'members',
+		'name',
+		'permitting',
+		'typeParameters'
+	]);
 	if (input.members === undefined) return missing('declaration.type.interface.private.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -79991,7 +80253,18 @@ const declaration_type_interface_public$166 = (
 		declaration_type_interface_public$Slots
 	>
 ): ReturnType<typeof b.typeSpec> => {
-	refuseUnheld('declaration.type.interface.public', input, ['extends', 'members', 'name', 'typeParameters']);
+	refuseItems('declaration.type.interface.public', input, 'attributes', 'go lacks the feature TypeAttributes');
+	refuseItems('declaration.type.interface.public', input, 'bounds', 'go lacks the feature WhereClauses');
+	refuseItems('declaration.type.interface.public', input, 'permitting', 'go lacks the feature JavaDeclarations');
+	refuseUnheld('declaration.type.interface.public', input, [
+		'attributes',
+		'bounds',
+		'extends',
+		'members',
+		'name',
+		'permitting',
+		'typeParameters'
+	]);
 	if (input.members === undefined) return missing('declaration.type.interface.public.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -80062,7 +80335,8 @@ const declaration_type_list$165 = (
 const declaration_type_parameter$160 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
 ): ReturnType<typeof b.typeParameterDeclaration> => {
-	refuseUnheld('declaration.type_parameter', input, ['bounds', 'names']);
+	refuseItems('declaration.type_parameter', input, 'attributes', 'go lacks the feature EnumMemberAttributes');
+	refuseUnheld('declaration.type_parameter', input, ['attributes', 'bounds', 'names']);
 	if (input.bounds === undefined) return missing('declaration.type_parameter.bounds');
 	if (input.names === undefined) return missing('declaration.type_parameter.names');
 	const bounds$only = declaration_type_parameter$160_bounds$only(input.bounds);
@@ -80082,7 +80356,19 @@ const declaration_type_parameter$160 = (
 const declaration_type_struct$166 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.type.struct', 'struct'>, declaration_type_struct$Slots>
 ): ReturnType<typeof b.typeSpec> => {
-	refuseUnheld('declaration.type.struct', input, ['fields', 'name', 'typeParameters']);
+	refuseItems('declaration.type.struct', input, 'attributes', 'go lacks the feature StructAttributes');
+	refuseItems('declaration.type.struct', input, 'bounds', 'go lacks the feature WhereClauses');
+	refuseItems('declaration.type.struct', input, 'implements', 'go lacks the feature StructConformance');
+	refuseItems('declaration.type.struct', input, 'members', 'go lacks the feature StructMembers');
+	refuseUnheld('declaration.type.struct', input, [
+		'attributes',
+		'bounds',
+		'fields',
+		'implements',
+		'members',
+		'name',
+		'typeParameters'
+	]);
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -80125,7 +80411,19 @@ const declaration_type_struct_private$166 = (
 		declaration_type_struct_private$Slots
 	>
 ): ReturnType<typeof b.typeSpec> => {
-	refuseUnheld('declaration.type.struct.private', input, ['fields', 'name', 'typeParameters']);
+	refuseItems('declaration.type.struct.private', input, 'attributes', 'go lacks the feature StructAttributes');
+	refuseItems('declaration.type.struct.private', input, 'bounds', 'go lacks the feature WhereClauses');
+	refuseItems('declaration.type.struct.private', input, 'implements', 'go lacks the feature StructConformance');
+	refuseItems('declaration.type.struct.private', input, 'members', 'go lacks the feature StructMembers');
+	refuseUnheld('declaration.type.struct.private', input, [
+		'attributes',
+		'bounds',
+		'fields',
+		'implements',
+		'members',
+		'name',
+		'typeParameters'
+	]);
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -80169,7 +80467,19 @@ const declaration_type_struct_public$166 = (
 		declaration_type_struct_public$Slots
 	>
 ): ReturnType<typeof b.typeSpec> => {
-	refuseUnheld('declaration.type.struct.public', input, ['fields', 'name', 'typeParameters']);
+	refuseItems('declaration.type.struct.public', input, 'attributes', 'go lacks the feature StructAttributes');
+	refuseItems('declaration.type.struct.public', input, 'bounds', 'go lacks the feature WhereClauses');
+	refuseItems('declaration.type.struct.public', input, 'implements', 'go lacks the feature StructConformance');
+	refuseItems('declaration.type.struct.public', input, 'members', 'go lacks the feature StructMembers');
+	refuseUnheld('declaration.type.struct.public', input, [
+		'attributes',
+		'bounds',
+		'fields',
+		'implements',
+		'members',
+		'name',
+		'typeParameters'
+	]);
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const fields$first = (input.fields ?? [])[0];
@@ -80206,7 +80516,8 @@ const declaration_type_struct_public$166 = (
 const declaration_type_type_alias$164 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
 ): ReturnType<typeof b.typeAlias> => {
-	refuseUnheld('declaration.type.type_alias', input, ['name', 'typeParameters', 'value']);
+	refuseItems('declaration.type.type_alias', input, 'bounds', 'go lacks the feature ItemWhereClauses');
+	refuseUnheld('declaration.type.type_alias', input, ['bounds', 'name', 'typeParameters', 'value']);
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	return b.typeAlias({
@@ -80238,7 +80549,8 @@ const declaration_type_type_alias_private$164 = (
 		declaration_type_type_alias_private$Slots
 	>
 ): ReturnType<typeof b.typeAlias> => {
-	refuseUnheld('declaration.type.type_alias.private', input, ['name', 'typeParameters', 'value']);
+	refuseItems('declaration.type.type_alias.private', input, 'bounds', 'go lacks the feature ItemWhereClauses');
+	refuseUnheld('declaration.type.type_alias.private', input, ['bounds', 'name', 'typeParameters', 'value']);
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	if (input.name === undefined) return missing('declaration.type.type_alias.private.name');
@@ -80279,7 +80591,8 @@ const declaration_type_type_alias_public$164 = (
 		declaration_type_type_alias_public$Slots
 	>
 ): ReturnType<typeof b.typeAlias> => {
-	refuseUnheld('declaration.type.type_alias.public', input, ['name', 'typeParameters', 'value']);
+	refuseItems('declaration.type.type_alias.public', input, 'bounds', 'go lacks the feature ItemWhereClauses');
+	refuseUnheld('declaration.type.type_alias.public', input, ['bounds', 'name', 'typeParameters', 'value']);
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	if (input.name === undefined) return missing('declaration.type.type_alias.public.name');
@@ -80313,7 +80626,9 @@ const declaration_type_type_alias_public$164 = (
 const declaration_variable$154 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.variable', 'variable'>, declaration_variable$154_197$Slots>
 ): ReturnType<typeof b.varDeclaration> => {
-	refuseUnheld('declaration.variable', input, ['declarators']);
+	refuseItems('declaration.variable', input, 'attributes', 'go lacks the feature JavaDeclarations');
+	refuseItems('declaration.variable', input, 'dimensions', 'go lacks the feature ArrayDimensions');
+	refuseUnheld('declaration.variable', input, ['attributes', 'declarators', 'dimensions']);
 	if (input.declarators === undefined) return missing('declaration.variable.declarators');
 	const declarators$first = (input.declarators ?? [])[0];
 	const declarators$rest = (input.declarators ?? []).slice(1);
@@ -80335,7 +80650,9 @@ const declaration_variable$154 = (
 const declaration_variable$197 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.variable', 'variable'>, declaration_variable$154_197$Slots>
 ): ReturnType<typeof b.shortVarDeclaration> => {
-	refuseUnheld('declaration.variable', input, ['names', 'values']);
+	refuseItems('declaration.variable', input, 'attributes', 'go lacks the feature JavaDeclarations');
+	refuseItems('declaration.variable', input, 'dimensions', 'go lacks the feature ArrayDimensions');
+	refuseUnheld('declaration.variable', input, ['attributes', 'dimensions', 'names', 'values']);
 	if (input.names === undefined) return missing('declaration.variable.names');
 	if (input.values === undefined) return missing('declaration.variable.values');
 	return b.shortVarDeclaration({
@@ -80350,7 +80667,9 @@ const declaration_variable$197 = (
 const declaration_variable$293 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.variable', 'variable'>, declaration_variable$294_293$Slots>
 ): ReturnType<typeof b.varSpecTyped> => {
-	refuseUnheld('declaration.variable', input, ['names', 'type', 'values']);
+	refuseItems('declaration.variable', input, 'attributes', 'go lacks the feature JavaDeclarations');
+	refuseItems('declaration.variable', input, 'dimensions', 'go lacks the feature ArrayDimensions');
+	refuseUnheld('declaration.variable', input, ['attributes', 'dimensions', 'names', 'type', 'values']);
 	if (input.names === undefined) return missing('declaration.variable.names');
 	const values$first = (input.values ?? [])[0];
 	const values$rest = (input.values ?? []).slice(1);
@@ -80368,7 +80687,9 @@ const declaration_variable$293 = (
 const declaration_variable$294 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.variable', 'variable'>, declaration_variable$294_293$Slots>
 ): ReturnType<typeof b.varSpecInferred> => {
-	refuseUnheld('declaration.variable', input, ['names', 'values']);
+	refuseItems('declaration.variable', input, 'attributes', 'go lacks the feature JavaDeclarations');
+	refuseItems('declaration.variable', input, 'dimensions', 'go lacks the feature ArrayDimensions');
+	refuseUnheld('declaration.variable', input, ['attributes', 'dimensions', 'names', 'values']);
 	if (input.names === undefined) return missing('declaration.variable.names');
 	if (input.values === undefined) return missing('declaration.variable.values');
 	return b.varSpecInferred({
@@ -80381,7 +80702,9 @@ const declaration_variable$294 = (
 const declaration_variable$300$193 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.variable', 'variable'>, declaration_variable$300$193$Slots>
 ): ReturnType<typeof b.receiveStatement.define> => {
-	refuseUnheld('declaration.variable', input, ['names', 'values']);
+	refuseItems('declaration.variable', input, 'attributes', 'go lacks the feature JavaDeclarations');
+	refuseItems('declaration.variable', input, 'dimensions', 'go lacks the feature ArrayDimensions');
+	refuseUnheld('declaration.variable', input, ['attributes', 'dimensions', 'names', 'values']);
 	if (input.names === undefined) return missing('declaration.variable.names');
 	if (input.values === undefined) return missing('declaration.variable.values');
 	const values$only = declaration_variable$300$193_values$only(input.values);
@@ -80399,7 +80722,17 @@ const declaration_variable$300$193 = (
 const declaration_variable_private$293 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.variable.private', 'private'>, declaration_variable_private$Slots>
 ): ReturnType<typeof b.varSpecTyped> => {
-	refuseUnheld('declaration.variable.private', input, ['names', 'type', 'values']);
+	refuseItems('declaration.variable.private', input, 'attributes', 'go lacks the feature JavaDeclarations');
+	refuseItems('declaration.variable.private', input, 'declarators');
+	refuseItems('declaration.variable.private', input, 'dimensions', 'go lacks the feature ArrayDimensions');
+	refuseUnheld('declaration.variable.private', input, [
+		'attributes',
+		'declarators',
+		'dimensions',
+		'names',
+		'type',
+		'values'
+	]);
 	if (input.names === undefined) return missing('declaration.variable.private.names');
 	const values$first = (input.values ?? [])[0];
 	const values$rest = (input.values ?? []).slice(1);
@@ -80433,7 +80766,10 @@ const declaration_variable_private$293 = (
 const declaration_variable_private$294 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.variable.private', 'private'>, declaration_variable_private$Slots>
 ): ReturnType<typeof b.varSpecInferred> => {
-	refuseUnheld('declaration.variable.private', input, ['names', 'values']);
+	refuseItems('declaration.variable.private', input, 'attributes', 'go lacks the feature JavaDeclarations');
+	refuseItems('declaration.variable.private', input, 'declarators');
+	refuseItems('declaration.variable.private', input, 'dimensions', 'go lacks the feature ArrayDimensions');
+	refuseUnheld('declaration.variable.private', input, ['attributes', 'declarators', 'dimensions', 'names', 'values']);
 	if (input.names === undefined) return missing('declaration.variable.private.names');
 	if (input.values === undefined) return missing('declaration.variable.private.values');
 	if (input.names === undefined) return missing('declaration.variable.private.names');
@@ -80463,7 +80799,17 @@ const declaration_variable_private$294 = (
 const declaration_variable_public$293 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.variable.public', 'public'>, declaration_variable_public$Slots>
 ): ReturnType<typeof b.varSpecTyped> => {
-	refuseUnheld('declaration.variable.public', input, ['names', 'type', 'values']);
+	refuseItems('declaration.variable.public', input, 'attributes', 'go lacks the feature JavaDeclarations');
+	refuseItems('declaration.variable.public', input, 'declarators');
+	refuseItems('declaration.variable.public', input, 'dimensions', 'go lacks the feature ArrayDimensions');
+	refuseUnheld('declaration.variable.public', input, [
+		'attributes',
+		'declarators',
+		'dimensions',
+		'names',
+		'type',
+		'values'
+	]);
 	if (input.names === undefined) return missing('declaration.variable.public.names');
 	const values$first = (input.values ?? [])[0];
 	const values$rest = (input.values ?? []).slice(1);
@@ -80493,7 +80839,10 @@ const declaration_variable_public$293 = (
 const declaration_variable_public$294 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.variable.public', 'public'>, declaration_variable_public$Slots>
 ): ReturnType<typeof b.varSpecInferred> => {
-	refuseUnheld('declaration.variable.public', input, ['names', 'values']);
+	refuseItems('declaration.variable.public', input, 'attributes', 'go lacks the feature JavaDeclarations');
+	refuseItems('declaration.variable.public', input, 'declarators');
+	refuseItems('declaration.variable.public', input, 'dimensions', 'go lacks the feature ArrayDimensions');
+	refuseUnheld('declaration.variable.public', input, ['attributes', 'declarators', 'dimensions', 'names', 'values']);
 	if (input.names === undefined) return missing('declaration.variable.public.names');
 	if (input.values === undefined) return missing('declaration.variable.public.values');
 	if (input.names === undefined) return missing('declaration.variable.public.names');
@@ -80578,7 +80927,9 @@ const expression_assignment_compound_add$271 = (
 		expression_assignment_compound_add$Slots
 	>
 ): ReturnType<typeof b.assignmentStatementCompound> => {
-	refuseUnheld('expression.assignment.compound.add', input, ['left', 'right']);
+	refuseItems('expression.assignment.compound.add', input, 'targets');
+	refuseItems('expression.assignment.compound.add', input, 'values');
+	refuseUnheld('expression.assignment.compound.add', input, ['left', 'right', 'targets', 'values']);
 	return b.assignmentStatementCompound({
 		left: expression_assignment_compound_add$271_left(input.left),
 		right: expression_assignment_compound_add$271_right(input.right),
@@ -80591,7 +80942,9 @@ const expression_assignment_compound_bitwise_and$271 = (
 		expression_assignment_compound_bitwise_and$Slots
 	>
 ): ReturnType<typeof b.assignmentStatementCompound> => {
-	refuseUnheld('expression.assignment.compound.bitwise_and', input, ['left', 'right']);
+	refuseItems('expression.assignment.compound.bitwise_and', input, 'targets');
+	refuseItems('expression.assignment.compound.bitwise_and', input, 'values');
+	refuseUnheld('expression.assignment.compound.bitwise_and', input, ['left', 'right', 'targets', 'values']);
 	return b.assignmentStatementCompound({
 		left: expression_assignment_compound_bitwise_and$271_left(input.left),
 		right: expression_assignment_compound_bitwise_and$271_right(input.right),
@@ -80604,7 +80957,9 @@ const expression_assignment_compound_bitwise_and_not$271 = (
 		expression_assignment_compound_bitwise_and_not$Slots
 	>
 ): ReturnType<typeof b.assignmentStatementCompound> => {
-	refuseUnheld('expression.assignment.compound.bitwise_and_not', input, ['left', 'right']);
+	refuseItems('expression.assignment.compound.bitwise_and_not', input, 'targets');
+	refuseItems('expression.assignment.compound.bitwise_and_not', input, 'values');
+	refuseUnheld('expression.assignment.compound.bitwise_and_not', input, ['left', 'right', 'targets', 'values']);
 	return b.assignmentStatementCompound({
 		left: expression_assignment_compound_bitwise_and_not$271_left(input.left),
 		right: expression_assignment_compound_bitwise_and_not$271_right(input.right),
@@ -80617,7 +80972,9 @@ const expression_assignment_compound_bitwise_or$271 = (
 		expression_assignment_compound_bitwise_or$Slots
 	>
 ): ReturnType<typeof b.assignmentStatementCompound> => {
-	refuseUnheld('expression.assignment.compound.bitwise_or', input, ['left', 'right']);
+	refuseItems('expression.assignment.compound.bitwise_or', input, 'targets');
+	refuseItems('expression.assignment.compound.bitwise_or', input, 'values');
+	refuseUnheld('expression.assignment.compound.bitwise_or', input, ['left', 'right', 'targets', 'values']);
 	return b.assignmentStatementCompound({
 		left: expression_assignment_compound_bitwise_or$271_left(input.left),
 		right: expression_assignment_compound_bitwise_or$271_right(input.right),
@@ -80630,7 +80987,9 @@ const expression_assignment_compound_bitwise_xor$271 = (
 		expression_assignment_compound_bitwise_xor$Slots
 	>
 ): ReturnType<typeof b.assignmentStatementCompound> => {
-	refuseUnheld('expression.assignment.compound.bitwise_xor', input, ['left', 'right']);
+	refuseItems('expression.assignment.compound.bitwise_xor', input, 'targets');
+	refuseItems('expression.assignment.compound.bitwise_xor', input, 'values');
+	refuseUnheld('expression.assignment.compound.bitwise_xor', input, ['left', 'right', 'targets', 'values']);
 	return b.assignmentStatementCompound({
 		left: expression_assignment_compound_bitwise_xor$271_left(input.left),
 		right: expression_assignment_compound_bitwise_xor$271_right(input.right),
@@ -80643,7 +81002,9 @@ const expression_assignment_compound_divide$271 = (
 		expression_assignment_compound_divide$Slots
 	>
 ): ReturnType<typeof b.assignmentStatementCompound> => {
-	refuseUnheld('expression.assignment.compound.divide', input, ['left', 'right']);
+	refuseItems('expression.assignment.compound.divide', input, 'targets');
+	refuseItems('expression.assignment.compound.divide', input, 'values');
+	refuseUnheld('expression.assignment.compound.divide', input, ['left', 'right', 'targets', 'values']);
 	return b.assignmentStatementCompound({
 		left: expression_assignment_compound_divide$271_left(input.left),
 		right: expression_assignment_compound_divide$271_right(input.right),
@@ -80656,7 +81017,9 @@ const expression_assignment_compound_modulo$271 = (
 		expression_assignment_compound_modulo$Slots
 	>
 ): ReturnType<typeof b.assignmentStatementCompound> => {
-	refuseUnheld('expression.assignment.compound.modulo', input, ['left', 'right']);
+	refuseItems('expression.assignment.compound.modulo', input, 'targets');
+	refuseItems('expression.assignment.compound.modulo', input, 'values');
+	refuseUnheld('expression.assignment.compound.modulo', input, ['left', 'right', 'targets', 'values']);
 	return b.assignmentStatementCompound({
 		left: expression_assignment_compound_modulo$271_left(input.left),
 		right: expression_assignment_compound_modulo$271_right(input.right),
@@ -80669,7 +81032,9 @@ const expression_assignment_compound_multiply$271 = (
 		expression_assignment_compound_multiply$Slots
 	>
 ): ReturnType<typeof b.assignmentStatementCompound> => {
-	refuseUnheld('expression.assignment.compound.multiply', input, ['left', 'right']);
+	refuseItems('expression.assignment.compound.multiply', input, 'targets');
+	refuseItems('expression.assignment.compound.multiply', input, 'values');
+	refuseUnheld('expression.assignment.compound.multiply', input, ['left', 'right', 'targets', 'values']);
 	return b.assignmentStatementCompound({
 		left: expression_assignment_compound_multiply$271_left(input.left),
 		right: expression_assignment_compound_multiply$271_right(input.right),
@@ -80682,7 +81047,9 @@ const expression_assignment_compound_shift_left$271 = (
 		expression_assignment_compound_shift_left$Slots
 	>
 ): ReturnType<typeof b.assignmentStatementCompound> => {
-	refuseUnheld('expression.assignment.compound.shift_left', input, ['left', 'right']);
+	refuseItems('expression.assignment.compound.shift_left', input, 'targets');
+	refuseItems('expression.assignment.compound.shift_left', input, 'values');
+	refuseUnheld('expression.assignment.compound.shift_left', input, ['left', 'right', 'targets', 'values']);
 	return b.assignmentStatementCompound({
 		left: expression_assignment_compound_shift_left$271_left(input.left),
 		right: expression_assignment_compound_shift_left$271_right(input.right),
@@ -80695,7 +81062,9 @@ const expression_assignment_compound_shift_right$271 = (
 		expression_assignment_compound_shift_right$Slots
 	>
 ): ReturnType<typeof b.assignmentStatementCompound> => {
-	refuseUnheld('expression.assignment.compound.shift_right', input, ['left', 'right']);
+	refuseItems('expression.assignment.compound.shift_right', input, 'targets');
+	refuseItems('expression.assignment.compound.shift_right', input, 'values');
+	refuseUnheld('expression.assignment.compound.shift_right', input, ['left', 'right', 'targets', 'values']);
 	return b.assignmentStatementCompound({
 		left: expression_assignment_compound_shift_right$271_left(input.left),
 		right: expression_assignment_compound_shift_right$271_right(input.right),
@@ -80708,7 +81077,9 @@ const expression_assignment_compound_subtract$271 = (
 		expression_assignment_compound_subtract$Slots
 	>
 ): ReturnType<typeof b.assignmentStatementCompound> => {
-	refuseUnheld('expression.assignment.compound.subtract', input, ['left', 'right']);
+	refuseItems('expression.assignment.compound.subtract', input, 'targets');
+	refuseItems('expression.assignment.compound.subtract', input, 'values');
+	refuseUnheld('expression.assignment.compound.subtract', input, ['left', 'right', 'targets', 'values']);
 	return b.assignmentStatementCompound({
 		left: expression_assignment_compound_subtract$271_left(input.left),
 		right: expression_assignment_compound_subtract$271_right(input.right),
@@ -81183,7 +81554,10 @@ const expression_collection_list$231 = (
 		expression_collection_list$Slots
 	>
 ): ReturnType<typeof b.compositeLiteral> => {
-	refuseUnheld('expression.collection.list', input, ['elements', 'type']);
+	refuseItems('expression.collection.list', input, 'attributes', 'go lacks the feature JavaExpressions');
+	refuseItems('expression.collection.list', input, 'dimensions', 'go lacks the feature ArrayCreationExpressions');
+	refuseItems('expression.collection.list', input, 'lengths', 'go lacks the feature ArrayCreationExpressions');
+	refuseUnheld('expression.collection.list', input, ['attributes', 'dimensions', 'elements', 'lengths', 'type']);
 	const elements$first = (input.elements ?? [])[0];
 	const elements$rest = (input.elements ?? []).slice(1);
 	return b.compositeLiteral({
@@ -81244,7 +81618,8 @@ const expression_collection_struct$231 = (
 const expression_function$235 = (
 	input: ArmInput<PathInput<GoMap, 'expression.function', 'function'>, expression_function$Slots>
 ): ReturnType<typeof b.funcLiteral> => {
-	refuseUnheld('expression.function', input, ['parameters', 'results', 'statements']);
+	refuseItems('expression.function', input, 'typeParameters', 'go lacks the feature GenericExpressions');
+	refuseUnheld('expression.function', input, ['parameters', 'results', 'statements', 'typeParameters']);
 	if (input.statements === undefined) return missing('expression.function.statements');
 	const parameters$last = (input.parameters ?? []).at(-1);
 	const parameters$before = (input.parameters ?? []).slice(0, -1);
@@ -81722,14 +82097,16 @@ const literal_string$240 = (
 const literal_string_escape$105 = (
 	input: PathInput<GoMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceSimple> => {
-	refuseUnheld('literal.string.escape', input, ['$value']);
+	refuseItems('literal.string.escape', input, 'elements');
+	refuseUnheld('literal.string.escape', input, ['$value', 'elements']);
 	const text = input.$value;
 	return b.escapeSequenceSimple(text);
 };
 const literal_string_escape$106 = (
 	input: PathInput<GoMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceOctal> => {
-	refuseUnheld('literal.string.escape', input, ['$value']);
+	refuseItems('literal.string.escape', input, 'elements');
+	refuseUnheld('literal.string.escape', input, ['$value', 'elements']);
 	const text = input.$value;
 	if (typeof text !== 'string') return unbuilt('literal.string.escape.$value', text);
 	return b.escapeSequenceOctal(text);
@@ -81737,21 +82114,24 @@ const literal_string_escape$106 = (
 const literal_string_escape$107 = (
 	input: PathInput<GoMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceHex> => {
-	refuseUnheld('literal.string.escape', input, ['$value']);
+	refuseItems('literal.string.escape', input, 'elements');
+	refuseUnheld('literal.string.escape', input, ['$value', 'elements']);
 	const text = input.$value;
 	return b.escapeSequenceHex(text);
 };
 const literal_string_escape$108 = (
 	input: PathInput<GoMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceUnicodeFixed> => {
-	refuseUnheld('literal.string.escape', input, ['$value']);
+	refuseItems('literal.string.escape', input, 'elements');
+	refuseUnheld('literal.string.escape', input, ['$value', 'elements']);
 	const text = input.$value;
 	return b.escapeSequenceUnicodeFixed(text);
 };
 const literal_string_escape$109 = (
 	input: PathInput<GoMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceUnicodeWide> => {
-	refuseUnheld('literal.string.escape', input, ['$value']);
+	refuseItems('literal.string.escape', input, 'elements');
+	refuseUnheld('literal.string.escape', input, ['$value', 'elements']);
 	const text = input.$value;
 	return b.escapeSequenceUnicodeWide(text);
 };
@@ -81765,7 +82145,8 @@ const literal_string_raw$239 = (
 const literal_string_text$87 = (
 	input: PathInput<GoMap, 'literal.string.text', 'text'>
 ): ReturnType<typeof b.interpretedStringLiteralContent> => {
-	refuseUnheld('literal.string.text', input, ['$value']);
+	refuseItems('literal.string.text', input, 'elements');
+	refuseUnheld('literal.string.text', input, ['$value', 'elements']);
 	return b.interpretedStringLiteralContent(typeof input === 'string' ? input : input.$value);
 };
 const pattern_wildcard$7 = (input: PathInput<GoMap, 'pattern.wildcard'>) => {
@@ -81927,7 +82308,16 @@ const statement_loop$282 = (
 const statement_loop_counted$284 = (
 	input: ArmInput<PathInput<GoMap, 'statement.loop.counted', 'counted'>, statement_loop_counted$Slots>
 ): ReturnType<typeof b.forStatementClause> => {
-	refuseUnheld('statement.loop.counted', input, ['condition', 'increment', 'initializer', 'statements']);
+	refuseItems('statement.loop.counted', input, 'increments', 'go lacks the feature CountedLoopLists');
+	refuseItems('statement.loop.counted', input, 'initializers', 'go lacks the feature CountedLoopLists');
+	refuseUnheld('statement.loop.counted', input, [
+		'condition',
+		'increment',
+		'increments',
+		'initializer',
+		'initializers',
+		'statements'
+	]);
 	const statements$last = (input.statements ?? []).at(-1);
 	const statements$before = (input.statements ?? []).slice(0, -1);
 	return b.forStatementClause({
@@ -81950,7 +82340,8 @@ const statement_loop_counted$284 = (
 const statement_loop_for_each$285 = (
 	input: ArmInput<PathInput<GoMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
 ): ReturnType<typeof b.forStatementRange> => {
-	refuseUnheld('statement.loop.for_each', input, ['iterable', 'key', 'statements', 'value'], ['define']);
+	refuseItems('statement.loop.for_each', input, 'alternative', 'go lacks the feature PythonStatements');
+	refuseUnheld('statement.loop.for_each', input, ['alternative', 'iterable', 'key', 'statements', 'value'], ['define']);
 	const statements$last = (input.statements ?? []).at(-1);
 	const statements$before = (input.statements ?? []).slice(0, -1);
 	if (
@@ -82030,7 +82421,8 @@ const statement_loop_for_each$285 = (
 const statement_loop_while$283 = (
 	input: ArmInput<PathInput<GoMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
 ): ReturnType<typeof b.forStatementCondition> => {
-	refuseUnheld('statement.loop.while', input, ['condition', 'statements']);
+	refuseItems('statement.loop.while', input, 'alternative', 'go lacks the feature PythonStatements');
+	refuseUnheld('statement.loop.while', input, ['alternative', 'condition', 'statements']);
 	const statements$last = (input.statements ?? []).at(-1);
 	const statements$before = (input.statements ?? []).slice(0, -1);
 	return b.forStatementCondition({
@@ -82179,7 +82571,10 @@ const type_expression_binary_logical_or$302$331 = (
 const type_expression_collection_list$175 = (
 	input: ArmInput<PathInput<GoMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
 ): ReturnType<typeof b.sliceType> => {
-	refuseUnheld('type.expression.collection.list', input, ['element']);
+	refuseItems('type.expression.collection.list', input, 'attributes', 'go lacks the feature ArrayDimensions');
+	refuseItems('type.expression.collection.list', input, 'dimensions', 'go lacks the feature CsharpTypes');
+	refuseItems('type.expression.collection.list', input, 'lengths', 'go lacks the feature CsharpTypes');
+	refuseUnheld('type.expression.collection.list', input, ['attributes', 'dimensions', 'element', 'lengths']);
 	return b.sliceType(
 		input.element === undefined
 			? missing('type.expression.collection.list.element')
@@ -82192,7 +82587,16 @@ const type_expression_collection_list_sized$173 = (
 		type_expression_collection_list_sized$Slots
 	>
 ): ReturnType<typeof b.arrayType> => {
-	refuseUnheld('type.expression.collection.list.sized', input, ['element', 'length']);
+	refuseItems('type.expression.collection.list.sized', input, 'attributes', 'go lacks the feature ArrayDimensions');
+	refuseItems('type.expression.collection.list.sized', input, 'dimensions', 'go lacks the feature CsharpTypes');
+	refuseItems('type.expression.collection.list.sized', input, 'lengths', 'go lacks the feature CsharpTypes');
+	refuseUnheld('type.expression.collection.list.sized', input, [
+		'attributes',
+		'dimensions',
+		'element',
+		'length',
+		'lengths'
+	]);
 	return b.arrayType({
 		length:
 			input.length === undefined
@@ -82210,7 +82614,10 @@ const type_expression_collection_list_sized$174 = (
 		type_expression_collection_list_sized$Slots
 	>
 ): ReturnType<typeof b.implicitLengthArrayType> => {
-	refuseUnheld('type.expression.collection.list.sized', input, ['element']);
+	refuseItems('type.expression.collection.list.sized', input, 'attributes', 'go lacks the feature ArrayDimensions');
+	refuseItems('type.expression.collection.list.sized', input, 'dimensions', 'go lacks the feature CsharpTypes');
+	refuseItems('type.expression.collection.list.sized', input, 'lengths', 'go lacks the feature CsharpTypes');
+	refuseUnheld('type.expression.collection.list.sized', input, ['attributes', 'dimensions', 'element', 'lengths']);
 	return b.implicitLengthArrayType(
 		input.element === undefined
 			? missing('type.expression.collection.list.sized.element')
@@ -82247,7 +82654,8 @@ const type_expression_collection_object$176 = (
 const type_expression_function$185 = (
 	input: ArmInput<PathInput<GoMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
 ): ReturnType<typeof b.functionType> => {
-	refuseUnheld('type.expression.function', input, ['parameters', 'results']);
+	refuseItems('type.expression.function', input, 'typeParameters', 'go lacks the feature GenericFunctionTypes');
+	refuseUnheld('type.expression.function', input, ['parameters', 'results', 'typeParameters']);
 	if (input.parameters === undefined) return missing('type.expression.function.parameters');
 	const parameters$last = (input.parameters ?? []).at(-1);
 	const parameters$before = (input.parameters ?? []).slice(0, -1);

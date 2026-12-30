@@ -13,6 +13,7 @@ import {
 	holdsNone,
 	noFormBuildsError,
 	partIs,
+	refuseItems,
 	refuseOtherPath,
 	refuseOtherValue,
 	refuseUnheld,
@@ -325188,19 +325189,22 @@ const type_scoped$344_type = (value: type_scoped$Slots['type']) => {
 const argument_input$540 = (
 	input: ArmInput<PathInput<CsharpMap, 'argument.input', 'input'>, argument_input$Slots>
 ): ReturnType<typeof b.referenceArgument> => {
-	refuseUnheld('argument.input', input, ['value']);
+	refuseItems('argument.input', input, 'attributes', 'csharp lacks the feature RustDeclarations');
+	refuseUnheld('argument.input', input, ['attributes', 'value']);
 	return b.referenceArgument({ value: argument_input$540_value(input.value), mode: 42 });
 };
 const argument_input_output$540 = (
 	input: ArmInput<PathInput<CsharpMap, 'argument.input_output', 'input_output'>, argument_input_output$Slots>
 ): ReturnType<typeof b.referenceArgument> => {
-	refuseUnheld('argument.input_output', input, ['value']);
+	refuseItems('argument.input_output', input, 'attributes', 'csharp lacks the feature RustDeclarations');
+	refuseUnheld('argument.input_output', input, ['attributes', 'value']);
 	return b.referenceArgument({ value: argument_input_output$540_value(input.value), mode: 40 });
 };
 const argument_named$539 = (
 	input: ArmInput<PathInput<CsharpMap, 'argument.named', 'named'>, argument_named$539$Slots>
 ): ReturnType<typeof b.namedArgument> => {
-	refuseUnheld('argument.named', input, ['parameter', 'value']);
+	refuseItems('argument.named', input, 'attributes', 'csharp lacks the feature RustDeclarations');
+	refuseUnheld('argument.named', input, ['attributes', 'parameter', 'value']);
 	return b.namedArgument({
 		parameter: argument_named$539_parameter(input.parameter),
 		value: argument_named$539_value(input.value)
@@ -325209,7 +325213,8 @@ const argument_named$539 = (
 const argument_named$541 = (
 	input: ArmInput<PathInput<CsharpMap, 'argument.named', 'named'>, argument_named$541$Slots>
 ): ReturnType<typeof b.namedAttributeArgument> => {
-	refuseUnheld('argument.named', input, ['parameter', 'value']);
+	refuseItems('argument.named', input, 'attributes', 'csharp lacks the feature RustDeclarations');
+	refuseUnheld('argument.named', input, ['attributes', 'parameter', 'value']);
 	return b.namedAttributeArgument({
 		parameter: argument_named$541_parameter(input.parameter),
 		value: argument_named$541_value(input.value)
@@ -325218,13 +325223,15 @@ const argument_named$541 = (
 const argument_output$540 = (
 	input: ArmInput<PathInput<CsharpMap, 'argument.output', 'output'>, argument_output$Slots>
 ): ReturnType<typeof b.referenceArgument> => {
-	refuseUnheld('argument.output', input, ['value']);
+	refuseItems('argument.output', input, 'attributes', 'csharp lacks the feature RustDeclarations');
+	refuseUnheld('argument.output', input, ['attributes', 'value']);
 	return b.referenceArgument({ value: argument_output$540_value(input.value), mode: 41 });
 };
 const argument_positional$542 = (
 	input: ArmInput<PathInput<CsharpMap, 'argument.positional', 'positional'>, argument_positional$Slots>
 ): ReturnType<typeof b.positionalAttributeArgument> => {
-	refuseUnheld('argument.positional', input, ['parameter', 'value']);
+	refuseItems('argument.positional', input, 'attributes', 'csharp lacks the feature RustDeclarations');
+	refuseUnheld('argument.positional', input, ['attributes', 'parameter', 'value']);
 	return b.positionalAttributeArgument({
 		parameter: argument_positional$542_parameter(input.parameter),
 		value: argument_positional$542_value(input.value)
@@ -325233,7 +325240,8 @@ const argument_positional$542 = (
 const attribute$262 = (
 	input: ArmInput<PathInput<CsharpMap, 'attribute'>, attribute$Slots>
 ): ReturnType<typeof b.attribute> => {
-	refuseUnheld('attribute', input, ['arguments', 'path']);
+	refuseItems('attribute', input, 'typeArguments', 'csharp lacks the feature TypeScriptTypes');
+	refuseUnheld('attribute', input, ['arguments', 'path', 'typeArguments']);
 	return b.attribute({
 		path: input.path === undefined ? missing('attribute.path') : attribute$262_path(input.path),
 		attributeArgumentList:
@@ -325245,7 +325253,9 @@ const attribute$262 = (
 const attribute_list$261 = (
 	input: ArmInput<PathInput<CsharpMap, 'attribute.list', 'list'>, attribute_list$Slots>
 ): SupertypeSurface<GlobalAttribute, BoundByKindId> => {
-	refuseUnheld('attribute.list', input, ['attributes', 'target']);
+	refuseItems('attribute.list', input, 'arguments');
+	refuseItems('attribute.list', input, 'typeArguments', 'csharp lacks the feature TypeScriptTypes');
+	refuseUnheld('attribute.list', input, ['arguments', 'attributes', 'target', 'typeArguments']);
 	if (input.attributes === undefined) return missing('attribute.list.attributes');
 	return b.listAttribute({
 		target: attribute_list$261_target(input.target),
@@ -325255,7 +325265,9 @@ const attribute_list$261 = (
 const attribute_list$567 = (
 	input: ArmInput<PathInput<CsharpMap, 'attribute.list', 'list'>, attribute_list$Slots>
 ): SupertypeSurface<AttributeListTargeted, BoundByKindId> => {
-	refuseUnheld('attribute.list', input, ['attributes', 'target']);
+	refuseItems('attribute.list', input, 'arguments');
+	refuseItems('attribute.list', input, 'typeArguments', 'csharp lacks the feature TypeScriptTypes');
+	refuseUnheld('attribute.list', input, ['arguments', 'attributes', 'target', 'typeArguments']);
 	if (input.attributes === undefined) return missing('attribute.list.attributes');
 	return b.listAttribute({
 		target: attribute_list$567_target(input.target),
@@ -325291,7 +325303,9 @@ const clause_case_label_default$532 = (input: PathInput<CsharpMap, 'clause.case.
 const clause_case_match$430 = (
 	input: ArmInput<PathInput<CsharpMap, 'clause.case.match'>, clause_case_match$Slots>
 ): ReturnType<typeof b.switchExpressionArm> => {
-	refuseUnheld('clause.case.match', input, ['guard', 'pattern', 'value']);
+	refuseItems('clause.case.match', input, 'attributes', 'csharp lacks the feature RustDeclarations');
+	refuseItems('clause.case.match', input, 'statements', 'csharp lacks the feature PythonStatements');
+	refuseUnheld('clause.case.match', input, ['attributes', 'guard', 'pattern', 'statements', 'value']);
 	return b.switchExpressionArm({
 		pattern: clause_case_match$430_pattern(input.pattern),
 		value: input.value === undefined ? missing('clause.case.match.value') : clause_case_match$430_value(input.value),
@@ -325323,7 +325337,8 @@ const clause_case_switch$580 = (
 const clause_catch$366 = (
 	input: ArmInput<PathInput<CsharpMap, 'clause.catch'>, clause_catch$Slots>
 ): ReturnType<typeof b.catchClause> => {
-	refuseUnheld('clause.catch', input, ['guard', 'name', 'statements', 'type']);
+	refuseItems('clause.catch', input, 'attributes', 'csharp lacks the feature JavaStatements');
+	refuseUnheld('clause.catch', input, ['attributes', 'guard', 'name', 'statements', 'type']);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	if (!(input.name === undefined) && !(input.type !== undefined))
@@ -325450,10 +325465,12 @@ const comment_line_doc$167 = (input: PathInput<CsharpMap, 'comment.line.doc'>): 
 const declaration_constant$296 = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
 ): ReturnType<typeof b.fieldDeclaration> => {
+	refuseItems('declaration.constant', input, 'names', 'csharp lacks the feature GoDeclarations');
+	refuseItems('declaration.constant', input, 'values', 'csharp lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.constant',
 		input,
-		['attributes', 'declarators', 'type'],
+		['attributes', 'declarators', 'names', 'type', 'values'],
 		['fixed', 'hiding', 'readonly', 'required', 'static', 'unsafe', 'volatile']
 	);
 	if (input.declarators === undefined) return missing('declaration.constant.declarators');
@@ -325494,10 +325511,12 @@ const declaration_constant_private$296 = (
 		declaration_constant_private$Slots
 	>
 ): ReturnType<typeof b.fieldDeclaration> => {
+	refuseItems('declaration.constant.private', input, 'names', 'csharp lacks the feature GoDeclarations');
+	refuseItems('declaration.constant.private', input, 'values', 'csharp lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.constant.private',
 		input,
-		['attributes', 'declarators', 'type'],
+		['attributes', 'declarators', 'names', 'type', 'values'],
 		['fixed', 'hiding', 'readonly', 'required', 'static', 'unsafe', 'volatile']
 	);
 	if (input.declarators === undefined) return missing('declaration.constant.private.declarators');
@@ -325540,10 +325559,12 @@ const declaration_constant_private_protected$296 = (
 		declaration_constant_private_protected$Slots
 	>
 ): ReturnType<typeof b.fieldDeclaration> => {
+	refuseItems('declaration.constant.private.protected', input, 'names', 'csharp lacks the feature GoDeclarations');
+	refuseItems('declaration.constant.private.protected', input, 'values', 'csharp lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.constant.private.protected',
 		input,
-		['attributes', 'declarators', 'type'],
+		['attributes', 'declarators', 'names', 'type', 'values'],
 		['fixed', 'hiding', 'readonly', 'required', 'static', 'unsafe', 'volatile']
 	);
 	if (input.declarators === undefined) return missing('declaration.constant.private.protected.declarators');
@@ -325587,10 +325608,12 @@ const declaration_constant_protected$296 = (
 		declaration_constant_protected$Slots
 	>
 ): ReturnType<typeof b.fieldDeclaration> => {
+	refuseItems('declaration.constant.protected', input, 'names', 'csharp lacks the feature GoDeclarations');
+	refuseItems('declaration.constant.protected', input, 'values', 'csharp lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.constant.protected',
 		input,
-		['attributes', 'declarators', 'type'],
+		['attributes', 'declarators', 'names', 'type', 'values'],
 		['fixed', 'hiding', 'readonly', 'required', 'static', 'unsafe', 'volatile']
 	);
 	if (input.declarators === undefined) return missing('declaration.constant.protected.declarators');
@@ -325633,10 +325656,12 @@ const declaration_constant_protected_internal$296 = (
 		declaration_constant_protected_internal$Slots
 	>
 ): ReturnType<typeof b.fieldDeclaration> => {
+	refuseItems('declaration.constant.protected.internal', input, 'names', 'csharp lacks the feature GoDeclarations');
+	refuseItems('declaration.constant.protected.internal', input, 'values', 'csharp lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.constant.protected.internal',
 		input,
-		['attributes', 'declarators', 'type'],
+		['attributes', 'declarators', 'names', 'type', 'values'],
 		['fixed', 'hiding', 'readonly', 'required', 'static', 'unsafe', 'volatile']
 	);
 	if (input.declarators === undefined) return missing('declaration.constant.protected.internal.declarators');
@@ -325680,10 +325705,12 @@ const declaration_constant_public$296 = (
 		declaration_constant_public$Slots
 	>
 ): ReturnType<typeof b.fieldDeclaration> => {
+	refuseItems('declaration.constant.public', input, 'names', 'csharp lacks the feature GoDeclarations');
+	refuseItems('declaration.constant.public', input, 'values', 'csharp lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.constant.public',
 		input,
-		['attributes', 'declarators', 'type'],
+		['attributes', 'declarators', 'names', 'type', 'values'],
 		['fixed', 'hiding', 'readonly', 'required', 'static', 'unsafe', 'volatile']
 	);
 	if (input.declarators === undefined) return missing('declaration.constant.public.declarators');
@@ -325726,10 +325753,12 @@ const declaration_constant_public_internal$296 = (
 		declaration_constant_public_internal$Slots
 	>
 ): ReturnType<typeof b.fieldDeclaration> => {
+	refuseItems('declaration.constant.public.internal', input, 'names', 'csharp lacks the feature GoDeclarations');
+	refuseItems('declaration.constant.public.internal', input, 'values', 'csharp lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.constant.public.internal',
 		input,
-		['attributes', 'declarators', 'type'],
+		['attributes', 'declarators', 'names', 'type', 'values'],
 		['fixed', 'hiding', 'readonly', 'required', 'static', 'unsafe', 'volatile']
 	);
 	if (input.declarators === undefined) return missing('declaration.constant.public.internal.declarators');
@@ -325769,10 +325798,11 @@ const declaration_constant_public_internal$296 = (
 const declaration_function$379 = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.function', 'function'>, declaration_function$Slots>
 ): ReturnType<typeof b.localFunctionStatement> => {
+	refuseItems('declaration.function', input, 'results', 'csharp lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.function',
 		input,
-		['attributes', 'body', 'bounds', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
+		['attributes', 'body', 'bounds', 'name', 'parameters', 'results', 'returnType', 'statements', 'typeParameters'],
 		['async', 'static', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.parameters');
@@ -325865,10 +325895,12 @@ const declaration_function_signature$379 = (
 		declaration_function_signature$Slots
 	>
 ): ReturnType<typeof b.localFunctionStatement> => {
+	refuseItems('declaration.function.signature', input, 'results', 'csharp lacks the feature GoDeclarations');
+	refuseItems('declaration.function.signature', input, 'statements');
 	refuseUnheld(
 		'declaration.function.signature',
 		input,
-		['attributes', 'bounds', 'name', 'parameters', 'returnType', 'typeParameters'],
+		['attributes', 'bounds', 'name', 'parameters', 'results', 'returnType', 'statements', 'typeParameters'],
 		['async', 'static', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.signature.parameters');
@@ -325920,10 +325952,12 @@ const declaration_function_signature_extern$379 = (
 		declaration_function_signature_extern$Slots
 	>
 ): ReturnType<typeof b.localFunctionStatement> => {
+	refuseItems('declaration.function.signature.extern', input, 'results', 'csharp lacks the feature GoDeclarations');
+	refuseItems('declaration.function.signature.extern', input, 'statements');
 	refuseUnheld(
 		'declaration.function.signature.extern',
 		input,
-		['attributes', 'bounds', 'name', 'parameters', 'returnType', 'typeParameters'],
+		['attributes', 'bounds', 'name', 'parameters', 'results', 'returnType', 'statements', 'typeParameters'],
 		['async', 'static', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.signature.extern.parameters');
@@ -326207,7 +326241,8 @@ const declaration_member_accessor_adder_signature$304 = (
 		declaration_member_accessor_adder_signature$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.adder.signature', input, ['attributes'], ['readonly']);
+	refuseItems('declaration.member.accessor.adder.signature', input, 'statements');
+	refuseUnheld('declaration.member.accessor.adder.signature', input, ['attributes', 'statements'], ['readonly']);
 	return b.accessorDeclaration({
 		attributes: (input.attributes ?? []).map(declaration_member_accessor_adder_signature$304_attributes),
 		name: 35,
@@ -326220,7 +326255,13 @@ const declaration_member_accessor_adder_signature_private$304 = (
 		declaration_member_accessor_adder_signature_private$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.adder.signature.private', input, ['attributes'], ['readonly']);
+	refuseItems('declaration.member.accessor.adder.signature.private', input, 'statements');
+	refuseUnheld(
+		'declaration.member.accessor.adder.signature.private',
+		input,
+		['attributes', 'statements'],
+		['readonly']
+	);
 	return b.accessorDeclaration({
 		attributes: (input.attributes ?? []).map(declaration_member_accessor_adder_signature_private$304_attributes),
 		name: 35,
@@ -326237,7 +326278,13 @@ const declaration_member_accessor_adder_signature_private_protected$304 = (
 		declaration_member_accessor_adder_signature_private_protected$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.adder.signature.private.protected', input, ['attributes'], ['readonly']);
+	refuseItems('declaration.member.accessor.adder.signature.private.protected', input, 'statements');
+	refuseUnheld(
+		'declaration.member.accessor.adder.signature.private.protected',
+		input,
+		['attributes', 'statements'],
+		['readonly']
+	);
 	return b.accessorDeclaration({
 		attributes: (input.attributes ?? []).map(
 			declaration_member_accessor_adder_signature_private_protected$304_attributes
@@ -326252,7 +326299,13 @@ const declaration_member_accessor_adder_signature_protected$304 = (
 		declaration_member_accessor_adder_signature_protected$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.adder.signature.protected', input, ['attributes'], ['readonly']);
+	refuseItems('declaration.member.accessor.adder.signature.protected', input, 'statements');
+	refuseUnheld(
+		'declaration.member.accessor.adder.signature.protected',
+		input,
+		['attributes', 'statements'],
+		['readonly']
+	);
 	return b.accessorDeclaration({
 		attributes: (input.attributes ?? []).map(declaration_member_accessor_adder_signature_protected$304_attributes),
 		name: 35,
@@ -326269,7 +326322,13 @@ const declaration_member_accessor_adder_signature_protected_internal$304 = (
 		declaration_member_accessor_adder_signature_protected_internal$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.adder.signature.protected.internal', input, ['attributes'], ['readonly']);
+	refuseItems('declaration.member.accessor.adder.signature.protected.internal', input, 'statements');
+	refuseUnheld(
+		'declaration.member.accessor.adder.signature.protected.internal',
+		input,
+		['attributes', 'statements'],
+		['readonly']
+	);
 	return b.accessorDeclaration({
 		attributes: (input.attributes ?? []).map(
 			declaration_member_accessor_adder_signature_protected_internal$304_attributes
@@ -326288,7 +326347,13 @@ const declaration_member_accessor_adder_signature_public_internal$304 = (
 		declaration_member_accessor_adder_signature_public_internal$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.adder.signature.public.internal', input, ['attributes'], ['readonly']);
+	refuseItems('declaration.member.accessor.adder.signature.public.internal', input, 'statements');
+	refuseUnheld(
+		'declaration.member.accessor.adder.signature.public.internal',
+		input,
+		['attributes', 'statements'],
+		['readonly']
+	);
 	return b.accessorDeclaration({
 		attributes: (input.attributes ?? []).map(
 			declaration_member_accessor_adder_signature_public_internal$304_attributes
@@ -326303,7 +326368,18 @@ const declaration_member_accessor_getter$304 = (
 		declaration_member_accessor_getter$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.getter', input, ['attributes', 'body', 'statements'], ['readonly']);
+	refuseItems(
+		'declaration.member.accessor.getter',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
+	refuseUnheld(
+		'declaration.member.accessor.getter',
+		input,
+		['attributes', 'body', 'statements', 'typeParameters'],
+		['readonly']
+	);
 	if (input.body === undefined) {
 		if (input.statements === undefined) return missing('declaration.member.accessor.getter.statements');
 		return b.accessorDeclaration({
@@ -326335,7 +326411,18 @@ const declaration_member_accessor_getter_private$304 = (
 		declaration_member_accessor_getter_private$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.getter.private', input, ['attributes', 'body', 'statements'], ['readonly']);
+	refuseItems(
+		'declaration.member.accessor.getter.private',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
+	refuseUnheld(
+		'declaration.member.accessor.getter.private',
+		input,
+		['attributes', 'body', 'statements', 'typeParameters'],
+		['readonly']
+	);
 	if (input.body === undefined) {
 		if (input.statements === undefined) return missing('declaration.member.accessor.getter.private.statements');
 		return b.accessorDeclaration({
@@ -326367,10 +326454,16 @@ const declaration_member_accessor_getter_private_protected$304 = (
 		declaration_member_accessor_getter_private_protected$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
+	refuseItems(
+		'declaration.member.accessor.getter.private.protected',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.getter.private.protected',
 		input,
-		['attributes', 'body', 'statements'],
+		['attributes', 'body', 'statements', 'typeParameters'],
 		['readonly']
 	);
 	if (input.body === undefined) {
@@ -326407,10 +326500,16 @@ const declaration_member_accessor_getter_protected$304 = (
 		declaration_member_accessor_getter_protected$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
+	refuseItems(
+		'declaration.member.accessor.getter.protected',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.getter.protected',
 		input,
-		['attributes', 'body', 'statements'],
+		['attributes', 'body', 'statements', 'typeParameters'],
 		['readonly']
 	);
 	if (input.body === undefined) {
@@ -326444,10 +326543,16 @@ const declaration_member_accessor_getter_protected_internal$304 = (
 		declaration_member_accessor_getter_protected_internal$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
+	refuseItems(
+		'declaration.member.accessor.getter.protected.internal',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.getter.protected.internal',
 		input,
-		['attributes', 'body', 'statements'],
+		['attributes', 'body', 'statements', 'typeParameters'],
 		['readonly']
 	);
 	if (input.body === undefined) {
@@ -326484,10 +326589,16 @@ const declaration_member_accessor_getter_public_internal$304 = (
 		declaration_member_accessor_getter_public_internal$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
+	refuseItems(
+		'declaration.member.accessor.getter.public.internal',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.getter.public.internal',
 		input,
-		['attributes', 'body', 'statements'],
+		['attributes', 'body', 'statements', 'typeParameters'],
 		['readonly']
 	);
 	if (input.body === undefined) {
@@ -326521,7 +326632,19 @@ const declaration_member_accessor_getter_signature$304 = (
 		declaration_member_accessor_getter_signature$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.getter.signature', input, ['attributes'], ['readonly']);
+	refuseItems('declaration.member.accessor.getter.signature', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.getter.signature',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
+	refuseUnheld(
+		'declaration.member.accessor.getter.signature',
+		input,
+		['attributes', 'statements', 'typeParameters'],
+		['readonly']
+	);
 	return b.accessorDeclaration({
 		attributes: (input.attributes ?? []).map(declaration_member_accessor_getter_signature$304_attributes),
 		name: 32,
@@ -326534,7 +326657,19 @@ const declaration_member_accessor_getter_signature_private$304 = (
 		declaration_member_accessor_getter_signature_private$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.getter.signature.private', input, ['attributes'], ['readonly']);
+	refuseItems('declaration.member.accessor.getter.signature.private', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.getter.signature.private',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
+	refuseUnheld(
+		'declaration.member.accessor.getter.signature.private',
+		input,
+		['attributes', 'statements', 'typeParameters'],
+		['readonly']
+	);
 	return b.accessorDeclaration({
 		attributes: (input.attributes ?? []).map(declaration_member_accessor_getter_signature_private$304_attributes),
 		name: 32,
@@ -326551,7 +326686,19 @@ const declaration_member_accessor_getter_signature_private_protected$304 = (
 		declaration_member_accessor_getter_signature_private_protected$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.getter.signature.private.protected', input, ['attributes'], ['readonly']);
+	refuseItems('declaration.member.accessor.getter.signature.private.protected', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.getter.signature.private.protected',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
+	refuseUnheld(
+		'declaration.member.accessor.getter.signature.private.protected',
+		input,
+		['attributes', 'statements', 'typeParameters'],
+		['readonly']
+	);
 	return b.accessorDeclaration({
 		attributes: (input.attributes ?? []).map(
 			declaration_member_accessor_getter_signature_private_protected$304_attributes
@@ -326566,7 +326713,19 @@ const declaration_member_accessor_getter_signature_protected$304 = (
 		declaration_member_accessor_getter_signature_protected$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.getter.signature.protected', input, ['attributes'], ['readonly']);
+	refuseItems('declaration.member.accessor.getter.signature.protected', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.getter.signature.protected',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
+	refuseUnheld(
+		'declaration.member.accessor.getter.signature.protected',
+		input,
+		['attributes', 'statements', 'typeParameters'],
+		['readonly']
+	);
 	return b.accessorDeclaration({
 		attributes: (input.attributes ?? []).map(declaration_member_accessor_getter_signature_protected$304_attributes),
 		name: 32,
@@ -326583,7 +326742,19 @@ const declaration_member_accessor_getter_signature_protected_internal$304 = (
 		declaration_member_accessor_getter_signature_protected_internal$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.getter.signature.protected.internal', input, ['attributes'], ['readonly']);
+	refuseItems('declaration.member.accessor.getter.signature.protected.internal', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.getter.signature.protected.internal',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
+	refuseUnheld(
+		'declaration.member.accessor.getter.signature.protected.internal',
+		input,
+		['attributes', 'statements', 'typeParameters'],
+		['readonly']
+	);
 	return b.accessorDeclaration({
 		attributes: (input.attributes ?? []).map(
 			declaration_member_accessor_getter_signature_protected_internal$304_attributes
@@ -326602,7 +326773,19 @@ const declaration_member_accessor_getter_signature_public_internal$304 = (
 		declaration_member_accessor_getter_signature_public_internal$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.getter.signature.public.internal', input, ['attributes'], ['readonly']);
+	refuseItems('declaration.member.accessor.getter.signature.public.internal', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.getter.signature.public.internal',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
+	refuseUnheld(
+		'declaration.member.accessor.getter.signature.public.internal',
+		input,
+		['attributes', 'statements', 'typeParameters'],
+		['readonly']
+	);
 	return b.accessorDeclaration({
 		attributes: (input.attributes ?? []).map(
 			declaration_member_accessor_getter_signature_public_internal$304_attributes
@@ -326843,7 +327026,8 @@ const declaration_member_accessor_remover_signature$304 = (
 		declaration_member_accessor_remover_signature$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.remover.signature', input, ['attributes'], ['readonly']);
+	refuseItems('declaration.member.accessor.remover.signature', input, 'statements');
+	refuseUnheld('declaration.member.accessor.remover.signature', input, ['attributes', 'statements'], ['readonly']);
 	return b.accessorDeclaration({
 		attributes: (input.attributes ?? []).map(declaration_member_accessor_remover_signature$304_attributes),
 		name: 36,
@@ -326856,7 +327040,13 @@ const declaration_member_accessor_remover_signature_private$304 = (
 		declaration_member_accessor_remover_signature_private$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.remover.signature.private', input, ['attributes'], ['readonly']);
+	refuseItems('declaration.member.accessor.remover.signature.private', input, 'statements');
+	refuseUnheld(
+		'declaration.member.accessor.remover.signature.private',
+		input,
+		['attributes', 'statements'],
+		['readonly']
+	);
 	return b.accessorDeclaration({
 		attributes: (input.attributes ?? []).map(declaration_member_accessor_remover_signature_private$304_attributes),
 		name: 36,
@@ -326873,7 +327063,13 @@ const declaration_member_accessor_remover_signature_private_protected$304 = (
 		declaration_member_accessor_remover_signature_private_protected$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.remover.signature.private.protected', input, ['attributes'], ['readonly']);
+	refuseItems('declaration.member.accessor.remover.signature.private.protected', input, 'statements');
+	refuseUnheld(
+		'declaration.member.accessor.remover.signature.private.protected',
+		input,
+		['attributes', 'statements'],
+		['readonly']
+	);
 	return b.accessorDeclaration({
 		attributes: (input.attributes ?? []).map(
 			declaration_member_accessor_remover_signature_private_protected$304_attributes
@@ -326888,7 +327084,13 @@ const declaration_member_accessor_remover_signature_protected$304 = (
 		declaration_member_accessor_remover_signature_protected$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.remover.signature.protected', input, ['attributes'], ['readonly']);
+	refuseItems('declaration.member.accessor.remover.signature.protected', input, 'statements');
+	refuseUnheld(
+		'declaration.member.accessor.remover.signature.protected',
+		input,
+		['attributes', 'statements'],
+		['readonly']
+	);
 	return b.accessorDeclaration({
 		attributes: (input.attributes ?? []).map(declaration_member_accessor_remover_signature_protected$304_attributes),
 		name: 36,
@@ -326905,7 +327107,13 @@ const declaration_member_accessor_remover_signature_protected_internal$304 = (
 		declaration_member_accessor_remover_signature_protected_internal$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.remover.signature.protected.internal', input, ['attributes'], ['readonly']);
+	refuseItems('declaration.member.accessor.remover.signature.protected.internal', input, 'statements');
+	refuseUnheld(
+		'declaration.member.accessor.remover.signature.protected.internal',
+		input,
+		['attributes', 'statements'],
+		['readonly']
+	);
 	return b.accessorDeclaration({
 		attributes: (input.attributes ?? []).map(
 			declaration_member_accessor_remover_signature_protected_internal$304_attributes
@@ -326924,7 +327132,13 @@ const declaration_member_accessor_remover_signature_public_internal$304 = (
 		declaration_member_accessor_remover_signature_public_internal$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.remover.signature.public.internal', input, ['attributes'], ['readonly']);
+	refuseItems('declaration.member.accessor.remover.signature.public.internal', input, 'statements');
+	refuseUnheld(
+		'declaration.member.accessor.remover.signature.public.internal',
+		input,
+		['attributes', 'statements'],
+		['readonly']
+	);
 	return b.accessorDeclaration({
 		attributes: (input.attributes ?? []).map(
 			declaration_member_accessor_remover_signature_public_internal$304_attributes
@@ -326939,7 +327153,18 @@ const declaration_member_accessor_setter$304 = (
 		declaration_member_accessor_setter$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.setter', input, ['attributes', 'body', 'statements'], ['readonly']);
+	refuseItems(
+		'declaration.member.accessor.setter',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
+	refuseUnheld(
+		'declaration.member.accessor.setter',
+		input,
+		['attributes', 'body', 'statements', 'typeParameters'],
+		['readonly']
+	);
 	if (input.body === undefined) {
 		if (input.statements === undefined) return missing('declaration.member.accessor.setter.statements');
 		return b.accessorDeclaration({
@@ -326971,7 +327196,18 @@ const declaration_member_accessor_setter_init$304 = (
 		declaration_member_accessor_setter_init$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.setter.init', input, ['attributes', 'body', 'statements'], ['readonly']);
+	refuseItems(
+		'declaration.member.accessor.setter.init',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
+	refuseUnheld(
+		'declaration.member.accessor.setter.init',
+		input,
+		['attributes', 'body', 'statements', 'typeParameters'],
+		['readonly']
+	);
 	if (input.body === undefined) {
 		if (input.statements === undefined) return missing('declaration.member.accessor.setter.init.statements');
 		return b.accessorDeclaration({
@@ -327003,10 +327239,16 @@ const declaration_member_accessor_setter_init_private$304 = (
 		declaration_member_accessor_setter_init_private$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
+	refuseItems(
+		'declaration.member.accessor.setter.init.private',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.setter.init.private',
 		input,
-		['attributes', 'body', 'statements'],
+		['attributes', 'body', 'statements', 'typeParameters'],
 		['readonly']
 	);
 	if (input.body === undefined) {
@@ -327040,10 +327282,16 @@ const declaration_member_accessor_setter_init_private_protected$304 = (
 		declaration_member_accessor_setter_init_private_protected$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
+	refuseItems(
+		'declaration.member.accessor.setter.init.private.protected',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.setter.init.private.protected',
 		input,
-		['attributes', 'body', 'statements'],
+		['attributes', 'body', 'statements', 'typeParameters'],
 		['readonly']
 	);
 	if (input.body === undefined) {
@@ -327084,10 +327332,16 @@ const declaration_member_accessor_setter_init_protected$304 = (
 		declaration_member_accessor_setter_init_protected$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
+	refuseItems(
+		'declaration.member.accessor.setter.init.protected',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.setter.init.protected',
 		input,
-		['attributes', 'body', 'statements'],
+		['attributes', 'body', 'statements', 'typeParameters'],
 		['readonly']
 	);
 	if (input.body === undefined) {
@@ -327121,10 +327375,16 @@ const declaration_member_accessor_setter_init_protected_internal$304 = (
 		declaration_member_accessor_setter_init_protected_internal$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
+	refuseItems(
+		'declaration.member.accessor.setter.init.protected.internal',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.setter.init.protected.internal',
 		input,
-		['attributes', 'body', 'statements'],
+		['attributes', 'body', 'statements', 'typeParameters'],
 		['readonly']
 	);
 	if (input.body === undefined) {
@@ -327165,10 +327425,16 @@ const declaration_member_accessor_setter_init_public_internal$304 = (
 		declaration_member_accessor_setter_init_public_internal$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
+	refuseItems(
+		'declaration.member.accessor.setter.init.public.internal',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.setter.init.public.internal',
 		input,
-		['attributes', 'body', 'statements'],
+		['attributes', 'body', 'statements', 'typeParameters'],
 		['readonly']
 	);
 	if (input.body === undefined) {
@@ -327205,7 +327471,19 @@ const declaration_member_accessor_setter_init_signature$304 = (
 		declaration_member_accessor_setter_init_signature$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.setter.init.signature', input, ['attributes'], ['readonly']);
+	refuseItems('declaration.member.accessor.setter.init.signature', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.setter.init.signature',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
+	refuseUnheld(
+		'declaration.member.accessor.setter.init.signature',
+		input,
+		['attributes', 'statements', 'typeParameters'],
+		['readonly']
+	);
 	return b.accessorDeclaration({
 		attributes: (input.attributes ?? []).map(declaration_member_accessor_setter_init_signature$304_attributes),
 		name: 34,
@@ -327218,7 +327496,19 @@ const declaration_member_accessor_setter_init_signature_private$304 = (
 		declaration_member_accessor_setter_init_signature_private$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.setter.init.signature.private', input, ['attributes'], ['readonly']);
+	refuseItems('declaration.member.accessor.setter.init.signature.private', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.setter.init.signature.private',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
+	refuseUnheld(
+		'declaration.member.accessor.setter.init.signature.private',
+		input,
+		['attributes', 'statements', 'typeParameters'],
+		['readonly']
+	);
 	return b.accessorDeclaration({
 		attributes: (input.attributes ?? []).map(declaration_member_accessor_setter_init_signature_private$304_attributes),
 		name: 34,
@@ -327235,10 +327525,17 @@ const declaration_member_accessor_setter_init_signature_private_protected$304 = 
 		declaration_member_accessor_setter_init_signature_private_protected$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
+	refuseItems('declaration.member.accessor.setter.init.signature.private.protected', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.setter.init.signature.private.protected',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.setter.init.signature.private.protected',
 		input,
-		['attributes'],
+		['attributes', 'statements', 'typeParameters'],
 		['readonly']
 	);
 	return b.accessorDeclaration({
@@ -327255,7 +327552,19 @@ const declaration_member_accessor_setter_init_signature_protected$304 = (
 		declaration_member_accessor_setter_init_signature_protected$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.setter.init.signature.protected', input, ['attributes'], ['readonly']);
+	refuseItems('declaration.member.accessor.setter.init.signature.protected', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.setter.init.signature.protected',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
+	refuseUnheld(
+		'declaration.member.accessor.setter.init.signature.protected',
+		input,
+		['attributes', 'statements', 'typeParameters'],
+		['readonly']
+	);
 	return b.accessorDeclaration({
 		attributes: (input.attributes ?? []).map(
 			declaration_member_accessor_setter_init_signature_protected$304_attributes
@@ -327274,10 +327583,17 @@ const declaration_member_accessor_setter_init_signature_protected_internal$304 =
 		declaration_member_accessor_setter_init_signature_protected_internal$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
+	refuseItems('declaration.member.accessor.setter.init.signature.protected.internal', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.setter.init.signature.protected.internal',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.setter.init.signature.protected.internal',
 		input,
-		['attributes'],
+		['attributes', 'statements', 'typeParameters'],
 		['readonly']
 	);
 	return b.accessorDeclaration({
@@ -327298,10 +327614,17 @@ const declaration_member_accessor_setter_init_signature_public_internal$304 = (
 		declaration_member_accessor_setter_init_signature_public_internal$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
+	refuseItems('declaration.member.accessor.setter.init.signature.public.internal', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.setter.init.signature.public.internal',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.setter.init.signature.public.internal',
 		input,
-		['attributes'],
+		['attributes', 'statements', 'typeParameters'],
 		['readonly']
 	);
 	return b.accessorDeclaration({
@@ -327318,7 +327641,18 @@ const declaration_member_accessor_setter_private$304 = (
 		declaration_member_accessor_setter_private$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.setter.private', input, ['attributes', 'body', 'statements'], ['readonly']);
+	refuseItems(
+		'declaration.member.accessor.setter.private',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
+	refuseUnheld(
+		'declaration.member.accessor.setter.private',
+		input,
+		['attributes', 'body', 'statements', 'typeParameters'],
+		['readonly']
+	);
 	if (input.body === undefined) {
 		if (input.statements === undefined) return missing('declaration.member.accessor.setter.private.statements');
 		return b.accessorDeclaration({
@@ -327350,10 +327684,16 @@ const declaration_member_accessor_setter_private_protected$304 = (
 		declaration_member_accessor_setter_private_protected$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
+	refuseItems(
+		'declaration.member.accessor.setter.private.protected',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.setter.private.protected',
 		input,
-		['attributes', 'body', 'statements'],
+		['attributes', 'body', 'statements', 'typeParameters'],
 		['readonly']
 	);
 	if (input.body === undefined) {
@@ -327390,10 +327730,16 @@ const declaration_member_accessor_setter_protected$304 = (
 		declaration_member_accessor_setter_protected$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
+	refuseItems(
+		'declaration.member.accessor.setter.protected',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.setter.protected',
 		input,
-		['attributes', 'body', 'statements'],
+		['attributes', 'body', 'statements', 'typeParameters'],
 		['readonly']
 	);
 	if (input.body === undefined) {
@@ -327427,10 +327773,16 @@ const declaration_member_accessor_setter_protected_internal$304 = (
 		declaration_member_accessor_setter_protected_internal$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
+	refuseItems(
+		'declaration.member.accessor.setter.protected.internal',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.setter.protected.internal',
 		input,
-		['attributes', 'body', 'statements'],
+		['attributes', 'body', 'statements', 'typeParameters'],
 		['readonly']
 	);
 	if (input.body === undefined) {
@@ -327467,10 +327819,16 @@ const declaration_member_accessor_setter_public_internal$304 = (
 		declaration_member_accessor_setter_public_internal$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
+	refuseItems(
+		'declaration.member.accessor.setter.public.internal',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.accessor.setter.public.internal',
 		input,
-		['attributes', 'body', 'statements'],
+		['attributes', 'body', 'statements', 'typeParameters'],
 		['readonly']
 	);
 	if (input.body === undefined) {
@@ -327504,7 +327862,19 @@ const declaration_member_accessor_setter_signature$304 = (
 		declaration_member_accessor_setter_signature$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.setter.signature', input, ['attributes'], ['readonly']);
+	refuseItems('declaration.member.accessor.setter.signature', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.setter.signature',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
+	refuseUnheld(
+		'declaration.member.accessor.setter.signature',
+		input,
+		['attributes', 'statements', 'typeParameters'],
+		['readonly']
+	);
 	return b.accessorDeclaration({
 		attributes: (input.attributes ?? []).map(declaration_member_accessor_setter_signature$304_attributes),
 		name: 33,
@@ -327517,7 +327887,19 @@ const declaration_member_accessor_setter_signature_private$304 = (
 		declaration_member_accessor_setter_signature_private$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.setter.signature.private', input, ['attributes'], ['readonly']);
+	refuseItems('declaration.member.accessor.setter.signature.private', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.setter.signature.private',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
+	refuseUnheld(
+		'declaration.member.accessor.setter.signature.private',
+		input,
+		['attributes', 'statements', 'typeParameters'],
+		['readonly']
+	);
 	return b.accessorDeclaration({
 		attributes: (input.attributes ?? []).map(declaration_member_accessor_setter_signature_private$304_attributes),
 		name: 33,
@@ -327534,7 +327916,19 @@ const declaration_member_accessor_setter_signature_private_protected$304 = (
 		declaration_member_accessor_setter_signature_private_protected$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.setter.signature.private.protected', input, ['attributes'], ['readonly']);
+	refuseItems('declaration.member.accessor.setter.signature.private.protected', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.setter.signature.private.protected',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
+	refuseUnheld(
+		'declaration.member.accessor.setter.signature.private.protected',
+		input,
+		['attributes', 'statements', 'typeParameters'],
+		['readonly']
+	);
 	return b.accessorDeclaration({
 		attributes: (input.attributes ?? []).map(
 			declaration_member_accessor_setter_signature_private_protected$304_attributes
@@ -327549,7 +327943,19 @@ const declaration_member_accessor_setter_signature_protected$304 = (
 		declaration_member_accessor_setter_signature_protected$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.setter.signature.protected', input, ['attributes'], ['readonly']);
+	refuseItems('declaration.member.accessor.setter.signature.protected', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.setter.signature.protected',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
+	refuseUnheld(
+		'declaration.member.accessor.setter.signature.protected',
+		input,
+		['attributes', 'statements', 'typeParameters'],
+		['readonly']
+	);
 	return b.accessorDeclaration({
 		attributes: (input.attributes ?? []).map(declaration_member_accessor_setter_signature_protected$304_attributes),
 		name: 33,
@@ -327566,7 +327972,19 @@ const declaration_member_accessor_setter_signature_protected_internal$304 = (
 		declaration_member_accessor_setter_signature_protected_internal$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.setter.signature.protected.internal', input, ['attributes'], ['readonly']);
+	refuseItems('declaration.member.accessor.setter.signature.protected.internal', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.setter.signature.protected.internal',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
+	refuseUnheld(
+		'declaration.member.accessor.setter.signature.protected.internal',
+		input,
+		['attributes', 'statements', 'typeParameters'],
+		['readonly']
+	);
 	return b.accessorDeclaration({
 		attributes: (input.attributes ?? []).map(
 			declaration_member_accessor_setter_signature_protected_internal$304_attributes
@@ -327585,7 +328003,19 @@ const declaration_member_accessor_setter_signature_public_internal$304 = (
 		declaration_member_accessor_setter_signature_public_internal$Slots
 	>
 ): ReturnType<typeof b.accessorDeclaration> => {
-	refuseUnheld('declaration.member.accessor.setter.signature.public.internal', input, ['attributes'], ['readonly']);
+	refuseItems('declaration.member.accessor.setter.signature.public.internal', input, 'statements');
+	refuseItems(
+		'declaration.member.accessor.setter.signature.public.internal',
+		input,
+		'typeParameters',
+		'csharp lacks the feature PythonDeclarations'
+	);
+	refuseUnheld(
+		'declaration.member.accessor.setter.signature.public.internal',
+		input,
+		['attributes', 'statements', 'typeParameters'],
+		['readonly']
+	);
 	return b.accessorDeclaration({
 		attributes: (input.attributes ?? []).map(
 			declaration_member_accessor_setter_signature_public_internal$304_attributes
@@ -327600,10 +328030,17 @@ const declaration_member_constructor$297 = (
 		declaration_member_constructor$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
+	refuseItems('declaration.member.constructor', input, 'thrown', 'csharp lacks the feature ExceptionSpecifications');
+	refuseItems(
+		'declaration.member.constructor',
+		input,
+		'typeParameters',
+		'csharp lacks the feature GenericConstructors'
+	);
 	refuseUnheld(
 		'declaration.member.constructor',
 		input,
-		['attributes', 'body', 'initializer', 'name', 'parameters', 'statements'],
+		['attributes', 'body', 'initializer', 'name', 'parameters', 'statements', 'thrown', 'typeParameters'],
 		['static', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.parameters');
@@ -327678,10 +328115,22 @@ const declaration_member_constructor_private$297 = (
 		declaration_member_constructor_private$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
+	refuseItems(
+		'declaration.member.constructor.private',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
+	refuseItems(
+		'declaration.member.constructor.private',
+		input,
+		'typeParameters',
+		'csharp lacks the feature GenericConstructors'
+	);
 	refuseUnheld(
 		'declaration.member.constructor.private',
 		input,
-		['attributes', 'body', 'initializer', 'name', 'parameters', 'statements'],
+		['attributes', 'body', 'initializer', 'name', 'parameters', 'statements', 'thrown', 'typeParameters'],
 		['static', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.private.parameters');
@@ -327760,10 +328209,22 @@ const declaration_member_constructor_private_protected$297 = (
 		declaration_member_constructor_private_protected$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
+	refuseItems(
+		'declaration.member.constructor.private.protected',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
+	refuseItems(
+		'declaration.member.constructor.private.protected',
+		input,
+		'typeParameters',
+		'csharp lacks the feature GenericConstructors'
+	);
 	refuseUnheld(
 		'declaration.member.constructor.private.protected',
 		input,
-		['attributes', 'body', 'initializer', 'name', 'parameters', 'statements'],
+		['attributes', 'body', 'initializer', 'name', 'parameters', 'statements', 'thrown', 'typeParameters'],
 		['static', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.private.protected.parameters');
@@ -327844,10 +328305,22 @@ const declaration_member_constructor_protected$297 = (
 		declaration_member_constructor_protected$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
+	refuseItems(
+		'declaration.member.constructor.protected',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
+	refuseItems(
+		'declaration.member.constructor.protected',
+		input,
+		'typeParameters',
+		'csharp lacks the feature GenericConstructors'
+	);
 	refuseUnheld(
 		'declaration.member.constructor.protected',
 		input,
-		['attributes', 'body', 'initializer', 'name', 'parameters', 'statements'],
+		['attributes', 'body', 'initializer', 'name', 'parameters', 'statements', 'thrown', 'typeParameters'],
 		['static', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.protected.parameters');
@@ -327926,10 +328399,22 @@ const declaration_member_constructor_protected_internal$297 = (
 		declaration_member_constructor_protected_internal$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
+	refuseItems(
+		'declaration.member.constructor.protected.internal',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
+	refuseItems(
+		'declaration.member.constructor.protected.internal',
+		input,
+		'typeParameters',
+		'csharp lacks the feature GenericConstructors'
+	);
 	refuseUnheld(
 		'declaration.member.constructor.protected.internal',
 		input,
-		['attributes', 'body', 'initializer', 'name', 'parameters', 'statements'],
+		['attributes', 'body', 'initializer', 'name', 'parameters', 'statements', 'thrown', 'typeParameters'],
 		['static', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.protected.internal.parameters');
@@ -328010,10 +328495,22 @@ const declaration_member_constructor_public$297 = (
 		declaration_member_constructor_public$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
+	refuseItems(
+		'declaration.member.constructor.public',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
+	refuseItems(
+		'declaration.member.constructor.public',
+		input,
+		'typeParameters',
+		'csharp lacks the feature GenericConstructors'
+	);
 	refuseUnheld(
 		'declaration.member.constructor.public',
 		input,
-		['attributes', 'body', 'initializer', 'name', 'parameters', 'statements'],
+		['attributes', 'body', 'initializer', 'name', 'parameters', 'statements', 'thrown', 'typeParameters'],
 		['static', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.public.parameters');
@@ -328092,10 +328589,22 @@ const declaration_member_constructor_public_internal$297 = (
 		declaration_member_constructor_public_internal$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
+	refuseItems(
+		'declaration.member.constructor.public.internal',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
+	refuseItems(
+		'declaration.member.constructor.public.internal',
+		input,
+		'typeParameters',
+		'csharp lacks the feature GenericConstructors'
+	);
 	refuseUnheld(
 		'declaration.member.constructor.public.internal',
 		input,
-		['attributes', 'body', 'initializer', 'name', 'parameters', 'statements'],
+		['attributes', 'body', 'initializer', 'name', 'parameters', 'statements', 'thrown', 'typeParameters'],
 		['static', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.public.internal.parameters');
@@ -328174,10 +328683,23 @@ const declaration_member_constructor_signature$297 = (
 		declaration_member_constructor_signature$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
+	refuseItems('declaration.member.constructor.signature', input, 'statements');
+	refuseItems(
+		'declaration.member.constructor.signature',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
+	refuseItems(
+		'declaration.member.constructor.signature',
+		input,
+		'typeParameters',
+		'csharp lacks the feature GenericConstructors'
+	);
 	refuseUnheld(
 		'declaration.member.constructor.signature',
 		input,
-		['attributes', 'initializer', 'name', 'parameters'],
+		['attributes', 'initializer', 'name', 'parameters', 'statements', 'thrown', 'typeParameters'],
 		['static', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.signature.parameters');
@@ -328220,10 +328742,23 @@ const declaration_member_constructor_signature_extern$297 = (
 		declaration_member_constructor_signature_extern$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
+	refuseItems('declaration.member.constructor.signature.extern', input, 'statements');
+	refuseItems(
+		'declaration.member.constructor.signature.extern',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
+	refuseItems(
+		'declaration.member.constructor.signature.extern',
+		input,
+		'typeParameters',
+		'csharp lacks the feature GenericConstructors'
+	);
 	refuseUnheld(
 		'declaration.member.constructor.signature.extern',
 		input,
-		['attributes', 'initializer', 'name', 'parameters'],
+		['attributes', 'initializer', 'name', 'parameters', 'statements', 'thrown', 'typeParameters'],
 		['static', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.signature.extern.parameters');
@@ -328268,10 +328803,23 @@ const declaration_member_constructor_signature_extern_private$297 = (
 		declaration_member_constructor_signature_extern_private$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
+	refuseItems('declaration.member.constructor.signature.extern.private', input, 'statements');
+	refuseItems(
+		'declaration.member.constructor.signature.extern.private',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
+	refuseItems(
+		'declaration.member.constructor.signature.extern.private',
+		input,
+		'typeParameters',
+		'csharp lacks the feature GenericConstructors'
+	);
 	refuseUnheld(
 		'declaration.member.constructor.signature.extern.private',
 		input,
-		['attributes', 'initializer', 'name', 'parameters'],
+		['attributes', 'initializer', 'name', 'parameters', 'statements', 'thrown', 'typeParameters'],
 		['static', 'unsafe']
 	);
 	if (input.parameters === undefined)
@@ -328316,10 +328864,23 @@ const declaration_member_constructor_signature_extern_private_protected$297 = (
 		declaration_member_constructor_signature_extern_private_protected$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
+	refuseItems('declaration.member.constructor.signature.extern.private.protected', input, 'statements');
+	refuseItems(
+		'declaration.member.constructor.signature.extern.private.protected',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
+	refuseItems(
+		'declaration.member.constructor.signature.extern.private.protected',
+		input,
+		'typeParameters',
+		'csharp lacks the feature GenericConstructors'
+	);
 	refuseUnheld(
 		'declaration.member.constructor.signature.extern.private.protected',
 		input,
-		['attributes', 'initializer', 'name', 'parameters'],
+		['attributes', 'initializer', 'name', 'parameters', 'statements', 'thrown', 'typeParameters'],
 		['static', 'unsafe']
 	);
 	if (input.parameters === undefined)
@@ -328367,10 +328928,23 @@ const declaration_member_constructor_signature_extern_protected$297 = (
 		declaration_member_constructor_signature_extern_protected$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
+	refuseItems('declaration.member.constructor.signature.extern.protected', input, 'statements');
+	refuseItems(
+		'declaration.member.constructor.signature.extern.protected',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
+	refuseItems(
+		'declaration.member.constructor.signature.extern.protected',
+		input,
+		'typeParameters',
+		'csharp lacks the feature GenericConstructors'
+	);
 	refuseUnheld(
 		'declaration.member.constructor.signature.extern.protected',
 		input,
-		['attributes', 'initializer', 'name', 'parameters'],
+		['attributes', 'initializer', 'name', 'parameters', 'statements', 'thrown', 'typeParameters'],
 		['static', 'unsafe']
 	);
 	if (input.parameters === undefined)
@@ -328415,10 +328989,23 @@ const declaration_member_constructor_signature_extern_protected_internal$297 = (
 		declaration_member_constructor_signature_extern_protected_internal$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
+	refuseItems('declaration.member.constructor.signature.extern.protected.internal', input, 'statements');
+	refuseItems(
+		'declaration.member.constructor.signature.extern.protected.internal',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
+	refuseItems(
+		'declaration.member.constructor.signature.extern.protected.internal',
+		input,
+		'typeParameters',
+		'csharp lacks the feature GenericConstructors'
+	);
 	refuseUnheld(
 		'declaration.member.constructor.signature.extern.protected.internal',
 		input,
-		['attributes', 'initializer', 'name', 'parameters'],
+		['attributes', 'initializer', 'name', 'parameters', 'statements', 'thrown', 'typeParameters'],
 		['static', 'unsafe']
 	);
 	if (input.parameters === undefined)
@@ -328466,10 +329053,23 @@ const declaration_member_constructor_signature_extern_public$297 = (
 		declaration_member_constructor_signature_extern_public$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
+	refuseItems('declaration.member.constructor.signature.extern.public', input, 'statements');
+	refuseItems(
+		'declaration.member.constructor.signature.extern.public',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
+	refuseItems(
+		'declaration.member.constructor.signature.extern.public',
+		input,
+		'typeParameters',
+		'csharp lacks the feature GenericConstructors'
+	);
 	refuseUnheld(
 		'declaration.member.constructor.signature.extern.public',
 		input,
-		['attributes', 'initializer', 'name', 'parameters'],
+		['attributes', 'initializer', 'name', 'parameters', 'statements', 'thrown', 'typeParameters'],
 		['static', 'unsafe']
 	);
 	if (input.parameters === undefined)
@@ -328514,10 +329114,23 @@ const declaration_member_constructor_signature_extern_public_internal$297 = (
 		declaration_member_constructor_signature_extern_public_internal$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
+	refuseItems('declaration.member.constructor.signature.extern.public.internal', input, 'statements');
+	refuseItems(
+		'declaration.member.constructor.signature.extern.public.internal',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
+	refuseItems(
+		'declaration.member.constructor.signature.extern.public.internal',
+		input,
+		'typeParameters',
+		'csharp lacks the feature GenericConstructors'
+	);
 	refuseUnheld(
 		'declaration.member.constructor.signature.extern.public.internal',
 		input,
-		['attributes', 'initializer', 'name', 'parameters'],
+		['attributes', 'initializer', 'name', 'parameters', 'statements', 'thrown', 'typeParameters'],
 		['static', 'unsafe']
 	);
 	if (input.parameters === undefined)
@@ -328560,10 +329173,23 @@ const declaration_member_constructor_signature_private$297 = (
 		declaration_member_constructor_signature_private$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
+	refuseItems('declaration.member.constructor.signature.private', input, 'statements');
+	refuseItems(
+		'declaration.member.constructor.signature.private',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
+	refuseItems(
+		'declaration.member.constructor.signature.private',
+		input,
+		'typeParameters',
+		'csharp lacks the feature GenericConstructors'
+	);
 	refuseUnheld(
 		'declaration.member.constructor.signature.private',
 		input,
-		['attributes', 'initializer', 'name', 'parameters'],
+		['attributes', 'initializer', 'name', 'parameters', 'statements', 'thrown', 'typeParameters'],
 		['static', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.signature.private.parameters');
@@ -328606,10 +329232,23 @@ const declaration_member_constructor_signature_private_protected$297 = (
 		declaration_member_constructor_signature_private_protected$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
+	refuseItems('declaration.member.constructor.signature.private.protected', input, 'statements');
+	refuseItems(
+		'declaration.member.constructor.signature.private.protected',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
+	refuseItems(
+		'declaration.member.constructor.signature.private.protected',
+		input,
+		'typeParameters',
+		'csharp lacks the feature GenericConstructors'
+	);
 	refuseUnheld(
 		'declaration.member.constructor.signature.private.protected',
 		input,
-		['attributes', 'initializer', 'name', 'parameters'],
+		['attributes', 'initializer', 'name', 'parameters', 'statements', 'thrown', 'typeParameters'],
 		['static', 'unsafe']
 	);
 	if (input.parameters === undefined)
@@ -328650,10 +329289,23 @@ const declaration_member_constructor_signature_protected$297 = (
 		declaration_member_constructor_signature_protected$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
+	refuseItems('declaration.member.constructor.signature.protected', input, 'statements');
+	refuseItems(
+		'declaration.member.constructor.signature.protected',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
+	refuseItems(
+		'declaration.member.constructor.signature.protected',
+		input,
+		'typeParameters',
+		'csharp lacks the feature GenericConstructors'
+	);
 	refuseUnheld(
 		'declaration.member.constructor.signature.protected',
 		input,
-		['attributes', 'initializer', 'name', 'parameters'],
+		['attributes', 'initializer', 'name', 'parameters', 'statements', 'thrown', 'typeParameters'],
 		['static', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.signature.protected.parameters');
@@ -328696,10 +329348,23 @@ const declaration_member_constructor_signature_protected_internal$297 = (
 		declaration_member_constructor_signature_protected_internal$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
+	refuseItems('declaration.member.constructor.signature.protected.internal', input, 'statements');
+	refuseItems(
+		'declaration.member.constructor.signature.protected.internal',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
+	refuseItems(
+		'declaration.member.constructor.signature.protected.internal',
+		input,
+		'typeParameters',
+		'csharp lacks the feature GenericConstructors'
+	);
 	refuseUnheld(
 		'declaration.member.constructor.signature.protected.internal',
 		input,
-		['attributes', 'initializer', 'name', 'parameters'],
+		['attributes', 'initializer', 'name', 'parameters', 'statements', 'thrown', 'typeParameters'],
 		['static', 'unsafe']
 	);
 	if (input.parameters === undefined)
@@ -328742,10 +329407,23 @@ const declaration_member_constructor_signature_public$297 = (
 		declaration_member_constructor_signature_public$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
+	refuseItems('declaration.member.constructor.signature.public', input, 'statements');
+	refuseItems(
+		'declaration.member.constructor.signature.public',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
+	refuseItems(
+		'declaration.member.constructor.signature.public',
+		input,
+		'typeParameters',
+		'csharp lacks the feature GenericConstructors'
+	);
 	refuseUnheld(
 		'declaration.member.constructor.signature.public',
 		input,
-		['attributes', 'initializer', 'name', 'parameters'],
+		['attributes', 'initializer', 'name', 'parameters', 'statements', 'thrown', 'typeParameters'],
 		['static', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.signature.public.parameters');
@@ -328788,10 +329466,23 @@ const declaration_member_constructor_signature_public_internal$297 = (
 		declaration_member_constructor_signature_public_internal$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
+	refuseItems('declaration.member.constructor.signature.public.internal', input, 'statements');
+	refuseItems(
+		'declaration.member.constructor.signature.public.internal',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
+	refuseItems(
+		'declaration.member.constructor.signature.public.internal',
+		input,
+		'typeParameters',
+		'csharp lacks the feature GenericConstructors'
+	);
 	refuseUnheld(
 		'declaration.member.constructor.signature.public.internal',
 		input,
-		['attributes', 'initializer', 'name', 'parameters'],
+		['attributes', 'initializer', 'name', 'parameters', 'statements', 'thrown', 'typeParameters'],
 		['static', 'unsafe']
 	);
 	if (input.parameters === undefined)
@@ -328888,7 +329579,8 @@ const declaration_member_destructor_extern$299 = (
 const declaration_member_enum_member$277 = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.enum_member'>, declaration_member_enum_member$Slots>
 ): ReturnType<typeof b.enumMemberDeclaration> => {
-	refuseUnheld('declaration.member.enum_member', input, ['attributes', 'name', 'value']);
+	refuseItems('declaration.member.enum_member', input, 'fields');
+	refuseUnheld('declaration.member.enum_member', input, ['attributes', 'fields', 'name', 'value']);
 	return b.enumMemberDeclaration({
 		attributes: (input.attributes ?? []).map(declaration_member_enum_member$277_attributes),
 		name: declaration_member_enum_member$277_name(input.name),
@@ -329895,10 +330587,11 @@ const declaration_member_event_signature_abstract_public_internal$301 = (
 const declaration_member_field$296 = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.field', 'field'>, declaration_member_field$Slots>
 ): ReturnType<typeof b.fieldDeclaration> => {
+	refuseItems('declaration.member.field', input, 'names', 'csharp lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.member.field',
 		input,
-		['attributes', 'declarators', 'type'],
+		['attributes', 'declarators', 'names', 'type'],
 		['fixed', 'hiding', 'readonly', 'required', 'static', 'unsafe', 'volatile']
 	);
 	if (input.declarators === undefined) return missing('declaration.member.field.declarators');
@@ -329950,10 +330643,11 @@ const declaration_member_field_event$302 = (
 		declaration_member_field_event$Slots
 	>
 ): ReturnType<typeof b.eventFieldDeclaration> => {
+	refuseItems('declaration.member.field.event', input, 'names', 'csharp lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.member.field.event',
 		input,
-		['attributes', 'declarators', 'type'],
+		['attributes', 'declarators', 'names', 'type'],
 		['abstract', 'final', 'hiding', 'override', 'partial', 'readonly', 'static', 'unsafe', 'virtual']
 	);
 	if (input.declarators === undefined) return missing('declaration.member.field.event.declarators');
@@ -330009,10 +330703,11 @@ const declaration_member_field_event_extern$302 = (
 		declaration_member_field_event_extern$Slots
 	>
 ): ReturnType<typeof b.eventFieldDeclaration> => {
+	refuseItems('declaration.member.field.event.extern', input, 'names', 'csharp lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.member.field.event.extern',
 		input,
-		['attributes', 'declarators', 'type'],
+		['attributes', 'declarators', 'names', 'type'],
 		['abstract', 'final', 'hiding', 'override', 'partial', 'readonly', 'static', 'unsafe', 'virtual']
 	);
 	if (input.declarators === undefined) return missing('declaration.member.field.event.extern.declarators');
@@ -330058,10 +330753,16 @@ const declaration_member_field_event_extern_private$302 = (
 		declaration_member_field_event_extern_private$Slots
 	>
 ): ReturnType<typeof b.eventFieldDeclaration> => {
+	refuseItems(
+		'declaration.member.field.event.extern.private',
+		input,
+		'names',
+		'csharp lacks the feature GoDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.field.event.extern.private',
 		input,
-		['attributes', 'declarators', 'type'],
+		['attributes', 'declarators', 'names', 'type'],
 		['abstract', 'final', 'hiding', 'override', 'partial', 'readonly', 'static', 'unsafe', 'virtual']
 	);
 	if (input.declarators === undefined) return missing('declaration.member.field.event.extern.private.declarators');
@@ -330114,10 +330815,16 @@ const declaration_member_field_event_extern_private_protected$302 = (
 		declaration_member_field_event_extern_private_protected$Slots
 	>
 ): ReturnType<typeof b.eventFieldDeclaration> => {
+	refuseItems(
+		'declaration.member.field.event.extern.private.protected',
+		input,
+		'names',
+		'csharp lacks the feature GoDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.field.event.extern.private.protected',
 		input,
-		['attributes', 'declarators', 'type'],
+		['attributes', 'declarators', 'names', 'type'],
 		['abstract', 'final', 'hiding', 'override', 'partial', 'readonly', 'static', 'unsafe', 'virtual']
 	);
 	if (input.declarators === undefined)
@@ -330168,10 +330875,16 @@ const declaration_member_field_event_extern_protected$302 = (
 		declaration_member_field_event_extern_protected$Slots
 	>
 ): ReturnType<typeof b.eventFieldDeclaration> => {
+	refuseItems(
+		'declaration.member.field.event.extern.protected',
+		input,
+		'names',
+		'csharp lacks the feature GoDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.field.event.extern.protected',
 		input,
-		['attributes', 'declarators', 'type'],
+		['attributes', 'declarators', 'names', 'type'],
 		['abstract', 'final', 'hiding', 'override', 'partial', 'readonly', 'static', 'unsafe', 'virtual']
 	);
 	if (input.declarators === undefined) return missing('declaration.member.field.event.extern.protected.declarators');
@@ -330224,10 +330937,16 @@ const declaration_member_field_event_extern_protected_internal$302 = (
 		declaration_member_field_event_extern_protected_internal$Slots
 	>
 ): ReturnType<typeof b.eventFieldDeclaration> => {
+	refuseItems(
+		'declaration.member.field.event.extern.protected.internal',
+		input,
+		'names',
+		'csharp lacks the feature GoDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.field.event.extern.protected.internal',
 		input,
-		['attributes', 'declarators', 'type'],
+		['attributes', 'declarators', 'names', 'type'],
 		['abstract', 'final', 'hiding', 'override', 'partial', 'readonly', 'static', 'unsafe', 'virtual']
 	);
 	if (input.declarators === undefined)
@@ -330278,10 +330997,16 @@ const declaration_member_field_event_extern_public$302 = (
 		declaration_member_field_event_extern_public$Slots
 	>
 ): ReturnType<typeof b.eventFieldDeclaration> => {
+	refuseItems(
+		'declaration.member.field.event.extern.public',
+		input,
+		'names',
+		'csharp lacks the feature GoDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.field.event.extern.public',
 		input,
-		['attributes', 'declarators', 'type'],
+		['attributes', 'declarators', 'names', 'type'],
 		['abstract', 'final', 'hiding', 'override', 'partial', 'readonly', 'static', 'unsafe', 'virtual']
 	);
 	if (input.declarators === undefined) return missing('declaration.member.field.event.extern.public.declarators');
@@ -330330,10 +331055,16 @@ const declaration_member_field_event_extern_public_internal$302 = (
 		declaration_member_field_event_extern_public_internal$Slots
 	>
 ): ReturnType<typeof b.eventFieldDeclaration> => {
+	refuseItems(
+		'declaration.member.field.event.extern.public.internal',
+		input,
+		'names',
+		'csharp lacks the feature GoDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.field.event.extern.public.internal',
 		input,
-		['attributes', 'declarators', 'type'],
+		['attributes', 'declarators', 'names', 'type'],
 		['abstract', 'final', 'hiding', 'override', 'partial', 'readonly', 'static', 'unsafe', 'virtual']
 	);
 	if (input.declarators === undefined)
@@ -330383,10 +331114,11 @@ const declaration_member_field_event_private$302 = (
 		declaration_member_field_event_private$Slots
 	>
 ): ReturnType<typeof b.eventFieldDeclaration> => {
+	refuseItems('declaration.member.field.event.private', input, 'names', 'csharp lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.member.field.event.private',
 		input,
-		['attributes', 'declarators', 'type'],
+		['attributes', 'declarators', 'names', 'type'],
 		['abstract', 'final', 'hiding', 'override', 'partial', 'readonly', 'static', 'unsafe', 'virtual']
 	);
 	if (input.declarators === undefined) return missing('declaration.member.field.event.private.declarators');
@@ -330430,10 +331162,16 @@ const declaration_member_field_event_private_protected$302 = (
 		declaration_member_field_event_private_protected$Slots
 	>
 ): ReturnType<typeof b.eventFieldDeclaration> => {
+	refuseItems(
+		'declaration.member.field.event.private.protected',
+		input,
+		'names',
+		'csharp lacks the feature GoDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.field.event.private.protected',
 		input,
-		['attributes', 'declarators', 'type'],
+		['attributes', 'declarators', 'names', 'type'],
 		['abstract', 'final', 'hiding', 'override', 'partial', 'readonly', 'static', 'unsafe', 'virtual']
 	);
 	if (input.declarators === undefined) return missing('declaration.member.field.event.private.protected.declarators');
@@ -330482,10 +331220,11 @@ const declaration_member_field_event_protected$302 = (
 		declaration_member_field_event_protected$Slots
 	>
 ): ReturnType<typeof b.eventFieldDeclaration> => {
+	refuseItems('declaration.member.field.event.protected', input, 'names', 'csharp lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.member.field.event.protected',
 		input,
-		['attributes', 'declarators', 'type'],
+		['attributes', 'declarators', 'names', 'type'],
 		['abstract', 'final', 'hiding', 'override', 'partial', 'readonly', 'static', 'unsafe', 'virtual']
 	);
 	if (input.declarators === undefined) return missing('declaration.member.field.event.protected.declarators');
@@ -330529,10 +331268,16 @@ const declaration_member_field_event_protected_internal$302 = (
 		declaration_member_field_event_protected_internal$Slots
 	>
 ): ReturnType<typeof b.eventFieldDeclaration> => {
+	refuseItems(
+		'declaration.member.field.event.protected.internal',
+		input,
+		'names',
+		'csharp lacks the feature GoDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.field.event.protected.internal',
 		input,
-		['attributes', 'declarators', 'type'],
+		['attributes', 'declarators', 'names', 'type'],
 		['abstract', 'final', 'hiding', 'override', 'partial', 'readonly', 'static', 'unsafe', 'virtual']
 	);
 	if (input.declarators === undefined) return missing('declaration.member.field.event.protected.internal.declarators');
@@ -330581,10 +331326,11 @@ const declaration_member_field_event_public$302 = (
 		declaration_member_field_event_public$Slots
 	>
 ): ReturnType<typeof b.eventFieldDeclaration> => {
+	refuseItems('declaration.member.field.event.public', input, 'names', 'csharp lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.member.field.event.public',
 		input,
-		['attributes', 'declarators', 'type'],
+		['attributes', 'declarators', 'names', 'type'],
 		['abstract', 'final', 'hiding', 'override', 'partial', 'readonly', 'static', 'unsafe', 'virtual']
 	);
 	if (input.declarators === undefined) return missing('declaration.member.field.event.public.declarators');
@@ -330628,10 +331374,16 @@ const declaration_member_field_event_public_internal$302 = (
 		declaration_member_field_event_public_internal$Slots
 	>
 ): ReturnType<typeof b.eventFieldDeclaration> => {
+	refuseItems(
+		'declaration.member.field.event.public.internal',
+		input,
+		'names',
+		'csharp lacks the feature GoDeclarations'
+	);
 	refuseUnheld(
 		'declaration.member.field.event.public.internal',
 		input,
-		['attributes', 'declarators', 'type'],
+		['attributes', 'declarators', 'names', 'type'],
 		['abstract', 'final', 'hiding', 'override', 'partial', 'readonly', 'static', 'unsafe', 'virtual']
 	);
 	if (input.declarators === undefined) return missing('declaration.member.field.event.public.internal.declarators');
@@ -330679,10 +331431,11 @@ const declaration_member_field_private$296 = (
 		declaration_member_field_private$Slots
 	>
 ): ReturnType<typeof b.fieldDeclaration> => {
+	refuseItems('declaration.member.field.private', input, 'names', 'csharp lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.member.field.private',
 		input,
-		['attributes', 'declarators', 'type'],
+		['attributes', 'declarators', 'names', 'type'],
 		['fixed', 'hiding', 'readonly', 'required', 'static', 'unsafe', 'volatile']
 	);
 	if (input.declarators === undefined) return missing('declaration.member.field.private.declarators');
@@ -330724,10 +331477,11 @@ const declaration_member_field_private_protected$296 = (
 		declaration_member_field_private_protected$Slots
 	>
 ): ReturnType<typeof b.fieldDeclaration> => {
+	refuseItems('declaration.member.field.private.protected', input, 'names', 'csharp lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.member.field.private.protected',
 		input,
-		['attributes', 'declarators', 'type'],
+		['attributes', 'declarators', 'names', 'type'],
 		['fixed', 'hiding', 'readonly', 'required', 'static', 'unsafe', 'volatile']
 	);
 	if (input.declarators === undefined) return missing('declaration.member.field.private.protected.declarators');
@@ -330770,10 +331524,11 @@ const declaration_member_field_protected$296 = (
 		declaration_member_field_protected$Slots
 	>
 ): ReturnType<typeof b.fieldDeclaration> => {
+	refuseItems('declaration.member.field.protected', input, 'names', 'csharp lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.member.field.protected',
 		input,
-		['attributes', 'declarators', 'type'],
+		['attributes', 'declarators', 'names', 'type'],
 		['fixed', 'hiding', 'readonly', 'required', 'static', 'unsafe', 'volatile']
 	);
 	if (input.declarators === undefined) return missing('declaration.member.field.protected.declarators');
@@ -330815,10 +331570,11 @@ const declaration_member_field_protected_internal$296 = (
 		declaration_member_field_protected_internal$Slots
 	>
 ): ReturnType<typeof b.fieldDeclaration> => {
+	refuseItems('declaration.member.field.protected.internal', input, 'names', 'csharp lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.member.field.protected.internal',
 		input,
-		['attributes', 'declarators', 'type'],
+		['attributes', 'declarators', 'names', 'type'],
 		['fixed', 'hiding', 'readonly', 'required', 'static', 'unsafe', 'volatile']
 	);
 	if (input.declarators === undefined) return missing('declaration.member.field.protected.internal.declarators');
@@ -330861,10 +331617,11 @@ const declaration_member_field_public$296 = (
 		declaration_member_field_public$Slots
 	>
 ): ReturnType<typeof b.fieldDeclaration> => {
+	refuseItems('declaration.member.field.public', input, 'names', 'csharp lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.member.field.public',
 		input,
-		['attributes', 'declarators', 'type'],
+		['attributes', 'declarators', 'names', 'type'],
 		['fixed', 'hiding', 'readonly', 'required', 'static', 'unsafe', 'volatile']
 	);
 	if (input.declarators === undefined) return missing('declaration.member.field.public.declarators');
@@ -330906,10 +331663,11 @@ const declaration_member_field_public_internal$296 = (
 		declaration_member_field_public_internal$Slots
 	>
 ): ReturnType<typeof b.fieldDeclaration> => {
+	refuseItems('declaration.member.field.public.internal', input, 'names', 'csharp lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.member.field.public.internal',
 		input,
-		['attributes', 'declarators', 'type'],
+		['attributes', 'declarators', 'names', 'type'],
 		['fixed', 'hiding', 'readonly', 'required', 'static', 'unsafe', 'volatile']
 	);
 	if (input.declarators === undefined) return missing('declaration.member.field.public.internal.declarators');
@@ -333085,10 +333843,26 @@ const declaration_member_index_signature_abstract_public_internal$305$1 = (
 const declaration_member_method$300 = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.member.method', 'method'>, declaration_member_method$Slots>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems('declaration.member.method', input, 'dimensions', 'csharp lacks the feature ArrayDimensions');
+	refuseItems('declaration.member.method', input, 'results', 'csharp lacks the feature GoDeclarations');
+	refuseItems('declaration.member.method', input, 'thrown', 'csharp lacks the feature ExceptionSpecifications');
 	refuseUnheld(
 		'declaration.member.method',
 		input,
-		['attributes', 'body', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
+		[
+			'attributes',
+			'body',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.parameters');
@@ -333219,10 +333993,26 @@ const declaration_member_method_private$300 = (
 		declaration_member_method_private$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems('declaration.member.method.private', input, 'dimensions', 'csharp lacks the feature ArrayDimensions');
+	refuseItems('declaration.member.method.private', input, 'results', 'csharp lacks the feature GoDeclarations');
+	refuseItems('declaration.member.method.private', input, 'thrown', 'csharp lacks the feature ExceptionSpecifications');
 	refuseUnheld(
 		'declaration.member.method.private',
 		input,
-		['attributes', 'body', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
+		[
+			'attributes',
+			'body',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.private.parameters');
@@ -333331,10 +334121,41 @@ const declaration_member_method_private_protected$300 = (
 		declaration_member_method_private_protected$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.private.protected',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.private.protected',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems(
+		'declaration.member.method.private.protected',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.private.protected',
 		input,
-		['attributes', 'body', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
+		[
+			'attributes',
+			'body',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.private.protected.parameters');
@@ -333453,10 +334274,31 @@ const declaration_member_method_protected$300 = (
 		declaration_member_method_protected$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems('declaration.member.method.protected', input, 'dimensions', 'csharp lacks the feature ArrayDimensions');
+	refuseItems('declaration.member.method.protected', input, 'results', 'csharp lacks the feature GoDeclarations');
+	refuseItems(
+		'declaration.member.method.protected',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.protected',
 		input,
-		['attributes', 'body', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
+		[
+			'attributes',
+			'body',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.protected.parameters');
@@ -333565,10 +334407,41 @@ const declaration_member_method_protected_internal$300 = (
 		declaration_member_method_protected_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.protected.internal',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.protected.internal',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems(
+		'declaration.member.method.protected.internal',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.protected.internal',
 		input,
-		['attributes', 'body', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
+		[
+			'attributes',
+			'body',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.protected.internal.parameters');
@@ -333687,10 +334560,26 @@ const declaration_member_method_public$300 = (
 		declaration_member_method_public$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems('declaration.member.method.public', input, 'dimensions', 'csharp lacks the feature ArrayDimensions');
+	refuseItems('declaration.member.method.public', input, 'results', 'csharp lacks the feature GoDeclarations');
+	refuseItems('declaration.member.method.public', input, 'thrown', 'csharp lacks the feature ExceptionSpecifications');
 	refuseUnheld(
 		'declaration.member.method.public',
 		input,
-		['attributes', 'body', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
+		[
+			'attributes',
+			'body',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.public.parameters');
@@ -333799,10 +334688,36 @@ const declaration_member_method_public_internal$300 = (
 		declaration_member_method_public_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.public.internal',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems('declaration.member.method.public.internal', input, 'results', 'csharp lacks the feature GoDeclarations');
+	refuseItems(
+		'declaration.member.method.public.internal',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.public.internal',
 		input,
-		['attributes', 'body', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
+		[
+			'attributes',
+			'body',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.public.internal.parameters');
@@ -333919,10 +334834,31 @@ const declaration_member_method_signature$300 = (
 		declaration_member_method_signature$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems('declaration.member.method.signature', input, 'dimensions', 'csharp lacks the feature ArrayDimensions');
+	refuseItems('declaration.member.method.signature', input, 'results', 'csharp lacks the feature GoDeclarations');
+	refuseItems('declaration.member.method.signature', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.parameters');
@@ -333988,10 +334924,41 @@ const declaration_member_method_signature_abstract$300 = (
 		declaration_member_method_signature_abstract$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.abstract',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.abstract',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.abstract', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.abstract',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.abstract',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.abstract.parameters');
@@ -334052,10 +335019,41 @@ const declaration_member_method_signature_abstract_private$300 = (
 		declaration_member_method_signature_abstract_private$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.abstract.private',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.abstract.private',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.abstract.private', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.abstract.private',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.abstract.private',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.abstract.private.parameters');
@@ -334121,10 +335119,41 @@ const declaration_member_method_signature_abstract_private_protected$300 = (
 		declaration_member_method_signature_abstract_private_protected$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.abstract.private.protected',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.abstract.private.protected',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.abstract.private.protected', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.abstract.private.protected',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.abstract.private.protected',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined)
@@ -334196,10 +335225,41 @@ const declaration_member_method_signature_abstract_protected$300 = (
 		declaration_member_method_signature_abstract_protected$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.abstract.protected',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.abstract.protected',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.abstract.protected', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.abstract.protected',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.abstract.protected',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined)
@@ -334266,10 +335326,41 @@ const declaration_member_method_signature_abstract_protected_internal$300 = (
 		declaration_member_method_signature_abstract_protected_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.abstract.protected.internal',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.abstract.protected.internal',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.abstract.protected.internal', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.abstract.protected.internal',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.abstract.protected.internal',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined)
@@ -334337,10 +335428,41 @@ const declaration_member_method_signature_abstract_public$300 = (
 		declaration_member_method_signature_abstract_public$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.abstract.public',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.abstract.public',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.abstract.public', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.abstract.public',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.abstract.public',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.abstract.public.parameters');
@@ -334406,10 +335528,41 @@ const declaration_member_method_signature_abstract_public_internal$300 = (
 		declaration_member_method_signature_abstract_public_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.abstract.public.internal',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.abstract.public.internal',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.abstract.public.internal', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.abstract.public.internal',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.abstract.public.internal',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined)
@@ -334476,10 +335629,41 @@ const declaration_member_method_signature_extern$300 = (
 		declaration_member_method_signature_extern$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.extern',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.extern',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.extern', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.extern',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.extern',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.extern.parameters');
@@ -334538,10 +335722,41 @@ const declaration_member_method_signature_extern_private$300 = (
 		declaration_member_method_signature_extern_private$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.extern.private',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.extern.private',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.extern.private', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.extern.private',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.extern.private',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.extern.private.parameters');
@@ -334607,10 +335822,41 @@ const declaration_member_method_signature_extern_private_protected$300 = (
 		declaration_member_method_signature_extern_private_protected$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.extern.private.protected',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.extern.private.protected',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.extern.private.protected', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.extern.private.protected',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.extern.private.protected',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined)
@@ -334678,10 +335924,41 @@ const declaration_member_method_signature_extern_protected$300 = (
 		declaration_member_method_signature_extern_protected$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.extern.protected',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.extern.protected',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.extern.protected', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.extern.protected',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.extern.protected',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.extern.protected.parameters');
@@ -334747,10 +336024,41 @@ const declaration_member_method_signature_extern_protected_internal$300 = (
 		declaration_member_method_signature_extern_protected_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.extern.protected.internal',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.extern.protected.internal',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.extern.protected.internal', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.extern.protected.internal',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.extern.protected.internal',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined)
@@ -334818,10 +336126,41 @@ const declaration_member_method_signature_extern_public$300 = (
 		declaration_member_method_signature_extern_public$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.extern.public',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.extern.public',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.extern.public', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.extern.public',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.extern.public',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.extern.public.parameters');
@@ -334887,10 +336226,41 @@ const declaration_member_method_signature_extern_public_internal$300 = (
 		declaration_member_method_signature_extern_public_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.extern.public.internal',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.extern.public.internal',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.extern.public.internal', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.extern.public.internal',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.extern.public.internal',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined)
@@ -334953,10 +336323,41 @@ const declaration_member_method_signature_private$300 = (
 		declaration_member_method_signature_private$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.private',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.private',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.private', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.private',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.private',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.private.parameters');
@@ -335015,10 +336416,41 @@ const declaration_member_method_signature_private_protected$300 = (
 		declaration_member_method_signature_private_protected$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.private.protected',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.private.protected',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.private.protected', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.private.protected',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.private.protected',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined)
@@ -335081,10 +336513,41 @@ const declaration_member_method_signature_protected$300 = (
 		declaration_member_method_signature_protected$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.protected',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.protected',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.protected', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.protected',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.protected',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.protected.parameters');
@@ -335147,10 +336610,41 @@ const declaration_member_method_signature_protected_internal$300 = (
 		declaration_member_method_signature_protected_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.protected.internal',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.protected.internal',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.protected.internal', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.protected.internal',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.protected.internal',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined)
@@ -335213,10 +336707,41 @@ const declaration_member_method_signature_public$300 = (
 		declaration_member_method_signature_public$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.public',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.public',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.public', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.public',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.public',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.public.parameters');
@@ -335275,10 +336800,41 @@ const declaration_member_method_signature_public_internal$300 = (
 		declaration_member_method_signature_public_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.public.internal',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.public.internal',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.public.internal', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.public.internal',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.public.internal',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.public.internal.parameters');
@@ -335339,10 +336895,41 @@ const declaration_member_method_signature_static$300 = (
 		declaration_member_method_signature_static$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.static',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.static',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.static', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.static',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.static',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.static.parameters');
@@ -335401,10 +336988,41 @@ const declaration_member_method_signature_static_extern$300 = (
 		declaration_member_method_signature_static_extern$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.static.extern',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.static.extern',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.static.extern', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.static.extern',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.static.extern',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.static.extern.parameters');
@@ -335466,10 +337084,41 @@ const declaration_member_method_signature_static_extern_private$300 = (
 		declaration_member_method_signature_static_extern_private$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.static.extern.private',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.static.extern.private',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.static.extern.private', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.static.extern.private',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.static.extern.private',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined)
@@ -335537,10 +337186,41 @@ const declaration_member_method_signature_static_extern_private_protected$300 = 
 		declaration_member_method_signature_static_extern_private_protected$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.static.extern.private.protected',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.static.extern.private.protected',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.static.extern.private.protected', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.static.extern.private.protected',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.static.extern.private.protected',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined)
@@ -335613,10 +337293,41 @@ const declaration_member_method_signature_static_extern_protected$300 = (
 		declaration_member_method_signature_static_extern_protected$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.static.extern.protected',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.static.extern.protected',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.static.extern.protected', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.static.extern.protected',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.static.extern.protected',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined)
@@ -335688,10 +337399,41 @@ const declaration_member_method_signature_static_extern_protected_internal$300 =
 		declaration_member_method_signature_static_extern_protected_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.static.extern.protected.internal',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.static.extern.protected.internal',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.static.extern.protected.internal', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.static.extern.protected.internal',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.static.extern.protected.internal',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined)
@@ -335764,10 +337506,41 @@ const declaration_member_method_signature_static_extern_public$300 = (
 		declaration_member_method_signature_static_extern_public$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.static.extern.public',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.static.extern.public',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.static.extern.public', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.static.extern.public',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.static.extern.public',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined)
@@ -335835,10 +337608,41 @@ const declaration_member_method_signature_static_extern_public_internal$300 = (
 		declaration_member_method_signature_static_extern_public_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.static.extern.public.internal',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.static.extern.public.internal',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.static.extern.public.internal', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.static.extern.public.internal',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.static.extern.public.internal',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined)
@@ -335908,10 +337712,41 @@ const declaration_member_method_signature_static_private$300 = (
 		declaration_member_method_signature_static_private$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.static.private',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.static.private',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.static.private', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.static.private',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.static.private',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.static.private.parameters');
@@ -335977,10 +337812,41 @@ const declaration_member_method_signature_static_private_protected$300 = (
 		declaration_member_method_signature_static_private_protected$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.static.private.protected',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.static.private.protected',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.static.private.protected', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.static.private.protected',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.static.private.protected',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined)
@@ -336048,10 +337914,41 @@ const declaration_member_method_signature_static_protected$300 = (
 		declaration_member_method_signature_static_protected$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.static.protected',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.static.protected',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.static.protected', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.static.protected',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.static.protected',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.static.protected.parameters');
@@ -336117,10 +338014,41 @@ const declaration_member_method_signature_static_protected_internal$300 = (
 		declaration_member_method_signature_static_protected_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.static.protected.internal',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.static.protected.internal',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.static.protected.internal', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.static.protected.internal',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.static.protected.internal',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined)
@@ -336188,10 +338116,41 @@ const declaration_member_method_signature_static_public$300 = (
 		declaration_member_method_signature_static_public$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.static.public',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.static.public',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.static.public', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.static.public',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.static.public',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.static.public.parameters');
@@ -336257,10 +338216,41 @@ const declaration_member_method_signature_static_public_internal$300 = (
 		declaration_member_method_signature_static_public_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.signature.static.public.internal',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.signature.static.public.internal',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems('declaration.member.method.signature.static.public.internal', input, 'statements');
+	refuseItems(
+		'declaration.member.method.signature.static.public.internal',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.signature.static.public.internal',
 		input,
-		['attributes', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'typeParameters'],
+		[
+			'attributes',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined)
@@ -336323,10 +338313,26 @@ const declaration_member_method_static$300 = (
 		declaration_member_method_static$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems('declaration.member.method.static', input, 'dimensions', 'csharp lacks the feature ArrayDimensions');
+	refuseItems('declaration.member.method.static', input, 'results', 'csharp lacks the feature GoDeclarations');
+	refuseItems('declaration.member.method.static', input, 'thrown', 'csharp lacks the feature ExceptionSpecifications');
 	refuseUnheld(
 		'declaration.member.method.static',
 		input,
-		['attributes', 'body', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
+		[
+			'attributes',
+			'body',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.parameters');
@@ -336435,10 +338441,36 @@ const declaration_member_method_static_private$300 = (
 		declaration_member_method_static_private$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.static.private',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems('declaration.member.method.static.private', input, 'results', 'csharp lacks the feature GoDeclarations');
+	refuseItems(
+		'declaration.member.method.static.private',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.static.private',
 		input,
-		['attributes', 'body', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
+		[
+			'attributes',
+			'body',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.private.parameters');
@@ -336557,10 +338589,41 @@ const declaration_member_method_static_private_protected$300 = (
 		declaration_member_method_static_private_protected$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.static.private.protected',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.static.private.protected',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems(
+		'declaration.member.method.static.private.protected',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.static.private.protected',
 		input,
-		['attributes', 'body', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
+		[
+			'attributes',
+			'body',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.private.protected.parameters');
@@ -336685,10 +338748,41 @@ const declaration_member_method_static_protected$300 = (
 		declaration_member_method_static_protected$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.static.protected',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.static.protected',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems(
+		'declaration.member.method.static.protected',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.static.protected',
 		input,
-		['attributes', 'body', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
+		[
+			'attributes',
+			'body',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.protected.parameters');
@@ -336807,10 +338901,41 @@ const declaration_member_method_static_protected_internal$300 = (
 		declaration_member_method_static_protected_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.static.protected.internal',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.static.protected.internal',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems(
+		'declaration.member.method.static.protected.internal',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.static.protected.internal',
 		input,
-		['attributes', 'body', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
+		[
+			'attributes',
+			'body',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.protected.internal.parameters');
@@ -336938,10 +339063,36 @@ const declaration_member_method_static_public$300 = (
 		declaration_member_method_static_public$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.static.public',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems('declaration.member.method.static.public', input, 'results', 'csharp lacks the feature GoDeclarations');
+	refuseItems(
+		'declaration.member.method.static.public',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.static.public',
 		input,
-		['attributes', 'body', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
+		[
+			'attributes',
+			'body',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.public.parameters');
@@ -337060,10 +339211,41 @@ const declaration_member_method_static_public_internal$300 = (
 		declaration_member_method_static_public_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
+	refuseItems(
+		'declaration.member.method.static.public.internal',
+		input,
+		'dimensions',
+		'csharp lacks the feature ArrayDimensions'
+	);
+	refuseItems(
+		'declaration.member.method.static.public.internal',
+		input,
+		'results',
+		'csharp lacks the feature GoDeclarations'
+	);
+	refuseItems(
+		'declaration.member.method.static.public.internal',
+		input,
+		'thrown',
+		'csharp lacks the feature ExceptionSpecifications'
+	);
 	refuseUnheld(
 		'declaration.member.method.static.public.internal',
 		input,
-		['attributes', 'body', 'bounds', 'interface', 'name', 'parameters', 'returnType', 'statements', 'typeParameters'],
+		[
+			'attributes',
+			'body',
+			'bounds',
+			'dimensions',
+			'interface',
+			'name',
+			'parameters',
+			'results',
+			'returnType',
+			'statements',
+			'thrown',
+			'typeParameters'
+		],
 		['async', 'final', 'hiding', 'override', 'partial', 'readonly', 'unsafe', 'virtual']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.public.internal.parameters');
@@ -343896,7 +346078,8 @@ const declaration_member_property_signature_abstract_public_internal$307 = (
 const declaration_module$267 = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.module', 'module'>, declaration_module$Slots>
 ): ReturnType<typeof b.namespaceDeclaration> => {
-	refuseUnheld('declaration.module', input, ['name', 'statements']);
+	refuseItems('declaration.module', input, 'attributes', 'csharp lacks the feature JavaDeclarations');
+	refuseUnheld('declaration.module', input, ['attributes', 'name', 'statements']);
 	if (input.statements === undefined) return missing('declaration.module.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
@@ -343916,7 +346099,9 @@ const declaration_module_file_scoped$268 = (
 		declaration_module_file_scoped$Slots
 	>
 ): ReturnType<typeof b.fileScopedNamespaceDeclaration> => {
-	refuseUnheld('declaration.module.file_scoped', input, ['name']);
+	refuseItems('declaration.module.file_scoped', input, 'attributes', 'csharp lacks the feature JavaDeclarations');
+	refuseItems('declaration.module.file_scoped', input, 'statements');
+	refuseUnheld('declaration.module.file_scoped', input, ['attributes', 'name', 'statements']);
 	return b.fileScopedNamespaceDeclaration(
 		input.name === undefined
 			? missing('declaration.module.file_scoped.name')
@@ -343926,7 +346111,14 @@ const declaration_module_file_scoped$268 = (
 const declaration_parameter$310 = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.parameter', 'parameter'>, declaration_parameter$310$Slots>
 ): ReturnType<typeof b.parameter> => {
-	refuseUnheld('declaration.parameter', input, ['attributes', 'default', 'name', 'type'], ['extension', 'scoped']);
+	refuseItems('declaration.parameter', input, 'dimensions', 'csharp lacks the feature ArrayDimensions');
+	refuseItems('declaration.parameter', input, 'names', 'csharp lacks the feature GoDeclarations');
+	refuseUnheld(
+		'declaration.parameter',
+		input,
+		['attributes', 'default', 'dimensions', 'name', 'names', 'type'],
+		['extension', 'scoped']
+	);
 	return b.parameter({
 		attributes: (input.attributes ?? []).map(declaration_parameter$310_attributes),
 		type: input.type === undefined ? undefined : declaration_parameter$310_type(input.type),
@@ -343939,7 +346131,9 @@ const declaration_parameter$310 = (
 const declaration_parameter$340 = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.parameter', 'parameter'>, declaration_parameter$340$Slots>
 ): ReturnType<typeof b.functionPointerParameter> => {
-	refuseUnheld('declaration.parameter', input, ['type']);
+	refuseItems('declaration.parameter', input, 'dimensions', 'csharp lacks the feature ArrayDimensions');
+	refuseItems('declaration.parameter', input, 'names', 'csharp lacks the feature GoDeclarations');
+	refuseUnheld('declaration.parameter', input, ['dimensions', 'names', 'type']);
 	return b.functionPointerParameter({
 		type: input.type === undefined ? missing('declaration.parameter.type') : declaration_parameter$340_type(input.type)
 	});
@@ -343947,10 +346141,12 @@ const declaration_parameter$340 = (
 const declaration_parameter_input$310 = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.parameter.input', 'input'>, declaration_parameter_input$310$Slots>
 ): ReturnType<typeof b.parameter> => {
+	refuseItems('declaration.parameter.input', input, 'dimensions', 'csharp lacks the feature ArrayDimensions');
+	refuseItems('declaration.parameter.input', input, 'names', 'csharp lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.parameter.input',
 		input,
-		['attributes', 'default', 'name', 'type'],
+		['attributes', 'default', 'dimensions', 'name', 'names', 'type'],
 		['extension', 'scoped']
 	);
 	return b.parameter({
@@ -343969,7 +346165,9 @@ const declaration_parameter_input$310 = (
 const declaration_parameter_input$340 = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.parameter.input', 'input'>, declaration_parameter_input$340$Slots>
 ): ReturnType<typeof b.functionPointerParameter> => {
-	refuseUnheld('declaration.parameter.input', input, ['type']);
+	refuseItems('declaration.parameter.input', input, 'dimensions', 'csharp lacks the feature ArrayDimensions');
+	refuseItems('declaration.parameter.input', input, 'names', 'csharp lacks the feature GoDeclarations');
+	refuseUnheld('declaration.parameter.input', input, ['dimensions', 'names', 'type']);
 	return b.functionPointerParameter({
 		type:
 			input.type === undefined
@@ -343984,10 +346182,12 @@ const declaration_parameter_input_output$310 = (
 		declaration_parameter_input_output$310$Slots
 	>
 ): ReturnType<typeof b.parameter> => {
+	refuseItems('declaration.parameter.input_output', input, 'dimensions', 'csharp lacks the feature ArrayDimensions');
+	refuseItems('declaration.parameter.input_output', input, 'names', 'csharp lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.parameter.input_output',
 		input,
-		['attributes', 'default', 'name', 'type'],
+		['attributes', 'default', 'dimensions', 'name', 'names', 'type'],
 		['extension', 'scoped']
 	);
 	return b.parameter({
@@ -344009,7 +346209,9 @@ const declaration_parameter_input_output$340 = (
 		declaration_parameter_input_output$340$Slots
 	>
 ): ReturnType<typeof b.functionPointerParameter> => {
-	refuseUnheld('declaration.parameter.input_output', input, ['type']);
+	refuseItems('declaration.parameter.input_output', input, 'dimensions', 'csharp lacks the feature ArrayDimensions');
+	refuseItems('declaration.parameter.input_output', input, 'names', 'csharp lacks the feature GoDeclarations');
+	refuseUnheld('declaration.parameter.input_output', input, ['dimensions', 'names', 'type']);
 	return b.functionPointerParameter({
 		type:
 			input.type === undefined
@@ -344024,10 +346226,12 @@ const declaration_parameter_input_variable$310 = (
 		declaration_parameter_input_variable$Slots
 	>
 ): ReturnType<typeof b.parameter> => {
+	refuseItems('declaration.parameter.input.variable', input, 'dimensions', 'csharp lacks the feature ArrayDimensions');
+	refuseItems('declaration.parameter.input.variable', input, 'names', 'csharp lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.parameter.input.variable',
 		input,
-		['attributes', 'default', 'name', 'type'],
+		['attributes', 'default', 'dimensions', 'name', 'names', 'type'],
 		['extension', 'scoped']
 	);
 	return b.parameter({
@@ -344050,10 +346254,12 @@ const declaration_parameter_output$310 = (
 		declaration_parameter_output$310$Slots
 	>
 ): ReturnType<typeof b.parameter> => {
+	refuseItems('declaration.parameter.output', input, 'dimensions', 'csharp lacks the feature ArrayDimensions');
+	refuseItems('declaration.parameter.output', input, 'names', 'csharp lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.parameter.output',
 		input,
-		['attributes', 'default', 'name', 'type'],
+		['attributes', 'default', 'dimensions', 'name', 'names', 'type'],
 		['extension', 'scoped']
 	);
 	return b.parameter({
@@ -344075,7 +346281,9 @@ const declaration_parameter_output$340 = (
 		declaration_parameter_output$340$Slots
 	>
 ): ReturnType<typeof b.functionPointerParameter> => {
-	refuseUnheld('declaration.parameter.output', input, ['type']);
+	refuseItems('declaration.parameter.output', input, 'dimensions', 'csharp lacks the feature ArrayDimensions');
+	refuseItems('declaration.parameter.output', input, 'names', 'csharp lacks the feature GoDeclarations');
+	refuseUnheld('declaration.parameter.output', input, ['dimensions', 'names', 'type']);
 	return b.functionPointerParameter({
 		type:
 			input.type === undefined
@@ -344090,7 +346298,9 @@ const declaration_parameter_variadic$311 = (
 		declaration_parameter_variadic$Slots
 	>
 ): ReturnType<typeof b.parameterArray> => {
-	refuseUnheld('declaration.parameter.variadic', input, ['attributes', 'name', 'type']);
+	refuseItems('declaration.parameter.variadic', input, 'dimensions', 'csharp lacks the feature ArrayDimensions');
+	refuseItems('declaration.parameter.variadic', input, 'names', 'csharp lacks the feature GoDeclarations');
+	refuseUnheld('declaration.parameter.variadic', input, ['attributes', 'dimensions', 'name', 'names', 'type']);
 	return b.parameterArray({
 		attributeLists: (input.attributes ?? []).map(declaration_parameter_variadic$311_attributes),
 		type:
@@ -344106,10 +346316,12 @@ const declaration_parameter_variadic$311 = (
 const declaration_type_class$270 = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.class', 'class'>, declaration_type_class$Slots>
 ): ReturnType<typeof b.classDeclaration> => {
+	refuseItems('declaration.type.class', input, 'implements', 'csharp lacks the feature InterfaceConformance');
+	refuseItems('declaration.type.class', input, 'permitting', 'csharp lacks the feature JavaDeclarations');
 	refuseUnheld(
 		'declaration.type.class',
 		input,
-		['attributes', 'bases', 'bounds', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bases', 'bounds', 'implements', 'members', 'name', 'parameters', 'permitting', 'typeParameters'],
 		['abstract', 'final', 'hiding', 'partial', 'static', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.class.members');
@@ -344173,10 +346385,12 @@ const declaration_type_class_private$270 = (
 		declaration_type_class_private$Slots
 	>
 ): ReturnType<typeof b.classDeclaration> => {
+	refuseItems('declaration.type.class.private', input, 'implements', 'csharp lacks the feature InterfaceConformance');
+	refuseItems('declaration.type.class.private', input, 'permitting', 'csharp lacks the feature JavaDeclarations');
 	refuseUnheld(
 		'declaration.type.class.private',
 		input,
-		['attributes', 'bases', 'bounds', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bases', 'bounds', 'implements', 'members', 'name', 'parameters', 'permitting', 'typeParameters'],
 		['abstract', 'final', 'hiding', 'partial', 'static', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.class.private.members');
@@ -344235,10 +346449,17 @@ const declaration_type_class_private_file$270 = (
 		declaration_type_class_private_file$Slots
 	>
 ): ReturnType<typeof b.classDeclaration> => {
+	refuseItems(
+		'declaration.type.class.private.file',
+		input,
+		'implements',
+		'csharp lacks the feature InterfaceConformance'
+	);
+	refuseItems('declaration.type.class.private.file', input, 'permitting', 'csharp lacks the feature JavaDeclarations');
 	refuseUnheld(
 		'declaration.type.class.private.file',
 		input,
-		['attributes', 'bases', 'bounds', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bases', 'bounds', 'implements', 'members', 'name', 'parameters', 'permitting', 'typeParameters'],
 		['abstract', 'final', 'hiding', 'partial', 'static', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.class.private.file.members');
@@ -344297,10 +346518,22 @@ const declaration_type_class_private_protected$270 = (
 		declaration_type_class_private_protected$Slots
 	>
 ): ReturnType<typeof b.classDeclaration> => {
+	refuseItems(
+		'declaration.type.class.private.protected',
+		input,
+		'implements',
+		'csharp lacks the feature InterfaceConformance'
+	);
+	refuseItems(
+		'declaration.type.class.private.protected',
+		input,
+		'permitting',
+		'csharp lacks the feature JavaDeclarations'
+	);
 	refuseUnheld(
 		'declaration.type.class.private.protected',
 		input,
-		['attributes', 'bases', 'bounds', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bases', 'bounds', 'implements', 'members', 'name', 'parameters', 'permitting', 'typeParameters'],
 		['abstract', 'final', 'hiding', 'partial', 'static', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.class.private.protected.members');
@@ -344360,10 +346593,12 @@ const declaration_type_class_protected$270 = (
 		declaration_type_class_protected$Slots
 	>
 ): ReturnType<typeof b.classDeclaration> => {
+	refuseItems('declaration.type.class.protected', input, 'implements', 'csharp lacks the feature InterfaceConformance');
+	refuseItems('declaration.type.class.protected', input, 'permitting', 'csharp lacks the feature JavaDeclarations');
 	refuseUnheld(
 		'declaration.type.class.protected',
 		input,
-		['attributes', 'bases', 'bounds', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bases', 'bounds', 'implements', 'members', 'name', 'parameters', 'permitting', 'typeParameters'],
 		['abstract', 'final', 'hiding', 'partial', 'static', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.class.protected.members');
@@ -344422,10 +346657,22 @@ const declaration_type_class_protected_internal$270 = (
 		declaration_type_class_protected_internal$Slots
 	>
 ): ReturnType<typeof b.classDeclaration> => {
+	refuseItems(
+		'declaration.type.class.protected.internal',
+		input,
+		'implements',
+		'csharp lacks the feature InterfaceConformance'
+	);
+	refuseItems(
+		'declaration.type.class.protected.internal',
+		input,
+		'permitting',
+		'csharp lacks the feature JavaDeclarations'
+	);
 	refuseUnheld(
 		'declaration.type.class.protected.internal',
 		input,
-		['attributes', 'bases', 'bounds', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bases', 'bounds', 'implements', 'members', 'name', 'parameters', 'permitting', 'typeParameters'],
 		['abstract', 'final', 'hiding', 'partial', 'static', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.class.protected.internal.members');
@@ -344485,10 +346732,12 @@ const declaration_type_class_public$270 = (
 		declaration_type_class_public$Slots
 	>
 ): ReturnType<typeof b.classDeclaration> => {
+	refuseItems('declaration.type.class.public', input, 'implements', 'csharp lacks the feature InterfaceConformance');
+	refuseItems('declaration.type.class.public', input, 'permitting', 'csharp lacks the feature JavaDeclarations');
 	refuseUnheld(
 		'declaration.type.class.public',
 		input,
-		['attributes', 'bases', 'bounds', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bases', 'bounds', 'implements', 'members', 'name', 'parameters', 'permitting', 'typeParameters'],
 		['abstract', 'final', 'hiding', 'partial', 'static', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.class.public.members');
@@ -344547,10 +346796,22 @@ const declaration_type_class_public_internal$270 = (
 		declaration_type_class_public_internal$Slots
 	>
 ): ReturnType<typeof b.classDeclaration> => {
+	refuseItems(
+		'declaration.type.class.public.internal',
+		input,
+		'implements',
+		'csharp lacks the feature InterfaceConformance'
+	);
+	refuseItems(
+		'declaration.type.class.public.internal',
+		input,
+		'permitting',
+		'csharp lacks the feature JavaDeclarations'
+	);
 	refuseUnheld(
 		'declaration.type.class.public.internal',
 		input,
-		['attributes', 'bases', 'bounds', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bases', 'bounds', 'implements', 'members', 'name', 'parameters', 'permitting', 'typeParameters'],
 		['abstract', 'final', 'hiding', 'partial', 'static', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.class.public.internal.members');
@@ -344609,10 +346870,12 @@ const declaration_type_class_record$575 = (
 		declaration_type_class_record$Slots
 	>
 ): ReturnType<typeof b.recordDeclarationClass> => {
+	refuseItems('declaration.type.class.record', input, 'implements', 'csharp lacks the feature InterfaceConformance');
+	refuseItems('declaration.type.class.record', input, 'permitting', 'csharp lacks the feature JavaDeclarations');
 	refuseUnheld(
 		'declaration.type.class.record',
 		input,
-		['attributes', 'bases', 'bounds', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bases', 'bounds', 'implements', 'members', 'name', 'parameters', 'permitting', 'typeParameters'],
 		['abstract', 'final', 'hiding', 'partial', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.class.record.members');
@@ -344678,10 +346941,22 @@ const declaration_type_class_record_private$575 = (
 		declaration_type_class_record_private$Slots
 	>
 ): ReturnType<typeof b.recordDeclarationClass> => {
+	refuseItems(
+		'declaration.type.class.record.private',
+		input,
+		'implements',
+		'csharp lacks the feature InterfaceConformance'
+	);
+	refuseItems(
+		'declaration.type.class.record.private',
+		input,
+		'permitting',
+		'csharp lacks the feature JavaDeclarations'
+	);
 	refuseUnheld(
 		'declaration.type.class.record.private',
 		input,
-		['attributes', 'bases', 'bounds', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bases', 'bounds', 'implements', 'members', 'name', 'parameters', 'permitting', 'typeParameters'],
 		['abstract', 'final', 'hiding', 'partial', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.class.record.private.members');
@@ -344739,10 +347014,22 @@ const declaration_type_class_record_private_file$575 = (
 		declaration_type_class_record_private_file$Slots
 	>
 ): ReturnType<typeof b.recordDeclarationClass> => {
+	refuseItems(
+		'declaration.type.class.record.private.file',
+		input,
+		'implements',
+		'csharp lacks the feature InterfaceConformance'
+	);
+	refuseItems(
+		'declaration.type.class.record.private.file',
+		input,
+		'permitting',
+		'csharp lacks the feature JavaDeclarations'
+	);
 	refuseUnheld(
 		'declaration.type.class.record.private.file',
 		input,
-		['attributes', 'bases', 'bounds', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bases', 'bounds', 'implements', 'members', 'name', 'parameters', 'permitting', 'typeParameters'],
 		['abstract', 'final', 'hiding', 'partial', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.class.record.private.file.members');
@@ -344800,10 +347087,22 @@ const declaration_type_class_record_private_protected$575 = (
 		declaration_type_class_record_private_protected$Slots
 	>
 ): ReturnType<typeof b.recordDeclarationClass> => {
+	refuseItems(
+		'declaration.type.class.record.private.protected',
+		input,
+		'implements',
+		'csharp lacks the feature InterfaceConformance'
+	);
+	refuseItems(
+		'declaration.type.class.record.private.protected',
+		input,
+		'permitting',
+		'csharp lacks the feature JavaDeclarations'
+	);
 	refuseUnheld(
 		'declaration.type.class.record.private.protected',
 		input,
-		['attributes', 'bases', 'bounds', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bases', 'bounds', 'implements', 'members', 'name', 'parameters', 'permitting', 'typeParameters'],
 		['abstract', 'final', 'hiding', 'partial', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.class.record.private.protected.members');
@@ -344864,10 +347163,22 @@ const declaration_type_class_record_protected$575 = (
 		declaration_type_class_record_protected$Slots
 	>
 ): ReturnType<typeof b.recordDeclarationClass> => {
+	refuseItems(
+		'declaration.type.class.record.protected',
+		input,
+		'implements',
+		'csharp lacks the feature InterfaceConformance'
+	);
+	refuseItems(
+		'declaration.type.class.record.protected',
+		input,
+		'permitting',
+		'csharp lacks the feature JavaDeclarations'
+	);
 	refuseUnheld(
 		'declaration.type.class.record.protected',
 		input,
-		['attributes', 'bases', 'bounds', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bases', 'bounds', 'implements', 'members', 'name', 'parameters', 'permitting', 'typeParameters'],
 		['abstract', 'final', 'hiding', 'partial', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.class.record.protected.members');
@@ -344925,10 +347236,22 @@ const declaration_type_class_record_protected_internal$575 = (
 		declaration_type_class_record_protected_internal$Slots
 	>
 ): ReturnType<typeof b.recordDeclarationClass> => {
+	refuseItems(
+		'declaration.type.class.record.protected.internal',
+		input,
+		'implements',
+		'csharp lacks the feature InterfaceConformance'
+	);
+	refuseItems(
+		'declaration.type.class.record.protected.internal',
+		input,
+		'permitting',
+		'csharp lacks the feature JavaDeclarations'
+	);
 	refuseUnheld(
 		'declaration.type.class.record.protected.internal',
 		input,
-		['attributes', 'bases', 'bounds', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bases', 'bounds', 'implements', 'members', 'name', 'parameters', 'permitting', 'typeParameters'],
 		['abstract', 'final', 'hiding', 'partial', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.class.record.protected.internal.members');
@@ -344989,10 +347312,17 @@ const declaration_type_class_record_public$575 = (
 		declaration_type_class_record_public$Slots
 	>
 ): ReturnType<typeof b.recordDeclarationClass> => {
+	refuseItems(
+		'declaration.type.class.record.public',
+		input,
+		'implements',
+		'csharp lacks the feature InterfaceConformance'
+	);
+	refuseItems('declaration.type.class.record.public', input, 'permitting', 'csharp lacks the feature JavaDeclarations');
 	refuseUnheld(
 		'declaration.type.class.record.public',
 		input,
-		['attributes', 'bases', 'bounds', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bases', 'bounds', 'implements', 'members', 'name', 'parameters', 'permitting', 'typeParameters'],
 		['abstract', 'final', 'hiding', 'partial', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.class.record.public.members');
@@ -345050,10 +347380,22 @@ const declaration_type_class_record_public_internal$575 = (
 		declaration_type_class_record_public_internal$Slots
 	>
 ): ReturnType<typeof b.recordDeclarationClass> => {
+	refuseItems(
+		'declaration.type.class.record.public.internal',
+		input,
+		'implements',
+		'csharp lacks the feature InterfaceConformance'
+	);
+	refuseItems(
+		'declaration.type.class.record.public.internal',
+		input,
+		'permitting',
+		'csharp lacks the feature JavaDeclarations'
+	);
 	refuseUnheld(
 		'declaration.type.class.record.public.internal',
 		input,
-		['attributes', 'bases', 'bounds', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bases', 'bounds', 'implements', 'members', 'name', 'parameters', 'permitting', 'typeParameters'],
 		['abstract', 'final', 'hiding', 'partial', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.class.record.public.internal.members');
@@ -345485,7 +347827,15 @@ const declaration_type_delegate_public_internal$280 = (
 const declaration_type_enum$571 = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 ): ReturnType<typeof b.enumDeclarationWithBody> => {
-	refuseUnheld('declaration.type.enum', input, ['attributes', 'members', 'name', 'underlyingType'], ['hiding']);
+	refuseItems('declaration.type.enum', input, 'bounds', 'csharp lacks the feature ItemWhereClauses');
+	refuseItems('declaration.type.enum', input, 'implements', 'csharp lacks the feature EnumConformance');
+	refuseItems('declaration.type.enum', input, 'typeParameters', 'csharp lacks the feature GenericItems');
+	refuseUnheld(
+		'declaration.type.enum',
+		input,
+		['attributes', 'bounds', 'implements', 'members', 'name', 'typeParameters', 'underlyingType'],
+		['hiding']
+	);
 	if (input.members === undefined) return missing('declaration.type.enum.members');
 	const members$first = (input.members ?? [])[0];
 	const members$rest = (input.members ?? []).slice(1);
@@ -345510,7 +347860,15 @@ const declaration_type_enum$571 = (
 const declaration_type_enum$572 = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 ): ReturnType<typeof b.enumDeclarationWithoutBody> => {
-	refuseUnheld('declaration.type.enum', input, ['attributes', 'members', 'name', 'underlyingType'], ['hiding']);
+	refuseItems('declaration.type.enum', input, 'bounds', 'csharp lacks the feature ItemWhereClauses');
+	refuseItems('declaration.type.enum', input, 'implements', 'csharp lacks the feature EnumConformance');
+	refuseItems('declaration.type.enum', input, 'typeParameters', 'csharp lacks the feature GenericItems');
+	refuseUnheld(
+		'declaration.type.enum',
+		input,
+		['attributes', 'bounds', 'implements', 'members', 'name', 'typeParameters', 'underlyingType'],
+		['hiding']
+	);
 	return b.enumDeclarationWithoutBody({
 		attributes: (input.attributes ?? []).map(declaration_type_enum$572_attributes),
 		name: declaration_type_enum$572_name(input.name),
@@ -345527,7 +347885,15 @@ const declaration_type_enum_private$571 = (
 		declaration_type_enum_private$Slots
 	>
 ): ReturnType<typeof b.enumDeclarationWithBody> => {
-	refuseUnheld('declaration.type.enum.private', input, ['attributes', 'members', 'name', 'underlyingType'], ['hiding']);
+	refuseItems('declaration.type.enum.private', input, 'bounds', 'csharp lacks the feature ItemWhereClauses');
+	refuseItems('declaration.type.enum.private', input, 'implements', 'csharp lacks the feature EnumConformance');
+	refuseItems('declaration.type.enum.private', input, 'typeParameters', 'csharp lacks the feature GenericItems');
+	refuseUnheld(
+		'declaration.type.enum.private',
+		input,
+		['attributes', 'bounds', 'implements', 'members', 'name', 'typeParameters', 'underlyingType'],
+		['hiding']
+	);
 	if (input.members === undefined) return missing('declaration.type.enum.private.members');
 	const members$first = (input.members ?? [])[0];
 	const members$rest = (input.members ?? []).slice(1);
@@ -345555,7 +347921,15 @@ const declaration_type_enum_private$572 = (
 		declaration_type_enum_private$Slots
 	>
 ): ReturnType<typeof b.enumDeclarationWithoutBody> => {
-	refuseUnheld('declaration.type.enum.private', input, ['attributes', 'members', 'name', 'underlyingType'], ['hiding']);
+	refuseItems('declaration.type.enum.private', input, 'bounds', 'csharp lacks the feature ItemWhereClauses');
+	refuseItems('declaration.type.enum.private', input, 'implements', 'csharp lacks the feature EnumConformance');
+	refuseItems('declaration.type.enum.private', input, 'typeParameters', 'csharp lacks the feature GenericItems');
+	refuseUnheld(
+		'declaration.type.enum.private',
+		input,
+		['attributes', 'bounds', 'implements', 'members', 'name', 'typeParameters', 'underlyingType'],
+		['hiding']
+	);
 	return b.enumDeclarationWithoutBody({
 		attributes: (input.attributes ?? []).map(declaration_type_enum_private$572_attributes),
 		name: declaration_type_enum_private$572_name(input.name),
@@ -345572,10 +347946,13 @@ const declaration_type_enum_private_file$571 = (
 		declaration_type_enum_private_file$Slots
 	>
 ): ReturnType<typeof b.enumDeclarationWithBody> => {
+	refuseItems('declaration.type.enum.private.file', input, 'bounds', 'csharp lacks the feature ItemWhereClauses');
+	refuseItems('declaration.type.enum.private.file', input, 'implements', 'csharp lacks the feature EnumConformance');
+	refuseItems('declaration.type.enum.private.file', input, 'typeParameters', 'csharp lacks the feature GenericItems');
 	refuseUnheld(
 		'declaration.type.enum.private.file',
 		input,
-		['attributes', 'members', 'name', 'underlyingType'],
+		['attributes', 'bounds', 'implements', 'members', 'name', 'typeParameters', 'underlyingType'],
 		['hiding']
 	);
 	if (input.members === undefined) return missing('declaration.type.enum.private.file.members');
@@ -345605,10 +347982,13 @@ const declaration_type_enum_private_file$572 = (
 		declaration_type_enum_private_file$Slots
 	>
 ): ReturnType<typeof b.enumDeclarationWithoutBody> => {
+	refuseItems('declaration.type.enum.private.file', input, 'bounds', 'csharp lacks the feature ItemWhereClauses');
+	refuseItems('declaration.type.enum.private.file', input, 'implements', 'csharp lacks the feature EnumConformance');
+	refuseItems('declaration.type.enum.private.file', input, 'typeParameters', 'csharp lacks the feature GenericItems');
 	refuseUnheld(
 		'declaration.type.enum.private.file',
 		input,
-		['attributes', 'members', 'name', 'underlyingType'],
+		['attributes', 'bounds', 'implements', 'members', 'name', 'typeParameters', 'underlyingType'],
 		['hiding']
 	);
 	return b.enumDeclarationWithoutBody({
@@ -345627,10 +348007,23 @@ const declaration_type_enum_private_protected$571 = (
 		declaration_type_enum_private_protected$Slots
 	>
 ): ReturnType<typeof b.enumDeclarationWithBody> => {
+	refuseItems('declaration.type.enum.private.protected', input, 'bounds', 'csharp lacks the feature ItemWhereClauses');
+	refuseItems(
+		'declaration.type.enum.private.protected',
+		input,
+		'implements',
+		'csharp lacks the feature EnumConformance'
+	);
+	refuseItems(
+		'declaration.type.enum.private.protected',
+		input,
+		'typeParameters',
+		'csharp lacks the feature GenericItems'
+	);
 	refuseUnheld(
 		'declaration.type.enum.private.protected',
 		input,
-		['attributes', 'members', 'name', 'underlyingType'],
+		['attributes', 'bounds', 'implements', 'members', 'name', 'typeParameters', 'underlyingType'],
 		['hiding']
 	);
 	if (input.members === undefined) return missing('declaration.type.enum.private.protected.members');
@@ -345660,10 +348053,23 @@ const declaration_type_enum_private_protected$572 = (
 		declaration_type_enum_private_protected$Slots
 	>
 ): ReturnType<typeof b.enumDeclarationWithoutBody> => {
+	refuseItems('declaration.type.enum.private.protected', input, 'bounds', 'csharp lacks the feature ItemWhereClauses');
+	refuseItems(
+		'declaration.type.enum.private.protected',
+		input,
+		'implements',
+		'csharp lacks the feature EnumConformance'
+	);
+	refuseItems(
+		'declaration.type.enum.private.protected',
+		input,
+		'typeParameters',
+		'csharp lacks the feature GenericItems'
+	);
 	refuseUnheld(
 		'declaration.type.enum.private.protected',
 		input,
-		['attributes', 'members', 'name', 'underlyingType'],
+		['attributes', 'bounds', 'implements', 'members', 'name', 'typeParameters', 'underlyingType'],
 		['hiding']
 	);
 	return b.enumDeclarationWithoutBody({
@@ -345682,10 +348088,13 @@ const declaration_type_enum_protected$571 = (
 		declaration_type_enum_protected$Slots
 	>
 ): ReturnType<typeof b.enumDeclarationWithBody> => {
+	refuseItems('declaration.type.enum.protected', input, 'bounds', 'csharp lacks the feature ItemWhereClauses');
+	refuseItems('declaration.type.enum.protected', input, 'implements', 'csharp lacks the feature EnumConformance');
+	refuseItems('declaration.type.enum.protected', input, 'typeParameters', 'csharp lacks the feature GenericItems');
 	refuseUnheld(
 		'declaration.type.enum.protected',
 		input,
-		['attributes', 'members', 'name', 'underlyingType'],
+		['attributes', 'bounds', 'implements', 'members', 'name', 'typeParameters', 'underlyingType'],
 		['hiding']
 	);
 	if (input.members === undefined) return missing('declaration.type.enum.protected.members');
@@ -345715,10 +348124,13 @@ const declaration_type_enum_protected$572 = (
 		declaration_type_enum_protected$Slots
 	>
 ): ReturnType<typeof b.enumDeclarationWithoutBody> => {
+	refuseItems('declaration.type.enum.protected', input, 'bounds', 'csharp lacks the feature ItemWhereClauses');
+	refuseItems('declaration.type.enum.protected', input, 'implements', 'csharp lacks the feature EnumConformance');
+	refuseItems('declaration.type.enum.protected', input, 'typeParameters', 'csharp lacks the feature GenericItems');
 	refuseUnheld(
 		'declaration.type.enum.protected',
 		input,
-		['attributes', 'members', 'name', 'underlyingType'],
+		['attributes', 'bounds', 'implements', 'members', 'name', 'typeParameters', 'underlyingType'],
 		['hiding']
 	);
 	return b.enumDeclarationWithoutBody({
@@ -345737,10 +348149,23 @@ const declaration_type_enum_protected_internal$571 = (
 		declaration_type_enum_protected_internal$Slots
 	>
 ): ReturnType<typeof b.enumDeclarationWithBody> => {
+	refuseItems('declaration.type.enum.protected.internal', input, 'bounds', 'csharp lacks the feature ItemWhereClauses');
+	refuseItems(
+		'declaration.type.enum.protected.internal',
+		input,
+		'implements',
+		'csharp lacks the feature EnumConformance'
+	);
+	refuseItems(
+		'declaration.type.enum.protected.internal',
+		input,
+		'typeParameters',
+		'csharp lacks the feature GenericItems'
+	);
 	refuseUnheld(
 		'declaration.type.enum.protected.internal',
 		input,
-		['attributes', 'members', 'name', 'underlyingType'],
+		['attributes', 'bounds', 'implements', 'members', 'name', 'typeParameters', 'underlyingType'],
 		['hiding']
 	);
 	if (input.members === undefined) return missing('declaration.type.enum.protected.internal.members');
@@ -345770,10 +348195,23 @@ const declaration_type_enum_protected_internal$572 = (
 		declaration_type_enum_protected_internal$Slots
 	>
 ): ReturnType<typeof b.enumDeclarationWithoutBody> => {
+	refuseItems('declaration.type.enum.protected.internal', input, 'bounds', 'csharp lacks the feature ItemWhereClauses');
+	refuseItems(
+		'declaration.type.enum.protected.internal',
+		input,
+		'implements',
+		'csharp lacks the feature EnumConformance'
+	);
+	refuseItems(
+		'declaration.type.enum.protected.internal',
+		input,
+		'typeParameters',
+		'csharp lacks the feature GenericItems'
+	);
 	refuseUnheld(
 		'declaration.type.enum.protected.internal',
 		input,
-		['attributes', 'members', 'name', 'underlyingType'],
+		['attributes', 'bounds', 'implements', 'members', 'name', 'typeParameters', 'underlyingType'],
 		['hiding']
 	);
 	return b.enumDeclarationWithoutBody({
@@ -345792,7 +348230,15 @@ const declaration_type_enum_public$571 = (
 		declaration_type_enum_public$Slots
 	>
 ): ReturnType<typeof b.enumDeclarationWithBody> => {
-	refuseUnheld('declaration.type.enum.public', input, ['attributes', 'members', 'name', 'underlyingType'], ['hiding']);
+	refuseItems('declaration.type.enum.public', input, 'bounds', 'csharp lacks the feature ItemWhereClauses');
+	refuseItems('declaration.type.enum.public', input, 'implements', 'csharp lacks the feature EnumConformance');
+	refuseItems('declaration.type.enum.public', input, 'typeParameters', 'csharp lacks the feature GenericItems');
+	refuseUnheld(
+		'declaration.type.enum.public',
+		input,
+		['attributes', 'bounds', 'implements', 'members', 'name', 'typeParameters', 'underlyingType'],
+		['hiding']
+	);
 	if (input.members === undefined) return missing('declaration.type.enum.public.members');
 	const members$first = (input.members ?? [])[0];
 	const members$rest = (input.members ?? []).slice(1);
@@ -345820,7 +348266,15 @@ const declaration_type_enum_public$572 = (
 		declaration_type_enum_public$Slots
 	>
 ): ReturnType<typeof b.enumDeclarationWithoutBody> => {
-	refuseUnheld('declaration.type.enum.public', input, ['attributes', 'members', 'name', 'underlyingType'], ['hiding']);
+	refuseItems('declaration.type.enum.public', input, 'bounds', 'csharp lacks the feature ItemWhereClauses');
+	refuseItems('declaration.type.enum.public', input, 'implements', 'csharp lacks the feature EnumConformance');
+	refuseItems('declaration.type.enum.public', input, 'typeParameters', 'csharp lacks the feature GenericItems');
+	refuseUnheld(
+		'declaration.type.enum.public',
+		input,
+		['attributes', 'bounds', 'implements', 'members', 'name', 'typeParameters', 'underlyingType'],
+		['hiding']
+	);
 	return b.enumDeclarationWithoutBody({
 		attributes: (input.attributes ?? []).map(declaration_type_enum_public$572_attributes),
 		name: declaration_type_enum_public$572_name(input.name),
@@ -345837,10 +348291,18 @@ const declaration_type_enum_public_internal$571 = (
 		declaration_type_enum_public_internal$Slots
 	>
 ): ReturnType<typeof b.enumDeclarationWithBody> => {
+	refuseItems('declaration.type.enum.public.internal', input, 'bounds', 'csharp lacks the feature ItemWhereClauses');
+	refuseItems('declaration.type.enum.public.internal', input, 'implements', 'csharp lacks the feature EnumConformance');
+	refuseItems(
+		'declaration.type.enum.public.internal',
+		input,
+		'typeParameters',
+		'csharp lacks the feature GenericItems'
+	);
 	refuseUnheld(
 		'declaration.type.enum.public.internal',
 		input,
-		['attributes', 'members', 'name', 'underlyingType'],
+		['attributes', 'bounds', 'implements', 'members', 'name', 'typeParameters', 'underlyingType'],
 		['hiding']
 	);
 	if (input.members === undefined) return missing('declaration.type.enum.public.internal.members');
@@ -345870,10 +348332,18 @@ const declaration_type_enum_public_internal$572 = (
 		declaration_type_enum_public_internal$Slots
 	>
 ): ReturnType<typeof b.enumDeclarationWithoutBody> => {
+	refuseItems('declaration.type.enum.public.internal', input, 'bounds', 'csharp lacks the feature ItemWhereClauses');
+	refuseItems('declaration.type.enum.public.internal', input, 'implements', 'csharp lacks the feature EnumConformance');
+	refuseItems(
+		'declaration.type.enum.public.internal',
+		input,
+		'typeParameters',
+		'csharp lacks the feature GenericItems'
+	);
 	refuseUnheld(
 		'declaration.type.enum.public.internal',
 		input,
-		['attributes', 'members', 'name', 'underlyingType'],
+		['attributes', 'bounds', 'implements', 'members', 'name', 'typeParameters', 'underlyingType'],
 		['hiding']
 	);
 	return b.enumDeclarationWithoutBody({
@@ -345889,10 +348359,11 @@ const declaration_type_enum_public_internal$572 = (
 const declaration_type_interface$278 = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 ): ReturnType<typeof b.interfaceDeclaration> => {
+	refuseItems('declaration.type.interface', input, 'permitting', 'csharp lacks the feature JavaDeclarations');
 	refuseUnheld(
 		'declaration.type.interface',
 		input,
-		['attributes', 'bounds', 'extends', 'members', 'name', 'typeParameters'],
+		['attributes', 'bounds', 'extends', 'members', 'name', 'permitting', 'typeParameters'],
 		['hiding', 'partial', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.interface.members');
@@ -345950,10 +348421,11 @@ const declaration_type_interface_private$278 = (
 		declaration_type_interface_private$Slots
 	>
 ): ReturnType<typeof b.interfaceDeclaration> => {
+	refuseItems('declaration.type.interface.private', input, 'permitting', 'csharp lacks the feature JavaDeclarations');
 	refuseUnheld(
 		'declaration.type.interface.private',
 		input,
-		['attributes', 'bounds', 'extends', 'members', 'name', 'typeParameters'],
+		['attributes', 'bounds', 'extends', 'members', 'name', 'permitting', 'typeParameters'],
 		['hiding', 'partial', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.interface.private.members');
@@ -346005,10 +348477,16 @@ const declaration_type_interface_private_file$278 = (
 		declaration_type_interface_private_file$Slots
 	>
 ): ReturnType<typeof b.interfaceDeclaration> => {
+	refuseItems(
+		'declaration.type.interface.private.file',
+		input,
+		'permitting',
+		'csharp lacks the feature JavaDeclarations'
+	);
 	refuseUnheld(
 		'declaration.type.interface.private.file',
 		input,
-		['attributes', 'bounds', 'extends', 'members', 'name', 'typeParameters'],
+		['attributes', 'bounds', 'extends', 'members', 'name', 'permitting', 'typeParameters'],
 		['hiding', 'partial', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.interface.private.file.members');
@@ -346060,10 +348538,16 @@ const declaration_type_interface_private_protected$278 = (
 		declaration_type_interface_private_protected$Slots
 	>
 ): ReturnType<typeof b.interfaceDeclaration> => {
+	refuseItems(
+		'declaration.type.interface.private.protected',
+		input,
+		'permitting',
+		'csharp lacks the feature JavaDeclarations'
+	);
 	refuseUnheld(
 		'declaration.type.interface.private.protected',
 		input,
-		['attributes', 'bounds', 'extends', 'members', 'name', 'typeParameters'],
+		['attributes', 'bounds', 'extends', 'members', 'name', 'permitting', 'typeParameters'],
 		['hiding', 'partial', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.interface.private.protected.members');
@@ -346116,10 +348600,11 @@ const declaration_type_interface_protected$278 = (
 		declaration_type_interface_protected$Slots
 	>
 ): ReturnType<typeof b.interfaceDeclaration> => {
+	refuseItems('declaration.type.interface.protected', input, 'permitting', 'csharp lacks the feature JavaDeclarations');
 	refuseUnheld(
 		'declaration.type.interface.protected',
 		input,
-		['attributes', 'bounds', 'extends', 'members', 'name', 'typeParameters'],
+		['attributes', 'bounds', 'extends', 'members', 'name', 'permitting', 'typeParameters'],
 		['hiding', 'partial', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.interface.protected.members');
@@ -346171,10 +348656,16 @@ const declaration_type_interface_protected_internal$278 = (
 		declaration_type_interface_protected_internal$Slots
 	>
 ): ReturnType<typeof b.interfaceDeclaration> => {
+	refuseItems(
+		'declaration.type.interface.protected.internal',
+		input,
+		'permitting',
+		'csharp lacks the feature JavaDeclarations'
+	);
 	refuseUnheld(
 		'declaration.type.interface.protected.internal',
 		input,
-		['attributes', 'bounds', 'extends', 'members', 'name', 'typeParameters'],
+		['attributes', 'bounds', 'extends', 'members', 'name', 'permitting', 'typeParameters'],
 		['hiding', 'partial', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.interface.protected.internal.members');
@@ -346227,10 +348718,11 @@ const declaration_type_interface_public$278 = (
 		declaration_type_interface_public$Slots
 	>
 ): ReturnType<typeof b.interfaceDeclaration> => {
+	refuseItems('declaration.type.interface.public', input, 'permitting', 'csharp lacks the feature JavaDeclarations');
 	refuseUnheld(
 		'declaration.type.interface.public',
 		input,
-		['attributes', 'bounds', 'extends', 'members', 'name', 'typeParameters'],
+		['attributes', 'bounds', 'extends', 'members', 'name', 'permitting', 'typeParameters'],
 		['hiding', 'partial', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.interface.public.members');
@@ -346282,10 +348774,16 @@ const declaration_type_interface_public_internal$278 = (
 		declaration_type_interface_public_internal$Slots
 	>
 ): ReturnType<typeof b.interfaceDeclaration> => {
+	refuseItems(
+		'declaration.type.interface.public.internal',
+		input,
+		'permitting',
+		'csharp lacks the feature JavaDeclarations'
+	);
 	refuseUnheld(
 		'declaration.type.interface.public.internal',
 		input,
-		['attributes', 'bounds', 'extends', 'members', 'name', 'typeParameters'],
+		['attributes', 'bounds', 'extends', 'members', 'name', 'permitting', 'typeParameters'],
 		['hiding', 'partial', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.interface.public.internal.members');
@@ -346334,7 +348832,14 @@ const declaration_type_interface_public_internal$278 = (
 const declaration_type_parameter$287 = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
 ): ReturnType<typeof b.typeParameter> => {
-	refuseUnheld('declaration.type_parameter', input, ['attributes', 'name'], ['contravariant', 'covariant']);
+	refuseItems('declaration.type_parameter', input, 'bounds', 'csharp lacks the feature BoundedQuantification');
+	refuseItems('declaration.type_parameter', input, 'names', 'csharp lacks the feature GoDeclarations');
+	refuseUnheld(
+		'declaration.type_parameter',
+		input,
+		['attributes', 'bounds', 'name', 'names'],
+		['contravariant', 'covariant']
+	);
 	return b.typeParameter({
 		attributes: (input.attributes ?? []).map(declaration_type_parameter$287_attributes),
 		name:
@@ -346416,10 +348921,11 @@ const declaration_type_struct_private$272 = (
 		declaration_type_struct_private$Slots
 	>
 ): ReturnType<typeof b.structDeclaration> => {
+	refuseItems('declaration.type.struct.private', input, 'fields');
 	refuseUnheld(
 		'declaration.type.struct.private',
 		input,
-		['attributes', 'bounds', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bounds', 'fields', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
 		['byRefLike', 'hiding', 'partial', 'readonly', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.struct.private.members');
@@ -346477,10 +348983,11 @@ const declaration_type_struct_private_file$272 = (
 		declaration_type_struct_private_file$Slots
 	>
 ): ReturnType<typeof b.structDeclaration> => {
+	refuseItems('declaration.type.struct.private.file', input, 'fields');
 	refuseUnheld(
 		'declaration.type.struct.private.file',
 		input,
-		['attributes', 'bounds', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bounds', 'fields', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
 		['byRefLike', 'hiding', 'partial', 'readonly', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.struct.private.file.members');
@@ -346538,10 +349045,11 @@ const declaration_type_struct_private_protected$272 = (
 		declaration_type_struct_private_protected$Slots
 	>
 ): ReturnType<typeof b.structDeclaration> => {
+	refuseItems('declaration.type.struct.private.protected', input, 'fields');
 	refuseUnheld(
 		'declaration.type.struct.private.protected',
 		input,
-		['attributes', 'bounds', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bounds', 'fields', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
 		['byRefLike', 'hiding', 'partial', 'readonly', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.struct.private.protected.members');
@@ -346604,10 +349112,11 @@ const declaration_type_struct_protected$272 = (
 		declaration_type_struct_protected$Slots
 	>
 ): ReturnType<typeof b.structDeclaration> => {
+	refuseItems('declaration.type.struct.protected', input, 'fields');
 	refuseUnheld(
 		'declaration.type.struct.protected',
 		input,
-		['attributes', 'bounds', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bounds', 'fields', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
 		['byRefLike', 'hiding', 'partial', 'readonly', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.struct.protected.members');
@@ -346665,10 +349174,11 @@ const declaration_type_struct_protected_internal$272 = (
 		declaration_type_struct_protected_internal$Slots
 	>
 ): ReturnType<typeof b.structDeclaration> => {
+	refuseItems('declaration.type.struct.protected.internal', input, 'fields');
 	refuseUnheld(
 		'declaration.type.struct.protected.internal',
 		input,
-		['attributes', 'bounds', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bounds', 'fields', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
 		['byRefLike', 'hiding', 'partial', 'readonly', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.struct.protected.internal.members');
@@ -346731,10 +349241,11 @@ const declaration_type_struct_public$272 = (
 		declaration_type_struct_public$Slots
 	>
 ): ReturnType<typeof b.structDeclaration> => {
+	refuseItems('declaration.type.struct.public', input, 'fields');
 	refuseUnheld(
 		'declaration.type.struct.public',
 		input,
-		['attributes', 'bounds', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bounds', 'fields', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
 		['byRefLike', 'hiding', 'partial', 'readonly', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.struct.public.members');
@@ -346792,10 +349303,11 @@ const declaration_type_struct_public_internal$272 = (
 		declaration_type_struct_public_internal$Slots
 	>
 ): ReturnType<typeof b.structDeclaration> => {
+	refuseItems('declaration.type.struct.public.internal', input, 'fields');
 	refuseUnheld(
 		'declaration.type.struct.public.internal',
 		input,
-		['attributes', 'bounds', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bounds', 'fields', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
 		['byRefLike', 'hiding', 'partial', 'readonly', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.struct.public.internal.members');
@@ -346853,10 +349365,11 @@ const declaration_type_struct_record$576 = (
 		declaration_type_struct_record$Slots
 	>
 ): ReturnType<typeof b.recordDeclarationStruct> => {
+	refuseItems('declaration.type.struct.record', input, 'fields');
 	refuseUnheld(
 		'declaration.type.struct.record',
 		input,
-		['attributes', 'bounds', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bounds', 'fields', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
 		['hiding', 'partial', 'readonly', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.struct.record.members');
@@ -346920,10 +349433,11 @@ const declaration_type_struct_record_private$576 = (
 		declaration_type_struct_record_private$Slots
 	>
 ): ReturnType<typeof b.recordDeclarationStruct> => {
+	refuseItems('declaration.type.struct.record.private', input, 'fields');
 	refuseUnheld(
 		'declaration.type.struct.record.private',
 		input,
-		['attributes', 'bounds', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bounds', 'fields', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
 		['hiding', 'partial', 'readonly', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.struct.record.private.members');
@@ -346980,10 +349494,11 @@ const declaration_type_struct_record_private_file$576 = (
 		declaration_type_struct_record_private_file$Slots
 	>
 ): ReturnType<typeof b.recordDeclarationStruct> => {
+	refuseItems('declaration.type.struct.record.private.file', input, 'fields');
 	refuseUnheld(
 		'declaration.type.struct.record.private.file',
 		input,
-		['attributes', 'bounds', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bounds', 'fields', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
 		['hiding', 'partial', 'readonly', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.struct.record.private.file.members');
@@ -347044,10 +349559,11 @@ const declaration_type_struct_record_private_protected$576 = (
 		declaration_type_struct_record_private_protected$Slots
 	>
 ): ReturnType<typeof b.recordDeclarationStruct> => {
+	refuseItems('declaration.type.struct.record.private.protected', input, 'fields');
 	refuseUnheld(
 		'declaration.type.struct.record.private.protected',
 		input,
-		['attributes', 'bounds', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bounds', 'fields', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
 		['hiding', 'partial', 'readonly', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.struct.record.private.protected.members');
@@ -347111,10 +349627,11 @@ const declaration_type_struct_record_protected$576 = (
 		declaration_type_struct_record_protected$Slots
 	>
 ): ReturnType<typeof b.recordDeclarationStruct> => {
+	refuseItems('declaration.type.struct.record.protected', input, 'fields');
 	refuseUnheld(
 		'declaration.type.struct.record.protected',
 		input,
-		['attributes', 'bounds', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bounds', 'fields', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
 		['hiding', 'partial', 'readonly', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.struct.record.protected.members');
@@ -347171,10 +349688,11 @@ const declaration_type_struct_record_protected_internal$576 = (
 		declaration_type_struct_record_protected_internal$Slots
 	>
 ): ReturnType<typeof b.recordDeclarationStruct> => {
+	refuseItems('declaration.type.struct.record.protected.internal', input, 'fields');
 	refuseUnheld(
 		'declaration.type.struct.record.protected.internal',
 		input,
-		['attributes', 'bounds', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bounds', 'fields', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
 		['hiding', 'partial', 'readonly', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.struct.record.protected.internal.members');
@@ -347238,10 +349756,11 @@ const declaration_type_struct_record_public$576 = (
 		declaration_type_struct_record_public$Slots
 	>
 ): ReturnType<typeof b.recordDeclarationStruct> => {
+	refuseItems('declaration.type.struct.record.public', input, 'fields');
 	refuseUnheld(
 		'declaration.type.struct.record.public',
 		input,
-		['attributes', 'bounds', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bounds', 'fields', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
 		['hiding', 'partial', 'readonly', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.struct.record.public.members');
@@ -347298,10 +349817,11 @@ const declaration_type_struct_record_public_internal$576 = (
 		declaration_type_struct_record_public_internal$Slots
 	>
 ): ReturnType<typeof b.recordDeclarationStruct> => {
+	refuseItems('declaration.type.struct.record.public.internal', input, 'fields');
 	refuseUnheld(
 		'declaration.type.struct.record.public.internal',
 		input,
-		['attributes', 'bounds', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
+		['attributes', 'bounds', 'fields', 'implements', 'members', 'name', 'parameters', 'typeParameters'],
 		['hiding', 'partial', 'readonly', 'unsafe']
 	);
 	if (input.members === undefined) return missing('declaration.type.struct.record.public.internal.members');
@@ -347361,7 +349881,11 @@ const declaration_type_struct_record_public_internal$576 = (
 const declaration_variable$319 = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.variable', 'variable'>, declaration_variable$319$Slots>
 ): ReturnType<typeof b.variableDeclaration> => {
-	refuseUnheld('declaration.variable', input, ['declarators', 'type']);
+	refuseItems('declaration.variable', input, 'attributes', 'csharp lacks the feature JavaDeclarations');
+	refuseItems('declaration.variable', input, 'dimensions', 'csharp lacks the feature ArrayDimensions');
+	refuseItems('declaration.variable', input, 'names', 'csharp lacks the feature GoDeclarations');
+	refuseItems('declaration.variable', input, 'values', 'csharp lacks the feature GoDeclarations');
+	refuseUnheld('declaration.variable', input, ['attributes', 'declarators', 'dimensions', 'names', 'type', 'values']);
 	if (input.declarators === undefined) return missing('declaration.variable.declarators');
 	return b.variableDeclaration({
 		type: input.type === undefined ? missing('declaration.variable.type') : declaration_variable$319_type(input.type),
@@ -347375,7 +349899,11 @@ const declaration_variable$319 = (
 const declaration_variable$320 = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.variable', 'variable'>, declaration_variable$320$Slots>
 ): ReturnType<typeof b.usingVariableDeclaration> => {
-	refuseUnheld('declaration.variable', input, ['declarators', 'type']);
+	refuseItems('declaration.variable', input, 'attributes', 'csharp lacks the feature JavaDeclarations');
+	refuseItems('declaration.variable', input, 'dimensions', 'csharp lacks the feature ArrayDimensions');
+	refuseItems('declaration.variable', input, 'names', 'csharp lacks the feature GoDeclarations');
+	refuseItems('declaration.variable', input, 'values', 'csharp lacks the feature GoDeclarations');
+	refuseUnheld('declaration.variable', input, ['attributes', 'declarators', 'dimensions', 'names', 'type', 'values']);
 	if (input.declarators === undefined) return missing('declaration.variable.declarators');
 	return b.usingVariableDeclaration({
 		type: input.type === undefined ? missing('declaration.variable.type') : declaration_variable$320_type(input.type),
@@ -347389,7 +349917,19 @@ const declaration_variable$320 = (
 const declaration_variable$321 = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.variable', 'variable'>, declaration_variable$321$Slots>
 ): ReturnType<typeof b.variableDeclarator> => {
-	refuseUnheld('declaration.variable', input, ['length', 'name', 'value']);
+	refuseItems('declaration.variable', input, 'attributes', 'csharp lacks the feature JavaDeclarations');
+	refuseItems('declaration.variable', input, 'dimensions', 'csharp lacks the feature ArrayDimensions');
+	refuseItems('declaration.variable', input, 'names', 'csharp lacks the feature GoDeclarations');
+	refuseItems('declaration.variable', input, 'values', 'csharp lacks the feature GoDeclarations');
+	refuseUnheld('declaration.variable', input, [
+		'attributes',
+		'dimensions',
+		'length',
+		'name',
+		'names',
+		'value',
+		'values'
+	]);
 	return b.variableDeclarator({
 		content:
 			input.name === undefined ? missing('declaration.variable.name') : declaration_variable$321_name(input.name),
@@ -347403,7 +349943,11 @@ const declaration_variable$321 = (
 const declaration_variable$322 = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.variable', 'variable'>, declaration_variable$322$Slots>
 ): ReturnType<typeof b.usingVariableDeclarator> => {
-	refuseUnheld('declaration.variable', input, ['name', 'value']);
+	refuseItems('declaration.variable', input, 'attributes', 'csharp lacks the feature JavaDeclarations');
+	refuseItems('declaration.variable', input, 'dimensions', 'csharp lacks the feature ArrayDimensions');
+	refuseItems('declaration.variable', input, 'names', 'csharp lacks the feature GoDeclarations');
+	refuseItems('declaration.variable', input, 'values', 'csharp lacks the feature GoDeclarations');
+	refuseUnheld('declaration.variable', input, ['attributes', 'dimensions', 'name', 'names', 'value', 'values']);
 	return b.usingVariableDeclarator({
 		name: input.name === undefined ? missing('declaration.variable.name') : declaration_variable$322_name(input.name),
 		expression: input.value === undefined ? undefined : declaration_variable$322_value(input.value)
@@ -347412,7 +349956,16 @@ const declaration_variable$322 = (
 const declaration_variable$378 = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.variable', 'variable'>, declaration_variable$378$Slots>
 ): ReturnType<typeof b.localDeclarationStatement> => {
-	refuseUnheld('declaration.variable', input, ['declarators', 'type'], ['async', 'disposable']);
+	refuseItems('declaration.variable', input, 'attributes', 'csharp lacks the feature JavaDeclarations');
+	refuseItems('declaration.variable', input, 'dimensions', 'csharp lacks the feature ArrayDimensions');
+	refuseItems('declaration.variable', input, 'names', 'csharp lacks the feature GoDeclarations');
+	refuseItems('declaration.variable', input, 'values', 'csharp lacks the feature GoDeclarations');
+	refuseUnheld(
+		'declaration.variable',
+		input,
+		['attributes', 'declarators', 'dimensions', 'names', 'type', 'values'],
+		['async', 'disposable']
+	);
 	if (input.declarators === undefined) return missing('declaration.variable.declarators');
 	if (
 		!(input.type === undefined) &&
@@ -347437,7 +349990,11 @@ const declaration_variable$378 = (
 const declaration_variable$546 = (
 	input: ArmInput<PathInput<CsharpMap, 'declaration.variable', 'variable'>, declaration_variable$546$Slots>
 ): ReturnType<typeof b.foreachVariableDeclaration> => {
-	refuseUnheld('declaration.variable', input, ['name', 'type']);
+	refuseItems('declaration.variable', input, 'attributes', 'csharp lacks the feature JavaDeclarations');
+	refuseItems('declaration.variable', input, 'dimensions', 'csharp lacks the feature ArrayDimensions');
+	refuseItems('declaration.variable', input, 'names', 'csharp lacks the feature GoDeclarations');
+	refuseItems('declaration.variable', input, 'values', 'csharp lacks the feature GoDeclarations');
+	refuseUnheld('declaration.variable', input, ['attributes', 'dimensions', 'name', 'names', 'type', 'values']);
 	return b.foreachVariableDeclaration({
 		type: input.type === undefined ? missing('declaration.variable.type') : declaration_variable$546_type(input.type),
 		name: input.name === undefined ? missing('declaration.variable.name') : declaration_variable$546_name(input.name)
@@ -347449,7 +350006,16 @@ const declaration_variable_constant$378 = (
 		declaration_variable_constant$Slots
 	>
 ): ReturnType<typeof b.localDeclarationStatement> => {
-	refuseUnheld('declaration.variable.constant', input, ['declarators', 'type'], ['async', 'disposable']);
+	refuseItems('declaration.variable.constant', input, 'attributes', 'csharp lacks the feature JavaDeclarations');
+	refuseItems('declaration.variable.constant', input, 'dimensions', 'csharp lacks the feature ArrayDimensions');
+	refuseItems('declaration.variable.constant', input, 'names', 'csharp lacks the feature GoDeclarations');
+	refuseItems('declaration.variable.constant', input, 'values', 'csharp lacks the feature GoDeclarations');
+	refuseUnheld(
+		'declaration.variable.constant',
+		input,
+		['attributes', 'declarators', 'dimensions', 'names', 'type', 'values'],
+		['async', 'disposable']
+	);
 	if (input.declarators === undefined) return missing('declaration.variable.constant.declarators');
 	if (
 		!(input.type === undefined) &&
@@ -347505,7 +350071,8 @@ const element_pair$529 = (
 const element_predicate$289 = (
 	input: ArmInput<PathInput<CsharpMap, 'element.predicate'>, element_predicate$Slots>
 ): ReturnType<typeof b.typeParameterConstraintsClause> => {
-	refuseUnheld('element.predicate', input, ['bounded', 'bounds']);
+	refuseItems('element.predicate', input, 'typeParameters');
+	refuseUnheld('element.predicate', input, ['bounded', 'bounds', 'typeParameters']);
 	if (input.bounds === undefined) return missing('element.predicate.bounds');
 	return b.typeParameterConstraintsClause({
 		bounded: element_predicate$289_bounded(input.bounded),
@@ -347525,7 +350092,8 @@ const element_spread$460 = (
 const element_struct_field$466 = (
 	input: ArmInput<PathInput<CsharpMap, 'element.struct.field'>, element_struct_field$Slots>
 ): ReturnType<typeof b.withInitializer> => {
-	refuseUnheld('element.struct.field', input, ['name', 'value']);
+	refuseItems('element.struct.field', input, 'attributes', 'csharp lacks the feature RustDeclarations');
+	refuseUnheld('element.struct.field', input, ['attributes', 'name', 'value']);
 	return b.withInitializer({
 		name: element_struct_field$466_name(input.name),
 		value:
@@ -347535,7 +350103,9 @@ const element_struct_field$466 = (
 const expression_assignment$403 = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
 ): ReturnType<typeof b.assignmentExpression> => {
-	refuseUnheld('expression.assignment', input, ['left', 'right']);
+	refuseItems('expression.assignment', input, 'targets', 'csharp lacks the feature GoExpressions');
+	refuseItems('expression.assignment', input, 'values', 'csharp lacks the feature GoExpressions');
+	refuseUnheld('expression.assignment', input, ['left', 'right', 'targets', 'values']);
 	return b.assignmentExpression({
 		left: input.left === undefined ? missing('expression.assignment.left') : expression_assignment$403_left(input.left),
 		right:
@@ -347549,7 +350119,9 @@ const expression_assignment_compound_add$403 = (
 		expression_assignment_compound_add$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
-	refuseUnheld('expression.assignment.compound.add', input, ['left', 'right']);
+	refuseItems('expression.assignment.compound.add', input, 'targets', 'csharp lacks the feature GoExpressions');
+	refuseItems('expression.assignment.compound.add', input, 'values', 'csharp lacks the feature GoExpressions');
+	refuseUnheld('expression.assignment.compound.add', input, ['left', 'right', 'targets', 'values']);
 	return b.assignmentExpression({
 		left: expression_assignment_compound_add$403_left(input.left),
 		right: expression_assignment_compound_add$403_right(input.right),
@@ -347562,7 +350134,9 @@ const expression_assignment_compound_bitwise_and$403 = (
 		expression_assignment_compound_bitwise_and$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
-	refuseUnheld('expression.assignment.compound.bitwise_and', input, ['left', 'right']);
+	refuseItems('expression.assignment.compound.bitwise_and', input, 'targets', 'csharp lacks the feature GoExpressions');
+	refuseItems('expression.assignment.compound.bitwise_and', input, 'values', 'csharp lacks the feature GoExpressions');
+	refuseUnheld('expression.assignment.compound.bitwise_and', input, ['left', 'right', 'targets', 'values']);
 	return b.assignmentExpression({
 		left: expression_assignment_compound_bitwise_and$403_left(input.left),
 		right: expression_assignment_compound_bitwise_and$403_right(input.right),
@@ -347575,7 +350149,9 @@ const expression_assignment_compound_bitwise_or$403 = (
 		expression_assignment_compound_bitwise_or$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
-	refuseUnheld('expression.assignment.compound.bitwise_or', input, ['left', 'right']);
+	refuseItems('expression.assignment.compound.bitwise_or', input, 'targets', 'csharp lacks the feature GoExpressions');
+	refuseItems('expression.assignment.compound.bitwise_or', input, 'values', 'csharp lacks the feature GoExpressions');
+	refuseUnheld('expression.assignment.compound.bitwise_or', input, ['left', 'right', 'targets', 'values']);
 	return b.assignmentExpression({
 		left: expression_assignment_compound_bitwise_or$403_left(input.left),
 		right: expression_assignment_compound_bitwise_or$403_right(input.right),
@@ -347588,7 +350164,9 @@ const expression_assignment_compound_bitwise_xor$403 = (
 		expression_assignment_compound_bitwise_xor$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
-	refuseUnheld('expression.assignment.compound.bitwise_xor', input, ['left', 'right']);
+	refuseItems('expression.assignment.compound.bitwise_xor', input, 'targets', 'csharp lacks the feature GoExpressions');
+	refuseItems('expression.assignment.compound.bitwise_xor', input, 'values', 'csharp lacks the feature GoExpressions');
+	refuseUnheld('expression.assignment.compound.bitwise_xor', input, ['left', 'right', 'targets', 'values']);
 	return b.assignmentExpression({
 		left: expression_assignment_compound_bitwise_xor$403_left(input.left),
 		right: expression_assignment_compound_bitwise_xor$403_right(input.right),
@@ -347601,7 +350179,9 @@ const expression_assignment_compound_coalesce$403 = (
 		expression_assignment_compound_coalesce$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
-	refuseUnheld('expression.assignment.compound.coalesce', input, ['left', 'right']);
+	refuseItems('expression.assignment.compound.coalesce', input, 'targets', 'csharp lacks the feature GoExpressions');
+	refuseItems('expression.assignment.compound.coalesce', input, 'values', 'csharp lacks the feature GoExpressions');
+	refuseUnheld('expression.assignment.compound.coalesce', input, ['left', 'right', 'targets', 'values']);
 	return b.assignmentExpression({
 		left: expression_assignment_compound_coalesce$403_left(input.left),
 		right: expression_assignment_compound_coalesce$403_right(input.right),
@@ -347614,7 +350194,9 @@ const expression_assignment_compound_divide$403 = (
 		expression_assignment_compound_divide$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
-	refuseUnheld('expression.assignment.compound.divide', input, ['left', 'right']);
+	refuseItems('expression.assignment.compound.divide', input, 'targets', 'csharp lacks the feature GoExpressions');
+	refuseItems('expression.assignment.compound.divide', input, 'values', 'csharp lacks the feature GoExpressions');
+	refuseUnheld('expression.assignment.compound.divide', input, ['left', 'right', 'targets', 'values']);
 	return b.assignmentExpression({
 		left: expression_assignment_compound_divide$403_left(input.left),
 		right: expression_assignment_compound_divide$403_right(input.right),
@@ -347627,7 +350209,9 @@ const expression_assignment_compound_modulo$403 = (
 		expression_assignment_compound_modulo$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
-	refuseUnheld('expression.assignment.compound.modulo', input, ['left', 'right']);
+	refuseItems('expression.assignment.compound.modulo', input, 'targets', 'csharp lacks the feature GoExpressions');
+	refuseItems('expression.assignment.compound.modulo', input, 'values', 'csharp lacks the feature GoExpressions');
+	refuseUnheld('expression.assignment.compound.modulo', input, ['left', 'right', 'targets', 'values']);
 	return b.assignmentExpression({
 		left: expression_assignment_compound_modulo$403_left(input.left),
 		right: expression_assignment_compound_modulo$403_right(input.right),
@@ -347640,7 +350224,9 @@ const expression_assignment_compound_multiply$403 = (
 		expression_assignment_compound_multiply$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
-	refuseUnheld('expression.assignment.compound.multiply', input, ['left', 'right']);
+	refuseItems('expression.assignment.compound.multiply', input, 'targets', 'csharp lacks the feature GoExpressions');
+	refuseItems('expression.assignment.compound.multiply', input, 'values', 'csharp lacks the feature GoExpressions');
+	refuseUnheld('expression.assignment.compound.multiply', input, ['left', 'right', 'targets', 'values']);
 	return b.assignmentExpression({
 		left: expression_assignment_compound_multiply$403_left(input.left),
 		right: expression_assignment_compound_multiply$403_right(input.right),
@@ -347653,7 +350239,9 @@ const expression_assignment_compound_shift_left$403 = (
 		expression_assignment_compound_shift_left$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
-	refuseUnheld('expression.assignment.compound.shift_left', input, ['left', 'right']);
+	refuseItems('expression.assignment.compound.shift_left', input, 'targets', 'csharp lacks the feature GoExpressions');
+	refuseItems('expression.assignment.compound.shift_left', input, 'values', 'csharp lacks the feature GoExpressions');
+	refuseUnheld('expression.assignment.compound.shift_left', input, ['left', 'right', 'targets', 'values']);
 	return b.assignmentExpression({
 		left: expression_assignment_compound_shift_left$403_left(input.left),
 		right: expression_assignment_compound_shift_left$403_right(input.right),
@@ -347666,7 +350254,9 @@ const expression_assignment_compound_shift_right$403 = (
 		expression_assignment_compound_shift_right$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
-	refuseUnheld('expression.assignment.compound.shift_right', input, ['left', 'right']);
+	refuseItems('expression.assignment.compound.shift_right', input, 'targets', 'csharp lacks the feature GoExpressions');
+	refuseItems('expression.assignment.compound.shift_right', input, 'values', 'csharp lacks the feature GoExpressions');
+	refuseUnheld('expression.assignment.compound.shift_right', input, ['left', 'right', 'targets', 'values']);
 	return b.assignmentExpression({
 		left: expression_assignment_compound_shift_right$403_left(input.left),
 		right: expression_assignment_compound_shift_right$403_right(input.right),
@@ -347679,7 +350269,19 @@ const expression_assignment_compound_shift_right_unsigned$403 = (
 		expression_assignment_compound_shift_right_unsigned$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
-	refuseUnheld('expression.assignment.compound.shift_right_unsigned', input, ['left', 'right']);
+	refuseItems(
+		'expression.assignment.compound.shift_right_unsigned',
+		input,
+		'targets',
+		'csharp lacks the feature GoExpressions'
+	);
+	refuseItems(
+		'expression.assignment.compound.shift_right_unsigned',
+		input,
+		'values',
+		'csharp lacks the feature GoExpressions'
+	);
+	refuseUnheld('expression.assignment.compound.shift_right_unsigned', input, ['left', 'right', 'targets', 'values']);
 	return b.assignmentExpression({
 		left: expression_assignment_compound_shift_right_unsigned$403_left(input.left),
 		right: expression_assignment_compound_shift_right_unsigned$403_right(input.right),
@@ -347692,7 +350294,9 @@ const expression_assignment_compound_subtract$403 = (
 		expression_assignment_compound_subtract$Slots
 	>
 ): ReturnType<typeof b.assignmentExpression> => {
-	refuseUnheld('expression.assignment.compound.subtract', input, ['left', 'right']);
+	refuseItems('expression.assignment.compound.subtract', input, 'targets', 'csharp lacks the feature GoExpressions');
+	refuseItems('expression.assignment.compound.subtract', input, 'values', 'csharp lacks the feature GoExpressions');
+	refuseUnheld('expression.assignment.compound.subtract', input, ['left', 'right', 'targets', 'values']);
 	return b.assignmentExpression({
 		left: expression_assignment_compound_subtract$403_left(input.left),
 		right: expression_assignment_compound_subtract$403_right(input.right),
@@ -348166,7 +350770,9 @@ const expression_call$427 = (
 const expression_call_construct$285 = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.call.construct', 'construct'>, expression_call_construct$285$Slots>
 ): ReturnType<typeof b.primaryConstructorBaseType> => {
-	refuseUnheld('expression.call.construct', input, ['arguments', 'callee']);
+	refuseItems('expression.call.construct', input, 'attributes', 'csharp lacks the feature JavaExpressions');
+	refuseItems('expression.call.construct', input, 'typeArguments');
+	refuseUnheld('expression.call.construct', input, ['arguments', 'attributes', 'callee', 'typeArguments']);
 	if (input.arguments === undefined) return missing('expression.call.construct.arguments');
 	const arguments$first = (input.arguments ?? [])[0];
 	const arguments$rest = (input.arguments ?? []).slice(1);
@@ -348183,7 +350789,15 @@ const expression_call_construct$285 = (
 const expression_call_construct$444 = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.call.construct', 'construct'>, expression_call_construct$444$Slots>
 ): ReturnType<typeof b.objectCreationExpression> => {
-	refuseUnheld('expression.call.construct', input, ['arguments', 'callee', 'initializers']);
+	refuseItems('expression.call.construct', input, 'attributes', 'csharp lacks the feature JavaExpressions');
+	refuseItems('expression.call.construct', input, 'typeArguments');
+	refuseUnheld('expression.call.construct', input, [
+		'arguments',
+		'attributes',
+		'callee',
+		'initializers',
+		'typeArguments'
+	]);
 	const initializers$first = (input.initializers ?? [])[0];
 	const initializers$rest = (input.initializers ?? []).slice(1);
 	return b.objectCreationExpression({
@@ -348211,7 +350825,16 @@ const expression_call_construct_inferred$455 = (
 		expression_call_construct_inferred$Slots
 	>
 ): ReturnType<typeof b.implicitObjectCreationExpression> => {
-	refuseUnheld('expression.call.construct.inferred', input, ['arguments', 'initializers']);
+	refuseItems('expression.call.construct.inferred', input, 'attributes', 'csharp lacks the feature JavaExpressions');
+	refuseItems('expression.call.construct.inferred', input, 'members', 'csharp lacks the feature JavaExpressions');
+	refuseItems('expression.call.construct.inferred', input, 'typeArguments');
+	refuseUnheld('expression.call.construct.inferred', input, [
+		'arguments',
+		'attributes',
+		'initializers',
+		'members',
+		'typeArguments'
+	]);
 	if (input.arguments === undefined) return missing('expression.call.construct.inferred.arguments');
 	const arguments$first = (input.arguments ?? [])[0];
 	const arguments$rest = (input.arguments ?? []).slice(1);
@@ -348243,7 +350866,8 @@ const expression_call_member$427 = (
 		expression_call_member$Slots
 	>
 ): ReturnType<typeof b.invocationExpression> => {
-	refuseUnheld('expression.call.member', input, ['arguments', 'callee']);
+	refuseItems('expression.call.member', input, 'typeArguments');
+	refuseUnheld('expression.call.member', input, ['arguments', 'callee', 'typeArguments']);
 	if (input.arguments === undefined) return missing('expression.call.member.arguments');
 	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
 	const arguments$rest = (listed(input.arguments) ? input.arguments : []).slice(1);
@@ -348298,7 +350922,8 @@ const expression_checked$426 = (
 const expression_collection_list$450 = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
 ): ReturnType<typeof b.arrayCreationExpression> => {
-	refuseUnheld('expression.collection.list', input, ['dimensions', 'elements', 'lengths', 'type']);
+	refuseItems('expression.collection.list', input, 'attributes', 'csharp lacks the feature JavaExpressions');
+	refuseUnheld('expression.collection.list', input, ['attributes', 'dimensions', 'elements', 'lengths', 'type']);
 	if (input.dimensions === undefined) return missing('expression.collection.list.dimensions');
 	if (input.lengths === undefined) return missing('expression.collection.list.lengths');
 	const lengths$first = (input.lengths ?? [])[0];
@@ -348346,7 +350971,8 @@ const expression_collection_list$450 = (
 const expression_collection_list$457 = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
 ): ReturnType<typeof b.collectionExpression> => {
-	refuseUnheld('expression.collection.list', input, ['elements']);
+	refuseItems('expression.collection.list', input, 'attributes', 'csharp lacks the feature JavaExpressions');
+	refuseUnheld('expression.collection.list', input, ['attributes', 'elements']);
 	const elements$first = (input.elements ?? [])[0];
 	const elements$rest = (input.elements ?? []).slice(1);
 	return b.collectionExpression(
@@ -348364,7 +350990,10 @@ const expression_collection_list_bare$461 = (
 		expression_collection_list_bare$Slots
 	>
 ): ReturnType<typeof b.initializerExpression> => {
-	refuseUnheld('expression.collection.list.bare', input, ['elements']);
+	refuseItems('expression.collection.list.bare', input, 'attributes', 'csharp lacks the feature JavaExpressions');
+	refuseItems('expression.collection.list.bare', input, 'dimensions');
+	refuseItems('expression.collection.list.bare', input, 'lengths');
+	refuseUnheld('expression.collection.list.bare', input, ['attributes', 'dimensions', 'elements', 'lengths']);
 	const elements$first = (input.elements ?? [])[0];
 	const elements$rest = (input.elements ?? []).slice(1);
 	return b.initializerExpression(
@@ -348382,7 +351011,9 @@ const expression_collection_list_inferred$454 = (
 		expression_collection_list_inferred$Slots
 	>
 ): ReturnType<typeof b.implicitArrayCreationExpression> => {
-	refuseUnheld('expression.collection.list.inferred', input, ['elements', 'lengths']);
+	refuseItems('expression.collection.list.inferred', input, 'attributes', 'csharp lacks the feature JavaExpressions');
+	refuseItems('expression.collection.list.inferred', input, 'dimensions');
+	refuseUnheld('expression.collection.list.inferred', input, ['attributes', 'dimensions', 'elements', 'lengths']);
 	const lengths$first = (input.lengths ?? [])[0];
 	const lengths$rest = (input.lengths ?? []).slice(1);
 	const elements$first = (input.elements ?? [])[0];
@@ -348410,7 +351041,13 @@ const expression_collection_list_stack_allocated$456 = (
 		expression_collection_list_stack_allocated$Slots
 	>
 ): ReturnType<typeof b.implicitStackallocExpression> => {
-	refuseUnheld('expression.collection.list.stack_allocated', input, ['elements']);
+	refuseItems(
+		'expression.collection.list.stack_allocated',
+		input,
+		'attributes',
+		'csharp lacks the feature JavaExpressions'
+	);
+	refuseUnheld('expression.collection.list.stack_allocated', input, ['attributes', 'elements']);
 	const elements$first = (input.elements ?? [])[0];
 	const elements$rest = (input.elements ?? []).slice(1);
 	return b.implicitStackallocExpression(
@@ -348430,7 +351067,19 @@ const expression_collection_list_stack_allocated$473 = (
 		expression_collection_list_stack_allocated$Slots
 	>
 ): ReturnType<typeof b.stackallocExpression> => {
-	refuseUnheld('expression.collection.list.stack_allocated', input, ['dimensions', 'elements', 'lengths', 'type']);
+	refuseItems(
+		'expression.collection.list.stack_allocated',
+		input,
+		'attributes',
+		'csharp lacks the feature JavaExpressions'
+	);
+	refuseUnheld('expression.collection.list.stack_allocated', input, [
+		'attributes',
+		'dimensions',
+		'elements',
+		'lengths',
+		'type'
+	]);
 	if (input.dimensions === undefined) return missing('expression.collection.list.stack_allocated.dimensions');
 	if (input.lengths === undefined) return missing('expression.collection.list.stack_allocated.lengths');
 	const lengths$first = (input.lengths ?? [])[0];
@@ -348544,7 +351193,14 @@ const expression_declaration$462 = (
 const expression_function$451 = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.function', 'function'>, expression_function$Slots>
 ): ReturnType<typeof b.anonymousMethodExpression> => {
-	refuseUnheld('expression.function', input, ['parameters', 'statements'], ['async', 'static']);
+	refuseItems('expression.function', input, 'results', 'csharp lacks the feature GoDeclarations');
+	refuseItems('expression.function', input, 'typeParameters', 'csharp lacks the feature GenericExpressions');
+	refuseUnheld(
+		'expression.function',
+		input,
+		['parameters', 'results', 'statements', 'typeParameters'],
+		['async', 'static']
+	);
 	if (input.statements === undefined) return missing('expression.function.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
@@ -348593,10 +351249,11 @@ const expression_interpolation_format$441 = (
 const expression_lambda$447 = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 ): ReturnType<typeof b.lambdaExpression> => {
+	refuseItems('expression.lambda', input, 'typeParameters', 'csharp lacks the feature GenericLambdas');
 	refuseUnheld(
 		'expression.lambda',
 		input,
-		['attributes', 'body', 'parameters', 'returnType', 'statements'],
+		['attributes', 'body', 'parameters', 'returnType', 'statements', 'typeParameters'],
 		['async', 'static']
 	);
 	if (input.parameters === undefined) return missing('expression.lambda.parameters');
@@ -349232,28 +351889,32 @@ const literal_string_bytes_verbatim$233 = (
 const literal_string_escape$228 = (
 	input: PathInput<CsharpMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceSimple> => {
-	refuseUnheld('literal.string.escape', input, ['$value']);
+	refuseItems('literal.string.escape', input, 'elements');
+	refuseUnheld('literal.string.escape', input, ['$value', 'elements']);
 	const text = input.$value;
 	return b.escapeSequenceSimple(text);
 };
 const literal_string_escape$229 = (
 	input: PathInput<CsharpMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceHex> => {
-	refuseUnheld('literal.string.escape', input, ['$value']);
+	refuseItems('literal.string.escape', input, 'elements');
+	refuseUnheld('literal.string.escape', input, ['$value', 'elements']);
 	const text = input.$value;
 	return b.escapeSequenceHex(text);
 };
 const literal_string_escape$230 = (
 	input: PathInput<CsharpMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceUnicodeFixed> => {
-	refuseUnheld('literal.string.escape', input, ['$value']);
+	refuseItems('literal.string.escape', input, 'elements');
+	refuseUnheld('literal.string.escape', input, ['$value', 'elements']);
 	const text = input.$value;
 	return b.escapeSequenceUnicodeFixed(text);
 };
 const literal_string_escape$231 = (
 	input: PathInput<CsharpMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceUnicodeWide> => {
-	refuseUnheld('literal.string.escape', input, ['$value']);
+	refuseItems('literal.string.escape', input, 'elements');
+	refuseUnheld('literal.string.escape', input, ['$value', 'elements']);
 	const text = input.$value;
 	return b.escapeSequenceUnicodeWide(text);
 };
@@ -349298,13 +351959,15 @@ const literal_string_raw$483 = (
 const literal_string_text$137 = (
 	input: PathInput<CsharpMap, 'literal.string.text', 'text'>
 ): ReturnType<typeof b.stringLiteralContent> => {
-	refuseUnheld('literal.string.text', input, ['$value']);
+	refuseItems('literal.string.text', input, 'elements');
+	refuseUnheld('literal.string.text', input, ['$value', 'elements']);
 	return b.stringLiteralContent(typeof input === 'string' ? input : input.$value);
 };
 const literal_string_text$244 = (
 	input: PathInput<CsharpMap, 'literal.string.text', 'text'>
 ): ReturnType<typeof b.stringContent> => {
-	refuseUnheld('literal.string.text', input, ['$value']);
+	refuseItems('literal.string.text', input, 'elements');
+	refuseUnheld('literal.string.text', input, ['$value', 'elements']);
 	return b.stringContent(typeof input === 'string' ? input : input.$value);
 };
 const literal_string_verbatim$232 = (
@@ -349341,7 +352004,8 @@ const pattern_element_spread$536 = (
 const pattern_element_struct_field$391 = (
 	input: ArmInput<PathInput<CsharpMap, 'pattern.element.struct.field', 'field'>, pattern_element_struct_field$Slots>
 ): ReturnType<typeof b.subpattern> => {
-	refuseUnheld('pattern.element.struct.field', input, ['member', 'pattern']);
+	refuseItems('pattern.element.struct.field', input, 'attributes', 'csharp lacks the feature RustDeclarations');
+	refuseUnheld('pattern.element.struct.field', input, ['attributes', 'member', 'pattern']);
 	return b.subpattern({
 		member: pattern_element_struct_field$391_member(input.member),
 		pattern:
@@ -349681,7 +352345,8 @@ const statement_if$376 = (
 const statement_import$260 = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.import', 'import'>, statement_import$Slots>
 ): ReturnType<typeof b.usingDirective> => {
-	refuseUnheld('statement.import', input, ['argument'], ['global', 'static', 'unsafe']);
+	refuseItems('statement.import', input, 'names', 'csharp lacks the feature ImportLists');
+	refuseUnheld('statement.import', input, ['argument', 'names'], ['global', 'static', 'unsafe']);
 	return b.usingDirective({
 		argument:
 			input.argument === undefined
@@ -349776,7 +352441,8 @@ const statement_loop_do_while$352 = (
 const statement_loop_for_each$372 = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
 ): ReturnType<typeof b.foreachStatement> => {
-	refuseUnheld('statement.loop.for_each', input, ['iterable', 'statements', 'target'], ['async']);
+	refuseItems('statement.loop.for_each', input, 'alternative', 'csharp lacks the feature PythonStatements');
+	refuseUnheld('statement.loop.for_each', input, ['alternative', 'iterable', 'statements', 'target'], ['async']);
 	if (input.statements === undefined) return missing('statement.loop.for_each.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
@@ -349801,7 +352467,8 @@ const statement_loop_for_each$372 = (
 const statement_loop_while$377 = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
 ): ReturnType<typeof b.whileStatement> => {
-	refuseUnheld('statement.loop.while', input, ['condition', 'statements']);
+	refuseItems('statement.loop.while', input, 'alternative', 'csharp lacks the feature PythonStatements');
+	refuseUnheld('statement.loop.while', input, ['alternative', 'condition', 'statements']);
 	if (input.statements === undefined) return missing('statement.loop.while.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
@@ -349818,7 +352485,8 @@ const statement_loop_while$377 = (
 const statement_resource$371 = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.resource', 'resource'>, statement_resource$Slots>
 ): ReturnType<typeof b.usingStatement> => {
-	refuseUnheld('statement.resource', input, ['resources', 'statements'], ['async']);
+	refuseItems('statement.resource', input, 'handlers', 'csharp lacks the feature JavaStatements');
+	refuseUnheld('statement.resource', input, ['handlers', 'resources', 'statements'], ['async']);
 	if (input.resources === undefined) return missing('statement.resource.resources');
 	if (input.statements === undefined) return missing('statement.resource.statements');
 	const statements$first = (input.statements ?? [])[0];
@@ -349842,13 +352510,15 @@ const statement_resource$371 = (
 const statement_return$358 = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.return', 'return'>, statement_return$Slots>
 ): ReturnType<typeof b.returnStatement> => {
-	refuseUnheld('statement.return', input, ['expression']);
+	refuseItems('statement.return', input, 'values', 'csharp lacks the feature GoStatements');
+	refuseUnheld('statement.return', input, ['expression', 'values']);
 	return b.returnStatement(
 		input.expression === undefined ? undefined : statement_return$358_expression(input.expression)
 	);
 };
 const statement_return_generator$569 = (input: PathInput<CsharpMap, 'statement.return.generator'>) => {
-	refuseUnheld('statement.return.generator', input);
+	refuseItems('statement.return.generator', input, 'values', 'csharp lacks the feature GoStatements');
+	refuseUnheld('statement.return.generator', input, ['values']);
 	return 569;
 };
 const statement_switch$551 = (
@@ -349890,7 +352560,8 @@ const statement_throw$364 = (
 const statement_try$365 = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.try', 'try'>, statement_try$Slots>
 ): ReturnType<typeof b.tryStatement> => {
-	refuseUnheld('statement.try', input, ['finalizer', 'handlers', 'statements']);
+	refuseItems('statement.try', input, 'alternative');
+	refuseUnheld('statement.try', input, ['alternative', 'finalizer', 'handlers', 'statements']);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.tryStatement({
@@ -349907,7 +352578,8 @@ const statement_try$365 = (
 const type_element_dimension$334 = (
 	input: ArmInput<PathInput<CsharpMap, 'type.element.dimension'>, type_element_dimension$Slots>
 ): ReturnType<typeof b.arrayRankSpecifier> => {
-	refuseUnheld('type.element.dimension', input, ['lengths']);
+	refuseItems('type.element.dimension', input, 'attributes', 'csharp lacks the feature ArrayDimensions');
+	refuseUnheld('type.element.dimension', input, ['attributes', 'lengths']);
 	return b.arrayRankSpecifier(...(input.lengths ?? []).map(type_element_dimension$334_lengths));
 };
 const type_element_tuple_member$347 = (
@@ -349928,7 +352600,8 @@ const type_expression_collection_list$332 = (
 		type_expression_collection_list$Slots
 	>
 ): ReturnType<typeof b.arrayType> => {
-	refuseUnheld('type.expression.collection.list', input, ['dimensions', 'element', 'lengths']);
+	refuseItems('type.expression.collection.list', input, 'attributes', 'csharp lacks the feature ArrayDimensions');
+	refuseUnheld('type.expression.collection.list', input, ['attributes', 'dimensions', 'element', 'lengths']);
 	const lengths$first = (input.lengths ?? [])[0];
 	const lengths$rest = (input.lengths ?? []).slice(1);
 	return b.arrayType({

@@ -4865,13 +4865,21 @@ const route300 = (node: any): any => {
 	return parameters_seated;
 };
 const route301 = (node: any): any => {
+	const node_extern = node.extern();
+	const abi0_0 = node_extern;
+	const abi0_1 = read_abi(abi0_0);
+	const abi_value = presentValue(abi0_1);
+	const abi_seated = abi_value === undefined ? undefined : slotValue(abi_value, seat48, false, false, false);
+	return abi_seated;
+};
+const route302 = (node: any): any => {
 	const node_type = node.type();
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat295, false, false, false);
 	return type_seated;
 };
-const route302 = (node: any): any => {
+const route303 = (node: any): any => {
 	const node_typeArguments = storedRead(node, nativeSlots[246]!.typeArguments!, 'typeArguments', '_type_arguments');
 	const typeArguments0_0 = node_typeArguments;
 	const typeArguments_value = presentValue(typeArguments0_0);
@@ -4879,14 +4887,14 @@ const route302 = (node: any): any => {
 		typeArguments_value === undefined ? undefined : slotValue(typeArguments_value, seat296, true, true, false);
 	return typeArguments_seated;
 };
-const route303 = (node: any): any => {
+const route304 = (node: any): any => {
 	const node_type = node.type();
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat297, false, false, false);
 	return type_seated;
 };
-const route304 = (node: any): any => {
+const route305 = (node: any): any => {
 	const node_typeArguments = storedRead(node, nativeSlots[247]!.typeArguments!, 'typeArguments', '_type_arguments');
 	const typeArguments0_0 = node_typeArguments;
 	const typeArguments_value = presentValue(typeArguments0_0);
@@ -4894,35 +4902,35 @@ const route304 = (node: any): any => {
 		typeArguments_value === undefined ? undefined : slotValue(typeArguments_value, seat298, true, true, false);
 	return typeArguments_seated;
 };
-const route305 = (node: any): any => {
+const route306 = (node: any): any => {
 	const node_type = node.type();
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat299, false, false, false);
 	return type_seated;
 };
-const route306 = (node: any): any => {
+const route307 = (node: any): any => {
 	const node_trait = node.trait();
 	const trait0_0 = node_trait;
 	const trait_value = presentValue(trait0_0);
 	const trait_seated = trait_value === undefined ? undefined : slotValue(trait_value, seat300, false, false, false);
 	return trait_seated;
 };
-const route307 = (node: any): any => {
+const route308 = (node: any): any => {
 	const node_type = node.type();
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat301, false, false, false);
 	return type_seated;
 };
-const route308 = (node: any): any => {
+const route309 = (node: any): any => {
 	const node_type = node.type();
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat302, false, false, false);
 	return type_seated;
 };
-const route309 = (node: any): any => {
+const route310 = (node: any): any => {
 	const node_lifetime = node.lifetime();
 	const lifetime0_0 = node_lifetime;
 	const lifetime_value = presentValue(lifetime0_0);
@@ -4930,21 +4938,21 @@ const route309 = (node: any): any => {
 		lifetime_value === undefined ? undefined : slotValue(lifetime_value, seat303, false, false, false);
 	return lifetime_seated;
 };
-const route310 = (node: any): any => {
+const route311 = (node: any): any => {
 	const node_type = node.type();
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat304, false, false, false);
 	return type_seated;
 };
-const route311 = (node: any): any => {
+const route312 = (node: any): any => {
 	const node_type = node.type();
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
 	const type_seated = type_value === undefined ? undefined : slotValue(type_value, seat305, false, false, false);
 	return type_seated;
 };
-const route312 = (node: any): any => {
+const route313 = (node: any): any => {
 	const node_type = node.type();
 	const type0_0 = node_type;
 	const type_value = presentValue(type0_0);
@@ -27214,7 +27222,7 @@ const type_expression_function_extern$393 = (
 	const typeParameters_seated = route298(node);
 	const returnType_seated = route299(node);
 	const parameters_seated = route300(node);
-	const abi_seated = route41(node);
+	const abi_seated = route301(node);
 	const node_unsafe = node.unsafe();
 	const flags = keywordItems(node_unsafe, 'unsafe', 31).some((item0: any) => valueText(item0, fixedText) !== undefined)
 		? ['unsafe']
@@ -27241,8 +27249,8 @@ const type_expression_instantiation$246 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.expression.instantiation', carried);
-	const type_seated = route301(node);
-	const typeArguments_seated = route302(node);
+	const type_seated = route302(node);
+	const typeArguments_seated = route303(node);
 	const structure0 = {
 		$path: 'type.expression.instantiation',
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1, fold0) }),
@@ -27260,8 +27268,8 @@ const type_expression_instantiation_turbofish$247 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.expression.instantiation.turbofish', carried);
-	const type_seated = route303(node);
-	const typeArguments_seated = route304(node);
+	const type_seated = route304(node);
+	const typeArguments_seated = route305(node);
 	const structure0 = {
 		$path: 'type.expression.instantiation.turbofish',
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1) }),
@@ -27279,8 +27287,8 @@ const type_expression_member$239 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.expression.member', carried);
-	const type_seated = route305(node);
-	const trait_seated = route306(node);
+	const type_seated = route306(node);
+	const trait_seated = route307(node);
 	const structure0 = {
 		$path: 'type.expression.member',
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1, fold0) }),
@@ -27298,7 +27306,7 @@ const type_expression_parenthesized$437 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.expression.parenthesized', carried);
-	const type_seated = route307(node);
+	const type_seated = route308(node);
 	const structure0 = {
 		$path: 'type.expression.parenthesized',
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1, fold0) })
@@ -27315,7 +27323,7 @@ const type_expression_parenthesized$365 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.expression.parenthesized', carried);
-	const type_seated = route308(node);
+	const type_seated = route309(node);
 	const structure0 = {
 		$path: 'type.expression.parenthesized',
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1, fold0) })
@@ -27332,8 +27340,8 @@ const type_expression_reference$252 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.expression.reference', carried);
-	const lifetime_seated = route309(node);
-	const type_seated = route310(node);
+	const lifetime_seated = route310(node);
+	const type_seated = route311(node);
 	const node_exclusive = node.exclusive();
 	const flags = keywordItems(node_exclusive, 'mut', 60).some((item0: any) => valueKind(item0) === 60)
 		? ['exclusive']
@@ -27358,7 +27366,7 @@ const type_expression_reference_raw$399 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.expression.reference.raw', carried);
-	const type_seated = route311(node);
+	const type_seated = route312(node);
 	const flags = ['writable'];
 	const structure0 = {
 		$path: 'type.expression.reference.raw',
@@ -27377,7 +27385,7 @@ const type_expression_reference_raw$398 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.expression.reference.raw', carried);
-	const type_seated = route312(node);
+	const type_seated = route313(node);
 	const structure0 = {
 		$path: 'type.expression.reference.raw',
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1, fold0) })
