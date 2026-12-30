@@ -3,6 +3,7 @@ import { nativeEngineOf, type NativeModuleLike } from '../src/engine.ts';
 
 function recording(refusal?: Error) {
 	const calls: unknown[][] = [];
+	const queued: number[] = [];
 	const handle = {};
 	const call =
 		(name: string) =>
@@ -16,13 +17,14 @@ function recording(refusal?: Error) {
 		arenaBump: call('arenaBump'),
 		arenaRelease: (_: object, batch: Float64Array) => {
 			calls.push(['arenaRelease', [...batch]]);
+			queued.push(batch.buffer.byteLength);
 			if (refusal !== undefined) throw refusal;
 			return null;
 		},
 		arenaRender: call('arenaRender'),
 		arenaMemory: call('arenaMemory')
 	} as unknown as NativeModuleLike;
-	return { calls, engine: nativeEngineOf(native) };
+	return { calls, queued, engine: nativeEngineOf(native) };
 }
 
 describe('a batched release', () => {
@@ -63,6 +65,19 @@ describe('a batched release', () => {
 		engine.arenaRelease!(64, 0);
 		await Promise.resolve();
 		expect(calls).toEqual([['arenaRelease', [64, 0]]]);
+	});
+
+	it('keeps the room a turn full of releases took no longer than that turn', async () => {
+		const { calls, queued, engine } = recording();
+		engine.arenaRelease!(64, 0);
+		await Promise.resolve();
+		for (let n = 1; n <= 50_000; n++) engine.arenaRelease!(n * 8, 0);
+		await Promise.resolve();
+		engine.arenaRelease!(64, 0);
+		await Promise.resolve();
+		expect(calls.map(([, batch]) => (batch as number[]).length)).toEqual([2, 100_000, 2]);
+		expect(queued[1]).toBeGreaterThanOrEqual(100_000 * 8);
+		expect(queued[2]).toBe(queued[0]);
 	});
 
 	it('surfaces a refusal on the engine call that crosses with it, not on the release', () => {

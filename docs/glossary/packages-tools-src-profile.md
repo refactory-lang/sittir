@@ -748,7 +748,7 @@ The ceilings of the held rows, by grammar, the same for all three held modes. Ea
 
 ### `packages/tools/src/profile/paired-memory.ts::REBUILT_CEILINGS`
 
-The ceiling on the arena chunk bytes of each rebuilt row. A rebuilt row has no corpus, and each ceiling is the first measurement on a master build with the long-run rule (1,031,132 and 1,568,182 bytes, identical in every worker), rounded up to the next 64 KiB. They only come down.
+The ceiling on the arena chunk bytes of each rebuilt row. A rebuilt row has no corpus, and each ceiling is the measured figure exactly, identical in every worker, as the held rows' are. They only come down.
 
 ### `packages/tools/src/profile/paired-memory.ts::arenaValues`
 

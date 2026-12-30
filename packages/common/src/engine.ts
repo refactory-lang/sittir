@@ -457,6 +457,7 @@ function drainLater(owner: WeakRef<EngineHandle>, drain: Drain, state: DrainStat
 
 const builderBytes = new WeakMap<object, (least: number) => ArenaChunk<Uint8Array>>();
 const releaseRoom = new WeakMap<object, (releases: number) => void>();
+const RELEASE_ROOM = 4096;
 
 /**
  * A new engine of `native`, as {@link NativeEngineLike}: its module's tree functions as they are, and its engine
@@ -472,7 +473,7 @@ export function nativeEngineOf<TNode>(native: NativeModuleLike<TNode>, options?:
 	};
 	const owner = new WeakRef(handle);
 	const heldPast = new Map<number, number>();
-	let releases = new Float64Array(256);
+	let releases = new Float64Array(RELEASE_ROOM);
 	let released = 0;
 	let crossing = false;
 	let refused: { readonly error: unknown } | undefined;
@@ -497,6 +498,7 @@ export function nativeEngineOf<TNode>(native: NativeModuleLike<TNode>, options?:
 	const crossAtTheEnd = (): void => {
 		crossing = false;
 		crossKeepingFailure();
+		if (released === 0 && releases.length > RELEASE_ROOM) releases = new Float64Array(RELEASE_ROOM);
 	};
 	const throwRefused = (): void => {
 		if (refused === undefined) return;

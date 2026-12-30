@@ -527,7 +527,7 @@ export class SeamWalk {
 			}
 			case 'CHOICE': {
 				const out: Position[] = [];
-				for (const member of rule.members) if (member.type === 'SYMBOL' || !needsSentinel(member, view.sentinels)) out.push(...this.walk(member, positions, cont));
+				for (const member of rule.members) if (!needsSentinel(member, view.sentinels)) out.push(...this.walk(member, positions, cont));
 				return merge(this.witnesses, out);
 			}
 			case 'REPEAT':

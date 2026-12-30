@@ -32,12 +32,48 @@
           "content": {
             "type": "REPEAT",
             "content": {
-              "type": "SYMBOL",
-              "name": "_statement"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_statement"
+                },
+                {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "expression_statement"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "_before_operand"
+                    }
+                  ]
+                },
+                {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_macro_statement"
+                      },
+                      "named": true,
+                      "value": "macro_invocation"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "_before_operand"
+                    }
+                  ]
+                }
+              ]
             }
           },
           "annotations": {
-            "fieldSource": "enriched"
+            "fieldSource": "override"
           }
         }
       ]
@@ -4933,6 +4969,24 @@
           }
         },
         {
+          "type": "SYMBOL",
+          "name": "async_block",
+          "annotations": {
+            "variant": "async_block",
+            "variantOf": "_expression_except_range",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "gen_block",
+          "annotations": {
+            "variant": "gen_block",
+            "variantOf": "_expression_except_range",
+            "definedBy": "enrich"
+          }
+        },
+        {
           "type": "PREC_LEFT",
           "value": 0,
           "content": {
@@ -4978,24 +5032,6 @@
           "name": "unsafe_block",
           "annotations": {
             "variant": "unsafe_block",
-            "variantOf": "_expression_ending_with_block",
-            "definedBy": "enrich"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "async_block",
-          "annotations": {
-            "variant": "async_block",
-            "variantOf": "_expression_ending_with_block",
-            "definedBy": "enrich"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "gen_block",
-          "annotations": {
-            "variant": "gen_block",
             "variantOf": "_expression_ending_with_block",
             "definedBy": "enrich"
           }
@@ -6177,8 +6213,25 @@
                 "type": "FIELD",
                 "name": "expression",
                 "content": {
-                  "type": "SYMBOL",
-                  "name": "_expression"
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "SYMBOL",
+                          "name": "_before_operand"
+                        },
+                        {
+                          "type": "BLANK"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "_expression"
+                    }
+                  ]
                 },
                 "annotations": {
                   "fieldSource": "override"
@@ -6222,8 +6275,25 @@
                 "type": "FIELD",
                 "name": "expression",
                 "content": {
-                  "type": "SYMBOL",
-                  "name": "_expression"
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "SYMBOL",
+                          "name": "_before_operand"
+                        },
+                        {
+                          "type": "BLANK"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "_expression"
+                    }
+                  ]
                 },
                 "annotations": {
                   "fieldSource": "override"
@@ -7348,8 +7418,32 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "SYMBOL",
-                "name": "_expression"
+                "type": "FIELD",
+                "name": "expression",
+                "content": {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "SYMBOL",
+                          "name": "_before_operand"
+                        },
+                        {
+                          "type": "BLANK"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "_expression"
+                    }
+                  ]
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
               },
               {
                 "type": "BLANK"
@@ -7633,8 +7727,44 @@
           "content": {
             "type": "REPEAT",
             "content": {
-              "type": "SYMBOL",
-              "name": "_statement"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_statement"
+                },
+                {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "expression_statement"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "_before_operand"
+                    }
+                  ]
+                },
+                {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_macro_statement"
+                      },
+                      "named": true,
+                      "value": "macro_invocation"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "_before_operand"
+                    }
+                  ]
+                }
+              ]
             }
           },
           "annotations": {
@@ -13950,7 +14080,7 @@
             "members": [
               {
                 "type": "SYMBOL",
-                "name": "_range_before_operand"
+                "name": "_before_operand"
               },
               {
                 "type": "BLANK"
@@ -14039,7 +14169,7 @@
             "members": [
               {
                 "type": "SYMBOL",
-                "name": "_range_before_operand"
+                "name": "_before_operand"
               },
               {
                 "type": "BLANK"
@@ -16950,6 +17080,96 @@
         "hoisted": true
       }
     },
+    "_macro_statement": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "callee",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "scoped_identifier"
+                },
+                "named": true,
+                "value": "qualified_identifier"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "identifier"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "STRING",
+                  "value": "default"
+                },
+                "named": true,
+                "value": "identifier"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "STRING",
+                  "value": "union"
+                },
+                "named": true,
+                "value": "identifier"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "STRING",
+                  "value": "gen"
+                },
+                "named": true,
+                "value": "identifier"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "STRING",
+                  "value": "raw"
+                },
+                "named": true,
+                "value": "identifier"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "STRING",
+                  "value": "safe"
+                },
+                "named": true,
+                "value": "identifier"
+              }
+            ]
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "!"
+        },
+        {
+          "type": "FIELD",
+          "name": "arguments",
+          "content": {
+            "type": "SYMBOL",
+            "name": "delim_token_tree_brace"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        }
+      ]
+    },
     "array_expression_repeat": {
       "type": "SEQ",
       "members": [
@@ -18242,7 +18462,7 @@
     },
     {
       "type": "SYMBOL",
-      "name": "_range_before_operand"
+      "name": "_before_operand"
     }
   ],
   "inline": [

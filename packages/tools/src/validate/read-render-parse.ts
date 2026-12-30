@@ -141,13 +141,13 @@ export function firstParseDefect(node: TSNode): string | null {
 	return null;
 }
 
-/** The id a node reads as: its display id where it is a relaxed keyword or a fold's grammar kind, else its grammar id. */
+/** The id a node reads as: its display id where it is a relaxed keyword, a fold's grammar kind or a copy that stands beside its source, else its grammar id. */
 export type ReadIdentity = (node: TSNode) => number;
 
 const grammarIdentity: ReadIdentity = (node) => node.grammarId;
 
-export function readIdentityOf(model: Pick<LoadedNodeModel, 'relaxes' | 'folds'>): ReadIdentity {
-	return (node) => (model.relaxes(node) || model.folds.has(node.type) ? node.typeId : node.grammarId);
+export function readIdentityOf(model: Pick<LoadedNodeModel, 'relaxes' | 'folds' | 'besideSourceKindIds'>): ReadIdentity {
+	return (node) => (model.relaxes(node) || model.folds.has(node.type) || model.besideSourceKindIds.has(node.grammarId) ? node.typeId : node.grammarId);
 }
 
 const isTarget = (node: TSNode, target: string | number, identity: ReadIdentity): boolean =>
