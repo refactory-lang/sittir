@@ -139,7 +139,16 @@ Between equals the rank decides: a space, then tight, then a line break, more br
 
 - **A blank line beside a node** doesn't shrink the gap: the larger of the two stands. So does the line break that a comment needs behind it.
 - **A gap lies between two things.** What was asked for before the first text or after the last is dropped, so a node rendered on its own has no whitespace around it. Kept are the two ends of a whole file, a whitespace token of the tree, and the break after a comment that ends only at a line end.
-- **A comment that ends its line** holds a line break for whatever follows. Nothing takes it away.
+- **A comment that ends its line** holds a line break for whatever follows. Nothing takes it away. Where the line may not end at that gap ([section 7](#7-what-an-option-may-not-do)), the comment goes on a line of its own directly above the line it would have stood on (the user, 2026-12-30: "yes - but that should be expressed as a feature... or a lowering..."). *Proposed: a lowering decides which form of comment is written, and the writer decides its place, since only the writer knows the lines. Not built: today it is written in place, and `return // c⏎x` returns nothing.*
+
+  | edit | written |
+  | --- | --- |
+  | `// c` before the value of typescript's `return y;` | `// c⏎return y;` |
+  | `# c` before `y` in python's `x = y` | `# c⏎x = y` |
+  | `// c` after `a` in go's `f(a, b)` | `// c⏎f(a, b)` |
+  | `// c` before `b` in `f(a, b)`, every language | `f(a, // c⏎b)`: the line may end there |
+
+  Above the line, not above the statement: the writer knows where its line starts and looks for nothing. Where the line starts inside a string or after a `\`, the comment goes above the next line start further up that is none of these. Without one it is refused by name. A gap without such a comment pays nothing for the rule.
 - **Depth** is moved by `indent` and `dedent`, and paid by the first text of a line, at the depth of that moment. So the closing bracket stands at the outer depth. An indent whose dedent comes before any text is dropped with its line break: `{}`.
 - **No line ends in a space.** A space held before a line break is dropped.
 
@@ -175,12 +184,14 @@ One table for the whole grammar, without places, isn't enough: tried on the corp
 
 The first fact is derived with the joins of section 6: a space is put into the gap, the text is parsed again, and if the space ends up inside a token, or the parse fails, the gap takes nothing. It is never written by hand in a grammar.
 
-*Not built: line breaks that mean something.* Today `returnStatement: { returnKeyword: { after: kinds.Newline } }` compiles and writes `return⏎x;`, which is two statements. Under `statements: { terminator: kinds.AutomaticSemicolon }` the statements `a;` and `(b);` come out as `a⏎(b)`, which is one. What a grammar has to say about this it says once, in `grammar.sittir.ts` and never as an option (the user, 2026-10-08):
+*Not built: line breaks that mean something.* Today `returnStatement: { returnKeyword: { after: kinds.Newline } }` compiles and writes `return⏎x;`, which is two statements. Under `statements: { terminator: kinds.AutomaticSemicolon }` the statements `a;` and `(b);` come out as `a⏎(b)`, which is one. What a grammar has to say about this it says once, in `grammar.sittir.ts` and never as an option (the user, 2026-10-08). From it the generator derives one fact for each gap, **whether a line may end there**. The options, the line width and the place of a comment (section 5) all read that fact. Where the gap's neighbours disagree, it is no: a break that isn't written, or a comment that moves up, is never wrong.
 
 - **Typescript declares the automatic semicolon as the pattern it is:** a line break that no continuing character follows (`(`, `[`, `.`, an operator, a backtick). The rest is derived. Where that token could be read in a gap, the gap takes no line break. Where the next text begins with a continuing character, the writer writes the `;` although the option asks for none.
+- **Typescript marks the other places in its rules.** ECMAScript and `tsc` name the places that take no line break, and each has the marker that `return` and `throw` have (`_no_line_break`): after `type`, `interface`, `namespace` and `declare`, between the modifiers of a parameter or a type parameter, after `async` and `asserts`, and before a type's `[`, `<`, `?` and `extends`. The parser then ends the statement there, or refuses the text, as `tsc` does.
+- **Go declares the tokens after which a line break is a semicolon,** as its specification lists them: a name, a literal, `break`, `continue`, `fallthrough`, `return`, `++`, `--`, `)`, `]` and `}`. *Proposed key: `layout: { newline: { terminatesAfter: […] } }`.* It is stated because it can't be derived. Go inserts the semicolon by the token before the break alone, also where no statement can end (`f(a⏎, b)`), and the tokens our parser takes at the end of a statement are not the same ones.
 - **Python declares how a break is spelled:** plain inside `()`, `[]` and `{}`, and with a `\` before it everywhere else. Its key is `layout: { newline: { outside, within } }`. The break between two statements is a token of its own and isn't concerned.
 - **The other places are found by trying,** as the first fact is, with a line break in place of the space. Rust's two come out of that.
-- **Where the parser takes a line break that the language's compiler refuses,** the grammar is repaired ([shared grammar rules](2026-12-25-grammar-rules-design.md#1-what-a-grammars-layer-is-for)). Typescript has two such places, after `throw` and before `=>`. No option works around it.
+- **Where the parser takes a line break that the language's compiler refuses,** the grammar is repaired ([shared grammar rules](2026-12-25-grammar-rules-design.md#1-what-a-grammars-layer-is-for)). No option works around it. In go the parser goes on taking such breaks: its scanner doesn't see the token before one, and the list above keeps the writer from making any.
 
 ## 8. Blank lines between groups
 
