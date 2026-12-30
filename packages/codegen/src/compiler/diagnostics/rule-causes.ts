@@ -1,5 +1,5 @@
 import { RuleWalker } from '../../dsl/rule-walker.ts';
-import { needsSentinel, sentinelNamesOf } from '../../dsl/primitives/role.ts';
+import { needsSentinel, zeroWidthNamesOf } from '../../dsl/primitives/role.ts';
 import type { RenderAsAliasProblemKind } from '../../dsl/wire/render-as-visibility.ts';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import {
@@ -116,7 +116,7 @@ export interface RuleCausesInput {
 }
 
 export function judgesWitnessText({ ruleCauses = {}, externalRoles }: Pick<RawGrammar, 'ruleCauses' | 'externalRoles'>): boolean {
-	const narrowsByLexer = sentinelNamesOf(externalRoles).size > 0;
+	const narrowsByLexer = zeroWidthNamesOf(externalRoles).size > 0;
 	return Object.values(ruleCauses).some(
 		(declaration) => declaration.kind === 'reauthored' && declaration.causes.some(({ cause }) => cause === 'rejects-valid-syntax' || (narrowsByLexer && isNarrowing(cause)))
 	);
@@ -292,7 +292,7 @@ export function diagnoseRuleCauses(input: RuleCausesInput): GrammarDiagnostic[] 
 			)
 		);
 	}
-	const sentinels = sentinelNamesOf(raw.externalRoles);
+	const sentinels = zeroWidthNamesOf(raw.externalRoles);
 	for (const [name, declaration] of Object.entries(raw.ruleCauses ?? {})) {
 		const diagnostics =
 			declaration.kind === 'vocabulary'

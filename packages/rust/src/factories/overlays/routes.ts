@@ -40,14 +40,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Builders['buildUnsafeBlock']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
-	readonly expressionStatement$asyncBlock: Seat<
-		ArgsOf<Builders['buildAsyncBlock']>,
-		ReturnType<typeof F.buildExpressionStatement>
-	>;
-	readonly expressionStatement$genBlock: Seat<
-		ArgsOf<Builders['buildGenBlock']>,
-		ReturnType<typeof F.buildExpressionStatement>
-	>;
 	readonly expressionStatement$tryBlock: Seat<
 		ArgsOf<Builders['buildTryBlock']>,
 		ReturnType<typeof F.buildExpressionStatement>
@@ -87,8 +79,6 @@ export interface Routes<Builders extends AnyBuilders> {
 	readonly expressionStatement: Builders['buildExpressionStatement'] & {
 		readonly terminated: Overlay.Routes<Builders>['expressionStatement$terminated'];
 		readonly unsafeBlock: Overlay.Routes<Builders>['expressionStatement$unsafeBlock'];
-		readonly asyncBlock: Overlay.Routes<Builders>['expressionStatement$asyncBlock'];
-		readonly genBlock: Overlay.Routes<Builders>['expressionStatement$genBlock'];
 		readonly tryBlock: Overlay.Routes<Builders>['expressionStatement$tryBlock'];
 		readonly block: Overlay.Routes<Builders>['expressionStatement$block'];
 		readonly ifExpression: Overlay.Routes<Builders>['expressionStatement$ifExpression'];
@@ -904,22 +894,6 @@ export const expressionStatement$terminated = <
 ) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
 export const expressionStatement$unsafeBlock = <
-	PF extends (value: never) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
-
-export const expressionStatement$asyncBlock = <
-	PF extends (value: never) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
-
-export const expressionStatement$genBlock = <
 	PF extends (value: never) => unknown,
 	CF extends (...args: never[]) => unknown
 >(

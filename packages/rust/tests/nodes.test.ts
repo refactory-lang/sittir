@@ -69,18 +69,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect((node as any).content()?.$type).toBe(TSKindId.UnsafeBlock);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('asyncBlock builds the parent', () => {
-			const node = ir.expressionStatement.asyncBlock({ body: { $type: TSKindId.Block, statements: [] } as never });
-			expect(node.$type).toBe(TSKindId.ExpressionStatement);
-			expect((node as any).content()?.$type).toBe(TSKindId.AsyncBlock);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('genBlock builds the parent', () => {
-			const node = ir.expressionStatement.genBlock({ body: { $type: TSKindId.Block, statements: [] } as never });
-			expect(node.$type).toBe(TSKindId.ExpressionStatement);
-			expect((node as any).content()?.$type).toBe(TSKindId.GenBlock);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
 		it('tryBlock builds the parent', () => {
 			const node = ir.expressionStatement.tryBlock({ $type: TSKindId.Block, statements: [] } as never);
 			expect(node.$type).toBe(TSKindId.ExpressionStatement);

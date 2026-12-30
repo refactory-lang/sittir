@@ -7039,9 +7039,6 @@ declare module '../types.js' {
 			readonly statements: 'async' | 'byReference' | 'const' | 'mutable' | 'negative' | 'safe' | 'static' | 'unsafe';
 		};
 	}
-	interface ExpressionStatement {
-		readonly __slotModifiers__?: { readonly content: 'move' };
-	}
 	interface NonSpecialToken {
 		readonly __slotModifiers__?: { readonly content: 'byte' };
 	}
@@ -7469,9 +7466,6 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: {
 			readonly body: 'async' | 'byte' | 'exclusive' | 'move' | 'raw' | 'static' | 'writable';
 		};
-	}
-	interface MatchArmBlock {
-		readonly __slotModifiers__?: { readonly body: 'move' };
 	}
 	interface FieldPatternNamed {
 		readonly __slotModifiers__?: { readonly pattern: 'byReference' | 'byte' | 'exclusive' | 'mutable' };

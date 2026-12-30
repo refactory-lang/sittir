@@ -147,10 +147,10 @@ import {
 	place69,
 	place70,
 	place72,
-	place75,
 	place76,
 	place77,
 	place78,
+	place79,
 	place8,
 	placeDelimTokenTree,
 	placeEach,
@@ -264,8 +264,6 @@ function buildExpressionStatement$patch(
 	value: Admit<
 		| T.ExpressionStatementTerminated
 		| T.UnsafeBlock
-		| T.AsyncBlock
-		| T.GenBlock
 		| T.TryBlock
 		| T.Block
 		| T.IfExpression
@@ -294,8 +292,6 @@ function withExpressionStatement(node: object, setter: string, args: readonly un
 					value: Admit<
 						| T.ExpressionStatementTerminated
 						| T.UnsafeBlock
-						| T.AsyncBlock
-						| T.GenBlock
 						| T.TryBlock
 						| T.Block
 						| T.IfExpression
@@ -381,7 +377,7 @@ function withMacroRule(node: object, setter: string, args: readonly unknown[]): 
 							nests: true,
 							optional: false,
 							make: (...items: never[]) =>
-								(buildParenTokenTreeMacro as unknown as (...items: never[]) => never)(...placeEach(items, place78)),
+								(buildParenTokenTreeMacro as unknown as (...items: never[]) => never)(...placeEach(items, place79)),
 							arrays: true
 						},
 						(value: Admit<T.TokenTreePattern>) =>
@@ -402,7 +398,7 @@ function withMacroRule(node: object, setter: string, args: readonly unknown[]): 
 							nests: true,
 							optional: false,
 							make: (...items: never[]) =>
-								(buildParenTokenTreeMacro as unknown as (...items: never[]) => never)(...placeEach(items, place78)),
+								(buildParenTokenTreeMacro as unknown as (...items: never[]) => never)(...placeEach(items, place79)),
 							arrays: true
 						},
 						(value: Admit<T.TokenTree>) =>
@@ -1381,7 +1377,7 @@ function withUnionItem(node: object, setter: string, args: readonly unknown[]): 
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -1689,7 +1685,7 @@ function withEnumItem(node: object, setter: string, args: readonly unknown[]): u
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -2973,7 +2969,7 @@ function withTypeItem(node: object, setter: string, args: readonly unknown[]): u
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -3401,7 +3397,7 @@ function withFunctionItem(node: object, setter: string, args: readonly unknown[]
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -3868,7 +3864,7 @@ function withFunctionSignatureItem(node: object, setter: string, args: readonly 
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -4222,7 +4218,7 @@ function withImplItem(node: object, setter: string, args: readonly unknown[]): u
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -4565,7 +4561,7 @@ function withTraitItem(node: object, setter: string, args: readonly unknown[]): 
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -4841,7 +4837,7 @@ function withAssociatedType(node: object, setter: string, args: readonly unknown
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -5072,7 +5068,7 @@ function withHigherRankedTraitBound(node: object, setter: string, args: readonly
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -5173,7 +5169,7 @@ function withTypeParameters(node: object, setter: string, args: readonly unknown
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									}
 								},
 								(value: Admit<NonNullable<T.TypeParametersElements>>) => _buildTypeParameters$patch(node, value)
@@ -12124,7 +12120,7 @@ function withTypeParametersElements(node: object, setter: string, args: readonly
 							slot: 'items',
 							keys: (key) => key === 'attributeItems' || key === 'content',
 							make: buildAttributedTypeParameter,
-							wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+							wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 						},
 						(
 							...vs: NonEmptyArray<
@@ -13585,8 +13581,8 @@ function _buildClosureParametersElements$set(
 						case 326:
 						case 321:
 						case 322:
-						case 497:
-						case 500:
+						case 498:
+						case 501:
 						case 440:
 						case 441:
 						case 429:
@@ -16068,7 +16064,7 @@ function withFunctionTypePointer(node: object, setter: string, args: readonly un
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -16400,7 +16396,7 @@ function withWherePredicateTypeBound(node: object, setter: string, args: readonl
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -17165,8 +17161,6 @@ function withMatchArmBlock(node: object, setter: string, args: readonly unknown[
 				(
 					value: Admit<
 						| T.UnsafeBlock
-						| T.AsyncBlock
-						| T.GenBlock
 						| T.TryBlock
 						| T.Block
 						| T.IfExpression
@@ -19401,7 +19395,7 @@ function withStructItemNamed(node: object, setter: string, args: readonly unknow
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -19714,7 +19708,7 @@ function withStructItemTuple(node: object, setter: string, args: readonly unknow
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -19991,7 +19985,7 @@ function withStructItemUnit(node: object, setter: string, args: readonly unknown
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -20140,7 +20134,7 @@ function withAttributedTypeParameter(node: object, setter: string, args: readonl
 			);
 		case 'content':
 			return applySetter(args, (value: Admit<T.TypeParameter | T.LifetimeParameter | T.ConstParameter>) =>
-				rebuilt(node, handle, () => buildAttributedTypeParameter$set(node, 'content', { content: place75(value) }))
+				rebuilt(node, handle, () => buildAttributedTypeParameter$set(node, 'content', { content: place76(value) }))
 			);
 	}
 	throw new Error(`attributed_type_parameter has no $with.${setter}`);
@@ -20688,7 +20682,7 @@ function withParametersElementsReceiver(node: object, setter: string, args: read
 	switch (setter) {
 		case 'receiver':
 			return applySetter(args, (value: Admit<T.AttributedParameterReceiver>) =>
-				rebuilt(node, handle, () => buildParametersElementsReceiver$set(node, 'receiver', { receiver: place76(value) }))
+				rebuilt(node, handle, () => buildParametersElementsReceiver$set(node, 'receiver', { receiver: place77(value) }))
 			);
 		case 'parametersElementsReceiverGroup':
 			return applySetter(args, (...args: unknown[]) =>
@@ -20715,7 +20709,7 @@ function withParametersElementsReceiver(node: object, setter: string, args: read
 						},
 						(value?: Admit<T.ParametersElementsReceiverGroup>) =>
 							buildParametersElementsReceiver$set(node, 'parametersElementsReceiverGroup', {
-								parametersElementsReceiverGroup: place77(value)
+								parametersElementsReceiverGroup: place78(value)
 							})
 					)
 				)
@@ -20734,7 +20728,7 @@ function withParametersElementsReceiver(node: object, setter: string, args: read
 						},
 						args,
 						(value: Admit<T.AttributedParameterReceiver>) =>
-							buildParametersElementsReceiver$set(node, 'receiver', { receiver: place76(value) }),
+							buildParametersElementsReceiver$set(node, 'receiver', { receiver: place77(value) }),
 						() => readGroup_receiver.call(node)
 					)
 				)
@@ -20746,7 +20740,7 @@ function withParametersElementsReceiver(node: object, setter: string, args: read
 						{ slot: 'receiver', key: 'content', field: 'content', make: buildAttributedParameterReceiver },
 						args,
 						(value: Admit<T.AttributedParameterReceiver>) =>
-							buildParametersElementsReceiver$set(node, 'receiver', { receiver: place76(value) }),
+							buildParametersElementsReceiver$set(node, 'receiver', { receiver: place77(value) }),
 						() => readGroup_receiver.call(node)
 					)
 				)
@@ -20862,7 +20856,7 @@ function withParenTokenTreeMacro(node: object, setter: string, args: readonly un
 						| T.TokenRepetitionPattern
 						| T.TokenBindingPattern
 					>[]
-				) => rebuilt(node, handle, () => buildParenTokenTreeMacro$patch(node, ...placeEach(restItems(vs), place78)))
+				) => rebuilt(node, handle, () => buildParenTokenTreeMacro$patch(node, ...placeEach(restItems(vs), place79)))
 			);
 	}
 	throw new Error(`paren_token_tree_macro has no $with.${setter}`);
@@ -20904,7 +20898,7 @@ function withBracketTokenTreeMacro(node: object, setter: string, args: readonly 
 						| T.TokenRepetitionPattern
 						| T.TokenBindingPattern
 					>[]
-				) => rebuilt(node, handle, () => buildBracketTokenTreeMacro$patch(node, ...placeEach(restItems(vs), place78)))
+				) => rebuilt(node, handle, () => buildBracketTokenTreeMacro$patch(node, ...placeEach(restItems(vs), place79)))
 			);
 	}
 	throw new Error(`bracket_token_tree_macro has no $with.${setter}`);
@@ -20946,7 +20940,7 @@ function withBraceTokenTreeMacro(node: object, setter: string, args: readonly un
 						| T.TokenRepetitionPattern
 						| T.TokenBindingPattern
 					>[]
-				) => rebuilt(node, handle, () => buildBraceTokenTreeMacro$patch(node, ...placeEach(restItems(vs), place78)))
+				) => rebuilt(node, handle, () => buildBraceTokenTreeMacro$patch(node, ...placeEach(restItems(vs), place79)))
 			);
 	}
 	throw new Error(`brace_token_tree_macro has no $with.${setter}`);
@@ -21589,7 +21583,7 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -22057,7 +22051,7 @@ function withSignatureMethodDeclaration(node: object, setter: string, args: read
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -22605,41 +22599,41 @@ export function withNode(node: object, setter: string, args: readonly unknown[])
 			return withOrPatternPrefix(node, setter, args);
 		case 446 /* TuplePatternElements */:
 			return withTuplePatternElements(node, setter, args);
-		case 450 /* ArrayExpressionRepeat */:
+		case 451 /* ArrayExpressionRepeat */:
 			return withArrayExpressionRepeat(node, setter, args);
-		case 451 /* ArrayExpressionList */:
+		case 452 /* ArrayExpressionList */:
 			return withArrayExpressionList(node, setter, args);
-		case 452 /* StructItemNamed */:
+		case 453 /* StructItemNamed */:
 			return withStructItemNamed(node, setter, args);
-		case 453 /* StructItemTuple */:
+		case 454 /* StructItemTuple */:
 			return withStructItemTuple(node, setter, args);
-		case 454 /* StructItemUnit */:
+		case 455 /* StructItemUnit */:
 			return withStructItemUnit(node, setter, args);
-		case 455 /* AttributedTypeParameter */:
+		case 456 /* AttributedTypeParameter */:
 			return withAttributedTypeParameter(node, setter, args);
-		case 456 /* TraitInterfaceDeclarationBody */:
+		case 457 /* TraitInterfaceDeclarationBody */:
 			return withTraitInterfaceDeclarationBody(node, setter, args);
-		case 457 /* ExtensionDeclarationBody */:
+		case 458 /* ExtensionDeclarationBody */:
 			return withExtensionDeclarationBody(node, setter, args);
-		case 458 /* ReceiverParameterDeclaration */:
+		case 459 /* ReceiverParameterDeclaration */:
 			return withReceiverParameterDeclaration(node, setter, args);
-		case 459 /* AttributedParameterReceiver */:
+		case 460 /* AttributedParameterReceiver */:
 			return withAttributedParameterReceiver(node, setter, args);
-		case 460 /* ParametersElementsReceiver */:
+		case 461 /* ParametersElementsReceiver */:
 			return withParametersElementsReceiver(node, setter, args);
-		case 461 /* ParametersElementsReceiverGroup */:
+		case 462 /* ParametersElementsReceiverGroup */:
 			return withParametersElementsReceiverGroup(node, setter, args);
-		case 496 /* ClosureParameter */:
+		case 497 /* ClosureParameter */:
 			return withClosureParameter(node, setter, args);
-		case 497 /* ConstPattern */:
+		case 498 /* ConstPattern */:
 			return withConstPattern(node, setter, args);
-		case 500 /* MacroPattern */:
+		case 501 /* MacroPattern */:
 			return withMacroPattern(node, setter, args);
-		case 501 /* MacroType */:
+		case 502 /* MacroType */:
 			return withMacroType(node, setter, args);
-		case 502 /* MethodDeclaration */:
+		case 503 /* MethodDeclaration */:
 			return withMethodDeclaration(node, setter, args);
-		case 504 /* SignatureMethodDeclaration */:
+		case 505 /* SignatureMethodDeclaration */:
 			return withSignatureMethodDeclaration(node, setter, args);
 	}
 	throw new Error(`no builder writes kind ${kind}, so a node of that kind has no $with`);
@@ -23075,31 +23069,31 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 			return setter === 'pattern' ? 1 : undefined;
 		case 446 /* TuplePatternElements */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 450 /* ArrayExpressionRepeat */:
+		case 451 /* ArrayExpressionRepeat */:
 			return setter === 'element' || setter === 'length' ? 1 : undefined;
-		case 452 /* StructItemNamed */:
+		case 453 /* StructItemNamed */:
 			return setter === 'visibilityModifier' || setter === 'name' ? 1 : undefined;
-		case 453 /* StructItemTuple */:
+		case 454 /* StructItemTuple */:
 			return setter === 'visibilityModifier' || setter === 'name' ? 1 : undefined;
-		case 454 /* StructItemUnit */:
+		case 455 /* StructItemUnit */:
 			return setter === 'visibilityModifier' || setter === 'name' ? 1 : undefined;
-		case 455 /* AttributedTypeParameter */:
+		case 456 /* AttributedTypeParameter */:
 			return setter === 'content' ? 1 : undefined;
-		case 458 /* ReceiverParameterDeclaration */:
+		case 459 /* ReceiverParameterDeclaration */:
 			return setter === 'mutable' || setter === 'type' ? 1 : undefined;
-		case 459 /* AttributedParameterReceiver */:
+		case 460 /* AttributedParameterReceiver */:
 			return setter === 'content' ? 1 : undefined;
-		case 460 /* ParametersElementsReceiver */:
+		case 461 /* ParametersElementsReceiver */:
 			return setter === 'receiver' || setter === 'content' ? 1 : undefined;
-		case 496 /* ClosureParameter */:
+		case 497 /* ClosureParameter */:
 			return setter === 'content' ? 1 : undefined;
-		case 497 /* ConstPattern */:
+		case 498 /* ConstPattern */:
 			return setter === 'body' ? 1 : undefined;
-		case 500 /* MacroPattern */:
+		case 501 /* MacroPattern */:
 			return setter === 'callee' ? 1 : undefined;
-		case 501 /* MacroType */:
+		case 502 /* MacroType */:
 			return setter === 'callee' ? 1 : undefined;
-		case 502 /* MethodDeclaration */:
+		case 503 /* MethodDeclaration */:
 			return setter === 'visibilityModifier' ||
 				setter === 'defaultness' ||
 				setter === 'const' ||
@@ -23111,7 +23105,7 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 				setter === 'body'
 				? 1
 				: undefined;
-		case 504 /* SignatureMethodDeclaration */:
+		case 505 /* SignatureMethodDeclaration */:
 			return setter === 'visibilityModifier' ||
 				setter === 'defaultness' ||
 				setter === 'const' ||

@@ -183,6 +183,10 @@ describe('the portable build through the strict table', () => {
 		expect(render(runtime.build({ $path: 'declaration.type.enum', name: 'O', members: [variant] }))).toBe('enum O {\n    B(T),\n}');
 	});
 
+	it('builds a token group that names no brackets in parentheses, although a macro call that stands as a statement is read with braces alone', () => {
+		expect(render(runtime.build({ $path: 'macro.group', tokens: ['a'] }))).toBe('(a)');
+	});
+
 	it('builds a macro call that ends in a semicolon by itself as its statement, and a file and a function take that node', () => {
 		const file = runtime.read(runtime.engine.parse('a!();')) as { readonly statements: readonly Structure[] };
 		const [call] = file.statements;
