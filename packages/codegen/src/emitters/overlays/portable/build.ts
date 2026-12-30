@@ -84,6 +84,7 @@ export interface PortableBuildInput {
 	readonly modifiersOf: (path: string) => readonly string[];
 	readonly valueScalarOf: (path: string) => VocabularyScalar | undefined;
 	readonly readsText: (path: string) => boolean;
+	readonly holdsText: (path: string) => boolean;
 	readonly declares: (path: string, slot: string) => boolean;
 	readonly bodies: ReadonlyMap<string, Body>;
 }
@@ -358,7 +359,7 @@ const sortedIds = (ids: Iterable<number>): readonly number[] => [...new Set(ids)
 const disjoint = (sets: readonly ReadonlySet<number>[]): boolean =>
 	sets.every((a, i) => sets.every((b, j) => i === j || [...a].every((id) => !b.has(id))));
 
-export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifierPlans: flagPlans, unreadTokens, features, factOf, readTest, modifiersOf: flagsOf, valueScalarOf, readsText, declares, bodies }: PortableBuildInput): PortableBuildOutput {
+export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifierPlans: flagPlans, unreadTokens, features, factOf, readTest, modifiersOf: flagsOf, valueScalarOf, readsText, holdsText, declares, bodies }: PortableBuildInput): PortableBuildOutput {
 	const typeOf = (kind: string): number | undefined => findKindEntry(kindEntries, kind)?.id;
 	const subjectOf = slotSubjectOf(nodeMap);
 	const tableEntries = tableReadEntries(routes.readEntries, factOf, typeOf);
@@ -1976,7 +1977,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		return options.length === 0 ? {} : { options };
 	};
 	const presetCarried = new Set<ReadEntry>();
-	const decided = new Map<string, Record<keyof PortableValueBuild, string | undefined>>();
+	const decided = new Map<string, Record<ScalarKey, string | undefined>>();
 	const builderShapes = { builders: Object.fromEntries(builders) };
 	for (const [path, arms] of [...byPath].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
 		const tests = new Map<Arm, PortablePickTest[]>(arms.map((arm) => [arm, []]));
@@ -2151,7 +2152,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			...(flagsOf(path).length === 0 ? {} : { modifiers: flagsOf(path) })
 		};
 	}
-	const values = valueBuilds(paths, decided, (kinds) => grammarDefault(kinds)?.kind, diagnostics);
+	const values = valueBuilds(paths, decided, (kinds) => grammarDefault(kinds)?.kind, (path) => declares(path, VALUE), holdsText, diagnostics);
 	const renderOnly = (kind: string): boolean => {
 		const token = storageNodeOf(nodeOf(kind));
 		return token instanceof AssembledLexedPattern && token.renderOnly;
@@ -2300,21 +2301,25 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 
 const VALUE_KEYS = ['integer', 'float', 'true', 'false'] as const;
 
+type ScalarKey = (typeof VALUE_KEYS)[number];
+
 function valueBuilds(
 	paths: Readonly<Record<string, PortableBuildPath>>,
-	decided: ReadonlyMap<string, Record<keyof PortableValueBuild, string | undefined>>,
+	decided: ReadonlyMap<string, Record<ScalarKey, string | undefined>>,
 	defaultAmong: (kinds: readonly string[]) => string | undefined,
+	holdsValue: (path: string) => boolean,
+	holdsText: (path: string) => boolean,
 	diagnostics: PickDiagnostic[]
 ): Record<string, PortableValueBuild> {
 	type Target = { readonly path: string; readonly kind: string };
 	const armless = (path: string): boolean => (paths[path]?.arms.length ?? 0) === 0;
 	const named = new Set(Object.keys(paths).flatMap((path) => path.split('.').map((_, i, parts) => parts.slice(0, i + 1).join('.'))));
 	const childrenOf = (path: string): readonly string[] => [...named].filter((other) => other.startsWith(`${path}.`) && !other.slice(path.length + 1).includes('.'));
-	const memo = new Map<string, Partial<Record<keyof PortableValueBuild, Target>>>();
-	const derive = (path: string): Partial<Record<keyof PortableValueBuild, Target>> => {
+	const memo = new Map<string, Partial<Record<ScalarKey, Target>>>();
+	const derive = (path: string): Partial<Record<ScalarKey, Target>> => {
 		const known = memo.get(path);
 		if (known !== undefined) return known;
-		const found: Partial<Record<keyof PortableValueBuild, Target>> = {};
+		const found: Partial<Record<ScalarKey, Target>> = {};
 		for (const key of VALUE_KEYS) {
 			if (!armless(path)) {
 				const kind = decided.get(path)?.[key];
@@ -2332,10 +2337,16 @@ function valueBuilds(
 		memo.set(path, found);
 		return found;
 	};
+	const textOf = (path: string): string | undefined => {
+		if (holdsValue(path)) return undefined;
+		const taking = childrenOf(path).filter((child) => paths[child]?.root === true && holdsText(child));
+		return taking.length === 1 ? taking[0] : undefined;
+	};
 	return Object.fromEntries(
 		[...named].sort().flatMap((path) => {
 			if (!armless(path)) return [];
-			const found = Object.fromEntries(Object.entries(derive(path)).map(([key, target]) => [key, target.path]));
+			const text = textOf(path);
+			const found = { ...Object.fromEntries(Object.entries(derive(path)).map(([key, target]) => [key, target.path])), ...(text === undefined ? {} : { text }) };
 			return Object.keys(found).length === 0 ? [] : [[path, found] as const];
 		})
 	);

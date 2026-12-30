@@ -35411,6 +35411,9 @@
 		}
 	},
 	"values": {
+		"identifier": {
+			"text": "identifier.simple"
+		},
 		"literal": {
 			"integer": "literal.number.integer",
 			"float": "literal.number.float",

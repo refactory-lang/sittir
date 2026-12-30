@@ -3,6 +3,7 @@ import { ir as b } from '../ir-strict.js';
 import type {
 	ArmInput,
 	BuildInput,
+	HeadInput,
 	PathInput,
 	StatedInput,
 	StructureInput,
@@ -95893,6 +95894,13 @@ const type_primitive_string = (input: PathInput<PythonMap, 'type.primitive.strin
 	refuseOtherPath('type.primitive.string', input, ['str']);
 	return type_primitive_string$229(input);
 };
+const identifier = (input: HeadInput<PythonMap, 'identifier.simple', 'identifier'>) => {
+	refuseOtherPath('identifier', input, true);
+	refuseUnheld('identifier', input, ['$value']);
+	if (typeof input === 'string') return identifier_simple(input);
+	if (typeof input.$value === 'string') return identifier_simple({ $path: 'identifier.simple', $value: input.$value });
+	throw noFormBuildsError('python', 'identifier', input, []);
+};
 const literal_boolean = (input: PathInput<PythonMap, 'literal.boolean'>) => {
 	refuseOtherPath('literal.boolean', input);
 	refuseUnheld('literal.boolean', input, ['$value']);
@@ -96030,7 +96038,7 @@ export const portableBuild = {
 		yield: Object.assign(expression_yield, { delegate: expression_yield_delegate })
 	},
 	file: file,
-	identifier: { simple: identifier_simple },
+	identifier: Object.assign(identifier, { simple: identifier_simple }),
 	literal: {
 		boolean: Object.assign(literal_boolean, { false: literal_boolean_false, true: literal_boolean_true }),
 		ellipsis: literal_ellipsis,

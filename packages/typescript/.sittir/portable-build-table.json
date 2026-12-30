@@ -101857,6 +101857,9 @@
 		}
 	},
 	"values": {
+		"identifier": {
+			"text": "identifier.simple"
+		},
 		"literal": {
 			"integer": "literal.number",
 			"float": "literal.number",

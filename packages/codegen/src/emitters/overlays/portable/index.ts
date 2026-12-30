@@ -1,5 +1,5 @@
 import { holdsChildTests, resolveRoutes, uncapturedKinds, unreadClaims, unreadTokens, valueTokensOf, wrappedSlots, type GrammarInput, type GrammarRoutes, type ReadEntry } from '../../../bindings/routes.ts';
-import { byCodepoint, compositionOf, declaredModifiers, takesLists, textKind, type VocabularySlot, writtenPath } from '../../../bindings/vocabulary.ts';
+import { byCodepoint, compositionOf, declaredModifiers, takesLists, textKind, textValued, type VocabularySlot, writtenPath } from '../../../bindings/vocabulary.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { fixedTextKinds, kindDiscriminantExpr } from '../../kind-discriminant.ts';
 import { findKindEntry, type KindEnumEntry } from '../../../compiler/model/kind-discriminant.ts';
@@ -25,7 +25,7 @@ import type { PortableReadTable } from '@sittir/model/portable-read-table';
 import { emitPortableMap, type PortableMapOutput } from './portable-map.ts';
 import { grammarMapName, scalarInputsOf, VOCABULARY_MODULE } from './grammar-map.ts';
 import type { ExactSlots } from './exact.ts';
-import { type PortableBuildArm, type PortableBuildTable, readsEmptyWhenAbsent, tableSeats, writtenModifiers } from '@sittir/model/portable-table';
+import { type PortableBuildArm, type PortableBuildTable, type PortableValueBuild, readsEmptyWhenAbsent, tableSeats, writtenModifiers } from '@sittir/model/portable-table';
 import type { PortableEmitInput, PortableEmitSlot } from '../../inputs/portable-build.ts';
 import { foldNarrowingNameOf, foldNarrowingsOf } from '../../types.ts';
 
@@ -105,7 +105,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 		});
 		return isSlotBearingCompound(node) && readable.length > 0 ? [[surfaceNodeOf(node).typeName, readable] as const] : [];
 	});
-	const build = portableBuildTable({ routes, model: input.model, nodeMap, kindEntries, modifierPlans: plansByKind, unreadTokens: unreadTokens(input, routes), features: [...input.vocabulary.featuresOf(compositionOf(input.grammar))].sort(byCodepoint), factOf, readTest, modifiersOf: (path) => declaredModifiers(input.vocabulary, path), valueScalarOf: (path) => (input.vocabulary.kinds.has(path) ? input.vocabulary.slots(path).get('$value')?.scalar : undefined), readsText: (path) => textKind(input.vocabulary, path), declares: (path, slot) => input.vocabulary.kinds.has(path) && input.vocabulary.slots(path).has(slot), bodies });
+	const build = portableBuildTable({ routes, model: input.model, nodeMap, kindEntries, modifierPlans: plansByKind, unreadTokens: unreadTokens(input, routes), features: [...input.vocabulary.featuresOf(compositionOf(input.grammar))].sort(byCodepoint), factOf, readTest, modifiersOf: (path) => declaredModifiers(input.vocabulary, path), valueScalarOf: (path) => (input.vocabulary.kinds.has(path) ? input.vocabulary.slots(path).get('$value')?.scalar : undefined), readsText: (path) => textKind(input.vocabulary, path), holdsText: (path) => textValued(input.vocabulary, path), declares: (path, slot) => input.vocabulary.kinds.has(path) && input.vocabulary.slots(path).has(slot), bodies });
 	const textsOf = fixedTextsOf(fixedText, literals, kindIdOf, claimedTextsOf(build.table));
 	const namedKinds = [...routes.readEntries.keys(), ...nodeMap.nodes.keys()];
 	const kindNames = new Map(namedKinds.toReversed().flatMap((kind) => { const id = typeOf(kind); return id === undefined ? [] : [[id, kind] as const]; }));
@@ -149,7 +149,13 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			),
 			neededLists: Object.fromEntries(map.neededLists),
 			textChoices: build.textChoices,
-			valueBuilds: Object.fromEntries(Object.entries(build.table.values ?? {}).filter(([path]) => input.vocabulary.kinds.has(path) && input.vocabulary.slots(path).has('$value'))),
+			valueBuilds: Object.fromEntries(
+				Object.entries(build.table.values ?? {}).flatMap<readonly [string, PortableValueBuild]>(([path, { text, ...scalars }]) => {
+					if (!input.vocabulary.kinds.has(path)) return [];
+					if (input.vocabulary.slots(path).has('$value')) return [[path, scalars] as const];
+					return text === undefined ? [] : [[path, { text }] as const];
+				})
+			),
 			ownTextClaims: ownTextClaimsOf(routes.readEntries, readTest, nodeMap),
 			decided: Object.fromEntries(map.decided.map(([path, slotKinds]) => [path, Object.fromEntries(slotKinds)])),
 			narrowings: Object.fromEntries([...foldNarrowingsOf(nodeMap, kindEntries).keys()].flatMap((member) => (member.kindId === undefined ? [] : [[member.kindId, foldNarrowingNameOf(member)] as const]))),

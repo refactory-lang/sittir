@@ -2655,7 +2655,7 @@ The fixed texts each enum slot of a token's interior admits, keyed by the holder
 
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitInput::valueBuilds`
 
-The paths no kind reads as, which build by their `$value` alone: for an integer, a float, `true` and `false`, the path under it that takes the value (python's `literal.number` builds `42` as `literal.number.integer`). Only the paths whose vocabulary declares a `$value` are here, so each one's function is typed. A path whose arms pick by the value has a build row of its own instead, as typescript's `literal.number` does.
+The paths no kind reads as, which build by their `$value` alone: for an integer, a float, `true` and `false`, the path under it that takes the value (python's `literal.number` builds `42` as `literal.number.integer`). Of those only the paths whose vocabulary declares a `$value` are here, so each one's function is typed. A path whose vocabulary holds no `$value` is here with its `text` alone: the one path directly under it that holds a text, which its function builds from a bare text or from a structure with `$value` (`identifier` builds `'x'` as `identifier.simple`), typed by `HeadInput`. A path whose arms pick by the value has a build row of its own instead, as typescript's `literal.number` does.
 
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitInput::readsEmptyWhenAbsent`
 

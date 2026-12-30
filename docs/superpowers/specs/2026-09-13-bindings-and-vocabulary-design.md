@@ -176,6 +176,8 @@ Two relations, kept apart:
   - Inclusion is a DAG, through the aliases too, and the generator checks it for cycles.
   - **A kind-set that slots share is named, and slots are typed by its name** (§4.5).
 
+- **A head never holds a value its children take back.** `identifier` is the family of names and holds only `$path`. A plain name is `identifier.simple`, beside `identifier.qualified`, and holds the text (the user, 2026-12-29: "usages of identifier don't change it is just the super type over simple and qualified"). A slot that takes any name is typed by the family's kind-set, `V.Identifier.Any<G>`, and one that takes only a plain name by `V.Identifier.Simple<G>`. The simple form is the head's default form (the user: "we can make it simple the default \"arm\" for identifier"): `build.identifier('x')` builds it, and `is.identifier` answers for every name. A plain name still reads as a bare text, and its long form says `$path: 'identifier.simple'`. How a head finds its default form is the [portable API spec, section 4](2026-12-25-portable-api-design.md#4-what-a-build-takes).
+
 The path relation is unchanged: what lies beneath a prefix as a kind is still strictly what the path says, and an alias is no kind. A node carries one claim. Rust's `if` is claimed as `statement.if`; that it lies beneath `expression` in rust is its alias, not a second claim.
 
 ### 3.3 Slots, kinds and modifiers

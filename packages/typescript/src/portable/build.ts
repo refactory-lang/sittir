@@ -3,6 +3,7 @@ import { ir as b } from '../ir-strict.js';
 import type {
 	ArmInput,
 	BuildInput,
+	HeadInput,
 	PathInput,
 	StatedInput,
 	StructureInput,
@@ -199489,6 +199490,13 @@ const type_template = (
 	refuseOtherPath('type.template', input);
 	return type_template$342(input);
 };
+const identifier = (input: HeadInput<TypeScriptMap, 'identifier.simple', 'identifier'>) => {
+	refuseOtherPath('identifier', input, true);
+	refuseUnheld('identifier', input, ['$value']);
+	if (typeof input === 'string') return identifier_simple(input);
+	if (typeof input.$value === 'string') return identifier_simple({ $path: 'identifier.simple', $value: input.$value });
+	throw noFormBuildsError('typescript', 'identifier', input, []);
+};
 const literal_boolean = (input: PathInput<TypeScriptMap, 'literal.boolean'>) => {
 	refuseOtherPath('literal.boolean', input);
 	refuseUnheld('literal.boolean', input, ['$value']);
@@ -199753,7 +199761,11 @@ export const portableBuild = {
 		yield: Object.assign(expression_yield, { delegate: expression_yield_delegate })
 	},
 	file: file,
-	identifier: { receiver: identifier_receiver, simple: identifier_simple, super: identifier_super },
+	identifier: Object.assign(identifier, {
+		receiver: identifier_receiver,
+		simple: identifier_simple,
+		super: identifier_super
+	}),
 	literal: {
 		boolean: Object.assign(literal_boolean, { false: literal_boolean_false, true: literal_boolean_true }),
 		null: Object.assign(literal_null, { undefined: literal_null_undefined }),

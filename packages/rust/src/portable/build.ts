@@ -3,6 +3,7 @@ import { ir as b } from '../ir-strict.js';
 import type {
 	ArmInput,
 	BuildInput,
+	HeadInput,
 	PathInput,
 	StatedInput,
 	TailInput,
@@ -209878,6 +209879,13 @@ const type_primitive_string = (input: PathInput<RustMap, 'type.primitive.string'
 	refuseOtherPath('type.primitive.string', input, ['str']);
 	return type_primitive_string$76(input);
 };
+const identifier = (input: HeadInput<RustMap, 'identifier.simple', 'identifier'>) => {
+	refuseOtherPath('identifier', input, true);
+	refuseUnheld('identifier', input, ['$value']);
+	if (typeof input === 'string') return identifier_simple(input);
+	if (typeof input.$value === 'string') return identifier_simple({ $path: 'identifier.simple', $value: input.$value });
+	throw noFormBuildsError('rust', 'identifier', input, []);
+};
 const literal_number = (input: PathInput<RustMap, 'literal.number'>) => {
 	refuseOtherPath('literal.number', input);
 	refuseUnheld('literal.number', input, ['$value']);
@@ -210181,12 +210189,12 @@ export const portableBuild = {
 		yield: expression_yield
 	},
 	file: file,
-	identifier: {
+	identifier: Object.assign(identifier, {
 		label: identifier_label,
 		lifetime: identifier_lifetime,
 		receiver: identifier_receiver,
 		simple: identifier_simple
-	},
+	}),
 	literal: {
 		boolean: Object.assign(literal_boolean, { false: literal_boolean_false, true: literal_boolean_true }),
 		character: literal_character,

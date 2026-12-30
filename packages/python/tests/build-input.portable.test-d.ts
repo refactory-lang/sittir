@@ -30,14 +30,21 @@ export const dottedName: Constant['name'] = dotted;
 type ConstantRead = V.Read<PythonMap, 'declaration.constant'>;
 
 export const readName: ConstantRead['name'] = 'X';
-export const readValuedName: ConstantRead['name'] = { $path: 'identifier', $value: 'X' };
-export const valuedName: Constant['name'] = { $path: 'identifier', $value: 'x' };
-// @ts-expect-error an identifier builds from its text, so a path without a $value builds nothing
-export const pathOnlyName: Constant['name'] = { $path: 'identifier' };
+export const readValuedName: ConstantRead['name'] = { $path: 'identifier.simple', $value: 'X' };
+export const valuedName: Constant['name'] = { $path: 'identifier.simple', $value: 'x' };
+// @ts-expect-error a plain name builds from its text, so a path without a $value builds nothing
+export const pathOnlyName: Constant['name'] = { $path: 'identifier.simple' };
+// @ts-expect-error a slot takes a plain name by its own path, and the family's path only at the family's function
+export const headName: Constant['name'] = { $path: 'identifier', $value: 'x' };
 
-export const valuedIdentifier: V.BuildInput<PythonMap, 'identifier'> = { $path: 'identifier', $value: 'x' };
-// @ts-expect-error an identifier builds from its text, so a path without a $value builds nothing
-export const pathOnlyIdentifier: V.BuildInput<PythonMap, 'identifier'> = { $path: 'identifier' };
+export const valuedIdentifier: V.BuildInput<PythonMap, 'identifier.simple'> = { $path: 'identifier.simple', $value: 'x' };
+export const headIdentifier: V.HeadInput<PythonMap, 'identifier.simple', 'identifier'> = { $path: 'identifier', $value: 'x' };
+export const pathlessIdentifier: V.HeadInput<PythonMap, 'identifier.simple', 'identifier'> = { $value: 'x' };
+export const textIdentifier: V.HeadInput<PythonMap, 'identifier.simple', 'identifier'> = 'x';
+// @ts-expect-error the family builds a plain name from its text, so a path without a $value builds nothing
+export const pathOnlyIdentifier: V.HeadInput<PythonMap, 'identifier.simple', 'identifier'> = { $path: 'identifier' };
+// @ts-expect-error the family's function takes the family's path, not the path of the form it builds
+export const formIdentifier: V.HeadInput<PythonMap, 'identifier.simple', 'identifier'> = { $path: 'identifier.simple', $value: 'x' };
 
 export const qualified: V.BuildInput<PythonMap, 'identifier.qualified'> = { $path: 'identifier.qualified', name: 'y' };
 // @ts-expect-error a qualified identifier builds from its slots, never from a text

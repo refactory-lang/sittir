@@ -1064,6 +1064,7 @@ export const vocabularyPaths = /* @__PURE__ */ Object.freeze([
 	'identifier.qualified',
 	'identifier.qualified.alias',
 	'identifier.receiver',
+	'identifier.simple',
 	'identifier.super',
 	'literal',
 	'literal.boolean',

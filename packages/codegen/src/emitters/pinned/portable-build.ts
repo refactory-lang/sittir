@@ -2147,7 +2147,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	};
 
 	const otherPathGuard = (path: string, value: Primary): Statement => {
-		const texts = textInputs.has(path) ? [t.true] : input.fixedTexts?.[path] === undefined ? [] : [t.array(...input.fixedTexts[path].map(str))];
+		const texts = textInputs.has(path) || input.valueBuilds?.[path]?.text !== undefined ? [t.true] : input.fixedTexts?.[path] === undefined ? [] : [t.array(...input.fixedTexts[path].map(str))];
 		return t.expressionStatement(call(id(uses('refuseOtherPath')), str(path), value, ...texts));
 	};
 	const unheldGuard = (path: string, value: Primary, ...held: readonly (readonly string[])[]): Statement => {
@@ -2314,6 +2314,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		return [
 			otherPathGuard(path, value),
 			unheldGuard(path, value, ['$value']),
+			...(build.text === undefined ? [] : [when(typeIs(value, 'string'), ret(call(id(uses(identifierOf(build.text))), value))), when(typeIs(given, 'string'), built(build.text))]),
 			...(build.integer === undefined ? [] : [when(whole, built(build.integer))]),
 			...(build.float === undefined ? [] : [when(typeIs(given, 'number'), built(build.float))]),
 			...BOOLEANS.flatMap((scalar) => (build[scalar] === undefined ? [] : [when(binary(given, '===', scalar === 'true' ? t.true : t.false), built(build[scalar]))])),
@@ -2399,7 +2400,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				found.push([{ code: 'portable-emit-unfit-slot', path, message: `its value builds as ${untargeted}, which has no build at the root` }, undefined]);
 				continue;
 			}
-			tracked(identifierOf(path), () => rooted(path, pathInputType(path), valueChoice(path, build, id('input'))));
+			const { text } = build;
+			tracked(identifierOf(path), () => rooted(path, text === undefined ? pathInputType(path) : typeRef(uses('HeadInput'), input.map, t.literalType(str(text)), t.literalType(str(path))), valueChoice(path, build, id('input'))));
 		}
 	} while (settle() || grew);
 	for (const [key, slots] of settled) deps.set(`${key}$Slots`, new Set([...slots].flatMap((slot) => [...(slotItems.get(key)?.get(slot) ?? []), ...[unheld.get(key)?.get(slot) ?? []].flat().map((group) => `${group}$Slots`)])));
@@ -2461,7 +2463,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				? [exported.$trivia.leading(header)]
 				: [
 						t.importStatement.clauseFrom({ importClause: t.importClause(t.namedImports(t.importSpecifier.as({ export: 'ir', name: 'b' }))), source: str(input.imports.builders) }).$trivia.leading(header),
-						typeImport(['ArmInput', 'BuildInput', 'PathInput', 'StatedInput', 'StructureInput', 'TailInput', 'Text', 'Unmapped', 'WrappedBuild'].filter((name) => live.has(name)), input.imports.vocabulary),
+						typeImport(['ArmInput', 'BuildInput', 'HeadInput', 'PathInput', 'StatedInput', 'StructureInput', 'TailInput', 'Text', 'Unmapped', 'WrappedBuild'].filter((name) => live.has(name)), input.imports.vocabulary),
 						typeImport([input.map, ...copyNames], input.imports.map),
 						...(surfaceNames.length === 0 ? [] : [typeImport(surfaceNames, input.imports.surface)]),
 						...(live.has('SupertypeSurface') ? [typeImport(['BoundByKindId'], input.imports.types)] : []),

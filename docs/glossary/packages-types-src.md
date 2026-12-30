@@ -2764,6 +2764,14 @@ A path function's input: the path's build input, or its form without `$path`, wi
 
 Path `P`'s input spelled with `$path` set to one of its tails `S` instead of its full name: what a slot that admits `P` under the tail `S` takes. A root build takes no tail, so `BuildInput` and `PathInput` without `S` never admit one.
 
+### `packages/types/src/vocabulary/input.ts::Headed`
+
+A read type's members as inputs with `$path` left out or set to `H`, the path above it whose function builds it.
+
+### `packages/types/src/vocabulary/input.ts::HeadInput`
+
+What the function of the path `H` takes where `H` holds no value and builds as the path `P` under it: `P`'s text, or `P`'s members with `$path` left out or set to `H`. `P`'s own path is refused there, as a path's function refuses every path but its own. `build.identifier` takes `'x'`, `{ $value: 'x' }` and `{ $path: 'identifier', $value: 'x' }`. A slot takes no `H`: it takes `P` by its full path or its tail.
+
 ### `packages/types/src/vocabulary/input.ts::Tails`
 
 The tails member `M` of read type `R` admits, from the grammar map's `tails`: each admitted path keyed to its tail, or `{}` when the slot has none.

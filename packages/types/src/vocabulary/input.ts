@@ -52,6 +52,10 @@ export type BuildInput<G extends GrammarMap, P extends keyof Paths<G>, A extends
 
 export type TailInput<G extends GrammarMap, P extends keyof Paths<G>, S, A extends string = never> = Tailed<NamedModifiers<G, FormsRead<G, P, A>>, G, S>;
 
+type Headed<R, G extends GrammarMap, H> = R extends { readonly $path: unknown } ? Members<R, G> & { readonly $path?: H } : never;
+
+export type HeadInput<G extends GrammarMap, P extends keyof Paths<G>, H extends string> = Headed<NamedModifiers<G, FormsRead<G, P, never>>, G, H> | Valued<G, Paths<G>[P]> | OnlyText<G, P>;
+
 type TextRead<G extends GrammarMap, P> = P extends keyof G['overrides'] ? (G['overrides'][P] extends { readonly $text: infer T } ? T : never) : never;
 
 type ArmItems<A, E> = TakesOneAtMost<A> extends true ? AtMostOneInput<E> : { readonly [I in keyof A]: E };
