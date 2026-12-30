@@ -58,7 +58,7 @@ import {
 import type * as TS from 'web-tree-sitter';
 import type { DisplayFamilies } from './display-families.ts';
 
-import type { AnyUntypedNode, CreateEngineOptions, Engine, EngineDiagnostics, Language, LanguageAPI, NativeLanguageEngine, NodeLayout, NodeStorage, NodeTrivia, ParseOptions, PortableEngine, PortableLanguageAPI, NodeCoordinate, QuerySlotEntry, QuerySlots, TriviaEntry } from '@sittir/types';
+import type { AnyUntypedNode, CreateEngineOptions, Engine, EngineDiagnostics, Language, LanguageAPI, NativeLanguageEngine, NodeLayout, NodeStorage, NodeTrivia, ParseOptions, PortableSurface, PortableLanguageAPI, NodeCoordinate, QuerySlotEntry, QuerySlots, TriviaEntry } from '@sittir/types';
 import type { TriviaSides } from '@sittir/common';
 import type { TreeHandle } from '@sittir/common/utils';
 import { invoke, load } from '../codegen-surface.ts';
@@ -220,7 +220,7 @@ export async function createStrictNativeEngine(grammar: string): Promise<Engine<
 	return releaseEngine(grammar, await createEngine(await languageByName(grammar), { api: 'strict', verifyStructure: 'runtime', nodeStorage: validationNodeStorage, render: validationRender }));
 }
 
-export async function createPortableNativeEngine(grammar: string): Promise<PortableEngine<PortableLanguageAPI>> {
+export async function createPortableNativeEngine(grammar: string): Promise<PortableSurface<PortableLanguageAPI>> {
 	const language = (await languageByName(grammar)) as Language<PortableLanguageAPI>;
 	return createEngine(language, { api: 'portable', verifyStructure: 'runtime', nodeStorage: validationNodeStorage, render: validationRender });
 }

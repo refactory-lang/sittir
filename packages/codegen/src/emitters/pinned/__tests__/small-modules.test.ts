@@ -37,7 +37,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the small modules through the 
 	it("writes a bound grammar's descriptor, with its portable surface", async () => {
 		const text = await written('src/descriptor.ts', { grammar: 'rust', api: 'RustAPI', fileTypes: ['rs'], portable: { surface: './portable/index.js', is: './portable/is.js', map: { module: './portable/map.js', name: 'RustMap' } } });
 		for (const line of [
-			'\tPortableEngineOptions,\n\tPortableLanguage\n',
+			'\tPortableSurfaceOptions,\n\tPortableLanguage\n',
 			"import * as rust from './descriptor.js';",
 			"import type { PortableIs, PortableKinds } from './portable/index.js';",
 			"export type * from './types.js';",
@@ -49,7 +49,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the small modules through the 
 			'export const is = languageGuards(guardsWith, rust, (language) => ({',
 			"export const load: PortableLanguage<RustAPI>['load'] = () => import('./api.js').then((m) => m.hooks);",
 			'(options?: CreateEngineOptions<RustAPI, R, M>): Promise<EngineOf<RustAPI, M>>;',
-			'\toptions: PortableEngineOptions<RustAPI, R>\n): Promise<PortableEngine<RustAPI>>;',
+			'\toptions: PortableSurfaceOptions<RustAPI, R>\n): Promise<PortableSurface<RustAPI>>;',
 			"options?.api === 'portable' ? m.createEngine(rust, options) : m.createEngine(rust, options)",
 			'void (rust satisfies PortableLanguage<RustAPI>);'
 		])

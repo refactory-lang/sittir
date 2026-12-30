@@ -32,7 +32,7 @@ const idOf = (kind: string): number | undefined => (IDS as Readonly<Record<strin
 const table = async (scm: string, changed: Partial<PortableReadTableInput> = {}) => {
 	const routes = resolveRoutes(await input(scm));
 	return portableReadTable({
-		root: namespaceTree(routes.readEntries),
+		root: namespaceTree(routes.readEntries, [], []),
 		namespaces: new Set(),
 		aliases: [],
 		routes,
@@ -56,10 +56,10 @@ const SCM = [
 ].join('\n');
 
 describe('portableReadTable', () => {
-	it("holds each path's kind ids, and each kind's entries in read order with placements nearest first", async () => {
+	it("holds each path's kind ids and the paths a structure answers it by, and each kind's entries in read order with placements nearest first", async () => {
 		const { paths, entries } = await table(SCM);
-		expect(paths['expression']).toEqual({ ids: [IDS.assign, IDS.binary, IDS.call] });
-		expect(paths['expression.call.nested']).toEqual({ ids: [IDS.call] });
+		expect(paths['expression']).toEqual({ ids: [IDS.assign, IDS.binary, IDS.call], structurePaths: { under: ['expression'], also: [] } });
+		expect(paths['expression.call.nested']).toEqual({ ids: [IDS.call], structurePaths: { under: ['expression.call.nested'], also: [] } });
 		expect(entries[IDS.binary]).toEqual([
 			{ path: 'expression.binary.add', within: [], test: [{ up: 0, via: [], plan: { op: 'eq', text: '+', slots: { [IDS.binary]: 0 } } }], refines: ['expression.binary'] },
 			{ path: 'expression.binary', within: [], test: [] }
@@ -81,8 +81,8 @@ describe('portableReadTable', () => {
 				]
 			}), {})
 		});
-		const { paths, entries } = await table('(call) @literal.string.raw', { routes, root: namespaceTree(routes.readEntries), namespaces: new Set(['literal.string']), typeOf: () => IDS.call });
-		expect(paths['literal.string']).toEqual({ ids: [IDS.call], namespace: true });
+		const { paths, entries } = await table('(call) @literal.string.raw', { routes, root: namespaceTree(routes.readEntries, [], []), namespaces: new Set(['literal.string']), typeOf: () => IDS.call });
+		expect(paths['literal.string']).toEqual({ ids: [IDS.call], structurePaths: { under: ['literal.string'], also: [] }, namespace: true });
 		expect(entries).toEqual({ [IDS.call]: [{ path: 'literal.string.raw', within: [], test: [] }] });
 	});
 

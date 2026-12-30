@@ -410,7 +410,7 @@ export const structPattern$seated: Seat<
 export const parametersElements$seated: <const A extends T.ParametersElements.BuildArgs>(
 	...args: RefusingInput<A, T.ParametersElements.BuildArgs>
 ) => FoldBuilt<
-	FoldItems<A, TSKindId.ParametersElements, 'items', true, false>,
+	FoldItems<A, TSKindId.ParametersElements, 'items', 'delimiter', false>,
 	TSKindId.ParametersElements,
 	T.FoldFacts
 > = K.parametersElements$items(F.buildParametersElements, F.buildAttributedParameter);

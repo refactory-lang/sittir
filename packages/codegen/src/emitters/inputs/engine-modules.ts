@@ -22,6 +22,7 @@ export interface PortableModulesInput {
 	readonly query: string;
 	readonly build: string;
 	readonly project: string;
+	readonly structures: string;
 	readonly map: { readonly module: string; readonly name: string };
 }
 

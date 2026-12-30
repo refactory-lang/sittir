@@ -8,6 +8,7 @@ import { type PathFacts, pathFacts, withoutFacts } from './path-facts.ts';
 import { runPinned } from './read.ts';
 
 export const AUGMENTATION = 'augment.ts';
+export const EMPTY_LISTS_KEPT_APART = 'empty-lists-kept-apart.json';
 export const COMPOSITIONS = 'compositions.ts';
 
 export const compositionOf = (grammar: string): string => `${grammarDisplayName(grammar)}Features`;
@@ -154,7 +155,9 @@ export interface Vocabulary {
 	readonly modifiers: ReadonlySet<string>;
 	readonly synonyms: Synonyms;
 	slots(path: string): ReadonlyMap<string, VocabularySlot>;
+	slotsOfEveryComposition(path: string): ReadonlyMap<string, VocabularySlot>;
 	featuresOf(composition: string): ReadonlySet<string>;
+	readonly emptyListsKeptApart: ReadonlyMap<string, readonly string[]>;
 	composedAs(composition: string): Vocabulary;
 }
 
@@ -479,6 +482,8 @@ export async function readVocabulary(dir: string): Promise<Vocabulary> {
 	const subNamespaces = vocabularySubNamespaces(kinds.keys());
 	const featuresOf = composedFeatures(source);
 	const aliases = declaredAliases(source);
+	const keptApartFile = join(dir, EMPTY_LISTS_KEPT_APART);
+	const emptyListsKeptApart = new Map<string, readonly string[]>(existsSync(keptApartFile) ? Object.entries(JSON.parse(readFileSync(keptApartFile, 'utf8')) as Record<string, readonly string[]>) : []);
 	const view = (composed: ReadonlySet<string> | undefined): Vocabulary => ({
 		kinds,
 		aliases: composed === undefined ? aliases : aliases.filter((alias) => alias.feature === undefined || composed.has(alias.feature)),
@@ -489,11 +494,20 @@ export async function readVocabulary(dir: string): Promise<Vocabulary> {
 		modifiers: flags,
 		synonyms: source.synonyms,
 		slots: slotsWithin(composed),
+		slotsOfEveryComposition: slotsWithin(undefined),
 		featuresOf,
+		emptyListsKeptApart,
 		composedAs: (composition) => view(featuresOf(composition))
 	});
 	return view(undefined);
 }
+
+export const contractTreePaths = ({ kinds, aliases }: Pick<Vocabulary, 'kinds' | 'aliases'>): readonly string[] =>
+	[
+		...new Set(
+			[...kinds.keys(), ...aliases.map((alias) => alias.path)].flatMap((path) => path.split('.').map((_, i, segments) => segments.slice(0, i + 1).join('.')))
+		)
+	].sort(byCodepoint);
 
 export const writtenPath = (vocabulary: Pick<Vocabulary, 'kinds'>, path: string): string => vocabulary.kinds.get(path)?.owner ?? path;
 
