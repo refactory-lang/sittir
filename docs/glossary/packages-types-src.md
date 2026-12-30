@@ -442,6 +442,10 @@ The intersection of a union's members.
 
 Whether a type is `number` itself, by identity: a numeric enum member accepts any `number` in assignability, so a test by `extends` would take `number` for one of the members.
 
+### `packages/types/src/node-surface.ts::StructuralItems`
+
+The compatibility read for a list whose `items()` returns its stored groups. It resolves those groups on the same surface as the list. Only that accessor is deprecated. An ordinary slot named `items`, the draft field and the setter keep their contracts.
+
 ### `packages/types/src/node-surface.ts::ListView`
 
 What a kind that reads as a list adds on top of its own accessors: `ReadonlyArray` of its items, and the list factory's options flattened on as read-only properties.
@@ -1382,12 +1386,20 @@ A node of the fold handed back by its own builder. A bound node keeps its exact 
 
 `Admit`'s collapse of one node type to what an input checks: `{ readonly $type: Id } & NodeMarker`, plus each read the type narrows (`NarrowedKeys`), admitted in turn. A plain node type declares no narrowed reads and collapses to its kind alone; a narrowing record (rust's `ScopedTypeIdentifier`, a `qualified_identifier` whose `name()` is an identifier) keeps the reads it narrows, so the position that names it still refuses a fold whose reads do not fit. Arrays and tuples map item by item, and any other value passes unchanged.
 
+
+A position that constrains `items` also accepts a list whose `NarrowingMember` carries all the required reads. The marker must be present for that check, so a list of unknown length cannot pass as a singleton.
+### `packages/types/src/node-surface.ts::NarrowedList`
+
+The kind and exact admitted reads of a list narrowed through `items`, or `never` for other narrowings. A builder or a setter knows the tuple it was given. A caller holding the resulting list can observe a later edit through another handle.
+
 ### `packages/types/src/node-surface.ts::Narrowed`
 
 The surface of a kind where something narrower than the kind is known. A slot that holds a copy shown as its source reads as this, built or parsed, and so does what a fold's builder returns, since both go through `Resolve`. The `$with` of its own comes first in the intersection: its overloads then win, and the node stays assignable to the whole kind, whose `$with` is still a member. It is exported because declaration output has to name it, and with it the unique symbol `NarrowingMember`, wherever a program exports such a node.
 
 A node typed as its whole kind is not one of these. Setting a slot on it gives the whole kind back, whatever the value.
 
+
+A narrowed list keeps the ordinary list signature for `items()`. The exact tuple participates in input checking through `NarrowingMember`.
 ### `packages/types/src/node-surface.ts::NarrowedSetters`
 
 The setters of a `Narrowed` node. Each takes what the kind's own setter takes, because the edited node may go anywhere the kind goes; the place it is put into decides whether it fits. A slot that takes a list keeps both of its forms, items given apart and items in one array. A slot that holds a list node (`$listSlots`) also takes that list's builder arguments, with or without its leading options, so every form the kind's own setter accepts returns the narrowed node.
@@ -1410,6 +1422,8 @@ What a slot reads as once a value of type `V` was given to it, where the kind's 
 
 `Narrowed` sets it on the surface of a fold's narrowed kind, holding the narrowing as `Admit` gives it. `Resolve` follows it to map such a node through another surface map by its narrowing rather than by its `$type`, which names the fold, and `Admit` keeps a node that carries it whole, so the narrowing's reads survive a second admission.
 
+
+For a list narrowed through `items`, this type-only member is required and records the admitted input. It gives no length guarantee on the live list.
 ### `packages/types/src/node-surface.ts::FoldGiven`
 
 A builder over one slot takes that slot's value bare or in a config under the slot's name. This puts both as the config, by the generated builder's own test: a value with a `$type` or a text is the slot's value, and an object holding the slot's key is the config. A config with no keys leaves the slot out, as the builder does. A node or config of the fold itself is given as it is.

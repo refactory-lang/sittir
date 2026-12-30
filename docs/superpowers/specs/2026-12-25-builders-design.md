@@ -319,12 +319,22 @@ The model decides the rule once per holder slot and stamps the slot with its cha
 - **What a form fixes** is never on a chain, since a chain runs only through node slots.
 - **The portable reader** stops at a wrapper that is a path of its own or that a binding matches inside: python's `else_clause` reads as `clause.else` (the user, 2026-11-18: "Portable reads the path").
 
+### Reading and editing a list
+
+Use `xs.length`, `xs[i]` and iteration on the list itself, for built and parsed nodes alike. Where an item sits in a group, the list shows the content of a bare group and keeps a group that carries extra syntax. For example, a Rust parameter with an attribute keeps its wrapper.
+
+Use `xs.$update` to edit in place or `xs.$withEdits` to make a copy. The draft supports list operations such as `draft.reverse()`. To edit the stored group itself, use its slot, for example `draft.items[0]!.attributes.push(attribute)` on a nonempty Rust parameter list.
+
+A builder can use the exact tuple of arguments to check where a list fits. A live list can change through another handle, so its length and the length of its stored items read as `number`. The same rule applies after forwarding the list or calling `$with.items`.
+
+The structural `xs.items()` accessor on lists is deprecated. Keep it for read-only inspection of bare groups until built nodes support equivalent query traversal. This leaves ordinary slots named `items`, named grammar accessors, `$with.items` and `draft.items` in place.
+
 ### Slots that read something else
 
 | slot | source | read | a setter |
 | --- | --- | --- | --- |
 | typescript's `parameters`, at functions and methods | `f()` | `undefined` | fills the parentheses; `undefined` empties them |
-| | `f(a, b)` | a list node whose `items()` are `[a, b]` | replaces what is in the parentheses |
+| | `f(a, b)` | a list node that iterates over `a` and `b` | replaces what is in the parentheses |
 | | `f(this: T, a)` | the form with a receiver: `receiver()`, and the group with the rest | the same |
 | typescript's setter `set x(v) {}` | `(v)` or `(v,)` | `parameter()` is `v` | replaces `v` and keeps the comma (the user, 2026-12-08) |
 | rust's `parameters` | `f()`, `f(a: u8)`, `f(&self, a: u8)` | as typescript's | the same |

@@ -11,7 +11,7 @@ const rustParameters = () => {
 	if (!rust.is.functionItem(fn)) throw new Error('expected a function item');
 	const list = fn.parameters();
 	if (list === undefined || !('$type' in list) || !rust.is.parametersElements(list)) throw new Error('not an ordinary list');
-	return list.items();
+	return list;
 };
 
 describe('a loose builder takes every argument its strict builder takes', () => {

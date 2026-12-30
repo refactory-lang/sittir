@@ -40,7 +40,7 @@ describe('object type and interface members separated by a line break', () => {
 			expect(tree.$render!().toString()).toBe(source);
 			const descendants = tree.$query().$descendants;
 			const list = descendants.ofType(ts.kinds.ObjectTypeContent).at(0)!;
-			const added = list.$with.items(...list.items(), ts.build.propertySignature({ name: 'z' }));
+			const added = list.$with.items(...list, ts.build.propertySignature({ name: 'z' }));
 			return [ts.render(descendants.ofType(ts.kinds.ObjectType).at(0)!.$snapshot()).toString(), added.$render!().toString()];
 		});
 		expect(texts[0]).toEqual(['{\n  a: C\n  b: D\n}', 'a: C\nb: D\nz']);

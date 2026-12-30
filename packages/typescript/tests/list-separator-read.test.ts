@@ -37,7 +37,7 @@ describe('a read list answers the separator its source used', () => {
 			['type T = { a: string; b: number; c: boolean };', 'a: string;\nb: number;\nc: boolean;']
 		] as const) {
 			const list = membersOf(source);
-			const rebuilt = ts.build.objectTypeContent({ separator: list.separator() } as never, ...list.items()) as { $render(): string };
+			const rebuilt = ts.build.objectTypeContent({ separator: list.separator() } as never, ...list) as { $render(): string };
 			expect(rebuilt.$render()).toBe(expected);
 		}
 	});
@@ -63,6 +63,6 @@ describe.each(['object', 'arena'] as const)('the separator of an edited list, in
 		const { engine, list } = await edited('type T = { a: string; b: number; c: boolean };');
 		expect(list.separator()).toBe(engine.kinds.Semi);
 		expect(String(list)).toBe('a: string; c: boolean');
-		expect(engine.build.objectTypeContent(...list.items()).separator()).toBe(engine.kinds.Semi);
+		expect(engine.build.objectTypeContent(...list).separator()).toBe(engine.kinds.Semi);
 	});
 });

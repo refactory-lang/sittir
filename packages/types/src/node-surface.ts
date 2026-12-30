@@ -110,8 +110,18 @@ type WidenElements<R extends readonly unknown[], C> = [C] extends [never] ? R : 
 
 type NodeMarkerKeys = keyof NodeMarker | keyof HoldsTree;
 type NarrowingMarkers = NodeMarkerKeys | typeof refusedWords | typeof shadowedTexts;
-/** A node of kind `S` read as narrower than its kind: a slot in `Reads` reads as given there, and every other slot as `S` reads it. Its `$with` setters take what `S`'s take. Each returns the node with the slot read as the value given, as far as the value's type tells, and with the other slots' narrowings kept, except those that setting this slot clears. */
-export type Narrowed<S, R, Reads> = { readonly $with: NarrowedSetters<S, R, Reads> } & Omit<S, keyof Reads> & Reads & { readonly [NarrowingMember]?: Admit<R> };
+type NarrowedList<S, R, Reads> = 'items' extends keyof Reads & keyof S
+	? [ListViewOf<S>] extends [never]
+		? never
+		: Pick<R, '$type' & keyof R> & NodeMarker & AdmittedReads<R>
+	: never;
+
+/** A node with more precise slot reads. A list's structural items reflect edits through any alias.
+ * Its builder input still constrains which slots can accept it. The setters keep the narrowings of unrelated slots. */
+export type Narrowed<S, R, Reads> = { readonly $with: NarrowedSetters<S, R, Reads> } & Omit<S, keyof Reads> &
+	([NarrowedList<S, R, Reads>] extends [never]
+		? Reads & { readonly [NarrowingMember]?: Admit<R> }
+		: Omit<Reads, 'items'> & Pick<S, 'items' & keyof S> & { readonly [NarrowingMember]: NarrowedList<S, R, Reads> });
 /** The slots `K` of a node read as `R`, each giving the bound node of the kind `R` names. A project's declaration file names it where it writes out the type of a read. */
 export type NarrowedReads<R, K extends keyof R, ByKindId> = { readonly [P in K]: R[P] extends () => infer X ? () => Resolve<X, ByKindId> : R[P] };
 type MembersOf<S, K extends PropertyKey> = S extends { readonly [P in K]: infer M } ? M : {};
@@ -423,8 +433,17 @@ export type ListView<E, O> = ReadonlyArray<E> & Readonly<ListOptionMembers<O>>;
 type ListOptionMembers<O> = Pick<O, Exclude<keyof O, 'separator'>> & { [K in Extract<keyof O, 'separator'>]: () => O[K] };
 
 type MethodKeys<N> = keyof { [P in keyof N as N[P] extends () => unknown ? P : never]: 1 };
-type Accessors<N, ByKindId> = {
-	[P in MethodKeys<N> as P extends FlatKeyNames<N> | FlatSeatSlots<FlatOf<N>> | BranchNames<BranchOf<N>> ? never : P]: N[P] extends () => infer R
+type StructuralItems<N, ByKindId> = [ListViewOf<N>] extends [never]
+	? {}
+	: N extends { items(): infer Items extends readonly unknown[] }
+		? {
+				/** @deprecated Index the list or iterate it. For structural edits use `draft.items` in `$update` or `$withEdits`. */
+				items(): Resolve<Items, ByKindId>;
+			}
+		: {};
+
+type Accessors<N, ByKindId> = StructuralItems<N, ByKindId> & {
+	[P in MethodKeys<N> as P extends FlatKeyNames<N> | FlatSeatSlots<FlatOf<N>> | BranchNames<BranchOf<N>> | keyof StructuralItems<N, ByKindId> ? never : P]: N[P] extends () => infer R
 		? () => Resolve<R, ByKindId>
 		: never;
 };
@@ -444,7 +463,8 @@ export type AdmittedReads<V> = { readonly [P in NarrowedKeys<V, NarrowingMarkers
 type AdmitNode<V> = V extends { readonly $type: infer Id extends number }
 	? [NarrowedKeys<V, NarrowingMarkers>] extends [never]
 		? { readonly $type: Id } & NodeMarker
-		: { readonly $type: Id } & NodeMarker & AdmittedReads<V>
+		: { readonly $type: Id } & NodeMarker &
+				(AdmittedReads<V> | ('items' extends NarrowedKeys<V, NarrowingMarkers> ? { readonly [NarrowingMember]: AdmittedReads<V> } : never))
 	: V extends readonly unknown[]
 		? { [I in keyof V]: Admit<V[I]> }
 		: V;
