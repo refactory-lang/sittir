@@ -871,9 +871,6 @@
 				]
 			},
 			"a number that isn't whole, or a text the grammar's pattern refuses: the type says number or string": {
-				"comment.block.$value, only a string": [
-					"block_comment.content: text does not match pattern: a"
-				],
 				"literal.number.integer.$value, only a number": [
 					"decimal_integer_literal.content: text does not match pattern: 1.5"
 				],
@@ -1099,6 +1096,7 @@
 		},
 		"unread": [
 			"clause.case.label.default",
+			"comment.block.doc",
 			"declaration.constant",
 			"declaration.constant.private",
 			"declaration.constant.public",
@@ -1197,9 +1195,6 @@
 				]
 			},
 			"a number that isn't whole, or a text the grammar's pattern refuses: the type says number or string": {
-				"comment.block.$value, only a string": [
-					"comment_block.content: text does not match pattern: a"
-				],
 				"literal.character.content, the bare $value of literal.string.escape": [
 					"literal.character.content has no route that seats the text \"'\""
 				],
@@ -1659,9 +1654,6 @@
 				]
 			},
 			"a number that isn't whole, or a text the grammar's pattern refuses: the type says number or string": {
-				"comment.block.$value, only a string": [
-					"comment_arm2.content: text does not match pattern: a"
-				],
 				"literal.number.integer.$value, only a number": [
 					"integer_literal_decimal.content: text does not match pattern: 1.5"
 				],

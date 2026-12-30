@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { allGrammars, grammarPackage, sittirDirOf } from '../../../grammars.ts';
 import { compileGrammar } from '../../compile.ts';
 import { loadGeneratedIdTables } from '../../generated-metadata.ts';
-import { anchoredLeafRegex } from '../leaf-pattern.ts';
+import { anchoredLeafRegex, literalPrefixOf } from '../leaf-pattern.ts';
+import { backtracksExponentially } from '../pattern-ambiguity.ts';
 import { acceptsSomeEndingWith, acceptsSomeStartingWith, admitsInside, armsThrough, breaksStandAlone, carriageReturnsOf, dfaAccepts, endsWithLineBreak, includesNonEmpty, leadingChars, lineBreaksOf, opensLineEnd, patternDfa, patternsMeet, requiresNonSpace, shortestEndings, uniqueShortestAccepted } from '../pattern-automaton.ts';
 import { CharSet, shortestAccepted, type PatternDfa } from '@sittir/model/pattern-automaton';
 import { lineTerminated, lineTerminatedKinds, triviaKinds } from '../trivia.ts';
@@ -345,5 +346,18 @@ describe('uniqueShortestAccepted', () => {
 
 	it('reads nothing when two strings share the shortest length', () => {
 		for (const pattern of ['[\\r\\n]+', 'a|b', '\\s+', '.']) expect(uniqueShortestAccepted(dfa(pattern)), pattern).toBeUndefined();
+	});
+});
+
+describe('an end anchor inside a pattern', () => {
+	const pattern = '^///([^/]|$)';
+
+	it('leaves the literal text before it readable', () => {
+		expect(literalPrefixOf(pattern)).toBe('///');
+	});
+
+	it('is still a pattern no automaton is built for, and no backtracking answer is given for', () => {
+		expect(patternDfa(pattern)).toBeUndefined();
+		expect(backtracksExponentially('(a|$)b')).toBeUndefined();
 	});
 });

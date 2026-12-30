@@ -153,7 +153,7 @@ export const _slotRe_buildHexFloatingPointLiteral_content =
 	/^(?:(?:0[xX]([0-9a-fA-F]+(_+[0-9a-fA-F]+)*\.?|([0-9a-fA-F]+(_+[0-9a-fA-F]+)*)?\.[0-9a-fA-F]+(_+[0-9a-fA-F]+)*)[pP][+-]?[0-9]+(_+[0-9]+)*))$/u;
 export const _slotRe_buildHexFloatingPointLiteral_suffix = /^(?:f|F|d|D)$/u;
 export const _slotRe_buildLineComment_content = /^(?:(?:[^\n]*))$/u;
-export const _slotRe_buildBlockComment_content = /^(?:(?:[^*]*\*+([^/*][^*]*\*+)*))$/u;
+export const _slotRe_buildBlockComment_content = /^(?:(?:([^*]|\*+[^*/])*\**))$/u;
 export const _slotRe_buildCharacterLiteralPlain_content = /^(?:(?:[^\\'\r\n]))$/u;
 export const _slotRe_buildCharacterLiteralEscapedSimple_content = /^(?:(?:[bstnfr"'\\]))$/u;
 export const _slotRe_buildCharacterLiteralEscapedOctal_content = /^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u;
@@ -194,9 +194,9 @@ export const _slotRe_buildEscapeSequenceLineBreak_content = /^(?:(?:\r?\n|\r))$/
 export const _delimited_buildBlockComment: DelimitedSpec = {
 	kind: 'block_comment',
 	id: TSKindId.BlockComment as const,
-	excluded: /[\u{a}\u{d}\u{2f}]/u,
+	excluded: /[\u{a}\u{d}\u{2a}]/u,
 	open: '/*',
-	close: '/',
+	close: '*/',
 	host: '$r'
 };
 export const _delimited_buildCharacterLiteralEscapedSimple: DelimitedSpec = {
@@ -1800,7 +1800,7 @@ export function buildBlockComment$data(input: string, affix: boolean): Pick<T.Bl
 	if (!affix) {
 		if (typeof input !== 'string')
 			throw new Error(`block_comment.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '/*', '/', 'block_comment');
+		value = unaffixed(input, '/*', '*/', 'block_comment');
 	}
 	const _content = value;
 	if (typeof _content !== 'string')

@@ -18,7 +18,7 @@ waits for.
 | Column | What stands there |
 |---|---|
 | Needs you | a decision only the user makes: a merge, a change to the API or to behaviour, a ceiling, a deletion, a priority |
-| In progress | someone is working on it now |
+| In progress | someone is working on it now, and its draft PR is open (rule 23 of `.claude/peers.md`) |
 | Next | ready to start |
 | Waiting | decided, but held behind something else; "Waits for" says what |
 | Later | valid, not scheduled |

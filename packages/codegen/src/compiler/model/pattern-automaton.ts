@@ -26,9 +26,10 @@ type Node =
 	| { readonly type: 'set'; readonly set: CharSet }
 	| { readonly type: 'seq'; readonly items: readonly Node[] }
 	| { readonly type: 'alt'; readonly arms: readonly Node[] }
-	| { readonly type: 'repeat'; readonly item: Node; readonly min: number; readonly max: number | undefined };
+	| { readonly type: 'repeat'; readonly item: Node; readonly min: number; readonly max: number | undefined }
+	| { readonly type: 'end' };
 
-class UnsupportedPattern extends Error {}
+export class UnsupportedPattern extends Error {}
 
 class PatternParser {
 	private at = 0;
@@ -121,8 +122,9 @@ class PatternParser {
 			case '\\':
 				return { type: 'set', set: this.escape(false) };
 			case '^':
-			case '$':
 				throw new UnsupportedPattern('anchor');
+			case '$':
+				return { type: 'end' };
 			case '*':
 			case '+':
 			case '?':
@@ -236,6 +238,8 @@ class NfaBuilder {
 			case 'set':
 				this.states[from]!.edges.push({ set: node.set, to });
 				return;
+			case 'end':
+				throw new UnsupportedPattern('anchor');
 			case 'seq': {
 				let at = from;
 				node.items.forEach((item, i) => {

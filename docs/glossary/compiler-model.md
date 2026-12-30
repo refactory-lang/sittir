@@ -4689,11 +4689,11 @@ The exact set of a `\p{…}` property body, enumerated by testing every non-surr
 
 ### `packages/codegen/src/compiler/model/pattern-automaton.ts::Node`
 
-The parsed pattern: a character `set`, a `seq` of items, an `alt` of arms, or a `repeat` of an item between `min` and `max` times (`max` undefined for unbounded).
+The parsed pattern: a character `set`, a `seq` of items, an `alt` of arms, a `repeat` of an item between `min` and `max` times (`max` undefined for unbounded), or `end`, the `$` anchor. An `end` is read so that the text before it can be told (`literalPrefixOf`); no machine is built from it.
 
 ### `packages/codegen/src/compiler/model/pattern-automaton.ts::UnsupportedPattern`
 
-The parser's signal for syntax the automaton does not read (lookaround, backreferences, word boundaries, anchors, a dangling quantifier, or an unclosed group or class). `patternDfa` catches only this error and returns `undefined`; any other error propagates.
+The signal for syntax no machine is built from: what the parser does not read (lookaround, backreferences, word boundaries, a `^` anchor, a dangling quantifier, or an unclosed group or class), and a `$` anchor when a machine reaches its node. `patternDfa` and `backtracksExponentially` answer `undefined` on it; any other error propagates.
 
 ### `packages/codegen/src/compiler/model/pattern-automaton.ts::PatternParser`
 
