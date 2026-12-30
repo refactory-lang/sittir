@@ -4388,6 +4388,10 @@ What a rebuild constructs around an existing node, as sorted, distinct kind ids:
 
 The grammar's list kinds as sorted kind ids: every `AssembledList` the model holds with a kind id. A list node's items reach the parent's delimiters, so its own sides are the whitespace between those delimiters and its edge items. A construct that holds an array between delimiters of its own, such as a string around its fragments, is a different model class and is not in the set. Emitted once per grammar as the native `SURFACE_KINDS.lists` (`emitKindIdRust`), where the trivia table gives a comment at a list node's edge to the item ending or starting there, since the surface exposes the items in the list's place.
 
+### `packages/codegen/src/emitters/wrap.ts::isNamedByParser`
+
+Whether the parser shows a kind as a named node: not an anonymous token, and not hidden.
+
 ### `packages/codegen/src/emitters/wrap.ts::layoutMemberKindIds`
 
 The grammar's extras that are layout members (`continuationTriviaKinds`, python's line continuation) as sorted kind ids. Emitted as the native `SURFACE_KINDS.layout`: the trivia table places such an extra as layout, like a run of whitespace, and a side holds it as its whitespace member with its text.
@@ -7172,6 +7176,10 @@ A slot's `through`, from `chainStepsOf`: each node's kind id and slot number, an
 ### `packages/codegen/src/emitters/client-utils.ts::heldTypesOf`
 
 The ids of the kinds a slot's accessor can give: those the last slot it reads through holds, a supertype or an enum as its members. Every kind an item of the slot can be has an id, since a condition on the items would otherwise never be about it, so one without stops the build.
+
+### `packages/codegen/src/emitters/client-utils.ts::namedUnitsAt`
+
+The words a slot shows as named, by the kind number a node holds them as. A query returns such a word, and leaves out any other word the slot holds. It is an answer of the slot, not of the word: rust's `+` is one as the content of a macro's tokens and none as the operator of `a + b`. Two sources make it, the same two the native walk reads (`CellShape::shows_named`): a word whose own kind, or whose enum of words, the parser names, and a token the slot shows under a named kind (`listedTokens`). An enum is kept whole until its name is asked, as its members alone have none. `namedUnitKindIds` is the list over the whole grammar, which answers a different question and disagrees with it in four languages.
 
 ### `packages/codegen/src/emitters/client-utils.ts::holdingBoth`
 
@@ -14358,6 +14366,10 @@ Builds attribute arguments (`RustArgumentInput`). `either` gives a single value 
 ### `packages/codegen/src/emitters/node-projection.ts::kindArg`
 
 A kind's constant as an attribute argument, `kind::X`.
+
+### `packages/codegen/src/emitters/node-projection.ts::listedTokens`
+
+The anonymous tokens a slot shows under a visible named kind, as regex's `-` under `class_character` at the ends of a range. The reader's `listed` argument and `client-utils.ts::namedUnitsAt` both take it.
 
 ### `packages/codegen/src/emitters/rust-arguments.ts::orderedKindIds`
 

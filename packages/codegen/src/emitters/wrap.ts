@@ -35,7 +35,7 @@ export function unitKindIds(nodeMap: NodeMap): number[] {
 	return unitKindIdsWhere(nodeMap, () => true);
 }
 
-const isNamedByParser = (node: AssembledNode): boolean => node.kindEntry?.anon !== true && node.kindEntry?.hidden !== true;
+export const isNamedByParser = (node: AssembledNode): boolean => node.kindEntry?.anon !== true && node.kindEntry?.hidden !== true;
 
 export function namedUnitKindIds(nodeMap: NodeMap): number[] {
 	const members = [...nodeMap.nodes.values()].flatMap((node) => {

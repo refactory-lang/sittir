@@ -3,7 +3,7 @@ import type { QuerySlotInput, UtilsEmitInput } from './inputs/utils.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { innerRegions, whitespaceTrivia, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import { expandToConcreteParseKinds, type WireRoutes } from './shared.ts';
-import { AssembledSupertype, isMultiple, spelledReadOf, storageNodeOf, valueParseKindsOf, valueParseLabelsOf, type AssembledNode, type AssembledNonterminal } from '../compiler/model/node-map.ts';
+import { AssembledEnum, AssembledSupertype, isMultiple, spelledReadOf, storageNodeOf, valueParseKindsOf, valueParseLabelsOf, type AssembledNode, type AssembledNonterminal } from '../compiler/model/node-map.ts';
 import { storageKeyOf } from '@sittir/model/node-map';
 import { findKindEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { membershipKindsOf } from './membership.ts';
@@ -14,7 +14,8 @@ import type { TypeExpression } from './inputs/type-expression.ts';
 import { typeIdentifier, unionType } from './type-expression.ts';
 import { nodeSlotNumbers } from './render-module.ts';
 import { EmitCollector, emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
-import { layoutTriviaKindIds, namedUnitKindIds, rebuildWrapperKindIds } from './wrap.ts';
+import { isNamedByParser, layoutTriviaKindIds, namedUnitKindIds, rebuildWrapperKindIds } from './wrap.ts';
+import { listedTokens } from './node-projection.ts';
 import { compareOrdinal } from '../util/ordinal.ts';
 import { keywordPresenceKind, keywordPresenceStorage } from '../compiler/model/field-storage.ts';
 
@@ -69,6 +70,17 @@ export function heldTypesOf(holder: AssembledNode, slot: AssembledNonterminal, n
 		return id;
 	};
 	return [...new Set(held.map(idOf))].sort((a, b) => a - b);
+}
+
+export function namedUnitsAt(slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly number[] {
+	const held = expandToConcreteParseKinds(valueParseKindsOf(slot), nodeMap).flatMap((kind) => {
+		const node = nodeMap.nodes.get(kind) ?? nodeMap.nodes.get(findKindEntry(kindEntries, kind)?.kind ?? kind);
+		if (node === undefined || !isNamedByParser(node)) return [];
+		const storage = storageNodeOf(node);
+		if (storage instanceof AssembledEnum) return storage.resolvedKindIds;
+		return storage.unit && node.kindId !== undefined ? [node.kindId] : [];
+	});
+	return [...new Set([...held, ...listedTokens(slot, { kindEntries })])].sort((a, b) => a - b);
 }
 
 const withoutHeld = ({ held: _, ...slot }: QuerySlotInput): QuerySlotInput => slot;
