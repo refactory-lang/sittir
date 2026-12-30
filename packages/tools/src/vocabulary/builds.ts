@@ -5,7 +5,7 @@ import { bindingsPath, compositionOf, composedFeatures, type VocabularySource, b
 import { allGrammars, grammarPackageDir, sittirDirOf } from '@sittir/codegen/grammars';
 import { type GrammarName, PORTABLE_READ_TABLE_FILE, PORTABLE_TABLE_FILE } from '@sittir/model/grammars';
 import type { PortableReadTable } from '@sittir/model/portable-read-table';
-import type { PortableBuildTable } from '@sittir/model/portable-table';
+import { emptyListsKeptApart, type PortableBuildTable } from '@sittir/model/portable-table';
 import { composes, type Plan } from './plan.ts';
 
 export interface LanguagePaths {
@@ -13,6 +13,7 @@ export interface LanguagePaths {
 	readonly features: ReadonlySet<string>;
 	readonly built: ReadonlySet<string>;
 	readonly takingText: ReadonlySet<string>;
+	readonly emptyListsKeptApart: ReadonlyMap<string, readonly string[]>;
 }
 
 export interface WithheldBuild {
@@ -38,8 +39,15 @@ function functionsUnder(tree: object, at: string): (readonly [path: string, held
 	});
 }
 
+const generatedTable = <T>(grammar: GrammarName, file: string): T => JSON.parse(readFileSync(join(sittirDirOf({ dir: grammarPackageDir(grammar) }), file), 'utf8')) as T;
+
+function keptApartBy(grammar: GrammarName): ReadonlyMap<string, readonly string[]> {
+	const { paths } = generatedTable<PortableBuildTable>(grammar, PORTABLE_TABLE_FILE);
+	return new Map(Object.entries(paths).map(([path, row]) => [path, emptyListsKeptApart(row)]));
+}
+
 function fixedTexts(grammar: GrammarName): readonly string[] {
-	const table = <T>(file: string): T => JSON.parse(readFileSync(join(sittirDirOf({ dir: grammarPackageDir(grammar) }), file), 'utf8')) as T;
+	const table = <T>(file: string): T => generatedTable<T>(grammar, file);
 	const claimed = Object.values(table<PortableBuildTable>(PORTABLE_TABLE_FILE).paths).flatMap(({ arms }) => arms.flatMap(({ text }) => (text === undefined ? [] : [text])));
 	return [...new Set([...Object.values(table<PortableReadTable>(PORTABLE_READ_TABLE_FILE).fixedText), ...claimed])];
 }
@@ -58,9 +66,16 @@ export async function languagePaths(source: VocabularySource): Promise<readonly 
 			const { portableStructures } = await generated<{ readonly portableStructures: (is: object, kinds: object) => { readonly is: object } }>(grammar, 'structures.ts');
 			const texts = fixedTexts(grammar);
 			const takingText = functionsUnder(portableStructures(portableGuards({}), portableKinds).is, '').flatMap(([path, guard]) => (texts.some((text) => guard(text) === true) ? [path] : []));
-			return { grammar, features: featuresOf(compositionOf(grammar)), built: new Set(functionsUnder(portableBuild, '').map(([path]) => path)), takingText: new Set(takingText) };
+			return { grammar, features: featuresOf(compositionOf(grammar)), built: new Set(functionsUnder(portableBuild, '').map(([path]) => path)), takingText: new Set(takingText), emptyListsKeptApart: keptApartBy(grammar) };
 		})
 	);
+}
+
+export function keptApartReport(languages: readonly LanguagePaths[]): Readonly<Record<string, readonly string[]>> {
+	const found = new Map<string, Set<string>>();
+	for (const language of languages)
+		for (const [path, slots] of language.emptyListsKeptApart) for (const slot of slots) (found.get(path) ?? found.set(path, new Set()).get(path)!).add(slot);
+	return Object.fromEntries([...found].sort(([a], [b]) => byCodepoint(a, b)).map(([path, slots]) => [path, [...slots].sort(byCodepoint)]));
 }
 
 export function withheldBuilds(p: Plan, languages: readonly LanguagePaths[]): readonly WithheldBuild[] {

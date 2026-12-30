@@ -5,9 +5,12 @@ import { bareNodeKindsOf } from '../from.ts';
 import { storageNodeOf } from '../node-map.ts';
 
 const RULES = [
-	'source: ($) => repeat(choice($.rule, $.entry))',
+	'source: ($) => repeat(choice($.rule, $.entry, $.tag))',
 	"rule: ($) => seq('case', field('body', choice($.expression_statement, $.throw_statement, $.block)))",
 	"entry: ($) => seq('let', field('key', choice($.quoted, $.computed)))",
+	"tag: ($) => seq('@', field('mark', choice($.outer, $.inner)))",
+	"outer: ($) => seq('#', field('held', $.quoted))",
+	"inner: ($) => seq('!', field('held', $.quoted))",
 	"block: ($) => seq('{', repeat(field('statements', choice($.expression_statement, $.throw_statement))), '}')",
 	"expression_statement: ($) => seq(field('expression', choice($.call, $.update)), ';')",
 	"throw_statement: ($) => seq('throw', field('expression', $._expression), ';')",
@@ -35,6 +38,11 @@ describe('a lone node in a slot that declares a default', () => {
 
 	it('goes into another kind that takes none of the nodes the default takes', async () => {
 		expect(await nodesTakenAt(DEFAULTS, 'entry', 'key')).toEqual(['call', 'fragment', 'sum', 'update']);
+	});
+
+	it('goes into the default through what the default holds', async () => {
+		expect(await nodesTakenAt('', 'tag', 'mark')).toEqual([]);
+		expect(await nodesTakenAt("edits: { tag: { 'mark:/(outer)': arm.default } }", 'tag', 'mark')).toEqual(['fragment', 'quoted']);
 	});
 
 	it('goes nowhere where no default is declared and the only kind that can hold it writes a word', async () => {

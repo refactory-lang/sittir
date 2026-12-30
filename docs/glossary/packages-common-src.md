@@ -318,11 +318,11 @@ The `where` step: the plan its callback records for each kind, kept with the ste
 
 ### `packages/common/src/query.ts::run`
 
-Iterates a view. It splits the plan, runs the early steps over entries (a kind, an address and a way to hydrate) from the source, and hydrates only what survives them. It then runs the late steps over nodes. Being a generator, it stops pulling as soon as the consumer stops.
+Iterates a view. It splits the plan, runs the early steps over entries (a kind, an address and a way to hydrate) from the source, and hydrates only what survives them. It then runs the late steps over nodes. An edit of the tree ends the view: each hit is refused once the tree the query began in was changed (`hydrated`), also one its batch had fetched. Being a generator, it stops pulling as soon as the consumer stops.
 
 ### `packages/common/src/query.ts::slotEntries`
 
-The entries of a slot source (`viewedItems`). A slot's items are already read with their node, so the early steps run over them in memory, and `where` runs as one native call per kind.
+The entries of a slot source (`viewedItems`). A slot's items are already read with their node, so the early steps run over them in memory, and `where` runs as one native call per kind. Refused, as a walk is, once the tree the query began in was changed.
 
 ### `packages/common/src/query.ts::viewedItems`
 
@@ -338,7 +338,7 @@ The leading run of `ofKinds` and `where` steps that can go into the native walk.
 
 ### `packages/common/src/query.ts::batches`
 
-Calls the native walk repeatedly, for one node and then for `BATCH_GROWTH` times as many at each call up to `LARGEST_BATCH`, resuming from the cursor each call returns. One batch of entries is yielded per call, so a terminal that has its answer makes no further calls. Each batch becomes entries through `entriesOf`. In arena storage a call is refused once the tree the query began in was changed (`refuseExpiredLink`), before any record of it is read; in object storage the walk goes on over the tree as it was, whose nodes no `$update` takes.
+Calls the native walk repeatedly, for one node and then for `BATCH_GROWTH` times as many at each call up to `LARGEST_BATCH`, resuming from the cursor each call returns. One batch of entries is yielded per call, so a terminal that has its answer makes no further calls. Each batch becomes entries through `entriesOf`. A call is refused once the tree the query began in was changed (`refuseEnded`), before any node of it is read. In arena storage a release refuses it too, since the records are gone.
 
 ### `packages/common/src/query.ts::entriesOf`
 
@@ -2261,6 +2261,8 @@ The refusal of a structure that no form of a path builds, in the one wording eve
 
 Refuses a structure that states something its builder doesn't place: a slot, a modifier in `$modifiers`, or a fact in `$at`. A key that holds a `null` is refused too, a list's and a `$` key's alike (`unbuilt`). What this check doesn't look at, a list's items and a slot left out, the slot functions refuse: each asks for `null` and `undefined` once a value is neither text, number nor node. A generated build calls it first, with the three lists of what the function it stands in places, so a misspelled name is an error that names it and not a detail missing from the output. The lists are the function's and not the path's: a holder that writes a modifier itself (python's class, for `override`) takes it off the structure before it calls the function for what it holds. Every other key counts as a slot, `$value` and a misspelled `$modifers` too; only `$path` is left to the caller. A key whose value is `undefined` is not stated. `$modifiers` given as one text, which only untyped code can do, is read as a list of one. A text or a number has nothing to refuse.
 
+`lacked` answers for a key the form doesn't hold, and is asked for no other: `undefined` where the key is no list the path lacks, else why a list with items is refused there, or `null` where there is nothing to name. Such a list, empty, states nothing and passes. The generated build writes one per path, a `switch` on the slot, for the lists a surrounding node holds and the lists the language's build lacks.
+
 ### `packages/common/src/portable/structures.ts::refuseOtherPath`
 
 Refuses a `null` in place of the structure, and a structure given to the build function of `path` whose `$path` names another path, or the same one by its short name: a build at the root has no slot that could tell what a short name means. Leaving `$path` out is fine. A bare value in place of the structure is refused by name too: a text unless `texts` holds it (`true` where the path takes any text), and a number, a boolean, a list or nothing always. A nested structure doesn't come here, since the slot that holds it chooses the function by its `$path`.
@@ -2949,9 +2951,17 @@ The root of the tree a link belongs to: up from the link's own root through ever
 
 Whether the view a link reached was read before an edit changed its tree, or the tree of a holder its root was placed in since. It looks at no link while no root was replaced (`giveOwner`).
 
+### `packages/common/src/handle.ts::refuseEditedLink`
+
+Refuses a route of object storage once an edit replaced the root it leads to, and lets one through whose tree was only released: such a tree's nodes still hold their data, so a query over it goes on (`query.ts::refuseEnded`). The start of a released tree is marked by `born`, and one an edit replaced keeps the count it was made at.
+
 ### `packages/common/src/handle.ts::refuseExpiredLink`
 
 Refuses a view reached by `link` once its tree changed, or ended, in the words its owner has for that (`TreeOwner`). An arena read asks it where it already checks for a release, and only when the release count moved, which an update makes it do, so a read with nothing released since costs nothing more. An object-storage read never asks it: such a view reads on from the data it holds, and only an edit refuses it.
+
+### `packages/common/src/handle.ts::rootChanges`
+
+How many roots an edit has replaced and how many have ended since the process started, over all trees. It never falls. A walk that saw no change of it since its last check knows that its own tree has not been edited, so a hit costs one comparison (`query.ts::hydrated`).
 
 ### `packages/common/src/handle.ts::refuseExpired`
 
