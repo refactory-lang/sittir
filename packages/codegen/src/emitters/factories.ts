@@ -2532,7 +2532,10 @@ function withLinesAfter(backend: Backend, text: string, after: readonly string[]
 export function builderArityOf(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): number | undefined {
 	if (!isAuthoredCompound(node)) return undefined;
 	const surface = resolveFactorySurface(node, nodeMap, kindEntries);
-	const forwarded = forwardedConstruction(node, surface, nodeMap, kindEntries);
+	return arityOfConstruction(node, surface, forwardedConstruction(node, surface, nodeMap, kindEntries), nodeMap, kindEntries);
+}
+
+function arityOfConstruction(node: FieldCarryingNode | AssembledAlias<FieldCarryingNode>, surface: FactorySurface, forwarded: ForwardedConstruction | null, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): number | undefined {
 	if (forwarded !== null) return arityOf(forwarded.overloads);
 	if (surface.leadingOptions !== undefined || surface.spreadFacts?.multiple === true) return undefined;
 	if (ownTextLeaf(node) !== undefined) return 2;
@@ -2715,7 +2718,7 @@ function fieldCarryingFactoryText(
 				];
 	if (backend.name === 'drafts') lines.splice(0, lines.length - 1);
 	else lines.push(HANDLE_LINE);
-	const arity = builderArityOf(node, nodeMap, kindEntries);
+	const arity = arityOfConstruction(node, surface, forwarded, nodeMap, kindEntries);
 	const takes = forwarded !== null ? undefined : arity;
 	const countAt = lines.length;
 	const dataHead: string[] =

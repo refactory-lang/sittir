@@ -13880,6 +13880,10 @@ The value a kind-enum slot takes for a bare text with no value in hand: the gene
 
 The lines of a builder's shared data function that check the parts of the kind's optional group under `verifyStructure: 'runtime'`. A lexed kind has its text made of the stored parts matched against its whole-token pattern (`admitText`), and before that an option that spells the group is refused where the group is absent (`admitGroup`). A kind with no pattern has only the second check, over the group's slots. Each is an optional call on the handle, so with the check off no argument is evaluated. The lines sit in the data function because both storages' builders, the setters that rebuild and the draft builders all run it.
 
+### `packages/codegen/src/emitters/factories.ts::arityOfConstruction`
+
+`builderArityOf` from a surface and a forwarded construction the caller already holds. Resolving a forwarded construction walks every kind it forwards to, so the builder emitter, which has both in hand, does not resolve them a second time.
+
 ### `packages/codegen/src/emitters/factories.ts::builderArityOf`
 
 How many arguments the public builder of `node` takes, or `undefined` when it takes any number (items, leading options) or the kind is not a compound with a builder of its own. A builder that forwards to another takes the most any of its declared signatures takes, and an affixed text builder takes its input and the affix flag. The builder emitter writes this count into the builder's check, and the route emitter reads it to know whether a parent has an options place, so the two cannot disagree.
