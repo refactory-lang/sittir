@@ -721,6 +721,7 @@ module.exports.CELL_BLANK_UNIT = nativeBinding.CELL_BLANK_UNIT
 module.exports.COUNT_OWNED = nativeBinding.COUNT_OWNED
 module.exports.COUNT_SATURATED = nativeBinding.COUNT_SATURATED
 module.exports.descendants = nativeBinding.descendants
+module.exports.descendantsOfEach = nativeBinding.descendantsOfEach
 module.exports.disposeTree = nativeBinding.disposeTree
 module.exports.engineStamp = nativeBinding.engineStamp
 module.exports.externalBuffers = nativeBinding.externalBuffers

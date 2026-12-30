@@ -362,6 +362,16 @@ export declare const COUNT_SATURATED: number
 export declare function descendants(from: string, kinds: Array<import('../src/types.ts').TSKindId> | undefined | null, resume: Array<ChildPosition> | undefined | null, limit: number, plan?: string | undefined | null, depth?: number | undefined | null): string
 
 /**
+ * One batch of the walk `descendants` makes, under each node
+ * `starts` names in turn (a JSON array of `query::Address`, all in
+ * one tree), each start itself a hit too where it passes. `resume`
+ * is the start and the path an earlier batch stopped at. As JSON
+ * `{ parts, resume }` (`query::StartsBatch`). Refuses what
+ * `descendants` refuses.
+ */
+export declare function descendantsOfEach(starts: string, kinds: Array<import('../src/types.ts').TSKindId> | undefined | null, resumeStart: number | undefined | null, resumePath: Array<ChildPosition> | undefined | null, limit: number, plan?: string | undefined | null): string
+
+/**
  * Drop one tree, giving back what it reported to V8.
  * Called from the boundary's `FinalizationRegistry` once JavaScript
  * has collected the last object naming it. Unknown ids are not an

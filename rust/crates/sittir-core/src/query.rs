@@ -22,6 +22,35 @@ pub struct DescendantBatch {
     pub routes: Vec<i64>,
 }
 
+/// One batch of [`crate::engine::ParsedTree::descendants_of_each`]: what each
+/// start gave, in the order of the starts, and where to go on. A start that
+/// gave nothing is left out.
+#[derive(serde::Serialize)]
+pub struct StartsBatch {
+    pub parts: Vec<StartHits>,
+    pub resume: Option<StartsResume>,
+}
+
+/// What the start at `start` among a batch's starts gave: whether it is a hit
+/// itself, and the items under it with the route from it to each
+/// ([`BatchRoutes`]).
+#[derive(serde::Serialize)]
+pub struct StartHits {
+    pub start: u32,
+    pub own: bool,
+    pub items: Vec<QueryItem>,
+    pub prefixes: Vec<i64>,
+    pub routes: Vec<i64>,
+}
+
+/// Where a walk over several starts stopped: in the start at `start`, after
+/// the node `path` leads to, which is the start itself when it is empty.
+#[derive(serde::Serialize)]
+pub struct StartsResume {
+    pub start: u32,
+    pub path: Vec<crate::types::ChildPosition>,
+}
+
 /// The routes from a walk's start to the items of one batch, their common
 /// steps once.
 ///

@@ -596,6 +596,35 @@ macro_rules! napi_engine {
             })
         }
 
+        /// One batch of the walk `descendants` makes, under each node
+        /// `starts` names in turn (a JSON array of `query::Address`, all in
+        /// one tree), each start itself a hit too where it passes. `resume`
+        /// is the start and the path an earlier batch stopped at. As JSON
+        /// `{ parts, resume }` (`query::StartsBatch`). Refuses what
+        /// `descendants` refuses.
+        #[::napi_derive::napi]
+        pub fn descendants_of_each(
+            env: ::napi::Env,
+            starts: String,
+            #[napi(ts_arg_type = "Array<import('../src/types.ts').TSKindId> | undefined | null")] kinds: Option<Vec<$crate::types::KindId>>,
+            resume_start: Option<u32>,
+            resume_path: Option<Vec<$crate::types::ChildPosition>>,
+            limit: f64,
+            plan: Option<String>,
+        ) -> ::napi::Result<String> {
+            let limit: u32 = $crate::napi_engine::checked_whole(limit, "limit")?;
+            let plan = plan.map(|json| $crate::napi_engine::compile_plan(&json)).transpose()?;
+            let starts: Vec<$crate::query::Address> = ::serde_json::from_str(&starts).map_err(|e| ::napi::Error::from_reason(e.to_string()))?;
+            let Some(first) = starts.first() else { return Err(::napi::Error::from_reason("descendantsOfEach takes at least one start")) };
+            let kinds = kinds.unwrap_or_default();
+            let (tree_id, _) = $crate::engine::decode_handle(first.tree_handle());
+            with_live_tree(&env, tree_id, |parsed| {
+                let resume = resume_start.zip(resume_path.as_deref());
+                let batch = parsed.descendants_of_each(&starts, &kinds, plan.as_ref(), resume, limit.max(1)).map_err(::napi::Error::from_reason)?;
+                ::serde_json::to_string(&batch).map_err(|e| ::napi::Error::from_reason(e.to_string()))
+            })
+        }
+
         /// The byte offsets of the lines under the node at `index` of the
         /// live tree `treeId` (its root when absent) that begin inside a
         /// token (`byte_facts::ByteFacts::lines`): what anything that

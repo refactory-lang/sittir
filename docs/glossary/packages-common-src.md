@@ -4543,3 +4543,19 @@ The words a side record's link and its leading, trailing and inner row take, one
 ### `packages/common/src/record-cell.ts::wordsFrom`
 
 A copy of `length` words from word `at`, which a later write to the chunk does not change.
+
+### `packages/common/src/query.ts::StartsWalk`
+
+One call of the native walk under several nodes of one tree, the parts an edit left standing as read: the starts, the kinds and the plan every hit must meet, and where the call before stopped. Each start is a hit itself where it passes.
+
+### `packages/common/src/query.ts::StartsResume`
+
+Where a walk over several starts stopped: the start it was in, and the path under it to the last hit, empty when that was the start itself.
+
+### `packages/common/src/query.ts::StartHits`
+
+What one start gave: whether it is a hit itself (`own`), and the hits under it, with their routes from it.
+
+### `packages/common/src/query.ts::StartsBatch`
+
+What one call over several starts gave. A start with no hit is left out. `query.ts::partEntries` puts the hits between the changed nodes JavaScript walked, in the order of the walk.

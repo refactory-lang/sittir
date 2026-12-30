@@ -771,7 +771,7 @@ pub trait Backing<G: EngineGrammar>: Sized {
         depth: Option<u32>,
     ) -> Result<(Vec<Descendant>, Option<Vec<ChildPosition>>), String> {
         let mut items = Vec::new();
-        let resume = self.each_descendant_under(nodes, index, kinds, plan, resume, limit, depth, &mut |_, _, item| items.push(item))?;
+        let resume = self.each_descendant_under(nodes, index, false, kinds, plan, resume, limit, depth, &mut |_, _, item| items.push(item))?;
         Ok((items, resume))
     }
 
@@ -789,11 +789,13 @@ pub trait Backing<G: EngineGrammar>: Sized {
     /// The walk `descendants_under` makes, giving `found` each item as the
     /// walk stands on it, with the children of each node the walk is inside
     /// and where it is among them, and answering the path to resume after.
+    /// `own` makes the start an item too, the first, with no children above it.
     #[allow(clippy::too_many_arguments, reason = "the walk's start, then its filters, then where it stops, then what takes its items")]
     fn each_descendant_under(
         &self,
         nodes: &mut Navigation<'_>,
         index: NodeIndex,
+        own: bool,
         kinds: &[KindId],
         plan: Option<&Plan>,
         resume: Option<&[ChildPosition]>,
@@ -825,6 +827,13 @@ pub trait Backing<G: EngineGrammar>: Sized {
             levels.push((kids, at));
         }
         let path = |levels: &[Level]| levels.iter().map(|&(_, at)| ChildPosition(crate::types::narrow(at))).collect();
+        if own && (kinds.is_empty() || kinds.contains(&stamp(&start))) && plan.is_none_or(|plan| plan.holds(nodes, &start, stamp(&start), &query)) {
+            found(nodes, &levels, Descendant::Node(start));
+            items += 1;
+            if items >= limit {
+                return Ok(Some(path(&levels)));
+            }
+        }
         if start.error() {
             return Ok(None);
         }
@@ -1647,10 +1656,59 @@ impl<G: EngineGrammar> ParsedTree<G> {
     pub fn descendants(&self, from: Address, kinds: &[KindId], plan: Option<&Plan>, resume: Option<&[ChildPosition]>, limit: u32, depth: Option<u32>) -> Result<DescendantBatch, String> {
         let mut nodes = Backing::nodes(self);
         let index = self.index_in(&mut nodes, from)?;
+        let (hits, resume) = self.hits_under(&mut nodes, index, false, kinds, plan, resume, limit, depth)?;
+        Ok(DescendantBatch { items: hits.items, resume, origin: encode_handle(self.tree_id, index), prefixes: hits.prefixes, routes: hits.routes })
+    }
+
+    /// The walk [`Self::descendants`] makes under each of `starts` in turn,
+    /// each start itself a hit too where it is of `kinds` and `plan` holds on
+    /// it, up to `limit` hits in all. `resume` is where the batch before
+    /// stopped ([`crate::query::StartsResume`]).
+    ///
+    /// # Errors
+    ///
+    /// An address that names no node of this tree, and a resume path that
+    /// leaves it.
+    pub fn descendants_of_each(&self, starts: &[Address], kinds: &[KindId], plan: Option<&Plan>, resume: Option<(u32, &[ChildPosition])>, limit: u32) -> Result<crate::query::StartsBatch, String> {
+        let mut nodes = Backing::nodes(self);
+        let mut parts = Vec::new();
+        let mut left = limit;
+        for (start, &from) in (0u32..).zip(starts).skip(resume.map_or(0, |(start, _)| start as usize)) {
+            let index = self.index_in(&mut nodes, from)?;
+            let inside = resume.filter(|&(stopped, _)| stopped == start).map(|(_, path)| path);
+            let (hits, stopped) = self.hits_under(&mut nodes, index, inside.is_none(), kinds, plan, inside, left, None)?;
+            left = left.saturating_sub(crate::types::narrow(hits.items.len() + usize::from(hits.own)));
+            if hits.own || !hits.items.is_empty() {
+                parts.push(crate::query::StartHits { start, ..hits });
+            }
+            if let Some(path) = stopped {
+                return Ok(crate::query::StartsBatch { parts, resume: Some(crate::query::StartsResume { start, path }) });
+            }
+        }
+        Ok(crate::query::StartsBatch { parts, resume: None })
+    }
+
+    #[allow(clippy::too_many_arguments, reason = "the walk's own arguments")]
+    fn hits_under(
+        &self,
+        nodes: &mut Navigation<'_>,
+        index: NodeIndex,
+        own: bool,
+        kinds: &[KindId],
+        plan: Option<&Plan>,
+        resume: Option<&[ChildPosition]>,
+        limit: u32,
+        depth: Option<u32>,
+    ) -> Result<(crate::query::StartHits, Option<Vec<ChildPosition>>), String> {
         let ctx = self.read_ctx();
         let mut routes = crate::slot_routes::SlotRoutes::new(self.grammar(), nodes.kid(index));
         let mut items = Vec::new();
-        let resume = self.each_descendant_under(&mut nodes, index, kinds, plan, resume, limit, depth, &mut |nodes, levels, item| {
+        let mut own_hit = false;
+        let resume = self.each_descendant_under(nodes, index, own, kinds, plan, resume, limit, depth, &mut |nodes, levels, item| {
+            if levels.is_empty() {
+                own_hit = true;
+                return;
+            }
             items.push(match item {
                 Descendant::Node(kid) => {
                     routes.node(levels);
@@ -1663,7 +1721,7 @@ impl<G: EngineGrammar> ParsedTree<G> {
             });
         })?;
         let crate::query::BatchRoutes { prefixes, routes } = routes.finish();
-        Ok(DescendantBatch { items, resume, origin: encode_handle(self.tree_id, index), prefixes, routes })
+        Ok((crate::query::StartHits { start: 0, own: own_hit, items, prefixes, routes }, resume))
     }
 
     /// Whether a table the tree counts grew since the last call, and so
@@ -3637,6 +3695,50 @@ mod tests {
         for limit in [1, 2, 3, 4, 16] {
             let batched = walk(&tree, root, &[], None, limit);
             assert_eq!(texts(&tree, &batched), texts(&tree, &all), "limit {limit}");
+        }
+    }
+
+    /// The statements of a file as the starts of one walk give, whatever the
+    /// batch limit, what one walk under the file gives.
+    #[test]
+    fn a_walk_over_every_statement_finds_what_one_over_their_root_does() {
+        let (tree, root) = parsed(FNS);
+        let starts: Vec<_> = tree
+            .descendants(Address::Own { handle: root }, &[], None, None, u32::MAX, Some(1))
+            .expect("walk")
+            .items
+            .iter()
+            .filter_map(|item| if let QueryItem::Node(at) = item { Some(Address::Own { handle: at.handle }) } else { None })
+            .collect();
+        assert!(starts.len() > 2);
+        let name = slots(&[("function_item", 0)]);
+        let named = plan(&format!(r#"{{ "op": "match", {name}, "pattern": "^[ae]$" }}"#));
+        for (kinds, plan) in [(vec![], None), (vec![kind_id("function_item")], None), (vec![kind_id("function_item")], Some(&named))] {
+            let whole = texts(&tree, &walk(&tree, root, &kinds, plan, u32::MAX));
+            for limit in [1, 2, 3, 4, 16, u32::MAX] {
+                let mut found = Vec::new();
+                let mut resume: Option<crate::query::StartsResume> = None;
+                loop {
+                    let at = resume.as_ref().map(|resume| (resume.start, resume.path.as_slice()));
+                    let batch = tree.descendants_of_each(&starts, &kinds, plan, at, limit).expect("walk");
+                    let mut hits = 0;
+                    for part in batch.parts {
+                        if part.own {
+                            let index = decode_handle(starts[part.start as usize].tree_handle()).1;
+                            let node = node_at_index(tree.tree(), index).expect("a start names a node");
+                            found.push(node.utf8_text(FNS.as_bytes()).expect("text").to_string());
+                        }
+                        hits += part.items.len() + usize::from(part.own);
+                        found.extend(texts(&tree, &part.items).into_iter().map(|text| text.to_string()));
+                    }
+                    assert!(hits <= limit as usize);
+                    resume = batch.resume;
+                    if resume.is_none() {
+                        break;
+                    }
+                }
+                assert_eq!(found, whole, "limit {limit}");
+            }
         }
     }
 

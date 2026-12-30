@@ -71,7 +71,32 @@ export interface BatchRoutes {
 	readonly routes: readonly number[];
 }
 
+export interface StartsWalk {
+	readonly starts: readonly NodeAddress[];
+	readonly kinds?: readonly number[] | undefined;
+	readonly plan?: QueryPlan | undefined;
+	readonly resume?: StartsResume | undefined;
+	readonly limit: number;
+}
+
+export interface StartsResume {
+	readonly start: number;
+	readonly path: readonly number[];
+}
+
+export interface StartHits extends BatchRoutes {
+	readonly start: number;
+	readonly own: boolean;
+	readonly items: DescendantBatch['items'];
+}
+
+export interface StartsBatch {
+	readonly parts: readonly StartHits[];
+	readonly resume: StartsResume | null;
+}
+
 export interface TreeQuery {
+	descendantsOfEach?(walk: StartsWalk): StartsBatch;
 	descendants(walk: DescendantWalk, read: ReadIdentity | undefined): DescendantBatch;
 	planHolds(addresses: readonly NodeAddress[], plan: QueryPlan, read: ReadIdentity | undefined): readonly boolean[];
 }
@@ -474,7 +499,11 @@ function* walkEntries(
 	early: readonly Declarative[]
 ): Iterable<readonly Entry[]> {
 	if ('stored' in from) {
-		yield* declarativeSteps(storedEntries(context, from.stored, depth), early, context);
+		if (depth === 1) yield* declarativeSteps(storedEntries(context, from.stored), early, context);
+		else {
+			const pushed = pushdown(context, early);
+			if (pushed !== 'none') yield* declarativeSteps(changedEntries(context, from.stored, early.slice(0, pushed.count), pushed), early.slice(pushed.count), context);
+		}
 		return;
 	}
 	const pushed = pushdown(context, early);
@@ -512,35 +541,117 @@ interface StoredChild {
 	readonly key: string;
 	readonly item: number;
 	readonly link: ObjectLink | null;
-	readonly depth: number;
 }
 
-function* storedEntries({ hooks, start }: Context, from: Held, depth: number | undefined): Iterable<readonly Entry[]> {
-	const pending = storedChildren(hooks, dataOf(from), start.link as ObjectLink | null, 1).reverse();
-	let batch: Entry[] = [];
-	for (let limit = 1; pending.length > 0; ) {
-		const child = pending.pop()!;
-		if (typeof child.held === 'number') batch.push(entryOfItem(child.held));
-		else {
-			const { held, key, item, link, depth: at } = child;
-			const data = dataOf((isCoordinate(held) ? readChild(held) : held) as object);
-			const route = link === null ? null : linked(link, key, item);
-			const view = (): unknown => childView(held, from[HANDLE], route, hooks.view);
-			batch.push({ kind: kindOf(data), address: undefined, node: undefined, stored: { data, route, handle: from[HANDLE], view }, hydrate: view });
-			if (depth === undefined || at < depth) pending.push(...storedChildren(hooks, data, route, at + 1).reverse());
+function storedEntry(context: Context, from: Held, { held, key, item, link }: StoredChild): Entry & { readonly stored?: StoredNode } {
+	if (typeof held === 'number') return entryOfItem(held);
+	const data = dataOf((isCoordinate(held) ? readChild(held) : held) as object);
+	const route = link === null ? null : linked(link, key, item);
+	const view = (): unknown => childView(held, from[HANDLE], route, context.hooks.view);
+	return { kind: kindOf(data), address: undefined, node: undefined, stored: { data, route, handle: from[HANDLE], view }, hydrate: view };
+}
+
+function* storedEntries(context: Context, from: Held): Iterable<readonly Entry[]> {
+	yield storedChildren(context.hooks, dataOf(from), context.start.link as ObjectLink | null).map((child) => storedEntry(context, from, child));
+}
+
+interface ReadPart {
+	readonly tree: TreeHandle;
+	readonly address: NodeAddress;
+	readonly route: ObjectLink;
+	readonly entry: Entry;
+}
+
+function readPartOf({ hooks }: Context, from: Held, { held, key, item, link }: StoredChild): ReadPart | undefined {
+	if (link === null || typeof held !== 'object' || held === null || !isCoordinate(held)) return undefined;
+	const tree = treeOf(held);
+	if (tree?.query?.descendantsOfEach === undefined) return undefined;
+	const route = linked(link, key, item);
+	const address = coordinateAddress(held);
+	return { tree, address, route, entry: { kind: held.$type, address, node: undefined, hydrate: () => childView(held, from[HANDLE], route, hooks.view) } };
+}
+
+type Pushed = { readonly kinds: readonly number[]; readonly plan: QueryPlan | undefined };
+
+function* changedEntries(context: Context, from: Held, steps: readonly Declarative[], pushed: Pushed): Iterable<readonly Entry[]> {
+	const pending = storedChildren(context.hooks, dataOf(from), context.start.link as ObjectLink | null).reverse();
+	for (let limit = 1; pending.length > 0; limit = Math.min(limit * BATCH_GROWTH, LARGEST_BATCH)) {
+		const met: (Entry | ReadPart)[] = [];
+		while (met.length < limit && pending.length > 0) {
+			const child = pending.pop()!;
+			const part = readPartOf(context, from, child);
+			if (part !== undefined) {
+				met.push(part);
+				continue;
+			}
+			const entry = storedEntry(context, from, child);
+			met.push(entry);
+			if (entry.stored !== undefined) pending.push(...storedChildren(context.hooks, entry.stored.data, entry.stored.route).reverse());
 		}
-		if (batch.length < limit) continue;
-		yield batch;
-		batch = [];
-		limit = Math.min(limit * BATCH_GROWTH, LARGEST_BATCH);
+		yield* inOrder(context, met, steps, pushed, limit);
 	}
-	if (batch.length > 0) yield batch;
 }
 
-function storedChildren(hooks: QueryHooks, data: object, link: ObjectLink | null, depth: number): StoredChild[] {
+const isReadPart = (met: Entry | ReadPart): met is ReadPart => 'tree' in met;
+
+function* inOrder(context: Context, met: readonly (Entry | ReadPart)[], steps: readonly Declarative[], pushed: Pushed, limit: number): Iterable<readonly Entry[]> {
+	const kept = new Set([...declarativeSteps([met.filter((each) => !isReadPart(each)) as Entry[]], steps, context)].flat());
+	let entries: Entry[] = [];
+	for (let at = 0; at < met.length; ) {
+		const each = met[at]!;
+		if (!isReadPart(each)) {
+			if (kept.has(each)) entries.push(each);
+			at++;
+			continue;
+		}
+		if (entries.length > 0) yield entries;
+		entries = [];
+		const parts: { readonly part: ReadPart; readonly before: readonly Entry[] }[] = [];
+		let before: Entry[] = [];
+		for (; at < met.length; at++) {
+			const next = met[at]!;
+			if (!isReadPart(next)) {
+				if (kept.has(next)) before.push(next);
+			} else if (next.tree === each.tree) {
+				parts.push({ part: next, before });
+				before = [];
+			} else break;
+		}
+		yield* partEntries(context, parts, pushed, limit);
+		entries = before;
+	}
+	if (entries.length > 0) yield entries;
+}
+
+function* partEntries(context: Context, parts: readonly { readonly part: ReadPart; readonly before: readonly Entry[] }[], { kinds, plan }: Pushed, from: number): Iterable<readonly Entry[]> {
+	const { tree } = parts[0]!.part;
+	const starts = parts.map(({ part }) => part.address);
+	let shown = 0;
+	let resume: StartsResume | undefined;
+	for (let limit = from; ; limit = Math.min(limit * BATCH_GROWTH, LARGEST_BATCH)) {
+		refuseEnded(context.start);
+		const batch = tree.query!.descendantsOfEach!({ starts, kinds: kinds.length > 0 ? kinds : undefined, plan, resume, limit });
+		const entries: Entry[] = [];
+		const showTo = (start: number): void => {
+			for (; shown <= start && shown < parts.length; shown++) entries.push(...parts[shown]!.before);
+		};
+		for (const hits of batch.parts) {
+			const { part } = parts[hits.start]!;
+			showTo(hits.start);
+			if (hits.own) entries.push(part.entry);
+			entries.push(...treeEntries(hits, part.route, tree, context.hooks));
+		}
+		showTo(batch.resume === null ? parts.length - 1 : batch.resume.start);
+		if (entries.length > 0) yield entries;
+		if (batch.resume === null) return;
+		resume = batch.resume;
+	}
+}
+
+function storedChildren(hooks: QueryHooks, data: object, link: ObjectLink | null): StoredChild[] {
 	const children: StoredChild[] = [];
 	const add = (held: unknown, key: string, item: number, words: readonly number[]): void => {
-		if (typeof held === 'number' ? words.includes(held) : typeof held === 'object' && held !== null) children.push({ held, key, item, link, depth });
+		if (typeof held === 'number' ? words.includes(held) : typeof held === 'object' && held !== null) children.push({ held, key, item, link });
 	};
 	hooks.visitStored(
 		kindOf(data) ?? -1,
@@ -551,7 +662,7 @@ function storedChildren(hooks: QueryHooks, data: object, link: ObjectLink | null
 			return true;
 		},
 		(key, held, kind) => {
-			for (let item = 0; item < Number(held ?? 0); item++) children.push({ held: kind, key, item, link, depth });
+			for (let item = 0; item < Number(held ?? 0); item++) children.push({ held: kind, key, item, link });
 			return true;
 		}
 	);
@@ -723,15 +834,13 @@ function entryOfItem(item: unknown): Entry {
 function entriesOf(batch: DescendantBatch, context: Context): readonly Entry[] {
 	const { prefixes, routes, items } = batch as Partial<DescendantBatch>;
 	if (prefixes === undefined || routes === undefined || routes.length !== items?.length) throw new Error(NO_ROUTES);
-	return context.start.arena === undefined ? treeEntries(batch, context.start.link, context) : recordEntries(batch, context.start, context);
+	return context.start.arena === undefined ? treeEntries(batch, context.start.link, nativeOf(context).tree, context.hooks) : recordEntries(batch, context.start, context);
 }
 
 const NO_ROUTES = 'a query answered nodes with no route to them';
 const NO_ROUTE = -2;
 
-function treeEntries({ items, prefixes, routes }: DescendantBatch, start: ObjectLink | null, context: Context): readonly Entry[] {
-	const { hooks } = context;
-	const { tree } = nativeOf(context);
+function treeEntries({ items, prefixes, routes }: Pick<DescendantBatch, 'items' | 'prefixes' | 'routes'>, start: ObjectLink | null, tree: TreeHandle, hooks: QueryHooks): readonly Entry[] {
 	const linkTo = start && routeLinks(start, prefixes, (link, step) => linked(link, storageKeyOf(hooks.querySlots, prefixes[step + 1]!, prefixes[step + 2]!), prefixes[step + 3]!));
 	const handle = treeEngineHandle(tree);
 	return items.map((item, index) => {
