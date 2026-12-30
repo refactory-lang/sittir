@@ -5977,7 +5977,7 @@ The member of the seam's owner that holds the token before the seam, as `owner:m
 
 ### `packages/codegen/src/compiler/model/join-seams/oracle.ts::standsAtSeam`
 
-Whether two neighbouring leaves of a parsed text meet at the seam the key names: the lowest node that holds both is the seam's owner, and `next` begins the member of the owner's `SEQ` the key names (its first index, where the key goes on into that member). An owner higher up is not enough. In `a .. (.. ..)` the last two `..` stand under a bounded range, but they meet in the range nested in it, and say nothing about the bounded range's own operator. Children that do not align with the owner's rule answer no. An owner the tree never shows (a hidden rule) passes, since no node can be found for it, so there the state alone decides (`statesReading`).
+Whether two neighbouring leaves of a parsed text meet at the seam the key names: the lowest node that holds both is the seam's owner, and `next` begins the member of the owner's `SEQ` the key names (its first index, where the key goes on into that member). An owner higher up is not enough. In `a .. (.. ..)` the last two `..` stand under a bounded range, but they meet in the range nested in it, and say nothing about the bounded range's own operator. Where the tree can't show the place, the answer is no: an owner that is a hidden rule, a rule that is a choice at its top, and children that a hidden rule inside the owner spreads over several members. Such a check stays undecided, which costs a proof and never a wrong one: the seam keeps its space unless another state proves it can go.
 
 ### `packages/codegen/src/compiler/model/join-seams/oracle.ts::membersBeside`
 

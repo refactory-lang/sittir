@@ -1,7 +1,6 @@
 import type * as TS from 'web-tree-sitter';
 import type { GrammarRule } from '@sittir/model/grammar-json';
 import { type ParsedTree, type ParserLanguage, treeParser, type TreeParser } from '../../../engine-loader.ts';
-import type { GrammarView } from './grammar-view.ts';
 
 const STATE_LINE = /state:(\d+), row:(\d+), col:(\d+)/;
 const LEXED_LINE = /^lexed_lookahead sym:(.*), size:(\d+)/;
@@ -194,14 +193,13 @@ export function memberBefore(
 }
 
 export function standsAtSeam(
-	{ tables, rules }: Pick<GrammarView, 'tables' | 'rules'>,
+	rules: Readonly<Record<string, GrammarRule>>,
 	seam: string,
 	previous: TS.Node,
 	next: TS.Node
 ): boolean {
 	const colon = seam.indexOf(':');
 	const owner = seam.slice(0, colon);
-	if (!(tables.idsByName.get(owner) ?? []).some((id) => tables.visible[id] === 1)) return true;
 	let node = next.parent;
 	while (node !== null && node.startIndex > previous.startIndex) node = node.parent;
 	const position = /^members\.(\d+)(?=\/|$)/.exec(seam.slice(colon + 1));

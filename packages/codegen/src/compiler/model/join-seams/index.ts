@@ -467,7 +467,7 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 			check.after = memberBefore(rules, check.seam, before, after);
 			return;
 		}
-		const hits = readIn(check, events, before.endIndex, standsAtSeam(view, check.seam, before, after));
+		const hits = readIn(check, events, before.endIndex, standsAtSeam(rules, check.seam, before, after));
 		hits.add(before.parseState);
 		for (const hit of hits) {
 			const key = checkKey(check, hit);
