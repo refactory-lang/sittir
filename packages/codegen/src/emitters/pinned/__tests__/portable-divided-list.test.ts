@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { PortableBuildArm, PortableSlotRoute } from '@sittir/model/portable-table';
+import type { HoledSeat, PortableBuildArm, PortableSlotRoute } from '@sittir/model/portable-table';
 import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
 import { emitThroughPin, projectThroughPin, readArm } from './support.ts';
 
@@ -20,7 +20,7 @@ const receiver = (key: string, builder: string, kind: number): PortableSlotRoute
 const nullary = (kind: number, builder: string) => ({ root: true as const, arms: [{ kind, builder, when: [], slots: [], presets: [], modifiers: {} }] });
 const slotOf = (...paths: readonly string[]) => ({ paths, texts: [], unmapped: [], string: false, scalars: [], optional: true, narrowed: [] });
 
-const emitted = (held: readonly string[], arm: Partial<PortableBuildArm>, texts = false) =>
+const emitted = (held: readonly string[], arm: Partial<PortableBuildArm>, texts = false, holes: readonly HoledSeat[] = []) =>
 	emitThroughPin('src/portable/build.ts', {
 		grammar: 'python',
 		node: 'PythonNode',
@@ -44,7 +44,7 @@ const emitted = (held: readonly string[], arm: Partial<PortableBuildArm>, texts 
 		textKinds: [],
 		modifiers: {},
 		facts: {},
-		holes: [],
+		holes,
 		decided: {},
 		narrowings: {}
 	});
@@ -88,6 +88,15 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('one list a holder keeps in two
 		const { text, diagnostics } = emitted(['declaration.constant', 'declaration.method'], { slots: [constants, contained] });
 		expect(diagnostics).toEqual([]);
 		expect(text).toContain("tail: holdsNone('declaration.type.enum.members', members$trailing$first, (members$divided.trailing ?? [])) ? undefined : b.tail(");
+	}, 150_000);
+
+	it('takes null for a hole of a list that stands in a container of its own', () => {
+		const contained: PortableSlotRoute = { ...declarations, multiple: false, steps: [{ key: 'tail', builder: 'tail', optional: true }, { key: 'items', optional: true }], seats: [{ at: [LIST, 'items'], kinds: [METHOD] }] };
+		const holedAt = (holes: readonly HoledSeat[]) => emitted(['declaration.method'], { slots: [contained] }, false, holes);
+		const { text, diagnostics } = holedAt([[LIST, 'items']]);
+		expect(diagnostics).toEqual([]);
+		expect(text).toContain('if (value === null) return null;');
+		expect(holedAt([]).text).not.toContain('if (value === null) return null;');
 	}, 150_000);
 
 	it('is divided after its first item where the first place holds one, and refuses a first item that is none', () => {

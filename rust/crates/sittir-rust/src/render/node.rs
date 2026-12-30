@@ -46534,6 +46534,7 @@ fn render_variadic_parameter<N: VariadicParameterFields + ?Sized>(node: &N, w: &
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_mutable", ::sittir_core::types::ItemIndex(0), w, |w| mutable.render(w))?;
         w.site_at(options::SITE_VARIADIC_PARAMETER_MUTABLE_AFTER);
     }
+    ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
     if pattern.is_present() {
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_pattern", ::sittir_core::types::ItemIndex(0), w, |w| pattern.render(w))?;
         w.site_at(options::SITE_VARIADIC_PARAMETER_COLON_BEFORE);

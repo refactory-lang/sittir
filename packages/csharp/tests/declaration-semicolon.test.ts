@@ -10,11 +10,12 @@ const engines = {
 	arena: await sharedEngine(() => createEngine(language, { nodeStorage: 'arena' }))
 };
 
-/** What holds a declaration's body and the `;` after it: the declaration, or the kind its body slot holds. */
+/** What holds a declaration's body and the `;` after it: the declaration, or the kind its members slot holds. */
 interface Holder {
-	body(): Iterable<unknown>;
+	body?(): Iterable<unknown>;
+	statements?(): Iterable<unknown>;
 	terminator(): unknown;
-	$with: { body(...items: unknown[]): unknown; terminator(value: number | null): Holder };
+	$with: { body(...items: unknown[]): unknown; statements(...items: unknown[]): unknown; terminator(value: number | null): Holder };
 }
 
 const DECLARATIONS: Record<string, string> = {
@@ -36,13 +37,13 @@ describe.each(STORAGES)('the `;` after the body of a declaration, in %s storage'
 	/** What holds the body of `source`, read as the one member of a namespace. */
 	const read = (source: string): Holder => {
 		const root = engine.parse(`namespace Outer { ${source} }\n`);
-		const [outer] = root.topLevelItems();
+		const [outer] = root.statements();
 		if (root.$errors.length > 0 || outer === undefined || !engine.is.namespaceDeclaration(outer)) throw new Error(`${source} does not parse`);
-		const [member, ...more] = [...outer.body()] as unknown as { declarationListBody?(): Holder }[];
+		const [member, ...more] = [...outer.statements()] as unknown as { members?(): Holder }[];
 		if (member === undefined || more.length > 0) throw new Error(`${source} is not one declaration`);
-		return member.declarationListBody?.() ?? (member as unknown as Holder);
+		return member.members?.() ?? (member as unknown as Holder);
 	};
-	const rebuilt = (holder: Holder): string => tight(holder.$with.body(...holder.body()));
+	const rebuilt = (holder: Holder): string => tight(holder.statements === undefined ? holder.$with.body(...holder.body!()) : holder.$with.statements(...holder.statements()));
 
 	describe.each(Object.entries(DECLARATIONS))('%s', (_, source) => {
 		const body = tight(source).slice(tight(source).indexOf('{'));
@@ -74,13 +75,13 @@ describe.each(STORAGES)('the `;` after the body of a declaration, in %s storage'
 	it('belongs to the declaration at the top of a file too, where a `;` alone is a statement', () => {
 		const root = engine.parse('class C { } ;\nnamespace N { }\n;\n');
 		expect(root.$errors.length).toBe(0);
-		expect([...root.topLevelItems()].map((item) => item.$type)).toEqual([kinds.ClassDeclaration, kinds.NamespaceDeclaration]);
+		expect([...root.statements()].map((item) => item.$type)).toEqual([kinds.ClassDeclaration, kinds.NamespaceDeclaration]);
 	});
 
 	it('is an option of a built declaration, and none is written by default', () => {
-		const member = build.classDeclaration({ name: 'D', declarationListBody: build.declarationList([]) });
+		const member = build.classDeclaration({ name: 'D', members: build.declarationList([]) });
 		expect(tight(member)).toBe('classD{}');
-		expect(tight(build.namespaceDeclaration({ name: 'N', body: [member] }))).toBe('namespaceN{classD{}}');
-		expect(tight(build.namespaceDeclaration({ name: 'N', body: [member] }, { terminator: kinds.Semi }))).toBe('namespaceN{classD{}};');
+		expect(tight(build.namespaceDeclaration({ name: 'N', statements: [member] }))).toBe('namespaceN{classD{}}');
+		expect(tight(build.namespaceDeclaration({ name: 'N', statements: [member] }, { terminator: kinds.Semi }))).toBe('namespaceN{classD{}};');
 	});
 });

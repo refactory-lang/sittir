@@ -38,6 +38,11 @@ describe('the delimited fact', () => {
 		expect(holds(block.excluded, '/')).toBe(false);
 	}, COMPILE_TIMEOUT);
 
+	it('takes the last fixed token before the content as the opening delimiter', async () => {
+		const kinds = await delimitedKinds('csharp');
+		for (const kind of ['interpolated_string_expression_regular', 'interpolated_string_expression_verbatim']) expect(kinds.get(kind)).toMatchObject({ varying: false, open: { text: '"' }, close: { text: '"' } });
+	}, COMPILE_TIMEOUT);
+
 	it('leaves a kind whose closing delimiter is a word alone', async () => {
 		expect((await delimitedKinds('rust')).has('impl_item_negative_clause')).toBe(false);
 		expect((await delimitedKinds('typescript')).has('namespace_import')).toBe(false);
@@ -75,6 +80,10 @@ describe('the derived delimiters of a composite', () => {
 			delimited: undefined,
 			facets: { open: 'raw_string_literal_start', close: 'raw_string_literal_end', arms: [], run: '#', maxRun: 255, closeLead: '"' }
 		});
+		expect(await facetsOf('csharp', 'interpolated_string_expression_raw')).toMatchObject({
+			delimited: undefined,
+			facets: { open: 'interpolation_start_quote', close: 'interpolation_end_quote', run: '"' }
+		});
 	}, COMPILE_TIMEOUT);
 });
 
@@ -107,6 +116,22 @@ describe('the content a closer holds', () => {
 		const stringStorage = string === undefined ? undefined : storageNodeOf(string);
 		if (!(stringStorage instanceof AbstractAssembledCompound)) throw new Error('string is not a compound');
 		expect(contentLeavesOf(stringStorage, { nodes: python, rules: normalizedRules }, '\\{\\{')).toEqual(['escape_interpolation', 'string_fragment']);
+	}, COMPILE_TIMEOUT);
+});
+
+describe('the run of a delimiter', () => {
+	it('is counted from the content of a string, whose text can hold the closer, and not from the code in an interpolation', async () => {
+		const { nodes } = (await emitReadyModel('csharp')).nodeMap;
+		const runOf = (kind: string) => {
+			const storage = storageNodeOf(nodes.get(kind));
+			if (!(storage instanceof AbstractAssembledCompound)) throw new Error(`${kind} is not a compound`);
+			return { delimited: storage.delimiterFacets !== undefined, run: storage.delimiterFacets?.run };
+		};
+		expect(['raw_string_literal', 'interpolated_string_expression_raw', 'interpolation'].map(runOf)).toEqual([
+			{ delimited: true, run: '"' },
+			{ delimited: true, run: '"' },
+			{ delimited: true, run: undefined }
+		]);
 	}, COMPILE_TIMEOUT);
 });
 

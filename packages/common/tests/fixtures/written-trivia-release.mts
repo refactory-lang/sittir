@@ -15,8 +15,17 @@ const { native } = status;
 if (typeof globalThis.gc !== 'function') throw new Error('run with --expose-gc');
 const collect = globalThis.gc;
 
+// Overwrites the stack below the caller. A collector that scans the stack
+// (Bun's) reads every word of it, and a frame does not clear the words it
+// does not use, so a reference a returned call left there keeps its object
+// for as long as the frames above it stand over those words.
+function scrub(depth: number): number {
+	return depth === 0 ? 0 : 1 + scrub(depth - 1);
+}
+
 async function settle(): Promise<void> {
 	for (let round = 0; round < 10; round += 1) {
+		scrub(2000);
 		collect();
 		await new Promise((resolve) => setTimeout(resolve, 25));
 	}

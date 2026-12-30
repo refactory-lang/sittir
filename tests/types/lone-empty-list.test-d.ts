@@ -30,7 +30,9 @@ scmParametersBuild([[]]);
 scmParametersBuild([], 'a');
 
 declare const pythonComprehensionClausesBuild: Seat<pythonComprehensionClauses.LooseArgs, unknown>;
+// @ts-expect-error a bare name is no clause
 pythonComprehensionClausesBuild('a', 'b');
+// @ts-expect-error a bare name is no clause
 pythonComprehensionClausesBuild(['a', 'b']);
 // @ts-expect-error a list holds at least one item
 pythonComprehensionClausesBuild();

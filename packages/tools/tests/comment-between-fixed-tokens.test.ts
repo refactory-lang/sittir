@@ -37,7 +37,7 @@ const MOVED = [
 	[
 		'csharp',
 		'class A {\n  void F() {\n    while (x) { break /* a\n  b */; }\n  }\n}\n',
-		(engine: any, item: any) => engine.build.namespaceDeclaration({ name: engine.build.identifier('N'), body: engine.build.declarationList([item.$with.name(engine.build.identifier('B'))]) }),
+		(engine: any, item: any) => engine.build.namespaceDeclaration({ name: engine.build.identifier('N'), statements: engine.build.declarationList([item.$with.name(engine.build.identifier('B'))]) }),
 		'namespace N\n{\n    class B {\n      void F() {\n        while (x) { break /* a\n  b */; }\n      }\n    }\n}'
 	],
 	['typescript', 'class A {\n  get a(/* a\n b */) {\n    return 1;\n  }\n}\n', (engine: any, item: any) => engine.build.statementBlock({ statements: [item.$with.name(engine.build.identifier('B'))] }), '{\n  class B {\n    get a(/* a\n b */) {\n      return 1;\n    }\n  }\n}']
@@ -63,7 +63,7 @@ describe.each(['object', 'arena'] as const)('a comment no node holds, in %s stor
 	it.each(MOVED)("%s: its lines stay where they are in a changed copy at another column", async (grammar, source, place, expected) => {
 		const engine = (await createEngine(await languageByName(grammar), { nodeStorage })) as any;
 		const root = engine.parse(source);
-		const [item] = [...(root.statements?.() ?? root.topLevelItems())];
+		const [item] = root.statements();
 		expect(String(engine.render(place(engine, item)))).toBe(expected);
 	});
 });

@@ -552,6 +552,22 @@ Makes an engine and answers its handle, which owns it: nothing else holds the en
 
 Frees the chunks of the engine a handle owns and detaches every buffer over them, without waiting for the handle to be collected. The trees the engine parsed stay in the module's table for whoever still names them.
 
+### `packages/common/src/engine.ts::NativeModuleLike::arenaDrain`
+
+One cleanup turn over the engine a handle owns: gives up the memory of at most `budget` freed chunks that no chunk took, detaches their buffers, and tries again each buffer an earlier call could not detach. `told` is the count `arenaRelease` takes. It answers `more`, whether work is left, and `freed`, the freed chunks JavaScript was not told of yet, so a chunk freed in a call that told nothing (a refused release, a read, a copy) reaches the arena's sweep within a turn. It throws the first refusal once every buffer was tried.
+
+### `packages/common/src/engine.ts::NativeModuleLike::arenaRelease`
+
+The crossing of a batch of releases to the engine a handle owns. Its last argument, `told`, is how many freed chunks the engine's answers have named so far (those of `arenaRelease`, `arenaWords`, `arenaBytes`, `arenaTextRefs` and `arenaDrain`). Native code keeps the memory and the number of a freed chunk until that count covers it, and only then lets another chunk take them: while JavaScript has not heard of a freed chunk its arrays still stand over that chunk's memory, and its arena still names the chunk. An answer that was lost, because the call threw, is named again by the next answer, since the count did not move. A caller that passes no count tells of none.
+
+### `packages/common/src/engine.ts::NativeModuleLike::arenaWords`
+
+`NativeEngineLike.arenaWords` on the engine a handle owns, with `told` as `NativeModuleLike.arenaRelease` takes it. A call that fails after native code made the chunk undoes the opening: the chunk the new one replaced is the open one again and none is freed, so the arena's own record of its open chunk stays true.
+
+### `packages/common/src/engine.ts::NativeModuleLike::arenaTextRefs`
+
+`NativeEngineLike.arenaTextRefs` on the engine a handle owns, with `told` and a failed call as `NativeModuleLike.arenaWords` has them.
+
 ### `packages/common/src/engine.ts::NativeEngineLike`
 
 The shared TypeScript contract of a grammar addon. Record lookup, deep hydration, typed candidate metadata, chunk copies, address rendering, candidate rendering and built-record rendering are independent capabilities. Built-record rendering borrows a built arena's chunks for the one call, without copying them, and refuses a chunk that is not a typed array of its kind over an ordinary `ArrayBuffer`: a `SharedArrayBuffer` could be written by another thread while the render reads it. Candidate enumeration exports only coordinates and addresses from the native typed record tree. Candidate rendering renders a native parsed row or record with its outer trivia excluded; it does not export node fields.
@@ -982,10 +998,6 @@ How the native query names a node it found that has a record of its own: the rec
 ### `packages/common/src/language.ts::kindOf`
 
 A value's kind, as the kind test and a query's slot entries read it: a node's numeric `$type`, or a bare kind id itself, since a keyword leaf reads as its kind id and the guards read it that way; anything else has none. A walk yields a node its read stores as a unit as that bare id, as a slot read stores it (`batches`), so its entry's kind is the id on every route; a coordinate's `$type` stays the shared stamp.
-
-### `packages/common/src/runtime.ts::coerceBitflagStorage`
-
-A bitflag slot's loose input as the number the slot stores: a number as it is (0 as absent), an array as the union of its items' bits, and a node or text as the bit of its text's position in `texts`. Absent, `false`, an unknown text or no bits at all store as `undefined`. The factories call it.
 
 ### `packages/common/src/runtime.ts::coerceBooleanKeywordStorage`
 
@@ -1572,6 +1584,10 @@ Crosses the releases waiting in JavaScript to native now, after the holds that w
 
 Names the function each crossing of releases hands the chunks it freed to. The built arena names its sweep through `ArenaRecords.onFreed` when it is made, one per engine. A crossing that frees nothing calls nothing, and a release that waits calls nothing until it crosses, so a read pays nothing for it. Present only when the addon carries `arenaRelease`.
 
+### `packages/common/src/engine.ts::NativeEngineLike::drainLater`
+
+Asks for one cleanup turn of the event loop, after the call that asked has left the engine: the turn enters the engine once (`NativeModuleLike.arenaDrain`) and gives up freed chunk memory no chunk took, under one budget a turn. A turn names the freed chunks the arena was not told of, which it sweeps, and carries back how many it was told of, which lets native code reuse their memory. A turn that leaves work asks for the next. A turn the engine refuses, such as one in which a buffer would not detach, asks for the next too, eight times in a row at most, so what failed is tried again with no further call; past that it waits for the next freed chunk, the next call that settles the engine, or disposal. One turn waits at a time, it does not keep the process alive, and it holds the engine's handle weakly, so a collected or disposed engine has none. Absent when the addon has no `arenaDrain` and where the runtime has no `setImmediate`.
+
 ### `packages/common/src/engine.ts::NativeEngineLike::readEntryText`
 
 Bound as `ArenaRecords.entryText`. The addon copies the requested UTF-8 byte span into a JavaScript string. An optional limit extends the result up to the last UTF-8 boundary within the limit. Without bounds it returns the complete entry. An invalid address, missing bound, reversed range, out-of-range byte or split character is refused.
@@ -1891,6 +1907,10 @@ A slice's own copy. A JavaScript engine keeps a long enough slice as a reference
 
 Names the arena's sweep as the function the engine hands each chunk a crossing of releases freed (`NativeEngineLike.onFreed`). A new built chunk hands its own freed chunks to the same sweep, so the arena forgets a chunk once, whichever call told it. The sweep drops the chunk's count table, its built views and leaf entries, and its sources' texts (each `SourceText` marked dead), and leaves a read chunk's slot holding an empty view of its kind, as `Chunks.forget` does for a built one: a record of a freed read still reads as a read's and refuses as released, and no view over the freed memory stays.
 
+### `packages/common/src/built-arena.ts::ArenaRecords::drainLater`
+
+Asks the engine for a cleanup turn (`NativeEngineLike.drainLater`). The arena's sweep calls it whenever a crossing freed a chunk, since that chunk's memory may wait for a chunk of its length that never comes.
+
 ### `packages/common/src/built-arena.ts::Arena::refuseOtherLanguage`
 
 Refuses a leaf literal another language's engine built, before a cell interns its text: kind ids are per language. A literal built outside any engine, or by another engine of this language whatever its storage, is taken as its text.
@@ -2084,6 +2104,14 @@ Runs a callback of `render` or `create` through the `attempt` of the engine's st
 ### `packages/common/src/create-engine.ts::releasing`
 
 A render handle whose text and save are the wrapped render's, written through `writeText`. It calls `release` once the text was made, because the text is kept and answers `toString`, `print` and `save` from then on. A handle that is disposed first disposes the wrapped render, then calls `release`, also when that first step throws. One that was only saved holds on to the node: each save is written from it anew.
+
+### `packages/common/src/create-engine.ts::textAdmitterOf`
+
+The handle's `admitText`, chosen once at assembly: `undefined` in the default mode, and in `'runtime'` mode a check that throws when the text a builder's parts make is not the text of its kind.
+
+### `packages/common/src/create-engine.ts::groupAdmitterOf`
+
+The handle's `admitGroup`, chosen once at assembly: `undefined` in the default mode, and in `'runtime'` mode a check that throws when a part of an optional group is given without one the group needs, naming both.
 
 ### `packages/common/src/verify-structure.ts::checkRow`
 
@@ -3271,7 +3299,7 @@ The refusal of a part of a draft that reaches anything but the builders of its o
 
 ### `packages/common/src/draft.ts::DraftSession`
 
-The constructions of one callback. It keeps each draft node's data in a `WeakMap`, made on the first construction, and the handle its builders run under. The handle is the callback's own: its `records` are the language's draft builders, so the dispatch of `factories/raw.ts` sends every nested build to them, and it carries none of the engine's middleware, admission or `settle`, which take finished nodes. It reads the engine through the engine's own handle, so disposal reaches it.
+The constructions of one callback. It keeps each draft node's data in a `WeakMap`, made on the first construction, and the handle its builders run under. The handle is the callback's own: its `records` are the language's draft builders, so the dispatch of `factories/raw.ts` sends every nested build to them, and it carries none of the engine's middleware or `settle`, which take finished nodes, nor its `admit`, since a draft checks what it is given when it stages a node. It does carry the engine's `admitText` and `admitGroup`: the parts of an optional group are only complete in the builder that derives them, so a draft's builders check them as any other builder does. It reads the engine through the engine's own handle, so disposal reaches it.
 
 It also knows the parts of the draft the callback has been shown, and the item behind each (`show`, `partOf`). Its builders take such a part as a node.
 

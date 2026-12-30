@@ -38,16 +38,41 @@ const LIST = { arity: 'list' } as const;
 const VOCABULARY = declaredVocabulary({ file: { statements: LIST }, [PATH]: { statements: LIST, handlers: LIST, finalizer: LIST }, 'clause.catch': { name: false } });
 
 describe('a list one arm of a path holds in a container that always stands, and another arm has no place for', () => {
-	it('is what tells the arm: stated, an empty list included, it needs that arm', async () => {
-		const { nodeMap, generatedIdTables } = buildNodeMap(RULES);
-		const model = slotModelOf(buildNodeModel(nodeMap, generatedIdTables), { rules: RULES, supertypes: [] });
-		const input = { grammar: 'g', bindings: await readBindings(CLAIMS.join('\n')), model, textTokens: new Set<string>(), layoutSlots: [], vocabulary: VOCABULARY };
+	const pathOf = async (rules: typeof RULES, claims: readonly string[], vocabulary: typeof VOCABULARY, path: string) => {
+		const { nodeMap, generatedIdTables } = buildNodeMap(rules);
+		const model = slotModelOf(buildNodeModel(nodeMap, generatedIdTables), { rules, supertypes: [] });
+		const input = { grammar: 'g', bindings: await readBindings(claims.join('\n')), model, textTokens: new Set<string>(), layoutSlots: [], vocabulary };
 		const { pickDiagnostics, emit } = emitPortable(input, nodeMap, collectKindEntries(nodeMap, generatedIdTables), new Map());
-		const { root, arms } = emit.table.paths[PATH]!;
+		expect(pickDiagnostics.filter((found) => found.path === path)).toEqual([]);
+		return emit.table.paths[path]!;
+	};
+
+	it('is what tells the arm: stated, an empty list included, it needs that arm', async () => {
+		const { root, arms } = await pathOf(RULES, CLAIMS, VOCABULARY, PATH);
 		const testsOf = (builder: string) => arms.find((arm) => arm.builder === builder)!.when;
-		expect(pickDiagnostics.filter(({ path }) => path === PATH)).toEqual([]);
 		expect(root).toBe(true);
 		expect(testsOf('caught')).toEqual([expect.objectContaining({ absent: ['finalizer'] })]);
 		expect(testsOf('ended')).toEqual([{ absent: [], required: expect.arrayContaining(['finalizer']) }]);
+	});
+
+	it('tells it too where the claim, not the grammar, says the container stands', async () => {
+		const rules = {
+			program: repeat(field('statements', sym('shape'))),
+			shape: seq(str('is'), choice(field('places', sym('places')), { type: 'BLANK' }), choice(field('named', sym('named')), { type: 'BLANK' })),
+			places: seq(str('('), repeat(field('items', sym('identifier'))), str(')')),
+			named: seq(str('{'), repeat(field('items', sym('identifier'))), str('}')),
+			identifier: { type: PATTERN, value: '[a-z]+' }
+		} as never;
+		const claims = [
+			'(program) @file',
+			'(program statements: (_) @statements)',
+			'((shape places: (_)) @pattern.shape)',
+			'((shape !places named: (_)) @pattern.shape)',
+			'(shape places: (places items: (_) @arguments))',
+			'(shape named: (named items: (_) @fields))'
+		];
+		const { arms } = await pathOf(rules, claims, declaredVocabulary({ file: { statements: LIST }, 'pattern.shape': { arguments: LIST, fields: LIST } }), 'pattern.shape');
+		const presence = arms.map(({ when }) => when.find((test) => 'absent' in test));
+		expect(presence).toEqual(expect.arrayContaining([{ absent: [], required: ['arguments'] }, { absent: ['arguments'], required: [] }]));
 	});
 });

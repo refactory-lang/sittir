@@ -589,7 +589,7 @@ fn a_directive_kept_past_its_tree_keeps_its_whole_text_and_nothing_else_of_its_i
     let source = format!("#line  1   // c\nclass C {{ string a = \"{}\"; }}\n", "x".repeat(4 << 20));
     let mut engine = Engine::new(sittir_csharp::CsharpGrammar, sittir_csharp::render::options::defaults()).expect("an engine");
     let kept = kept_of_a_part::<_, sittir_csharp::render::AnyNode>(&mut engine, &source, "#line  1   // c\n");
-    assert_eq!(kept, ["1", "\n", "#line  1   // c\n", "1", "// c"], "its line number and its line's end, then its own text, that of the part that holds the number, and the comment's");
+    assert_eq!(kept, ["\n", "#line  1   // c\n", "1", "1", "// c"], "its line's end, then its own text, that of the part that holds the number, the number's, and the comment's");
 }
 
 /// A token no slot of its kind spells, Python's `bf"`, keeps its text as an

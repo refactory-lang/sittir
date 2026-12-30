@@ -105,8 +105,9 @@ import { emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import { classifyFactoryEmission, classifyFactoryShape, classifyFromEmission, classifyParserSymbolEmission, forwardedTargetKind, slotLiteralValues, type FactoryDispatchContext, type FromDispatchContext, type ParserSymbolDispatchContext, type ParserSymbolEmission } from '../compiler/model/shared.ts';
 import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
 import { classifyKindsForResolver } from '../compiler/model/shared.ts';
-import { bareTextTables, isAffixedLeaf } from '../compiler/model/bare-text.ts';
-import { arrayKindAt, bareContentSlot, bareNodeKindsOf, holdsList, opensAndCloses, slotResolverKinds, soleKindOf, wrapsChildren } from '../compiler/model/from.ts';
+import { bareTextTables, isAffixedLeaf, textRoutesAt } from '../compiler/model/bare-text.ts';
+import { wordLeafKinds } from '../compiler/model/reserved-wordsets.ts';
+import { arrayKindAt, bareContentSlot, bareNodeKindsOf, holdsList, opensAndCloses, placedSlotOf, slotResolverKinds, soleKindOf, wrapsChildren } from '../compiler/model/from.ts';
 import { bareValueSlot, classifyChildFactorySurface, fromBareInput, isSlotBearingCompound, soleSlotFacts, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 
 export { isRequired, isMultiple, isNonEmpty, slotMinimum, slotMaximum, hasOptionalElements, deriveSlotCardinality, deriveChildrenCardinality };
@@ -302,11 +303,41 @@ function forwardedShadowTexts(slot: AssembledNonterminal, nodeMap: NodeMap, kind
 	return target === undefined ? [] : shadowedTextsOf(via, target, nodeMap, kindEntries, new Set([...seen, via]));
 }
 
+type TextEnd = 'built' | 'reserved' | 'untaken';
+
+function reservedTextEnds(slot: AssembledNonterminal, words: readonly string[], nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], seen: ReadonlySet<string>): ReadonlyMap<string, TextEnd> {
+	const claimed = slotKeywordTexts(slot, nodeMap, kindEntries);
+	const wordLeaves = wordLeafKinds(nodeMap);
+	const routes = textRoutesAt(slot, words, { nodeMap, kindEntries });
+	const ends = new Map<string, TextEnd>();
+	const onward = new Map<string, string[]>();
+	for (const text of words) {
+		const route = routes.get(text);
+		if (claimed.has(text)) ends.set(text, 'built');
+		else if (route === undefined) ends.set(text, 'untaken');
+		else if (route.via && !seen.has(route.kind)) onward.set(route.kind, [...(onward.get(route.kind) ?? []), text]);
+		else ends.set(text, !route.via && wordLeaves.includes(route.kind) && slot.reservedWords?.includes(text) === true ? 'reserved' : 'built');
+	}
+	for (const [via, texts] of onward) {
+		const content = bareContentSlot(nodeMap.nodes.get(via)!, nodeMap) ?? placedSlotOf(via, nodeMap);
+		const held = content === undefined ? undefined : reservedTextEnds(content, texts, nodeMap, kindEntries, new Set([...seen, via]));
+		for (const text of texts) ends.set(text, held?.get(text) ?? 'built');
+	}
+	return ends;
+}
+
+function reservedTextsOf(slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly string[] {
+	const words = [...new Set(Object.values(nodeMap.reservedWordsets).flat())];
+	if (words.length === 0) return [];
+	const ends = reservedTextEnds(slot, words, nodeMap, kindEntries, new Set());
+	return [...ends.values()].includes('reserved') ? words.filter((text) => ends.get(text) !== 'built') : [];
+}
+
 function shadowedTextsOf(holder: string, field: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], seen: ReadonlySet<string>): readonly string[] {
 	const chain = wrapperChainFor(nodeMap, holder, field.name);
 	const slot = chain === undefined ? field : chain.slots[chain.slots.length - 1]!;
 	const claimed = slotKeywordTexts(slot, nodeMap, kindEntries);
-	return [...new Set([...shadowedMemberTexts(slot, nodeMap, kindEntries), ...routedShadowTexts(slot, nodeMap, kindEntries, new Set()), ...forwardedShadowTexts(slot, nodeMap, kindEntries, seen).filter((text) => !claimed.has(text))])];
+	return [...new Set([...shadowedMemberTexts(slot, nodeMap, kindEntries), ...routedShadowTexts(slot, nodeMap, kindEntries, new Set()), ...forwardedShadowTexts(slot, nodeMap, kindEntries, seen).filter((text) => !claimed.has(text)), ...reservedTextsOf(slot, nodeMap, kindEntries)])];
 }
 
 export function shadowedSlotTexts(holder: string, field: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly string[] {
@@ -1169,8 +1200,12 @@ export function declaredOverload(refusing: RefusingParams, returnType: TypeText)
 	return refusing.seat === undefined ? [{ typeParams: refusing.typeParams, params: refusing.params, returnType }] : seatOverloads(refusing.seat, returnType);
 }
 
+export function functionTypeText({ typeParams, params, returnType }: Signature): string {
+	return `${printTypeParameters(typeParams)}(${parameterListText(params)}) => ${typeText(returnType)}`;
+}
+
 export function functionTypeOf(refusing: RefusingParams, returnType: string, branch?: string): string {
-	if (refusing.seat === undefined) return `${printTypeParameters(refusing.typeParams)}(${parameterListText(refusing.params)}) => ${returnType}`;
+	if (refusing.seat === undefined) return functionTypeText({ ...refusing, returnType });
 	const seat = refusing.seat;
 	if (seat.words !== undefined) {
 		return seat.generic === 'Seat'
@@ -1222,7 +1257,7 @@ export function seatDeclaration(ctx: InnerSideCtx, kind: string, name: string, t
 }
 
 export function resolvesLooseInput(slot: AssembledNonterminal, nodeMap: NodeMap): boolean {
-	if (slotLiteralValues(slot).length === 0) return true;
+	if (isMultiple(slot) || slotLiteralValues(slot).length === 0) return true;
 	const { leafKinds, branchKinds } = classifyKindsForResolver(
 		expandAndDedupeContentTypes(slotKindNames(slot), nodeMap, storageKindIdByNameOf(slot)),
 		nodeMap

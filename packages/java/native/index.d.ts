@@ -20,6 +20,15 @@ export interface BackerParityRead {
 }
 
 /**
+ * What `arenaDrain` answers: whether another turn has work, and the freed
+ * chunks JavaScript was not told of (`ArenaChunks::untold`).
+ */
+export interface Drained {
+  more: boolean
+  freed: Array<number>
+}
+
+/**
  * The work a parsed tree's layout reads have done so far, counted where it
  * is done (`ParsedTree::layout_work`): a diagnostic, so a growth test
  * compares counts, never times. The addon's `layoutWork` answers every
@@ -110,7 +119,7 @@ export declare function arenaBump(engine: object, address: number, more: number)
  * r" words, its `data` a `Uint8Array`; its meta holds the cell
  * r" count, then the bytes written, where the next entry goes.
  */
-export declare function arenaBytes(engine: object, least: number): { chunk: number; allocation: number; data: Uint8Array; meta: Uint8Array; freed: number[] }
+export declare function arenaBytes(engine: object, least: number, told?: number | undefined | null): { chunk: number; allocation: number; data: Uint8Array; meta: Uint8Array; freed: number[] }
 
 /**
  * r" The changed records the last batch of copies copied, each one's
@@ -159,9 +168,11 @@ export declare function arenaDescendants(engine: object, from: string, kinds: Ar
  * r" from the event loop once chunks were freed: the memory of
  * r" freed chunks no chunk took since is given up, at most
  * r" `budget` buffers, each detached and then left to its
- * r" finalizer. Answers whether another turn has work.
+ * r" finalizer. `told` is as `arenaRelease` takes it. Answers
+ * r" `{ more, freed }`: whether another turn has work, and the
+ * r" freed chunks JavaScript was not told of.
  */
-export declare function arenaDrain(engine: object, budget: number): boolean
+export declare function arenaDrain(engine: object, budget: number, told?: number | undefined | null): Drained
 
 /**
  * r" The bytes the built arena's chunks take, of them the bytes
@@ -221,16 +232,20 @@ export declare function arenaPublish(engine: object, address: number, leading: b
  * r" `HELD_DROPPED` set beside it when the caller already dropped
  * r" the entry's count to zero. Any other entry gives back one
  * r" count. An entry whose count reaches zero releases what it
- * r" holds, and a chunk left holding nothing live is freed and its
- * r" buffers detached. Refuses a batch of an odd length and an
+ * r" holds, and a chunk left holding nothing live is freed, its
+ * r" memory kept until JavaScript was told of it. Refuses a batch of an odd length and an
  * r" unknown form before releasing any entry; otherwise releases
  * r" every entry and refuses with the first of a count below zero,
  * r" an address no entry starts at, and an engine already disposed.
- * r" Answers the chunks freed since JavaScript was last told, a
- * r" read's or a builder's, or null when there are none; a refused
- * r" batch answers none and leaves them to be told next.
+ * r" `told` is how many freed chunks JavaScript was told of so far,
+ * r" by this call's answers and the chunk answers' (`arenaWords`):
+ * r" the memory and the numbers of those are handed out again from
+ * r" here on, and of no chunk freed since. Answers the freed
+ * r" chunks JavaScript was not told of, a read's or a builder's,
+ * r" the one freed first first, or null when there are none; a
+ * r" refused batch answers none, and the next answer names them.
  */
-export declare function arenaRelease(engine: object, batch: Float64Array): Array<number> | null
+export declare function arenaRelease(engine: object, batch: Float64Array, told?: number | undefined | null): Array<number> | null
 
 /**
  * r" The record at `address` of the built arena `owner` holds, a
@@ -308,7 +323,7 @@ export declare function arenaStoredLayout(engine: object, node: number, read: re
  * r" holds the chunk's count, then the words written, where the
  * r" next `TextRef` goes.
  */
-export declare function arenaTextRefs(engine: object, least: number): { chunk: number; allocation: number; data: Uint32Array; meta: Uint8Array; freed: number[] }
+export declare function arenaTextRefs(engine: object, least: number, told?: number | undefined | null): { chunk: number; allocation: number; data: Uint32Array; meta: Uint8Array; freed: number[] }
 
 /**
  * r" A new chunk of `length` words of the built arena this
@@ -316,10 +331,12 @@ export declare function arenaTextRefs(engine: object, least: number): { chunk: n
  * r" meta, freed, sealed }`, its number, the allocation identity
  * r" that hand-out of the number took, a `Uint32Array` over its
  * r" native memory, which the builders write records into, a
- * r" `Uint8Array` over its counts' meta (`count`), the chunks
- * r" freed since the last chunk was made, and the chunk this one
+ * r" `Uint8Array` over its counts' meta (`count`), the freed
+ * r" chunks JavaScript was not told of, and the chunk this one
  * r" sealed with a `Uint8Array` over its meta, now sized for the
- * r" entries it holds, the old one detached. `own`, a chunk one
+ * r" entries it holds. `told` is as `arenaRelease` takes it.
+ * r" A call that fails leaves the open chunk open and frees
+ * r" none. `own`, a chunk one
  * r" entry takes whole, which seals none and leaves the open one
  * r" open (`ArenaChunks::alloc_own_words`). A trivia entry this
  * r" engine's store answers renders from it. Refuses an empty
@@ -327,7 +344,7 @@ export declare function arenaTextRefs(engine: object, least: number): { chunk: n
  * r" disposed, and a runtime that does not allow external array
  * r" buffers.
  */
-export declare function arenaWords(engine: object, length: number, own: boolean): { chunk: number; allocation: number; data: Uint32Array; meta: Uint8Array; freed: number[]; sealed?: { chunk: number; meta: Uint8Array } }
+export declare function arenaWords(engine: object, length: number, own: boolean, told?: number | undefined | null): { chunk: number; allocation: number; data: Uint32Array; meta: Uint8Array; freed: number[]; sealed?: { chunk: number; meta: Uint8Array } }
 
 /**
  * r" Whether the records a read of `source` leaves answer its nodes
@@ -624,8 +641,10 @@ export declare function readSource(from: string | Uint8Array, retain: boolean): 
  * r" wrote. A chunk's memory never moves while the
  * r" chunk lives, so a view taken once stays good and shows every
  * r" later write: the entries a later read appends past an earlier
- * r" one's in the open chunk they share. Freeing the chunk, or
- * r" disposing the engine, detaches both. Refuses an engine already disposed
+ * r" one's in the open chunk they share. A freed chunk's views
+ * r" stand over its memory until JavaScript was told of it, and
+ * r" are detached once no chunk took that memory; disposing the
+ * r" engine detaches both. Refuses an engine already disposed
  * r" and a runtime that does not allow external array buffers.
  */
 export declare function readWords(engine: object, chunk: number): { allocation: number; data: Uint32Array; meta: Uint8Array } | { allocation: number; refs: Uint32Array; meta: Uint8Array } | { allocation: number; meta: Uint8Array } | null

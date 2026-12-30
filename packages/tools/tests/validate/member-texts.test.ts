@@ -7,7 +7,7 @@ import { calleeOf, type Builder, GRAMMARS, outcomeOf } from './typed-calls.ts';
 
 const naming = (outcome: string): boolean => outcome.includes('is an enum member');
 
-describe.each(GRAMMARS)('the text of an enum member given to a loose builder (%s)', (grammar) => {
+describe.each(GRAMMARS)('the text of an enum member or a reserved word given to a loose builder (%s)', (grammar) => {
 	it('is refused by a verifying engine wherever the types refuse it, and nowhere else', async () => {
 		const { nodeMap, kindEntries } = await emitReadyModel(grammar);
 		const lang = (await import(`../../../${grammar}/src/index.ts`)).default;
@@ -15,6 +15,8 @@ describe.each(GRAMMARS)('the text of an enum member given to a loose builder (%s
 		using plain = await createEngine(lang, { nodeStorage: 'object' });
 		const taken: string[] = [];
 		const overRefused: string[] = [];
+		const unnamed = new Set<string>();
+		const words = new Set(Object.values(nodeMap.reservedWordsets).flat());
 		let named = 0;
 		for (const [kind, node] of nodeMap.nodes) {
 			const [checked, unchecked] = [verifying, plain].map((engine) => (engine.build as unknown as Record<string, Builder | undefined>)[calleeOf(node.typeName)]);
@@ -22,6 +24,10 @@ describe.each(GRAMMARS)('the text of an enum member given to a loose builder (%s
 			const { slots } = storageNodeOf(node);
 			for (const slot of slots) {
 				const refused = new Set(shadowedSlotTexts(kind, slot, nodeMap, kindEntries));
+				for (const word of words) {
+					const outcome = outcomeOf(() => checked({ [slot.propertyName]: isMultiple(slot) ? [word] : word }));
+					if (!refused.has(word) && outcome.includes(`'${word}' is a reserved word`)) unnamed.add(`${calleeOf(node.typeName)}.${slot.propertyName}`);
+				}
 				for (const text of new Set([...refused, ...kindEnumTextIdPairs(slot, nodeMap, kindEntries).map(([member]) => member)])) {
 					const inputs: unknown[] = [{ [slot.propertyName]: isMultiple(slot) ? [text] : text }, ...(slots.length > 1 ? [] : isMultiple(slot) ? [text, [text]] : [text])];
 					for (const input of inputs) {
@@ -36,6 +42,7 @@ describe.each(GRAMMARS)('the text of an enum member given to a loose builder (%s
 		}
 		expect(taken).toEqual([]);
 		expect(overRefused).toEqual([]);
+		expect([...unnamed]).toEqual([]);
 		if (['rust', 'typescript', 'java', 'csharp', 'go'].includes(grammar)) expect(named).toBeGreaterThan(0);
 	}, 240_000);
 });

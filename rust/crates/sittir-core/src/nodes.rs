@@ -163,11 +163,13 @@ pub fn shown_as_error(display: KindId) -> bool {
 /// (`Nodes::slot_values`): a node the navigation met, with the kind its slot
 /// holds it as, a set flag's or a count's being its token's, and whether it
 /// is a unit, whose text is its kind's own where a record's or leaf's is its
-/// bytes; or a text that is no node, a text cell's or a set text flag's.
+/// bytes; a text that is no node, a text cell's or a set text flag's; or a
+/// hole of a list, which is neither.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SlotContent<'t> {
     Node { kid: Kid, kind: KindId, unit: bool },
     Text(&'t [u8]),
+    Hole,
 }
 
 /// How navigation finds the nodes of one parse: each node by its descendant

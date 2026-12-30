@@ -3671,20 +3671,6 @@
   },
   {
     "scope": "grammar",
-    "code": "unclassifiable-shape",
-    "severity": "error",
-    "grammar": "typescript",
-    "ownerKind": "public_field_definition_plain",
-    "message": "[collect-slots] kind 'public_field_definition_plain': member rule:public_field_definition_plain:members.2 is not a leaf or a choice of leaves (nested-arms: choice[2]). Resolve with rule(name, body) in edits: naming the structured arm as its own rule",
-    "canProceed": false,
-    "details": {
-      "bucket": "nested-arms",
-      "shape": "choice[2]",
-      "ruleId": "rule:public_field_definition_plain:members.2"
-    }
-  },
-  {
-    "scope": "grammar",
     "grammar": "typescript",
     "code": "accessor-class-clash",
     "severity": "warning",

@@ -289,9 +289,11 @@ type FoldList<V, Slot, Read, List extends readonly unknown[], Facts extends Fold
 	: V extends { readonly $type: unknown }
 		? FoldThrough<V, Slot, FoldLone<FoldValue<V, Slot, List[number], Facts, never, Depth>, NonNullable<Read>>>
 		: V extends readonly [...infer Lead, infer Last]
-			? number extends Lead['length']
-				? FoldEnded<FoldItem<Lead[number], Slot, List[number], Facts, Depth>, FoldItem<Last, Slot, List[number], Facts, Depth>, EndedIn<List>>
-				: { readonly [I in keyof V]: FoldItem<V[I], Slot, List[number], Facts, Depth> }
+			? Lead extends readonly []
+				? FoldOnly<Last, Slot, FoldItem<Last, Slot, List[number], Facts, Depth>>
+				: number extends Lead['length']
+					? FoldEnded<FoldItem<Lead[number], Slot, List[number], Facts, Depth>, FoldItem<Last, Slot, List[number], Facts, Depth>, EndedIn<List>>
+					: { readonly [I in keyof V]: FoldItem<V[I], Slot, List[number], Facts, Depth> }
 			: V extends readonly [infer First, ...infer Rest]
 				? readonly [FoldItem<First, Slot, List[number], Facts, Depth>, ...{ [I in keyof Rest]: FoldItem<Rest[I], Slot, List[number], Facts, Depth> }]
 				: V extends { readonly length: 0 }
@@ -299,6 +301,15 @@ type FoldList<V, Slot, Read, List extends readonly unknown[], Facts extends Fold
 					: V extends readonly (infer Item)[]
 						? FoldArray<V, List, FoldItem<Item, Slot, List[number], Facts, Depth>, Extract<Read, undefined>>
 						: FoldLone<FoldValue<V, Slot, List[number], Facts, never, Depth>, NonNullable<Read>>;
+type FoldOnly<V, Slot, Item> = 0 extends 1 & V
+	? readonly [Item]
+	: Slot extends { readonly through: unknown }
+		? FoldThrough<V, Slot, readonly [Item]> extends infer Held
+			? Held extends readonly unknown[] | undefined
+				? Held
+				: readonly [Held]
+			: never
+		: readonly [Item];
 type EndedIn<List extends readonly unknown[]> = List extends readonly [unknown, ...unknown[]] ? never : [] extends List ? never : List;
 type FoldEnded<Each, Last, Ended> = [Ended] extends [never] ? readonly [Each | Last, ...(Each | Last)[]] : [Last] extends [Each] ? readonly [Each, ...Each[]] : readonly [...Each[], Last];
 type FoldItem<V, Slot, Each, Facts extends FoldFacts, Depth extends FoldDepth> = 0 extends 1 & V ? V : V extends undefined ? V : FoldValue<V, Slot, Each, Facts, Each, Depth>;
@@ -497,13 +508,14 @@ export interface RefusesWords<Words extends string> {
 }
 
 /**
- * The texts a slot's enum arms spell, carried by the slot's declared type under an optional key no value holds, as
- * {@link RefusesWords} carries words. A text that is also the text of another arm of the slot, a word leaf such as an
- * identifier, builds that arm, which parses back as the enum's member; a builder's parameter refuses such a string
- * literal ({@link RefuseUndeclared}) and takes the member's kind id instead. A leaf node is not refused, and nor is a
- * value typed `string`.
+ * The texts a slot refuses by name, carried by the slot's declared type under an optional key no value holds, as
+ * {@link RefusesWords} carries words: the texts its enum arms spell, and the reserved words that build nothing there.
+ * An enum member's text that is also the text of another arm of the slot, a word leaf such as an identifier, builds
+ * that arm, which parses back as the enum's member. A builder's parameter refuses such a string literal
+ * ({@link RefuseUndeclared}); the member is given by its kind id. A leaf node is not refused, and nor is a value typed
+ * `string`.
  *
- * @typeParam Texts - the member texts the slot's enum arms spell.
+ * @typeParam Texts - the refused texts: the slot's enum members and the reserved words that build nothing there.
  */
 export interface ShadowsTexts<Texts extends string> {
 	readonly [shadowedTexts]?: Texts;
@@ -560,8 +572,8 @@ type SharedWordsAt<N, Key> = Key extends keyof RefusedWordsOf<N> ? RefusedWordsO
 type RefusingWords<Words> = [Words] extends [never] ? never : RefusesWords<Words & string>;
 
 /**
- * The member texts node `N` shadows at slot `Key`, read from the node's `__shadowedTexts__` table as the
- * {@link ShadowsTexts} a refusal reads; `never` when the slot shadows none. A coercer's declared input and the loose
+ * The texts node `N` refuses by name at slot `Key`, read from the node's `__shadowedTexts__` table as the
+ * {@link ShadowsTexts} a refusal reads; `never` when the slot refuses none. A coercer's declared input and the loose
  * bag's string arms carry it; the strict builders and the setters read the words alone.
  *
  * @typeParam N - the node type that holds the slot.

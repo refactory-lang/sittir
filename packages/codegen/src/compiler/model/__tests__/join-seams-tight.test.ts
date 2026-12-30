@@ -11,7 +11,7 @@ function tightAt(grammar: string, seam: string): readonly TightSeamRecord[] {
 
 describe('the seams the derivation proves tight', () => {
 	it('csharp: the quote the scanner writes after `$` is tight for the whole seam, found by the node type the parser gives the renamed token', () => {
-		const [record, ...rest] = tightAt('csharp', 'interpolated_string_expression:members.0/members.1');
+		const [record, ...rest] = tightAt('csharp', 'interpolated_string_expression_regular:members.1');
 		expect(rest).toEqual([]);
 		expect(record).toMatchObject({ previous: '$', next: '"', reason: SPACE_IS_PARSE_ERROR });
 		expect(record!.after).toBeUndefined();

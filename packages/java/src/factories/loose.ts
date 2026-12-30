@@ -3,7 +3,7 @@ import * as C from './coerce.js';
 import * as K from './overlays/routes.js';
 import { withEmptyForm } from '@sittir/common/utils';
 import type { EmptyForm, Seat } from '@sittir/types';
-import type * as T from '../types.js';
+import type * as T from '../types-internal.js';
 export {
 	coerceToProgram as buildProgram,
 	coerceToDecimalIntegerLiteral as buildDecimalIntegerLiteral,
@@ -197,11 +197,6 @@ export const enumBody$seated: EmptyForm<
 	T.EmptyEnumBody,
 	Seat<T.EnumBody.LooseArgs, ReturnType<typeof C.coerceToEnumBody>>
 > = withEmptyForm(K.enumBody$enumConstants(C.coerceToEnumBody, C.coerceToEnumConstants));
-
-export const methodDeclaration$seated: Seat<
-	T.MethodDeclaration.LooseArgs,
-	ReturnType<typeof C.coerceToMethodDeclaration>
-> = K.methodDeclaration$branch(C.coerceToMethodDeclaration);
 
 export const wildcardBound$seated: Seat<
 	T.WildcardBound.LooseArgs,

@@ -4,10 +4,12 @@ import { pathHasFacts } from '@sittir/model/path-facts';
 import type { PortableCondition, PortableReadEntry } from '@sittir/model/portable-read-table';
 import type { ItemPlace, PortableStep, QueryPlan, QuerySubject, SlotSubject } from '@sittir/types/query-plan';
 import { holds, type PlanSubjects } from './plan-holds.ts';
+import { vocabularyNestedValues } from './vocabulary-nested-values.ts';
 
 const namespaces: ReadonlySet<string> = new Set(vocabularyNamespaces);
+const nestedValues: ReadonlySet<string> = new Set(vocabularyNestedValues);
 
-export const portablePathHasFacts = (path: string, read: string | undefined): boolean => pathHasFacts(namespaces, path, read);
+export const portablePathHasFacts = (path: string, read: string | undefined): boolean => pathHasFacts(namespaces, path, read, nestedValues);
 
 export const portableRowHasFacts = (path: string, targets: readonly string[] | undefined, read: string | undefined): boolean =>
 	portablePathHasFacts(path, read) || (targets ?? []).some((target) => portablePathHasFacts(target, read));
@@ -78,7 +80,7 @@ function planSubjects<N>(reached: readonly unknown[], items: PlanItems<N>): Plan
 	return {
 		texts: (subject) => subjects(subject).flatMap((item) => textOf(item) ?? []),
 		types: (subject) => subjects(subject).flatMap(typeOf),
-		children: (subject) => subjects(subject).filter(isChild).map((child) => planSubjects([child], items)),
+		children: (subject) => subjects(subject).filter((item) => item === null || isChild(item)).map((child) => (child === null ? undefined : planSubjects([child], items))),
 		empty: (subject) => listsIn(subject).some((held) => held.length === 0),
 		count: (subject) => {
 			const lists = listsIn(subject);

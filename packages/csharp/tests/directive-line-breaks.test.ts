@@ -36,8 +36,8 @@ describe.each(['object', 'arena'] as const)('a directive beside a member, in %s 
 		z!.$update((draft) => {
 			draft.$trivia.with({ leading: [region as never] });
 		});
-		const [declared] = other.topLevelItems() as readonly any[];
-		expect([print(region), print(declared.declarationListBody().body()[0]), print(other)]).toEqual([
+		const [declared] = other.statements() as readonly any[];
+		expect([print(region), print(declared.members().body()[0]), print(other)]).toEqual([
 			lines(newline, '#region Foo bar', ''),
 			lines(newline, '#region Foo bar', 'int z;'),
 			lines(newline, 'class B', '{', '    #region Foo bar', '    int z;', '}', '')
@@ -69,7 +69,7 @@ describe.each(['object', 'arena'] as const)('a comment written behind a shebang 
 	it.each(NEWLINES.flatMap((newline) => ['/* c */', '// c'].map((comment) => [comment, newline] as const)))('starts a line of its own: %s in a file whose lines end in %j', async (comment, newline) => {
 		using engine = await createEngine(language, { nodeStorage, render: { layout: { newline } } });
 		const root = engine.parse(lines(newline, '#!/usr/bin/env dotnet', 'Foo();', ''));
-		root.shebangDirective()!.$update((draft) => {
+		root.shebang()!.$update((draft) => {
 			draft.$trivia.with({ trailing: [comment] });
 		});
 		expect(String(engine.render(root))).toBe(lines(newline, '#!/usr/bin/env dotnet', comment, 'Foo();', ''));

@@ -19,6 +19,11 @@ describe('the worker kinds', () => {
 		expect(KINDS.validation.ownSampler).toBe("version's own validator");
 	});
 
+	it('time the edits in place only when named, each step a row of its own', () => {
+		expect(selectedKinds(['update'], false)).toEqual(['update']);
+		expect(rowName('update', 'update.6400 updated items.renameAfterPrintMs')).toBe('update:renameAfterPrintMs');
+	});
+
 	it('measure the rust kinds on rust alone, when rust is among the grammars', () => {
 		expect(grammarsOf('construction', ['regex', 'rust'])).toEqual(['rust']);
 		expect(grammarsOf('memory', ['regex'])).toEqual([]);

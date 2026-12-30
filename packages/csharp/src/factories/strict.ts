@@ -3,18 +3,14 @@ import * as F from './raw.js';
 import * as K from './overlays/routes.js';
 import { withEmptyForm } from '@sittir/common/utils';
 import type { EmptyForm, Seat } from '@sittir/types';
-import type * as T from '../types.js';
+import type * as T from '../types-internal.js';
 export {
 	buildCompilationUnit,
 	buildGlobalStatement,
 	buildExternAliasDirective,
 	buildUsingDirective,
-	buildGlobalAttribute,
 	buildAttribute,
 	buildAttributeArgumentList,
-	buildAttributeArgument,
-	buildAttributeList,
-	buildAttributeTargetSpecifier,
 	buildNamespaceDeclaration,
 	buildFileScopedNamespaceDeclaration,
 	buildClassDeclaration,
@@ -23,7 +19,6 @@ export {
 	buildEnumMemberDeclaration,
 	buildInterfaceDeclaration,
 	buildDelegateDeclaration,
-	buildRecordDeclaration,
 	buildPrimaryConstructorBaseType,
 	buildTypeParameterList,
 	buildTypeParameter,
@@ -51,7 +46,6 @@ export {
 	buildConstructorInitializer,
 	buildArgumentList,
 	buildTuplePattern,
-	buildArgument,
 	buildBlock,
 	buildArrowExpressionClause,
 	buildVariableDeclaration,
@@ -62,6 +56,7 @@ export {
 	buildAliasQualifiedName,
 	buildQualifiedName,
 	buildGenericName,
+	buildTypeArgumentList,
 	buildImplicitType,
 	buildArrayType,
 	buildArrayRankSpecifier,
@@ -84,9 +79,7 @@ export {
 	buildForStatement,
 	buildReturnStatement,
 	buildLockStatement,
-	buildYieldStatement,
 	buildSwitchBody,
-	buildSwitchSection,
 	buildThrowStatement,
 	buildTryStatement,
 	buildCatchClause,
@@ -96,7 +89,6 @@ export {
 	buildUnsafeStatement,
 	buildUsingStatement,
 	buildForeachStatement,
-	buildGotoStatement,
 	buildLabeledStatement,
 	buildIfStatement,
 	buildWhileStatement,
@@ -122,8 +114,6 @@ export {
 	buildParenthesizedVariableDesignation,
 	buildAssignmentExpression,
 	buildBinaryExpression,
-	buildPostfixUnaryExpression,
-	buildPrefixUnaryExpression,
 	buildPointerIndirectionExpression,
 	buildQueryExpression,
 	buildFromClause,
@@ -135,10 +125,8 @@ export {
 	buildGroupClause,
 	buildSelectClause,
 	buildConditionalExpression,
-	buildConditionalAccessExpression,
 	buildAsExpression,
 	buildIsExpression,
-	buildIsPatternExpression,
 	buildCastExpression,
 	buildCheckedExpression,
 	buildInvocationExpression,
@@ -148,10 +136,10 @@ export {
 	buildAwaitExpression,
 	buildThrowExpression,
 	buildElementAccessExpression,
-	buildInterpolatedStringExpression,
 	buildInterpolation,
 	buildInterpolationAlignmentClause,
 	buildInterpolationFormatClause,
+	buildInterpolationFormatClauseText,
 	buildMemberAccessExpression,
 	buildMemberBindingExpression,
 	buildObjectCreationExpression,
@@ -183,12 +171,9 @@ export {
 	buildRangeExpression,
 	buildTupleExpression,
 	buildNullLiteral,
-	buildCharacterLiteral,
-	buildCharacterLiteralContent,
 	buildStringLiteral,
 	buildStringLiteralContent,
 	buildStringLiteralEncoding,
-	buildVerbatimStringLiteral,
 	buildRawStringLiteral,
 	buildRawStringLiteralText,
 	buildIdentifier,
@@ -222,23 +207,10 @@ export {
 	buildPreprocDefine,
 	buildPreprocUndef,
 	buildShebangDirective,
-	buildIntegerLiteralArm1,
-	buildIntegerLiteralArm2,
-	buildIntegerLiteralArm3,
-	buildRealLiteralArm1,
-	buildRealLiteralArm2,
-	buildRealLiteralArm3,
-	buildRealLiteralArm4,
-	buildEscapeSequenceArm1,
-	buildEscapeSequenceArm2,
-	buildEscapeSequenceArm3,
-	buildEscapeSequenceArm4,
 	buildCommentArm1,
 	buildCommentArm2,
-	buildAttributes,
 	buildEnumMemberDeclarationListElements,
 	buildArguments,
-	buildForStatementConditionsInitializer,
 	buildListPatternElements,
 	buildSubpatterns,
 	buildSwitchExpressionArms,
@@ -250,14 +222,20 @@ export {
 	buildPreprocLineArm2,
 	buildPreprocPragmaArm1,
 	buildPreprocPragmaArm2,
-	buildAttributeArgumentArm,
 	buildPropertyDeclarationArm,
 	buildCallingConventionArm,
-	buildForeachStatementInitializerArm,
-	buildSubpatternArm,
-	buildQueryBodyGroup,
 	buildAnonymousObjectMemberDeclaratorArm,
+	buildDefaultSwitchLabel,
 	buildSlicePattern,
+	buildNamedArgument,
+	buildReferenceArgument,
+	buildNamedAttributeArgument,
+	buildPositionalAttributeArgument,
+	buildModifiers,
+	buildQueryContinuation,
+	buildForeachVariableDeclaration,
+	buildUsingDirectiveAlias,
+	buildUsingDirectiveNamespace,
 	buildRefReadonly,
 	buildOrdering,
 	buildSwitchStatementParenthesized,
@@ -267,24 +245,52 @@ export {
 	buildTypeParameterConstraintNotnull,
 	buildTypeParameterConstraintUnmanaged,
 	buildTypeParameterConstraintDefault,
+	buildIntegerLiteralDecimal,
+	buildIntegerLiteralHex,
+	buildIntegerLiteralBinary,
+	buildRealLiteralPoint,
+	buildRealLiteralLeadingPoint,
+	buildRealLiteralScientific,
+	buildRealLiteralSuffixed,
+	buildInterpolatedStringExpressionRegular,
+	buildInterpolatedStringExpressionVerbatim,
+	buildInterpolatedStringExpressionRaw,
+	buildPostfixUnaryExpressionUpdate,
+	buildPostfixUnaryExpressionNonNull,
+	buildPrefixUnaryExpressionOperator,
+	buildPrefixUnaryExpressionUpdate,
+	buildPrefixUnaryExpressionReference,
+	buildAttributeListPlain,
+	buildYieldStatementReturn,
+	buildYieldStatementBreak,
+	buildCharacterLiteralPlain,
+	buildCharacterLiteralEscapedSimple,
+	buildCharacterLiteralEscapedHex,
+	buildCharacterLiteralEscapedUnicodeFixed,
+	buildCharacterLiteralEscapedUnicodeWide,
+	buildEscapeSequenceSimple,
+	buildEscapeSequenceHex,
+	buildEscapeSequenceUnicodeFixed,
+	buildEscapeSequenceUnicodeWide,
+	buildVerbatimStringLiteralText,
+	buildVerbatimStringLiteralBytes,
 	buildEnumDeclarationWithBody,
 	buildEnumDeclarationWithoutBody,
 	buildDeclarationListBodyWithBody,
 	buildDeclarationListBodyWithoutBody,
-	buildTypeArgumentListUnbound,
-	buildTypeArgumentListBound,
-	buildRecordBaseNames,
-	buildRecordBasePrimaryConstructor,
-	buildUsingDirectiveAlias,
+	buildRecordDeclarationClass,
+	buildRecordDeclarationStruct,
+	buildConditionalAccessExpressionMember,
+	buildConditionalAccessExpressionSubscript,
 	buildSwitchSectionCase,
+	buildSwitchSectionDefault,
+	buildGotoStatementLabel,
+	buildGotoStatementCase,
+	buildGotoStatementDefault,
 	buildInterpolationRegularStart,
 	buildInterpolationVerbatimStart,
 	buildInterpolationRawStart,
-	buildInterpolationOpenBrace,
-	buildInterpolationCloseBrace,
 	buildStringContent,
-	buildRawStringStart,
-	buildRawStringEnd,
 	buildRawStringContent,
 	buildTight,
 	buildSpace,
@@ -294,102 +300,37 @@ export {
 	buildDoubleBlankline,
 	buildIndent,
 	buildDedent,
-	buildElementBindingExpression
+	buildListAttribute,
+	buildElementBindingExpression,
+	buildInterpolationQuote
 } from './raw.js';
-export const forStatement$seated: Seat<
-	T.ForStatement.BuildArgs,
-	ReturnType<typeof F.buildForStatement>
-> = K.forStatement$initializer(F.buildForStatement, F.buildForStatementConditionsInitializer);
-
-export const yieldStatement$seated: EmptyForm<
-	T.EmptyYieldStatement,
-	Seat<T.YieldStatement.BuildArgs, ReturnType<typeof F.buildYieldStatement>>
-> = withEmptyForm(K.yieldStatement$branch(F.buildYieldStatement));
-
-export const localFunctionStatement$seated: Seat<
-	T.LocalFunctionStatement.BuildArgs,
-	ReturnType<typeof F.buildLocalFunctionStatement>
-> = K.localFunctionStatement$branch(F.buildLocalFunctionStatement);
-
-export const globalAttribute$seated: Seat<
-	T.GlobalAttribute.BuildArgs,
-	ReturnType<typeof F.buildGlobalAttribute>
-> = K.globalAttribute$attributes(F.buildGlobalAttribute, F.buildAttributes);
-
-export const attributeList$seated: Seat<
-	T.AttributeList.BuildArgs,
-	ReturnType<typeof F.buildAttributeList>
-> = K.attributeList$attributes(F.buildAttributeList, F.buildAttributes);
-
-export const operatorDeclaration$seated: Seat<
-	T.OperatorDeclaration.BuildArgs,
-	ReturnType<typeof F.buildOperatorDeclaration>
-> = K.operatorDeclaration$branch(F.buildOperatorDeclaration);
-
-export const conversionOperatorDeclaration$seated: Seat<
-	T.ConversionOperatorDeclaration.BuildArgs,
-	ReturnType<typeof F.buildConversionOperatorDeclaration>
-> = K.conversionOperatorDeclaration$branch(F.buildConversionOperatorDeclaration);
-
-export const constructorDeclaration$seated: Seat<
-	T.ConstructorDeclaration.BuildArgs,
-	ReturnType<typeof F.buildConstructorDeclaration>
-> = K.constructorDeclaration$branch(F.buildConstructorDeclaration);
-
-export const destructorDeclaration$seated: Seat<
-	T.DestructorDeclaration.BuildArgs,
-	ReturnType<typeof F.buildDestructorDeclaration>
-> = K.destructorDeclaration$branch(F.buildDestructorDeclaration);
-
-export const methodDeclaration$seated: Seat<
-	T.MethodDeclaration.BuildArgs,
-	ReturnType<typeof F.buildMethodDeclaration>
-> = K.methodDeclaration$branch(F.buildMethodDeclaration);
-
-export const eventDeclaration$seated: Seat<
-	T.EventDeclaration.BuildArgs,
-	ReturnType<typeof F.buildEventDeclaration>
-> = K.eventDeclaration$branch(F.buildEventDeclaration);
-
-export const accessorDeclaration$seated: Seat<
-	T.AccessorDeclaration.BuildArgs,
-	ReturnType<typeof F.buildAccessorDeclaration>
-> = K.accessorDeclaration$branch(F.buildAccessorDeclaration);
-
 export const indexerDeclaration$seated: Seat<
 	T.IndexerDeclaration.BuildArgs,
 	ReturnType<typeof F.buildIndexerDeclaration>
 > = K.indexerDeclaration$branch(F.buildIndexerDeclaration);
-
-export const recursivePattern$seated: Seat<
-	T.RecursivePattern.BuildArgs,
-	ReturnType<typeof F.buildRecursivePattern>
-> = K.recursivePattern$branch(F.buildRecursivePattern);
 
 export const listPattern$seated: EmptyForm<
 	T.EmptyListPattern,
 	Seat<T.ListPattern.BuildArgs, ReturnType<typeof F.buildListPattern>>
 > = withEmptyForm(K.listPattern$elements(F.buildListPattern, F.buildListPatternElements));
 
-export const subpatternArm$seated: Seat<
-	T.SubpatternArm.BuildArgs,
-	ReturnType<typeof F.buildSubpatternArm>
-> = K.subpatternArm$branch(F.buildSubpatternArm);
-
-export const queryExpression$seated: Seat<
-	T.QueryExpression.BuildArgs,
-	ReturnType<typeof F.buildQueryExpression>
-> = K.queryExpression$queryBodyGroups(F.buildQueryExpression, F.buildQueryBodyGroup);
+export const recursivePattern$seated: Seat<
+	T.RecursivePattern.BuildArgs,
+	ReturnType<typeof F.buildRecursivePattern>
+> = K.recursivePattern$branch(F.buildRecursivePattern);
 
 export const switchExpression$seated: Seat<
 	T.SwitchExpression.BuildArgs,
 	ReturnType<typeof F.buildSwitchExpression>
 > = K.switchExpression$switchExpressionArms(F.buildSwitchExpression, F.buildSwitchExpressionArms);
 
-export const interpolatedStringExpression$seated: Seat<
-	T.InterpolatedStringExpression.BuildArgs,
-	ReturnType<typeof F.buildInterpolatedStringExpression>
-> = K.interpolatedStringExpression$branch(F.buildInterpolatedStringExpression);
+export const interpolation$seated: Seat<
+	T.Interpolation.BuildArgs,
+	ReturnType<typeof F.buildInterpolation>
+> = K.interpolation$flatten$interpolationCloseBrace(
+	K.interpolation$flatten$interpolationOpenBrace(F.buildInterpolation, F.buildInterpolationOpenBrace),
+	F.buildInterpolationCloseBrace
+);
 
 export const anonymousObjectMemberDeclarators$seated: Seat<
 	T.AnonymousObjectMemberDeclarators.BuildArgs,
@@ -414,20 +355,39 @@ export const withExpression$seated: Seat<
 	ReturnType<typeof F.buildWithExpression>
 > = K.withExpression$withInitializers(F.buildWithExpression, F.buildWithInitializers);
 
-export const realLiteralArm1$seated: Seat<
-	T.RealLiteralArm1.BuildArgs,
-	ReturnType<typeof F.buildRealLiteralArm1>,
+export const rawStringLiteral$seated: Seat<
+	T.RawStringLiteral.BuildArgs,
+	ReturnType<typeof F.buildRawStringLiteral>
+> = K.rawStringLiteral$flatten$rawStringEnd(
+	K.rawStringLiteral$flatten$rawStringStart(F.buildRawStringLiteral, F.buildRawStringStart),
+	F.buildRawStringEnd
+);
+
+export const realLiteralPoint$seated: Seat<
+	T.RealLiteralPoint.BuildArgs,
+	ReturnType<typeof F.buildRealLiteralPoint>,
 	false,
 	undefined,
 	{ integer: true; fraction: true; exponent: true },
 	'marker' | 'exponent'
-> = K.realLiteralArm1$branch(F.buildRealLiteralArm1);
+> = K.realLiteralPoint$branch(F.buildRealLiteralPoint);
 
-export const realLiteralArm2$seated: Seat<
-	T.RealLiteralArm2.BuildArgs,
-	ReturnType<typeof F.buildRealLiteralArm2>,
+export const realLiteralLeadingPoint$seated: Seat<
+	T.RealLiteralLeadingPoint.BuildArgs,
+	ReturnType<typeof F.buildRealLiteralLeadingPoint>,
 	false,
 	undefined,
 	{ fraction: true; exponent: true },
 	'marker' | 'exponent'
-> = K.realLiteralArm2$branch(F.buildRealLiteralArm2);
+> = K.realLiteralLeadingPoint$branch(F.buildRealLiteralLeadingPoint);
+
+export const interpolatedStringExpressionRaw$seated: Seat<
+	T.InterpolatedStringExpressionRaw.BuildArgs,
+	ReturnType<typeof F.buildInterpolatedStringExpressionRaw>
+> = K.interpolatedStringExpressionRaw$flatten$interpolationEndQuote(
+	K.interpolatedStringExpressionRaw$flatten$interpolationStartQuote(
+		F.buildInterpolatedStringExpressionRaw,
+		F.buildInterpolationStartQuote
+	),
+	F.buildInterpolationEndQuote
+);

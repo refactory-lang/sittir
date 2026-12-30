@@ -20,7 +20,7 @@ const CASES: readonly (readonly [Grammar, string, string, string, string])[] = [
 	['python', 'async \\\ndef f(): pass\n', 'async', 'async \\\ndef f(): pass', 'def f(): pass'],
 	['typescript', 'class C {\n  static /* c */ x = 1;\n}\n', 'static', 'static /* c */ x = 1', 'x = 1'],
 	['typescript', 'class C {\n  readonly /* c */ x = 1;\n}\n', 'readonly', 'readonly /* c */ x = 1', 'x = 1'],
-	['csharp', 'static class C {\n    static void M(this /* c */ T x) {\n    }\n}\n', 'this', 'this /* c */ T x', 'T x'],
+	['csharp', 'static class C {\n    static void M(this /* c */ T x) {\n    }\n}\n', 'extension', 'this /* c */ T x', 'T x'],
 	['csharp', 'class C {\n    void M() {\n        var f = static /* c */ () => 1;\n    }\n}\n', 'static', 'static /* c */ () => 1', '() => 1']
 ];
 

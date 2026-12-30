@@ -2929,7 +2929,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -3617,7 +3617,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -18929,11 +18929,11 @@
 			],
 			"modifiers": [
 				"computed",
+				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient",
-				"abstract"
+				"ambient"
 			]
 		},
 		"declaration.member.field.definite": {
@@ -19470,11 +19470,11 @@
 			],
 			"modifiers": [
 				"computed",
+				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient",
-				"abstract"
+				"ambient"
 			]
 		},
 		"declaration.member.field.definite.private": {
@@ -20020,11 +20020,11 @@
 			],
 			"modifiers": [
 				"computed",
+				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient",
-				"abstract"
+				"ambient"
 			]
 		},
 		"declaration.member.field.definite.private_name": {
@@ -20962,11 +20962,11 @@
 			],
 			"modifiers": [
 				"computed",
+				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient",
-				"abstract"
+				"ambient"
 			]
 		},
 		"declaration.member.field.definite.public": {
@@ -21512,11 +21512,11 @@
 			],
 			"modifiers": [
 				"computed",
+				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient",
-				"abstract"
+				"ambient"
 			]
 		},
 		"declaration.member.field.optional": {
@@ -22053,11 +22053,11 @@
 			],
 			"modifiers": [
 				"computed",
+				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient",
-				"abstract"
+				"ambient"
 			]
 		},
 		"declaration.member.field.optional.private": {
@@ -22603,11 +22603,11 @@
 			],
 			"modifiers": [
 				"computed",
+				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient",
-				"abstract"
+				"ambient"
 			]
 		},
 		"declaration.member.field.optional.private_name": {
@@ -23545,11 +23545,11 @@
 			],
 			"modifiers": [
 				"computed",
+				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient",
-				"abstract"
+				"ambient"
 			]
 		},
 		"declaration.member.field.optional.public": {
@@ -24095,11 +24095,11 @@
 			],
 			"modifiers": [
 				"computed",
+				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient",
-				"abstract"
+				"ambient"
 			]
 		},
 		"declaration.member.field.private": {
@@ -24636,11 +24636,11 @@
 			],
 			"modifiers": [
 				"computed",
+				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient",
-				"abstract"
+				"ambient"
 			]
 		},
 		"declaration.member.field.private_name": {
@@ -25560,11 +25560,11 @@
 			],
 			"modifiers": [
 				"computed",
+				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient",
-				"abstract"
+				"ambient"
 			]
 		},
 		"declaration.member.field.public": {
@@ -26101,11 +26101,11 @@
 			],
 			"modifiers": [
 				"computed",
+				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient",
-				"abstract"
+				"ambient"
 			]
 		},
 		"declaration.member.field.signature": {
@@ -26487,13 +26487,13 @@
 				}
 			],
 			"modifiers": [
-				"override",
-				"static",
-				"readonly",
 				"optional",
+				"override",
+				"readonly",
+				"static",
 				"computed",
-				"ambient",
-				"abstract"
+				"abstract",
+				"ambient"
 			]
 		},
 		"declaration.member.field.signature.private": {
@@ -26886,13 +26886,13 @@
 				}
 			],
 			"modifiers": [
-				"override",
-				"static",
-				"readonly",
 				"optional",
+				"override",
+				"readonly",
+				"static",
 				"computed",
-				"ambient",
-				"abstract"
+				"abstract",
+				"ambient"
 			]
 		},
 		"declaration.member.field.signature.private_name": {
@@ -27158,10 +27158,10 @@
 				}
 			],
 			"modifiers": [
+				"optional",
 				"override",
-				"static",
 				"readonly",
-				"optional"
+				"static"
 			]
 		},
 		"declaration.member.field.signature.protected": {
@@ -27554,13 +27554,13 @@
 				}
 			],
 			"modifiers": [
-				"override",
-				"static",
-				"readonly",
 				"optional",
+				"override",
+				"readonly",
+				"static",
 				"computed",
-				"ambient",
-				"abstract"
+				"abstract",
+				"ambient"
 			]
 		},
 		"declaration.member.field.signature.public": {
@@ -27953,13 +27953,13 @@
 				}
 			],
 			"modifiers": [
-				"override",
-				"static",
-				"readonly",
 				"optional",
+				"override",
+				"readonly",
+				"static",
 				"computed",
-				"ambient",
-				"abstract"
+				"abstract",
+				"ambient"
 			]
 		},
 		"declaration.member.method": {
@@ -28123,7 +28123,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -29003,7 +29003,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -29779,7 +29779,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -30655,7 +30655,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -31545,7 +31545,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -40747,7 +40747,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -41638,7 +41638,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -42424,7 +42424,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -43310,7 +43310,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -44210,7 +44210,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -55257,9 +55257,9 @@
 				}
 			],
 			"modifiers": [
-				"override",
 				"optional",
-				"readonly"
+				"readonly",
+				"override"
 			]
 		},
 		"declaration.parameter.private": {
@@ -57071,9 +57071,9 @@
 				}
 			],
 			"modifiers": [
-				"override",
 				"optional",
-				"readonly"
+				"readonly",
+				"override"
 			]
 		},
 		"declaration.parameter.protected": {
@@ -58885,9 +58885,9 @@
 				}
 			],
 			"modifiers": [
-				"override",
 				"optional",
-				"readonly"
+				"readonly",
+				"override"
 			]
 		},
 		"declaration.parameter.public": {
@@ -60699,9 +60699,9 @@
 				}
 			],
 			"modifiers": [
-				"override",
 				"optional",
-				"readonly"
+				"readonly",
+				"override"
 			]
 		},
 		"declaration.parameter.receiver": {
@@ -61021,9 +61021,9 @@
 				}
 			],
 			"modifiers": [
-				"override",
 				"optional",
-				"readonly"
+				"readonly",
+				"override"
 			]
 		},
 		"declaration.type.class": {
@@ -61097,7 +61097,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -61711,7 +61711,7 @@
 								}
 							],
 							"multiple": false,
-							"readsAsList": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -101869,12 +101869,16 @@
 		}
 	},
 	"features": [
+		"AbstractAccessors",
 		"AbstractClasses",
+		"AbstractFields",
 		"AccessorAnnotations",
+		"AccessorOverrides",
 		"AccessorSignatures",
 		"Accessors",
 		"AmbientDeclarations",
 		"Annotated",
+		"AnnotatedFunctionExpressions",
 		"AnnotatedLambdas",
 		"ArbitraryPrecisionIntegers",
 		"AsyncAwait",
@@ -101908,6 +101912,7 @@
 		"DeclaratorLists",
 		"Decorators",
 		"DefaultArguments",
+		"DefiniteAssignments",
 		"Destructuring",
 		"DisposableDeclarations",
 		"DocComments",
@@ -101925,6 +101930,7 @@
 		"FieldSignatures",
 		"FieldsAndModifiers",
 		"ForEachTargets",
+		"FunctionExpressionParameters",
 		"FunctionExpressions",
 		"FunctionReceivers",
 		"FunctionReturnTypes",
@@ -101933,12 +101939,14 @@
 		"GeneratorFunctions",
 		"Generators",
 		"Generic",
+		"GenericCalls",
 		"GenericClasses",
 		"GenericExpressions",
 		"GenericFunctionTypes",
 		"GenericFunctions",
 		"GenericLambdas",
 		"GenericSignatures",
+		"GenericTypeAliases",
 		"HtmlComments",
 		"IfAlternative",
 		"ImportAliases",
@@ -101970,7 +101978,9 @@
 		"ModuleDeclarations",
 		"Modules",
 		"MultiwayBranch",
+		"NamedAccessors",
 		"NamedImports",
+		"NamedTupleMembers",
 		"NamespaceImports",
 		"NewExpressions",
 		"NonNullAssertions",
@@ -101979,6 +101989,7 @@
 		"ObjectOriented",
 		"ObjectPatterns",
 		"ObjectTypes",
+		"OptionalCalls",
 		"OptionalChaining",
 		"OptionalMembers",
 		"Overloading",
@@ -101986,9 +101997,11 @@
 		"ParenthesizedTypes",
 		"PatternDeclarations",
 		"PostTestLoops",
+		"PrimitiveObjectTypes",
 		"PrimitiveStringTypes",
 		"PrimitiveTypes",
 		"PrimitiveVoidTypes",
+		"PropertyAnnotations",
 		"ReadonlyMembers",
 		"ReadonlyMethods",
 		"ReassignableBindings",
@@ -102001,6 +102014,7 @@
 		"SingleInheritance",
 		"SpreadTypes",
 		"Spreads",
+		"StaticAccessors",
 		"StaticInitializers",
 		"StaticMembers",
 		"StaticMethods",

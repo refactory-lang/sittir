@@ -126,6 +126,12 @@ interface CommentedListModule {
 	commentedLists(engine: Engine): { timed(n: number): { buildMs: number; renderMs: number; sha256: string } };
 }
 
+interface UpdatedListModule {
+	readonly UPDATED_LIST_ITEMS: readonly number[];
+	updatedListName(n: number): string;
+	updatedLists(engine: Engine): { timed(n: number): { steps: Readonly<Record<string, number>>; sha256: string } };
+}
+
 interface HeldModule {
 	settle(): Promise<void>;
 	heldTrees(
@@ -321,6 +327,23 @@ async function rustWorkload(request: WorkloadRequest, engine: Engine): Promise<W
 					values[`${commentedListName(n)}.buildMs`] = buildMs;
 					values[`${commentedListName(n)}.renderMs`] = renderMs;
 					return { name: commentedListName(n), rendered: sha256 };
+				});
+				return { values, identity, entries: () => identity.map(({ name, rendered }) => ({ name, rendered, edits: {} })) };
+			}
+		};
+	}
+	if (request.kind === 'update') {
+		const { UPDATED_LIST_ITEMS, updatedListName, updatedLists } = await scriptModule<UpdatedListModule>('scripts/ci/paired-refs/update-in-place.mjs');
+		const lists = updatedLists(engine);
+		return {
+			calibrated: true,
+			warmup: () => void lists.timed(UPDATED_LIST_ITEMS[0]!),
+			sample: () => {
+				const values: Record<string, number> = {};
+				const identity = UPDATED_LIST_ITEMS.map((n) => {
+					const { steps, sha256 } = lists.timed(n);
+					for (const [step, ms] of Object.entries(steps)) values[`${updatedListName(n)}.${step}`] = ms;
+					return { name: updatedListName(n), rendered: sha256 };
 				});
 				return { values, identity, entries: () => identity.map(({ name, rendered }) => ({ name, rendered, edits: {} })) };
 			}

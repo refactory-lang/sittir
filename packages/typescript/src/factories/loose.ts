@@ -2,7 +2,7 @@
 import * as C from './coerce.js';
 import * as K from './overlays/routes.js';
 import type { Seat } from '@sittir/types';
-import type * as T from '../types.js';
+import type * as T from '../types-internal.js';
 export {
 	coerceToProgram as buildProgram,
 	coerceToHashBangLine as buildHashBangLine,

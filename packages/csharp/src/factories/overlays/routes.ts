@@ -3,7 +3,6 @@ import type * as F from '../raw.js';
 import type {
 	ArgsOf,
 	ConfigObject,
-	FoldBuilt,
 	FormArgs,
 	FormItems,
 	FormValue,
@@ -13,8 +12,15 @@ import type {
 	Seat,
 	ShadowedTextsAt
 } from '@sittir/types';
-import { formArgument, formConfig, isFormConfig, isGroupConfig, restItems } from '@sittir/common/utils';
-import { TSKindId } from '../../types.js';
+import {
+	currentHandle,
+	formArgument,
+	formConfig,
+	isFormConfig,
+	isGroupConfig,
+	isNodeValue,
+	restItems
+} from '@sittir/common/utils';
 import type * as T from '../../types-internal.js';
 import type * as Overlay from './groups.js';
 import type * as LooseBuilders from '../loose.js';
@@ -44,317 +50,30 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly checked: Overlay.Routes<Builders>['checkedStatement$checked'];
 		readonly unchecked: Overlay.Routes<Builders>['checkedStatement$unchecked'];
 	};
-	readonly forStatement: Builders['forStatement$seated'];
-	readonly yieldStatement: Builders['yieldStatement$seated'];
-	readonly usingStatement$usingVariableDeclaration: <
-		const V extends OmitEach<ArgsOf<Builders['buildUsingStatement']>[0], 'content'> &
-			ConfigObject<ArgsOf<Builders['buildUsingVariableDeclaration']>[0]>
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildUsingStatement']>[0], 'content'> &
-					ConfigObject<ArgsOf<Builders['buildUsingVariableDeclaration']>[0]>
-			>,
-		options?: OptionsArg<Builders['buildUsingStatement']>
-	) => ReturnType<Builders['buildUsingStatement']>;
-	readonly usingStatement: Builders['buildUsingStatement'] & {
-		readonly usingVariableDeclaration: Overlay.Routes<Builders>['usingStatement$usingVariableDeclaration'];
-	};
-	readonly foreachStatement$initializerArm: <
-		const V extends OmitEach<ArgsOf<Builders['buildForeachStatement']>[0], 'content'> &
-			ConfigObject<ArgsOf<Builders['buildForeachStatementInitializerArm']>[0]>
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildForeachStatement']>[0], 'content'> &
-					ConfigObject<ArgsOf<Builders['buildForeachStatementInitializerArm']>[0]>
-			>,
-		options?: OptionsArg<Builders['buildForeachStatement']>
-	) => ReturnType<Builders['buildForeachStatement']>;
-	readonly foreachStatement: Builders['buildForeachStatement'] & {
-		readonly initializerArm: Overlay.Routes<Builders>['foreachStatement$initializerArm'];
-	};
-	readonly gotoStatement$case: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildGotoStatement']>[0], 'operator'>, 'expression'>
-	>(
-		...value: [value?: V, options?: OptionsArg<Builders['buildGotoStatement']>] &
-			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildGotoStatement']>[0], 'operator'>, 'expression'>>
-	) => ReturnType<Builders['buildGotoStatement']>;
-	readonly gotoStatement$default: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildGotoStatement']>[0], 'operator'>, 'expression'>
-	>(
-		...value: [value?: V, options?: OptionsArg<Builders['buildGotoStatement']>] &
-			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildGotoStatement']>[0], 'operator'>, 'expression'>>
-	) => ReturnType<Builders['buildGotoStatement']>;
-	readonly gotoStatement: Builders['buildGotoStatement'] & {
-		readonly case: Overlay.Routes<Builders>['gotoStatement$case'];
-		readonly default: Overlay.Routes<Builders>['gotoStatement$default'];
-	};
-	readonly localFunctionStatement: Builders['localFunctionStatement$seated'];
-	readonly usingDirective$alias: <
-		const V extends OmitEach<ArgsOf<Builders['buildUsingDirective']>[0], 'content'> &
-			ConfigObject<ArgsOf<Builders['buildUsingDirectiveAlias']>[0]>
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildUsingDirective']>[0], 'content'> &
-					ConfigObject<ArgsOf<Builders['buildUsingDirectiveAlias']>[0]>
-			>,
-		options?: OptionsArg<Builders['buildUsingDirective']>
-	) => ReturnType<Builders['buildUsingDirective']>;
-	readonly usingDirective: Builders['buildUsingDirective'] & {
-		readonly alias: Overlay.Routes<Builders>['usingDirective$alias'];
-	};
-	readonly globalAttribute$assembly: Seat<
-		FormArgs<
-			OmitEach<ArgsOf<Builders['globalAttribute$seated']>[0], 'operator'>,
-			'attributes',
-			ArgsOf<Builders['buildAttributes']>,
-			false
-		>,
-		ReturnType<Builders['globalAttribute$seated']>
-	>;
-	readonly globalAttribute$module: Seat<
-		FormArgs<
-			OmitEach<ArgsOf<Builders['globalAttribute$seated']>[0], 'operator'>,
-			'attributes',
-			ArgsOf<Builders['buildAttributes']>,
-			false
-		>,
-		ReturnType<Builders['globalAttribute$seated']>
-	>;
-	readonly globalAttribute: Builders['globalAttribute$seated'] & {
-		readonly assembly: Overlay.Routes<Builders>['globalAttribute$assembly'];
-		readonly module: Overlay.Routes<Builders>['globalAttribute$module'];
-	};
-	readonly attributeArgumentArm$colon: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildAttributeArgumentArm']>[0], 'operator'>, 'name'>
-	>(
-		value: V &
-			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildAttributeArgumentArm']>[0], 'operator'>, 'name'>>,
-		options?: OptionsArg<Builders['buildAttributeArgumentArm']>
-	) => ReturnType<Builders['buildAttributeArgumentArm']>;
-	readonly attributeArgumentArm$eq: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildAttributeArgumentArm']>[0], 'operator'>, 'name'>
-	>(
-		value: V &
-			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildAttributeArgumentArm']>[0], 'operator'>, 'name'>>,
-		options?: OptionsArg<Builders['buildAttributeArgumentArm']>
-	) => ReturnType<Builders['buildAttributeArgumentArm']>;
-	readonly attributeArgumentArm: {
-		readonly colon: Overlay.Routes<Builders>['attributeArgumentArm$colon'];
-		readonly eq: Overlay.Routes<Builders>['attributeArgumentArm$eq'];
-	};
-	readonly attributeArgument$arm: <
-		const V extends OmitEach<ArgsOf<Builders['buildAttributeArgument']>[0], 'attributeArgumentArm'> &
-			ConfigObject<ArgsOf<Builders['buildAttributeArgumentArm']>[0]>
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildAttributeArgument']>[0], 'attributeArgumentArm'> &
-					ConfigObject<ArgsOf<Builders['buildAttributeArgumentArm']>[0]>
-			>,
-		options?: OptionsArg<Builders['buildAttributeArgument']>
-	) => ReturnType<Builders['buildAttributeArgument']>;
-	readonly attributeArgument$arm$colon: <
-		const V extends OmitEach<ArgsOf<Builders['buildAttributeArgument']>[0], 'attributeArgumentArm'> & {
-			attributeArgumentArm: ArgsOf<Overlay.Routes<Builders>['attributeArgumentArm$colon']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildAttributeArgument']>[0], 'attributeArgumentArm'> & {
-					attributeArgumentArm: ArgsOf<Overlay.Routes<Builders>['attributeArgumentArm$colon']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildAttributeArgument']>
-	) => ReturnType<Builders['buildAttributeArgument']>;
-	readonly attributeArgument$arm$eq: <
-		const V extends OmitEach<ArgsOf<Builders['buildAttributeArgument']>[0], 'attributeArgumentArm'> & {
-			attributeArgumentArm: ArgsOf<Overlay.Routes<Builders>['attributeArgumentArm$eq']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildAttributeArgument']>[0], 'attributeArgumentArm'> & {
-					attributeArgumentArm: ArgsOf<Overlay.Routes<Builders>['attributeArgumentArm$eq']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildAttributeArgument']>
-	) => ReturnType<Builders['buildAttributeArgument']>;
-	readonly attributeArgument: Builders['buildAttributeArgument'] & {
-		readonly arm: Overlay.Routes<Builders>['attributeArgument$arm'] & {
-			readonly colon: Overlay.Routes<Builders>['attributeArgument$arm$colon'];
-			readonly eq: Overlay.Routes<Builders>['attributeArgument$arm$eq'];
-		};
-	};
-	readonly attributeList: Builders['attributeList$seated'];
-	readonly recordDeclaration$class: <
-		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildRecordDeclaration']>[0]>, 'operator'>
-	>(
-		config: V & RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildRecordDeclaration']>[0]>, 'operator'>>,
-		options?: OptionsArg<Builders['buildRecordDeclaration']>
-	) => ReturnType<Builders['buildRecordDeclaration']>;
-	readonly recordDeclaration$struct: <
-		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildRecordDeclaration']>[0]>, 'operator'>
-	>(
-		config: V & RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildRecordDeclaration']>[0]>, 'operator'>>,
-		options?: OptionsArg<Builders['buildRecordDeclaration']>
-	) => ReturnType<Builders['buildRecordDeclaration']>;
-	readonly recordDeclaration$names: <
-		const V extends OmitEach<ArgsOf<Builders['buildRecordDeclaration']>[0], 'recordBase'> & {
-			recordBase: ArgsOf<Builders['buildRecordBaseNames']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildRecordDeclaration']>[0], 'recordBase'> & {
-					recordBase: ArgsOf<Builders['buildRecordBaseNames']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildRecordDeclaration']>
-	) => ReturnType<Builders['buildRecordDeclaration']>;
-	readonly recordDeclaration$primaryConstructor: <
-		const V extends OmitEach<ArgsOf<Builders['buildRecordDeclaration']>[0], 'recordBase'> &
-			ConfigObject<ArgsOf<Builders['buildRecordBasePrimaryConstructor']>[0]>
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildRecordDeclaration']>[0], 'recordBase'> &
-					ConfigObject<ArgsOf<Builders['buildRecordBasePrimaryConstructor']>[0]>
-			>,
-		options?: OptionsArg<Builders['buildRecordDeclaration']>
-	) => ReturnType<Builders['buildRecordDeclaration']>;
-	readonly recordDeclaration$class$applied: <
-		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildRecordDeclaration']>[0]>, 'operator'>
-	>(
-		config: V & RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildRecordDeclaration']>[0]>, 'operator'>>,
-		options?: OptionsArg<Builders['buildRecordDeclaration']>
-	) => ReturnType<Builders['buildRecordDeclaration']>;
-	readonly recordDeclaration$classnames: <
-		const V extends OmitEach<ArgsOf<Overlay.Routes<Builders>['recordDeclaration$class$applied']>[0], 'recordBase'> & {
-			recordBase: ArgsOf<Builders['buildRecordBaseNames']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Overlay.Routes<Builders>['recordDeclaration$class$applied']>[0], 'recordBase'> & {
-					recordBase: ArgsOf<Builders['buildRecordBaseNames']>;
-				}
-			>,
-		options?: OptionsArg<Overlay.Routes<Builders>['recordDeclaration$class$applied']>
-	) => ReturnType<Overlay.Routes<Builders>['recordDeclaration$class$applied']>;
-	readonly recordDeclaration$classprimaryConstructor: <
-		const V extends OmitEach<ArgsOf<Overlay.Routes<Builders>['recordDeclaration$class$applied']>[0], 'recordBase'> &
-			ConfigObject<ArgsOf<Builders['buildRecordBasePrimaryConstructor']>[0]>
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Overlay.Routes<Builders>['recordDeclaration$class$applied']>[0], 'recordBase'> &
-					ConfigObject<ArgsOf<Builders['buildRecordBasePrimaryConstructor']>[0]>
-			>,
-		options?: OptionsArg<Overlay.Routes<Builders>['recordDeclaration$class$applied']>
-	) => ReturnType<Overlay.Routes<Builders>['recordDeclaration$class$applied']>;
-	readonly recordDeclaration$struct$applied: <
-		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildRecordDeclaration']>[0]>, 'operator'>
-	>(
-		config: V & RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildRecordDeclaration']>[0]>, 'operator'>>,
-		options?: OptionsArg<Builders['buildRecordDeclaration']>
-	) => ReturnType<Builders['buildRecordDeclaration']>;
-	readonly recordDeclaration$structnames: <
-		const V extends OmitEach<ArgsOf<Overlay.Routes<Builders>['recordDeclaration$struct$applied']>[0], 'recordBase'> & {
-			recordBase: ArgsOf<Builders['buildRecordBaseNames']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Overlay.Routes<Builders>['recordDeclaration$struct$applied']>[0], 'recordBase'> & {
-					recordBase: ArgsOf<Builders['buildRecordBaseNames']>;
-				}
-			>,
-		options?: OptionsArg<Overlay.Routes<Builders>['recordDeclaration$struct$applied']>
-	) => ReturnType<Overlay.Routes<Builders>['recordDeclaration$struct$applied']>;
-	readonly recordDeclaration$structprimaryConstructor: <
-		const V extends OmitEach<ArgsOf<Overlay.Routes<Builders>['recordDeclaration$struct$applied']>[0], 'recordBase'> &
-			ConfigObject<ArgsOf<Builders['buildRecordBasePrimaryConstructor']>[0]>
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Overlay.Routes<Builders>['recordDeclaration$struct$applied']>[0], 'recordBase'> &
-					ConfigObject<ArgsOf<Builders['buildRecordBasePrimaryConstructor']>[0]>
-			>,
-		options?: OptionsArg<Overlay.Routes<Builders>['recordDeclaration$struct$applied']>
-	) => ReturnType<Overlay.Routes<Builders>['recordDeclaration$struct$applied']>;
-	readonly recordDeclaration: Builders['buildRecordDeclaration'] & {
-		readonly class: Overlay.Routes<Builders>['recordDeclaration$class'] & {
-			readonly names: Overlay.Routes<Builders>['recordDeclaration$classnames'];
-			readonly primaryConstructor: Overlay.Routes<Builders>['recordDeclaration$classprimaryConstructor'];
-		};
-		readonly struct: Overlay.Routes<Builders>['recordDeclaration$struct'] & {
-			readonly names: Overlay.Routes<Builders>['recordDeclaration$structnames'];
-			readonly primaryConstructor: Overlay.Routes<Builders>['recordDeclaration$structprimaryConstructor'];
-		};
-		readonly names: Overlay.Routes<Builders>['recordDeclaration$names'];
-		readonly primaryConstructor: Overlay.Routes<Builders>['recordDeclaration$primaryConstructor'];
-	};
-	readonly typeParameter$in: <
-		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildTypeParameter']>[0]>, 'operator'>
-	>(
-		config: V & RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildTypeParameter']>[0]>, 'operator'>>,
-		options?: OptionsArg<Builders['buildTypeParameter']>
-	) => ReturnType<Builders['buildTypeParameter']>;
-	readonly typeParameter$out: <
-		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildTypeParameter']>[0]>, 'operator'>
-	>(
-		config: V & RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildTypeParameter']>[0]>, 'operator'>>,
-		options?: OptionsArg<Builders['buildTypeParameter']>
-	) => ReturnType<Builders['buildTypeParameter']>;
-	readonly typeParameter: Builders['buildTypeParameter'] & {
-		readonly in: Overlay.Routes<Builders>['typeParameter$in'];
-		readonly out: Overlay.Routes<Builders>['typeParameter$out'];
-	};
-	readonly operatorDeclaration: Builders['operatorDeclaration$seated'];
 	readonly conversionOperatorDeclaration$implicit: <
-		const V extends OmitEach<ConfigObject<ArgsOf<Builders['conversionOperatorDeclaration$seated']>[0]>, 'operator'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildConversionOperatorDeclaration']>[0]>, 'operator'>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ConfigObject<ArgsOf<Builders['conversionOperatorDeclaration$seated']>[0]>, 'operator'>
+				OmitEach<ConfigObject<ArgsOf<Builders['buildConversionOperatorDeclaration']>[0]>, 'operator'>
 			>,
-		options?: OptionsArg<Builders['conversionOperatorDeclaration$seated']>
-	) => ReturnType<Builders['conversionOperatorDeclaration$seated']>;
+		options?: OptionsArg<Builders['buildConversionOperatorDeclaration']>
+	) => ReturnType<Builders['buildConversionOperatorDeclaration']>;
 	readonly conversionOperatorDeclaration$explicit: <
-		const V extends OmitEach<ConfigObject<ArgsOf<Builders['conversionOperatorDeclaration$seated']>[0]>, 'operator'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildConversionOperatorDeclaration']>[0]>, 'operator'>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ConfigObject<ArgsOf<Builders['conversionOperatorDeclaration$seated']>[0]>, 'operator'>
+				OmitEach<ConfigObject<ArgsOf<Builders['buildConversionOperatorDeclaration']>[0]>, 'operator'>
 			>,
-		options?: OptionsArg<Builders['conversionOperatorDeclaration$seated']>
-	) => ReturnType<Builders['conversionOperatorDeclaration$seated']>;
-	readonly conversionOperatorDeclaration: Builders['conversionOperatorDeclaration$seated'] & {
+		options?: OptionsArg<Builders['buildConversionOperatorDeclaration']>
+	) => ReturnType<Builders['buildConversionOperatorDeclaration']>;
+	readonly conversionOperatorDeclaration: Builders['buildConversionOperatorDeclaration'] & {
 		readonly implicit: Overlay.Routes<Builders>['conversionOperatorDeclaration$implicit'];
 		readonly explicit: Overlay.Routes<Builders>['conversionOperatorDeclaration$explicit'];
 	};
-	readonly constructorDeclaration: Builders['constructorDeclaration$seated'];
-	readonly destructorDeclaration: Builders['destructorDeclaration$seated'];
-	readonly methodDeclaration: Builders['methodDeclaration$seated'];
-	readonly eventDeclaration: Builders['eventDeclaration$seated'];
-	readonly accessorDeclaration: Builders['accessorDeclaration$seated'];
 	readonly indexerDeclaration: Builders['indexerDeclaration$seated'];
 	readonly propertyDeclaration$arm: <
 		const V extends OmitEach<ArgsOf<Builders['buildPropertyDeclaration']>[0], 'content'> &
@@ -403,27 +122,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly base: Overlay.Routes<Builders>['constructorInitializer$base'];
 		readonly this: Overlay.Routes<Builders>['constructorInitializer$this'];
 	};
-	readonly argument$declarationExpression: <
-		const V extends OmitEach<ArgsOf<Builders['buildArgument']>[0], 'content'> & {
-			content: ArgsOf<Builders['buildDeclarationExpression']>[0];
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildArgument']>[0], 'content'> & {
-					content: ArgsOf<Builders['buildDeclarationExpression']>[0];
-				}
-			>,
-		options?: OptionsArg<Builders['buildArgument']>
-	) => FoldBuilt<
-		{ readonly content: ReturnType<Builders['buildDeclarationExpression']>; readonly name: {} | undefined },
-		TSKindId.Argument,
-		T.FoldFacts
-	>;
-	readonly argument: Builders['buildArgument'] & {
-		readonly declarationExpression: Overlay.Routes<Builders>['argument$declarationExpression'];
-	};
 	readonly variableDeclarator$tuplePattern: <
 		const V extends OmitEach<ArgsOf<Builders['buildVariableDeclarator']>[0], 'content'> & {
 			content: ArgsOf<Builders['buildTuplePattern']>;
@@ -446,7 +144,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	) => ReturnType<Builders['buildCallingConvention']>;
 	readonly callingConvention$arm: Seat<
 		ArgsOf<Builders['buildCallingConventionArm']>,
-		ReturnType<typeof F.buildCallingConvention>
+		ReturnType<typeof F.buildCallingConvention>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.CallingConventionArm, 'elements'>
 	>;
 	readonly callingConvention: Builders['buildCallingConvention'] & {
 		readonly managed: Overlay.Routes<Builders>['callingConvention$managed'];
@@ -486,101 +189,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly ref: Overlay.Routes<Builders>['functionPointerParameter$ref'];
 		readonly out: Overlay.Routes<Builders>['functionPointerParameter$out'];
 		readonly in: Overlay.Routes<Builders>['functionPointerParameter$in'];
-	};
-	readonly declarationPattern$discard: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildDeclarationPattern']>[0], 'variableDesignation'>, 'type'>
-	>(
-		value: V &
-			RefuseUndeclared<
-				V,
-				FormValue<OmitEach<ArgsOf<Builders['buildDeclarationPattern']>[0], 'variableDesignation'>, 'type'>
-			>,
-		options?: OptionsArg<Builders['buildDeclarationPattern']>
-	) => ReturnType<Builders['buildDeclarationPattern']>;
-	readonly declarationPattern$parenthesizedVariableDesignation: <
-		const V extends OmitEach<ArgsOf<Builders['buildDeclarationPattern']>[0], 'variableDesignation'> & {
-			variableDesignation: ArgsOf<Builders['buildParenthesizedVariableDesignation']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildDeclarationPattern']>[0], 'variableDesignation'> & {
-					variableDesignation: ArgsOf<Builders['buildParenthesizedVariableDesignation']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildDeclarationPattern']>
-	) => ReturnType<Builders['buildDeclarationPattern']>;
-	readonly declarationPattern$identifier: <
-		const V extends OmitEach<ArgsOf<Builders['buildDeclarationPattern']>[0], 'variableDesignation'> & {
-			variableDesignation: ArgsOf<Builders['buildIdentifier']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildDeclarationPattern']>[0], 'variableDesignation'> & {
-					variableDesignation: ArgsOf<Builders['buildIdentifier']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildDeclarationPattern']>
-	) => ReturnType<Builders['buildDeclarationPattern']>;
-	readonly declarationPattern: Builders['buildDeclarationPattern'] & {
-		readonly discard: Overlay.Routes<Builders>['declarationPattern$discard'];
-		readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['declarationPattern$parenthesizedVariableDesignation'];
-		readonly identifier: Overlay.Routes<Builders>['declarationPattern$identifier'];
-	};
-	readonly recursivePattern$discard: <
-		const V extends OmitEach<ConfigObject<ArgsOf<Builders['recursivePattern$seated']>[0]>, 'variableDesignation'>
-	>(
-		...config: [config?: V, options?: OptionsArg<Builders['recursivePattern$seated']>] &
-			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['recursivePattern$seated']>[0]>, 'variableDesignation'>>
-	) => ReturnType<Builders['recursivePattern$seated']>;
-	readonly recursivePattern$parenthesizedVariableDesignation: <
-		const V extends OmitEach<ArgsOf<Builders['recursivePattern$seated']>[0], 'variableDesignation'> & {
-			variableDesignation: ArgsOf<Builders['buildParenthesizedVariableDesignation']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['recursivePattern$seated']>[0], 'variableDesignation'> & {
-					variableDesignation: ArgsOf<Builders['buildParenthesizedVariableDesignation']>;
-				}
-			>,
-		options?: OptionsArg<Builders['recursivePattern$seated']>
-	) => ReturnType<Builders['recursivePattern$seated']>;
-	readonly recursivePattern$identifier: <
-		const V extends OmitEach<ArgsOf<Builders['recursivePattern$seated']>[0], 'variableDesignation'> & {
-			variableDesignation: ArgsOf<Builders['buildIdentifier']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['recursivePattern$seated']>[0], 'variableDesignation'> & {
-					variableDesignation: ArgsOf<Builders['buildIdentifier']>;
-				}
-			>,
-		options?: OptionsArg<Builders['recursivePattern$seated']>
-	) => ReturnType<Builders['recursivePattern$seated']>;
-	readonly recursivePattern: Builders['recursivePattern$seated'] & {
-		readonly discard: Overlay.Routes<Builders>['recursivePattern$discard'];
-		readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['recursivePattern$parenthesizedVariableDesignation'];
-		readonly identifier: Overlay.Routes<Builders>['recursivePattern$identifier'];
-	};
-	readonly varPattern$discard: (
-		options?: OptionsArg<Builders['buildVarPattern']>
-	) => ReturnType<Builders['buildVarPattern']>;
-	readonly varPattern$parenthesizedVariableDesignation: Seat<
-		ArgsOf<Builders['buildParenthesizedVariableDesignation']>,
-		ReturnType<typeof F.buildVarPattern>
-	>;
-	readonly varPattern$identifier: Seat<ArgsOf<Builders['buildIdentifier']>, ReturnType<typeof F.buildVarPattern>>;
-	readonly varPattern: Builders['buildVarPattern'] & {
-		readonly discard: Overlay.Routes<Builders>['varPattern$discard'];
-		readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['varPattern$parenthesizedVariableDesignation'];
-		readonly identifier: Overlay.Routes<Builders>['varPattern$identifier'];
 	};
 	readonly parenthesizedPatternWithDesignation$discard: <
 		const V extends FormValue<
@@ -631,7 +239,817 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['parenthesizedPatternWithDesignation$parenthesizedVariableDesignation'];
 		readonly identifier: Overlay.Routes<Builders>['parenthesizedPatternWithDesignation$identifier'];
 	};
+	readonly varPattern$discard: (
+		options?: OptionsArg<Builders['buildVarPattern']>
+	) => ReturnType<Builders['buildVarPattern']>;
+	readonly varPattern$parenthesizedVariableDesignation: Seat<
+		ArgsOf<Builders['buildParenthesizedVariableDesignation']>,
+		ReturnType<typeof F.buildVarPattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.ParenthesizedVariableDesignation, 'elements'>
+	>;
+	readonly varPattern$identifier: Seat<ArgsOf<Builders['buildIdentifier']>, ReturnType<typeof F.buildVarPattern>>;
+	readonly varPattern: Builders['buildVarPattern'] & {
+		readonly discard: Overlay.Routes<Builders>['varPattern$discard'];
+		readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['varPattern$parenthesizedVariableDesignation'];
+		readonly identifier: Overlay.Routes<Builders>['varPattern$identifier'];
+	};
 	readonly listPattern: Builders['listPattern$seated'];
+	readonly recursivePattern$discard: <
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['recursivePattern$seated']>[0]>, 'variableDesignation'>
+	>(
+		...config: [config?: V, options?: OptionsArg<Builders['recursivePattern$seated']>] &
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['recursivePattern$seated']>[0]>, 'variableDesignation'>>
+	) => ReturnType<Builders['recursivePattern$seated']>;
+	readonly recursivePattern$parenthesizedVariableDesignation: <
+		const V extends OmitEach<ArgsOf<Builders['recursivePattern$seated']>[0], 'variableDesignation'> & {
+			variableDesignation: ArgsOf<Builders['buildParenthesizedVariableDesignation']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['recursivePattern$seated']>[0], 'variableDesignation'> & {
+					variableDesignation: ArgsOf<Builders['buildParenthesizedVariableDesignation']>;
+				}
+			>,
+		options?: OptionsArg<Builders['recursivePattern$seated']>
+	) => ReturnType<Builders['recursivePattern$seated']>;
+	readonly recursivePattern$identifier: <
+		const V extends OmitEach<ArgsOf<Builders['recursivePattern$seated']>[0], 'variableDesignation'> & {
+			variableDesignation: ArgsOf<Builders['buildIdentifier']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['recursivePattern$seated']>[0], 'variableDesignation'> & {
+					variableDesignation: ArgsOf<Builders['buildIdentifier']>;
+				}
+			>,
+		options?: OptionsArg<Builders['recursivePattern$seated']>
+	) => ReturnType<Builders['recursivePattern$seated']>;
+	readonly recursivePattern: Builders['recursivePattern$seated'] & {
+		readonly discard: Overlay.Routes<Builders>['recursivePattern$discard'];
+		readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['recursivePattern$parenthesizedVariableDesignation'];
+		readonly identifier: Overlay.Routes<Builders>['recursivePattern$identifier'];
+	};
+	readonly declarationPattern$discard: <
+		const V extends FormValue<OmitEach<ArgsOf<Builders['buildDeclarationPattern']>[0], 'variableDesignation'>, 'type'>
+	>(
+		value: V &
+			RefuseUndeclared<
+				V,
+				FormValue<OmitEach<ArgsOf<Builders['buildDeclarationPattern']>[0], 'variableDesignation'>, 'type'>
+			>,
+		options?: OptionsArg<Builders['buildDeclarationPattern']>
+	) => ReturnType<Builders['buildDeclarationPattern']>;
+	readonly declarationPattern$parenthesizedVariableDesignation: <
+		const V extends OmitEach<ArgsOf<Builders['buildDeclarationPattern']>[0], 'variableDesignation'> & {
+			variableDesignation: ArgsOf<Builders['buildParenthesizedVariableDesignation']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildDeclarationPattern']>[0], 'variableDesignation'> & {
+					variableDesignation: ArgsOf<Builders['buildParenthesizedVariableDesignation']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildDeclarationPattern']>
+	) => ReturnType<Builders['buildDeclarationPattern']>;
+	readonly declarationPattern$identifier: <
+		const V extends OmitEach<ArgsOf<Builders['buildDeclarationPattern']>[0], 'variableDesignation'> & {
+			variableDesignation: ArgsOf<Builders['buildIdentifier']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildDeclarationPattern']>[0], 'variableDesignation'> & {
+					variableDesignation: ArgsOf<Builders['buildIdentifier']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildDeclarationPattern']>
+	) => ReturnType<Builders['buildDeclarationPattern']>;
+	readonly declarationPattern: Builders['buildDeclarationPattern'] & {
+		readonly discard: Overlay.Routes<Builders>['declarationPattern$discard'];
+		readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['declarationPattern$parenthesizedVariableDesignation'];
+		readonly identifier: Overlay.Routes<Builders>['declarationPattern$identifier'];
+	};
+	readonly variableDesignation$discard: (
+		options?: OptionsArg<Builders['buildVariableDesignation']>
+	) => ReturnType<Builders['buildVariableDesignation']>;
+	readonly variableDesignation$parenthesizedVariableDesignation: Seat<
+		ArgsOf<Builders['buildParenthesizedVariableDesignation']>,
+		ReturnType<typeof F.buildVariableDesignation>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.ParenthesizedVariableDesignation, 'elements'>
+	>;
+	readonly variableDesignation$identifier: Seat<
+		ArgsOf<Builders['buildIdentifier']>,
+		ReturnType<typeof F.buildVariableDesignation>
+	>;
+	readonly variableDesignation: Builders['buildVariableDesignation'] & {
+		readonly discard: Overlay.Routes<Builders>['variableDesignation$discard'];
+		readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['variableDesignation$parenthesizedVariableDesignation'];
+		readonly identifier: Overlay.Routes<Builders>['variableDesignation$identifier'];
+	};
+	readonly pointerIndirectionExpression$base: (
+		options?: OptionsArg<Builders['buildPointerIndirectionExpression']>
+	) => ReturnType<Builders['buildPointerIndirectionExpression']>;
+	readonly pointerIndirectionExpression$this: (
+		options?: OptionsArg<Builders['buildPointerIndirectionExpression']>
+	) => ReturnType<Builders['buildPointerIndirectionExpression']>;
+	readonly pointerIndirectionExpression: Builders['buildPointerIndirectionExpression'] & {
+		readonly base: Overlay.Routes<Builders>['pointerIndirectionExpression$base'];
+		readonly this: Overlay.Routes<Builders>['pointerIndirectionExpression$this'];
+	};
+	readonly checkedExpression$checked: <
+		const V extends FormValue<OmitEach<ArgsOf<Builders['buildCheckedExpression']>[0], 'operator'>, 'expression'>
+	>(
+		value: V &
+			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildCheckedExpression']>[0], 'operator'>, 'expression'>>,
+		options?: OptionsArg<Builders['buildCheckedExpression']>
+	) => ReturnType<Builders['buildCheckedExpression']>;
+	readonly checkedExpression$unchecked: <
+		const V extends FormValue<OmitEach<ArgsOf<Builders['buildCheckedExpression']>[0], 'operator'>, 'expression'>
+	>(
+		value: V &
+			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildCheckedExpression']>[0], 'operator'>, 'expression'>>,
+		options?: OptionsArg<Builders['buildCheckedExpression']>
+	) => ReturnType<Builders['buildCheckedExpression']>;
+	readonly checkedExpression: Builders['buildCheckedExpression'] & {
+		readonly checked: Overlay.Routes<Builders>['checkedExpression$checked'];
+		readonly unchecked: Overlay.Routes<Builders>['checkedExpression$unchecked'];
+	};
+	readonly invocationExpression$base: <
+		const V extends FormValue<OmitEach<ArgsOf<Builders['buildInvocationExpression']>[0], 'function'>, 'arguments'>
+	>(
+		...value: [value?: V, options?: OptionsArg<Builders['buildInvocationExpression']>] &
+			RefuseUndeclared<
+				V,
+				FormValue<OmitEach<ArgsOf<Builders['buildInvocationExpression']>[0], 'function'>, 'arguments'>
+			>
+	) => ReturnType<Builders['buildInvocationExpression']>;
+	readonly invocationExpression$this: <
+		const V extends FormValue<OmitEach<ArgsOf<Builders['buildInvocationExpression']>[0], 'function'>, 'arguments'>
+	>(
+		...value: [value?: V, options?: OptionsArg<Builders['buildInvocationExpression']>] &
+			RefuseUndeclared<
+				V,
+				FormValue<OmitEach<ArgsOf<Builders['buildInvocationExpression']>[0], 'function'>, 'arguments'>
+			>
+	) => ReturnType<Builders['buildInvocationExpression']>;
+	readonly invocationExpression: Builders['buildInvocationExpression'] & {
+		readonly base: Overlay.Routes<Builders>['invocationExpression$base'];
+		readonly this: Overlay.Routes<Builders>['invocationExpression$this'];
+	};
+	readonly switchExpression: Builders['switchExpression$seated'];
+	readonly elementAccessExpression$base: Seat<
+		FormArgs<
+			OmitEach<ArgsOf<Builders['buildElementAccessExpression']>[0], 'object'>,
+			'subscript',
+			ArgsOf<Builders['buildBracketedArgumentList']>,
+			false
+		>,
+		ReturnType<Builders['buildElementAccessExpression']>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.BracketedArgumentList, 'arguments'>
+	>;
+	readonly elementAccessExpression$this: Seat<
+		FormArgs<
+			OmitEach<ArgsOf<Builders['buildElementAccessExpression']>[0], 'object'>,
+			'subscript',
+			ArgsOf<Builders['buildBracketedArgumentList']>,
+			false
+		>,
+		ReturnType<Builders['buildElementAccessExpression']>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.BracketedArgumentList, 'arguments'>
+	>;
+	readonly elementAccessExpression: Builders['buildElementAccessExpression'] & {
+		readonly base: Overlay.Routes<Builders>['elementAccessExpression$base'];
+		readonly this: Overlay.Routes<Builders>['elementAccessExpression$this'];
+	};
+	readonly interpolation: Builders['interpolation$seated'];
+	readonly memberAccessExpression$base: <
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'object'>
+	>(
+		config: V &
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'object'>>,
+		options?: OptionsArg<Builders['buildMemberAccessExpression']>
+	) => ReturnType<Builders['buildMemberAccessExpression']>;
+	readonly memberAccessExpression$this: <
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'object'>
+	>(
+		config: V &
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'object'>>,
+		options?: OptionsArg<Builders['buildMemberAccessExpression']>
+	) => ReturnType<Builders['buildMemberAccessExpression']>;
+	readonly memberAccessExpression$dot: <
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'operator'>
+	>(
+		config: V &
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'operator'>>,
+		options?: OptionsArg<Builders['buildMemberAccessExpression']>
+	) => ReturnType<Builders['buildMemberAccessExpression']>;
+	readonly memberAccessExpression$dashGt: <
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'operator'>
+	>(
+		config: V &
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'operator'>>,
+		options?: OptionsArg<Builders['buildMemberAccessExpression']>
+	) => ReturnType<Builders['buildMemberAccessExpression']>;
+	readonly memberAccessExpression$base$applied: <
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'object'>
+	>(
+		config: V &
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'object'>>,
+		options?: OptionsArg<Builders['buildMemberAccessExpression']>
+	) => ReturnType<Builders['buildMemberAccessExpression']>;
+	readonly memberAccessExpression$basedot: <
+		const V extends OmitEach<
+			ConfigObject<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$base$applied']>[0]>,
+			'operator'
+		>
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ConfigObject<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$base$applied']>[0]>, 'operator'>
+			>,
+		options?: OptionsArg<Overlay.Routes<Builders>['memberAccessExpression$base$applied']>
+	) => ReturnType<Overlay.Routes<Builders>['memberAccessExpression$base$applied']>;
+	readonly memberAccessExpression$basedashGt: <
+		const V extends OmitEach<
+			ConfigObject<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$base$applied']>[0]>,
+			'operator'
+		>
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ConfigObject<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$base$applied']>[0]>, 'operator'>
+			>,
+		options?: OptionsArg<Overlay.Routes<Builders>['memberAccessExpression$base$applied']>
+	) => ReturnType<Overlay.Routes<Builders>['memberAccessExpression$base$applied']>;
+	readonly memberAccessExpression$this$applied: <
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'object'>
+	>(
+		config: V &
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'object'>>,
+		options?: OptionsArg<Builders['buildMemberAccessExpression']>
+	) => ReturnType<Builders['buildMemberAccessExpression']>;
+	readonly memberAccessExpression$thisdot: <
+		const V extends OmitEach<
+			ConfigObject<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$this$applied']>[0]>,
+			'operator'
+		>
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ConfigObject<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$this$applied']>[0]>, 'operator'>
+			>,
+		options?: OptionsArg<Overlay.Routes<Builders>['memberAccessExpression$this$applied']>
+	) => ReturnType<Overlay.Routes<Builders>['memberAccessExpression$this$applied']>;
+	readonly memberAccessExpression$thisdashGt: <
+		const V extends OmitEach<
+			ConfigObject<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$this$applied']>[0]>,
+			'operator'
+		>
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ConfigObject<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$this$applied']>[0]>, 'operator'>
+			>,
+		options?: OptionsArg<Overlay.Routes<Builders>['memberAccessExpression$this$applied']>
+	) => ReturnType<Overlay.Routes<Builders>['memberAccessExpression$this$applied']>;
+	readonly memberAccessExpression: Builders['buildMemberAccessExpression'] & {
+		readonly base: Overlay.Routes<Builders>['memberAccessExpression$base'] & {
+			readonly dot: Overlay.Routes<Builders>['memberAccessExpression$basedot'];
+			readonly dashGt: Overlay.Routes<Builders>['memberAccessExpression$basedashGt'];
+		};
+		readonly this: Overlay.Routes<Builders>['memberAccessExpression$this'] & {
+			readonly dot: Overlay.Routes<Builders>['memberAccessExpression$thisdot'];
+			readonly dashGt: Overlay.Routes<Builders>['memberAccessExpression$thisdashGt'];
+		};
+		readonly dot: Overlay.Routes<Builders>['memberAccessExpression$dot'];
+		readonly dashGt: Overlay.Routes<Builders>['memberAccessExpression$dashGt'];
+	};
+	readonly anonymousObjectMemberDeclarators: Builders['anonymousObjectMemberDeclarators$seated'];
+	readonly anonymousObjectCreationExpression: Builders['anonymousObjectCreationExpression$seated'];
+	readonly collectionElement$expressionElement: Seat<
+		ArgsOf<Builders['buildExpressionElement']>,
+		ReturnType<typeof F.buildCollectionElement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.ExpressionElement, 'expression'>
+	>;
+	readonly collectionElement$spreadElement: Seat<
+		ArgsOf<Builders['buildSpreadElement']>,
+		ReturnType<typeof F.buildCollectionElement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SpreadElement, 'expression'>
+	>;
+	readonly collectionElement: Builders['buildCollectionElement'] & {
+		readonly expressionElement: Overlay.Routes<Builders>['collectionElement$expressionElement'];
+		readonly spreadElement: Overlay.Routes<Builders>['collectionElement$spreadElement'];
+	};
+	readonly withExpression: Builders['withExpression$seated'];
+	readonly rangeExpression$base: <
+		const V extends FormValue<OmitEach<ArgsOf<Builders['buildRangeExpression']>[0], 'end'>, 'start'>
+	>(
+		...value: [value?: V, options?: OptionsArg<Builders['buildRangeExpression']>] &
+			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildRangeExpression']>[0], 'end'>, 'start'>>
+	) => ReturnType<Builders['buildRangeExpression']>;
+	readonly rangeExpression$this: <
+		const V extends FormValue<OmitEach<ArgsOf<Builders['buildRangeExpression']>[0], 'end'>, 'start'>
+	>(
+		...value: [value?: V, options?: OptionsArg<Builders['buildRangeExpression']>] &
+			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildRangeExpression']>[0], 'end'>, 'start'>>
+	) => ReturnType<Builders['buildRangeExpression']>;
+	readonly rangeExpression: Builders['buildRangeExpression'] & {
+		readonly base: Overlay.Routes<Builders>['rangeExpression$base'];
+		readonly this: Overlay.Routes<Builders>['rangeExpression$this'];
+	};
+	readonly rawStringLiteral: Builders['rawStringLiteral$seated'];
+	readonly preprocLineArm1$decimal: <
+		const V extends OmitEach<ArgsOf<Builders['buildPreprocLineArm1']>[0], 'integerLiteral'> &
+			ConfigObject<ArgsOf<Builders['buildIntegerLiteralDecimal']>[0]>
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildPreprocLineArm1']>[0], 'integerLiteral'> &
+					ConfigObject<ArgsOf<Builders['buildIntegerLiteralDecimal']>[0]>
+			>,
+		options?: OptionsArg<Builders['buildPreprocLineArm1']>
+	) => ReturnType<Builders['buildPreprocLineArm1']>;
+	readonly preprocLineArm1$hex: <
+		const V extends OmitEach<ArgsOf<Builders['buildPreprocLineArm1']>[0], 'integerLiteral'> &
+			ConfigObject<ArgsOf<Builders['buildIntegerLiteralHex']>[0]>
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildPreprocLineArm1']>[0], 'integerLiteral'> &
+					ConfigObject<ArgsOf<Builders['buildIntegerLiteralHex']>[0]>
+			>,
+		options?: OptionsArg<Builders['buildPreprocLineArm1']>
+	) => ReturnType<Builders['buildPreprocLineArm1']>;
+	readonly preprocLineArm1$binary: <
+		const V extends OmitEach<ArgsOf<Builders['buildPreprocLineArm1']>[0], 'integerLiteral'> &
+			ConfigObject<ArgsOf<Builders['buildIntegerLiteralBinary']>[0]>
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildPreprocLineArm1']>[0], 'integerLiteral'> &
+					ConfigObject<ArgsOf<Builders['buildIntegerLiteralBinary']>[0]>
+			>,
+		options?: OptionsArg<Builders['buildPreprocLineArm1']>
+	) => ReturnType<Builders['buildPreprocLineArm1']>;
+	readonly preprocLineArm1: {
+		readonly decimal: Overlay.Routes<Builders>['preprocLineArm1$decimal'];
+		readonly hex: Overlay.Routes<Builders>['preprocLineArm1$hex'];
+		readonly binary: Overlay.Routes<Builders>['preprocLineArm1$binary'];
+	};
+	readonly preprocLine$default: <
+		const V extends FormValue<OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'>, 'preprocIfText2'>
+	>(
+		value: V &
+			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'>, 'preprocIfText2'>>,
+		options?: OptionsArg<Builders['buildPreprocLine']>
+	) => ReturnType<Builders['buildPreprocLine']>;
+	readonly preprocLine$hidden: <
+		const V extends FormValue<OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'>, 'preprocIfText2'>
+	>(
+		value: V &
+			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'>, 'preprocIfText2'>>,
+		options?: OptionsArg<Builders['buildPreprocLine']>
+	) => ReturnType<Builders['buildPreprocLine']>;
+	readonly preprocLine$arm1: <
+		const V extends OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildPreprocLineArm1']>[0]>
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildPreprocLineArm1']>[0]>
+			>,
+		options?: OptionsArg<Builders['buildPreprocLine']>
+	) => ReturnType<Builders['buildPreprocLine']>;
+	readonly preprocLine$arm2: <
+		const V extends OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildPreprocLineArm2']>[0]>
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildPreprocLineArm2']>[0]>
+			>,
+		options?: OptionsArg<Builders['buildPreprocLine']>
+	) => ReturnType<Builders['buildPreprocLine']>;
+	readonly preprocLine$arm1$decimal: <
+		const V extends OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['preprocLineArm1$decimal']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['preprocLineArm1$decimal']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildPreprocLine']>
+	) => ReturnType<Builders['buildPreprocLine']>;
+	readonly preprocLine$arm1$hex: <
+		const V extends OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['preprocLineArm1$hex']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['preprocLineArm1$hex']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildPreprocLine']>
+	) => ReturnType<Builders['buildPreprocLine']>;
+	readonly preprocLine$arm1$binary: <
+		const V extends OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['preprocLineArm1$binary']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['preprocLineArm1$binary']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildPreprocLine']>
+	) => ReturnType<Builders['buildPreprocLine']>;
+	readonly preprocLine: Builders['buildPreprocLine'] & {
+		readonly default: Overlay.Routes<Builders>['preprocLine$default'];
+		readonly hidden: Overlay.Routes<Builders>['preprocLine$hidden'];
+		readonly arm1: Overlay.Routes<Builders>['preprocLine$arm1'] & {
+			readonly decimal: Overlay.Routes<Builders>['preprocLine$arm1$decimal'];
+			readonly hex: Overlay.Routes<Builders>['preprocLine$arm1$hex'];
+			readonly binary: Overlay.Routes<Builders>['preprocLine$arm1$binary'];
+		};
+		readonly arm2: Overlay.Routes<Builders>['preprocLine$arm2'];
+	};
+	readonly preprocPragmaArm1$disable: Seat<
+		FormItems<OmitEach<ArgsOf<Builders['buildPreprocPragmaArm1']>[0], 'operator'>, 'elements'>,
+		ReturnType<Builders['buildPreprocPragmaArm1']>
+	>;
+	readonly preprocPragmaArm1$restore: Seat<
+		FormItems<OmitEach<ArgsOf<Builders['buildPreprocPragmaArm1']>[0], 'operator'>, 'elements'>,
+		ReturnType<Builders['buildPreprocPragmaArm1']>
+	>;
+	readonly preprocPragmaArm1: {
+		readonly disable: Overlay.Routes<Builders>['preprocPragmaArm1$disable'];
+		readonly restore: Overlay.Routes<Builders>['preprocPragmaArm1$restore'];
+	};
+	readonly preprocPragma$arm1: <
+		const V extends OmitEach<ArgsOf<Builders['buildPreprocPragma']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildPreprocPragmaArm1']>[0]>
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildPreprocPragma']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildPreprocPragmaArm1']>[0]>
+			>,
+		options?: OptionsArg<Builders['buildPreprocPragma']>
+	) => ReturnType<Builders['buildPreprocPragma']>;
+	readonly preprocPragma$arm2: <
+		const V extends OmitEach<ArgsOf<Builders['buildPreprocPragma']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildPreprocPragmaArm2']>[0]>
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildPreprocPragma']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildPreprocPragmaArm2']>[0]>
+			>,
+		options?: OptionsArg<Builders['buildPreprocPragma']>
+	) => ReturnType<Builders['buildPreprocPragma']>;
+	readonly preprocPragma$arm1$disable: <
+		const V extends OmitEach<ArgsOf<Builders['buildPreprocPragma']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['preprocPragmaArm1$disable']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildPreprocPragma']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['preprocPragmaArm1$disable']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildPreprocPragma']>
+	) => ReturnType<Builders['buildPreprocPragma']>;
+	readonly preprocPragma$arm1$restore: <
+		const V extends OmitEach<ArgsOf<Builders['buildPreprocPragma']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['preprocPragmaArm1$restore']>;
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildPreprocPragma']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['preprocPragmaArm1$restore']>;
+				}
+			>,
+		options?: OptionsArg<Builders['buildPreprocPragma']>
+	) => ReturnType<Builders['buildPreprocPragma']>;
+	readonly preprocPragma: Builders['buildPreprocPragma'] & {
+		readonly arm1: Overlay.Routes<Builders>['preprocPragma$arm1'] & {
+			readonly disable: Overlay.Routes<Builders>['preprocPragma$arm1$disable'];
+			readonly restore: Overlay.Routes<Builders>['preprocPragma$arm1$restore'];
+		};
+		readonly arm2: Overlay.Routes<Builders>['preprocPragma$arm2'];
+	};
+	readonly ordering$ascending: <
+		const V extends FormValue<OmitEach<ArgsOf<Builders['buildOrdering']>[0], 'direction'>, 'expression'>
+	>(
+		value: V &
+			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildOrdering']>[0], 'direction'>, 'expression'>>,
+		options?: OptionsArg<Builders['buildOrdering']>
+	) => T.Ordering.Ascending.Bound;
+	readonly ordering$descending: <
+		const V extends FormValue<OmitEach<ArgsOf<Builders['buildOrdering']>[0], 'direction'>, 'expression'>
+	>(
+		value: V &
+			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildOrdering']>[0], 'direction'>, 'expression'>>,
+		options?: OptionsArg<Builders['buildOrdering']>
+	) => T.Ordering.Descending.Bound;
+	readonly ordering: Builders['buildOrdering'] & {
+		readonly ascending: Overlay.Routes<Builders>['ordering$ascending'];
+		readonly descending: Overlay.Routes<Builders>['ordering$descending'];
+	};
+	readonly typeParameterConstraintDefault$constructorConstraint: (
+		options?: OptionsArg<Builders['buildTypeParameterConstraintDefault']>
+	) => ReturnType<Builders['buildTypeParameterConstraintDefault']>;
+	readonly typeParameterConstraintDefault: Builders['buildTypeParameterConstraintDefault'] & {
+		readonly constructorConstraint: Overlay.Routes<Builders>['typeParameterConstraintDefault$constructorConstraint'];
+	};
+	readonly realLiteralPoint: Builders['realLiteralPoint$seated'];
+	readonly realLiteralLeadingPoint: Builders['realLiteralLeadingPoint$seated'];
+	readonly interpolatedStringExpressionRaw: Builders['interpolatedStringExpressionRaw$seated'];
+	readonly postfixUnaryExpressionUpdate$plusPlus: <
+		const V extends FormValue<
+			OmitEach<ArgsOf<Builders['buildPostfixUnaryExpressionUpdate']>[0], 'operator'>,
+			'argument'
+		>
+	>(
+		value: V &
+			RefuseUndeclared<
+				V,
+				FormValue<OmitEach<ArgsOf<Builders['buildPostfixUnaryExpressionUpdate']>[0], 'operator'>, 'argument'>
+			>,
+		options?: OptionsArg<Builders['buildPostfixUnaryExpressionUpdate']>
+	) => T.PostfixUnaryExpressionUpdate.PlusPlus.Bound;
+	readonly postfixUnaryExpressionUpdate$dashDash: <
+		const V extends FormValue<
+			OmitEach<ArgsOf<Builders['buildPostfixUnaryExpressionUpdate']>[0], 'operator'>,
+			'argument'
+		>
+	>(
+		value: V &
+			RefuseUndeclared<
+				V,
+				FormValue<OmitEach<ArgsOf<Builders['buildPostfixUnaryExpressionUpdate']>[0], 'operator'>, 'argument'>
+			>,
+		options?: OptionsArg<Builders['buildPostfixUnaryExpressionUpdate']>
+	) => T.PostfixUnaryExpressionUpdate.DashDash.Bound;
+	readonly postfixUnaryExpressionUpdate$base: <
+		const V extends FormValue<
+			OmitEach<ArgsOf<Builders['buildPostfixUnaryExpressionUpdate']>[0], 'argument'>,
+			'operator'
+		>
+	>(
+		value: V &
+			RefuseUndeclared<
+				V,
+				FormValue<OmitEach<ArgsOf<Builders['buildPostfixUnaryExpressionUpdate']>[0], 'argument'>, 'operator'>
+			>,
+		options?: OptionsArg<Builders['buildPostfixUnaryExpressionUpdate']>
+	) => ReturnType<Builders['buildPostfixUnaryExpressionUpdate']>;
+	readonly postfixUnaryExpressionUpdate$this: <
+		const V extends FormValue<
+			OmitEach<ArgsOf<Builders['buildPostfixUnaryExpressionUpdate']>[0], 'argument'>,
+			'operator'
+		>
+	>(
+		value: V &
+			RefuseUndeclared<
+				V,
+				FormValue<OmitEach<ArgsOf<Builders['buildPostfixUnaryExpressionUpdate']>[0], 'argument'>, 'operator'>
+			>,
+		options?: OptionsArg<Builders['buildPostfixUnaryExpressionUpdate']>
+	) => ReturnType<Builders['buildPostfixUnaryExpressionUpdate']>;
+	readonly postfixUnaryExpressionUpdate: Builders['buildPostfixUnaryExpressionUpdate'] & {
+		readonly plusPlus: Overlay.Routes<Builders>['postfixUnaryExpressionUpdate$plusPlus'];
+		readonly dashDash: Overlay.Routes<Builders>['postfixUnaryExpressionUpdate$dashDash'];
+		readonly base: Overlay.Routes<Builders>['postfixUnaryExpressionUpdate$base'];
+		readonly this: Overlay.Routes<Builders>['postfixUnaryExpressionUpdate$this'];
+	};
+	readonly postfixUnaryExpressionNonNull$base: (
+		options?: OptionsArg<Builders['buildPostfixUnaryExpressionNonNull']>
+	) => ReturnType<Builders['buildPostfixUnaryExpressionNonNull']>;
+	readonly postfixUnaryExpressionNonNull$this: (
+		options?: OptionsArg<Builders['buildPostfixUnaryExpressionNonNull']>
+	) => ReturnType<Builders['buildPostfixUnaryExpressionNonNull']>;
+	readonly postfixUnaryExpressionNonNull: Builders['buildPostfixUnaryExpressionNonNull'] & {
+		readonly base: Overlay.Routes<Builders>['postfixUnaryExpressionNonNull$base'];
+		readonly this: Overlay.Routes<Builders>['postfixUnaryExpressionNonNull$this'];
+	};
+	readonly prefixUnaryExpressionOperator$plus: <
+		const V extends FormValue<
+			OmitEach<ArgsOf<Builders['buildPrefixUnaryExpressionOperator']>[0], 'operator'>,
+			'argument'
+		>
+	>(
+		value: V &
+			RefuseUndeclared<
+				V,
+				FormValue<OmitEach<ArgsOf<Builders['buildPrefixUnaryExpressionOperator']>[0], 'operator'>, 'argument'>
+			>,
+		options?: OptionsArg<Builders['buildPrefixUnaryExpressionOperator']>
+	) => T.PrefixUnaryExpressionOperator.Plus.Bound;
+	readonly prefixUnaryExpressionOperator$dash: <
+		const V extends FormValue<
+			OmitEach<ArgsOf<Builders['buildPrefixUnaryExpressionOperator']>[0], 'operator'>,
+			'argument'
+		>
+	>(
+		value: V &
+			RefuseUndeclared<
+				V,
+				FormValue<OmitEach<ArgsOf<Builders['buildPrefixUnaryExpressionOperator']>[0], 'operator'>, 'argument'>
+			>,
+		options?: OptionsArg<Builders['buildPrefixUnaryExpressionOperator']>
+	) => T.PrefixUnaryExpressionOperator.Dash.Bound;
+	readonly prefixUnaryExpressionOperator$bang: <
+		const V extends FormValue<
+			OmitEach<ArgsOf<Builders['buildPrefixUnaryExpressionOperator']>[0], 'operator'>,
+			'argument'
+		>
+	>(
+		value: V &
+			RefuseUndeclared<
+				V,
+				FormValue<OmitEach<ArgsOf<Builders['buildPrefixUnaryExpressionOperator']>[0], 'operator'>, 'argument'>
+			>,
+		options?: OptionsArg<Builders['buildPrefixUnaryExpressionOperator']>
+	) => T.PrefixUnaryExpressionOperator.Bang.Bound;
+	readonly prefixUnaryExpressionOperator$tilde: <
+		const V extends FormValue<
+			OmitEach<ArgsOf<Builders['buildPrefixUnaryExpressionOperator']>[0], 'operator'>,
+			'argument'
+		>
+	>(
+		value: V &
+			RefuseUndeclared<
+				V,
+				FormValue<OmitEach<ArgsOf<Builders['buildPrefixUnaryExpressionOperator']>[0], 'operator'>, 'argument'>
+			>,
+		options?: OptionsArg<Builders['buildPrefixUnaryExpressionOperator']>
+	) => T.PrefixUnaryExpressionOperator.Tilde.Bound;
+	readonly prefixUnaryExpressionOperator$caret: <
+		const V extends FormValue<
+			OmitEach<ArgsOf<Builders['buildPrefixUnaryExpressionOperator']>[0], 'operator'>,
+			'argument'
+		>
+	>(
+		value: V &
+			RefuseUndeclared<
+				V,
+				FormValue<OmitEach<ArgsOf<Builders['buildPrefixUnaryExpressionOperator']>[0], 'operator'>, 'argument'>
+			>,
+		options?: OptionsArg<Builders['buildPrefixUnaryExpressionOperator']>
+	) => T.PrefixUnaryExpressionOperator.Caret.Bound;
+	readonly prefixUnaryExpressionOperator: Builders['buildPrefixUnaryExpressionOperator'] & {
+		readonly plus: Overlay.Routes<Builders>['prefixUnaryExpressionOperator$plus'];
+		readonly dash: Overlay.Routes<Builders>['prefixUnaryExpressionOperator$dash'];
+		readonly bang: Overlay.Routes<Builders>['prefixUnaryExpressionOperator$bang'];
+		readonly tilde: Overlay.Routes<Builders>['prefixUnaryExpressionOperator$tilde'];
+		readonly caret: Overlay.Routes<Builders>['prefixUnaryExpressionOperator$caret'];
+	};
+	readonly prefixUnaryExpressionUpdate$plusPlus: <
+		const V extends FormValue<OmitEach<ArgsOf<Builders['buildPrefixUnaryExpressionUpdate']>[0], 'operator'>, 'argument'>
+	>(
+		value: V &
+			RefuseUndeclared<
+				V,
+				FormValue<OmitEach<ArgsOf<Builders['buildPrefixUnaryExpressionUpdate']>[0], 'operator'>, 'argument'>
+			>,
+		options?: OptionsArg<Builders['buildPrefixUnaryExpressionUpdate']>
+	) => T.PrefixUnaryExpressionUpdate.PlusPlus.Bound;
+	readonly prefixUnaryExpressionUpdate$dashDash: <
+		const V extends FormValue<OmitEach<ArgsOf<Builders['buildPrefixUnaryExpressionUpdate']>[0], 'operator'>, 'argument'>
+	>(
+		value: V &
+			RefuseUndeclared<
+				V,
+				FormValue<OmitEach<ArgsOf<Builders['buildPrefixUnaryExpressionUpdate']>[0], 'operator'>, 'argument'>
+			>,
+		options?: OptionsArg<Builders['buildPrefixUnaryExpressionUpdate']>
+	) => T.PrefixUnaryExpressionUpdate.DashDash.Bound;
+	readonly prefixUnaryExpressionUpdate: Builders['buildPrefixUnaryExpressionUpdate'] & {
+		readonly plusPlus: Overlay.Routes<Builders>['prefixUnaryExpressionUpdate$plusPlus'];
+		readonly dashDash: Overlay.Routes<Builders>['prefixUnaryExpressionUpdate$dashDash'];
+	};
+	readonly conditionalAccessExpressionMember$base: Seat<
+		FormArgs<
+			OmitEach<ArgsOf<Builders['buildConditionalAccessExpressionMember']>[0], 'object'>,
+			'memberBindingExpression',
+			ArgsOf<Builders['buildMemberBindingExpression']>,
+			false
+		>,
+		ReturnType<Builders['buildConditionalAccessExpressionMember']>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.MemberBindingExpression, 'name'>
+	>;
+	readonly conditionalAccessExpressionMember$this: Seat<
+		FormArgs<
+			OmitEach<ArgsOf<Builders['buildConditionalAccessExpressionMember']>[0], 'object'>,
+			'memberBindingExpression',
+			ArgsOf<Builders['buildMemberBindingExpression']>,
+			false
+		>,
+		ReturnType<Builders['buildConditionalAccessExpressionMember']>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.MemberBindingExpression, 'name'>
+	>;
+	readonly conditionalAccessExpressionMember: Builders['buildConditionalAccessExpressionMember'] & {
+		readonly base: Overlay.Routes<Builders>['conditionalAccessExpressionMember$base'];
+		readonly this: Overlay.Routes<Builders>['conditionalAccessExpressionMember$this'];
+	};
+	readonly conditionalAccessExpressionSubscript$base: Seat<
+		FormArgs<
+			OmitEach<ArgsOf<Builders['buildConditionalAccessExpressionSubscript']>[0], 'object'>,
+			'elementBindingExpression',
+			ArgsOf<Builders['buildElementBindingExpression']>,
+			false
+		>,
+		ReturnType<Builders['buildConditionalAccessExpressionSubscript']>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.ElementBindingExpression, 'arguments'>
+	>;
+	readonly conditionalAccessExpressionSubscript$this: Seat<
+		FormArgs<
+			OmitEach<ArgsOf<Builders['buildConditionalAccessExpressionSubscript']>[0], 'object'>,
+			'elementBindingExpression',
+			ArgsOf<Builders['buildElementBindingExpression']>,
+			false
+		>,
+		ReturnType<Builders['buildConditionalAccessExpressionSubscript']>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.ElementBindingExpression, 'arguments'>
+	>;
+	readonly conditionalAccessExpressionSubscript: Builders['buildConditionalAccessExpressionSubscript'] & {
+		readonly base: Overlay.Routes<Builders>['conditionalAccessExpressionSubscript$base'];
+		readonly this: Overlay.Routes<Builders>['conditionalAccessExpressionSubscript$this'];
+	};
 	readonly switchSectionCase$constant: <
 		const V extends OmitEach<ArgsOf<Builders['buildSwitchSectionCase']>[0], 'pattern'> & {
 			pattern: ArgsOf<Builders['buildConstantPattern']>[0];
@@ -658,20 +1076,12 @@ export interface Routes<Builders extends AnyBuilders> {
 			>,
 		options?: OptionsArg<Builders['buildSwitchSectionCase']>
 	) => ReturnType<Builders['buildSwitchSectionCase']>;
-	readonly switchSectionCase$discard: Seat<
-		FormArgs<
-			OmitEach<ArgsOf<Builders['buildSwitchSectionCase']>[0], 'pattern'>,
-			'whenClause',
-			ArgsOf<Builders['buildWhenClause']>,
-			true
-		>,
-		ReturnType<Builders['buildSwitchSectionCase']>,
-		false,
-		undefined,
-		{},
-		never,
-		ShadowedTextsAt<T.WhenClause, 'expression'>
-	>;
+	readonly switchSectionCase$discard: <
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildSwitchSectionCase']>[0]>, 'pattern'>
+	>(
+		...config: [config?: V, options?: OptionsArg<Builders['buildSwitchSectionCase']>] &
+			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildSwitchSectionCase']>[0]>, 'pattern'>>
+	) => ReturnType<Builders['buildSwitchSectionCase']>;
 	readonly switchSectionCase$recursive: <
 		const V extends OmitEach<ArgsOf<Builders['buildSwitchSectionCase']>[0], 'pattern'> &
 			ConfigObject<ArgsOf<Overlay.Routes<Builders>['recursivePattern']>[0]>
@@ -751,26 +1161,30 @@ export interface Routes<Builders extends AnyBuilders> {
 		options?: OptionsArg<Builders['buildSwitchSectionCase']>
 	) => ReturnType<Builders['buildSwitchSectionCase']>;
 	readonly switchSectionCase$or: <
-		const V extends OmitEach<ArgsOf<Builders['buildSwitchSectionCase']>[0], 'pattern'> &
-			ConfigObject<ArgsOf<Builders['buildOrPattern']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildSwitchSectionCase']>[0], 'pattern'> & {
+			pattern: ArgsOf<Builders['buildOrPattern']>;
+		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Builders['buildSwitchSectionCase']>[0], 'pattern'> &
-					ConfigObject<ArgsOf<Builders['buildOrPattern']>[0]>
+				OmitEach<ArgsOf<Builders['buildSwitchSectionCase']>[0], 'pattern'> & {
+					pattern: ArgsOf<Builders['buildOrPattern']>;
+				}
 			>,
 		options?: OptionsArg<Builders['buildSwitchSectionCase']>
 	) => ReturnType<Builders['buildSwitchSectionCase']>;
 	readonly switchSectionCase$and: <
-		const V extends OmitEach<ArgsOf<Builders['buildSwitchSectionCase']>[0], 'pattern'> &
-			ConfigObject<ArgsOf<Builders['buildAndPattern']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildSwitchSectionCase']>[0], 'pattern'> & {
+			pattern: ArgsOf<Builders['buildAndPattern']>;
+		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Builders['buildSwitchSectionCase']>[0], 'pattern'> &
-					ConfigObject<ArgsOf<Builders['buildAndPattern']>[0]>
+				OmitEach<ArgsOf<Builders['buildSwitchSectionCase']>[0], 'pattern'> & {
+					pattern: ArgsOf<Builders['buildAndPattern']>;
+				}
 			>,
 		options?: OptionsArg<Builders['buildSwitchSectionCase']>
 	) => ReturnType<Builders['buildSwitchSectionCase']>;
@@ -970,7 +1384,7 @@ export interface Routes<Builders extends AnyBuilders> {
 			>,
 		options?: OptionsArg<Builders['buildSwitchSectionCase']>
 	) => ReturnType<Builders['buildSwitchSectionCase']>;
-	readonly switchSectionCase: {
+	readonly switchSectionCase: Builders['buildSwitchSectionCase'] & {
 		readonly constant: Overlay.Routes<Builders>['switchSectionCase$constant'];
 		readonly declaration: Overlay.Routes<Builders>['switchSectionCase$declaration'] & {
 			readonly discard: Overlay.Routes<Builders>['switchSectionCase$declaration$discard'];
@@ -1001,1424 +1415,24 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly list: Overlay.Routes<Builders>['switchSectionCase$list'];
 		readonly type: Overlay.Routes<Builders>['switchSectionCase$type'];
 	};
-	readonly switchSection$case: <
-		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> &
-			ConfigObject<ArgsOf<Builders['buildSwitchSectionCase']>[0]>
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> &
-					ConfigObject<ArgsOf<Builders['buildSwitchSectionCase']>[0]>
-			>,
-		options?: OptionsArg<Builders['buildSwitchSection']>
-	) => ReturnType<Builders['buildSwitchSection']>;
-	readonly switchSection$default: Seat<
-		FormItems<OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'>, 'statements'>,
-		ReturnType<Builders['buildSwitchSection']>
-	>;
-	readonly switchSection$case$constant: <
-		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-			switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$constant']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-					switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$constant']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildSwitchSection']>
-	) => ReturnType<Builders['buildSwitchSection']>;
-	readonly switchSection$case$declaration: <
-		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-			switchSectionCase: ArgsOf<
-				Overlay.Routes<Builders>['switchSectionCase$declaration'] & {
-					readonly discard: Overlay.Routes<Builders>['switchSectionCase$declaration$discard'];
-					readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$declaration$parenthesizedVariableDesignation'];
-					readonly identifier: Overlay.Routes<Builders>['switchSectionCase$declaration$identifier'];
-				}
-			>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-					switchSectionCase: ArgsOf<
-						Overlay.Routes<Builders>['switchSectionCase$declaration'] & {
-							readonly discard: Overlay.Routes<Builders>['switchSectionCase$declaration$discard'];
-							readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$declaration$parenthesizedVariableDesignation'];
-							readonly identifier: Overlay.Routes<Builders>['switchSectionCase$declaration$identifier'];
-						}
-					>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildSwitchSection']>
-	) => ReturnType<Builders['buildSwitchSection']>;
-	readonly switchSection$case$discard: <
-		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-			switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$discard']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-					switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$discard']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildSwitchSection']>
-	) => ReturnType<Builders['buildSwitchSection']>;
-	readonly switchSection$case$recursive: <
-		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-			switchSectionCase: ArgsOf<
-				Overlay.Routes<Builders>['switchSectionCase$recursive'] & {
-					readonly discard: Overlay.Routes<Builders>['switchSectionCase$recursive$discard'];
-					readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$recursive$parenthesizedVariableDesignation'];
-					readonly identifier: Overlay.Routes<Builders>['switchSectionCase$recursive$identifier'];
-				}
-			>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-					switchSectionCase: ArgsOf<
-						Overlay.Routes<Builders>['switchSectionCase$recursive'] & {
-							readonly discard: Overlay.Routes<Builders>['switchSectionCase$recursive$discard'];
-							readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$recursive$parenthesizedVariableDesignation'];
-							readonly identifier: Overlay.Routes<Builders>['switchSectionCase$recursive$identifier'];
-						}
-					>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildSwitchSection']>
-	) => ReturnType<Builders['buildSwitchSection']>;
-	readonly switchSection$case$var: <
-		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-			switchSectionCase: ArgsOf<
-				Overlay.Routes<Builders>['switchSectionCase$var'] & {
-					readonly discard: Overlay.Routes<Builders>['switchSectionCase$var$discard'];
-					readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$var$parenthesizedVariableDesignation'];
-					readonly identifier: Overlay.Routes<Builders>['switchSectionCase$var$identifier'];
-				}
-			>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-					switchSectionCase: ArgsOf<
-						Overlay.Routes<Builders>['switchSectionCase$var'] & {
-							readonly discard: Overlay.Routes<Builders>['switchSectionCase$var$discard'];
-							readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$var$parenthesizedVariableDesignation'];
-							readonly identifier: Overlay.Routes<Builders>['switchSectionCase$var$identifier'];
-						}
-					>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildSwitchSection']>
-	) => ReturnType<Builders['buildSwitchSection']>;
-	readonly switchSection$case$negated: <
-		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-			switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$negated']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-					switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$negated']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildSwitchSection']>
-	) => ReturnType<Builders['buildSwitchSection']>;
-	readonly switchSection$case$parenthesizedWithDesignation: <
-		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-			switchSectionCase: ArgsOf<
-				Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation'] & {
-					readonly discard: Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$discard'];
-					readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$parenthesizedVariableDesignation'];
-					readonly identifier: Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$identifier'];
-				}
-			>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-					switchSectionCase: ArgsOf<
-						Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation'] & {
-							readonly discard: Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$discard'];
-							readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$parenthesizedVariableDesignation'];
-							readonly identifier: Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$identifier'];
-						}
-					>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildSwitchSection']>
-	) => ReturnType<Builders['buildSwitchSection']>;
-	readonly switchSection$case$parenthesized: <
-		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-			switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$parenthesized']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-					switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$parenthesized']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildSwitchSection']>
-	) => ReturnType<Builders['buildSwitchSection']>;
-	readonly switchSection$case$relational: <
-		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-			switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$relational']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-					switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$relational']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildSwitchSection']>
-	) => ReturnType<Builders['buildSwitchSection']>;
-	readonly switchSection$case$or: <
-		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-			switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$or']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-					switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$or']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildSwitchSection']>
-	) => ReturnType<Builders['buildSwitchSection']>;
-	readonly switchSection$case$and: <
-		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-			switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$and']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-					switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$and']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildSwitchSection']>
-	) => ReturnType<Builders['buildSwitchSection']>;
-	readonly switchSection$case$list: <
-		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-			switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$list']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-					switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$list']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildSwitchSection']>
-	) => ReturnType<Builders['buildSwitchSection']>;
-	readonly switchSection$case$type: <
-		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-			switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$type']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-					switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$type']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildSwitchSection']>
-	) => ReturnType<Builders['buildSwitchSection']>;
-	readonly switchSection$case$declaration$discard: <
-		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-			switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$declaration$discard']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-					switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$declaration$discard']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildSwitchSection']>
-	) => ReturnType<Builders['buildSwitchSection']>;
-	readonly switchSection$case$declaration$parenthesizedVariableDesignation: <
-		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-			switchSectionCase: ArgsOf<
-				Overlay.Routes<Builders>['switchSectionCase$declaration$parenthesizedVariableDesignation']
-			>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-					switchSectionCase: ArgsOf<
-						Overlay.Routes<Builders>['switchSectionCase$declaration$parenthesizedVariableDesignation']
-					>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildSwitchSection']>
-	) => ReturnType<Builders['buildSwitchSection']>;
-	readonly switchSection$case$declaration$identifier: <
-		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-			switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$declaration$identifier']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-					switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$declaration$identifier']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildSwitchSection']>
-	) => ReturnType<Builders['buildSwitchSection']>;
-	readonly switchSection$case$recursive$discard: <
-		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-			switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$recursive$discard']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-					switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$recursive$discard']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildSwitchSection']>
-	) => ReturnType<Builders['buildSwitchSection']>;
-	readonly switchSection$case$recursive$parenthesizedVariableDesignation: <
-		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-			switchSectionCase: ArgsOf<
-				Overlay.Routes<Builders>['switchSectionCase$recursive$parenthesizedVariableDesignation']
-			>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-					switchSectionCase: ArgsOf<
-						Overlay.Routes<Builders>['switchSectionCase$recursive$parenthesizedVariableDesignation']
-					>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildSwitchSection']>
-	) => ReturnType<Builders['buildSwitchSection']>;
-	readonly switchSection$case$recursive$identifier: <
-		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-			switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$recursive$identifier']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-					switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$recursive$identifier']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildSwitchSection']>
-	) => ReturnType<Builders['buildSwitchSection']>;
-	readonly switchSection$case$var$discard: <
-		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-			switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$var$discard']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-					switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$var$discard']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildSwitchSection']>
-	) => ReturnType<Builders['buildSwitchSection']>;
-	readonly switchSection$case$var$parenthesizedVariableDesignation: <
-		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-			switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$var$parenthesizedVariableDesignation']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-					switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$var$parenthesizedVariableDesignation']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildSwitchSection']>
-	) => ReturnType<Builders['buildSwitchSection']>;
-	readonly switchSection$case$var$identifier: <
-		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-			switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$var$identifier']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-					switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$var$identifier']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildSwitchSection']>
-	) => ReturnType<Builders['buildSwitchSection']>;
-	readonly switchSection$case$parenthesizedWithDesignation$discard: <
-		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-			switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$discard']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-					switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$discard']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildSwitchSection']>
-	) => ReturnType<Builders['buildSwitchSection']>;
-	readonly switchSection$case$parenthesizedWithDesignation$parenthesizedVariableDesignation: <
-		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-			switchSectionCase: ArgsOf<
-				Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$parenthesizedVariableDesignation']
-			>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-					switchSectionCase: ArgsOf<
-						Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$parenthesizedVariableDesignation']
-					>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildSwitchSection']>
-	) => ReturnType<Builders['buildSwitchSection']>;
-	readonly switchSection$case$parenthesizedWithDesignation$identifier: <
-		const V extends OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-			switchSectionCase: ArgsOf<Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$identifier']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildSwitchSection']>[0], 'switchSectionCase'> & {
-					switchSectionCase: ArgsOf<
-						Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$identifier']
-					>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildSwitchSection']>
-	) => ReturnType<Builders['buildSwitchSection']>;
-	readonly switchSection: Builders['buildSwitchSection'] & {
-		readonly case: Overlay.Routes<Builders>['switchSection$case'] & {
-			readonly constant: Overlay.Routes<Builders>['switchSection$case$constant'];
-			readonly declaration: Overlay.Routes<Builders>['switchSection$case$declaration'] & {
-				readonly discard: Overlay.Routes<Builders>['switchSection$case$declaration$discard'];
-				readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSection$case$declaration$parenthesizedVariableDesignation'];
-				readonly identifier: Overlay.Routes<Builders>['switchSection$case$declaration$identifier'];
-			};
-			readonly discard: Overlay.Routes<Builders>['switchSection$case$discard'];
-			readonly recursive: Overlay.Routes<Builders>['switchSection$case$recursive'] & {
-				readonly discard: Overlay.Routes<Builders>['switchSection$case$recursive$discard'];
-				readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSection$case$recursive$parenthesizedVariableDesignation'];
-				readonly identifier: Overlay.Routes<Builders>['switchSection$case$recursive$identifier'];
-			};
-			readonly var: Overlay.Routes<Builders>['switchSection$case$var'] & {
-				readonly discard: Overlay.Routes<Builders>['switchSection$case$var$discard'];
-				readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSection$case$var$parenthesizedVariableDesignation'];
-				readonly identifier: Overlay.Routes<Builders>['switchSection$case$var$identifier'];
-			};
-			readonly negated: Overlay.Routes<Builders>['switchSection$case$negated'];
-			readonly parenthesizedWithDesignation: Overlay.Routes<Builders>['switchSection$case$parenthesizedWithDesignation'] & {
-				readonly discard: Overlay.Routes<Builders>['switchSection$case$parenthesizedWithDesignation$discard'];
-				readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSection$case$parenthesizedWithDesignation$parenthesizedVariableDesignation'];
-				readonly identifier: Overlay.Routes<Builders>['switchSection$case$parenthesizedWithDesignation$identifier'];
-			};
-			readonly parenthesized: Overlay.Routes<Builders>['switchSection$case$parenthesized'];
-			readonly relational: Overlay.Routes<Builders>['switchSection$case$relational'];
-			readonly or: Overlay.Routes<Builders>['switchSection$case$or'];
-			readonly and: Overlay.Routes<Builders>['switchSection$case$and'];
-			readonly list: Overlay.Routes<Builders>['switchSection$case$list'];
-			readonly type: Overlay.Routes<Builders>['switchSection$case$type'];
-		};
-		readonly default: Overlay.Routes<Builders>['switchSection$default'];
-	};
-	readonly subpatternArm: Builders['subpatternArm$seated'];
-	readonly subpattern$arm: <
-		const V extends OmitEach<ArgsOf<Builders['buildSubpattern']>[0], 'subpatternArm'> &
-			ConfigObject<ArgsOf<Overlay.Routes<Builders>['subpatternArm']>[0]>
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildSubpattern']>[0], 'subpatternArm'> &
-					ConfigObject<ArgsOf<Overlay.Routes<Builders>['subpatternArm']>[0]>
-			>,
-		options?: OptionsArg<Builders['buildSubpattern']>
-	) => ReturnType<Builders['buildSubpattern']>;
-	readonly subpattern: Builders['buildSubpattern'] & {
-		readonly arm: Overlay.Routes<Builders>['subpattern$arm'];
-	};
-	readonly variableDesignation$discard: (
-		options?: OptionsArg<Builders['buildVariableDesignation']>
-	) => ReturnType<Builders['buildVariableDesignation']>;
-	readonly variableDesignation$parenthesizedVariableDesignation: Seat<
-		ArgsOf<Builders['buildParenthesizedVariableDesignation']>,
-		ReturnType<typeof F.buildVariableDesignation>
-	>;
-	readonly variableDesignation$identifier: Seat<
-		ArgsOf<Builders['buildIdentifier']>,
-		ReturnType<typeof F.buildVariableDesignation>
-	>;
-	readonly variableDesignation: Builders['buildVariableDesignation'] & {
-		readonly discard: Overlay.Routes<Builders>['variableDesignation$discard'];
-		readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['variableDesignation$parenthesizedVariableDesignation'];
-		readonly identifier: Overlay.Routes<Builders>['variableDesignation$identifier'];
-	};
-	readonly postfixUnaryExpression$base: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildPostfixUnaryExpression']>[0], 'expression'>, 'operator'>
-	>(
-		value: V &
-			RefuseUndeclared<
-				V,
-				FormValue<OmitEach<ArgsOf<Builders['buildPostfixUnaryExpression']>[0], 'expression'>, 'operator'>
-			>,
-		options?: OptionsArg<Builders['buildPostfixUnaryExpression']>
-	) => ReturnType<Builders['buildPostfixUnaryExpression']>;
-	readonly postfixUnaryExpression$this: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildPostfixUnaryExpression']>[0], 'expression'>, 'operator'>
-	>(
-		value: V &
-			RefuseUndeclared<
-				V,
-				FormValue<OmitEach<ArgsOf<Builders['buildPostfixUnaryExpression']>[0], 'expression'>, 'operator'>
-			>,
-		options?: OptionsArg<Builders['buildPostfixUnaryExpression']>
-	) => ReturnType<Builders['buildPostfixUnaryExpression']>;
-	readonly postfixUnaryExpression$plusPlus: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildPostfixUnaryExpression']>[0], 'operator'>, 'expression'>
-	>(
-		value: V &
-			RefuseUndeclared<
-				V,
-				FormValue<OmitEach<ArgsOf<Builders['buildPostfixUnaryExpression']>[0], 'operator'>, 'expression'>
-			>,
-		options?: OptionsArg<Builders['buildPostfixUnaryExpression']>
-	) => ReturnType<Builders['buildPostfixUnaryExpression']>;
-	readonly postfixUnaryExpression$dashDash: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildPostfixUnaryExpression']>[0], 'operator'>, 'expression'>
-	>(
-		value: V &
-			RefuseUndeclared<
-				V,
-				FormValue<OmitEach<ArgsOf<Builders['buildPostfixUnaryExpression']>[0], 'operator'>, 'expression'>
-			>,
-		options?: OptionsArg<Builders['buildPostfixUnaryExpression']>
-	) => ReturnType<Builders['buildPostfixUnaryExpression']>;
-	readonly postfixUnaryExpression$bang: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildPostfixUnaryExpression']>[0], 'operator'>, 'expression'>
-	>(
-		value: V &
-			RefuseUndeclared<
-				V,
-				FormValue<OmitEach<ArgsOf<Builders['buildPostfixUnaryExpression']>[0], 'operator'>, 'expression'>
-			>,
-		options?: OptionsArg<Builders['buildPostfixUnaryExpression']>
-	) => ReturnType<Builders['buildPostfixUnaryExpression']>;
-	readonly postfixUnaryExpression$base$applied: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildPostfixUnaryExpression']>[0], 'expression'>, 'operator'>
-	>(
-		value: V &
-			RefuseUndeclared<
-				V,
-				FormValue<OmitEach<ArgsOf<Builders['buildPostfixUnaryExpression']>[0], 'expression'>, 'operator'>
-			>,
-		options?: OptionsArg<Builders['buildPostfixUnaryExpression']>
-	) => ReturnType<Builders['buildPostfixUnaryExpression']>;
-	readonly postfixUnaryExpression$baseplusPlus: <
-		const V extends FormValue<
-			OmitEach<ArgsOf<Overlay.Routes<Builders>['postfixUnaryExpression$base$applied']>[0], 'operator'>,
-			'expression'
-		>
-	>(
-		value: V &
-			RefuseUndeclared<
-				V,
-				FormValue<
-					OmitEach<ArgsOf<Overlay.Routes<Builders>['postfixUnaryExpression$base$applied']>[0], 'operator'>,
-					'expression'
-				>
-			>,
-		options?: OptionsArg<Overlay.Routes<Builders>['postfixUnaryExpression$base$applied']>
-	) => ReturnType<Overlay.Routes<Builders>['postfixUnaryExpression$base$applied']>;
-	readonly postfixUnaryExpression$basedashDash: <
-		const V extends FormValue<
-			OmitEach<ArgsOf<Overlay.Routes<Builders>['postfixUnaryExpression$base$applied']>[0], 'operator'>,
-			'expression'
-		>
-	>(
-		value: V &
-			RefuseUndeclared<
-				V,
-				FormValue<
-					OmitEach<ArgsOf<Overlay.Routes<Builders>['postfixUnaryExpression$base$applied']>[0], 'operator'>,
-					'expression'
-				>
-			>,
-		options?: OptionsArg<Overlay.Routes<Builders>['postfixUnaryExpression$base$applied']>
-	) => ReturnType<Overlay.Routes<Builders>['postfixUnaryExpression$base$applied']>;
-	readonly postfixUnaryExpression$basebang: <
-		const V extends FormValue<
-			OmitEach<ArgsOf<Overlay.Routes<Builders>['postfixUnaryExpression$base$applied']>[0], 'operator'>,
-			'expression'
-		>
-	>(
-		value: V &
-			RefuseUndeclared<
-				V,
-				FormValue<
-					OmitEach<ArgsOf<Overlay.Routes<Builders>['postfixUnaryExpression$base$applied']>[0], 'operator'>,
-					'expression'
-				>
-			>,
-		options?: OptionsArg<Overlay.Routes<Builders>['postfixUnaryExpression$base$applied']>
-	) => ReturnType<Overlay.Routes<Builders>['postfixUnaryExpression$base$applied']>;
-	readonly postfixUnaryExpression$this$applied: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildPostfixUnaryExpression']>[0], 'expression'>, 'operator'>
-	>(
-		value: V &
-			RefuseUndeclared<
-				V,
-				FormValue<OmitEach<ArgsOf<Builders['buildPostfixUnaryExpression']>[0], 'expression'>, 'operator'>
-			>,
-		options?: OptionsArg<Builders['buildPostfixUnaryExpression']>
-	) => ReturnType<Builders['buildPostfixUnaryExpression']>;
-	readonly postfixUnaryExpression$thisplusPlus: <
-		const V extends FormValue<
-			OmitEach<ArgsOf<Overlay.Routes<Builders>['postfixUnaryExpression$this$applied']>[0], 'operator'>,
-			'expression'
-		>
-	>(
-		value: V &
-			RefuseUndeclared<
-				V,
-				FormValue<
-					OmitEach<ArgsOf<Overlay.Routes<Builders>['postfixUnaryExpression$this$applied']>[0], 'operator'>,
-					'expression'
-				>
-			>,
-		options?: OptionsArg<Overlay.Routes<Builders>['postfixUnaryExpression$this$applied']>
-	) => ReturnType<Overlay.Routes<Builders>['postfixUnaryExpression$this$applied']>;
-	readonly postfixUnaryExpression$thisdashDash: <
-		const V extends FormValue<
-			OmitEach<ArgsOf<Overlay.Routes<Builders>['postfixUnaryExpression$this$applied']>[0], 'operator'>,
-			'expression'
-		>
-	>(
-		value: V &
-			RefuseUndeclared<
-				V,
-				FormValue<
-					OmitEach<ArgsOf<Overlay.Routes<Builders>['postfixUnaryExpression$this$applied']>[0], 'operator'>,
-					'expression'
-				>
-			>,
-		options?: OptionsArg<Overlay.Routes<Builders>['postfixUnaryExpression$this$applied']>
-	) => ReturnType<Overlay.Routes<Builders>['postfixUnaryExpression$this$applied']>;
-	readonly postfixUnaryExpression$thisbang: <
-		const V extends FormValue<
-			OmitEach<ArgsOf<Overlay.Routes<Builders>['postfixUnaryExpression$this$applied']>[0], 'operator'>,
-			'expression'
-		>
-	>(
-		value: V &
-			RefuseUndeclared<
-				V,
-				FormValue<
-					OmitEach<ArgsOf<Overlay.Routes<Builders>['postfixUnaryExpression$this$applied']>[0], 'operator'>,
-					'expression'
-				>
-			>,
-		options?: OptionsArg<Overlay.Routes<Builders>['postfixUnaryExpression$this$applied']>
-	) => ReturnType<Overlay.Routes<Builders>['postfixUnaryExpression$this$applied']>;
-	readonly postfixUnaryExpression: Builders['buildPostfixUnaryExpression'] & {
-		readonly base: Overlay.Routes<Builders>['postfixUnaryExpression$base'] & {
-			readonly plusPlus: Overlay.Routes<Builders>['postfixUnaryExpression$baseplusPlus'];
-			readonly dashDash: Overlay.Routes<Builders>['postfixUnaryExpression$basedashDash'];
-			readonly bang: Overlay.Routes<Builders>['postfixUnaryExpression$basebang'];
-		};
-		readonly this: Overlay.Routes<Builders>['postfixUnaryExpression$this'] & {
-			readonly plusPlus: Overlay.Routes<Builders>['postfixUnaryExpression$thisplusPlus'];
-			readonly dashDash: Overlay.Routes<Builders>['postfixUnaryExpression$thisdashDash'];
-			readonly bang: Overlay.Routes<Builders>['postfixUnaryExpression$thisbang'];
-		};
-		readonly plusPlus: Overlay.Routes<Builders>['postfixUnaryExpression$plusPlus'];
-		readonly dashDash: Overlay.Routes<Builders>['postfixUnaryExpression$dashDash'];
-		readonly bang: Overlay.Routes<Builders>['postfixUnaryExpression$bang'];
-	};
-	readonly prefixUnaryExpression$plusPlus: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildPrefixUnaryExpression']>[0], 'operator'>, 'expression'>
-	>(
-		value: V &
-			RefuseUndeclared<
-				V,
-				FormValue<OmitEach<ArgsOf<Builders['buildPrefixUnaryExpression']>[0], 'operator'>, 'expression'>
-			>,
-		options?: OptionsArg<Builders['buildPrefixUnaryExpression']>
-	) => ReturnType<Builders['buildPrefixUnaryExpression']>;
-	readonly prefixUnaryExpression$dashDash: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildPrefixUnaryExpression']>[0], 'operator'>, 'expression'>
-	>(
-		value: V &
-			RefuseUndeclared<
-				V,
-				FormValue<OmitEach<ArgsOf<Builders['buildPrefixUnaryExpression']>[0], 'operator'>, 'expression'>
-			>,
-		options?: OptionsArg<Builders['buildPrefixUnaryExpression']>
-	) => ReturnType<Builders['buildPrefixUnaryExpression']>;
-	readonly prefixUnaryExpression$plus: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildPrefixUnaryExpression']>[0], 'operator'>, 'expression'>
-	>(
-		value: V &
-			RefuseUndeclared<
-				V,
-				FormValue<OmitEach<ArgsOf<Builders['buildPrefixUnaryExpression']>[0], 'operator'>, 'expression'>
-			>,
-		options?: OptionsArg<Builders['buildPrefixUnaryExpression']>
-	) => ReturnType<Builders['buildPrefixUnaryExpression']>;
-	readonly prefixUnaryExpression$dash: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildPrefixUnaryExpression']>[0], 'operator'>, 'expression'>
-	>(
-		value: V &
-			RefuseUndeclared<
-				V,
-				FormValue<OmitEach<ArgsOf<Builders['buildPrefixUnaryExpression']>[0], 'operator'>, 'expression'>
-			>,
-		options?: OptionsArg<Builders['buildPrefixUnaryExpression']>
-	) => ReturnType<Builders['buildPrefixUnaryExpression']>;
-	readonly prefixUnaryExpression$bang: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildPrefixUnaryExpression']>[0], 'operator'>, 'expression'>
-	>(
-		value: V &
-			RefuseUndeclared<
-				V,
-				FormValue<OmitEach<ArgsOf<Builders['buildPrefixUnaryExpression']>[0], 'operator'>, 'expression'>
-			>,
-		options?: OptionsArg<Builders['buildPrefixUnaryExpression']>
-	) => ReturnType<Builders['buildPrefixUnaryExpression']>;
-	readonly prefixUnaryExpression$tilde: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildPrefixUnaryExpression']>[0], 'operator'>, 'expression'>
-	>(
-		value: V &
-			RefuseUndeclared<
-				V,
-				FormValue<OmitEach<ArgsOf<Builders['buildPrefixUnaryExpression']>[0], 'operator'>, 'expression'>
-			>,
-		options?: OptionsArg<Builders['buildPrefixUnaryExpression']>
-	) => ReturnType<Builders['buildPrefixUnaryExpression']>;
-	readonly prefixUnaryExpression$amp: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildPrefixUnaryExpression']>[0], 'operator'>, 'expression'>
-	>(
-		value: V &
-			RefuseUndeclared<
-				V,
-				FormValue<OmitEach<ArgsOf<Builders['buildPrefixUnaryExpression']>[0], 'operator'>, 'expression'>
-			>,
-		options?: OptionsArg<Builders['buildPrefixUnaryExpression']>
-	) => ReturnType<Builders['buildPrefixUnaryExpression']>;
-	readonly prefixUnaryExpression$caret: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildPrefixUnaryExpression']>[0], 'operator'>, 'expression'>
-	>(
-		value: V &
-			RefuseUndeclared<
-				V,
-				FormValue<OmitEach<ArgsOf<Builders['buildPrefixUnaryExpression']>[0], 'operator'>, 'expression'>
-			>,
-		options?: OptionsArg<Builders['buildPrefixUnaryExpression']>
-	) => ReturnType<Builders['buildPrefixUnaryExpression']>;
-	readonly prefixUnaryExpression: Builders['buildPrefixUnaryExpression'] & {
-		readonly plusPlus: Overlay.Routes<Builders>['prefixUnaryExpression$plusPlus'];
-		readonly dashDash: Overlay.Routes<Builders>['prefixUnaryExpression$dashDash'];
-		readonly plus: Overlay.Routes<Builders>['prefixUnaryExpression$plus'];
-		readonly dash: Overlay.Routes<Builders>['prefixUnaryExpression$dash'];
-		readonly bang: Overlay.Routes<Builders>['prefixUnaryExpression$bang'];
-		readonly tilde: Overlay.Routes<Builders>['prefixUnaryExpression$tilde'];
-		readonly amp: Overlay.Routes<Builders>['prefixUnaryExpression$amp'];
-		readonly caret: Overlay.Routes<Builders>['prefixUnaryExpression$caret'];
-	};
-	readonly pointerIndirectionExpression$base: (
-		options?: OptionsArg<Builders['buildPointerIndirectionExpression']>
-	) => ReturnType<Builders['buildPointerIndirectionExpression']>;
-	readonly pointerIndirectionExpression$this: (
-		options?: OptionsArg<Builders['buildPointerIndirectionExpression']>
-	) => ReturnType<Builders['buildPointerIndirectionExpression']>;
-	readonly pointerIndirectionExpression: Builders['buildPointerIndirectionExpression'] & {
-		readonly base: Overlay.Routes<Builders>['pointerIndirectionExpression$base'];
-		readonly this: Overlay.Routes<Builders>['pointerIndirectionExpression$this'];
-	};
-	readonly queryExpression: Builders['queryExpression$seated'];
-	readonly conditionalAccessExpression$base: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildConditionalAccessExpression']>[0], 'condition'>, 'content'>
-	>(
-		value: V &
-			RefuseUndeclared<
-				V,
-				FormValue<OmitEach<ArgsOf<Builders['buildConditionalAccessExpression']>[0], 'condition'>, 'content'>
-			>,
-		options?: OptionsArg<Builders['buildConditionalAccessExpression']>
-	) => ReturnType<Builders['buildConditionalAccessExpression']>;
-	readonly conditionalAccessExpression$this: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildConditionalAccessExpression']>[0], 'condition'>, 'content'>
-	>(
-		value: V &
-			RefuseUndeclared<
-				V,
-				FormValue<OmitEach<ArgsOf<Builders['buildConditionalAccessExpression']>[0], 'condition'>, 'content'>
-			>,
-		options?: OptionsArg<Builders['buildConditionalAccessExpression']>
-	) => ReturnType<Builders['buildConditionalAccessExpression']>;
-	readonly conditionalAccessExpression$memberBindingExpression: <
-		const V extends OmitEach<ArgsOf<Builders['buildConditionalAccessExpression']>[0], 'content'> & {
-			content: ArgsOf<Builders['buildMemberBindingExpression']>[0];
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildConditionalAccessExpression']>[0], 'content'> & {
-					content: ArgsOf<Builders['buildMemberBindingExpression']>[0];
-				}
-			>,
-		options?: OptionsArg<Builders['buildConditionalAccessExpression']>
-	) => ReturnType<Builders['buildConditionalAccessExpression']>;
-	readonly conditionalAccessExpression$elementBindingExpression: <
-		const V extends OmitEach<ArgsOf<Builders['buildConditionalAccessExpression']>[0], 'content'> & {
-			content: ArgsOf<Builders['buildElementBindingExpression']>[0];
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildConditionalAccessExpression']>[0], 'content'> & {
-					content: ArgsOf<Builders['buildElementBindingExpression']>[0];
-				}
-			>,
-		options?: OptionsArg<Builders['buildConditionalAccessExpression']>
-	) => ReturnType<Builders['buildConditionalAccessExpression']>;
-	readonly conditionalAccessExpression$base$applied: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildConditionalAccessExpression']>[0], 'condition'>, 'content'>
-	>(
-		value: V &
-			RefuseUndeclared<
-				V,
-				FormValue<OmitEach<ArgsOf<Builders['buildConditionalAccessExpression']>[0], 'condition'>, 'content'>
-			>,
-		options?: OptionsArg<Builders['buildConditionalAccessExpression']>
-	) => ReturnType<Builders['buildConditionalAccessExpression']>;
-	readonly conditionalAccessExpression$basememberBindingExpression: <
-		const V extends OmitEach<
-			ArgsOf<Overlay.Routes<Builders>['conditionalAccessExpression$base$applied']>[0],
-			'content'
-		> & { content: ArgsOf<Builders['buildMemberBindingExpression']>[0] }
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Overlay.Routes<Builders>['conditionalAccessExpression$base$applied']>[0], 'content'> & {
-					content: ArgsOf<Builders['buildMemberBindingExpression']>[0];
-				}
-			>,
-		options?: OptionsArg<Overlay.Routes<Builders>['conditionalAccessExpression$base$applied']>
-	) => ReturnType<Overlay.Routes<Builders>['conditionalAccessExpression$base$applied']>;
-	readonly conditionalAccessExpression$baseelementBindingExpression: <
-		const V extends OmitEach<
-			ArgsOf<Overlay.Routes<Builders>['conditionalAccessExpression$base$applied']>[0],
-			'content'
-		> & { content: ArgsOf<Builders['buildElementBindingExpression']>[0] }
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Overlay.Routes<Builders>['conditionalAccessExpression$base$applied']>[0], 'content'> & {
-					content: ArgsOf<Builders['buildElementBindingExpression']>[0];
-				}
-			>,
-		options?: OptionsArg<Overlay.Routes<Builders>['conditionalAccessExpression$base$applied']>
-	) => ReturnType<Overlay.Routes<Builders>['conditionalAccessExpression$base$applied']>;
-	readonly conditionalAccessExpression$this$applied: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildConditionalAccessExpression']>[0], 'condition'>, 'content'>
-	>(
-		value: V &
-			RefuseUndeclared<
-				V,
-				FormValue<OmitEach<ArgsOf<Builders['buildConditionalAccessExpression']>[0], 'condition'>, 'content'>
-			>,
-		options?: OptionsArg<Builders['buildConditionalAccessExpression']>
-	) => ReturnType<Builders['buildConditionalAccessExpression']>;
-	readonly conditionalAccessExpression$thismemberBindingExpression: <
-		const V extends OmitEach<
-			ArgsOf<Overlay.Routes<Builders>['conditionalAccessExpression$this$applied']>[0],
-			'content'
-		> & { content: ArgsOf<Builders['buildMemberBindingExpression']>[0] }
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Overlay.Routes<Builders>['conditionalAccessExpression$this$applied']>[0], 'content'> & {
-					content: ArgsOf<Builders['buildMemberBindingExpression']>[0];
-				}
-			>,
-		options?: OptionsArg<Overlay.Routes<Builders>['conditionalAccessExpression$this$applied']>
-	) => ReturnType<Overlay.Routes<Builders>['conditionalAccessExpression$this$applied']>;
-	readonly conditionalAccessExpression$thiselementBindingExpression: <
-		const V extends OmitEach<
-			ArgsOf<Overlay.Routes<Builders>['conditionalAccessExpression$this$applied']>[0],
-			'content'
-		> & { content: ArgsOf<Builders['buildElementBindingExpression']>[0] }
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Overlay.Routes<Builders>['conditionalAccessExpression$this$applied']>[0], 'content'> & {
-					content: ArgsOf<Builders['buildElementBindingExpression']>[0];
-				}
-			>,
-		options?: OptionsArg<Overlay.Routes<Builders>['conditionalAccessExpression$this$applied']>
-	) => ReturnType<Overlay.Routes<Builders>['conditionalAccessExpression$this$applied']>;
-	readonly conditionalAccessExpression: Builders['buildConditionalAccessExpression'] & {
-		readonly base: Overlay.Routes<Builders>['conditionalAccessExpression$base'] & {
-			readonly memberBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpression$basememberBindingExpression'];
-			readonly elementBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpression$baseelementBindingExpression'];
-		};
-		readonly this: Overlay.Routes<Builders>['conditionalAccessExpression$this'] & {
-			readonly memberBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpression$thismemberBindingExpression'];
-			readonly elementBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpression$thiselementBindingExpression'];
-		};
-		readonly memberBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpression$memberBindingExpression'];
-		readonly elementBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpression$elementBindingExpression'];
-	};
-	readonly checkedExpression$checked: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildCheckedExpression']>[0], 'operator'>, 'expression'>
-	>(
-		value: V &
-			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildCheckedExpression']>[0], 'operator'>, 'expression'>>,
-		options?: OptionsArg<Builders['buildCheckedExpression']>
-	) => ReturnType<Builders['buildCheckedExpression']>;
-	readonly checkedExpression$unchecked: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildCheckedExpression']>[0], 'operator'>, 'expression'>
-	>(
-		value: V &
-			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildCheckedExpression']>[0], 'operator'>, 'expression'>>,
-		options?: OptionsArg<Builders['buildCheckedExpression']>
-	) => ReturnType<Builders['buildCheckedExpression']>;
-	readonly checkedExpression: Builders['buildCheckedExpression'] & {
-		readonly checked: Overlay.Routes<Builders>['checkedExpression$checked'];
-		readonly unchecked: Overlay.Routes<Builders>['checkedExpression$unchecked'];
-	};
-	readonly invocationExpression$base: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildInvocationExpression']>[0], 'function'>, 'arguments'>
-	>(
-		...value: [value?: V, options?: OptionsArg<Builders['buildInvocationExpression']>] &
-			RefuseUndeclared<
-				V,
-				FormValue<OmitEach<ArgsOf<Builders['buildInvocationExpression']>[0], 'function'>, 'arguments'>
-			>
-	) => ReturnType<Builders['buildInvocationExpression']>;
-	readonly invocationExpression$this: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildInvocationExpression']>[0], 'function'>, 'arguments'>
-	>(
-		...value: [value?: V, options?: OptionsArg<Builders['buildInvocationExpression']>] &
-			RefuseUndeclared<
-				V,
-				FormValue<OmitEach<ArgsOf<Builders['buildInvocationExpression']>[0], 'function'>, 'arguments'>
-			>
-	) => ReturnType<Builders['buildInvocationExpression']>;
-	readonly invocationExpression: Builders['buildInvocationExpression'] & {
-		readonly base: Overlay.Routes<Builders>['invocationExpression$base'];
-		readonly this: Overlay.Routes<Builders>['invocationExpression$this'];
-	};
-	readonly switchExpression: Builders['switchExpression$seated'];
-	readonly elementAccessExpression$base: Seat<
-		FormArgs<
-			OmitEach<ArgsOf<Builders['buildElementAccessExpression']>[0], 'expression'>,
-			'subscript',
-			ArgsOf<Builders['buildBracketedArgumentList']>,
-			false
-		>,
-		ReturnType<Builders['buildElementAccessExpression']>,
-		false,
-		undefined,
-		{},
-		never,
-		ShadowedTextsAt<T.BracketedArgumentList, 'arguments'>
-	>;
-	readonly elementAccessExpression$this: Seat<
-		FormArgs<
-			OmitEach<ArgsOf<Builders['buildElementAccessExpression']>[0], 'expression'>,
-			'subscript',
-			ArgsOf<Builders['buildBracketedArgumentList']>,
-			false
-		>,
-		ReturnType<Builders['buildElementAccessExpression']>,
-		false,
-		undefined,
-		{},
-		never,
-		ShadowedTextsAt<T.BracketedArgumentList, 'arguments'>
-	>;
-	readonly elementAccessExpression: Builders['buildElementAccessExpression'] & {
-		readonly base: Overlay.Routes<Builders>['elementAccessExpression$base'];
-		readonly this: Overlay.Routes<Builders>['elementAccessExpression$this'];
-	};
-	readonly interpolatedStringExpression: Builders['interpolatedStringExpression$seated'];
-	readonly memberAccessExpression$base: <
-		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'expression'>
-	>(
-		config: V &
-			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'expression'>>,
-		options?: OptionsArg<Builders['buildMemberAccessExpression']>
-	) => ReturnType<Builders['buildMemberAccessExpression']>;
-	readonly memberAccessExpression$this: <
-		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'expression'>
-	>(
-		config: V &
-			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'expression'>>,
-		options?: OptionsArg<Builders['buildMemberAccessExpression']>
-	) => ReturnType<Builders['buildMemberAccessExpression']>;
-	readonly memberAccessExpression$dot: <
-		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'operator'>
-	>(
-		config: V &
-			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'operator'>>,
-		options?: OptionsArg<Builders['buildMemberAccessExpression']>
-	) => ReturnType<Builders['buildMemberAccessExpression']>;
-	readonly memberAccessExpression$dashGt: <
-		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'operator'>
-	>(
-		config: V &
-			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'operator'>>,
-		options?: OptionsArg<Builders['buildMemberAccessExpression']>
-	) => ReturnType<Builders['buildMemberAccessExpression']>;
-	readonly memberAccessExpression$base$applied: <
-		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'expression'>
-	>(
-		config: V &
-			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'expression'>>,
-		options?: OptionsArg<Builders['buildMemberAccessExpression']>
-	) => ReturnType<Builders['buildMemberAccessExpression']>;
-	readonly memberAccessExpression$basedot: <
-		const V extends OmitEach<
-			ConfigObject<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$base$applied']>[0]>,
-			'operator'
-		>
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ConfigObject<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$base$applied']>[0]>, 'operator'>
-			>,
-		options?: OptionsArg<Overlay.Routes<Builders>['memberAccessExpression$base$applied']>
-	) => ReturnType<Overlay.Routes<Builders>['memberAccessExpression$base$applied']>;
-	readonly memberAccessExpression$basedashGt: <
-		const V extends OmitEach<
-			ConfigObject<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$base$applied']>[0]>,
-			'operator'
-		>
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ConfigObject<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$base$applied']>[0]>, 'operator'>
-			>,
-		options?: OptionsArg<Overlay.Routes<Builders>['memberAccessExpression$base$applied']>
-	) => ReturnType<Overlay.Routes<Builders>['memberAccessExpression$base$applied']>;
-	readonly memberAccessExpression$this$applied: <
-		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'expression'>
-	>(
-		config: V &
-			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'expression'>>,
-		options?: OptionsArg<Builders['buildMemberAccessExpression']>
-	) => ReturnType<Builders['buildMemberAccessExpression']>;
-	readonly memberAccessExpression$thisdot: <
-		const V extends OmitEach<
-			ConfigObject<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$this$applied']>[0]>,
-			'operator'
-		>
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ConfigObject<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$this$applied']>[0]>, 'operator'>
-			>,
-		options?: OptionsArg<Overlay.Routes<Builders>['memberAccessExpression$this$applied']>
-	) => ReturnType<Overlay.Routes<Builders>['memberAccessExpression$this$applied']>;
-	readonly memberAccessExpression$thisdashGt: <
-		const V extends OmitEach<
-			ConfigObject<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$this$applied']>[0]>,
-			'operator'
-		>
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ConfigObject<ArgsOf<Overlay.Routes<Builders>['memberAccessExpression$this$applied']>[0]>, 'operator'>
-			>,
-		options?: OptionsArg<Overlay.Routes<Builders>['memberAccessExpression$this$applied']>
-	) => ReturnType<Overlay.Routes<Builders>['memberAccessExpression$this$applied']>;
-	readonly memberAccessExpression: Builders['buildMemberAccessExpression'] & {
-		readonly base: Overlay.Routes<Builders>['memberAccessExpression$base'] & {
-			readonly dot: Overlay.Routes<Builders>['memberAccessExpression$basedot'];
-			readonly dashGt: Overlay.Routes<Builders>['memberAccessExpression$basedashGt'];
-		};
-		readonly this: Overlay.Routes<Builders>['memberAccessExpression$this'] & {
-			readonly dot: Overlay.Routes<Builders>['memberAccessExpression$thisdot'];
-			readonly dashGt: Overlay.Routes<Builders>['memberAccessExpression$thisdashGt'];
-		};
-		readonly dot: Overlay.Routes<Builders>['memberAccessExpression$dot'];
-		readonly dashGt: Overlay.Routes<Builders>['memberAccessExpression$dashGt'];
-	};
-	readonly anonymousObjectMemberDeclarators: Builders['anonymousObjectMemberDeclarators$seated'];
-	readonly anonymousObjectCreationExpression: Builders['anonymousObjectCreationExpression$seated'];
-	readonly collectionElement$expressionElement: Seat<
-		ArgsOf<Builders['buildExpressionElement']>,
-		ReturnType<typeof F.buildCollectionElement>,
-		false,
-		undefined,
-		{},
-		never,
-		ShadowedTextsAt<T.ExpressionElement, 'expression'>
-	>;
-	readonly collectionElement$spreadElement: Seat<
-		ArgsOf<Builders['buildSpreadElement']>,
-		ReturnType<typeof F.buildCollectionElement>,
-		false,
-		undefined,
-		{},
-		never,
-		ShadowedTextsAt<T.SpreadElement, 'expression'>
-	>;
-	readonly collectionElement: Builders['buildCollectionElement'] & {
-		readonly expressionElement: Overlay.Routes<Builders>['collectionElement$expressionElement'];
-		readonly spreadElement: Overlay.Routes<Builders>['collectionElement$spreadElement'];
-	};
-	readonly withExpression: Builders['withExpression$seated'];
-	readonly rangeExpression$base: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildRangeExpression']>[0], 'expression2'>, 'expression1'>
-	>(
-		...value: [value?: V, options?: OptionsArg<Builders['buildRangeExpression']>] &
-			RefuseUndeclared<
-				V,
-				FormValue<OmitEach<ArgsOf<Builders['buildRangeExpression']>[0], 'expression2'>, 'expression1'>
-			>
-	) => ReturnType<Builders['buildRangeExpression']>;
-	readonly rangeExpression$this: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildRangeExpression']>[0], 'expression2'>, 'expression1'>
-	>(
-		...value: [value?: V, options?: OptionsArg<Builders['buildRangeExpression']>] &
-			RefuseUndeclared<
-				V,
-				FormValue<OmitEach<ArgsOf<Builders['buildRangeExpression']>[0], 'expression2'>, 'expression1'>
-			>
-	) => ReturnType<Builders['buildRangeExpression']>;
-	readonly rangeExpression: Builders['buildRangeExpression'] & {
-		readonly base: Overlay.Routes<Builders>['rangeExpression$base'];
-		readonly this: Overlay.Routes<Builders>['rangeExpression$this'];
-	};
-	readonly characterLiteral$content: Seat<
-		ArgsOf<Builders['buildCharacterLiteralContent']>,
-		ReturnType<typeof F.buildCharacterLiteral>
-	>;
-	readonly characterLiteral$arm1: Seat<
-		ArgsOf<Builders['buildEscapeSequenceArm1']>,
-		ReturnType<typeof F.buildCharacterLiteral>
-	>;
-	readonly characterLiteral$arm2: Seat<
-		ArgsOf<Builders['buildEscapeSequenceArm2']>,
-		ReturnType<typeof F.buildCharacterLiteral>
-	>;
-	readonly characterLiteral$arm3: Seat<
-		ArgsOf<Builders['buildEscapeSequenceArm3']>,
-		ReturnType<typeof F.buildCharacterLiteral>
-	>;
-	readonly characterLiteral$arm4: Seat<
-		ArgsOf<Builders['buildEscapeSequenceArm4']>,
-		ReturnType<typeof F.buildCharacterLiteral>
-	>;
-	readonly characterLiteral: Builders['buildCharacterLiteral'] & {
-		readonly content: Overlay.Routes<Builders>['characterLiteral$content'];
-		readonly arm1: Overlay.Routes<Builders>['characterLiteral$arm1'];
-		readonly arm2: Overlay.Routes<Builders>['characterLiteral$arm2'];
-		readonly arm3: Overlay.Routes<Builders>['characterLiteral$arm3'];
-		readonly arm4: Overlay.Routes<Builders>['characterLiteral$arm4'];
-	};
-	readonly preprocLineArm1$arm1: <
-		const V extends OmitEach<ArgsOf<Builders['buildPreprocLineArm1']>[0], 'integerLiteral'> & {
-			integerLiteral: ArgsOf<Builders['buildIntegerLiteralArm1']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildPreprocLineArm1']>[0], 'integerLiteral'> & {
-					integerLiteral: ArgsOf<Builders['buildIntegerLiteralArm1']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildPreprocLineArm1']>
-	) => ReturnType<Builders['buildPreprocLineArm1']>;
-	readonly preprocLineArm1$arm2: <
-		const V extends OmitEach<ArgsOf<Builders['buildPreprocLineArm1']>[0], 'integerLiteral'> & {
-			integerLiteral: ArgsOf<Builders['buildIntegerLiteralArm2']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildPreprocLineArm1']>[0], 'integerLiteral'> & {
-					integerLiteral: ArgsOf<Builders['buildIntegerLiteralArm2']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildPreprocLineArm1']>
-	) => ReturnType<Builders['buildPreprocLineArm1']>;
-	readonly preprocLineArm1$arm3: <
-		const V extends OmitEach<ArgsOf<Builders['buildPreprocLineArm1']>[0], 'integerLiteral'> & {
-			integerLiteral: ArgsOf<Builders['buildIntegerLiteralArm3']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildPreprocLineArm1']>[0], 'integerLiteral'> & {
-					integerLiteral: ArgsOf<Builders['buildIntegerLiteralArm3']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildPreprocLineArm1']>
-	) => ReturnType<Builders['buildPreprocLineArm1']>;
-	readonly preprocLineArm1: {
-		readonly arm1: Overlay.Routes<Builders>['preprocLineArm1$arm1'];
-		readonly arm2: Overlay.Routes<Builders>['preprocLineArm1$arm2'];
-		readonly arm3: Overlay.Routes<Builders>['preprocLineArm1$arm3'];
-	};
-	readonly preprocLine$default: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'>, 'preprocIfText2'>
-	>(
-		value: V &
-			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'>, 'preprocIfText2'>>,
-		options?: OptionsArg<Builders['buildPreprocLine']>
-	) => ReturnType<Builders['buildPreprocLine']>;
-	readonly preprocLine$hidden: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'>, 'preprocIfText2'>
-	>(
-		value: V &
-			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'>, 'preprocIfText2'>>,
-		options?: OptionsArg<Builders['buildPreprocLine']>
-	) => ReturnType<Builders['buildPreprocLine']>;
-	readonly preprocLine$arm1: <
-		const V extends OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'> &
-			ConfigObject<ArgsOf<Builders['buildPreprocLineArm1']>[0]>
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'> &
-					ConfigObject<ArgsOf<Builders['buildPreprocLineArm1']>[0]>
-			>,
-		options?: OptionsArg<Builders['buildPreprocLine']>
-	) => ReturnType<Builders['buildPreprocLine']>;
-	readonly preprocLine$arm2: <
-		const V extends OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'> &
-			ConfigObject<ArgsOf<Builders['buildPreprocLineArm2']>[0]>
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'> &
-					ConfigObject<ArgsOf<Builders['buildPreprocLineArm2']>[0]>
-			>,
-		options?: OptionsArg<Builders['buildPreprocLine']>
-	) => ReturnType<Builders['buildPreprocLine']>;
-	readonly preprocLine$arm1$arm1: <
-		const V extends OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['preprocLineArm1$arm1']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['preprocLineArm1$arm1']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildPreprocLine']>
-	) => ReturnType<Builders['buildPreprocLine']>;
-	readonly preprocLine$arm1$arm2: <
-		const V extends OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['preprocLineArm1$arm2']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['preprocLineArm1$arm2']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildPreprocLine']>
-	) => ReturnType<Builders['buildPreprocLine']>;
-	readonly preprocLine$arm1$arm3: <
-		const V extends OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['preprocLineArm1$arm3']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['preprocLineArm1$arm3']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildPreprocLine']>
-	) => ReturnType<Builders['buildPreprocLine']>;
-	readonly preprocLine: Builders['buildPreprocLine'] & {
-		readonly default: Overlay.Routes<Builders>['preprocLine$default'];
-		readonly hidden: Overlay.Routes<Builders>['preprocLine$hidden'];
-		readonly arm1: Overlay.Routes<Builders>['preprocLine$arm1'] & {
-			readonly arm1: Overlay.Routes<Builders>['preprocLine$arm1$arm1'];
-			readonly arm2: Overlay.Routes<Builders>['preprocLine$arm1$arm2'];
-			readonly arm3: Overlay.Routes<Builders>['preprocLine$arm1$arm3'];
-		};
-		readonly arm2: Overlay.Routes<Builders>['preprocLine$arm2'];
-	};
-	readonly preprocPragmaArm1$disable: Seat<
-		FormItems<OmitEach<ArgsOf<Builders['buildPreprocPragmaArm1']>[0], 'operator'>, 'elements'>,
-		ReturnType<Builders['buildPreprocPragmaArm1']>
-	>;
-	readonly preprocPragmaArm1$restore: Seat<
-		FormItems<OmitEach<ArgsOf<Builders['buildPreprocPragmaArm1']>[0], 'operator'>, 'elements'>,
-		ReturnType<Builders['buildPreprocPragmaArm1']>
-	>;
-	readonly preprocPragmaArm1: {
-		readonly disable: Overlay.Routes<Builders>['preprocPragmaArm1$disable'];
-		readonly restore: Overlay.Routes<Builders>['preprocPragmaArm1$restore'];
-	};
-	readonly preprocPragma$arm1: <
-		const V extends OmitEach<ArgsOf<Builders['buildPreprocPragma']>[0], 'content'> &
-			ConfigObject<ArgsOf<Builders['buildPreprocPragmaArm1']>[0]>
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildPreprocPragma']>[0], 'content'> &
-					ConfigObject<ArgsOf<Builders['buildPreprocPragmaArm1']>[0]>
-			>,
-		options?: OptionsArg<Builders['buildPreprocPragma']>
-	) => ReturnType<Builders['buildPreprocPragma']>;
-	readonly preprocPragma$arm2: <
-		const V extends OmitEach<ArgsOf<Builders['buildPreprocPragma']>[0], 'content'> &
-			ConfigObject<ArgsOf<Builders['buildPreprocPragmaArm2']>[0]>
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildPreprocPragma']>[0], 'content'> &
-					ConfigObject<ArgsOf<Builders['buildPreprocPragmaArm2']>[0]>
-			>,
-		options?: OptionsArg<Builders['buildPreprocPragma']>
-	) => ReturnType<Builders['buildPreprocPragma']>;
-	readonly preprocPragma$arm1$disable: <
-		const V extends OmitEach<ArgsOf<Builders['buildPreprocPragma']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['preprocPragmaArm1$disable']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildPreprocPragma']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['preprocPragmaArm1$disable']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildPreprocPragma']>
-	) => ReturnType<Builders['buildPreprocPragma']>;
-	readonly preprocPragma$arm1$restore: <
-		const V extends OmitEach<ArgsOf<Builders['buildPreprocPragma']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['preprocPragmaArm1$restore']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildPreprocPragma']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['preprocPragmaArm1$restore']>;
-				}
-			>,
-		options?: OptionsArg<Builders['buildPreprocPragma']>
-	) => ReturnType<Builders['buildPreprocPragma']>;
-	readonly preprocPragma: Builders['buildPreprocPragma'] & {
-		readonly arm1: Overlay.Routes<Builders>['preprocPragma$arm1'] & {
-			readonly disable: Overlay.Routes<Builders>['preprocPragma$arm1$disable'];
-			readonly restore: Overlay.Routes<Builders>['preprocPragma$arm1$restore'];
-		};
-		readonly arm2: Overlay.Routes<Builders>['preprocPragma$arm2'];
-	};
-	readonly realLiteralArm1: Builders['realLiteralArm1$seated'];
-	readonly realLiteralArm2: Builders['realLiteralArm2$seated'];
-	readonly ordering$ascending: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildOrdering']>[0], 'direction'>, 'expression'>
-	>(
-		value: V &
-			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildOrdering']>[0], 'direction'>, 'expression'>>,
-		options?: OptionsArg<Builders['buildOrdering']>
-	) => T.Ordering.Ascending.Bound;
-	readonly ordering$descending: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildOrdering']>[0], 'direction'>, 'expression'>
-	>(
-		value: V &
-			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildOrdering']>[0], 'direction'>, 'expression'>>,
-		options?: OptionsArg<Builders['buildOrdering']>
-	) => T.Ordering.Descending.Bound;
-	readonly ordering: Builders['buildOrdering'] & {
-		readonly ascending: Overlay.Routes<Builders>['ordering$ascending'];
-		readonly descending: Overlay.Routes<Builders>['ordering$descending'];
-	};
-	readonly typeParameterConstraintDefault$constructorConstraint: (
-		options?: OptionsArg<Builders['buildTypeParameterConstraintDefault']>
-	) => ReturnType<Builders['buildTypeParameterConstraintDefault']>;
-	readonly typeParameterConstraintDefault: Builders['buildTypeParameterConstraintDefault'] & {
-		readonly constructorConstraint: Overlay.Routes<Builders>['typeParameterConstraintDefault$constructorConstraint'];
+	readonly attributeList: Builders['buildAttributeListPlain'] & {
+		readonly plain: Builders['buildAttributeListPlain'];
+		readonly targeted: Builders['buildListAttribute'];
 	};
 	readonly enumDeclaration: {
 		readonly withBody: Builders['buildEnumDeclarationWithBody'];
 		readonly withoutBody: Builders['buildEnumDeclarationWithoutBody'];
 	};
-	readonly recordBase: {
-		readonly names: Builders['buildRecordBaseNames'];
-		readonly primaryConstructor: Builders['buildRecordBasePrimaryConstructor'];
+	readonly recordDeclaration: Builders['buildRecordDeclarationClass'] & {
+		readonly class: Builders['buildRecordDeclarationClass'];
+		readonly struct: Builders['buildRecordDeclarationStruct'];
 	};
 	readonly declarationListBody: {
 		readonly withBody: Builders['buildDeclarationListBodyWithBody'];
 		readonly withoutBody: typeof F.buildDeclarationListBodyWithoutBody;
 	};
 	readonly typeParameterConstraint: Overlay.Routes<Builders>['typeParameterConstraintDefault'] & {
-		readonly class: typeof F.buildTypeParameterConstraintClass;
+		readonly class: Builders['buildTypeParameterConstraintClass'];
 		readonly struct: typeof F.buildTypeParameterConstraintStruct;
 		readonly notnull: typeof F.buildTypeParameterConstraintNotnull;
 		readonly unmanaged: typeof F.buildTypeParameterConstraintUnmanaged;
@@ -2429,28 +1443,37 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly enum: Overlay.Routes<Builders>['enumDeclaration'];
 		readonly delegate: Builders['buildDelegateDeclaration'];
 		readonly field: Builders['buildFieldDeclaration'];
-		readonly method: Overlay.Routes<Builders>['methodDeclaration'];
-		readonly event: Overlay.Routes<Builders>['eventDeclaration'];
+		readonly method: Builders['buildMethodDeclaration'];
+		readonly event: Builders['buildEventDeclaration'];
 		readonly eventField: Builders['buildEventFieldDeclaration'];
 		readonly record: Overlay.Routes<Builders>['recordDeclaration'];
-		readonly constructor: Overlay.Routes<Builders>['constructorDeclaration'];
-		readonly destructor: Overlay.Routes<Builders>['destructorDeclaration'];
+		readonly constructor: Builders['buildConstructorDeclaration'];
+		readonly destructor: Builders['buildDestructorDeclaration'];
 		readonly indexer: Overlay.Routes<Builders>['indexerDeclaration'];
 		readonly interface: Builders['buildInterfaceDeclaration'];
 		readonly namespace: Builders['buildNamespaceDeclaration'];
-		readonly operator: Overlay.Routes<Builders>['operatorDeclaration'];
+		readonly operator: Builders['buildOperatorDeclaration'];
 		readonly conversionOperator: Overlay.Routes<Builders>['conversionOperatorDeclaration'];
 		readonly property: Overlay.Routes<Builders>['propertyDeclaration'];
-		readonly usingDirective: Overlay.Routes<Builders>['usingDirective'];
+		readonly usingDirective: Builders['buildUsingDirective'];
 		readonly preprocIf: Builders['buildPreprocIf'];
 	};
-	readonly typeArgumentList: {
-		readonly unbound: Builders['buildTypeArgumentListUnbound'];
-		readonly bound: Builders['buildTypeArgumentListBound'];
+	readonly yieldStatement: {
+		readonly return: Builders['buildYieldStatementReturn'];
+		readonly break: typeof F.buildYieldStatementBreak;
 	};
 	readonly switchStatement: {
 		readonly parenthesized: Builders['buildSwitchStatementParenthesized'];
 		readonly tuple: Builders['buildSwitchStatementTuple'];
+	};
+	readonly switchSection: {
+		readonly case: Overlay.Routes<Builders>['switchSectionCase'];
+		readonly default: Builders['buildSwitchSectionDefault'];
+	};
+	readonly gotoStatement: Builders['buildGotoStatementLabel'] & {
+		readonly label: Builders['buildGotoStatementLabel'];
+		readonly case: Builders['buildGotoStatementCase'];
+		readonly default: typeof F.buildGotoStatementDefault;
 	};
 	readonly globalStatement$block: Seat<ArgsOf<Builders['buildBlock']>, ReturnType<typeof F.buildGlobalStatement>>;
 	readonly globalStatement$break: (
@@ -2475,10 +1498,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Builders['buildFixedStatement']>,
 		ReturnType<typeof F.buildGlobalStatement>
 	>;
-	readonly globalStatement$for: Seat<
-		ArgsOf<Overlay.Routes<Builders>['forStatement']>,
-		ReturnType<typeof F.buildGlobalStatement>
-	>;
+	readonly globalStatement$for: Seat<ArgsOf<Builders['buildForStatement']>, ReturnType<typeof F.buildGlobalStatement>>;
 	readonly globalStatement$return: Seat<
 		ArgsOf<Builders['buildReturnStatement']>,
 		ReturnType<typeof F.buildGlobalStatement>,
@@ -2491,15 +1511,6 @@ export interface Routes<Builders extends AnyBuilders> {
 	readonly globalStatement$lock: Seat<
 		ArgsOf<Builders['buildLockStatement']>,
 		ReturnType<typeof F.buildGlobalStatement>
-	>;
-	readonly globalStatement$yield: Seat<
-		ArgsOf<Overlay.Routes<Builders>['yieldStatement']>,
-		ReturnType<typeof F.buildGlobalStatement>,
-		false,
-		undefined,
-		{},
-		never,
-		ShadowedTextsAt<T.YieldStatement, 'expression'>
 	>;
 	readonly globalStatement$throw: Seat<
 		ArgsOf<Builders['buildThrowStatement']>,
@@ -2524,7 +1535,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		ReturnType<typeof F.buildGlobalStatement>
 	>;
 	readonly globalStatement$goto: Seat<
-		ArgsOf<Builders['buildGotoStatement']>,
+		ArgsOf<Overlay.Routes<Builders>['gotoStatement']>,
 		ReturnType<typeof F.buildGlobalStatement>
 	>;
 	readonly globalStatement$labeled: Seat<
@@ -2541,7 +1552,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		ReturnType<typeof F.buildGlobalStatement>
 	>;
 	readonly globalStatement$localFunction: Seat<
-		ArgsOf<Overlay.Routes<Builders>['localFunctionStatement']>,
+		ArgsOf<Builders['buildLocalFunctionStatement']>,
 		ReturnType<typeof F.buildGlobalStatement>
 	>;
 	readonly globalStatement$preprocIfInTopLevel: Seat<
@@ -2556,6 +1567,10 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Overlay.Routes<Builders>['checkedStatement$unchecked']>,
 		ReturnType<typeof F.buildGlobalStatement>
 	>;
+	readonly globalStatement$yield$return: Seat<
+		ArgsOf<Builders['buildYieldStatementReturn']>,
+		ReturnType<typeof F.buildGlobalStatement>
+	>;
 	readonly globalStatement$switch$parenthesized: Seat<
 		ArgsOf<Builders['buildSwitchStatementParenthesized']>,
 		ReturnType<typeof F.buildGlobalStatement>
@@ -2564,20 +1579,12 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Builders['buildSwitchStatementTuple']>,
 		ReturnType<typeof F.buildGlobalStatement>
 	>;
-	readonly globalStatement$using$usingVariableDeclaration: Seat<
-		ArgsOf<Overlay.Routes<Builders>['usingStatement$usingVariableDeclaration']>,
-		ReturnType<typeof F.buildGlobalStatement>
-	>;
-	readonly globalStatement$foreach$initializerArm: Seat<
-		ArgsOf<Overlay.Routes<Builders>['foreachStatement$initializerArm']>,
+	readonly globalStatement$goto$label: Seat<
+		ArgsOf<Builders['buildGotoStatementLabel']>,
 		ReturnType<typeof F.buildGlobalStatement>
 	>;
 	readonly globalStatement$goto$case: Seat<
-		ArgsOf<Overlay.Routes<Builders>['gotoStatement$case']>,
-		ReturnType<typeof F.buildGlobalStatement>
-	>;
-	readonly globalStatement$goto$default: Seat<
-		ArgsOf<Overlay.Routes<Builders>['gotoStatement$default']>,
+		ArgsOf<Builders['buildGotoStatementCase']>,
 		ReturnType<typeof F.buildGlobalStatement>
 	>;
 	readonly globalStatement: Builders['buildGlobalStatement'] & {
@@ -2595,7 +1602,9 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly for: Overlay.Routes<Builders>['globalStatement$for'];
 		readonly return: Overlay.Routes<Builders>['globalStatement$return'];
 		readonly lock: Overlay.Routes<Builders>['globalStatement$lock'];
-		readonly yield: Overlay.Routes<Builders>['globalStatement$yield'];
+		readonly yield: {
+			readonly return: Overlay.Routes<Builders>['globalStatement$yield$return'];
+		};
 		readonly switch: {
 			readonly parenthesized: Overlay.Routes<Builders>['globalStatement$switch$parenthesized'];
 			readonly tuple: Overlay.Routes<Builders>['globalStatement$switch$tuple'];
@@ -2603,15 +1612,11 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly throw: Overlay.Routes<Builders>['globalStatement$throw'];
 		readonly try: Overlay.Routes<Builders>['globalStatement$try'];
 		readonly unsafe: Overlay.Routes<Builders>['globalStatement$unsafe'];
-		readonly using: Overlay.Routes<Builders>['globalStatement$using'] & {
-			readonly usingVariableDeclaration: Overlay.Routes<Builders>['globalStatement$using$usingVariableDeclaration'];
-		};
-		readonly foreach: Overlay.Routes<Builders>['globalStatement$foreach'] & {
-			readonly initializerArm: Overlay.Routes<Builders>['globalStatement$foreach$initializerArm'];
-		};
+		readonly using: Overlay.Routes<Builders>['globalStatement$using'];
+		readonly foreach: Overlay.Routes<Builders>['globalStatement$foreach'];
 		readonly goto: Overlay.Routes<Builders>['globalStatement$goto'] & {
+			readonly label: Overlay.Routes<Builders>['globalStatement$goto$label'];
 			readonly case: Overlay.Routes<Builders>['globalStatement$goto$case'];
-			readonly default: Overlay.Routes<Builders>['globalStatement$goto$default'];
 		};
 		readonly labeled: Overlay.Routes<Builders>['globalStatement$labeled'];
 		readonly if: Overlay.Routes<Builders>['globalStatement$if'];
@@ -2635,22 +1640,44 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly list: Overlay.Routes<Builders>['listPattern'];
 		readonly type: Builders['buildTypePattern'];
 	};
-	readonly integerLiteral: typeof F.buildIntegerLiteralArm1 & {
-		readonly arm1: typeof F.buildIntegerLiteralArm1;
-		readonly arm2: typeof F.buildIntegerLiteralArm2;
-		readonly arm3: typeof F.buildIntegerLiteralArm3;
+	readonly postfixUnaryExpression: {
+		readonly update: Overlay.Routes<Builders>['postfixUnaryExpressionUpdate'];
+		readonly nonNull: Overlay.Routes<Builders>['postfixUnaryExpressionNonNull'];
 	};
-	readonly realLiteral: Builders['buildRealLiteralArm4'] & {
-		readonly arm1: Overlay.Routes<Builders>['realLiteralArm1'];
-		readonly arm2: Overlay.Routes<Builders>['realLiteralArm2'];
-		readonly arm3: Builders['buildRealLiteralArm3'];
-		readonly arm4: Builders['buildRealLiteralArm4'];
+	readonly prefixUnaryExpression: Overlay.Routes<Builders>['prefixUnaryExpressionOperator'] & {
+		readonly operator: Overlay.Routes<Builders>['prefixUnaryExpressionOperator'];
+		readonly update: Overlay.Routes<Builders>['prefixUnaryExpressionUpdate'];
+		readonly reference: Builders['buildPrefixUnaryExpressionReference'];
 	};
-	readonly escapeSequence: typeof F.buildEscapeSequenceArm1 & {
-		readonly arm1: typeof F.buildEscapeSequenceArm1;
-		readonly arm2: typeof F.buildEscapeSequenceArm2;
-		readonly arm3: typeof F.buildEscapeSequenceArm3;
-		readonly arm4: typeof F.buildEscapeSequenceArm4;
+	readonly conditionalAccessExpression: {
+		readonly member: Overlay.Routes<Builders>['conditionalAccessExpressionMember'];
+		readonly subscript: Overlay.Routes<Builders>['conditionalAccessExpressionSubscript'];
+	};
+	readonly interpolatedStringExpression: Builders['buildInterpolatedStringExpressionRegular'] & {
+		readonly regular: Builders['buildInterpolatedStringExpressionRegular'];
+		readonly verbatim: Builders['buildInterpolatedStringExpressionVerbatim'];
+		readonly raw: Overlay.Routes<Builders>['interpolatedStringExpressionRaw'];
+	};
+	readonly integerLiteral: Builders['buildIntegerLiteralDecimal'] & {
+		readonly decimal: Builders['buildIntegerLiteralDecimal'];
+		readonly hex: Builders['buildIntegerLiteralHex'];
+		readonly binary: Builders['buildIntegerLiteralBinary'];
+	};
+	readonly realLiteral: Overlay.Routes<Builders>['realLiteralPoint'] & {
+		readonly point: Overlay.Routes<Builders>['realLiteralPoint'];
+		readonly leadingPoint: Overlay.Routes<Builders>['realLiteralLeadingPoint'];
+		readonly scientific: Builders['buildRealLiteralScientific'];
+		readonly suffixed: Builders['buildRealLiteralSuffixed'];
+	};
+	readonly escapeSequence: typeof F.buildEscapeSequenceSimple & {
+		readonly simple: typeof F.buildEscapeSequenceSimple;
+		readonly hex: typeof F.buildEscapeSequenceHex;
+		readonly unicodeFixed: typeof F.buildEscapeSequenceUnicodeFixed;
+		readonly unicodeWide: typeof F.buildEscapeSequenceUnicodeWide;
+	};
+	readonly verbatimStringLiteral: Builders['buildVerbatimStringLiteralText'] & {
+		readonly text: Builders['buildVerbatimStringLiteralText'];
+		readonly bytes: Builders['buildVerbatimStringLiteralBytes'];
 	};
 	readonly comment: typeof F.buildCommentArm1 & {
 		readonly arm1: typeof F.buildCommentArm1;
@@ -2660,6 +1687,12 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly identifier: typeof F.buildIdentifier;
 		readonly discard: typeof F.buildDiscard;
 		readonly tuplePattern: Builders['buildTuplePattern'];
+	};
+	readonly characterLiteralEscaped: typeof F.buildCharacterLiteralEscapedSimple & {
+		readonly simple: typeof F.buildCharacterLiteralEscapedSimple;
+		readonly hex: typeof F.buildCharacterLiteralEscapedHex;
+		readonly unicodeFixed: typeof F.buildCharacterLiteralEscapedUnicodeFixed;
+		readonly unicodeWide: typeof F.buildCharacterLiteralEscapedUnicodeWide;
 	};
 	readonly typeDeclaration: {
 		readonly class: Builders['buildClassDeclaration'];
@@ -2678,7 +1711,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly empty: typeof F.buildEmptyStatement;
 		readonly expression: Builders['buildExpressionStatement'];
 		readonly fixed: Builders['buildFixedStatement'];
-		readonly for: Overlay.Routes<Builders>['forStatement'];
+		readonly for: Builders['buildForStatement'];
 		readonly return: Builders['buildReturnStatement'];
 		readonly lock: Builders['buildLockStatement'];
 		readonly yield: Overlay.Routes<Builders>['yieldStatement'];
@@ -2686,15 +1719,19 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly throw: Builders['buildThrowStatement'];
 		readonly try: Builders['buildTryStatement'];
 		readonly unsafe: Builders['buildUnsafeStatement'];
-		readonly using: Overlay.Routes<Builders>['usingStatement'];
-		readonly foreach: Overlay.Routes<Builders>['foreachStatement'];
+		readonly using: Builders['buildUsingStatement'];
+		readonly foreach: Builders['buildForeachStatement'];
 		readonly goto: Overlay.Routes<Builders>['gotoStatement'];
 		readonly labeled: Builders['buildLabeledStatement'];
 		readonly if: Builders['buildIfStatement'];
 		readonly while: Builders['buildWhileStatement'];
 		readonly localDeclaration: Builders['buildLocalDeclarationStatement'];
-		readonly localFunction: Overlay.Routes<Builders>['localFunctionStatement'];
+		readonly localFunction: Builders['buildLocalFunctionStatement'];
 		readonly preprocIfInTopLevel: Builders['buildPreprocIfInTopLevel'];
+	};
+	readonly characterLiteral: typeof F.buildCharacterLiteralPlain & {
+		readonly plain: typeof F.buildCharacterLiteralPlain;
+		readonly escaped: Overlay.Routes<Builders>['characterLiteralEscaped'];
 	};
 }
 
@@ -2749,344 +1786,6 @@ export const checkedStatement$unchecked =
 				: { block: formArgument(args, held, _c(child)), operator: pins.operator }
 		);
 
-export const forStatement$initializer = <
-	PF extends (config: never) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) => {
-	return (config?: unknown, options?: unknown): ReturnType<PF> => {
-		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
-		const seat = _o(config)['initializer'];
-		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
-		return _fwd<ReturnType<PF>>(parent, { ..._o(config), initializer: _c(child)(...seat) }, options);
-	};
-};
-
-export const yieldStatement$branch =
-	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
-	(...args: readonly unknown[]): R =>
-		_s<R>(parent)(...args);
-
-export const usingStatement$usingVariableDeclaration =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'type' || key === 'usingVariableDeclarators') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
-	};
-
-export const foreachStatement$initializerArm =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'type' || key === 'left') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
-	};
-
-export const gotoStatement$case =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'expression', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { expression: value, operator: pins.operator },
-			options
-		);
-
-export const gotoStatement$default =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'expression', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { expression: value, operator: pins.operator },
-			options
-		);
-
-export const localFunctionStatement$branch =
-	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
-	(...args: readonly unknown[]): R =>
-		_s<R>(parent)(...args);
-
-export const usingDirective$alias =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'name' || key === 'type') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
-	};
-
-export const globalAttribute$attributes = <
-	PF extends (config: never) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) => {
-	return (config?: unknown, options?: unknown): ReturnType<PF> => {
-		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
-		const seat = _o(config)['attributes'];
-		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
-		return _fwd<ReturnType<PF>>(parent, { ..._o(config), attributes: _c(child)(...seat) }, options);
-	};
-};
-
-export const globalAttribute$assembly =
-	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
-		parent: PF,
-		child: CF,
-		held: number,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(...args: readonly unknown[]): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			args.length === 1 && loose && isFormConfig(args[0], 'attributes', kind, pins)
-				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
-				: { attributes: formArgument(args, held, _c(child)), operator: pins.operator }
-		);
-
-export const globalAttribute$module =
-	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
-		parent: PF,
-		child: CF,
-		held: number,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(...args: readonly unknown[]): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			args.length === 1 && loose && isFormConfig(args[0], 'attributes', kind, pins)
-				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
-				: { attributes: formArgument(args, held, _c(child)), operator: pins.operator }
-		);
-
-export const attributeArgumentArm$colon =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'name', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { name: value, operator: pins.operator },
-			options
-		);
-
-export const attributeArgumentArm$eq =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'name', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { name: value, operator: pins.operator },
-			options
-		);
-
-export const attributeArgument$arm =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'attributeArgumentArm'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'name' || key === 'operator') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, attributeArgumentArm: _c(child)(inner) } as never, options as never);
-	};
-
-export const attributeArgument$arm$colon =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'attributeArgumentArm'> & { attributeArgumentArm: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { attributeArgumentArm: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)(
-			{ ...rest, attributeArgumentArm: _c(child)(...seated) } as never,
-			options as never
-		);
-	};
-
-export const attributeArgument$arm$eq =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'attributeArgumentArm'> & { attributeArgumentArm: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { attributeArgumentArm: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)(
-			{ ...rest, attributeArgumentArm: _c(child)(...seated) } as never,
-			options as never
-		);
-	};
-
-export const attributeList$attributes = <
-	PF extends (config: never) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) => {
-	return (config?: unknown, options?: unknown): ReturnType<PF> => {
-		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
-		const seat = _o(config)['attributes'];
-		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
-		return _fwd<ReturnType<PF>>(parent, { ..._o(config), attributes: _c(child)(...seat) }, options);
-	};
-};
-
-export const recordDeclaration$class =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
-	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
-
-export const recordDeclaration$struct =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
-	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
-
-export const recordDeclaration$names =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'recordBase'> & { recordBase: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { recordBase: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, recordBase: _c(child)(...seated) } as never, options as never);
-	};
-
-export const recordDeclaration$primaryConstructor =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'recordBase'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'primaryConstructorBaseType' || key === 'names') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, recordBase: _c(child)(inner) } as never, options as never);
-	};
-
-export const recordDeclaration$classnames =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'recordBase'> & { recordBase: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { recordBase: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, recordBase: _c(child)(...seated) } as never, options as never);
-	};
-
-export const recordDeclaration$classprimaryConstructor =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'recordBase'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'primaryConstructorBaseType' || key === 'names') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, recordBase: _c(child)(inner) } as never, options as never);
-	};
-
-export const recordDeclaration$structnames =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'recordBase'> & { recordBase: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { recordBase: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, recordBase: _c(child)(...seated) } as never, options as never);
-	};
-
-export const recordDeclaration$structprimaryConstructor =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'recordBase'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'primaryConstructorBaseType' || key === 'names') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, recordBase: _c(child)(inner) } as never, options as never);
-	};
-
-export const typeParameter$in =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
-	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
-
-export const typeParameter$out =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
-	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
-
-export const operatorDeclaration$branch =
-	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
-	(...args: readonly unknown[]): R =>
-		_s<R>(parent)(...args);
-
-export const conversionOperatorDeclaration$branch =
-	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
-	(...args: readonly unknown[]): R =>
-		_s<R>(parent)(...args);
-
 export const conversionOperatorDeclaration$implicit =
 	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
 	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
@@ -3096,31 +1795,6 @@ export const conversionOperatorDeclaration$explicit =
 	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
 	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
-
-export const constructorDeclaration$branch =
-	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
-	(...args: readonly unknown[]): R =>
-		_s<R>(parent)(...args);
-
-export const destructorDeclaration$branch =
-	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
-	(...args: readonly unknown[]): R =>
-		_s<R>(parent)(...args);
-
-export const methodDeclaration$branch =
-	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
-	(...args: readonly unknown[]): R =>
-		_s<R>(parent)(...args);
-
-export const eventDeclaration$branch =
-	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
-	(...args: readonly unknown[]): R =>
-		_s<R>(parent)(...args);
-
-export const accessorDeclaration$branch =
-	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
-	(...args: readonly unknown[]): R =>
-		_s<R>(parent)(...args);
 
 export const indexerDeclaration$branch =
 	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
@@ -3173,16 +1847,6 @@ export const constructorInitializer$this =
 				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
 				: { argumentList: formArgument(args, held, _c(child)), operator: pins.operator }
 		);
-
-export const argument$declarationExpression =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
-		parent: PF,
-		child: CF
-	) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] }, options?: OptionsArg<PF>): R => {
-		const { content: seated, ...rest } = config;
-		return _s<R>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
-	};
 
 export const variableDeclarator$tuplePattern =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
@@ -3246,101 +1910,6 @@ export const functionPointerParameter$in =
 			options
 		);
 
-export const declarationPattern$discard =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'type', kind, pins)
-				? { ...formConfig(value, kind, pins), variableDesignation: pins.variableDesignation }
-				: { type: value, variableDesignation: pins.variableDesignation },
-			options
-		);
-
-export const declarationPattern$parenthesizedVariableDesignation =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'variableDesignation'> & { variableDesignation: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { variableDesignation: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)(
-			{ ...rest, variableDesignation: _c(child)(...seated) } as never,
-			options as never
-		);
-	};
-
-export const declarationPattern$identifier =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'variableDesignation'> & { variableDesignation: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { variableDesignation: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)(
-			{ ...rest, variableDesignation: _c(child)(...seated) } as never,
-			options as never
-		);
-	};
-
-export const recursivePattern$branch =
-	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
-	(...args: readonly unknown[]): R =>
-		_s<R>(parent)(...args);
-
-export const recursivePattern$discard =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
-	(config?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			{ ...formConfig(config, kind, pins), variableDesignation: pins.variableDesignation },
-			options
-		);
-
-export const recursivePattern$parenthesizedVariableDesignation =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'variableDesignation'> & { variableDesignation: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { variableDesignation: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)(
-			{ ...rest, variableDesignation: _c(child)(...seated) } as never,
-			options as never
-		);
-	};
-
-export const recursivePattern$identifier =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'variableDesignation'> & { variableDesignation: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { variableDesignation: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)(
-			{ ...rest, variableDesignation: _c(child)(...seated) } as never,
-			options as never
-		);
-	};
-
-export const varPattern$discard =
-	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
-	(options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(value as never, options as never);
-
-export const varPattern$parenthesizedVariableDesignation =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const varPattern$identifier =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
 export const parenthesizedPatternWithDesignation$discard =
 	<PF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -3382,6 +1951,21 @@ export const parenthesizedPatternWithDesignation$identifier =
 		);
 	};
 
+export const varPattern$discard =
+	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
+	(options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(value as never, options as never);
+
+export const varPattern$parenthesizedVariableDesignation =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const varPattern$identifier =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const listPattern$elements = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
 	parent: PF,
 	child: CF
@@ -3393,6 +1977,947 @@ export const listPattern$elements = <PF extends (config: never) => unknown, CF e
 		return _fwd<ReturnType<PF>>(parent, { ..._o(config), elements: _c(child)(...seat) }, options);
 	};
 };
+
+export const recursivePattern$branch =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
+	(...args: readonly unknown[]): R =>
+		_s<R>(parent)(...args);
+
+export const recursivePattern$discard =
+	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	(config?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			{ ...formConfig(config, kind, pins), variableDesignation: pins.variableDesignation },
+			options
+		);
+
+export const recursivePattern$parenthesizedVariableDesignation =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'variableDesignation'> & { variableDesignation: ArgsOf<CF> },
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const { variableDesignation: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)(
+			{ ...rest, variableDesignation: _c(child)(...seated) } as never,
+			options as never
+		);
+	};
+
+export const recursivePattern$identifier =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'variableDesignation'> & { variableDesignation: ArgsOf<CF> },
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const { variableDesignation: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)(
+			{ ...rest, variableDesignation: _c(child)(...seated) } as never,
+			options as never
+		);
+	};
+
+export const declarationPattern$discard =
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			loose && isFormConfig(value, 'type', kind, pins)
+				? { ...formConfig(value, kind, pins), variableDesignation: pins.variableDesignation }
+				: { type: value, variableDesignation: pins.variableDesignation },
+			options
+		);
+
+export const declarationPattern$parenthesizedVariableDesignation =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'variableDesignation'> & { variableDesignation: ArgsOf<CF> },
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const { variableDesignation: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)(
+			{ ...rest, variableDesignation: _c(child)(...seated) } as never,
+			options as never
+		);
+	};
+
+export const declarationPattern$identifier =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'variableDesignation'> & { variableDesignation: ArgsOf<CF> },
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const { variableDesignation: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)(
+			{ ...rest, variableDesignation: _c(child)(...seated) } as never,
+			options as never
+		);
+	};
+
+export const variableDesignation$discard =
+	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
+	(options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(value as never, options as never);
+
+export const variableDesignation$parenthesizedVariableDesignation =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const variableDesignation$identifier =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const pointerIndirectionExpression$base =
+	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
+	(options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(value as never, options as never);
+
+export const pointerIndirectionExpression$this =
+	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
+	(options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(value as never, options as never);
+
+export const checkedExpression$checked =
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			loose && isFormConfig(value, 'expression', kind, pins)
+				? { ...formConfig(value, kind, pins), operator: pins.operator }
+				: { expression: value, operator: pins.operator },
+			options
+		);
+
+export const checkedExpression$unchecked =
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			loose && isFormConfig(value, 'expression', kind, pins)
+				? { ...formConfig(value, kind, pins), operator: pins.operator }
+				: { expression: value, operator: pins.operator },
+			options
+		);
+
+export const invocationExpression$base =
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			loose && isFormConfig(value, 'arguments', kind, pins)
+				? { ...formConfig(value, kind, pins), function: pins.function }
+				: { arguments: value, function: pins.function },
+			options
+		);
+
+export const invocationExpression$this =
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			loose && isFormConfig(value, 'arguments', kind, pins)
+				? { ...formConfig(value, kind, pins), function: pins.function }
+				: { arguments: value, function: pins.function },
+			options
+		);
+
+export const switchExpression$switchExpressionArms = <
+	PF extends (config: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => {
+	return (config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
+		const seat = _o(config)['switchExpressionArms'];
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
+		return _fwd<ReturnType<PF>>(parent, { ..._o(config), switchExpressionArms: _c(child)(...seat) }, options);
+	};
+};
+
+export const elementAccessExpression$base =
+	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
+		parent: PF,
+		child: CF,
+		held: number,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'subscript', kind, pins)
+				? { ...formConfig(args[0], kind, pins), object: pins.object }
+				: { subscript: formArgument(args, held, _c(child)), object: pins.object }
+		);
+
+export const elementAccessExpression$this =
+	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
+		parent: PF,
+		child: CF,
+		held: number,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'subscript', kind, pins)
+				? { ...formConfig(args[0], kind, pins), object: pins.object }
+				: { subscript: formArgument(args, held, _c(child)), object: pins.object }
+		);
+
+export const interpolation$flatten$interpolationOpenBrace =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (
+			isNodeValue(config) ||
+			((typeof config !== 'object' || Array.isArray(config)) &&
+				config !== undefined &&
+				currentHandle()?.admit !== undefined)
+		)
+			return _fwd<ReturnType<PF>>(parent, config, options);
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config ?? {}))) {
+			rest[key] = value;
+		}
+		if (rest['interpolationOpenBrace'] !== undefined && currentHandle()?.admit !== undefined)
+			throw new TypeError("interpolation: undeclared config key 'interpolationOpenBrace'");
+		return _fwd<ReturnType<PF>>(parent, { ...rest, interpolationOpenBrace: _c(child)(inner) }, options);
+	};
+
+export const interpolation$flatten$interpolationCloseBrace =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (
+			isNodeValue(config) ||
+			((typeof config !== 'object' || Array.isArray(config)) &&
+				config !== undefined &&
+				currentHandle()?.admit !== undefined)
+		)
+			return _fwd<ReturnType<PF>>(parent, config, options);
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config ?? {}))) {
+			rest[key] = value;
+		}
+		if (rest['interpolationCloseBrace'] !== undefined && currentHandle()?.admit !== undefined)
+			throw new TypeError("interpolation: undeclared config key 'interpolationCloseBrace'");
+		return _fwd<ReturnType<PF>>(parent, { ...rest, interpolationCloseBrace: _c(child)(inner) }, options);
+	};
+
+export const memberAccessExpression$base =
+	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), object: pins.object }, options);
+
+export const memberAccessExpression$this =
+	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), object: pins.object }, options);
+
+export const memberAccessExpression$dot =
+	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+
+export const memberAccessExpression$dashGt =
+	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+
+export const memberAccessExpression$basedot =
+	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+
+export const memberAccessExpression$basedashGt =
+	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+
+export const memberAccessExpression$thisdot =
+	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+
+export const memberAccessExpression$thisdashGt =
+	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+
+export const anonymousObjectMemberDeclarators$items = <
+	PF extends (...args: never[]) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => {
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, (key) => key === 'key' || key === 'value');
+	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
+};
+
+export const anonymousObjectCreationExpression$items = <
+	PF extends (...args: never[]) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => {
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, (key) => key === 'key' || key === 'value');
+	return (...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
+};
+
+export const collectionElement$expressionElement =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const collectionElement$spreadElement =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const withExpression$withInitializers = <
+	PF extends (config: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => {
+	return (config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
+		const seat = _o(config)['withInitializers'];
+		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
+		return _fwd<ReturnType<PF>>(parent, { ..._o(config), withInitializers: _c(child)(...seat) }, options);
+	};
+};
+
+export const rangeExpression$base =
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			loose && isFormConfig(value, 'start', kind, pins)
+				? { ...formConfig(value, kind, pins), end: pins.end }
+				: { start: value, end: pins.end },
+			options
+		);
+
+export const rangeExpression$this =
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			loose && isFormConfig(value, 'start', kind, pins)
+				? { ...formConfig(value, kind, pins), end: pins.end }
+				: { start: value, end: pins.end },
+			options
+		);
+
+export const rawStringLiteral$flatten$rawStringStart =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (
+			isNodeValue(config) ||
+			((typeof config !== 'object' || Array.isArray(config)) &&
+				config !== undefined &&
+				currentHandle()?.admit !== undefined)
+		)
+			return _fwd<ReturnType<PF>>(parent, config, options);
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config ?? {}))) {
+			rest[key] = value;
+		}
+		if (rest['rawStringStart'] !== undefined && currentHandle()?.admit !== undefined)
+			throw new TypeError("raw_string_literal: undeclared config key 'rawStringStart'");
+		return _fwd<ReturnType<PF>>(parent, { ...rest, rawStringStart: _c(child)(inner) }, options);
+	};
+
+export const rawStringLiteral$flatten$rawStringEnd =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (
+			isNodeValue(config) ||
+			((typeof config !== 'object' || Array.isArray(config)) &&
+				config !== undefined &&
+				currentHandle()?.admit !== undefined)
+		)
+			return _fwd<ReturnType<PF>>(parent, config, options);
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config ?? {}))) {
+			rest[key] = value;
+		}
+		if (rest['rawStringEnd'] !== undefined && currentHandle()?.admit !== undefined)
+			throw new TypeError("raw_string_literal: undeclared config key 'rawStringEnd'");
+		return _fwd<ReturnType<PF>>(parent, { ...rest, rawStringEnd: _c(child)(inner) }, options);
+	};
+
+export const preprocLineArm1$decimal =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'integerLiteral'> & ConfigObject<ArgsOf<CF>[0]>,
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config))) {
+			if (key === 'content' || key === 'suffix') inner[key] = value;
+			else rest[key] = value;
+		}
+		return _s<ReturnType<PF>>(parent)({ ...rest, integerLiteral: _c(child)(inner) } as never, options as never);
+	};
+
+export const preprocLineArm1$hex =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'integerLiteral'> & ConfigObject<ArgsOf<CF>[0]>,
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config))) {
+			if (key === 'radixPrefix' || key === 'content' || key === 'suffix') inner[key] = value;
+			else rest[key] = value;
+		}
+		return _s<ReturnType<PF>>(parent)({ ...rest, integerLiteral: _c(child)(inner) } as never, options as never);
+	};
+
+export const preprocLineArm1$binary =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'integerLiteral'> & ConfigObject<ArgsOf<CF>[0]>,
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config))) {
+			if (key === 'radixPrefix' || key === 'content' || key === 'suffix') inner[key] = value;
+			else rest[key] = value;
+		}
+		return _s<ReturnType<PF>>(parent)({ ...rest, integerLiteral: _c(child)(inner) } as never, options as never);
+	};
+
+export const preprocLine$default =
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			loose && isFormConfig(value, 'preprocIfText2', kind, pins)
+				? { ...formConfig(value, kind, pins), content: pins.content }
+				: { preprocIfText2: value, content: pins.content },
+			options
+		);
+
+export const preprocLine$hidden =
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			loose && isFormConfig(value, 'preprocIfText2', kind, pins)
+				? { ...formConfig(value, kind, pins), content: pins.content }
+				: { preprocIfText2: value, content: pins.content },
+			options
+		);
+
+export const preprocLine$arm1 =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config))) {
+			if (key === 'integerLiteral' || key === 'stringLiteral') inner[key] = value;
+			else rest[key] = value;
+		}
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
+	};
+
+export const preprocLine$arm2 =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config))) {
+			if (
+				key === 'startLine' ||
+				key === 'startCharacter' ||
+				key === 'endLine' ||
+				key === 'endCharacter' ||
+				key === 'characterOffset' ||
+				key === 'stringLiteral'
+			)
+				inner[key] = value;
+			else rest[key] = value;
+		}
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
+	};
+
+export const preprocLine$arm1$decimal =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const preprocLine$arm1$hex =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const preprocLine$arm1$binary =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const preprocPragmaArm1$disable =
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'elements', kind, pins)
+				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
+				: { elements: restItems(args), operator: pins.operator }
+		);
+
+export const preprocPragmaArm1$restore =
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'elements', kind, pins)
+				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
+				: { elements: restItems(args), operator: pins.operator }
+		);
+
+export const preprocPragma$arm1 =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config))) {
+			if (key === 'operator' || key === 'elements') inner[key] = value;
+			else rest[key] = value;
+		}
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
+	};
+
+export const preprocPragma$arm2 =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(
+		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
+		options?: OptionsArg<PF>
+	): ReturnType<PF> => {
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config))) {
+			if (key === 'fileName' || key === 'guid' || key === 'checksum') inner[key] = value;
+			else rest[key] = value;
+		}
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
+	};
+
+export const preprocPragma$arm1$disable =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const preprocPragma$arm1$restore =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { content: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+	};
+
+export const ordering$ascending =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)(
+			loose && isFormConfig(value, 'expression', kind, pins)
+				? { ...formConfig(value, kind, pins), direction: pins.direction }
+				: { expression: value, direction: pins.direction },
+			options
+		);
+
+export const ordering$descending =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)(
+			loose && isFormConfig(value, 'expression', kind, pins)
+				? { ...formConfig(value, kind, pins), direction: pins.direction }
+				: { expression: value, direction: pins.direction },
+			options
+		);
+
+export const typeParameterConstraintDefault$constructorConstraint =
+	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
+	(options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(value as never, options as never);
+
+export const realLiteralPoint$branch =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
+	(...args: readonly unknown[]): R =>
+		_s<R>(parent)(...args);
+
+export const realLiteralLeadingPoint$branch =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
+	(...args: readonly unknown[]): R =>
+		_s<R>(parent)(...args);
+
+export const interpolatedStringExpressionRaw$flatten$interpolationStartQuote =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (
+			isNodeValue(config) ||
+			((typeof config !== 'object' || Array.isArray(config)) &&
+				config !== undefined &&
+				currentHandle()?.admit !== undefined)
+		)
+			return _fwd<ReturnType<PF>>(parent, config, options);
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config ?? {}))) {
+			rest[key] = value;
+		}
+		if (rest['interpolationStartQuote'] !== undefined && currentHandle()?.admit !== undefined)
+			throw new TypeError("interpolated_string_expression_raw: undeclared config key 'interpolationStartQuote'");
+		return _fwd<ReturnType<PF>>(parent, { ...rest, interpolationStartQuote: _c(child)(inner) }, options);
+	};
+
+export const interpolatedStringExpressionRaw$flatten$interpolationEndQuote =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (
+			isNodeValue(config) ||
+			((typeof config !== 'object' || Array.isArray(config)) &&
+				config !== undefined &&
+				currentHandle()?.admit !== undefined)
+		)
+			return _fwd<ReturnType<PF>>(parent, config, options);
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config ?? {}))) {
+			rest[key] = value;
+		}
+		if (rest['interpolationEndQuote'] !== undefined && currentHandle()?.admit !== undefined)
+			throw new TypeError("interpolated_string_expression_raw: undeclared config key 'interpolationEndQuote'");
+		return _fwd<ReturnType<PF>>(parent, { ...rest, interpolationEndQuote: _c(child)(inner) }, options);
+	};
+
+export const postfixUnaryExpressionUpdate$plusPlus =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)(
+			loose && isFormConfig(value, 'argument', kind, pins)
+				? { ...formConfig(value, kind, pins), operator: pins.operator }
+				: { argument: value, operator: pins.operator },
+			options
+		);
+
+export const postfixUnaryExpressionUpdate$dashDash =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)(
+			loose && isFormConfig(value, 'argument', kind, pins)
+				? { ...formConfig(value, kind, pins), operator: pins.operator }
+				: { argument: value, operator: pins.operator },
+			options
+		);
+
+export const postfixUnaryExpressionUpdate$base =
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			loose && isFormConfig(value, 'operator', kind, pins)
+				? { ...formConfig(value, kind, pins), argument: pins.argument }
+				: { operator: value, argument: pins.argument },
+			options
+		);
+
+export const postfixUnaryExpressionUpdate$this =
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			loose && isFormConfig(value, 'operator', kind, pins)
+				? { ...formConfig(value, kind, pins), argument: pins.argument }
+				: { operator: value, argument: pins.argument },
+			options
+		);
+
+export const postfixUnaryExpressionNonNull$base =
+	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
+	(options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(value as never, options as never);
+
+export const postfixUnaryExpressionNonNull$this =
+	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
+	(options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(value as never, options as never);
+
+export const prefixUnaryExpressionOperator$plus =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)(
+			loose && isFormConfig(value, 'argument', kind, pins)
+				? { ...formConfig(value, kind, pins), operator: pins.operator }
+				: { argument: value, operator: pins.operator },
+			options
+		);
+
+export const prefixUnaryExpressionOperator$dash =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)(
+			loose && isFormConfig(value, 'argument', kind, pins)
+				? { ...formConfig(value, kind, pins), operator: pins.operator }
+				: { argument: value, operator: pins.operator },
+			options
+		);
+
+export const prefixUnaryExpressionOperator$bang =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)(
+			loose && isFormConfig(value, 'argument', kind, pins)
+				? { ...formConfig(value, kind, pins), operator: pins.operator }
+				: { argument: value, operator: pins.operator },
+			options
+		);
+
+export const prefixUnaryExpressionOperator$tilde =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)(
+			loose && isFormConfig(value, 'argument', kind, pins)
+				? { ...formConfig(value, kind, pins), operator: pins.operator }
+				: { argument: value, operator: pins.operator },
+			options
+		);
+
+export const prefixUnaryExpressionOperator$caret =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)(
+			loose && isFormConfig(value, 'argument', kind, pins)
+				? { ...formConfig(value, kind, pins), operator: pins.operator }
+				: { argument: value, operator: pins.operator },
+			options
+		);
+
+export const prefixUnaryExpressionUpdate$plusPlus =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)(
+			loose && isFormConfig(value, 'argument', kind, pins)
+				? { ...formConfig(value, kind, pins), operator: pins.operator }
+				: { argument: value, operator: pins.operator },
+			options
+		);
+
+export const prefixUnaryExpressionUpdate$dashDash =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)(
+			loose && isFormConfig(value, 'argument', kind, pins)
+				? { ...formConfig(value, kind, pins), operator: pins.operator }
+				: { argument: value, operator: pins.operator },
+			options
+		);
+
+export const conditionalAccessExpressionMember$base =
+	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
+		parent: PF,
+		child: CF,
+		held: number,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'memberBindingExpression', kind, pins)
+				? { ...formConfig(args[0], kind, pins), object: pins.object }
+				: { memberBindingExpression: formArgument(args, held, _c(child)), object: pins.object }
+		);
+
+export const conditionalAccessExpressionMember$this =
+	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
+		parent: PF,
+		child: CF,
+		held: number,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'memberBindingExpression', kind, pins)
+				? { ...formConfig(args[0], kind, pins), object: pins.object }
+				: { memberBindingExpression: formArgument(args, held, _c(child)), object: pins.object }
+		);
+
+export const conditionalAccessExpressionSubscript$base =
+	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
+		parent: PF,
+		child: CF,
+		held: number,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'elementBindingExpression', kind, pins)
+				? { ...formConfig(args[0], kind, pins), object: pins.object }
+				: { elementBindingExpression: formArgument(args, held, _c(child)), object: pins.object }
+		);
+
+export const conditionalAccessExpressionSubscript$this =
+	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
+		parent: PF,
+		child: CF,
+		held: number,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'elementBindingExpression', kind, pins)
+				? { ...formConfig(args[0], kind, pins), object: pins.object }
+				: { elementBindingExpression: formArgument(args, held, _c(child)), object: pins.object }
+		);
 
 export const switchSectionCase$constant =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
@@ -3420,20 +2945,9 @@ export const switchSectionCase$declaration =
 	};
 
 export const switchSectionCase$discard =
-	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
-		parent: PF,
-		child: CF,
-		held: number,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(...args: readonly unknown[]): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			args.length === 1 && loose && isFormConfig(args[0], 'whenClause', kind, pins)
-				? { ...formConfig(args[0], kind, pins), pattern: pins.pattern }
-				: { whenClause: formArgument(args, held, _c(child)), pattern: pins.pattern }
-		);
+	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	(config?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), pattern: pins.pattern }, options);
 
 export const switchSectionCase$recursive =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
@@ -3510,7 +3024,7 @@ export const switchSectionCase$relational =
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'operator' || key === 'expression') inner[key] = value;
+			if (key === 'operator' || key === 'right') inner[key] = value;
 			else rest[key] = value;
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
@@ -3518,32 +3032,16 @@ export const switchSectionCase$relational =
 
 export const switchSectionCase$or =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'left' || key === 'right') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
+	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { pattern: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const switchSectionCase$and =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'left' || key === 'right') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
+	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { pattern: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
 export const switchSectionCase$list =
@@ -3555,7 +3053,7 @@ export const switchSectionCase$list =
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'elements' || key === 'variableDesignation') inner[key] = value;
+			if (key === 'elements' || key === 'name') inner[key] = value;
 			else rest[key] = value;
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
@@ -3655,1218 +3153,6 @@ export const switchSectionCase$parenthesizedWithDesignation$identifier =
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 
-export const switchSection$case =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'pattern' || key === 'whenClause') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(inner) } as never, options as never);
-	};
-
-export const switchSection$default =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(...args: readonly unknown[]): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			args.length === 1 && loose && isFormConfig(args[0], 'statements', kind, pins)
-				? { ...formConfig(args[0], kind, pins), switchSectionCase: pins.switchSectionCase }
-				: { statements: restItems(args), switchSectionCase: pins.switchSectionCase }
-		);
-
-export const switchSection$case$constant =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { switchSectionCase: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
-	};
-
-export const switchSection$case$declaration =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { switchSectionCase: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
-	};
-
-export const switchSection$case$discard =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { switchSectionCase: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
-	};
-
-export const switchSection$case$recursive =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { switchSectionCase: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
-	};
-
-export const switchSection$case$var =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { switchSectionCase: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
-	};
-
-export const switchSection$case$negated =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { switchSectionCase: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
-	};
-
-export const switchSection$case$parenthesizedWithDesignation =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { switchSectionCase: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
-	};
-
-export const switchSection$case$parenthesized =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { switchSectionCase: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
-	};
-
-export const switchSection$case$relational =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { switchSectionCase: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
-	};
-
-export const switchSection$case$or =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { switchSectionCase: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
-	};
-
-export const switchSection$case$and =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { switchSectionCase: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
-	};
-
-export const switchSection$case$list =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { switchSectionCase: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
-	};
-
-export const switchSection$case$type =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { switchSectionCase: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
-	};
-
-export const switchSection$case$declaration$discard =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { switchSectionCase: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
-	};
-
-export const switchSection$case$declaration$parenthesizedVariableDesignation =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { switchSectionCase: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
-	};
-
-export const switchSection$case$declaration$identifier =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { switchSectionCase: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
-	};
-
-export const switchSection$case$recursive$discard =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { switchSectionCase: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
-	};
-
-export const switchSection$case$recursive$parenthesizedVariableDesignation =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { switchSectionCase: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
-	};
-
-export const switchSection$case$recursive$identifier =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { switchSectionCase: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
-	};
-
-export const switchSection$case$var$discard =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { switchSectionCase: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
-	};
-
-export const switchSection$case$var$parenthesizedVariableDesignation =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { switchSectionCase: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
-	};
-
-export const switchSection$case$var$identifier =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { switchSectionCase: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
-	};
-
-export const switchSection$case$parenthesizedWithDesignation$discard =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { switchSectionCase: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
-	};
-
-export const switchSection$case$parenthesizedWithDesignation$parenthesizedVariableDesignation =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { switchSectionCase: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
-	};
-
-export const switchSection$case$parenthesizedWithDesignation$identifier =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'switchSectionCase'> & { switchSectionCase: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { switchSectionCase: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionCase: _c(child)(...seated) } as never, options as never);
-	};
-
-export const subpatternArm$branch =
-	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
-	(...args: readonly unknown[]): R =>
-		_s<R>(parent)(...args);
-
-export const subpattern$arm =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'subpatternArm'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'expression' || key === 'identifier') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, subpatternArm: _c(child)(inner) } as never, options as never);
-	};
-
-export const variableDesignation$discard =
-	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
-	(options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(value as never, options as never);
-
-export const variableDesignation$parenthesizedVariableDesignation =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const variableDesignation$identifier =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const postfixUnaryExpression$base =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'operator', kind, pins)
-				? { ...formConfig(value, kind, pins), expression: pins.expression }
-				: { operator: value, expression: pins.expression },
-			options
-		);
-
-export const postfixUnaryExpression$this =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'operator', kind, pins)
-				? { ...formConfig(value, kind, pins), expression: pins.expression }
-				: { operator: value, expression: pins.expression },
-			options
-		);
-
-export const postfixUnaryExpression$plusPlus =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'expression', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { expression: value, operator: pins.operator },
-			options
-		);
-
-export const postfixUnaryExpression$dashDash =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'expression', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { expression: value, operator: pins.operator },
-			options
-		);
-
-export const postfixUnaryExpression$bang =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'expression', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { expression: value, operator: pins.operator },
-			options
-		);
-
-export const postfixUnaryExpression$baseplusPlus =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'expression', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { expression: value, operator: pins.operator },
-			options
-		);
-
-export const postfixUnaryExpression$basedashDash =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'expression', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { expression: value, operator: pins.operator },
-			options
-		);
-
-export const postfixUnaryExpression$basebang =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'expression', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { expression: value, operator: pins.operator },
-			options
-		);
-
-export const postfixUnaryExpression$thisplusPlus =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'expression', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { expression: value, operator: pins.operator },
-			options
-		);
-
-export const postfixUnaryExpression$thisdashDash =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'expression', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { expression: value, operator: pins.operator },
-			options
-		);
-
-export const postfixUnaryExpression$thisbang =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'expression', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { expression: value, operator: pins.operator },
-			options
-		);
-
-export const prefixUnaryExpression$plusPlus =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'expression', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { expression: value, operator: pins.operator },
-			options
-		);
-
-export const prefixUnaryExpression$dashDash =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'expression', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { expression: value, operator: pins.operator },
-			options
-		);
-
-export const prefixUnaryExpression$plus =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'expression', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { expression: value, operator: pins.operator },
-			options
-		);
-
-export const prefixUnaryExpression$dash =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'expression', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { expression: value, operator: pins.operator },
-			options
-		);
-
-export const prefixUnaryExpression$bang =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'expression', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { expression: value, operator: pins.operator },
-			options
-		);
-
-export const prefixUnaryExpression$tilde =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'expression', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { expression: value, operator: pins.operator },
-			options
-		);
-
-export const prefixUnaryExpression$amp =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'expression', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { expression: value, operator: pins.operator },
-			options
-		);
-
-export const prefixUnaryExpression$caret =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'expression', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { expression: value, operator: pins.operator },
-			options
-		);
-
-export const pointerIndirectionExpression$base =
-	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
-	(options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(value as never, options as never);
-
-export const pointerIndirectionExpression$this =
-	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
-	(options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(value as never, options as never);
-
-export const queryExpression$queryBodyGroups = <
-	PF extends (config: never) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) => {
-	const isConfig = (e: unknown): boolean =>
-		isGroupConfig(e, (key) => key === 'identifier' || key === 'queryClauses' || key === 'selectOrGroupClause');
-	return (config?: unknown, options?: unknown): ReturnType<PF> => {
-		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
-		const seat = _o(config)['queryBodyGroups'];
-		if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
-		return _fwd<ReturnType<PF>>(
-			parent,
-			{ ..._o(config), queryBodyGroups: seat.map((e) => (isConfig(e) ? _c(child)(e) : e)) },
-			options
-		);
-	};
-};
-
-export const conditionalAccessExpression$base =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'content', kind, pins)
-				? { ...formConfig(value, kind, pins), condition: pins.condition }
-				: { content: value, condition: pins.condition },
-			options
-		);
-
-export const conditionalAccessExpression$this =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'content', kind, pins)
-				? { ...formConfig(value, kind, pins), condition: pins.condition }
-				: { content: value, condition: pins.condition },
-			options
-		);
-
-export const conditionalAccessExpression$memberBindingExpression =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
-	};
-
-export const conditionalAccessExpression$elementBindingExpression =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
-	};
-
-export const conditionalAccessExpression$basememberBindingExpression =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
-	};
-
-export const conditionalAccessExpression$baseelementBindingExpression =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
-	};
-
-export const conditionalAccessExpression$thismemberBindingExpression =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
-	};
-
-export const conditionalAccessExpression$thiselementBindingExpression =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
-	};
-
-export const checkedExpression$checked =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'expression', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { expression: value, operator: pins.operator },
-			options
-		);
-
-export const checkedExpression$unchecked =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'expression', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { expression: value, operator: pins.operator },
-			options
-		);
-
-export const invocationExpression$base =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'arguments', kind, pins)
-				? { ...formConfig(value, kind, pins), function: pins.function }
-				: { arguments: value, function: pins.function },
-			options
-		);
-
-export const invocationExpression$this =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'arguments', kind, pins)
-				? { ...formConfig(value, kind, pins), function: pins.function }
-				: { arguments: value, function: pins.function },
-			options
-		);
-
-export const switchExpression$switchExpressionArms = <
-	PF extends (config: never) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) => {
-	return (config?: unknown, options?: unknown): ReturnType<PF> => {
-		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
-		const seat = _o(config)['switchExpressionArms'];
-		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
-		return _fwd<ReturnType<PF>>(parent, { ..._o(config), switchExpressionArms: _c(child)(...seat) }, options);
-	};
-};
-
-export const elementAccessExpression$base =
-	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
-		parent: PF,
-		child: CF,
-		held: number,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(...args: readonly unknown[]): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			args.length === 1 && loose && isFormConfig(args[0], 'subscript', kind, pins)
-				? { ...formConfig(args[0], kind, pins), expression: pins.expression }
-				: { subscript: formArgument(args, held, _c(child)), expression: pins.expression }
-		);
-
-export const elementAccessExpression$this =
-	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
-		parent: PF,
-		child: CF,
-		held: number,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(...args: readonly unknown[]): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			args.length === 1 && loose && isFormConfig(args[0], 'subscript', kind, pins)
-				? { ...formConfig(args[0], kind, pins), expression: pins.expression }
-				: { subscript: formArgument(args, held, _c(child)), expression: pins.expression }
-		);
-
-export const interpolatedStringExpression$branch =
-	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
-	(...args: readonly unknown[]): R =>
-		_s<R>(parent)(...args);
-
-export const memberAccessExpression$base =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
-	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), expression: pins.expression }, options);
-
-export const memberAccessExpression$this =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
-	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), expression: pins.expression }, options);
-
-export const memberAccessExpression$dot =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
-	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
-
-export const memberAccessExpression$dashGt =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
-	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
-
-export const memberAccessExpression$basedot =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
-	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
-
-export const memberAccessExpression$basedashGt =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
-	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
-
-export const memberAccessExpression$thisdot =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
-	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
-
-export const memberAccessExpression$thisdashGt =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
-	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
-
-export const anonymousObjectMemberDeclarators$items = <
-	PF extends (...args: never[]) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, (key) => key === 'name' || key === 'value');
-	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
-};
-
-export const anonymousObjectCreationExpression$items = <
-	PF extends (...args: never[]) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, (key) => key === 'name' || key === 'value');
-	return (...args: readonly unknown[]): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
-};
-
-export const collectionElement$expressionElement =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const collectionElement$spreadElement =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const withExpression$withInitializers = <
-	PF extends (config: never) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) => {
-	return (config?: unknown, options?: unknown): ReturnType<PF> => {
-		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
-		const seat = _o(config)['withInitializers'];
-		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
-		return _fwd<ReturnType<PF>>(parent, { ..._o(config), withInitializers: _c(child)(...seat) }, options);
-	};
-};
-
-export const rangeExpression$base =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'expression1', kind, pins)
-				? { ...formConfig(value, kind, pins), expression2: pins.expression2 }
-				: { expression1: value, expression2: pins.expression2 },
-			options
-		);
-
-export const rangeExpression$this =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'expression1', kind, pins)
-				? { ...formConfig(value, kind, pins), expression2: pins.expression2 }
-				: { expression1: value, expression2: pins.expression2 },
-			options
-		);
-
-export const characterLiteral$content =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const characterLiteral$arm1 =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const characterLiteral$arm2 =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const characterLiteral$arm3 =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const characterLiteral$arm4 =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const preprocLineArm1$arm1 =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'integerLiteral'> & { integerLiteral: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { integerLiteral: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, integerLiteral: _c(child)(...seated) } as never, options as never);
-	};
-
-export const preprocLineArm1$arm2 =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'integerLiteral'> & { integerLiteral: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { integerLiteral: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, integerLiteral: _c(child)(...seated) } as never, options as never);
-	};
-
-export const preprocLineArm1$arm3 =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'integerLiteral'> & { integerLiteral: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { integerLiteral: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, integerLiteral: _c(child)(...seated) } as never, options as never);
-	};
-
-export const preprocLine$default =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'preprocIfText2', kind, pins)
-				? { ...formConfig(value, kind, pins), content: pins.content }
-				: { preprocIfText2: value, content: pins.content },
-			options
-		);
-
-export const preprocLine$hidden =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'preprocIfText2', kind, pins)
-				? { ...formConfig(value, kind, pins), content: pins.content }
-				: { preprocIfText2: value, content: pins.content },
-			options
-		);
-
-export const preprocLine$arm1 =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'integerLiteral' || key === 'stringLiteral') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
-	};
-
-export const preprocLine$arm2 =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (
-				key === 'startLine' ||
-				key === 'startCharacter' ||
-				key === 'endLine' ||
-				key === 'endCharacter' ||
-				key === 'characterOffset' ||
-				key === 'stringLiteral'
-			)
-				inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
-	};
-
-export const preprocLine$arm1$arm1 =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const preprocLine$arm1$arm2 =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const preprocLine$arm1$arm3 =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const preprocPragmaArm1$disable =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(...args: readonly unknown[]): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			args.length === 1 && loose && isFormConfig(args[0], 'elements', kind, pins)
-				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
-				: { elements: restItems(args), operator: pins.operator }
-		);
-
-export const preprocPragmaArm1$restore =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(...args: readonly unknown[]): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			args.length === 1 && loose && isFormConfig(args[0], 'elements', kind, pins)
-				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
-				: { elements: restItems(args), operator: pins.operator }
-		);
-
-export const preprocPragma$arm1 =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'operator' || key === 'elements') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
-	};
-
-export const preprocPragma$arm2 =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'fileName' || key === 'guid' || key === 'checksum') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
-	};
-
-export const preprocPragma$arm1$disable =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const preprocPragma$arm1$restore =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const realLiteralArm1$branch =
-	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
-	(...args: readonly unknown[]): R =>
-		_s<R>(parent)(...args);
-
-export const realLiteralArm2$branch =
-	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
-	(...args: readonly unknown[]): R =>
-		_s<R>(parent)(...args);
-
-export const ordering$ascending =
-	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): R =>
-		_s<R>(parent)(
-			loose && isFormConfig(value, 'expression', kind, pins)
-				? { ...formConfig(value, kind, pins), direction: pins.direction }
-				: { expression: value, direction: pins.direction },
-			options
-		);
-
-export const ordering$descending =
-	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): R =>
-		_s<R>(parent)(
-			loose && isFormConfig(value, 'expression', kind, pins)
-				? { ...formConfig(value, kind, pins), direction: pins.direction }
-				: { expression: value, direction: pins.direction },
-			options
-		);
-
-export const typeParameterConstraintDefault$constructorConstraint =
-	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
-	(options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(value as never, options as never);
-
 export const globalStatement$block =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -4918,11 +3204,6 @@ export const globalStatement$return =
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
 export const globalStatement$lock =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const globalStatement$yield =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
@@ -4997,6 +3278,11 @@ export const globalStatement$checked$unchecked =
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
+export const globalStatement$yield$return =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$switch$parenthesized =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -5007,22 +3293,12 @@ export const globalStatement$switch$tuple =
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
-export const globalStatement$using$usingVariableDeclaration =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const globalStatement$foreach$initializerArm =
+export const globalStatement$goto$label =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
 export const globalStatement$goto$case =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const globalStatement$goto$default =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));

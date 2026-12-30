@@ -406,9 +406,9 @@ impl<T: ChunkUnit> SpareMem<T> {
         if at.len() != len {
             return Mem::zeroed(len);
         }
-        // SAFETY: the chunk that had the memory is freed, and JavaScript
-        // reads none of it but through the arena, which names the chunk no
-        // more, so no other slice of it is live.
+        // SAFETY: the chunk that had the memory is freed and JavaScript was
+        // told so before the memory came here (`ArenaChunks::told`), so its
+        // arena names the chunk no more and no other slice of it is live.
         unsafe { at.slice_mut() }.fill(T::default());
         Mem::Exported(mem)
     }
@@ -440,6 +440,11 @@ impl<T: ChunkUnit> SpareMem<T> {
             self.bytes -= oldest.mem.at.byte_len();
             into.push(oldest.mem.buffer);
         }
+    }
+
+    /// The bytes that wait.
+    pub(super) fn bytes(&self) -> usize {
+        self.bytes
     }
 
     /// Whether any memory waits.

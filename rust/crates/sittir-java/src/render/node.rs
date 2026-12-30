@@ -25019,7 +25019,7 @@ fn prepare_explicit_constructor_invocation_qualified<N: ExplicitConstructorInvoc
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::DECIMAL_FLOATING_POINT_LITERAL_POINT, interior = "^(?<integer>(?:[0-9]+(?:_+[0-9]+)*))\\.(?<fraction>(?:[0-9]+(?:_+[0-9]+)*))?(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9]+(?:_+[0-9]+)*))?)?(?<suffix>f|F|d|D)?$", words = 8, fields = DecimalFloatingPointLiteralPointFields, prepare = DecimalFloatingPointLiteralPointPrepare, view = DecimalFloatingPointLiteralPointNodeRecord, prepare_fn = prepare_decimal_floating_point_literal_point)]
+#[node(kind = kind::DECIMAL_FLOATING_POINT_LITERAL_POINT, interior = "^(?<integer>(?:[0-9]+(?:_+[0-9]+)*))\\.(?<fraction>(?:[0-9]+(?:_+[0-9]+)*))?(?:(?<marker>e|E)(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9]+(?:_+[0-9]+)*)))?(?<suffix>f|F|d|D)?$", words = 8, fields = DecimalFloatingPointLiteralPointFields, prepare = DecimalFloatingPointLiteralPointPrepare, view = DecimalFloatingPointLiteralPointNodeRecord, prepare_fn = prepare_decimal_floating_point_literal_point)]
 pub struct DecimalFloatingPointLiteralPointNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -25116,7 +25116,7 @@ fn prepare_decimal_floating_point_literal_point<N: DecimalFloatingPointLiteralPo
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::DECIMAL_FLOATING_POINT_LITERAL_LEADING_POINT, interior = "^\\.(?<fraction>(?:[0-9]+(?:_+[0-9]+)*))(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9]+(?:_+[0-9]+)*))?)?(?<suffix>f|F|d|D)?$", words = 7, fields = DecimalFloatingPointLiteralLeadingPointFields, prepare = DecimalFloatingPointLiteralLeadingPointPrepare, view = DecimalFloatingPointLiteralLeadingPointNodeRecord, prepare_fn = prepare_decimal_floating_point_literal_leading_point)]
+#[node(kind = kind::DECIMAL_FLOATING_POINT_LITERAL_LEADING_POINT, interior = "^\\.(?<fraction>(?:[0-9]+(?:_+[0-9]+)*))(?:(?<marker>e|E)(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9]+(?:_+[0-9]+)*)))?(?<suffix>f|F|d|D)?$", words = 7, fields = DecimalFloatingPointLiteralLeadingPointFields, prepare = DecimalFloatingPointLiteralLeadingPointPrepare, view = DecimalFloatingPointLiteralLeadingPointNodeRecord, prepare_fn = prepare_decimal_floating_point_literal_leading_point)]
 pub struct DecimalFloatingPointLiteralLeadingPointNode {
     #[wire(key = "$_layout")]
     #[layout]

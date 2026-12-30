@@ -111,6 +111,58 @@ describe('the buffers over an arena chunk', { timeout: 120_000 }, () => {
 		]);
 	});
 
+	it.each([1, 2, 3, 4, 5, 6, 7, 8])('leave a chunk counting where JavaScript reads its counts when array %i of a build could not be made, though a new chunk had replaced it as the open one', (nth) => {
+		const plain = run('seal');
+		const report = faulted('seal', 'view', nth);
+		expect([report.refused, report.both]).toEqual([failed('View'), [true, true]]);
+		for (const read of ['before', 'with2', 'after', 'empty'] as const) {
+			const [counted, live] = report[read] as [{ entries: number; counts: number }, number];
+			expect([read, counted.entries, counted.counts]).toEqual([read, live, live]);
+			expect(report[read]).toEqual(plain[read]);
+		}
+		expect([settled(plain), settled(report)]).toEqual([
+			[true, true],
+			[true, true]
+		]);
+	});
+
+	it.each([
+		['view', 1],
+		['view', 2],
+		['create', 1],
+		['create', 2]
+	] as const)('leave the open chunk open and the arena as it was when %s %i of a longer chunk that would replace it could not be made', (step, nth) => {
+		const plain = run('reopen');
+		expect([plain.first, plain.kept]).toEqual([{ chunk: expect.any(Number), zeros: true }, true]);
+		const report = faulted('reopen', step, nth);
+		expect([report.first, report.after, report.kept, report.second]).toEqual([failed(step === 'view' ? 'View' : 'Create'), report.before, true, [report.chunk]]);
+		expect([settled(plain), settled(report)]).toEqual([
+			[true, true],
+			[true, true]
+		]);
+	});
+
+	it('over the chunks a refused release freed keep their memory, which no later read takes before JavaScript was told of them', () => {
+		const report = run('refuse');
+		expect(report.released).toEqual(expect.stringMatching(/^throws: /));
+		expect([report.read, report.second, report.kept]).toEqual(['1000 name_999', '1000 nome_999', true]);
+		expect(report.length).toBeGreaterThan(0);
+		expect(settled(report)).toEqual([true, true]);
+	});
+
+	it('over memory a release freed are detached at the next turn, and one that would not detach then is tried again a turn later, with no call in between', () => {
+		const plain = run('turn');
+		const [first] = plain.turns as number[];
+		expect(first).toBeGreaterThan(0);
+		expect(plain.turns).toEqual([first, first, first, first]);
+		const report = faulted('turn', 'detach');
+		expect(report.turns).toEqual([first! - 1, first, first, first]);
+		expect([settled(plain), settled(report)]).toEqual([
+			[true, true],
+			[true, true]
+		]);
+	});
+
 	it('are let go of, undetached, by an engine collected without being disposed, and each then frees its memory', () => {
 		const { at, end } = run('collect');
 		expect(at.pinned).toBeGreaterThan(0);
@@ -123,5 +175,9 @@ describe('the buffers over an arena chunk', { timeout: 120_000 }, () => {
 
 	it('given to another owner from JavaScript end the arena at its next use of that memory, and the owner keeps what it took', () => {
 		expect(run('transfer')).toMatchObject({ emptied: true, printed: GONE, kept: true });
+	});
+
+	it("under a chunk's counts given to another owner from JavaScript end the arena likewise, and no call ends the process", () => {
+		expect(run('transferCounts')).toMatchObject({ emptied: true, second: GONE, printed: GONE, kept: true });
 	});
 });

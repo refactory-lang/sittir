@@ -718,6 +718,7 @@ export class Arena {
 		this.#words = new Chunks(
 			words,
 			(chunk, data, meta, allocation) => {
+				this.#parsedChunks[chunk] = undefined;
 				this.#allocations[chunk] = allocation;
 				this.#tables[chunk] = { ...countViews(meta, data.length), ranked: 0 };
 			},
@@ -725,7 +726,10 @@ export class Arena {
 			RELEASED_WORDS,
 			{ first: format.firstChunkWords },
 			format,
-			(chunk, meta) => Object.assign(this.#tables[chunk]!, countViews(meta, this.#words.chunks[chunk]!.length))
+			(chunk, meta) => {
+				Object.assign(this.#tables[chunk]!, countViews(meta, this.#words.chunks[chunk]!.length));
+				this.#drainLater();
+			}
 		);
 		const marks: Marks = {
 			at: (chunk) => this.#cells[chunk]?.[STRINGS_WRITTEN_WORD] ?? 0,
@@ -735,6 +739,7 @@ export class Arena {
 		this.#bytes = new Chunks(
 			bytes,
 			(chunk, data, meta) => {
+				this.#parsedChunks[chunk] = undefined;
 				const cells = (this.#cells[chunk] = metaWords(meta));
 				this.#holds[chunk] = entryHolds(meta, cells);
 				this.#heads[chunk] = new Uint32Array(data.buffer, data.byteOffset, data.byteLength >>> 2);
@@ -748,6 +753,7 @@ export class Arena {
 	}
 
 	#keepTextRefs(chunk: number, read: TextRefChunk, allocation: number): TextRefChunk {
+		this.#parsedChunks[chunk] = undefined;
 		this.#allocations[chunk] = allocation;
 		this.#cells[chunk] = metaWords(read.meta);
 		return (this.#textRefChunks[chunk] = read);

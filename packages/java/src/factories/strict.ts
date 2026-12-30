@@ -3,7 +3,7 @@ import * as F from './raw.js';
 import * as K from './overlays/routes.js';
 import { withEmptyForm } from '@sittir/common/utils';
 import type { EmptyForm, Seat } from '@sittir/types';
-import type * as T from '../types.js';
+import type * as T from '../types-internal.js';
 export {
 	buildProgram,
 	buildDecimalIntegerLiteral,
@@ -197,11 +197,6 @@ export const enumBody$seated: EmptyForm<
 	T.EmptyEnumBody,
 	Seat<T.EnumBody.BuildArgs, ReturnType<typeof F.buildEnumBody>>
 > = withEmptyForm(K.enumBody$enumConstants(F.buildEnumBody, F.buildEnumConstants));
-
-export const methodDeclaration$seated: Seat<
-	T.MethodDeclaration.BuildArgs,
-	ReturnType<typeof F.buildMethodDeclaration>
-> = K.methodDeclaration$branch(F.buildMethodDeclaration);
 
 export const wildcardBound$seated: Seat<
 	T.WildcardBound.BuildArgs,

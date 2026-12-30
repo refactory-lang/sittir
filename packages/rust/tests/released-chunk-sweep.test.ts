@@ -67,30 +67,50 @@ describe.each(Object.entries(SOURCES))('a released read of a %s source', (_, sou
 	});
 });
 
+const sourcesChunk = (root: unknown): number => {
+	const arena = (root as { $tree: { arena: ReadArena } }).$tree.arena;
+	return chunkOf(arena.sourceOf(routeReadOf(root as object)!), arena.format);
+};
+
+async function everyNumberHandedOut(rs: any): Promise<number> {
+	let highest = 0;
+	for (let n = 0; ; n++) {
+		const small = rs.parse('fn q() {}\n');
+		const chunk = sourcesChunk(small);
+		small[Symbol.dispose]();
+		if (chunk < highest) break;
+		highest = chunk;
+		if (n % 4096 === 0) await nextTurn();
+	}
+	await nextTurn();
+	return highest;
+}
+
 describe('a read whose sources chunk number comes back after every number was handed out', () => {
 	it("reads its leaves' text as often as asked, though an earlier read freed that number", async () => {
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
 		const big = (name: string): string => `fn ${name}() {}\n` + Array.from({ length: 4000 }, (_, n) => `fn f${n}() { let s = "text"; }\n`).join('');
-		const sourcesChunk = (root: unknown): number => {
-			const arena = (root as { $tree: { arena: ReadArena } }).$tree.arena;
-			return chunkOf(arena.sourceOf(routeReadOf(root as object)!), arena.format);
-		};
 		const first = rs.parse(big('a'));
 		expect(first.statements()[0].name().$text()).toBe('a');
 		first[Symbol.dispose]();
 		await nextTurn();
-		let highest = 0;
-		for (let n = 0; ; n++) {
-			const small = rs.parse('fn q() {}\n');
-			const chunk = sourcesChunk(small);
-			small[Symbol.dispose]();
-			if (chunk < highest) break;
-			highest = chunk;
-			if (n % 4096 === 0) await nextTurn();
-		}
-		await nextTurn();
+		await everyNumberHandedOut(rs);
 		const second = rs.parse(big('z'));
 		const leaf = second.statements()[0].name();
 		expect([leaf.$text(), leaf.$text(), leaf.$text()]).toEqual(['z', 'z', 'z']);
+	});
+
+	it('builds over a node it built in a chunk whose number an earlier read had', async () => {
+		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
+		const first = rs.parse(Array.from({ length: 4000 }, (_, n) => `fn f${n}() { let s = "text"; }\n`).join(''));
+		expect(first.statements().map((item: any) => item.name().$text())).toHaveLength(4000);
+		first[Symbol.dispose]();
+		await nextTurn();
+		const highest = await everyNumberHandedOut(rs);
+		const root = rs.parse('fn a() {}\nfn b() {}\n');
+		const list = [...root.statements()];
+		list[0] = list[0].$with.name(rs.build.identifier('c'));
+		expect(chunkOf(recordOf(list[0])!, root.$tree.arena.format)).toBeLessThan(highest);
+		expect(String(root.$with.statements(...list))).toBe('fn c() {}\nfn b() {}\n');
 	});
 });
