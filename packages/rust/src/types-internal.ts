@@ -137,8 +137,6 @@ export type ExpressionExceptRange =
 	| ParenthesizedExpression
 	| StructExpression
 	| UnsafeBlock
-	| AsyncBlock
-	| GenBlock
 	| TryBlock
 	| Block
 	| IfExpression
@@ -147,7 +145,9 @@ export type ExpressionExceptRange =
 	| LoopExpression
 	| ForExpression
 	| ConstBlock
-	| LabeledBlock;
+	| LabeledBlock
+	| AsyncBlock
+	| GenBlock;
 
 export type DelimTokens = NonSpecialToken | Dollar | DelimTokenTree;
 

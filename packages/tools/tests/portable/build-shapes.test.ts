@@ -64,8 +64,8 @@ describe.each(['object', 'arena'] as const)('the generated portable build of eac
 		const lambda = { $path: 'expression.lambda', parameters: [] };
 		expect(await rendered('typescript', { ...lambda, body: 'b', statements: [] })).toBe('() => b');
 		expect(await rendered('typescript', { ...lambda, statements: [] })).toBe('() => {}');
-		expect(await rendered('rust', { ...lambda, body: 'b', statements: [] })).toBe('| | b');
-		expect(await rendered('rust', { ...lambda, statements: [] })).toBe('| | {}');
+		expect(await rendered('rust', { ...lambda, body: 'b', statements: [] })).toBe('|| b');
+		expect(await rendered('rust', { ...lambda, statements: [] })).toBe('|| {}');
 		expect(await rendered('typescript', { $path: 'attribute', expression: 'a', arguments: [] })).toBe('@(a)');
 		expect(await rendered('typescript', { $path: 'attribute', path: 'a', arguments: [] })).toBe('@a()');
 		expect(await rendered('typescript', { $path: 'attribute', path: 'a' })).toBe('@a');

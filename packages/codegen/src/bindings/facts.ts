@@ -193,6 +193,7 @@ export interface ModelNode {
 	readonly textLeavesThrough: readonly string[];
 	readonly shownAs: readonly string[];
 	readonly foldedInto?: string;
+	readonly standsBesideSource?: true;
 	readonly spells: readonly string[];
 	readonly spelledFields?: Readonly<Record<string, string>>;
 	readonly list?: ModelList;
