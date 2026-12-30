@@ -27,6 +27,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		t, id, dot, call, str, num, binary, paren, ternary, ret, block, when, constant, constantOf, lambda, not, or, and, value, fromPaths, fixed, kindIn, valueKind, valueIn, kindSetFunctions, kindsReading, rowOf, slotFacts, single, directRead, scoped,
 		readingList, slotRead, itemsIn, listOf, textOf, anchored, planOf, reachedBy, rootFactsOf, spread, strings, numbers, object, pair, heldOrEmpty, optional, itemKind, moduleOf
 	} = readKitOf(builders, input, input.imports, pin, kinds);
+	const commentKinds = [...new Set(input.arms.flatMap((arm) => (arm.path === 'comment' || arm.path.startsWith('comment.') ? [arm.kind] : [])))].sort((a, b) => a - b);
 	const onlyPath = (kind: number): string | undefined => onlyPathOf(input.entries[kind] ?? []);
 	const pathOf = (kind: number, at: string): Primary => {
 		const only = onlyPath(kind);
@@ -179,7 +180,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		for (const [kind, text] of tokens) spelled = call(value('spelledToken'), spelled, num(kind), str(text));
 		const leaves = [...new Set(route.seats.flatMap((seat) => (seat.pattern === undefined || (seat.texts ?? []).length === 0 ? [] : [seat.texts!.join(',')])))];
 		if (leaves.length > 1) throw new Error(`portable projection: slot ${route.name} takes two different text leaves (${leaves.join(' and ')}), which the reader doesn't generate yet`);
-		if (leaves.length === 1) spelled = call(value('leafText'), spelled, numbers(leaves[0]!.split(',').map(Number)));
+		if (leaves.length === 1) spelled = call(value('leafText'), spelled, numbers(leaves[0]!.split(',').map(Number)), ...(commentKinds.length === 0 ? [] : [id('isComment')]));
 		const contents = new Map(route.seats.flatMap((seat) => Object.entries(seat.contents ?? {})));
 		for (const [kind, accessor] of contents) {
 			const read = call(value('contentText'), id('held'), directRead('held', Number(kind), accessor));
@@ -476,7 +477,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			body.push(ret(ternary(call(dot(id('content_texts'), 'every'), lambda(binary(id('text'), '!==', id('undefined')), 'text')), object(pair('$path', str(arm.path)), pair('$value', call(dot(id('content_texts'), 'join'), str('')))), keep(reason('text')))));
 			return;
 		}
-		const spelledText = (text: Expression) => call(value('spelledText'), id('node'), text, id('mode'), arm.textBuilt ? t.true : t.false, str(arm.path), id('carried'));
+		const spelledText = (text: Expression) => call(value('spelledText'), id('node'), text, id('mode'), arm.textBuilt ? t.true : t.false, str(arm.path), id('carried'), ...(commentKinds.length === 0 ? [] : [id('isComment')]));
 		if (built.scalar === undefined) {
 			body.push(constant('own', call(value('nodeText'), id('node'))));
 			body.push(when(binary(id('own'), '!==', id('undefined')), ret(spelledText(id('own')))));
@@ -976,7 +977,12 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 	const settledBy = (at: Expression, result: Expression) => call(value('settled'), at, result, id('carried'), ...(throughCases.length === 0 ? [] : [id('readThrough')]));
 	const isWrapper = (): Operand => paren(kindIn(dot(id('node'), '$type'), wrappers));
 	const dispatched = (node: Expression) => call(id('dispatchNode'), node, id('container'), id('held'), id('carried'), id('mode'), id('fold'), id('extra'));
-	const settledNode = settledBy(id('node'), dispatched(call(value('handed'), id('node'))));
+	const settledRead = settledBy(id('node'), dispatched(call(value('handed'), id('node'))));
+	const settledNode =
+		commentKinds.length === 0
+			? settledRead
+			: call(value('commented'), id('node'), settledRead, id('isComment'), id('read'), id('carried'));
+	const commentTest = commentKinds.length === 0 ? [] : [constant('isComment', lambda(kindIn(id('kind'), commentKinds), 'kind'))];
 	const readNode = constant(
 		'readNode',
 		lambda(
@@ -1062,7 +1068,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 	const project = t.exportStatementDefaultDeclaration({ content: constant('project', lambda(call(value('withRead'), t.arrowFunction.callSignature({ parameters: t.formalParameters(), body: answered })), 'node', 'carried')) });
 
 	return {
-		root: moduleOf([...kindSetFunctions, ...foldFunctions, readOnly, ...facetStatements, ...setsStatements, ...routeStatements, ...readerFunctions, ...openerFunctions, ...seatStatements, ...unreadFunctions, ...placedFunctions, ...armFunctions, ...kindFunctions, ...containerFunctions, readThrough, dispatchNode, readNode, readId, readAny, ...(kindsAlone.length === 0 ? [] : [readAlone]), project], input.retain),
+		root: moduleOf([...kindSetFunctions, ...foldFunctions, readOnly, ...facetStatements, ...setsStatements, ...routeStatements, ...readerFunctions, ...openerFunctions, ...seatStatements, ...unreadFunctions, ...placedFunctions, ...armFunctions, ...kindFunctions, ...containerFunctions, ...commentTest, readThrough, dispatchNode, readNode, readId, readAny, ...(kindsAlone.length === 0 ? [] : [readAlone]), project], input.retain),
 		diagnostics
 	};
 }

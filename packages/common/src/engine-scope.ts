@@ -160,6 +160,27 @@ export function inEngine<T>(handle: EngineHandle, fn: () => T): T {
 	}
 }
 
+let deferred: (() => void)[] | undefined;
+
+export function afterBuild(run: () => void): void {
+	(deferred ??= []).push(run);
+}
+
+export function deferredCount(): number {
+	return deferred?.length ?? 0;
+}
+
+export function dropDeferred(kept: number): void {
+	if (deferred !== undefined) deferred.length = kept;
+}
+
+export function runDeferred(building: () => boolean): void {
+	if (deferred === undefined || building()) return;
+	const queued = deferred;
+	deferred = undefined;
+	for (const run of queued) run();
+}
+
 export function currentHandle(): EngineHandle | undefined {
 	return active;
 }

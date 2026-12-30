@@ -30,7 +30,7 @@ import type {
 } from '@sittir/types';
 import { engineClosed, engineOpened } from './engine-census.ts';
 import { ParseErrors } from './parse-errors.ts';
-import { bindTree, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
+import { bindTree, deferredCount, dropDeferred, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, runDeferred, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
 import { DraftSession, type TextCheck } from './draft.ts';
 import { draftCopy, draftUpdate } from './with-draft.ts';
 import { keepLayout, layoutShell } from './exemplars.ts';
@@ -40,6 +40,8 @@ import { checkHoisted, checkInput, checkRow, checkTexts, verifyStructure, type N
 import { Arena, type BuiltViews } from './built-arena.ts';
 import { viewingErrors } from './error-view.ts';
 import { ObjectStorage, objectsOf, type NodeData } from './object-storage.ts';
+import { mayHoldExtras } from './node-data.ts';
+import { readFresh } from './portable/project-values.ts';
 import { isCoordinate, type TreeHandle } from './read.ts';
 import { childView } from './stored-slot.ts';
 import { storedNodeOf } from './stored-node.ts';
@@ -125,7 +127,19 @@ type Builder = (...args: never[]) => unknown;
 type BuilderCall = (builder: Builder, self: unknown, args: readonly unknown[], path: string) => unknown;
 
 function engineCall(handle: EngineHandle): BuilderCall {
-	return (builder, self, args) => inEngine(handle, () => storageOf(handle).call((): unknown => handle.settle(Reflect.apply(builder, self, args))));
+	const building = (): boolean => storageOf(handle).building;
+	return (builder, self, args) =>
+		inEngine(handle, () => {
+			const queued = deferredCount();
+			try {
+				const built = storageOf(handle).call((): unknown => handle.settle(Reflect.apply(builder, self, args)));
+				runDeferred(building);
+				return built;
+			} catch (cause) {
+				dropDeferred(queued);
+				throw cause;
+			}
+		});
 }
 
 function draftCall(session: DraftSession): BuilderCall {
@@ -616,7 +630,7 @@ async function assemblePortableSurface<API extends PortableLanguageAPI>(language
 		const root = engine.parse(source, parseOptions);
 		let keeps = false;
 		try {
-			const file = projected(root, () => void (keeps = true));
+			const file = readFresh(mayHoldExtras(root), () => projected(root, () => void (keeps = true)));
 			if (file === root) throw new ParseErrors(root.$errors, noFile(language.name, source, root.$errors));
 			return file as ReturnType<PortableSurface<API>['parse']>;
 		} catch (cause) {

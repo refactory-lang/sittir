@@ -1,9 +1,10 @@
 import { hexFloatValue, holdsDecimal, holdsHexFloat, integerValue } from '../number.ts';
 import type { ErrorRegion, NodeTrivia, PortableCarried, PortableCarry, UnitSidesWire } from '@sittir/types';
 import { coordinateOf, nodeText, parseErrorsOf, sidesOf, unitSidesOf } from '../node-data.ts';
+import { sideRead, unitSideRead } from '../sides.ts';
 import { arenaRefOf } from '../built-ref.ts';
 import { TRIVIA_SIDES } from '../trivia.ts';
-import { isErrorNode } from '../utils.ts';
+import { handleOf, isErrorNode } from '../utils.ts';
 import { slotTablesOf, storedSlotRead } from '../stored-slot.ts';
 import { isRecordPosition } from '../handle.ts';
 import { slotItems } from '../record-view.ts';
@@ -64,7 +65,8 @@ export const templated = (structure: Readonly<Record<string, unknown>>, slot: st
 
 export const contentText = (item: unknown, content: unknown): unknown => firstText(content) ?? item;
 
-export const leafText = (item: unknown, kinds: readonly number[]): unknown => (hasKind(item) && kinds.includes(item.$type) ? (nodeText(item) ?? item) : item);
+export const leafText = (item: unknown, kinds: readonly number[], isComment?: (kind: number) => boolean): unknown =>
+	hasKind(item) && kinds.includes(item.$type) && !(isComment !== undefined && holdsComment(item, isComment)) ? (nodeText(item) ?? item) : item;
 
 export const textsOf = (items: readonly unknown[], fixedText: (kind: number) => string | undefined): readonly string[] => items.flatMap((item) => valueText(item, fixedText) ?? []);
 
@@ -130,15 +132,31 @@ export const erred = (node: { readonly $type: number }): boolean => {
 	return holdsError(sidesOf(node) ?? {}) || (unitSidesOf(node) ?? []).some(holdsError) || holdsMissing(node, errors);
 };
 
+let commentFree = false;
+
+export const readFresh = <T>(mayHoldComments: boolean, read: () => T): T => {
+	const outer = commentFree;
+	commentFree = !mayHoldComments;
+	try {
+		return read();
+	} finally {
+		commentFree = outer;
+	}
+};
+
 let handedOn = new Set<object>();
+let shownAs = new Map<object, Structured>();
 
 export const withRead = <T>(read: () => T): T => {
 	const outer = handedOn;
+	const outerShown = shownAs;
 	handedOn = new Set();
+	shownAs = new Map();
 	try {
 		return read();
 	} finally {
 		handedOn = outer;
+		shownAs = outerShown;
 	}
 };
 
@@ -149,15 +167,100 @@ export const handed = <T extends { readonly $type: number }>(node: T): T => {
 
 type ReadThrough = (kind: number, accessor: string) => boolean;
 
+type SlotRow = NonNullable<ReturnType<typeof slotTablesOf>>['querySlots'][number][number];
+
+export const rowsOf = (node: { readonly $type: number }): readonly SlotRow[] => slotTablesOf(node)?.querySlots[node.$type] ?? [];
+
+export const itemsAt = (node: object, [accessor, , keyword, storage, , blank, spellings]: SlotRow): readonly unknown[] =>
+	keyword !== undefined || blank !== undefined || spellings !== undefined ? accessedValues(node, accessor) : storedValues(node, accessor, storage);
+
 const usedUpErred = (node: { readonly $type: number }, readThrough: ReadThrough | undefined): boolean =>
-	(slotTablesOf(node)?.querySlots[node.$type] ?? []).some(([accessor, , keyword, storage, , blank, spellings]) => {
-		const items = keyword !== undefined || blank !== undefined || spellings !== undefined ? accessedValues(node, accessor) : storedValues(node, accessor, storage);
+	rowsOf(node).some((row) => {
+		const [accessor] = row;
+		const items = itemsAt(node, row);
 		const through = items.length === 1 && readThrough?.(node.$type, accessor) === true;
 		return items.some((item) => hasKind(item) && (through || !handedOn.has(item)) && (erred(item) || usedUpErred(item, readThrough)));
 	});
 
 export const settled = (node: { readonly $type: number }, result: unknown, carried: PortableCarried | undefined, readThrough?: ReadThrough): unknown =>
 	result === node || parseErrorsOf(node)?.length === 0 || !usedUpErred(node, readThrough) ? result : kept(node, { reason: 'error' }, carried);
+
+type Side = (typeof TRIVIA_SIDES)[number];
+type Comments = Partial<Record<Side, unknown[]>>;
+interface Structured {
+	readonly $path: string;
+	$trivia?: Comments;
+}
+type CommentReader = (entry: unknown, carried: PortableCarried | undefined, mode: number) => unknown;
+type ReadComment = (entry: unknown) => unknown;
+
+const isStructured = (value: unknown): value is Structured => typeof value === 'object' && value !== null && typeof (value as Structured).$path === 'string';
+
+const commentViews = (entries: readonly unknown[], isComment: (kind: number) => boolean): unknown[] => entries.filter((entry) => hasKind(entry) && isComment(entry.$type));
+
+const commentsOn = (node: object, isComment: (kind: number) => boolean): Comments | undefined => {
+	const sides = sidesOf(node);
+	if (sides === undefined) return undefined;
+	const handle = handleOf(node);
+	let found: Comments | undefined;
+	for (const side of TRIVIA_SIDES) {
+		if (sides[side] === undefined) continue;
+		const comments = commentViews(sideRead(node, handle, side), isComment);
+		if (comments.length > 0) (found ??= {})[side] = comments;
+	}
+	return found;
+};
+
+const attach = (to: Structured, side: Side, comments: readonly unknown[], outside: boolean): void => {
+	const trivia = (to.$trivia ??= {});
+	const held = trivia[side] ?? [];
+	trivia[side] = outside ? [...comments, ...held] : [...held, ...comments];
+};
+
+const shownUnder = (node: { readonly $type: number }): readonly Structured[] => {
+	const own = shownAs.get(node);
+	if (own !== undefined) return [own];
+	return rowsOf(node).flatMap((row) => itemsAt(node, row).flatMap((item) => (hasKind(item) ? shownUnder(item) : [])));
+};
+
+const UNIT_SIDES = ['leading', 'trailing'] as const;
+
+const takeUnitComments = (node: object, holder: Structured, isComment: (kind: number) => boolean, read: ReadComment): void => {
+	for (const unit of unitSidesOf(node) ?? []) {
+		for (const side of UNIT_SIDES) {
+			if (unit[side] === undefined) continue;
+			const comments = commentViews(unitSideRead(node, handleOf(node)!, unit.slot, unit.item, side), isComment);
+			if (comments.length > 0) attach(holder, side, comments.map(read), false);
+		}
+	}
+};
+
+const takeConsumed = (node: { readonly $type: number }, holder: Structured, isComment: (kind: number) => boolean, read: ReadComment): void => {
+	takeUnitComments(node, holder, isComment, read);
+	for (const row of rowsOf(node)) {
+		for (const item of itemsAt(node, row)) {
+			if (!hasKind(item) || handedOn.has(item)) continue;
+			const comments = commentsOn(item, isComment);
+			if (comments !== undefined) {
+				const shown = shownUnder(item);
+				if (comments.leading !== undefined) attach(shown[0] ?? holder, 'leading', comments.leading.map(read), shown.length > 0);
+				if (comments.inner !== undefined) attach(holder, 'inner', comments.inner.map(read), false);
+				if (comments.trailing !== undefined) attach(shown.at(-1) ?? holder, 'trailing', comments.trailing.map(read), false);
+			}
+			takeConsumed(item, holder, isComment, read);
+		}
+	}
+};
+
+export const commented = <T>(node: { readonly $type: number }, result: T, isComment: (kind: number) => boolean, read: CommentReader, carried: PortableCarried | undefined): T => {
+	if (commentFree || (result as unknown) === node || !isStructured(result)) return result;
+	const readComment: ReadComment = (entry) => read(entry, carried, 1);
+	takeConsumed(node, result, isComment, readComment);
+	const own = commentsOn(node, isComment);
+	if (own !== undefined) for (const side of TRIVIA_SIDES) if (own[side] !== undefined) attach(result, side, own[side].map(readComment), side === 'leading');
+	shownAs.set(node, result);
+	return result;
+};
 
 type Held = readonly (readonly [name: string, value: unknown])[] | undefined;
 type Taken = Readonly<Record<string, readonly number[]>> | undefined;
@@ -186,8 +289,13 @@ export const withHeld = (
 export const unclaimed = <T extends { readonly $type: number }>(node: T, carried: PortableCarried | undefined, spellsText: boolean): unknown =>
 	(spellsText ? nodeText(node) : undefined) ?? kept(node, { reason: 'unclaimed' }, carried);
 
-export const spelledText = <T extends { readonly $type: number }>(node: T, text: string | undefined, mode: number, built: boolean, path: string, carried: PortableCarried | undefined): unknown =>
-	text === undefined ? kept(node, { reason: 'text' }, carried) : mode !== 1 ? text : built ? { $path: path, $value: text } : kept(node, { reason: 'text' }, carried);
+export const spelledText = <T extends { readonly $type: number }>(node: T, text: string | undefined, mode: number, built: boolean, path: string, carried: PortableCarried | undefined, isComment?: (kind: number) => boolean): unknown => {
+	if (text === undefined) return kept(node, { reason: 'text' }, carried);
+	if (mode !== 1) return built && isComment !== undefined && holdsComment(node, isComment) ? { $path: path, $value: text } : text;
+	return built ? { $path: path, $value: text } : kept(node, { reason: 'text' }, carried);
+};
+
+const holdsComment = (node: object, isComment: (kind: number) => boolean): boolean => !commentFree && commentsOn(node, isComment) !== undefined;
 
 export { nodeText };
 

@@ -1,7 +1,7 @@
 import { describe, expectTypeOf, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import type { ParseOptions, PortableCarry, Rendered, WithFeatures } from '@sittir/types';
-import type { File, ReadOf } from '@sittir/types/vocabulary';
+import type { CommentStructure, Read, ReadOf } from '@sittir/types/vocabulary';
 import typescript from '@sittir/typescript';
 import python from '../src/index.ts';
 import type { PortableIs, PortableKinds } from '../src/portable/index.ts';
@@ -23,7 +23,8 @@ describe('the portable surface', async () => {
 	});
 
 	it('parses source into the whole file as the map types it', () => {
-		expectTypeOf(engine.parse).toEqualTypeOf<(source: string | Uint8Array, options?: ParseOptions) => File<PythonMap>>();
+		expectTypeOf(engine.parse).toEqualTypeOf<(source: string | Uint8Array, options?: ParseOptions) => Read<PythonMap, 'file'>>();
+		expectTypeOf(engine.parse('').$trivia?.inner).toEqualTypeOf<readonly CommentStructure[] | undefined>();
 	});
 
 	it("projects a node of its language, and reports each node it keeps", () => {

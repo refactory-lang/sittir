@@ -500,6 +500,13 @@ macro_rules! napi_engine {
             with_live_node(&env, tree_id, index, |parsed, index| Ok(parsed.slot_separator(index)))
         }
 
+        /// Whether the source of tree `treeId` holds an extra, such as a
+        /// comment. Refuses a tree that is not live.
+        #[::napi_derive::napi]
+        pub fn holds_extras(env: ::napi::Env, tree_id: $crate::types::TreeId) -> ::napi::Result<bool> {
+            with_live_tree(&env, tree_id, |parsed| Ok(parsed.holds_extras()))
+        }
+
         /// A snapshot's layout of the node at `index` of the live tree
         /// `treeId` and of each node under it that a read gives a layout, as
         /// `[row, layout]` pairs in preorder (`ParsedTree::snapshot_layouts`):
@@ -1213,6 +1220,7 @@ macro_rules! napi_engine {
                     "read": parsed.read.0,
                     "allocation": parsed.allocation.0,
                     "errors": parsed.errors,
+                    "extras": parsed.extras,
                 })
                 .to_string())
             }

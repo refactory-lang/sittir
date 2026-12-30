@@ -9,6 +9,8 @@ import {
 	admittedStructure,
 	admittedWord,
 	atLeast,
+	commentLines,
+	commentedBuild,
 	decimalSpelling,
 	holdsNone,
 	noFormBuildsError,
@@ -78673,11 +78675,14 @@ const type_expression_function$lacked = (slot: string) => {
 			return undefined;
 	}
 };
-const clause_case_label_default$279 = (input: PathInput<GoMap, 'clause.case.label.default'>) => {
+const clause_case_label_default$279$body = (input: PathInput<GoMap, 'clause.case.label.default'>) => {
 	refuseUnheld('clause.case.label.default', input);
 	return 279;
 };
-const clause_case_select$218 = (
+const clause_case_label_default$279 = (input: PathInput<GoMap, 'clause.case.label.default'>) => {
+	return commentedBuild(clause_case_label_default$279$body(input), input, commentNodes);
+};
+const clause_case_select$218$body = (
 	input: ArmInput<PathInput<GoMap, 'clause.case.select'>, clause_case_select$Slots>
 ): ReturnType<typeof b.communicationCase> => {
 	refuseUnheld('clause.case.select', input, ['communication', 'statements']);
@@ -78696,7 +78701,12 @@ const clause_case_select$218 = (
 				)
 	});
 };
-const clause_case_select$301 = (
+const clause_case_select$218 = (
+	input: ArmInput<PathInput<GoMap, 'clause.case.select'>, clause_case_select$Slots>
+): ReturnType<typeof b.communicationCase> => {
+	return commentedBuild(clause_case_select$218$body(input), input, commentNodes);
+};
+const clause_case_select$301$body = (
 	input: ArmInput<PathInput<GoMap, 'clause.case.select'>, clause_case_select$Slots>
 ): ReturnType<typeof b.defaultCommunicationCase> => {
 	refuseUnheld('clause.case.select', input, ['statements']);
@@ -78711,7 +78721,12 @@ const clause_case_select$301 = (
 				)
 	);
 };
-const clause_case_switch$212 = (
+const clause_case_select$301 = (
+	input: ArmInput<PathInput<GoMap, 'clause.case.select'>, clause_case_select$Slots>
+): ReturnType<typeof b.defaultCommunicationCase> => {
+	return commentedBuild(clause_case_select$301$body(input), input, commentNodes);
+};
+const clause_case_switch$212$body = (
 	input: ArmInput<PathInput<GoMap, 'clause.case.switch'>, clause_case_switch$213_212_216$Slots>
 ): ReturnType<typeof b.expressionCase> => {
 	refuseUnheld('clause.case.switch', input, ['labels', 'statements']);
@@ -78730,7 +78745,12 @@ const clause_case_switch$212 = (
 				)
 	});
 };
-const clause_case_switch$213 = (
+const clause_case_switch$212 = (
+	input: ArmInput<PathInput<GoMap, 'clause.case.switch'>, clause_case_switch$213_212_216$Slots>
+): ReturnType<typeof b.expressionCase> => {
+	return commentedBuild(clause_case_switch$212$body(input), input, commentNodes);
+};
+const clause_case_switch$213$body = (
 	input: ArmInput<PathInput<GoMap, 'clause.case.switch'>, clause_case_switch$213_212_216$Slots>
 ): ReturnType<typeof b.defaultCase> => {
 	refuseUnheld('clause.case.switch', input, ['labels', 'statements']);
@@ -78745,7 +78765,12 @@ const clause_case_switch$213 = (
 				)
 	);
 };
-const clause_case_switch$216 = (
+const clause_case_switch$213 = (
+	input: ArmInput<PathInput<GoMap, 'clause.case.switch'>, clause_case_switch$213_212_216$Slots>
+): ReturnType<typeof b.defaultCase> => {
+	return commentedBuild(clause_case_switch$213$body(input), input, commentNodes);
+};
+const clause_case_switch$216$body = (
 	input: ArmInput<PathInput<GoMap, 'clause.case.switch'>, clause_case_switch$213_212_216$Slots>
 ): ReturnType<typeof b.typeCase> => {
 	refuseUnheld('clause.case.switch', input, ['labels', 'statements']);
@@ -78762,7 +78787,12 @@ const clause_case_switch$216 = (
 				)
 	});
 };
-const clause_import_wildcard$148 = (
+const clause_case_switch$216 = (
+	input: ArmInput<PathInput<GoMap, 'clause.case.switch'>, clause_case_switch$213_212_216$Slots>
+): ReturnType<typeof b.typeCase> => {
+	return commentedBuild(clause_case_switch$216$body(input), input, commentNodes);
+};
+const clause_import_wildcard$148$body = (
 	input: PathInput<GoMap, 'clause.import.wildcard', 'wildcard'>
 ): ReturnType<typeof b.importSpec> => {
 	refuseUnheld('clause.import.wildcard', input, ['module']);
@@ -78774,6 +78804,11 @@ const clause_import_wildcard$148 = (
 		name: 149
 	});
 };
+const clause_import_wildcard$148 = (
+	input: PathInput<GoMap, 'clause.import.wildcard', 'wildcard'>
+): ReturnType<typeof b.importSpec> => {
+	return commentedBuild(clause_import_wildcard$148$body(input), input, commentNodes);
+};
 const comment_block$103 = (input: PathInput<GoMap, 'comment.block'>): ReturnType<typeof b.commentBlock> => {
 	refuseUnheld('comment.block', input, ['$value']);
 	const text = input.$value;
@@ -78784,7 +78819,7 @@ const comment_line$102 = (input: PathInput<GoMap, 'comment.line'>): ReturnType<t
 	const text = input.$value;
 	return b.commentLine(text);
 };
-const declaration_constant$152 = (
+const declaration_constant$152$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.constant', 'constant'>, declaration_constant$152$Slots>
 ): ReturnType<typeof b.constDeclaration> => {
 	refuseUnheld('declaration.constant', input, ['declarators'], [], [], declaration_constant$lacked);
@@ -78806,7 +78841,12 @@ const declaration_constant$152 = (
 		)
 	);
 };
-const declaration_constant$277 = (
+const declaration_constant$152 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.constant', 'constant'>, declaration_constant$152$Slots>
+): ReturnType<typeof b.constDeclaration> => {
+	return commentedBuild(declaration_constant$152$body(input), input, commentNodes);
+};
+const declaration_constant$277$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.constant', 'constant'>, declaration_constant$277_278$Slots>
 ): ReturnType<typeof b.constSpecImplicit> => {
 	refuseUnheld('declaration.constant', input, ['names'], [], [], declaration_constant$lacked);
@@ -78815,7 +78855,12 @@ const declaration_constant$277 = (
 		...atLeast('declaration.constant.names', 1, (input.names ?? []).map(declaration_constant$277_names))
 	);
 };
-const declaration_constant$278 = (
+const declaration_constant$277 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.constant', 'constant'>, declaration_constant$277_278$Slots>
+): ReturnType<typeof b.constSpecImplicit> => {
+	return commentedBuild(declaration_constant$277$body(input), input, commentNodes);
+};
+const declaration_constant$278$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.constant', 'constant'>, declaration_constant$277_278$Slots>
 ): ReturnType<typeof b.constSpecExplicit> => {
 	refuseUnheld('declaration.constant', input, ['names', 'type', 'values'], [], [], declaration_constant$lacked);
@@ -78829,7 +78874,12 @@ const declaration_constant$278 = (
 		)
 	});
 };
-const declaration_constant_private$277 = (
+const declaration_constant$278 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.constant', 'constant'>, declaration_constant$277_278$Slots>
+): ReturnType<typeof b.constSpecExplicit> => {
+	return commentedBuild(declaration_constant$278$body(input), input, commentNodes);
+};
+const declaration_constant_private$277$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.constant.private', 'private'>, declaration_constant_private$Slots>
 ): ReturnType<typeof b.constSpecImplicit> => {
 	refuseUnheld('declaration.constant.private', input, ['names'], [], [], declaration_constant_private$lacked);
@@ -78847,7 +78897,12 @@ const declaration_constant_private$277 = (
 		...atLeast('declaration.constant.private.names', 1, (input.names ?? []).map(declaration_constant_private$277_names))
 	);
 };
-const declaration_constant_private$278 = (
+const declaration_constant_private$277 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.constant.private', 'private'>, declaration_constant_private$Slots>
+): ReturnType<typeof b.constSpecImplicit> => {
+	return commentedBuild(declaration_constant_private$277$body(input), input, commentNodes);
+};
+const declaration_constant_private$278$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.constant.private', 'private'>, declaration_constant_private$Slots>
 ): ReturnType<typeof b.constSpecExplicit> => {
 	refuseUnheld(
@@ -78885,7 +78940,12 @@ const declaration_constant_private$278 = (
 		)
 	});
 };
-const declaration_constant_public$277 = (
+const declaration_constant_private$278 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.constant.private', 'private'>, declaration_constant_private$Slots>
+): ReturnType<typeof b.constSpecExplicit> => {
+	return commentedBuild(declaration_constant_private$278$body(input), input, commentNodes);
+};
+const declaration_constant_public$277$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.constant.public', 'public'>, declaration_constant_public$Slots>
 ): ReturnType<typeof b.constSpecImplicit> => {
 	refuseUnheld('declaration.constant.public', input, ['names'], [], [], declaration_constant_public$lacked);
@@ -78899,7 +78959,12 @@ const declaration_constant_public$277 = (
 		...atLeast('declaration.constant.public.names', 1, (input.names ?? []).map(declaration_constant_public$277_names))
 	);
 };
-const declaration_constant_public$278 = (
+const declaration_constant_public$277 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.constant.public', 'public'>, declaration_constant_public$Slots>
+): ReturnType<typeof b.constSpecImplicit> => {
+	return commentedBuild(declaration_constant_public$277$body(input), input, commentNodes);
+};
+const declaration_constant_public$278$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.constant.public', 'public'>, declaration_constant_public$Slots>
 ): ReturnType<typeof b.constSpecExplicit> => {
 	refuseUnheld(
@@ -78933,7 +78998,12 @@ const declaration_constant_public$278 = (
 		)
 	});
 };
-const declaration_function$157 = (
+const declaration_constant_public$278 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.constant.public', 'public'>, declaration_constant_public$Slots>
+): ReturnType<typeof b.constSpecExplicit> => {
+	return commentedBuild(declaration_constant_public$278$body(input), input, commentNodes);
+};
+const declaration_function$157$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.function'>, declaration_function$Slots>
 ): ReturnType<typeof b.functionDeclaration> => {
 	refuseUnheld(
@@ -79025,7 +79095,12 @@ const declaration_function$157 = (
 		)
 	});
 };
-const declaration_function_private$157 = (
+const declaration_function$157 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.function'>, declaration_function$Slots>
+): ReturnType<typeof b.functionDeclaration> => {
+	return commentedBuild(declaration_function$157$body(input), input, commentNodes);
+};
+const declaration_function_private$157$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'declaration.function.private', 'function.private'>,
 		declaration_function_private$Slots
@@ -79133,7 +79208,15 @@ const declaration_function_private$157 = (
 		)
 	});
 };
-const declaration_function_public$157 = (
+const declaration_function_private$157 = (
+	input: ArmInput<
+		PathInput<GoMap, 'declaration.function.private', 'function.private'>,
+		declaration_function_private$Slots
+	>
+): ReturnType<typeof b.functionDeclaration> => {
+	return commentedBuild(declaration_function_private$157$body(input), input, commentNodes);
+};
+const declaration_function_public$157$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.function.public', 'function.public'>, declaration_function_public$Slots>
 ): ReturnType<typeof b.functionDeclaration> => {
 	refuseUnheld(
@@ -79234,7 +79317,12 @@ const declaration_function_public$157 = (
 		)
 	});
 };
-const declaration_function_signature$157 = (
+const declaration_function_public$157 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.function.public', 'function.public'>, declaration_function_public$Slots>
+): ReturnType<typeof b.functionDeclaration> => {
+	return commentedBuild(declaration_function_public$157$body(input), input, commentNodes);
+};
+const declaration_function_signature$157$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'declaration.function.signature', 'function.signature'>,
 		declaration_function_signature$Slots
@@ -79323,7 +79411,15 @@ const declaration_function_signature$157 = (
 				)
 	});
 };
-const declaration_function_signature_private$157 = (
+const declaration_function_signature$157 = (
+	input: ArmInput<
+		PathInput<GoMap, 'declaration.function.signature', 'function.signature'>,
+		declaration_function_signature$Slots
+	>
+): ReturnType<typeof b.functionDeclaration> => {
+	return commentedBuild(declaration_function_signature$157$body(input), input, commentNodes);
+};
+const declaration_function_signature_private$157$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'declaration.function.signature.private', 'function.signature.private'>,
 		declaration_function_signature_private$Slots
@@ -79413,7 +79509,15 @@ const declaration_function_signature_private$157 = (
 				)
 	});
 };
-const declaration_function_signature_public$157 = (
+const declaration_function_signature_private$157 = (
+	input: ArmInput<
+		PathInput<GoMap, 'declaration.function.signature.private', 'function.signature.private'>,
+		declaration_function_signature_private$Slots
+	>
+): ReturnType<typeof b.functionDeclaration> => {
+	return commentedBuild(declaration_function_signature_private$157$body(input), input, commentNodes);
+};
+const declaration_function_signature_public$157$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'declaration.function.signature.public', 'function.signature.public'>,
 		declaration_function_signature_public$Slots
@@ -79499,7 +79603,15 @@ const declaration_function_signature_public$157 = (
 				)
 	});
 };
-const declaration_import_namespace$148 = (
+const declaration_function_signature_public$157 = (
+	input: ArmInput<
+		PathInput<GoMap, 'declaration.function.signature.public', 'function.signature.public'>,
+		declaration_function_signature_public$Slots
+	>
+): ReturnType<typeof b.functionDeclaration> => {
+	return commentedBuild(declaration_function_signature_public$157$body(input), input, commentNodes);
+};
+const declaration_import_namespace$148$body = (
 	input: PathInput<GoMap, 'declaration.import.namespace', 'namespace'>
 ): ReturnType<typeof b.importSpec> => {
 	refuseUnheld('declaration.import.namespace', input, ['module', 'name']);
@@ -79511,7 +79623,12 @@ const declaration_import_namespace$148 = (
 				: declaration_import_namespace$148_module(input.module)
 	});
 };
-const declaration_member_field$280 = (
+const declaration_import_namespace$148 = (
+	input: PathInput<GoMap, 'declaration.import.namespace', 'namespace'>
+): ReturnType<typeof b.importSpec> => {
+	return commentedBuild(declaration_import_namespace$148$body(input), input, commentNodes);
+};
+const declaration_member_field$280$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.member.field', 'field'>, declaration_member_field$Slots>
 ): ReturnType<typeof b.fieldDeclarationNamed> => {
 	refuseUnheld('declaration.member.field', input, ['names', 'tag', 'type'], [], [], declaration_member_field$lacked);
@@ -79525,7 +79642,12 @@ const declaration_member_field$280 = (
 		tag: input.tag === undefined ? undefined : declaration_member_field$280_tag(input.tag)
 	});
 };
-const declaration_member_field$281 = (
+const declaration_member_field$280 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.member.field', 'field'>, declaration_member_field$Slots>
+): ReturnType<typeof b.fieldDeclarationNamed> => {
+	return commentedBuild(declaration_member_field$280$body(input), input, commentNodes);
+};
+const declaration_member_field$281$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.member.field', 'field'>, declaration_member_field$Slots>
 ): ReturnType<typeof b.fieldDeclarationEmbedded> => {
 	refuseUnheld('declaration.member.field', input, ['tag', 'type'], [], [], declaration_member_field$lacked);
@@ -79537,7 +79659,12 @@ const declaration_member_field$281 = (
 		tag: input.tag === undefined ? undefined : declaration_member_field$281_tag(input.tag)
 	});
 };
-const declaration_member_field_private$280 = (
+const declaration_member_field$281 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.member.field', 'field'>, declaration_member_field$Slots>
+): ReturnType<typeof b.fieldDeclarationEmbedded> => {
+	return commentedBuild(declaration_member_field$281$body(input), input, commentNodes);
+};
+const declaration_member_field_private$280$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'declaration.member.field.private', 'private'>,
 		declaration_member_field_private$Slots
@@ -79574,7 +79701,15 @@ const declaration_member_field_private$280 = (
 		tag: input.tag === undefined ? undefined : declaration_member_field_private$280_tag(input.tag)
 	});
 };
-const declaration_member_field_public$280 = (
+const declaration_member_field_private$280 = (
+	input: ArmInput<
+		PathInput<GoMap, 'declaration.member.field.private', 'private'>,
+		declaration_member_field_private$Slots
+	>
+): ReturnType<typeof b.fieldDeclarationNamed> => {
+	return commentedBuild(declaration_member_field_private$280$body(input), input, commentNodes);
+};
+const declaration_member_field_public$280$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.member.field.public', 'public'>, declaration_member_field_public$Slots>
 ): ReturnType<typeof b.fieldDeclarationNamed> => {
 	refuseUnheld(
@@ -79604,7 +79739,12 @@ const declaration_member_field_public$280 = (
 		tag: input.tag === undefined ? undefined : declaration_member_field_public$280_tag(input.tag)
 	});
 };
-const declaration_member_method$158 = (
+const declaration_member_field_public$280 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.member.field.public', 'public'>, declaration_member_field_public$Slots>
+): ReturnType<typeof b.fieldDeclarationNamed> => {
+	return commentedBuild(declaration_member_field_public$280$body(input), input, commentNodes);
+};
+const declaration_member_method$158$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.member.method', 'method'>, declaration_member_method$Slots>
 ): ReturnType<typeof b.methodDeclaration> => {
 	refuseUnheld(
@@ -79710,7 +79850,12 @@ const declaration_member_method$158 = (
 		)
 	});
 };
-const declaration_member_method_private$158 = (
+const declaration_member_method$158 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.member.method', 'method'>, declaration_member_method$Slots>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method$158$body(input), input, commentNodes);
+};
+const declaration_member_method_private$158$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'declaration.member.method.private', 'method.private'>,
 		declaration_member_method_private$Slots
@@ -79828,7 +79973,15 @@ const declaration_member_method_private$158 = (
 		)
 	});
 };
-const declaration_member_method_public$158 = (
+const declaration_member_method_private$158 = (
+	input: ArmInput<
+		PathInput<GoMap, 'declaration.member.method.private', 'method.private'>,
+		declaration_member_method_private$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_private$158$body(input), input, commentNodes);
+};
+const declaration_member_method_public$158$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'declaration.member.method.public', 'method.public'>,
 		declaration_member_method_public$Slots
@@ -79942,7 +80095,15 @@ const declaration_member_method_public$158 = (
 		)
 	});
 };
-const declaration_member_method_signature$158 = (
+const declaration_member_method_public$158 = (
+	input: ArmInput<
+		PathInput<GoMap, 'declaration.member.method.public', 'method.public'>,
+		declaration_member_method_public$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_public$158$body(input), input, commentNodes);
+};
+const declaration_member_method_signature$158$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'declaration.member.method.signature', 'method.signature' | 'signature'>,
 		declaration_member_method_signature$158$Slots
@@ -80041,7 +80202,15 @@ const declaration_member_method_signature$158 = (
 				)
 	});
 };
-const declaration_member_method_signature$181 = (
+const declaration_member_method_signature$158 = (
+	input: ArmInput<
+		PathInput<GoMap, 'declaration.member.method.signature', 'method.signature' | 'signature'>,
+		declaration_member_method_signature$158$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_signature$158$body(input), input, commentNodes);
+};
+const declaration_member_method_signature$181$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'declaration.member.method.signature', 'method.signature' | 'signature'>,
 		declaration_member_method_signature$181$Slots
@@ -80096,7 +80265,15 @@ const declaration_member_method_signature$181 = (
 				)
 	});
 };
-const declaration_member_method_signature_private$158 = (
+const declaration_member_method_signature$181 = (
+	input: ArmInput<
+		PathInput<GoMap, 'declaration.member.method.signature', 'method.signature' | 'signature'>,
+		declaration_member_method_signature$181$Slots
+	>
+): ReturnType<typeof b.methodElem> => {
+	return commentedBuild(declaration_member_method_signature$181$body(input), input, commentNodes);
+};
+const declaration_member_method_signature_private$158$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'declaration.member.method.signature.private', 'method.signature.private' | 'private'>,
 		declaration_member_method_signature_private$158$Slots
@@ -80196,7 +80373,15 @@ const declaration_member_method_signature_private$158 = (
 				)
 	});
 };
-const declaration_member_method_signature_private$181 = (
+const declaration_member_method_signature_private$158 = (
+	input: ArmInput<
+		PathInput<GoMap, 'declaration.member.method.signature.private', 'method.signature.private' | 'private'>,
+		declaration_member_method_signature_private$158$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_signature_private$158$body(input), input, commentNodes);
+};
+const declaration_member_method_signature_private$181$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'declaration.member.method.signature.private', 'method.signature.private' | 'private'>,
 		declaration_member_method_signature_private$181$Slots
@@ -80260,7 +80445,15 @@ const declaration_member_method_signature_private$181 = (
 				)
 	});
 };
-const declaration_member_method_signature_public$158 = (
+const declaration_member_method_signature_private$181 = (
+	input: ArmInput<
+		PathInput<GoMap, 'declaration.member.method.signature.private', 'method.signature.private' | 'private'>,
+		declaration_member_method_signature_private$181$Slots
+	>
+): ReturnType<typeof b.methodElem> => {
+	return commentedBuild(declaration_member_method_signature_private$181$body(input), input, commentNodes);
+};
+const declaration_member_method_signature_public$158$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'declaration.member.method.signature.public', 'method.signature.public' | 'public'>,
 		declaration_member_method_signature_public$158$Slots
@@ -80356,7 +80549,15 @@ const declaration_member_method_signature_public$158 = (
 				)
 	});
 };
-const declaration_member_method_signature_public$181 = (
+const declaration_member_method_signature_public$158 = (
+	input: ArmInput<
+		PathInput<GoMap, 'declaration.member.method.signature.public', 'method.signature.public' | 'public'>,
+		declaration_member_method_signature_public$158$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_signature_public$158$body(input), input, commentNodes);
+};
+const declaration_member_method_signature_public$181$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'declaration.member.method.signature.public', 'method.signature.public' | 'public'>,
 		declaration_member_method_signature_public$181$Slots
@@ -80416,7 +80617,15 @@ const declaration_member_method_signature_public$181 = (
 				)
 	});
 };
-const declaration_parameter$162 = (
+const declaration_member_method_signature_public$181 = (
+	input: ArmInput<
+		PathInput<GoMap, 'declaration.member.method.signature.public', 'method.signature.public' | 'public'>,
+		declaration_member_method_signature_public$181$Slots
+	>
+): ReturnType<typeof b.methodElem> => {
+	return commentedBuild(declaration_member_method_signature_public$181$body(input), input, commentNodes);
+};
+const declaration_parameter$162$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.parameter', 'parameter'>, declaration_parameter$297_162$Slots>
 ): Built$ParameterDeclaration.Bound => {
 	refuseUnheld('declaration.parameter', input, ['names', 'type'], [], [], declaration_parameter$lacked);
@@ -80425,7 +80634,12 @@ const declaration_parameter$162 = (
 		type: input.type === undefined ? missing('declaration.parameter.type') : declaration_parameter$162_type(input.type)
 	});
 };
-const declaration_parameter$297 = (
+const declaration_parameter$162 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.parameter', 'parameter'>, declaration_parameter$297_162$Slots>
+): Built$ParameterDeclaration.Bound => {
+	return commentedBuild(declaration_parameter$162$body(input), input, commentNodes);
+};
+const declaration_parameter$297$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.parameter', 'parameter'>, declaration_parameter$297_162$Slots>
 ): SupertypeSurface<ParameterDeclaration$297, BoundByKindId> => {
 	refuseUnheld('declaration.parameter', input, ['names', 'type'], [], [], declaration_parameter$lacked);
@@ -80433,7 +80647,12 @@ const declaration_parameter$297 = (
 		type: input.type === undefined ? missing('declaration.parameter.type') : declaration_parameter$297_type(input.type)
 	});
 };
-const declaration_parameter_variadic$163 = (
+const declaration_parameter$297 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.parameter', 'parameter'>, declaration_parameter$297_162$Slots>
+): SupertypeSurface<ParameterDeclaration$297, BoundByKindId> => {
+	return commentedBuild(declaration_parameter$297$body(input), input, commentNodes);
+};
+const declaration_parameter_variadic$163$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.parameter.variadic', 'variadic'>, declaration_parameter_variadic$Slots>
 ): ReturnType<typeof b.variadicParameterDeclaration> => {
 	refuseUnheld(
@@ -80452,7 +80671,12 @@ const declaration_parameter_variadic$163 = (
 				: declaration_parameter_variadic$163_type(input.type)
 	});
 };
-const declaration_type_definition$166 = (
+const declaration_parameter_variadic$163 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.parameter.variadic', 'variadic'>, declaration_parameter_variadic$Slots>
+): ReturnType<typeof b.variadicParameterDeclaration> => {
+	return commentedBuild(declaration_parameter_variadic$163$body(input), input, commentNodes);
+};
+const declaration_type_definition$166$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.type.definition', 'definition'>, declaration_type_definition$Slots>
 ): ReturnType<typeof b.typeSpec> => {
 	refuseUnheld('declaration.type.definition', input, ['name', 'typeParameters', 'value']);
@@ -80475,7 +80699,12 @@ const declaration_type_definition$166 = (
 		value: declaration_type_definition$166_value(input.value)
 	});
 };
-const declaration_type_definition_private$166 = (
+const declaration_type_definition$166 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.type.definition', 'definition'>, declaration_type_definition$Slots>
+): ReturnType<typeof b.typeSpec> => {
+	return commentedBuild(declaration_type_definition$166$body(input), input, commentNodes);
+};
+const declaration_type_definition_private$166$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'declaration.type.definition.private', 'definition.private'>,
 		declaration_type_definition_private$Slots
@@ -80510,7 +80739,15 @@ const declaration_type_definition_private$166 = (
 		value: declaration_type_definition_private$166_value(input.value)
 	});
 };
-const declaration_type_definition_public$166 = (
+const declaration_type_definition_private$166 = (
+	input: ArmInput<
+		PathInput<GoMap, 'declaration.type.definition.private', 'definition.private'>,
+		declaration_type_definition_private$Slots
+	>
+): ReturnType<typeof b.typeSpec> => {
+	return commentedBuild(declaration_type_definition_private$166$body(input), input, commentNodes);
+};
+const declaration_type_definition_public$166$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'declaration.type.definition.public', 'definition.public'>,
 		declaration_type_definition_public$Slots
@@ -80541,7 +80778,15 @@ const declaration_type_definition_public$166 = (
 		value: declaration_type_definition_public$166_value(input.value)
 	});
 };
-const declaration_type_interface$166 = (
+const declaration_type_definition_public$166 = (
+	input: ArmInput<
+		PathInput<GoMap, 'declaration.type.definition.public', 'definition.public'>,
+		declaration_type_definition_public$Slots
+	>
+): ReturnType<typeof b.typeSpec> => {
+	return commentedBuild(declaration_type_definition_public$166$body(input), input, commentNodes);
+};
+const declaration_type_interface$166$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 ): ReturnType<typeof b.typeSpec> => {
 	refuseUnheld(
@@ -80600,7 +80845,12 @@ const declaration_type_interface$166 = (
 				)
 	});
 };
-const declaration_type_interface_private$166 = (
+const declaration_type_interface$166 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
+): ReturnType<typeof b.typeSpec> => {
+	return commentedBuild(declaration_type_interface$166$body(input), input, commentNodes);
+};
+const declaration_type_interface_private$166$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'declaration.type.interface.private', 'interface.private'>,
 		declaration_type_interface_private$Slots
@@ -80663,7 +80913,15 @@ const declaration_type_interface_private$166 = (
 				)
 	});
 };
-const declaration_type_interface_public$166 = (
+const declaration_type_interface_private$166 = (
+	input: ArmInput<
+		PathInput<GoMap, 'declaration.type.interface.private', 'interface.private'>,
+		declaration_type_interface_private$Slots
+	>
+): ReturnType<typeof b.typeSpec> => {
+	return commentedBuild(declaration_type_interface_private$166$body(input), input, commentNodes);
+};
+const declaration_type_interface_public$166$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'declaration.type.interface.public', 'interface.public'>,
 		declaration_type_interface_public$Slots
@@ -80722,7 +80980,15 @@ const declaration_type_interface_public$166 = (
 				)
 	});
 };
-const declaration_type_list$165 = (
+const declaration_type_interface_public$166 = (
+	input: ArmInput<
+		PathInput<GoMap, 'declaration.type.interface.public', 'interface.public'>,
+		declaration_type_interface_public$Slots
+	>
+): ReturnType<typeof b.typeSpec> => {
+	return commentedBuild(declaration_type_interface_public$166$body(input), input, commentNodes);
+};
+const declaration_type_list$165$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.type.list', 'type.list'>, declaration_type_list$Slots>
 ): ReturnType<typeof b.typeDeclaration> => {
 	refuseUnheld('declaration.type.list', input, ['declarators']);
@@ -80744,7 +81010,12 @@ const declaration_type_list$165 = (
 		)
 	);
 };
-const declaration_type_parameter$160 = (
+const declaration_type_list$165 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.type.list', 'type.list'>, declaration_type_list$Slots>
+): ReturnType<typeof b.typeDeclaration> => {
+	return commentedBuild(declaration_type_list$165$body(input), input, commentNodes);
+};
+const declaration_type_parameter$160$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
 ): ReturnType<typeof b.typeParameterDeclaration> => {
 	refuseUnheld('declaration.type_parameter', input, ['bounds', 'names'], [], [], declaration_type_parameter$lacked);
@@ -80764,7 +81035,12 @@ const declaration_type_parameter$160 = (
 		throw new Error('declaration.type_parameter.bounds holds one value, not ' + (input.bounds ?? []).length);
 	throw noFormBuildsError('go', 'declaration.type_parameter', input, []);
 };
-const declaration_type_struct$166 = (
+const declaration_type_parameter$160 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
+): ReturnType<typeof b.typeParameterDeclaration> => {
+	return commentedBuild(declaration_type_parameter$160$body(input), input, commentNodes);
+};
+const declaration_type_struct$166$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.type.struct', 'struct'>, declaration_type_struct$Slots>
 ): ReturnType<typeof b.typeSpec> => {
 	refuseUnheld(
@@ -80811,7 +81087,12 @@ const declaration_type_struct$166 = (
 		)
 	});
 };
-const declaration_type_struct_private$166 = (
+const declaration_type_struct$166 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.type.struct', 'struct'>, declaration_type_struct$Slots>
+): ReturnType<typeof b.typeSpec> => {
+	return commentedBuild(declaration_type_struct$166$body(input), input, commentNodes);
+};
+const declaration_type_struct_private$166$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'declaration.type.struct.private', 'struct.private'>,
 		declaration_type_struct_private$Slots
@@ -80862,7 +81143,15 @@ const declaration_type_struct_private$166 = (
 		)
 	});
 };
-const declaration_type_struct_public$166 = (
+const declaration_type_struct_private$166 = (
+	input: ArmInput<
+		PathInput<GoMap, 'declaration.type.struct.private', 'struct.private'>,
+		declaration_type_struct_private$Slots
+	>
+): ReturnType<typeof b.typeSpec> => {
+	return commentedBuild(declaration_type_struct_private$166$body(input), input, commentNodes);
+};
+const declaration_type_struct_public$166$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'declaration.type.struct.public', 'struct.public'>,
 		declaration_type_struct_public$Slots
@@ -80909,7 +81198,15 @@ const declaration_type_struct_public$166 = (
 		)
 	});
 };
-const declaration_type_type_alias$164 = (
+const declaration_type_struct_public$166 = (
+	input: ArmInput<
+		PathInput<GoMap, 'declaration.type.struct.public', 'struct.public'>,
+		declaration_type_struct_public$Slots
+	>
+): ReturnType<typeof b.typeSpec> => {
+	return commentedBuild(declaration_type_struct_public$166$body(input), input, commentNodes);
+};
+const declaration_type_type_alias$164$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
 ): ReturnType<typeof b.typeAlias> => {
 	refuseUnheld(
@@ -80945,7 +81242,12 @@ const declaration_type_type_alias$164 = (
 				: declaration_type_type_alias$164_value(input.value)
 	});
 };
-const declaration_type_type_alias_private$164 = (
+const declaration_type_type_alias$164 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
+): ReturnType<typeof b.typeAlias> => {
+	return commentedBuild(declaration_type_type_alias$164$body(input), input, commentNodes);
+};
+const declaration_type_type_alias_private$164$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'declaration.type.type_alias.private', 'type_alias.private'>,
 		declaration_type_type_alias_private$Slots
@@ -80993,7 +81295,15 @@ const declaration_type_type_alias_private$164 = (
 				: declaration_type_type_alias_private$164_value(input.value)
 	});
 };
-const declaration_type_type_alias_public$164 = (
+const declaration_type_type_alias_private$164 = (
+	input: ArmInput<
+		PathInput<GoMap, 'declaration.type.type_alias.private', 'type_alias.private'>,
+		declaration_type_type_alias_private$Slots
+	>
+): ReturnType<typeof b.typeAlias> => {
+	return commentedBuild(declaration_type_type_alias_private$164$body(input), input, commentNodes);
+};
+const declaration_type_type_alias_public$164$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'declaration.type.type_alias.public', 'type_alias.public'>,
 		declaration_type_type_alias_public$Slots
@@ -81037,7 +81347,15 @@ const declaration_type_type_alias_public$164 = (
 				: declaration_type_type_alias_public$164_value(input.value)
 	});
 };
-const declaration_variable$154 = (
+const declaration_type_type_alias_public$164 = (
+	input: ArmInput<
+		PathInput<GoMap, 'declaration.type.type_alias.public', 'type_alias.public'>,
+		declaration_type_type_alias_public$Slots
+	>
+): ReturnType<typeof b.typeAlias> => {
+	return commentedBuild(declaration_type_type_alias_public$164$body(input), input, commentNodes);
+};
+const declaration_variable$154$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.variable', 'variable'>, declaration_variable$154_197$Slots>
 ): ReturnType<typeof b.varDeclaration> => {
 	refuseUnheld('declaration.variable', input, ['declarators'], [], [], declaration_variable$lacked);
@@ -81059,7 +81377,12 @@ const declaration_variable$154 = (
 		)
 	);
 };
-const declaration_variable$197 = (
+const declaration_variable$154 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.variable', 'variable'>, declaration_variable$154_197$Slots>
+): ReturnType<typeof b.varDeclaration> => {
+	return commentedBuild(declaration_variable$154$body(input), input, commentNodes);
+};
+const declaration_variable$197$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.variable', 'variable'>, declaration_variable$154_197$Slots>
 ): ReturnType<typeof b.shortVarDeclaration> => {
 	refuseUnheld('declaration.variable', input, ['names', 'values'], [], [], declaration_variable$lacked);
@@ -81074,7 +81397,12 @@ const declaration_variable$197 = (
 		)
 	});
 };
-const declaration_variable$293 = (
+const declaration_variable$197 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.variable', 'variable'>, declaration_variable$154_197$Slots>
+): ReturnType<typeof b.shortVarDeclaration> => {
+	return commentedBuild(declaration_variable$197$body(input), input, commentNodes);
+};
+const declaration_variable$293$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.variable', 'variable'>, declaration_variable$294_293$Slots>
 ): ReturnType<typeof b.varSpecTyped> => {
 	refuseUnheld('declaration.variable', input, ['names', 'type', 'values'], [], [], declaration_variable$lacked);
@@ -81092,7 +81420,12 @@ const declaration_variable$293 = (
 				)
 	});
 };
-const declaration_variable$294 = (
+const declaration_variable$293 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.variable', 'variable'>, declaration_variable$294_293$Slots>
+): ReturnType<typeof b.varSpecTyped> => {
+	return commentedBuild(declaration_variable$293$body(input), input, commentNodes);
+};
+const declaration_variable$294$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.variable', 'variable'>, declaration_variable$294_293$Slots>
 ): ReturnType<typeof b.varSpecInferred> => {
 	refuseUnheld('declaration.variable', input, ['names', 'values'], [], [], declaration_variable$lacked);
@@ -81105,7 +81438,12 @@ const declaration_variable$294 = (
 		)
 	});
 };
-const declaration_variable$300$193 = (
+const declaration_variable$294 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.variable', 'variable'>, declaration_variable$294_293$Slots>
+): ReturnType<typeof b.varSpecInferred> => {
+	return commentedBuild(declaration_variable$294$body(input), input, commentNodes);
+};
+const declaration_variable$300$193$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.variable', 'variable'>, declaration_variable$300$193$Slots>
 ): ReturnType<typeof b.receiveStatement.define> => {
 	refuseUnheld('declaration.variable', input, ['names', 'values'], [], [], declaration_variable$lacked);
@@ -81123,7 +81461,12 @@ const declaration_variable$300$193 = (
 		throw new Error('declaration.variable.values holds one value, not ' + (input.values ?? []).length);
 	throw noFormBuildsError('go', 'declaration.variable', input, []);
 };
-const declaration_variable_private$293 = (
+const declaration_variable$300$193 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.variable', 'variable'>, declaration_variable$300$193$Slots>
+): ReturnType<typeof b.receiveStatement.define> => {
+	return commentedBuild(declaration_variable$300$193$body(input), input, commentNodes);
+};
+const declaration_variable_private$293$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.variable.private', 'private'>, declaration_variable_private$Slots>
 ): ReturnType<typeof b.varSpecTyped> => {
 	refuseUnheld(
@@ -81164,7 +81507,12 @@ const declaration_variable_private$293 = (
 				)
 	});
 };
-const declaration_variable_private$294 = (
+const declaration_variable_private$293 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.variable.private', 'private'>, declaration_variable_private$Slots>
+): ReturnType<typeof b.varSpecTyped> => {
+	return commentedBuild(declaration_variable_private$293$body(input), input, commentNodes);
+};
+const declaration_variable_private$294$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.variable.private', 'private'>, declaration_variable_private$Slots>
 ): ReturnType<typeof b.varSpecInferred> => {
 	refuseUnheld('declaration.variable.private', input, ['names', 'values'], [], [], declaration_variable_private$lacked);
@@ -81194,7 +81542,12 @@ const declaration_variable_private$294 = (
 		)
 	});
 };
-const declaration_variable_public$293 = (
+const declaration_variable_private$294 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.variable.private', 'private'>, declaration_variable_private$Slots>
+): ReturnType<typeof b.varSpecInferred> => {
+	return commentedBuild(declaration_variable_private$294$body(input), input, commentNodes);
+};
+const declaration_variable_public$293$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.variable.public', 'public'>, declaration_variable_public$Slots>
 ): ReturnType<typeof b.varSpecTyped> => {
 	refuseUnheld(
@@ -81231,7 +81584,12 @@ const declaration_variable_public$293 = (
 				)
 	});
 };
-const declaration_variable_public$294 = (
+const declaration_variable_public$293 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.variable.public', 'public'>, declaration_variable_public$Slots>
+): ReturnType<typeof b.varSpecTyped> => {
+	return commentedBuild(declaration_variable_public$293$body(input), input, commentNodes);
+};
+const declaration_variable_public$294$body = (
 	input: ArmInput<PathInput<GoMap, 'declaration.variable.public', 'public'>, declaration_variable_public$Slots>
 ): ReturnType<typeof b.varSpecInferred> => {
 	refuseUnheld('declaration.variable.public', input, ['names', 'values'], [], [], declaration_variable_public$lacked);
@@ -81257,7 +81615,12 @@ const declaration_variable_public$294 = (
 		)
 	});
 };
-const element_pair$234 = (
+const declaration_variable_public$294 = (
+	input: ArmInput<PathInput<GoMap, 'declaration.variable.public', 'public'>, declaration_variable_public$Slots>
+): ReturnType<typeof b.varSpecInferred> => {
+	return commentedBuild(declaration_variable_public$294$body(input), input, commentNodes);
+};
+const element_pair$234$body = (
 	input: ArmInput<PathInput<GoMap, 'element.pair', 'pair'>, element_pair$Slots>
 ): ReturnType<typeof b.keyedElement> => {
 	refuseUnheld('element.pair', input, ['key', 'value']);
@@ -81266,7 +81629,12 @@ const element_pair$234 = (
 		value: input.value === undefined ? missing('element.pair.value') : element_pair$234_value(input.value)
 	});
 };
-const element_spread$222 = (
+const element_pair$234 = (
+	input: ArmInput<PathInput<GoMap, 'element.pair', 'pair'>, element_pair$Slots>
+): ReturnType<typeof b.keyedElement> => {
+	return commentedBuild(element_pair$234$body(input), input, commentNodes);
+};
+const element_spread$222$body = (
 	input: ArmInput<PathInput<GoMap, 'element.spread', 'spread'>, element_spread$Slots>
 ): ReturnType<typeof b.variadicArgument> => {
 	refuseUnheld('element.spread', input, ['expression']);
@@ -81276,7 +81644,12 @@ const element_spread$222 = (
 			: element_spread$222_expression(input.expression)
 	);
 };
-const expression_assignment$270 = (
+const element_spread$222 = (
+	input: ArmInput<PathInput<GoMap, 'element.spread', 'spread'>, element_spread$Slots>
+): ReturnType<typeof b.variadicArgument> => {
+	return commentedBuild(element_spread$222$body(input), input, commentNodes);
+};
+const expression_assignment$270$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
 ): ReturnType<typeof b.assignmentStatementPlain> => {
 	refuseUnheld('expression.assignment', input, ['targets', 'values']);
@@ -81291,7 +81664,12 @@ const expression_assignment$270 = (
 		)
 	});
 };
-const expression_assignment$299$193 = (
+const expression_assignment$270 = (
+	input: ArmInput<PathInput<GoMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
+): ReturnType<typeof b.assignmentStatementPlain> => {
+	return commentedBuild(expression_assignment$270$body(input), input, commentNodes);
+};
+const expression_assignment$299$193$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.assignment', 'assignment'>, expression_assignment$299$193$Slots>
 ): ReturnType<typeof b.receiveStatement.assign> => {
 	refuseUnheld('expression.assignment', input, ['targets', 'values']);
@@ -81313,7 +81691,12 @@ const expression_assignment$299$193 = (
 		throw new Error('expression.assignment.values holds one value, not ' + (input.values ?? []).length);
 	throw noFormBuildsError('go', 'expression.assignment', input, []);
 };
-const expression_assignment_compound_add$271 = (
+const expression_assignment$299$193 = (
+	input: ArmInput<PathInput<GoMap, 'expression.assignment', 'assignment'>, expression_assignment$299$193$Slots>
+): ReturnType<typeof b.receiveStatement.assign> => {
+	return commentedBuild(expression_assignment$299$193$body(input), input, commentNodes);
+};
+const expression_assignment_compound_add$271$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.assignment.compound.add', 'compound.add'>,
 		expression_assignment_compound_add$Slots
@@ -81333,7 +81716,15 @@ const expression_assignment_compound_add$271 = (
 		operator: 97
 	});
 };
-const expression_assignment_compound_bitwise_and$271 = (
+const expression_assignment_compound_add$271 = (
+	input: ArmInput<
+		PathInput<GoMap, 'expression.assignment.compound.add', 'compound.add'>,
+		expression_assignment_compound_add$Slots
+	>
+): ReturnType<typeof b.assignmentStatementCompound> => {
+	return commentedBuild(expression_assignment_compound_add$271$body(input), input, commentNodes);
+};
+const expression_assignment_compound_bitwise_and$271$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 		expression_assignment_compound_bitwise_and$Slots
@@ -81353,7 +81744,15 @@ const expression_assignment_compound_bitwise_and$271 = (
 		operator: 95
 	});
 };
-const expression_assignment_compound_bitwise_and_not$271 = (
+const expression_assignment_compound_bitwise_and$271 = (
+	input: ArmInput<
+		PathInput<GoMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
+		expression_assignment_compound_bitwise_and$Slots
+	>
+): ReturnType<typeof b.assignmentStatementCompound> => {
+	return commentedBuild(expression_assignment_compound_bitwise_and$271$body(input), input, commentNodes);
+};
+const expression_assignment_compound_bitwise_and_not$271$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.assignment.compound.bitwise_and_not', 'bitwise_and_not'>,
 		expression_assignment_compound_bitwise_and_not$Slots
@@ -81373,7 +81772,15 @@ const expression_assignment_compound_bitwise_and_not$271 = (
 		operator: 96
 	});
 };
-const expression_assignment_compound_bitwise_or$271 = (
+const expression_assignment_compound_bitwise_and_not$271 = (
+	input: ArmInput<
+		PathInput<GoMap, 'expression.assignment.compound.bitwise_and_not', 'bitwise_and_not'>,
+		expression_assignment_compound_bitwise_and_not$Slots
+	>
+): ReturnType<typeof b.assignmentStatementCompound> => {
+	return commentedBuild(expression_assignment_compound_bitwise_and_not$271$body(input), input, commentNodes);
+};
+const expression_assignment_compound_bitwise_or$271$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 		expression_assignment_compound_bitwise_or$Slots
@@ -81393,7 +81800,15 @@ const expression_assignment_compound_bitwise_or$271 = (
 		operator: 99
 	});
 };
-const expression_assignment_compound_bitwise_xor$271 = (
+const expression_assignment_compound_bitwise_or$271 = (
+	input: ArmInput<
+		PathInput<GoMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
+		expression_assignment_compound_bitwise_or$Slots
+	>
+): ReturnType<typeof b.assignmentStatementCompound> => {
+	return commentedBuild(expression_assignment_compound_bitwise_or$271$body(input), input, commentNodes);
+};
+const expression_assignment_compound_bitwise_xor$271$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 		expression_assignment_compound_bitwise_xor$Slots
@@ -81413,7 +81828,15 @@ const expression_assignment_compound_bitwise_xor$271 = (
 		operator: 100
 	});
 };
-const expression_assignment_compound_divide$271 = (
+const expression_assignment_compound_bitwise_xor$271 = (
+	input: ArmInput<
+		PathInput<GoMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
+		expression_assignment_compound_bitwise_xor$Slots
+	>
+): ReturnType<typeof b.assignmentStatementCompound> => {
+	return commentedBuild(expression_assignment_compound_bitwise_xor$271$body(input), input, commentNodes);
+};
+const expression_assignment_compound_divide$271$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 		expression_assignment_compound_divide$Slots
@@ -81433,7 +81856,15 @@ const expression_assignment_compound_divide$271 = (
 		operator: 91
 	});
 };
-const expression_assignment_compound_modulo$271 = (
+const expression_assignment_compound_divide$271 = (
+	input: ArmInput<
+		PathInput<GoMap, 'expression.assignment.compound.divide', 'compound.divide'>,
+		expression_assignment_compound_divide$Slots
+	>
+): ReturnType<typeof b.assignmentStatementCompound> => {
+	return commentedBuild(expression_assignment_compound_divide$271$body(input), input, commentNodes);
+};
+const expression_assignment_compound_modulo$271$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 		expression_assignment_compound_modulo$Slots
@@ -81453,7 +81884,15 @@ const expression_assignment_compound_modulo$271 = (
 		operator: 92
 	});
 };
-const expression_assignment_compound_multiply$271 = (
+const expression_assignment_compound_modulo$271 = (
+	input: ArmInput<
+		PathInput<GoMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
+		expression_assignment_compound_modulo$Slots
+	>
+): ReturnType<typeof b.assignmentStatementCompound> => {
+	return commentedBuild(expression_assignment_compound_modulo$271$body(input), input, commentNodes);
+};
+const expression_assignment_compound_multiply$271$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 		expression_assignment_compound_multiply$Slots
@@ -81473,7 +81912,15 @@ const expression_assignment_compound_multiply$271 = (
 		operator: 90
 	});
 };
-const expression_assignment_compound_shift_left$271 = (
+const expression_assignment_compound_multiply$271 = (
+	input: ArmInput<
+		PathInput<GoMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
+		expression_assignment_compound_multiply$Slots
+	>
+): ReturnType<typeof b.assignmentStatementCompound> => {
+	return commentedBuild(expression_assignment_compound_multiply$271$body(input), input, commentNodes);
+};
+const expression_assignment_compound_shift_left$271$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 		expression_assignment_compound_shift_left$Slots
@@ -81493,7 +81940,15 @@ const expression_assignment_compound_shift_left$271 = (
 		operator: 93
 	});
 };
-const expression_assignment_compound_shift_right$271 = (
+const expression_assignment_compound_shift_left$271 = (
+	input: ArmInput<
+		PathInput<GoMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
+		expression_assignment_compound_shift_left$Slots
+	>
+): ReturnType<typeof b.assignmentStatementCompound> => {
+	return commentedBuild(expression_assignment_compound_shift_left$271$body(input), input, commentNodes);
+};
+const expression_assignment_compound_shift_right$271$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 		expression_assignment_compound_shift_right$Slots
@@ -81513,7 +81968,15 @@ const expression_assignment_compound_shift_right$271 = (
 		operator: 94
 	});
 };
-const expression_assignment_compound_subtract$271 = (
+const expression_assignment_compound_shift_right$271 = (
+	input: ArmInput<
+		PathInput<GoMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
+		expression_assignment_compound_shift_right$Slots
+	>
+): ReturnType<typeof b.assignmentStatementCompound> => {
+	return commentedBuild(expression_assignment_compound_shift_right$271$body(input), input, commentNodes);
+};
+const expression_assignment_compound_subtract$271$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 		expression_assignment_compound_subtract$Slots
@@ -81533,7 +81996,15 @@ const expression_assignment_compound_subtract$271 = (
 		operator: 98
 	});
 };
-const expression_binary_arithmetic_add$237 = (
+const expression_assignment_compound_subtract$271 = (
+	input: ArmInput<
+		PathInput<GoMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
+		expression_assignment_compound_subtract$Slots
+	>
+): ReturnType<typeof b.assignmentStatementCompound> => {
+	return commentedBuild(expression_assignment_compound_subtract$271$body(input), input, commentNodes);
+};
+const expression_binary_arithmetic_add$237$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.binary.arithmetic.add', 'add' | 'arithmetic.add'>,
 		expression_binary_arithmetic_add$Slots
@@ -81552,7 +82023,15 @@ const expression_binary_arithmetic_add$237 = (
 		operator: 61
 	});
 };
-const expression_binary_arithmetic_divide$237 = (
+const expression_binary_arithmetic_add$237 = (
+	input: ArmInput<
+		PathInput<GoMap, 'expression.binary.arithmetic.add', 'add' | 'arithmetic.add'>,
+		expression_binary_arithmetic_add$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_arithmetic_add$237$body(input), input, commentNodes);
+};
+const expression_binary_arithmetic_divide$237$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide' | 'divide'>,
 		expression_binary_arithmetic_divide$Slots
@@ -81571,7 +82050,15 @@ const expression_binary_arithmetic_divide$237 = (
 		operator: 68
 	});
 };
-const expression_binary_arithmetic_modulo$237 = (
+const expression_binary_arithmetic_divide$237 = (
+	input: ArmInput<
+		PathInput<GoMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide' | 'divide'>,
+		expression_binary_arithmetic_divide$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_arithmetic_divide$237$body(input), input, commentNodes);
+};
+const expression_binary_arithmetic_modulo$237$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo' | 'modulo'>,
 		expression_binary_arithmetic_modulo$Slots
@@ -81590,7 +82077,15 @@ const expression_binary_arithmetic_modulo$237 = (
 		operator: 69
 	});
 };
-const expression_binary_arithmetic_multiply$237 = (
+const expression_binary_arithmetic_modulo$237 = (
+	input: ArmInput<
+		PathInput<GoMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo' | 'modulo'>,
+		expression_binary_arithmetic_modulo$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_arithmetic_modulo$237$body(input), input, commentNodes);
+};
+const expression_binary_arithmetic_multiply$237$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply' | 'multiply'>,
 		expression_binary_arithmetic_multiply$Slots
@@ -81609,7 +82104,15 @@ const expression_binary_arithmetic_multiply$237 = (
 		operator: 35
 	});
 };
-const expression_binary_arithmetic_subtract$237 = (
+const expression_binary_arithmetic_multiply$237 = (
+	input: ArmInput<
+		PathInput<GoMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply' | 'multiply'>,
+		expression_binary_arithmetic_multiply$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_arithmetic_multiply$237$body(input), input, commentNodes);
+};
+const expression_binary_arithmetic_subtract$237$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract' | 'subtract'>,
 		expression_binary_arithmetic_subtract$Slots
@@ -81628,7 +82131,15 @@ const expression_binary_arithmetic_subtract$237 = (
 		operator: 62
 	});
 };
-const expression_binary_bitwise_and$237 = (
+const expression_binary_arithmetic_subtract$237 = (
+	input: ArmInput<
+		PathInput<GoMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract' | 'subtract'>,
+		expression_binary_arithmetic_subtract$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_arithmetic_subtract$237$body(input), input, commentNodes);
+};
+const expression_binary_bitwise_and$237$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseUnheld('expression.binary.bitwise.and', input, ['left', 'right']);
@@ -81644,7 +82155,12 @@ const expression_binary_bitwise_and$237 = (
 		operator: 65
 	});
 };
-const expression_binary_bitwise_and_not$237 = (
+const expression_binary_bitwise_and$237 = (
+	input: ArmInput<PathInput<GoMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_bitwise_and$237$body(input), input, commentNodes);
+};
+const expression_binary_bitwise_and_not$237$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.binary.bitwise.and_not', 'and_not'>,
 		expression_binary_bitwise_and_not$Slots
@@ -81663,7 +82179,15 @@ const expression_binary_bitwise_and_not$237 = (
 		operator: 67
 	});
 };
-const expression_binary_bitwise_or$237 = (
+const expression_binary_bitwise_and_not$237 = (
+	input: ArmInput<
+		PathInput<GoMap, 'expression.binary.bitwise.and_not', 'and_not'>,
+		expression_binary_bitwise_and_not$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_bitwise_and_not$237$body(input), input, commentNodes);
+};
+const expression_binary_bitwise_or$237$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseUnheld('expression.binary.bitwise.or', input, ['left', 'right']);
@@ -81679,7 +82203,12 @@ const expression_binary_bitwise_or$237 = (
 		operator: 72
 	});
 };
-const expression_binary_bitwise_xor$237 = (
+const expression_binary_bitwise_or$237 = (
+	input: ArmInput<PathInput<GoMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_bitwise_or$237$body(input), input, commentNodes);
+};
+const expression_binary_bitwise_xor$237$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseUnheld('expression.binary.bitwise.xor', input, ['left', 'right']);
@@ -81695,7 +82224,12 @@ const expression_binary_bitwise_xor$237 = (
 		operator: 64
 	});
 };
-const expression_binary_comparison_equal$237 = (
+const expression_binary_bitwise_xor$237 = (
+	input: ArmInput<PathInput<GoMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_bitwise_xor$237$body(input), input, commentNodes);
+};
+const expression_binary_comparison_equal$237$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.binary.comparison.equal', 'equal'>,
 		expression_binary_comparison_equal$Slots
@@ -81714,7 +82248,15 @@ const expression_binary_comparison_equal$237 = (
 		operator: 73
 	});
 };
-const expression_binary_comparison_greater$237 = (
+const expression_binary_comparison_equal$237 = (
+	input: ArmInput<
+		PathInput<GoMap, 'expression.binary.comparison.equal', 'equal'>,
+		expression_binary_comparison_equal$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_comparison_equal$237$body(input), input, commentNodes);
+};
+const expression_binary_comparison_greater$237$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.binary.comparison.greater', 'greater'>,
 		expression_binary_comparison_greater$Slots
@@ -81733,7 +82275,15 @@ const expression_binary_comparison_greater$237 = (
 		operator: 77
 	});
 };
-const expression_binary_comparison_greater_equal$237 = (
+const expression_binary_comparison_greater$237 = (
+	input: ArmInput<
+		PathInput<GoMap, 'expression.binary.comparison.greater', 'greater'>,
+		expression_binary_comparison_greater$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_comparison_greater$237$body(input), input, commentNodes);
+};
+const expression_binary_comparison_greater_equal$237$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 		expression_binary_comparison_greater_equal$Slots
@@ -81752,7 +82302,15 @@ const expression_binary_comparison_greater_equal$237 = (
 		operator: 78
 	});
 };
-const expression_binary_comparison_less$237 = (
+const expression_binary_comparison_greater_equal$237 = (
+	input: ArmInput<
+		PathInput<GoMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
+		expression_binary_comparison_greater_equal$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_comparison_greater_equal$237$body(input), input, commentNodes);
+};
+const expression_binary_comparison_less$237$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.binary.comparison.less', 'less'>,
 		expression_binary_comparison_less$Slots
@@ -81771,7 +82329,15 @@ const expression_binary_comparison_less$237 = (
 		operator: 75
 	});
 };
-const expression_binary_comparison_less_equal$237 = (
+const expression_binary_comparison_less$237 = (
+	input: ArmInput<
+		PathInput<GoMap, 'expression.binary.comparison.less', 'less'>,
+		expression_binary_comparison_less$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_comparison_less$237$body(input), input, commentNodes);
+};
+const expression_binary_comparison_less_equal$237$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 		expression_binary_comparison_less_equal$Slots
@@ -81790,7 +82356,15 @@ const expression_binary_comparison_less_equal$237 = (
 		operator: 76
 	});
 };
-const expression_binary_comparison_not_equal$237 = (
+const expression_binary_comparison_less_equal$237 = (
+	input: ArmInput<
+		PathInput<GoMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
+		expression_binary_comparison_less_equal$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_comparison_less_equal$237$body(input), input, commentNodes);
+};
+const expression_binary_comparison_not_equal$237$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 		expression_binary_comparison_not_equal$Slots
@@ -81809,7 +82383,15 @@ const expression_binary_comparison_not_equal$237 = (
 		operator: 74
 	});
 };
-const expression_binary_logical_and$237 = (
+const expression_binary_comparison_not_equal$237 = (
+	input: ArmInput<
+		PathInput<GoMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
+		expression_binary_comparison_not_equal$Slots
+	>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_comparison_not_equal$237$body(input), input, commentNodes);
+};
+const expression_binary_logical_and$237$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseUnheld('expression.binary.logical.and', input, ['left', 'right']);
@@ -81825,7 +82407,12 @@ const expression_binary_logical_and$237 = (
 		operator: 66
 	});
 };
-const expression_binary_logical_or$237 = (
+const expression_binary_logical_and$237 = (
+	input: ArmInput<PathInput<GoMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_logical_and$237$body(input), input, commentNodes);
+};
+const expression_binary_logical_or$237$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseUnheld('expression.binary.logical.or', input, ['left', 'right']);
@@ -81841,7 +82428,12 @@ const expression_binary_logical_or$237 = (
 		operator: 135
 	});
 };
-const expression_binary_shift_left$237 = (
+const expression_binary_logical_or$237 = (
+	input: ArmInput<PathInput<GoMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_logical_or$237$body(input), input, commentNodes);
+};
+const expression_binary_shift_left$237$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseUnheld('expression.binary.shift.left', input, ['count', 'operand']);
@@ -81857,7 +82449,12 @@ const expression_binary_shift_left$237 = (
 		operator: 70
 	});
 };
-const expression_binary_shift_right$237 = (
+const expression_binary_shift_left$237 = (
+	input: ArmInput<PathInput<GoMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_shift_left$237$body(input), input, commentNodes);
+};
+const expression_binary_shift_right$237$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
 ): ReturnType<typeof b.binaryExpression> => {
 	refuseUnheld('expression.binary.shift.right', input, ['count', 'operand']);
@@ -81873,7 +82470,12 @@ const expression_binary_shift_right$237 = (
 		operator: 71
 	});
 };
-const expression_call$272 = (
+const expression_binary_shift_right$237 = (
+	input: ArmInput<PathInput<GoMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
+): ReturnType<typeof b.binaryExpression> => {
+	return commentedBuild(expression_binary_shift_right$237$body(input), input, commentNodes);
+};
+const expression_call$272$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.call', 'call'>, expression_call$Slots>
 ): ReturnType<typeof b.callExpressionAllocation> => {
 	refuseUnheld('expression.call', input, ['arguments', 'callee']);
@@ -81904,7 +82506,12 @@ const expression_call$272 = (
 					})
 	});
 };
-const expression_call$273 = (
+const expression_call$272 = (
+	input: ArmInput<PathInput<GoMap, 'expression.call', 'call'>, expression_call$Slots>
+): ReturnType<typeof b.callExpressionAllocation> => {
+	return commentedBuild(expression_call$272$body(input), input, commentNodes);
+};
+const expression_call$273$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.call', 'call'>, expression_call$Slots>
 ): ReturnType<typeof b.callExpressionCall> => {
 	refuseUnheld('expression.call', input, ['arguments', 'callee', 'typeArguments']);
@@ -81932,7 +82539,12 @@ const expression_call$273 = (
 		)
 	});
 };
-const expression_call_member$273 = (
+const expression_call$273 = (
+	input: ArmInput<PathInput<GoMap, 'expression.call', 'call'>, expression_call$Slots>
+): ReturnType<typeof b.callExpressionCall> => {
+	return commentedBuild(expression_call$273$body(input), input, commentNodes);
+};
+const expression_call_member$273$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.call.member', 'call.member' | 'member'>, expression_call_member$Slots>
 ): ReturnType<typeof b.callExpressionCall> => {
 	refuseUnheld('expression.call.member', input, ['arguments', 'callee', 'typeArguments']);
@@ -81961,7 +82573,12 @@ const expression_call_member$273 = (
 		)
 	});
 };
-const expression_cast_assertion$228 = (
+const expression_call_member$273 = (
+	input: ArmInput<PathInput<GoMap, 'expression.call.member', 'call.member' | 'member'>, expression_call_member$Slots>
+): ReturnType<typeof b.callExpressionCall> => {
+	return commentedBuild(expression_call_member$273$body(input), input, commentNodes);
+};
+const expression_cast_assertion$228$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
 ): ReturnType<typeof b.typeAssertionExpression> => {
 	refuseUnheld('expression.cast.assertion', input, ['expression', 'type']);
@@ -81970,7 +82587,12 @@ const expression_cast_assertion$228 = (
 		type: expression_cast_assertion$228_type(input.type)
 	});
 };
-const expression_cast_conversion$229 = (
+const expression_cast_assertion$228 = (
+	input: ArmInput<PathInput<GoMap, 'expression.cast.assertion', 'assertion'>, expression_cast_assertion$Slots>
+): ReturnType<typeof b.typeAssertionExpression> => {
+	return commentedBuild(expression_cast_assertion$228$body(input), input, commentNodes);
+};
+const expression_cast_conversion$229$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
 ): ReturnType<typeof b.typeConversionExpression> => {
 	refuseUnheld('expression.cast.conversion', input, ['expression', 'type']);
@@ -81979,7 +82601,12 @@ const expression_cast_conversion$229 = (
 		expression: expression_cast_conversion$229_expression(input.expression)
 	});
 };
-const expression_collection_elided$298 = (
+const expression_cast_conversion$229 = (
+	input: ArmInput<PathInput<GoMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
+): ReturnType<typeof b.typeConversionExpression> => {
+	return commentedBuild(expression_cast_conversion$229$body(input), input, commentNodes);
+};
+const expression_collection_elided$298$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.collection.elided', 'elided'>, expression_collection_elided$Slots>
 ): ReturnType<typeof b.elidedLiteralValue> => {
 	refuseUnheld('expression.collection.elided', input, ['elements']);
@@ -81995,7 +82622,12 @@ const expression_collection_elided$298 = (
 				)
 	);
 };
-const expression_collection_list$231 = (
+const expression_collection_elided$298 = (
+	input: ArmInput<PathInput<GoMap, 'expression.collection.elided', 'elided'>, expression_collection_elided$Slots>
+): ReturnType<typeof b.elidedLiteralValue> => {
+	return commentedBuild(expression_collection_elided$298$body(input), input, commentNodes);
+};
+const expression_collection_list$231$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'expression.collection.list', 'collection.list' | 'list'>,
 		expression_collection_list$Slots
@@ -82019,7 +82651,15 @@ const expression_collection_list$231 = (
 		)
 	});
 };
-const expression_collection_map$231 = (
+const expression_collection_list$231 = (
+	input: ArmInput<
+		PathInput<GoMap, 'expression.collection.list', 'collection.list' | 'list'>,
+		expression_collection_list$Slots
+	>
+): ReturnType<typeof b.compositeLiteral> => {
+	return commentedBuild(expression_collection_list$231$body(input), input, commentNodes);
+};
+const expression_collection_map$231$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.collection.map', 'map'>, expression_collection_map$Slots>
 ): ReturnType<typeof b.compositeLiteral> => {
 	refuseUnheld('expression.collection.map', input, ['elements', 'type']);
@@ -82040,7 +82680,12 @@ const expression_collection_map$231 = (
 		)
 	});
 };
-const expression_collection_struct$231 = (
+const expression_collection_map$231 = (
+	input: ArmInput<PathInput<GoMap, 'expression.collection.map', 'map'>, expression_collection_map$Slots>
+): ReturnType<typeof b.compositeLiteral> => {
+	return commentedBuild(expression_collection_map$231$body(input), input, commentNodes);
+};
+const expression_collection_struct$231$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.collection.struct', 'struct'>, expression_collection_struct$Slots>
 ): ReturnType<typeof b.compositeLiteral> => {
 	refuseUnheld('expression.collection.struct', input, ['fields', 'type']);
@@ -82059,7 +82704,12 @@ const expression_collection_struct$231 = (
 		)
 	});
 };
-const expression_function$235 = (
+const expression_collection_struct$231 = (
+	input: ArmInput<PathInput<GoMap, 'expression.collection.struct', 'struct'>, expression_collection_struct$Slots>
+): ReturnType<typeof b.compositeLiteral> => {
+	return commentedBuild(expression_collection_struct$231$body(input), input, commentNodes);
+};
+const expression_function$235$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.function', 'function'>, expression_function$Slots>
 ): ReturnType<typeof b.funcLiteral> => {
 	refuseUnheld(
@@ -82127,7 +82777,12 @@ const expression_function$235 = (
 		)
 	});
 };
-const expression_instantiation$230 = (
+const expression_function$235 = (
+	input: ArmInput<PathInput<GoMap, 'expression.function', 'function'>, expression_function$Slots>
+): ReturnType<typeof b.funcLiteral> => {
+	return commentedBuild(expression_function$235$body(input), input, commentNodes);
+};
+const expression_instantiation$230$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
 ): ReturnType<typeof b.typeInstantiationExpression> => {
 	refuseUnheld('expression.instantiation', input, ['function', 'typeArguments']);
@@ -82143,7 +82798,12 @@ const expression_instantiation$230 = (
 		)
 	});
 };
-const expression_member$225 = (
+const expression_instantiation$230 = (
+	input: ArmInput<PathInput<GoMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
+): ReturnType<typeof b.typeInstantiationExpression> => {
+	return commentedBuild(expression_instantiation$230$body(input), input, commentNodes);
+};
+const expression_member$225$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.member'>, expression_member$Slots>
 ): ReturnType<typeof b.selectorExpression> => {
 	refuseUnheld('expression.member', input, ['object', 'property']);
@@ -82152,19 +82812,34 @@ const expression_member$225 = (
 		property: expression_member$225_property(input.property)
 	});
 };
-const expression_parenthesized$220 = (
+const expression_member$225 = (
+	input: ArmInput<PathInput<GoMap, 'expression.member'>, expression_member$Slots>
+): ReturnType<typeof b.selectorExpression> => {
+	return commentedBuild(expression_member$225$body(input), input, commentNodes);
+};
+const expression_parenthesized$220$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
 ): ReturnType<typeof b.parenthesizedExpression> => {
 	refuseUnheld('expression.parenthesized', input, ['expression']);
 	return b.parenthesizedExpression(expression_parenthesized$220_expression(input.expression));
 };
-const expression_reference$236 = (
+const expression_parenthesized$220 = (
+	input: ArmInput<PathInput<GoMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
+): ReturnType<typeof b.parenthesizedExpression> => {
+	return commentedBuild(expression_parenthesized$220$body(input), input, commentNodes);
+};
+const expression_reference$236$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.reference', 'reference'>, expression_reference$Slots>
 ): ReturnType<typeof b.unaryExpression> => {
 	refuseUnheld('expression.reference', input, ['argument']);
 	return b.unaryExpression({ argument: expression_reference$236_argument(input.argument), operator: 65 });
 };
-const expression_slice$291 = (
+const expression_reference$236 = (
+	input: ArmInput<PathInput<GoMap, 'expression.reference', 'reference'>, expression_reference$Slots>
+): ReturnType<typeof b.unaryExpression> => {
+	return commentedBuild(expression_reference$236$body(input), input, commentNodes);
+};
+const expression_slice$291$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.slice', 'slice'>, expression_slice$Slots>
 ): ReturnType<typeof b.sliceExpressionSimple> => {
 	refuseUnheld('expression.slice', input, ['object', 'start', 'stop']);
@@ -82174,7 +82849,12 @@ const expression_slice$291 = (
 		stop: input.stop === undefined ? undefined : expression_slice$291_stop(input.stop)
 	});
 };
-const expression_slice$292 = (
+const expression_slice$291 = (
+	input: ArmInput<PathInput<GoMap, 'expression.slice', 'slice'>, expression_slice$Slots>
+): ReturnType<typeof b.sliceExpressionSimple> => {
+	return commentedBuild(expression_slice$291$body(input), input, commentNodes);
+};
+const expression_slice$292$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.slice', 'slice'>, expression_slice$Slots>
 ): ReturnType<typeof b.sliceExpressionFull> => {
 	refuseUnheld('expression.slice', input, ['capacity', 'object', 'start', 'stop']);
@@ -82188,7 +82868,12 @@ const expression_slice$292 = (
 				: expression_slice$292_capacity(input.capacity)
 	});
 };
-const expression_subscript$226 = (
+const expression_slice$292 = (
+	input: ArmInput<PathInput<GoMap, 'expression.slice', 'slice'>, expression_slice$Slots>
+): ReturnType<typeof b.sliceExpressionFull> => {
+	return commentedBuild(expression_slice$292$body(input), input, commentNodes);
+};
+const expression_subscript$226$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
 ): ReturnType<typeof b.indexExpression> => {
 	refuseUnheld('expression.subscript', input, ['index', 'object']);
@@ -82198,55 +82883,100 @@ const expression_subscript$226 = (
 			input.index === undefined ? missing('expression.subscript.index') : expression_subscript$226_index(input.index)
 	});
 };
-const expression_unary_bitwise_not$236 = (
+const expression_subscript$226 = (
+	input: ArmInput<PathInput<GoMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
+): ReturnType<typeof b.indexExpression> => {
+	return commentedBuild(expression_subscript$226$body(input), input, commentNodes);
+};
+const expression_unary_bitwise_not$236$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
 ): ReturnType<typeof b.unaryExpression> => {
 	refuseUnheld('expression.unary.bitwise_not', input, ['argument']);
 	return b.unaryExpression({ argument: expression_unary_bitwise_not$236_argument(input.argument), operator: 64 });
 };
-const expression_unary_deref$236 = (
+const expression_unary_bitwise_not$236 = (
+	input: ArmInput<PathInput<GoMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
+): ReturnType<typeof b.unaryExpression> => {
+	return commentedBuild(expression_unary_bitwise_not$236$body(input), input, commentNodes);
+};
+const expression_unary_deref$236$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
 ): ReturnType<typeof b.unaryExpression> => {
 	refuseUnheld('expression.unary.deref', input, ['argument']);
 	return b.unaryExpression({ argument: expression_unary_deref$236_argument(input.argument), operator: 35 });
 };
-const expression_unary_negation$236 = (
+const expression_unary_deref$236 = (
+	input: ArmInput<PathInput<GoMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
+): ReturnType<typeof b.unaryExpression> => {
+	return commentedBuild(expression_unary_deref$236$body(input), input, commentNodes);
+};
+const expression_unary_negation$236$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
 ): ReturnType<typeof b.unaryExpression> => {
 	refuseUnheld('expression.unary.negation', input, ['argument']);
 	return b.unaryExpression({ argument: expression_unary_negation$236_argument(input.argument), operator: 62 });
 };
-const expression_unary_not$236 = (
+const expression_unary_negation$236 = (
+	input: ArmInput<PathInput<GoMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
+): ReturnType<typeof b.unaryExpression> => {
+	return commentedBuild(expression_unary_negation$236$body(input), input, commentNodes);
+};
+const expression_unary_not$236$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
 ): ReturnType<typeof b.unaryExpression> => {
 	refuseUnheld('expression.unary.not', input, ['argument']);
 	return b.unaryExpression({ argument: expression_unary_not$236_argument(input.argument), operator: 63 });
 };
-const expression_unary_plus$236 = (
+const expression_unary_not$236 = (
+	input: ArmInput<PathInput<GoMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
+): ReturnType<typeof b.unaryExpression> => {
+	return commentedBuild(expression_unary_not$236$body(input), input, commentNodes);
+};
+const expression_unary_plus$236$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
 ): ReturnType<typeof b.unaryExpression> => {
 	refuseUnheld('expression.unary.plus', input, ['argument']);
 	return b.unaryExpression({ argument: expression_unary_plus$236_argument(input.argument), operator: 61 });
 };
-const expression_unary_receive$236 = (
+const expression_unary_plus$236 = (
+	input: ArmInput<PathInput<GoMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
+): ReturnType<typeof b.unaryExpression> => {
+	return commentedBuild(expression_unary_plus$236$body(input), input, commentNodes);
+};
+const expression_unary_receive$236$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.unary.receive', 'receive'>, expression_unary_receive$Slots>
 ): ReturnType<typeof b.unaryExpression> => {
 	refuseUnheld('expression.unary.receive', input, ['argument']);
 	return b.unaryExpression({ argument: expression_unary_receive$236_argument(input.argument), operator: 43 });
 };
-const expression_update_decrement$195 = (
+const expression_unary_receive$236 = (
+	input: ArmInput<PathInput<GoMap, 'expression.unary.receive', 'receive'>, expression_unary_receive$Slots>
+): ReturnType<typeof b.unaryExpression> => {
+	return commentedBuild(expression_unary_receive$236$body(input), input, commentNodes);
+};
+const expression_update_decrement$195$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
 ): ReturnType<typeof b.decStatement> => {
 	refuseUnheld('expression.update.decrement', input, ['argument']);
 	return b.decStatement(expression_update_decrement$195_argument(input.argument));
 };
-const expression_update_increment$194 = (
+const expression_update_decrement$195 = (
+	input: ArmInput<PathInput<GoMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
+): ReturnType<typeof b.decStatement> => {
+	return commentedBuild(expression_update_decrement$195$body(input), input, commentNodes);
+};
+const expression_update_increment$194$body = (
 	input: ArmInput<PathInput<GoMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
 ): ReturnType<typeof b.incStatement> => {
 	refuseUnheld('expression.update.increment', input, ['argument']);
 	return b.incStatement(expression_update_increment$194_argument(input.argument));
 };
-const file$145 = (input: ArmInput<PathInput<GoMap, 'file'>, file$Slots>): ReturnType<typeof b.sourceFile> => {
+const expression_update_increment$194 = (
+	input: ArmInput<PathInput<GoMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
+): ReturnType<typeof b.incStatement> => {
+	return commentedBuild(expression_update_increment$194$body(input), input, commentNodes);
+};
+const file$145$body = (input: ArmInput<PathInput<GoMap, 'file'>, file$Slots>): ReturnType<typeof b.sourceFile> => {
 	refuseUnheld('file', input, ['package', 'statements']);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
@@ -82260,15 +82990,24 @@ const file$145 = (input: ArmInput<PathInput<GoMap, 'file'>, file$Slots>): Return
 		package: input.package === undefined ? undefined : b.packageClause(file$145_package(input.package))
 	});
 };
-const identifier$1 = (input: PathInput<GoMap, 'identifier'>): ReturnType<typeof b.identifier> => {
+const file$145 = (input: ArmInput<PathInput<GoMap, 'file'>, file$Slots>): ReturnType<typeof b.sourceFile> => {
+	return commentedBuild(file$145$body(input), input, commentNodes);
+};
+const identifier$1$body = (input: PathInput<GoMap, 'identifier'>): ReturnType<typeof b.identifier> => {
 	refuseUnheld('identifier', input, ['$value']);
 	return b.identifier(typeof input === 'string' ? input : input.$value);
 };
-const identifier$249 = (input: PathInput<GoMap, 'identifier'>) => {
+const identifier$1 = (input: PathInput<GoMap, 'identifier'>): ReturnType<typeof b.identifier> => {
+	return commentedBuild(identifier$1$body(input), input, commentNodes);
+};
+const identifier$249$body = (input: PathInput<GoMap, 'identifier'>) => {
 	refuseUnheld('identifier', input, ['$value']);
 	return 249;
 };
-const identifier_qualified$238 = (
+const identifier$249 = (input: PathInput<GoMap, 'identifier'>) => {
+	return commentedBuild(identifier$249$body(input), input, commentNodes);
+};
+const identifier_qualified$238$body = (
 	input: PathInput<GoMap, 'identifier.qualified', 'qualified'>
 ): ReturnType<typeof b.qualifiedType> => {
 	refuseUnheld('identifier.qualified', input, ['name', 'qualifier']);
@@ -82280,17 +83019,28 @@ const identifier_qualified$238 = (
 		name: identifier_qualified$238_name(input.name)
 	});
 };
-const literal_boolean_false$248 = (input: PathInput<GoMap, 'literal.boolean.false', 'false'>) => {
+const identifier_qualified$238 = (
+	input: PathInput<GoMap, 'identifier.qualified', 'qualified'>
+): ReturnType<typeof b.qualifiedType> => {
+	return commentedBuild(identifier_qualified$238$body(input), input, commentNodes);
+};
+const literal_boolean_false$248$body = (input: PathInput<GoMap, 'literal.boolean.false', 'false'>) => {
 	refuseUnheld('literal.boolean.false', input, ['$value']);
 	refuseOtherValue('literal.boolean.false', input, false);
 	return 248;
 };
-const literal_boolean_true$247 = (input: PathInput<GoMap, 'literal.boolean.true', 'true'>) => {
+const literal_boolean_false$248 = (input: PathInput<GoMap, 'literal.boolean.false', 'false'>) => {
+	return commentedBuild(literal_boolean_false$248$body(input), input, commentNodes);
+};
+const literal_boolean_true$247$body = (input: PathInput<GoMap, 'literal.boolean.true', 'true'>) => {
 	refuseUnheld('literal.boolean.true', input, ['$value']);
 	refuseOtherValue('literal.boolean.true', input, true);
 	return 247;
 };
-const literal_character$129 = (
+const literal_boolean_true$247 = (input: PathInput<GoMap, 'literal.boolean.true', 'true'>) => {
+	return commentedBuild(literal_boolean_true$247$body(input), input, commentNodes);
+};
+const literal_character$129$body = (
 	input: PathInput<GoMap, 'literal.character', 'character'>
 ): ReturnType<typeof b.runeLiteralPlain> => {
 	refuseUnheld('literal.character', input, ['content']);
@@ -82298,7 +83048,12 @@ const literal_character$129 = (
 		input.content === undefined ? missing('literal.character.content') : literal_character$129_content(input.content)
 	);
 };
-const literal_character$130 = (
+const literal_character$129 = (
+	input: PathInput<GoMap, 'literal.character', 'character'>
+): ReturnType<typeof b.runeLiteralPlain> => {
+	return commentedBuild(literal_character$129$body(input), input, commentNodes);
+};
+const literal_character$130$body = (
 	input: PathInput<GoMap, 'literal.character', 'character'>
 ): ReturnType<typeof b.runeLiteralEscapedHex> => {
 	refuseUnheld('literal.character', input, ['content']);
@@ -82306,7 +83061,12 @@ const literal_character$130 = (
 		input.content === undefined ? missing('literal.character.content') : literal_character$130_content(input.content)
 	);
 };
-const literal_character$131 = (
+const literal_character$130 = (
+	input: PathInput<GoMap, 'literal.character', 'character'>
+): ReturnType<typeof b.runeLiteralEscapedHex> => {
+	return commentedBuild(literal_character$130$body(input), input, commentNodes);
+};
+const literal_character$131$body = (
 	input: PathInput<GoMap, 'literal.character', 'character'>
 ): ReturnType<typeof b.runeLiteralEscapedOctal> => {
 	refuseUnheld('literal.character', input, ['content']);
@@ -82314,7 +83074,12 @@ const literal_character$131 = (
 		input.content === undefined ? missing('literal.character.content') : literal_character$131_content(input.content)
 	);
 };
-const literal_character$132 = (
+const literal_character$131 = (
+	input: PathInput<GoMap, 'literal.character', 'character'>
+): ReturnType<typeof b.runeLiteralEscapedOctal> => {
+	return commentedBuild(literal_character$131$body(input), input, commentNodes);
+};
+const literal_character$132$body = (
 	input: PathInput<GoMap, 'literal.character', 'character'>
 ): ReturnType<typeof b.runeLiteralEscapedUnicodeFixed> => {
 	refuseUnheld('literal.character', input, ['content']);
@@ -82322,7 +83087,12 @@ const literal_character$132 = (
 		input.content === undefined ? missing('literal.character.content') : literal_character$132_content(input.content)
 	);
 };
-const literal_character$133 = (
+const literal_character$132 = (
+	input: PathInput<GoMap, 'literal.character', 'character'>
+): ReturnType<typeof b.runeLiteralEscapedUnicodeFixed> => {
+	return commentedBuild(literal_character$132$body(input), input, commentNodes);
+};
+const literal_character$133$body = (
 	input: PathInput<GoMap, 'literal.character', 'character'>
 ): ReturnType<typeof b.runeLiteralEscapedUnicodeWide> => {
 	refuseUnheld('literal.character', input, ['content']);
@@ -82330,7 +83100,12 @@ const literal_character$133 = (
 		input.content === undefined ? missing('literal.character.content') : literal_character$133_content(input.content)
 	);
 };
-const literal_character$134 = (
+const literal_character$133 = (
+	input: PathInput<GoMap, 'literal.character', 'character'>
+): ReturnType<typeof b.runeLiteralEscapedUnicodeWide> => {
+	return commentedBuild(literal_character$133$body(input), input, commentNodes);
+};
+const literal_character$134$body = (
 	input: PathInput<GoMap, 'literal.character', 'character'>
 ): ReturnType<typeof b.runeLiteralEscapedSimple> => {
 	refuseUnheld('literal.character', input, ['content']);
@@ -82338,11 +83113,19 @@ const literal_character$134 = (
 		input.content === undefined ? missing('literal.character.content') : literal_character$134_content(input.content)
 	);
 };
-const literal_null$246 = (input: PathInput<GoMap, 'literal.null', 'null'>) => {
+const literal_character$134 = (
+	input: PathInput<GoMap, 'literal.character', 'character'>
+): ReturnType<typeof b.runeLiteralEscapedSimple> => {
+	return commentedBuild(literal_character$134$body(input), input, commentNodes);
+};
+const literal_null$246$body = (input: PathInput<GoMap, 'literal.null', 'null'>) => {
 	refuseUnheld('literal.null', input);
 	return 246;
 };
-const literal_number_float$110 = (
+const literal_null$246 = (input: PathInput<GoMap, 'literal.null', 'null'>) => {
+	return commentedBuild(literal_null$246$body(input), input, commentNodes);
+};
+const literal_number_float$110$body = (
 	input: PathInput<GoMap, 'literal.number.float', 'float'>
 ): ReturnType<typeof b.floatLiteralPoint> => {
 	refuseUnheld('literal.number.float', input, ['$value']);
@@ -82367,7 +83150,12 @@ const literal_number_float$110 = (
 		exponent: parts.exponent
 	});
 };
-const literal_number_float$119 = (
+const literal_number_float$110 = (
+	input: PathInput<GoMap, 'literal.number.float', 'float'>
+): ReturnType<typeof b.floatLiteralPoint> => {
+	return commentedBuild(literal_number_float$110$body(input), input, commentNodes);
+};
+const literal_number_float$119$body = (
 	input: PathInput<GoMap, 'literal.number.float', 'float'>
 ): ReturnType<typeof b.imaginaryLiteralFloatPoint> => {
 	refuseUnheld('literal.number.float', input, ['$value'], ['imaginary']);
@@ -82392,21 +83180,36 @@ const literal_number_float$119 = (
 		exponent: parts.exponent
 	});
 };
-const literal_number_float_hex$113 = (
+const literal_number_float$119 = (
+	input: PathInput<GoMap, 'literal.number.float', 'float'>
+): ReturnType<typeof b.imaginaryLiteralFloatPoint> => {
+	return commentedBuild(literal_number_float$119$body(input), input, commentNodes);
+};
+const literal_number_float_hex$113$body = (
 	input: PathInput<GoMap, 'literal.number.float.hex', 'float.hex'>
 ): ReturnType<typeof b.floatLiteral.hex> => {
 	refuseUnheld('literal.number.float.hex', input, ['$value']);
 	if (typeof input.$value === 'bigint') return unnumbered('literal.number.float.hex', 'bigint');
 	return b.floatLiteral.hex(input.$value);
 };
-const literal_number_float_hex$122 = (
+const literal_number_float_hex$113 = (
+	input: PathInput<GoMap, 'literal.number.float.hex', 'float.hex'>
+): ReturnType<typeof b.floatLiteral.hex> => {
+	return commentedBuild(literal_number_float_hex$113$body(input), input, commentNodes);
+};
+const literal_number_float_hex$122$body = (
 	input: PathInput<GoMap, 'literal.number.float.hex', 'float.hex'>
 ): ReturnType<typeof b.imaginaryLiteralFloatHex> => {
 	refuseUnheld('literal.number.float.hex', input, ['$value'], ['imaginary']);
 	if (typeof input.$value === 'bigint') return unnumbered('literal.number.float.hex', 'bigint');
 	return b.imaginaryLiteralFloatHex(input.$value);
 };
-const literal_number_float_leading_point$111 = (
+const literal_number_float_hex$122 = (
+	input: PathInput<GoMap, 'literal.number.float.hex', 'float.hex'>
+): ReturnType<typeof b.imaginaryLiteralFloatHex> => {
+	return commentedBuild(literal_number_float_hex$122$body(input), input, commentNodes);
+};
+const literal_number_float_leading_point$111$body = (
 	input: PathInput<GoMap, 'literal.number.float.leading_point', 'leading_point'>
 ): ReturnType<typeof b.floatLiteralLeadingPoint> => {
 	refuseUnheld('literal.number.float.leading_point', input, ['$value']);
@@ -82425,7 +83228,12 @@ const literal_number_float_leading_point$111 = (
 		exponent: parts.exponent
 	});
 };
-const literal_number_float_leading_point$120 = (
+const literal_number_float_leading_point$111 = (
+	input: PathInput<GoMap, 'literal.number.float.leading_point', 'leading_point'>
+): ReturnType<typeof b.floatLiteralLeadingPoint> => {
+	return commentedBuild(literal_number_float_leading_point$111$body(input), input, commentNodes);
+};
+const literal_number_float_leading_point$120$body = (
 	input: PathInput<GoMap, 'literal.number.float.leading_point', 'leading_point'>
 ): ReturnType<typeof b.imaginaryLiteralFloatLeadingPoint> => {
 	refuseUnheld('literal.number.float.leading_point', input, ['$value'], ['imaginary']);
@@ -82448,7 +83256,12 @@ const literal_number_float_leading_point$120 = (
 		exponent: parts.exponent
 	});
 };
-const literal_number_float_scientific$112 = (
+const literal_number_float_leading_point$120 = (
+	input: PathInput<GoMap, 'literal.number.float.leading_point', 'leading_point'>
+): ReturnType<typeof b.imaginaryLiteralFloatLeadingPoint> => {
+	return commentedBuild(literal_number_float_leading_point$120$body(input), input, commentNodes);
+};
+const literal_number_float_scientific$112$body = (
 	input: PathInput<GoMap, 'literal.number.float.scientific', 'scientific'>
 ): ReturnType<typeof b.floatLiteralScientific> => {
 	refuseUnheld('literal.number.float.scientific', input, ['$value']);
@@ -82465,7 +83278,12 @@ const literal_number_float_scientific$112 = (
 		exponent: parts.exponent
 	});
 };
-const literal_number_float_scientific$121 = (
+const literal_number_float_scientific$112 = (
+	input: PathInput<GoMap, 'literal.number.float.scientific', 'scientific'>
+): ReturnType<typeof b.floatLiteralScientific> => {
+	return commentedBuild(literal_number_float_scientific$112$body(input), input, commentNodes);
+};
+const literal_number_float_scientific$121$body = (
 	input: PathInput<GoMap, 'literal.number.float.scientific', 'scientific'>
 ): ReturnType<typeof b.imaginaryLiteralFloatScientific> => {
 	refuseUnheld('literal.number.float.scientific', input, ['$value'], ['imaginary']);
@@ -82482,76 +83300,131 @@ const literal_number_float_scientific$121 = (
 		exponent: parts.exponent
 	});
 };
-const literal_number_integer$123 = (
+const literal_number_float_scientific$121 = (
+	input: PathInput<GoMap, 'literal.number.float.scientific', 'scientific'>
+): ReturnType<typeof b.imaginaryLiteralFloatScientific> => {
+	return commentedBuild(literal_number_float_scientific$121$body(input), input, commentNodes);
+};
+const literal_number_integer$123$body = (
 	input: PathInput<GoMap, 'literal.number.integer', 'integer'>
 ): ReturnType<typeof b.intLiteral.decimal> => {
 	refuseUnheld('literal.number.integer', input, ['$value']);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.intLiteral.decimal(value) : b.intLiteral.decimal(value);
 };
-const literal_number_integer_binary$124 = (
+const literal_number_integer$123 = (
+	input: PathInput<GoMap, 'literal.number.integer', 'integer'>
+): ReturnType<typeof b.intLiteral.decimal> => {
+	return commentedBuild(literal_number_integer$123$body(input), input, commentNodes);
+};
+const literal_number_integer_binary$124$body = (
 	input: PathInput<GoMap, 'literal.number.integer.binary', 'integer.binary'>
 ): ReturnType<typeof b.intLiteralBinary> => {
 	refuseUnheld('literal.number.integer.binary', input, ['$value']);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.intLiteralBinary(value) : b.intLiteralBinary(value);
 };
-const literal_number_integer_hex$125 = (
+const literal_number_integer_binary$124 = (
+	input: PathInput<GoMap, 'literal.number.integer.binary', 'integer.binary'>
+): ReturnType<typeof b.intLiteralBinary> => {
+	return commentedBuild(literal_number_integer_binary$124$body(input), input, commentNodes);
+};
+const literal_number_integer_hex$125$body = (
 	input: PathInput<GoMap, 'literal.number.integer.hex', 'integer.hex'>
 ): ReturnType<typeof b.intLiteralHex> => {
 	refuseUnheld('literal.number.integer.hex', input, ['$value']);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.intLiteralHex(value) : b.intLiteralHex(value);
 };
-const literal_number_integer_imaginary$115 = (
+const literal_number_integer_hex$125 = (
+	input: PathInput<GoMap, 'literal.number.integer.hex', 'integer.hex'>
+): ReturnType<typeof b.intLiteralHex> => {
+	return commentedBuild(literal_number_integer_hex$125$body(input), input, commentNodes);
+};
+const literal_number_integer_imaginary$115$body = (
 	input: PathInput<GoMap, 'literal.number.integer.imaginary', 'imaginary'>
 ): ReturnType<typeof b.imaginaryLiteralDecimal> => {
 	refuseUnheld('literal.number.integer.imaginary', input, ['$value']);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.imaginaryLiteralDecimal(value) : b.imaginaryLiteralDecimal(value);
 };
-const literal_number_integer_imaginary_binary$116 = (
+const literal_number_integer_imaginary$115 = (
+	input: PathInput<GoMap, 'literal.number.integer.imaginary', 'imaginary'>
+): ReturnType<typeof b.imaginaryLiteralDecimal> => {
+	return commentedBuild(literal_number_integer_imaginary$115$body(input), input, commentNodes);
+};
+const literal_number_integer_imaginary_binary$116$body = (
 	input: PathInput<GoMap, 'literal.number.integer.imaginary.binary', 'imaginary.binary'>
 ): ReturnType<typeof b.imaginaryLiteralBinary> => {
 	refuseUnheld('literal.number.integer.imaginary.binary', input, ['$value']);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.imaginaryLiteralBinary(value) : b.imaginaryLiteralBinary(value);
 };
-const literal_number_integer_imaginary_hex$118 = (
+const literal_number_integer_imaginary_binary$116 = (
+	input: PathInput<GoMap, 'literal.number.integer.imaginary.binary', 'imaginary.binary'>
+): ReturnType<typeof b.imaginaryLiteralBinary> => {
+	return commentedBuild(literal_number_integer_imaginary_binary$116$body(input), input, commentNodes);
+};
+const literal_number_integer_imaginary_hex$118$body = (
 	input: PathInput<GoMap, 'literal.number.integer.imaginary.hex', 'imaginary.hex'>
 ): ReturnType<typeof b.imaginaryLiteralHex> => {
 	refuseUnheld('literal.number.integer.imaginary.hex', input, ['$value']);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.imaginaryLiteralHex(value) : b.imaginaryLiteralHex(value);
 };
-const literal_number_integer_imaginary_octal$117 = (
+const literal_number_integer_imaginary_hex$118 = (
+	input: PathInput<GoMap, 'literal.number.integer.imaginary.hex', 'imaginary.hex'>
+): ReturnType<typeof b.imaginaryLiteralHex> => {
+	return commentedBuild(literal_number_integer_imaginary_hex$118$body(input), input, commentNodes);
+};
+const literal_number_integer_imaginary_octal$117$body = (
 	input: PathInput<GoMap, 'literal.number.integer.imaginary.octal', 'imaginary.octal'>
 ): ReturnType<typeof b.imaginaryLiteralOctal> => {
 	refuseUnheld('literal.number.integer.imaginary.octal', input, ['$value']);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.imaginaryLiteralOctal(value) : b.imaginaryLiteralOctal(value);
 };
-const literal_number_integer_octal$126 = (
+const literal_number_integer_imaginary_octal$117 = (
+	input: PathInput<GoMap, 'literal.number.integer.imaginary.octal', 'imaginary.octal'>
+): ReturnType<typeof b.imaginaryLiteralOctal> => {
+	return commentedBuild(literal_number_integer_imaginary_octal$117$body(input), input, commentNodes);
+};
+const literal_number_integer_octal$126$body = (
 	input: PathInput<GoMap, 'literal.number.integer.octal', 'integer.octal'>
 ): ReturnType<typeof b.intLiteralOctalPrefixed> => {
 	refuseUnheld('literal.number.integer.octal', input, ['$value']);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.intLiteralOctalPrefixed(value) : b.intLiteralOctalPrefixed(value);
 };
-const literal_string$240 = (
+const literal_number_integer_octal$126 = (
+	input: PathInput<GoMap, 'literal.number.integer.octal', 'integer.octal'>
+): ReturnType<typeof b.intLiteralOctalPrefixed> => {
+	return commentedBuild(literal_number_integer_octal$126$body(input), input, commentNodes);
+};
+const literal_string$240$body = (
 	input: PathInput<GoMap, 'literal.string', 'string'>
 ): ReturnType<typeof b.interpretedStringLiteral> => {
 	refuseUnheld('literal.string', input, ['elements']);
 	return b.interpretedStringLiteral(...(input.elements ?? []).map(literal_string$240_elements));
 };
-const literal_string_escape$105 = (
+const literal_string$240 = (
+	input: PathInput<GoMap, 'literal.string', 'string'>
+): ReturnType<typeof b.interpretedStringLiteral> => {
+	return commentedBuild(literal_string$240$body(input), input, commentNodes);
+};
+const literal_string_escape$105$body = (
 	input: PathInput<GoMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceSimple> => {
 	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	const text = input.$value;
 	return b.escapeSequenceSimple(text);
 };
-const literal_string_escape$106 = (
+const literal_string_escape$105 = (
+	input: PathInput<GoMap, 'literal.string.escape', 'escape'>
+): ReturnType<typeof b.escapeSequenceSimple> => {
+	return commentedBuild(literal_string_escape$105$body(input), input, commentNodes);
+};
+const literal_string_escape$106$body = (
 	input: PathInput<GoMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceOctal> => {
 	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
@@ -82559,45 +83432,78 @@ const literal_string_escape$106 = (
 	if (typeof text !== 'string') return unbuilt('literal.string.escape.$value', text);
 	return b.escapeSequenceOctal(text);
 };
-const literal_string_escape$107 = (
+const literal_string_escape$106 = (
+	input: PathInput<GoMap, 'literal.string.escape', 'escape'>
+): ReturnType<typeof b.escapeSequenceOctal> => {
+	return commentedBuild(literal_string_escape$106$body(input), input, commentNodes);
+};
+const literal_string_escape$107$body = (
 	input: PathInput<GoMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceHex> => {
 	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	const text = input.$value;
 	return b.escapeSequenceHex(text);
 };
-const literal_string_escape$108 = (
+const literal_string_escape$107 = (
+	input: PathInput<GoMap, 'literal.string.escape', 'escape'>
+): ReturnType<typeof b.escapeSequenceHex> => {
+	return commentedBuild(literal_string_escape$107$body(input), input, commentNodes);
+};
+const literal_string_escape$108$body = (
 	input: PathInput<GoMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceUnicodeFixed> => {
 	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	const text = input.$value;
 	return b.escapeSequenceUnicodeFixed(text);
 };
-const literal_string_escape$109 = (
+const literal_string_escape$108 = (
+	input: PathInput<GoMap, 'literal.string.escape', 'escape'>
+): ReturnType<typeof b.escapeSequenceUnicodeFixed> => {
+	return commentedBuild(literal_string_escape$108$body(input), input, commentNodes);
+};
+const literal_string_escape$109$body = (
 	input: PathInput<GoMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceUnicodeWide> => {
 	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	const text = input.$value;
 	return b.escapeSequenceUnicodeWide(text);
 };
-const literal_string_raw$239 = (
+const literal_string_escape$109 = (
+	input: PathInput<GoMap, 'literal.string.escape', 'escape'>
+): ReturnType<typeof b.escapeSequenceUnicodeWide> => {
+	return commentedBuild(literal_string_escape$109$body(input), input, commentNodes);
+};
+const literal_string_raw$239$body = (
 	input: PathInput<GoMap, 'literal.string.raw', 'raw'>
 ): ReturnType<typeof b.rawStringLiteral> => {
 	refuseUnheld('literal.string.raw', input, ['$value']);
 	const text = input.$value;
 	return b.rawStringLiteral(b.rawStringLiteralContent(text));
 };
-const literal_string_text$87 = (
+const literal_string_raw$239 = (
+	input: PathInput<GoMap, 'literal.string.raw', 'raw'>
+): ReturnType<typeof b.rawStringLiteral> => {
+	return commentedBuild(literal_string_raw$239$body(input), input, commentNodes);
+};
+const literal_string_text$87$body = (
 	input: PathInput<GoMap, 'literal.string.text', 'text'>
 ): ReturnType<typeof b.interpretedStringLiteralContent> => {
 	refuseUnheld('literal.string.text', input, ['$value'], [], [], literal_string_text$lacked);
 	return b.interpretedStringLiteralContent(typeof input === 'string' ? input : input.$value);
 };
-const pattern_wildcard$7 = (input: PathInput<GoMap, 'pattern.wildcard'>) => {
+const literal_string_text$87 = (
+	input: PathInput<GoMap, 'literal.string.text', 'text'>
+): ReturnType<typeof b.interpretedStringLiteralContent> => {
+	return commentedBuild(literal_string_text$87$body(input), input, commentNodes);
+};
+const pattern_wildcard$7$body = (input: PathInput<GoMap, 'pattern.wildcard'>) => {
 	refuseUnheld('pattern.wildcard', input);
 	return 7;
 };
-const statement_block$186 = (
+const pattern_wildcard$7 = (input: PathInput<GoMap, 'pattern.wildcard'>) => {
+	return commentedBuild(pattern_wildcard$7$body(input), input, commentNodes);
+};
+const statement_block$186$body = (
 	input: ArmInput<PathInput<GoMap, 'statement.block', 'block'>, statement_block$Slots>
 ): ReturnType<typeof b.block> => {
 	refuseUnheld('statement.block', input, ['statements']);
@@ -82612,43 +83518,79 @@ const statement_block$186 = (
 				)
 	);
 };
-const statement_break$201 = (
+const statement_block$186 = (
+	input: ArmInput<PathInput<GoMap, 'statement.block', 'block'>, statement_block$Slots>
+): ReturnType<typeof b.block> => {
+	return commentedBuild(statement_block$186$body(input), input, commentNodes);
+};
+const statement_break$201$body = (
 	input: PathInput<GoMap, 'statement.break', 'break'>
 ): ReturnType<typeof b.breakStatement> => {
 	refuseUnheld('statement.break', input, ['label']);
 	return b.breakStatement(input.label === undefined ? undefined : statement_break$201_label(input.label));
 };
-const statement_continue$202 = (
+const statement_break$201 = (
+	input: PathInput<GoMap, 'statement.break', 'break'>
+): ReturnType<typeof b.breakStatement> => {
+	return commentedBuild(statement_break$201$body(input), input, commentNodes);
+};
+const statement_continue$202$body = (
 	input: PathInput<GoMap, 'statement.continue', 'continue'>
 ): ReturnType<typeof b.continueStatement> => {
 	refuseUnheld('statement.continue', input, ['label']);
 	return b.continueStatement(input.label === undefined ? undefined : statement_continue$202_label(input.label));
 };
-const statement_defer$206 = (
+const statement_continue$202 = (
+	input: PathInput<GoMap, 'statement.continue', 'continue'>
+): ReturnType<typeof b.continueStatement> => {
+	return commentedBuild(statement_continue$202$body(input), input, commentNodes);
+};
+const statement_defer$206$body = (
 	input: ArmInput<PathInput<GoMap, 'statement.defer', 'defer'>, statement_defer$Slots>
 ): ReturnType<typeof b.deferStatement> => {
 	refuseUnheld('statement.defer', input, ['call']);
 	return b.deferStatement(statement_defer$206_call(input.call));
 };
-const statement_empty$189 = (input: PathInput<GoMap, 'statement.empty'>) => {
+const statement_defer$206 = (
+	input: ArmInput<PathInput<GoMap, 'statement.defer', 'defer'>, statement_defer$Slots>
+): ReturnType<typeof b.deferStatement> => {
+	return commentedBuild(statement_defer$206$body(input), input, commentNodes);
+};
+const statement_empty$189$body = (input: PathInput<GoMap, 'statement.empty'>) => {
 	refuseUnheld('statement.empty', input);
 	return 189;
 };
-const statement_fallthrough$200 = (input: PathInput<GoMap, 'statement.fallthrough'>) => {
+const statement_empty$189 = (input: PathInput<GoMap, 'statement.empty'>) => {
+	return commentedBuild(statement_empty$189$body(input), input, commentNodes);
+};
+const statement_fallthrough$200$body = (input: PathInput<GoMap, 'statement.fallthrough'>) => {
 	refuseUnheld('statement.fallthrough', input);
 	return 200;
 };
-const statement_go$205 = (
+const statement_fallthrough$200 = (input: PathInput<GoMap, 'statement.fallthrough'>) => {
+	return commentedBuild(statement_fallthrough$200$body(input), input, commentNodes);
+};
+const statement_go$205$body = (
 	input: ArmInput<PathInput<GoMap, 'statement.go', 'go'>, statement_go$Slots>
 ): ReturnType<typeof b.goStatement> => {
 	refuseUnheld('statement.go', input, ['call']);
 	return b.goStatement(statement_go$205_call(input.call));
 };
-const statement_goto$203 = (input: PathInput<GoMap, 'statement.goto', 'goto'>): ReturnType<typeof b.gotoStatement> => {
+const statement_go$205 = (
+	input: ArmInput<PathInput<GoMap, 'statement.go', 'go'>, statement_go$Slots>
+): ReturnType<typeof b.goStatement> => {
+	return commentedBuild(statement_go$205$body(input), input, commentNodes);
+};
+const statement_goto$203$body = (
+	input: PathInput<GoMap, 'statement.goto', 'goto'>
+): ReturnType<typeof b.gotoStatement> => {
 	refuseUnheld('statement.goto', input, ['label']);
 	return b.gotoStatement(statement_goto$203_label(input.label));
 };
-const statement_if$207 = (
+const statement_goto$203 = (input: PathInput<GoMap, 'statement.goto', 'goto'>): ReturnType<typeof b.gotoStatement> => {
+	return commentedBuild(statement_goto$203$body(input), input, commentNodes);
+};
+const statement_if$207$body = (
 	input: ArmInput<PathInput<GoMap, 'statement.if', 'if'>, statement_if$Slots>
 ): ReturnType<typeof b.ifStatement> => {
 	refuseUnheld('statement.if', input, ['alternative', 'condition', 'initializer', 'statements']);
@@ -82697,7 +83639,12 @@ const statement_if$207 = (
 					)
 	});
 };
-const statement_import$147 = (
+const statement_if$207 = (
+	input: ArmInput<PathInput<GoMap, 'statement.if', 'if'>, statement_if$Slots>
+): ReturnType<typeof b.ifStatement> => {
+	return commentedBuild(statement_if$207$body(input), input, commentNodes);
+};
+const statement_import$147$body = (
 	input: PathInput<GoMap, 'statement.import', 'import'>
 ): ReturnType<typeof b.importDeclaration> => {
 	refuseUnheld('statement.import', input, ['names']);
@@ -82717,7 +83664,12 @@ const statement_import$147 = (
 				)
 	);
 };
-const statement_labeled$198 = (
+const statement_import$147 = (
+	input: PathInput<GoMap, 'statement.import', 'import'>
+): ReturnType<typeof b.importDeclaration> => {
+	return commentedBuild(statement_import$147$body(input), input, commentNodes);
+};
+const statement_labeled$198$body = (
 	input: ArmInput<PathInput<GoMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
 ): ReturnType<typeof b.labeledStatement> => {
 	refuseUnheld('statement.labeled', input, ['body', 'label']);
@@ -82726,13 +83678,23 @@ const statement_labeled$198 = (
 		body: input.body === undefined ? missing('statement.labeled.body') : statement_labeled$198_body(input.body)
 	});
 };
-const statement_labeled$199 = (
+const statement_labeled$198 = (
+	input: ArmInput<PathInput<GoMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
+): ReturnType<typeof b.labeledStatement> => {
+	return commentedBuild(statement_labeled$198$body(input), input, commentNodes);
+};
+const statement_labeled$199$body = (
 	input: ArmInput<PathInput<GoMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
 ): ReturnType<typeof b.emptyLabeledStatement> => {
 	refuseUnheld('statement.labeled', input, ['label']);
 	return b.emptyLabeledStatement(statement_labeled$199_label(input.label));
 };
-const statement_loop$282 = (
+const statement_labeled$199 = (
+	input: ArmInput<PathInput<GoMap, 'statement.labeled', 'labeled'>, statement_labeled$Slots>
+): ReturnType<typeof b.emptyLabeledStatement> => {
+	return commentedBuild(statement_labeled$199$body(input), input, commentNodes);
+};
+const statement_loop$282$body = (
 	input: ArmInput<PathInput<GoMap, 'statement.loop', 'loop'>, statement_loop$Slots>
 ): ReturnType<typeof b.forStatementBare> => {
 	refuseUnheld('statement.loop', input, ['statements']);
@@ -82749,7 +83711,12 @@ const statement_loop$282 = (
 		)
 	);
 };
-const statement_loop_counted$284 = (
+const statement_loop$282 = (
+	input: ArmInput<PathInput<GoMap, 'statement.loop', 'loop'>, statement_loop$Slots>
+): ReturnType<typeof b.forStatementBare> => {
+	return commentedBuild(statement_loop$282$body(input), input, commentNodes);
+};
+const statement_loop_counted$284$body = (
 	input: ArmInput<PathInput<GoMap, 'statement.loop.counted', 'counted'>, statement_loop_counted$Slots>
 ): ReturnType<typeof b.forStatementClause> => {
 	refuseUnheld(
@@ -82779,7 +83746,12 @@ const statement_loop_counted$284 = (
 		)
 	});
 };
-const statement_loop_for_each$285 = (
+const statement_loop_counted$284 = (
+	input: ArmInput<PathInput<GoMap, 'statement.loop.counted', 'counted'>, statement_loop_counted$Slots>
+): ReturnType<typeof b.forStatementClause> => {
+	return commentedBuild(statement_loop_counted$284$body(input), input, commentNodes);
+};
+const statement_loop_for_each$285$body = (
 	input: ArmInput<PathInput<GoMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
 ): ReturnType<typeof b.forStatementRange> => {
 	refuseUnheld(
@@ -82866,7 +83838,12 @@ const statement_loop_for_each$285 = (
 		});
 	throw noFormBuildsError('go', 'statement.loop.for_each', input, []);
 };
-const statement_loop_while$283 = (
+const statement_loop_for_each$285 = (
+	input: ArmInput<PathInput<GoMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
+): ReturnType<typeof b.forStatementRange> => {
+	return commentedBuild(statement_loop_for_each$285$body(input), input, commentNodes);
+};
+const statement_loop_while$283$body = (
 	input: ArmInput<PathInput<GoMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
 ): ReturnType<typeof b.forStatementCondition> => {
 	refuseUnheld('statement.loop.while', input, ['condition', 'statements'], [], [], statement_loop_while$lacked);
@@ -82884,7 +83861,12 @@ const statement_loop_while$283 = (
 		)
 	});
 };
-const statement_return$204 = (
+const statement_loop_while$283 = (
+	input: ArmInput<PathInput<GoMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
+): ReturnType<typeof b.forStatementCondition> => {
+	return commentedBuild(statement_loop_while$283$body(input), input, commentNodes);
+};
+const statement_return$204$body = (
 	input: ArmInput<PathInput<GoMap, 'statement.return', 'return'>, statement_return$Slots>
 ): ReturnType<typeof b.returnStatement> => {
 	refuseUnheld('statement.return', input, ['values']);
@@ -82899,14 +83881,24 @@ const statement_return$204 = (
 				)
 	);
 };
-const statement_select$217 = (
+const statement_return$204 = (
+	input: ArmInput<PathInput<GoMap, 'statement.return', 'return'>, statement_return$Slots>
+): ReturnType<typeof b.returnStatement> => {
+	return commentedBuild(statement_return$204$body(input), input, commentNodes);
+};
+const statement_select$217$body = (
 	input: ArmInput<PathInput<GoMap, 'statement.select', 'select'>, statement_select$Slots>
 ): ReturnType<typeof b.selectStatement> => {
 	refuseUnheld('statement.select', input, ['cases']);
 	if (input.cases === undefined) return missing('statement.select.cases');
 	return b.selectStatement(...(input.cases ?? []).map(statement_select$217_cases));
 };
-const statement_send$192 = (
+const statement_select$217 = (
+	input: ArmInput<PathInput<GoMap, 'statement.select', 'select'>, statement_select$Slots>
+): ReturnType<typeof b.selectStatement> => {
+	return commentedBuild(statement_select$217$body(input), input, commentNodes);
+};
+const statement_send$192$body = (
 	input: ArmInput<PathInput<GoMap, 'statement.send', 'send'>, statement_send$Slots>
 ): ReturnType<typeof b.sendStatement> => {
 	refuseUnheld('statement.send', input, ['channel', 'value']);
@@ -82915,7 +83907,12 @@ const statement_send$192 = (
 		value: statement_send$192_value(input.value)
 	});
 };
-const statement_switch$211 = (
+const statement_send$192 = (
+	input: ArmInput<PathInput<GoMap, 'statement.send', 'send'>, statement_send$Slots>
+): ReturnType<typeof b.sendStatement> => {
+	return commentedBuild(statement_send$192$body(input), input, commentNodes);
+};
+const statement_switch$211$body = (
 	input: ArmInput<PathInput<GoMap, 'statement.switch', 'switch'>, statement_switch$Slots>
 ): ReturnType<typeof b.expressionSwitchStatement> => {
 	refuseUnheld('statement.switch', input, ['cases', 'initializer', 'value']);
@@ -82926,7 +83923,12 @@ const statement_switch$211 = (
 		cases: (input.cases ?? []).map(statement_switch$211_cases)
 	});
 };
-const statement_switch_type$214 = (
+const statement_switch$211 = (
+	input: ArmInput<PathInput<GoMap, 'statement.switch', 'switch'>, statement_switch$Slots>
+): ReturnType<typeof b.expressionSwitchStatement> => {
+	return commentedBuild(statement_switch$211$body(input), input, commentNodes);
+};
+const statement_switch_type$214$body = (
 	input: ArmInput<PathInput<GoMap, 'statement.switch.type', 'type'>, statement_switch_type$Slots>
 ): ReturnType<typeof b.typeSwitchStatement> => {
 	refuseUnheld('statement.switch.type', input, ['cases', 'initializer', 'name', 'value']);
@@ -82939,25 +83941,45 @@ const statement_switch_type$214 = (
 		cases: (input.cases ?? []).map(statement_switch_type$214_cases)
 	});
 };
-const type_channel$274 = (
+const statement_switch_type$214 = (
+	input: ArmInput<PathInput<GoMap, 'statement.switch.type', 'type'>, statement_switch_type$Slots>
+): ReturnType<typeof b.typeSwitchStatement> => {
+	return commentedBuild(statement_switch_type$214$body(input), input, commentNodes);
+};
+const type_channel$274$body = (
 	input: ArmInput<PathInput<GoMap, 'type.channel', 'channel'>, type_channel$Slots>
 ): ReturnType<typeof b.channelTypeBidirectional> => {
 	refuseUnheld('type.channel', input, ['element']);
 	return b.channelTypeBidirectional(type_channel$274_element(input.element));
 };
-const type_channel_receive_only$276 = (
+const type_channel$274 = (
+	input: ArmInput<PathInput<GoMap, 'type.channel', 'channel'>, type_channel$Slots>
+): ReturnType<typeof b.channelTypeBidirectional> => {
+	return commentedBuild(type_channel$274$body(input), input, commentNodes);
+};
+const type_channel_receive_only$276$body = (
 	input: ArmInput<PathInput<GoMap, 'type.channel.receive_only', 'receive_only'>, type_channel_receive_only$Slots>
 ): ReturnType<typeof b.channelTypeReceiveOnly> => {
 	refuseUnheld('type.channel.receive_only', input, ['element']);
 	return b.channelTypeReceiveOnly(type_channel_receive_only$276_element(input.element));
 };
-const type_channel_send_only$275 = (
+const type_channel_receive_only$276 = (
+	input: ArmInput<PathInput<GoMap, 'type.channel.receive_only', 'receive_only'>, type_channel_receive_only$Slots>
+): ReturnType<typeof b.channelTypeReceiveOnly> => {
+	return commentedBuild(type_channel_receive_only$276$body(input), input, commentNodes);
+};
+const type_channel_send_only$275$body = (
 	input: ArmInput<PathInput<GoMap, 'type.channel.send_only', 'send_only'>, type_channel_send_only$Slots>
 ): ReturnType<typeof b.channelTypeSendOnly> => {
 	refuseUnheld('type.channel.send_only', input, ['element']);
 	return b.channelTypeSendOnly(type_channel_send_only$275_element(input.element));
 };
-const type_declaration_interface$180 = (
+const type_channel_send_only$275 = (
+	input: ArmInput<PathInput<GoMap, 'type.channel.send_only', 'send_only'>, type_channel_send_only$Slots>
+): ReturnType<typeof b.channelTypeSendOnly> => {
+	return commentedBuild(type_channel_send_only$275$body(input), input, commentNodes);
+};
+const type_declaration_interface$180$body = (
 	input: ArmInput<PathInput<GoMap, 'type.declaration.interface', 'interface'>, type_declaration_interface$Slots>
 ): ReturnType<typeof b.interfaceType> => {
 	refuseUnheld('type.declaration.interface', input, ['extends', 'members']);
@@ -82983,7 +84005,12 @@ const type_declaration_interface$180 = (
 						])
 			);
 };
-const type_expression_binary_logical_or$302$182 = (
+const type_declaration_interface$180 = (
+	input: ArmInput<PathInput<GoMap, 'type.declaration.interface', 'interface'>, type_declaration_interface$Slots>
+): ReturnType<typeof b.interfaceType> => {
+	return commentedBuild(type_declaration_interface$180$body(input), input, commentNodes);
+};
+const type_expression_binary_logical_or$302$182$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'type.expression.binary.logical.or', 'or'>,
 		type_expression_binary_logical_or$302$182$Slots
@@ -82999,7 +84026,15 @@ const type_expression_binary_logical_or$302$182 = (
 		)
 	);
 };
-const type_expression_binary_logical_or$302$331 = (
+const type_expression_binary_logical_or$302$182 = (
+	input: ArmInput<
+		PathInput<GoMap, 'type.expression.binary.logical.or', 'or'>,
+		type_expression_binary_logical_or$302$182$Slots
+	>
+): ReturnType<typeof b.typeElem.union> => {
+	return commentedBuild(type_expression_binary_logical_or$302$182$body(input), input, commentNodes);
+};
+const type_expression_binary_logical_or$302$331$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'type.expression.binary.logical.or', 'or'>,
 		type_expression_binary_logical_or$302$331$Slots
@@ -83015,7 +84050,15 @@ const type_expression_binary_logical_or$302$331 = (
 		)
 	);
 };
-const type_expression_collection_list$175 = (
+const type_expression_binary_logical_or$302$331 = (
+	input: ArmInput<
+		PathInput<GoMap, 'type.expression.binary.logical.or', 'or'>,
+		type_expression_binary_logical_or$302$331$Slots
+	>
+): ReturnType<typeof b.typeConstraint.union> => {
+	return commentedBuild(type_expression_binary_logical_or$302$331$body(input), input, commentNodes);
+};
+const type_expression_collection_list$175$body = (
 	input: ArmInput<PathInput<GoMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
 ): ReturnType<typeof b.sliceType> => {
 	refuseUnheld('type.expression.collection.list', input, ['element'], [], [], type_expression_collection_list$lacked);
@@ -83025,7 +84068,12 @@ const type_expression_collection_list$175 = (
 			: type_expression_collection_list$175_element(input.element)
 	);
 };
-const type_expression_collection_list_sized$173 = (
+const type_expression_collection_list$175 = (
+	input: ArmInput<PathInput<GoMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
+): ReturnType<typeof b.sliceType> => {
+	return commentedBuild(type_expression_collection_list$175$body(input), input, commentNodes);
+};
+const type_expression_collection_list_sized$173$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'type.expression.collection.list.sized', 'sized'>,
 		type_expression_collection_list_sized$Slots
@@ -83050,7 +84098,15 @@ const type_expression_collection_list_sized$173 = (
 				: type_expression_collection_list_sized$173_element(input.element)
 	});
 };
-const type_expression_collection_list_sized$174 = (
+const type_expression_collection_list_sized$173 = (
+	input: ArmInput<
+		PathInput<GoMap, 'type.expression.collection.list.sized', 'sized'>,
+		type_expression_collection_list_sized$Slots
+	>
+): ReturnType<typeof b.arrayType> => {
+	return commentedBuild(type_expression_collection_list_sized$173$body(input), input, commentNodes);
+};
+const type_expression_collection_list_sized$174$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'type.expression.collection.list.sized', 'sized'>,
 		type_expression_collection_list_sized$Slots
@@ -83070,7 +84126,15 @@ const type_expression_collection_list_sized$174 = (
 			: type_expression_collection_list_sized$174_element(input.element)
 	);
 };
-const type_expression_collection_map$183 = (
+const type_expression_collection_list_sized$174 = (
+	input: ArmInput<
+		PathInput<GoMap, 'type.expression.collection.list.sized', 'sized'>,
+		type_expression_collection_list_sized$Slots
+	>
+): ReturnType<typeof b.implicitLengthArrayType> => {
+	return commentedBuild(type_expression_collection_list_sized$174$body(input), input, commentNodes);
+};
+const type_expression_collection_map$183$body = (
 	input: ArmInput<PathInput<GoMap, 'type.expression.collection.map', 'map'>, type_expression_collection_map$Slots>
 ): ReturnType<typeof b.mapType> => {
 	refuseUnheld('type.expression.collection.map', input, ['key', 'value']);
@@ -83079,7 +84143,12 @@ const type_expression_collection_map$183 = (
 		value: type_expression_collection_map$183_value(input.value)
 	});
 };
-const type_expression_collection_object$176 = (
+const type_expression_collection_map$183 = (
+	input: ArmInput<PathInput<GoMap, 'type.expression.collection.map', 'map'>, type_expression_collection_map$Slots>
+): ReturnType<typeof b.mapType> => {
+	return commentedBuild(type_expression_collection_map$183$body(input), input, commentNodes);
+};
+const type_expression_collection_object$176$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'type.expression.collection.object', 'object'>,
 		type_expression_collection_object$Slots
@@ -83097,7 +84166,15 @@ const type_expression_collection_object$176 = (
 				)
 	);
 };
-const type_expression_function$185 = (
+const type_expression_collection_object$176 = (
+	input: ArmInput<
+		PathInput<GoMap, 'type.expression.collection.object', 'object'>,
+		type_expression_collection_object$Slots
+	>
+): ReturnType<typeof b.structType> => {
+	return commentedBuild(type_expression_collection_object$176$body(input), input, commentNodes);
+};
+const type_expression_function$185$body = (
 	input: ArmInput<PathInput<GoMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
 ): ReturnType<typeof b.functionType> => {
 	refuseUnheld('type.expression.function', input, ['parameters', 'results'], [], [], type_expression_function$lacked);
@@ -83140,7 +84217,12 @@ const type_expression_function$185 = (
 				)
 	});
 };
-const type_expression_instantiation$170 = (
+const type_expression_function$185 = (
+	input: ArmInput<PathInput<GoMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
+): ReturnType<typeof b.functionType> => {
+	return commentedBuild(type_expression_function$185$body(input), input, commentNodes);
+};
+const type_expression_instantiation$170$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'type.expression.instantiation', 'instantiation'>,
 		type_expression_instantiation$Slots
@@ -83164,7 +84246,15 @@ const type_expression_instantiation$170 = (
 		)
 	});
 };
-const type_expression_parenthesized$168 = (
+const type_expression_instantiation$170 = (
+	input: ArmInput<
+		PathInput<GoMap, 'type.expression.instantiation', 'instantiation'>,
+		type_expression_instantiation$Slots
+	>
+): ReturnType<typeof b.genericType> => {
+	return commentedBuild(type_expression_instantiation$170$body(input), input, commentNodes);
+};
+const type_expression_parenthesized$168$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'type.expression.parenthesized', 'parenthesized'>,
 		type_expression_parenthesized$Slots
@@ -83173,19 +84263,37 @@ const type_expression_parenthesized$168 = (
 	refuseUnheld('type.expression.parenthesized', input, ['type']);
 	return b.parenthesizedType(type_expression_parenthesized$168_type(input.type));
 };
-const type_expression_reference$172 = (
+const type_expression_parenthesized$168 = (
+	input: ArmInput<
+		PathInput<GoMap, 'type.expression.parenthesized', 'parenthesized'>,
+		type_expression_parenthesized$Slots
+	>
+): ReturnType<typeof b.parenthesizedType> => {
+	return commentedBuild(type_expression_parenthesized$168$body(input), input, commentNodes);
+};
+const type_expression_reference$172$body = (
 	input: ArmInput<PathInput<GoMap, 'type.expression.reference', 'reference'>, type_expression_reference$303_172$Slots>
 ): Built$PointerType.Bound => {
 	refuseUnheld('type.expression.reference', input, ['type']);
 	return b.pointerType(type_expression_reference$172_type(input.type));
 };
-const type_expression_reference$303 = (
+const type_expression_reference$172 = (
+	input: ArmInput<PathInput<GoMap, 'type.expression.reference', 'reference'>, type_expression_reference$303_172$Slots>
+): Built$PointerType.Bound => {
+	return commentedBuild(type_expression_reference$172$body(input), input, commentNodes);
+};
+const type_expression_reference$303$body = (
 	input: ArmInput<PathInput<GoMap, 'type.expression.reference', 'reference'>, type_expression_reference$303_172$Slots>
 ): SupertypeSurface<PointerType$303, BoundByKindId> => {
 	refuseUnheld('type.expression.reference', input, ['type']);
 	return b.pointerType(type_expression_reference$303_type(input.type));
 };
-const type_expression_unary_underlying$177 = (
+const type_expression_reference$303 = (
+	input: ArmInput<PathInput<GoMap, 'type.expression.reference', 'reference'>, type_expression_reference$303_172$Slots>
+): SupertypeSurface<PointerType$303, BoundByKindId> => {
+	return commentedBuild(type_expression_reference$303$body(input), input, commentNodes);
+};
+const type_expression_unary_underlying$177$body = (
 	input: ArmInput<
 		PathInput<GoMap, 'type.expression.unary.underlying', 'underlying'>,
 		type_expression_unary_underlying$Slots
@@ -83194,133 +84302,237 @@ const type_expression_unary_underlying$177 = (
 	refuseUnheld('type.expression.unary.underlying', input, ['type']);
 	return b.negatedType(type_expression_unary_underlying$177_type(input.type));
 };
-const type_primitive$15 = (input: PathInput<GoMap, 'type.primitive'>) => {
+const type_expression_unary_underlying$177 = (
+	input: ArmInput<
+		PathInput<GoMap, 'type.expression.unary.underlying', 'underlying'>,
+		type_expression_unary_underlying$Slots
+	>
+): ReturnType<typeof b.negatedType> => {
+	return commentedBuild(type_expression_unary_underlying$177$body(input), input, commentNodes);
+};
+const type_primitive$15$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 15;
 };
-const type_primitive$16 = (input: PathInput<GoMap, 'type.primitive'>) => {
+const type_primitive$15 = (input: PathInput<GoMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$15$body(input), input, commentNodes);
+};
+const type_primitive$16$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 16;
 };
-const type_primitive$17 = (input: PathInput<GoMap, 'type.primitive'>) => {
+const type_primitive$16 = (input: PathInput<GoMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$16$body(input), input, commentNodes);
+};
+const type_primitive$17$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 17;
 };
-const type_primitive$18 = (input: PathInput<GoMap, 'type.primitive'>) => {
+const type_primitive$17 = (input: PathInput<GoMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$17$body(input), input, commentNodes);
+};
+const type_primitive$18$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 18;
 };
-const type_primitive$19 = (input: PathInput<GoMap, 'type.primitive'>) => {
+const type_primitive$18 = (input: PathInput<GoMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$18$body(input), input, commentNodes);
+};
+const type_primitive$19$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 19;
 };
-const type_primitive$20 = (input: PathInput<GoMap, 'type.primitive'>) => {
+const type_primitive$19 = (input: PathInput<GoMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$19$body(input), input, commentNodes);
+};
+const type_primitive$20$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 20;
 };
-const type_primitive$21 = (input: PathInput<GoMap, 'type.primitive'>) => {
+const type_primitive$20 = (input: PathInput<GoMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$20$body(input), input, commentNodes);
+};
+const type_primitive$21$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 21;
 };
-const type_primitive$22 = (input: PathInput<GoMap, 'type.primitive'>) => {
+const type_primitive$21 = (input: PathInput<GoMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$21$body(input), input, commentNodes);
+};
+const type_primitive$22$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 22;
 };
-const type_primitive$23 = (input: PathInput<GoMap, 'type.primitive'>) => {
+const type_primitive$22 = (input: PathInput<GoMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$22$body(input), input, commentNodes);
+};
+const type_primitive$23$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 23;
 };
-const type_primitive$24 = (input: PathInput<GoMap, 'type.primitive'>) => {
+const type_primitive$23 = (input: PathInput<GoMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$23$body(input), input, commentNodes);
+};
+const type_primitive$24$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 24;
 };
-const type_primitive$25 = (input: PathInput<GoMap, 'type.primitive'>) => {
+const type_primitive$24 = (input: PathInput<GoMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$24$body(input), input, commentNodes);
+};
+const type_primitive$25$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 25;
 };
-const type_primitive$26 = (input: PathInput<GoMap, 'type.primitive'>) => {
+const type_primitive$25 = (input: PathInput<GoMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$25$body(input), input, commentNodes);
+};
+const type_primitive$26$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 26;
 };
-const type_primitive$27 = (input: PathInput<GoMap, 'type.primitive'>) => {
+const type_primitive$26 = (input: PathInput<GoMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$26$body(input), input, commentNodes);
+};
+const type_primitive$27$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 27;
 };
-const type_primitive$28 = (input: PathInput<GoMap, 'type.primitive'>) => {
+const type_primitive$27 = (input: PathInput<GoMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$27$body(input), input, commentNodes);
+};
+const type_primitive$28$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 28;
 };
-const type_primitive$29 = (input: PathInput<GoMap, 'type.primitive'>) => {
+const type_primitive$28 = (input: PathInput<GoMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$28$body(input), input, commentNodes);
+};
+const type_primitive$29$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 29;
 };
-const type_primitive$30 = (input: PathInput<GoMap, 'type.primitive'>) => {
+const type_primitive$29 = (input: PathInput<GoMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$29$body(input), input, commentNodes);
+};
+const type_primitive$30$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 30;
 };
-const type_primitive_boolean$15 = (input: PathInput<GoMap, 'type.primitive.boolean'>) => {
+const type_primitive$30 = (input: PathInput<GoMap, 'type.primitive'>) => {
+	return commentedBuild(type_primitive$30$body(input), input, commentNodes);
+};
+const type_primitive_boolean$15$body = (input: PathInput<GoMap, 'type.primitive.boolean'>) => {
 	refuseUnheld('type.primitive.boolean', input);
 	return 15;
 };
-const type_primitive_character$30 = (input: PathInput<GoMap, 'type.primitive.character'>) => {
+const type_primitive_boolean$15 = (input: PathInput<GoMap, 'type.primitive.boolean'>) => {
+	return commentedBuild(type_primitive_boolean$15$body(input), input, commentNodes);
+};
+const type_primitive_character$30$body = (input: PathInput<GoMap, 'type.primitive.character'>) => {
 	refuseUnheld('type.primitive.character', input);
 	return 30;
 };
-const type_primitive_floating_float32$28 = (input: PathInput<GoMap, 'type.primitive.floating.float32'>) => {
+const type_primitive_character$30 = (input: PathInput<GoMap, 'type.primitive.character'>) => {
+	return commentedBuild(type_primitive_character$30$body(input), input, commentNodes);
+};
+const type_primitive_floating_float32$28$body = (input: PathInput<GoMap, 'type.primitive.floating.float32'>) => {
 	refuseUnheld('type.primitive.floating.float32', input);
 	return 28;
 };
-const type_primitive_floating_float64$29 = (input: PathInput<GoMap, 'type.primitive.floating.float64'>) => {
+const type_primitive_floating_float32$28 = (input: PathInput<GoMap, 'type.primitive.floating.float32'>) => {
+	return commentedBuild(type_primitive_floating_float32$28$body(input), input, commentNodes);
+};
+const type_primitive_floating_float64$29$body = (input: PathInput<GoMap, 'type.primitive.floating.float64'>) => {
 	refuseUnheld('type.primitive.floating.float64', input);
 	return 29;
 };
-const type_primitive_integral$17 = (input: PathInput<GoMap, 'type.primitive.integral'>) => {
+const type_primitive_floating_float64$29 = (input: PathInput<GoMap, 'type.primitive.floating.float64'>) => {
+	return commentedBuild(type_primitive_floating_float64$29$body(input), input, commentNodes);
+};
+const type_primitive_integral$17$body = (input: PathInput<GoMap, 'type.primitive.integral'>) => {
 	refuseUnheld('type.primitive.integral', input, ['$value']);
 	return 17;
 };
-const type_primitive_integral$22 = (input: PathInput<GoMap, 'type.primitive.integral'>) => {
+const type_primitive_integral$17 = (input: PathInput<GoMap, 'type.primitive.integral'>) => {
+	return commentedBuild(type_primitive_integral$17$body(input), input, commentNodes);
+};
+const type_primitive_integral$22$body = (input: PathInput<GoMap, 'type.primitive.integral'>) => {
 	refuseUnheld('type.primitive.integral', input, ['$value']);
 	return 22;
 };
-const type_primitive_integral_int16$19 = (input: PathInput<GoMap, 'type.primitive.integral.int16'>) => {
+const type_primitive_integral$22 = (input: PathInput<GoMap, 'type.primitive.integral'>) => {
+	return commentedBuild(type_primitive_integral$22$body(input), input, commentNodes);
+};
+const type_primitive_integral_int16$19$body = (input: PathInput<GoMap, 'type.primitive.integral.int16'>) => {
 	refuseUnheld('type.primitive.integral.int16', input, ['$value']);
 	return 19;
 };
-const type_primitive_integral_int16$24 = (input: PathInput<GoMap, 'type.primitive.integral.int16'>) => {
+const type_primitive_integral_int16$19 = (input: PathInput<GoMap, 'type.primitive.integral.int16'>) => {
+	return commentedBuild(type_primitive_integral_int16$19$body(input), input, commentNodes);
+};
+const type_primitive_integral_int16$24$body = (input: PathInput<GoMap, 'type.primitive.integral.int16'>) => {
 	refuseUnheld('type.primitive.integral.int16', input, ['$value']);
 	return 24;
 };
-const type_primitive_integral_int32$20 = (input: PathInput<GoMap, 'type.primitive.integral.int32'>) => {
+const type_primitive_integral_int16$24 = (input: PathInput<GoMap, 'type.primitive.integral.int16'>) => {
+	return commentedBuild(type_primitive_integral_int16$24$body(input), input, commentNodes);
+};
+const type_primitive_integral_int32$20$body = (input: PathInput<GoMap, 'type.primitive.integral.int32'>) => {
 	refuseUnheld('type.primitive.integral.int32', input, ['$value']);
 	return 20;
 };
-const type_primitive_integral_int32$25 = (input: PathInput<GoMap, 'type.primitive.integral.int32'>) => {
+const type_primitive_integral_int32$20 = (input: PathInput<GoMap, 'type.primitive.integral.int32'>) => {
+	return commentedBuild(type_primitive_integral_int32$20$body(input), input, commentNodes);
+};
+const type_primitive_integral_int32$25$body = (input: PathInput<GoMap, 'type.primitive.integral.int32'>) => {
 	refuseUnheld('type.primitive.integral.int32', input, ['$value']);
 	return 25;
 };
-const type_primitive_integral_int64$21 = (input: PathInput<GoMap, 'type.primitive.integral.int64'>) => {
+const type_primitive_integral_int32$25 = (input: PathInput<GoMap, 'type.primitive.integral.int32'>) => {
+	return commentedBuild(type_primitive_integral_int32$25$body(input), input, commentNodes);
+};
+const type_primitive_integral_int64$21$body = (input: PathInput<GoMap, 'type.primitive.integral.int64'>) => {
 	refuseUnheld('type.primitive.integral.int64', input, ['$value']);
 	return 21;
 };
-const type_primitive_integral_int64$26 = (input: PathInput<GoMap, 'type.primitive.integral.int64'>) => {
+const type_primitive_integral_int64$21 = (input: PathInput<GoMap, 'type.primitive.integral.int64'>) => {
+	return commentedBuild(type_primitive_integral_int64$21$body(input), input, commentNodes);
+};
+const type_primitive_integral_int64$26$body = (input: PathInput<GoMap, 'type.primitive.integral.int64'>) => {
 	refuseUnheld('type.primitive.integral.int64', input, ['$value']);
 	return 26;
 };
-const type_primitive_integral_int8$18 = (input: PathInput<GoMap, 'type.primitive.integral.int8'>) => {
+const type_primitive_integral_int64$26 = (input: PathInput<GoMap, 'type.primitive.integral.int64'>) => {
+	return commentedBuild(type_primitive_integral_int64$26$body(input), input, commentNodes);
+};
+const type_primitive_integral_int8$18$body = (input: PathInput<GoMap, 'type.primitive.integral.int8'>) => {
 	refuseUnheld('type.primitive.integral.int8', input, ['$value']);
 	return 18;
 };
-const type_primitive_integral_int8$23 = (input: PathInput<GoMap, 'type.primitive.integral.int8'>) => {
+const type_primitive_integral_int8$18 = (input: PathInput<GoMap, 'type.primitive.integral.int8'>) => {
+	return commentedBuild(type_primitive_integral_int8$18$body(input), input, commentNodes);
+};
+const type_primitive_integral_int8$23$body = (input: PathInput<GoMap, 'type.primitive.integral.int8'>) => {
 	refuseUnheld('type.primitive.integral.int8', input, ['$value']);
 	return 23;
 };
-const type_primitive_integral_size$27 = (input: PathInput<GoMap, 'type.primitive.integral.size'>) => {
+const type_primitive_integral_int8$23 = (input: PathInput<GoMap, 'type.primitive.integral.int8'>) => {
+	return commentedBuild(type_primitive_integral_int8$23$body(input), input, commentNodes);
+};
+const type_primitive_integral_size$27$body = (input: PathInput<GoMap, 'type.primitive.integral.size'>) => {
 	refuseUnheld('type.primitive.integral.size', input);
 	return 27;
 };
-const type_primitive_string$16 = (input: PathInput<GoMap, 'type.primitive.string'>) => {
+const type_primitive_integral_size$27 = (input: PathInput<GoMap, 'type.primitive.integral.size'>) => {
+	return commentedBuild(type_primitive_integral_size$27$body(input), input, commentNodes);
+};
+const type_primitive_string$16$body = (input: PathInput<GoMap, 'type.primitive.string'>) => {
 	refuseUnheld('type.primitive.string', input);
 	return 16;
+};
+const type_primitive_string$16 = (input: PathInput<GoMap, 'type.primitive.string'>) => {
+	return commentedBuild(type_primitive_string$16$body(input), input, commentNodes);
 };
 const clause_case_label_default = (input: PathInput<GoMap, 'clause.case.label.default'>) => {
 	refuseOtherPath('clause.case.label.default', input, ['default']);
@@ -84649,18 +85861,45 @@ const type_primitive_string = (input: PathInput<GoMap, 'type.primitive.string'>)
 const literal_boolean = (input: PathInput<GoMap, 'literal.boolean'>) => {
 	refuseOtherPath('literal.boolean', input);
 	refuseUnheld('literal.boolean', input, ['$value']);
-	if (input.$value === true) return literal_boolean_true({ $path: 'literal.boolean.true', $value: input.$value });
-	if (input.$value === false) return literal_boolean_false({ $path: 'literal.boolean.false', $value: input.$value });
+	if (input.$value === true)
+		return literal_boolean_true({ $path: 'literal.boolean.true', $value: input.$value, $trivia: input.$trivia });
+	if (input.$value === false)
+		return literal_boolean_false({ $path: 'literal.boolean.false', $value: input.$value, $trivia: input.$trivia });
 	throw noFormBuildsError('go', 'literal.boolean', input, []);
 };
 const literal_number = (input: PathInput<GoMap, 'literal.number'>) => {
 	refuseOtherPath('literal.number', input);
 	refuseUnheld('literal.number', input, ['$value']);
 	if (typeof input.$value === 'bigint' || Number.isSafeInteger(input.$value))
-		return literal_number_integer({ $path: 'literal.number.integer', $value: input.$value });
+		return literal_number_integer({ $path: 'literal.number.integer', $value: input.$value, $trivia: input.$trivia });
 	if (typeof input.$value === 'number')
-		return literal_number_float({ $path: 'literal.number.float', $value: input.$value });
+		return literal_number_float({ $path: 'literal.number.float', $value: input.$value, $trivia: input.$trivia });
 	throw noFormBuildsError('go', 'literal.number', input, []);
+};
+const commentNodes = (comment: any) => {
+	if (comment.$path === undefined) return [comment];
+	switch (comment.$path) {
+		case 'comment.line':
+			return [comment_line(comment)];
+		case 'comment.block':
+			return [comment_block(comment)];
+		case 'comment.line.doc':
+			return [comment_line({ $path: 'comment.line', $value: comment.$value })];
+		case 'comment.block.doc':
+			return commentLines(comment.$value).map((line: string) => {
+				return comment_line({ $path: 'comment.line', $value: line });
+			});
+		case 'comment.line.doc.inner':
+			return [comment_line({ $path: 'comment.line', $value: comment.$value })];
+		case 'comment.block.doc.inner':
+			return commentLines(comment.$value).map((line: string) => {
+				return comment_line({ $path: 'comment.line', $value: line });
+			});
+		case 'comment.html':
+			return [comment_line({ $path: 'comment.line', $value: comment.$value })];
+		default:
+			return unbuilt('$trivia', comment);
+	}
 };
 export const portableBuild = {
 	clause: {

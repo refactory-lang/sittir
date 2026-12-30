@@ -186,6 +186,8 @@ export interface NativeEngineLike<TNode = unknown> {
 	 * @throws as {@link triviaSide} does.
 	 */
 	slotSeparator(treeId: number, index: number): number | null;
+	/** Whether the source of tree `treeId` holds an extra, such as a comment. */
+	holdsExtras(treeId: number): boolean;
 	/**
 	 * The text `span` covers in the source of tree `treeId`: one string of that span's characters, so the source itself never crosses.
 	 *
@@ -342,6 +344,7 @@ const TREE_FUNCTIONS = [
 	'slotLayouts',
 	'nodeLayout',
 	'slotSeparator',
+	'holdsExtras',
 	'text',
 	'storedLayout',
 	'layoutWork',
@@ -723,6 +726,7 @@ export function createNativeEngine<
 					};
 				},
 				slotSeparator: (index) => engine.slotSeparator(treeId, index) ?? undefined,
+				holdsExtras: () => engine.holdsExtras(treeId),
 				query: queryOver(engine.descendants, engine.planHolds),
 				copied: (copy) => {
 					const other = treeOn(copy, errors);

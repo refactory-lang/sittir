@@ -730,6 +730,7 @@ module.exports.HELD_RUN = nativeBinding.HELD_RUN
 module.exports.HELD_SIDE = nativeBinding.HELD_SIDE
 module.exports.HELD_TABLE = nativeBinding.HELD_TABLE
 module.exports.HELD_TEXT = nativeBinding.HELD_TEXT
+module.exports.holdsExtras = nativeBinding.holdsExtras
 module.exports.KIND_BITS = nativeBinding.KIND_BITS
 module.exports.LAYOUT_CODE_BITS = nativeBinding.LAYOUT_CODE_BITS
 module.exports.LAYOUT_GAP_BLANKLINE = nativeBinding.LAYOUT_GAP_BLANKLINE

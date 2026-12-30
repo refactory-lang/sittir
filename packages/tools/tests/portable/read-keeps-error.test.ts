@@ -140,7 +140,7 @@ describe.each(['object', 'arena'] as const)('a read never drops an ERROR, in %s 
 		expect(carriedBy(true)).toEqual(carriedBy(false));
 	});
 
-	it("rebuilds a comment between a self parameter's tokens without it, carrying nothing", () => {
-		expect(roundTrip.rust('fn f(&mut /*c*/ self) {}\n')).toEqual({ carried: [], built: 'fn f(&mut self) {}\n' });
+	it("rebuilds a comment between a self parameter's tokens after the parameter, carrying nothing", () => {
+		expect(roundTrip.rust('fn f(&mut /*c*/ self) {}\n')).toEqual({ carried: [], built: 'fn f(&mut self /*c*/) {}\n' });
 	});
 });

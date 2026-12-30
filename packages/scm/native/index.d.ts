@@ -422,6 +422,12 @@ export declare const HELD_TABLE: number
 export declare const HELD_TEXT: number
 
 /**
+ * Whether the source of tree `treeId` holds an extra, such as a
+ * comment. Refuses a tree that is not live.
+ */
+export declare function holdsExtras(treeId: TreeId): boolean
+
+/**
  * r" The bits a kind takes in a record header and a `TextRef` head,
  * r" the same in every grammar (`KindId::BITS`).
  */

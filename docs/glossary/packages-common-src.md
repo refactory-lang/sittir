@@ -2217,6 +2217,10 @@ A node's layout as it crosses to native code as `$_layout`: the trivia that cros
 
 `NodeDataLayout` as native code takes it: a changed node's base slice crosses as its coordinate and its rows as one flat list (`NodeBaseWire`), where the node holds the table they stand in (`NodeBase`).
 
+### `packages/common/src/node-data.ts::mayHoldExtras`
+
+Whether the source a parsed node came from may hold an extra, such as a comment, as its parse recorded: an arena read keeps the fact for each read, and a tree in object storage is asked. `true` where nothing says otherwise, so a built node and a read given back answer `true`. It says nothing about comments written onto a node after the parse.
+
 ### `packages/common/src/record-cell.ts::unpackedSite`
 
 The slot word and item a packed site holds, by mask and shift: the inverse of `packedSite`, for a site `keyName` splits off a key or a side record gives its record's own node (`decodeSideAtSite`).
@@ -2286,6 +2290,14 @@ Whether a list a build takes is empty, told by the item at one of its ends, whic
 ### `packages/common/src/portable/structures.ts::unbuilt`
 
 Raises that a slot, or a path's own build function, doesn't take what it is given: a structure, named by its `$path`, something that is no structure, named by its type, or `undefined`. A `null` gets a message of its own, since callers mean the null literal by it, or a value their JSON lacks: a null is a hole in a list that has holes, and the literal is `{ $path: 'literal.null' }`.
+
+### `packages/common/src/portable/structures.ts::commentedBuild`
+
+Writes the comments a structure carries in `$trivia` onto the node a build arm made from it, and returns that node. `comment` builds each comment in the node's language, which may take several comments for one. `leading` and `trailing` go on the node itself. `inner` goes on the node where its kind has an inner site and nothing under it; else on the last node under it that does, which is how a body's comments come back into the body a function's structure holds; else it is written before the node, so it is not lost. A structure without `$trivia` costs one property read. A built leaf holds no comments until it is placed, so a leaf's are written with `$update` once the outermost build returns (`afterBuild`), `inner` before the leaf as `leading`; a commented leaf that no build places is refused then, as the direct API refuses it.
+
+### `packages/common/src/portable/structures.ts::commentLines`
+
+The lines of a block comment's text, for a language that has only line comments to write it as: one comment a line, each line's text kept as it stands.
 
 ### `packages/common/src/portable/facts.ts::literalValueIs`
 
@@ -2556,6 +2568,14 @@ The engine check of one slot's value. A child of another language's engine, or o
 ### `packages/common/src/engine-scope.ts::kindLabel`
 
 The kind a refusal message names: a name as given, or an id resolved through the engine's kind names (its digits when the engine has no name for it).
+
+### `packages/common/src/engine-scope.ts::afterBuild`
+
+Queues work to run once the outermost build returns, which `engineCall` does through `runDeferred`: for what a build may not do while it runs, such as changing a node with `$update`.
+
+### `packages/common/src/engine-scope.ts::runDeferred`
+
+Runs the work `afterBuild` queued, in the order it was queued, unless `building` says a build is still running. With nothing queued it costs one check and does not ask.
 
 ### `packages/common/src/utils.ts::hoistedWith`
 
@@ -3226,6 +3246,24 @@ A node of a lexed kind that only a modifier builds, read as the text its content
 ### `packages/common/src/portable/project-values.ts::facetText`
 
 The text of the first value a token's facet slot holds, or an empty text when it holds none.
+
+### `packages/common/src/portable/project-values.ts::commented`
+
+Gives the structure a node read as the comments the direct API holds for it, in `$trivia` with the sides `leading`, `trailing` and `inner`, and returns it. Entries of the grammar's comment kinds only: a side's layout runs are not carried. Each entry is read as any node is, so a comment reads as its `comment.*` structure. A node kept whole, or one that reads as no structure, is left as it is.
+
+It also takes the comments of the nodes this read consumed, the ones it did not hand to a reader of their own, such as a wrapper with no path or a body whose statements the holder holds itself (`takeConsumed`): what such a node leads goes to the first structure under it and what it trails to the last, and to the holder's own `leading` or `trailing` where no structure stands under it; its `inner` goes to the holder's `inner`. A comment beside a bare token, which has no structure, goes to the holder's side of the same name. The structure found under a node is the one `commented` returned for it in the same `withRead`, so it is called as each node is read, after the nodes under it.
+
+### `packages/common/src/portable/project-values.ts::readFresh`
+
+Runs a projection of a tree that was just parsed, told whether its source may hold a comment. Where it can hold none, `commented` returns at once, so a read of a file without comments does no work for them. Only the portable `parse` calls it: a tree a caller holds may have had a comment written onto one of its nodes since its parse, so `project` of a node always looks.
+
+### `packages/common/src/portable/project-values.ts::rowsOf`
+
+The slot rows of a node's kind, from the query tables its engine gives it; none for a node of a kind without them.
+
+### `packages/common/src/portable/project-values.ts::itemsAt`
+
+The values a node holds at one slot row, read the way that row's slot is read: through the accessor where the slot holds keywords, blanks or spellings, and from storage otherwise.
 
 ### `packages/common/src/portable/slot-values.ts::ReadNode`
 
@@ -4035,6 +4073,10 @@ One case is found wrong. A comment inside a token that is held as its kind alone
 ### `packages/common/src/built-arena.ts::ArenaRecords::copiedChanged`
 
 The changed records the last `copy` copied, each one's address and then its copy's. A changed record's replaced ranges stand in a table under its address, so the arena gives each copy rows of its own from these pairs. `copy` says how many there are, and this is only asked when there are any.
+
+### `packages/common/src/built-arena.ts::Arena::holdsExtrasOf`
+
+Whether the parse of `read` placed an extra: `false` only for a read that placed none and whose record still lies in the chunk allocation it named.
 
 ### `packages/common/src/object-storage.ts::SlotChange`
 

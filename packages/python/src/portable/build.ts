@@ -29,6 +29,8 @@ import {
 	admittedStructure,
 	admittedWord,
 	atLeast,
+	commentLines,
+	commentedBuild,
 	decimalSpelling,
 	holdsNone,
 	noFormBuildsError,
@@ -90210,7 +90212,7 @@ const statement_return$lacked = (slot: string) => {
 			return undefined;
 	}
 };
-const argument_named$235 = (
+const argument_named$235$body = (
 	input: ArmInput<PathInput<PythonMap, 'argument.named', 'named'>, argument_named$Slots>
 ): ReturnType<typeof b.keywordArgument> => {
 	refuseUnheld('argument.named', input, ['parameter', 'value'], [], [], argument_named$lacked);
@@ -90219,13 +90221,23 @@ const argument_named$235 = (
 		value: argument_named$235_value(input.value)
 	});
 };
-const attribute$326 = (
+const argument_named$235 = (
+	input: ArmInput<PathInput<PythonMap, 'argument.named', 'named'>, argument_named$Slots>
+): ReturnType<typeof b.keywordArgument> => {
+	return commentedBuild(argument_named$235$body(input), input, commentNodes);
+};
+const attribute$326$body = (
 	input: ArmInput<PathInput<PythonMap, 'attribute'>, attribute$Slots>
 ): ReturnType<typeof b.decoratorPlain> => {
 	refuseUnheld('attribute', input, ['path'], [], [], attribute$lacked);
 	return b.decoratorPlain(input.path === undefined ? missing('attribute.path') : attribute$326_path(input.path));
 };
-const attribute$327 = (
+const attribute$326 = (
+	input: ArmInput<PathInput<PythonMap, 'attribute'>, attribute$Slots>
+): ReturnType<typeof b.decoratorPlain> => {
+	return commentedBuild(attribute$326$body(input), input, commentNodes);
+};
+const attribute$327$body = (
 	input: ArmInput<PathInput<PythonMap, 'attribute'>, attribute$Slots>
 ): ReturnType<typeof b.decoratorCall> => {
 	refuseUnheld('attribute', input, ['arguments', 'path'], [], [], attribute$lacked);
@@ -90244,7 +90256,12 @@ const attribute$327 = (
 		)
 	});
 };
-const attribute$328 = (
+const attribute$327 = (
+	input: ArmInput<PathInput<PythonMap, 'attribute'>, attribute$Slots>
+): ReturnType<typeof b.decoratorCall> => {
+	return commentedBuild(attribute$327$body(input), input, commentNodes);
+};
+const attribute$328$body = (
 	input: ArmInput<PathInput<PythonMap, 'attribute'>, attribute$Slots>
 ): ReturnType<typeof b.decoratorExpression> => {
 	refuseUnheld('attribute', input, ['expression'], [], [], attribute$lacked);
@@ -90252,7 +90269,12 @@ const attribute$328 = (
 		input.expression === undefined ? missing('attribute.expression') : attribute$328_expression(input.expression)
 	);
 };
-const clause_case_match$162 = (
+const attribute$328 = (
+	input: ArmInput<PathInput<PythonMap, 'attribute'>, attribute$Slots>
+): ReturnType<typeof b.decoratorExpression> => {
+	return commentedBuild(attribute$328$body(input), input, commentNodes);
+};
+const clause_case_match$162$body = (
 	input: ArmInput<PathInput<PythonMap, 'clause.case.match'>, clause_case_match$Slots>
 ): ReturnType<typeof b.caseClause> => {
 	refuseUnheld('clause.case.match', input, ['guard', 'pattern', 'statements'], [], [], clause_case_match$lacked);
@@ -90271,7 +90293,12 @@ const clause_case_match$162 = (
 				)
 	});
 };
-const clause_catch$166 = (
+const clause_case_match$162 = (
+	input: ArmInput<PathInput<PythonMap, 'clause.case.match'>, clause_case_match$Slots>
+): ReturnType<typeof b.caseClause> => {
+	return commentedBuild(clause_case_match$162$body(input), input, commentNodes);
+};
+const clause_catch$166$body = (
 	input: ArmInput<PathInput<PythonMap, 'clause.catch'>, clause_catch$Slots>
 ): ReturnType<typeof b.exceptClause> => {
 	refuseUnheld('clause.catch', input, ['name', 'statements', 'type'], ['group'], [], clause_catch$lacked);
@@ -90346,7 +90373,12 @@ const clause_catch$166 = (
 				});
 	throw noFormBuildsError('python', 'clause.catch', input, []);
 };
-const clause_comprehension_for$247 = (
+const clause_catch$166 = (
+	input: ArmInput<PathInput<PythonMap, 'clause.catch'>, clause_catch$Slots>
+): ReturnType<typeof b.exceptClause> => {
+	return commentedBuild(clause_catch$166$body(input), input, commentNodes);
+};
+const clause_comprehension_for$247$body = (
 	input: ArmInput<PathInput<PythonMap, 'clause.comprehension.for', 'for'>, clause_comprehension_for$Slots>
 ): ReturnType<typeof b.forInClause> => {
 	refuseUnheld('clause.comprehension.for', input, ['iterable', 'target'], ['async']);
@@ -90356,13 +90388,23 @@ const clause_comprehension_for$247 = (
 		async: (input.$modifiers ?? []).includes('async')
 	});
 };
-const clause_comprehension_if$248 = (
+const clause_comprehension_for$247 = (
+	input: ArmInput<PathInput<PythonMap, 'clause.comprehension.for', 'for'>, clause_comprehension_for$Slots>
+): ReturnType<typeof b.forInClause> => {
+	return commentedBuild(clause_comprehension_for$247$body(input), input, commentNodes);
+};
+const clause_comprehension_if$248$body = (
 	input: ArmInput<PathInput<PythonMap, 'clause.comprehension.if', 'if'>, clause_comprehension_if$Slots>
 ): ReturnType<typeof b.ifClause> => {
 	refuseUnheld('clause.comprehension.if', input, ['condition']);
 	return b.ifClause(clause_comprehension_if$248_condition(input.condition));
 };
-const clause_import_relative$139 = (
+const clause_comprehension_if$248 = (
+	input: ArmInput<PathInput<PythonMap, 'clause.comprehension.if', 'if'>, clause_comprehension_if$Slots>
+): ReturnType<typeof b.ifClause> => {
+	return commentedBuild(clause_comprehension_if$248$body(input), input, commentNodes);
+};
+const clause_import_relative$139$body = (
 	input: ArmInput<PathInput<PythonMap, 'clause.import.relative', 'relative'>, clause_import_relative$Slots>
 ): ReturnType<typeof b.relativeImport> => {
 	refuseUnheld('clause.import.relative', input, ['level', 'module']);
@@ -90376,16 +90418,24 @@ const clause_import_relative$139 = (
 		})
 	});
 };
-const clause_import_wildcard$144 = (input: PathInput<PythonMap, 'clause.import.wildcard'>) => {
+const clause_import_relative$139 = (
+	input: ArmInput<PathInput<PythonMap, 'clause.import.relative', 'relative'>, clause_import_relative$Slots>
+): ReturnType<typeof b.relativeImport> => {
+	return commentedBuild(clause_import_relative$139$body(input), input, commentNodes);
+};
+const clause_import_wildcard$144$body = (input: PathInput<PythonMap, 'clause.import.wildcard'>) => {
 	refuseUnheld('clause.import.wildcard', input);
 	return 144;
+};
+const clause_import_wildcard$144 = (input: PathInput<PythonMap, 'clause.import.wildcard'>) => {
+	return commentedBuild(clause_import_wildcard$144$body(input), input, commentNodes);
 };
 const comment_line$73 = (input: PathInput<PythonMap, 'comment.line'>): ReturnType<typeof b.comment> => {
 	refuseUnheld('comment.line', input, ['$value']);
 	const text = input.$value;
 	return b.comment(text);
 };
-const declaration_constant$302 = (
+const declaration_constant$302$body = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
 ): ReturnType<typeof b.assignmentUntyped> => {
 	refuseUnheld('declaration.constant', input, ['name', 'value'], [], [], declaration_constant$lacked);
@@ -90403,7 +90453,12 @@ const declaration_constant$302 = (
 			input.value === undefined ? missing('declaration.constant.value') : declaration_constant$302_value(input.value)
 	});
 };
-const declaration_constant$303 = (
+const declaration_constant$302 = (
+	input: ArmInput<PathInput<PythonMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
+): ReturnType<typeof b.assignmentUntyped> => {
+	return commentedBuild(declaration_constant$302$body(input), input, commentNodes);
+};
+const declaration_constant$303$body = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
 ): ReturnType<typeof b.assignmentUninitialized> => {
 	refuseUnheld('declaration.constant', input, ['name', 'type'], [], [], declaration_constant$lacked);
@@ -90420,7 +90475,12 @@ const declaration_constant$303 = (
 		type: input.type === undefined ? missing('declaration.constant.type') : declaration_constant$303_type(input.type)
 	});
 };
-const declaration_constant$304 = (
+const declaration_constant$303 = (
+	input: ArmInput<PathInput<PythonMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
+): ReturnType<typeof b.assignmentUninitialized> => {
+	return commentedBuild(declaration_constant$303$body(input), input, commentNodes);
+};
+const declaration_constant$304$body = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
 ): ReturnType<typeof b.assignmentTyped> => {
 	refuseUnheld('declaration.constant', input, ['name', 'type', 'value'], [], [], declaration_constant$lacked);
@@ -90439,7 +90499,12 @@ const declaration_constant$304 = (
 			input.value === undefined ? missing('declaration.constant.value') : declaration_constant$304_value(input.value)
 	});
 };
-const declaration_function$171 = (
+const declaration_constant$304 = (
+	input: ArmInput<PathInput<PythonMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
+): ReturnType<typeof b.assignmentTyped> => {
+	return commentedBuild(declaration_constant$304$body(input), input, commentNodes);
+};
+const declaration_function$171$body = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.function', 'function'>, declaration_function$Slots>
 ): ReturnType<typeof b.functionDefinition> => {
 	refuseUnheld(
@@ -90497,7 +90562,12 @@ const declaration_function$171 = (
 		async: (input.$modifiers ?? []).includes('async')
 	});
 };
-const declaration_function$335 = (
+const declaration_function$171 = (
+	input: ArmInput<PathInput<PythonMap, 'declaration.function', 'function'>, declaration_function$Slots>
+): ReturnType<typeof b.functionDefinition> => {
+	return commentedBuild(declaration_function$171$body(input), input, commentNodes);
+};
+const declaration_function$335$body = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.function', 'function'>, declaration_function$335_380$Slots>
 ): ReturnType<typeof b.constructorDeclaration> => {
 	refuseUnheld(
@@ -90558,7 +90628,12 @@ const declaration_function$335 = (
 		async: (input.$modifiers ?? []).includes('async')
 	});
 };
-const declaration_function$380 = (
+const declaration_function$335 = (
+	input: ArmInput<PathInput<PythonMap, 'declaration.function', 'function'>, declaration_function$335_380$Slots>
+): ReturnType<typeof b.constructorDeclaration> => {
+	return commentedBuild(declaration_function$335$body(input), input, commentNodes);
+};
+const declaration_function$380$body = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.function', 'function'>, declaration_function$335_380$Slots>
 ): ReturnType<typeof b.methodDeclaration> => {
 	refuseUnheld(
@@ -90622,7 +90697,12 @@ const declaration_function$380 = (
 		async: (input.$modifiers ?? []).includes('async')
 	});
 };
-const declaration_import_namespace$311 = (
+const declaration_function$380 = (
+	input: ArmInput<PathInput<PythonMap, 'declaration.function', 'function'>, declaration_function$335_380$Slots>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_function$380$body(input), input, commentNodes);
+};
+const declaration_import_namespace$311$body = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.import.namespace', 'namespace'>, declaration_import_namespace$Slots>
 ): ReturnType<typeof b.namespaceImportDeclaration> => {
 	refuseUnheld('declaration.import.namespace', input, ['module', 'name']);
@@ -90637,7 +90717,12 @@ const declaration_import_namespace$311 = (
 				: declaration_import_namespace$311_name(input.name)
 	});
 };
-const declaration_import_specifier$143 = (
+const declaration_import_namespace$311 = (
+	input: ArmInput<PathInput<PythonMap, 'declaration.import.namespace', 'namespace'>, declaration_import_namespace$Slots>
+): ReturnType<typeof b.namespaceImportDeclaration> => {
+	return commentedBuild(declaration_import_namespace$311$body(input), input, commentNodes);
+};
+const declaration_import_specifier$143$body = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.import.specifier', 'specifier'>, declaration_import_specifier$Slots>
 ): ReturnType<typeof b.aliasedImport> => {
 	refuseUnheld('declaration.import.specifier', input, ['export', 'name']);
@@ -90649,7 +90734,12 @@ const declaration_import_specifier$143 = (
 		name: declaration_import_specifier$143_name(input.name)
 	});
 };
-const declaration_member_accessor_getter$380 = (
+const declaration_import_specifier$143 = (
+	input: ArmInput<PathInput<PythonMap, 'declaration.import.specifier', 'specifier'>, declaration_import_specifier$Slots>
+): ReturnType<typeof b.aliasedImport> => {
+	return commentedBuild(declaration_import_specifier$143$body(input), input, commentNodes);
+};
+const declaration_member_accessor_getter$380$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'declaration.member.accessor.getter', 'getter'>,
 		declaration_member_accessor_getter$Slots
@@ -90709,7 +90799,15 @@ const declaration_member_accessor_getter$380 = (
 		async: (input.$modifiers ?? []).includes('async')
 	});
 };
-const declaration_member_accessor_setter$380 = (
+const declaration_member_accessor_getter$380 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'declaration.member.accessor.getter', 'getter'>,
+		declaration_member_accessor_getter$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_accessor_getter$380$body(input), input, commentNodes);
+};
+const declaration_member_accessor_setter$380$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'declaration.member.accessor.setter', 'setter'>,
 		declaration_member_accessor_setter$Slots
@@ -90779,7 +90877,15 @@ const declaration_member_accessor_setter$380 = (
 		async: (input.$modifiers ?? []).includes('async')
 	});
 };
-const declaration_member_constructor$335 = (
+const declaration_member_accessor_setter$380 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'declaration.member.accessor.setter', 'setter'>,
+		declaration_member_accessor_setter$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_accessor_setter$380$body(input), input, commentNodes);
+};
+const declaration_member_constructor$335$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'declaration.member.constructor', 'constructor'>,
 		declaration_member_constructor$Slots
@@ -90840,7 +90946,15 @@ const declaration_member_constructor$335 = (
 		async: (input.$modifiers ?? []).includes('async')
 	});
 };
-const declaration_member_method$380 = (
+const declaration_member_constructor$335 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'declaration.member.constructor', 'constructor'>,
+		declaration_member_constructor$Slots
+	>
+): ReturnType<typeof b.constructorDeclaration> => {
+	return commentedBuild(declaration_member_constructor$335$body(input), input, commentNodes);
+};
+const declaration_member_method$380$body = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.member.method', 'method'>, declaration_member_method$Slots>
 ): ReturnType<typeof b.methodDeclaration> => {
 	refuseUnheld(
@@ -90904,7 +91018,12 @@ const declaration_member_method$380 = (
 		async: (input.$modifiers ?? []).includes('async')
 	});
 };
-const declaration_member_method_class$380 = (
+const declaration_member_method$380 = (
+	input: ArmInput<PathInput<PythonMap, 'declaration.member.method', 'method'>, declaration_member_method$Slots>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method$380$body(input), input, commentNodes);
+};
+const declaration_member_method_class$380$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'declaration.member.method.class', 'method.class'>,
 		declaration_member_method_class$Slots
@@ -90972,7 +91091,15 @@ const declaration_member_method_class$380 = (
 		async: (input.$modifiers ?? []).includes('async')
 	});
 };
-const declaration_member_method_class_private_name$380 = (
+const declaration_member_method_class$380 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'declaration.member.method.class', 'method.class'>,
+		declaration_member_method_class$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_class$380$body(input), input, commentNodes);
+};
+const declaration_member_method_class_private_name$380$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'declaration.member.method.class.private_name', 'class.private_name'>,
 		declaration_member_method_class_private_name$Slots
@@ -91050,7 +91177,15 @@ const declaration_member_method_class_private_name$380 = (
 		async: (spelled.$modifiers ?? []).includes('async')
 	});
 };
-const declaration_member_method_private_name$380 = (
+const declaration_member_method_class_private_name$380 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'declaration.member.method.class.private_name', 'class.private_name'>,
+		declaration_member_method_class_private_name$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_class_private_name$380$body(input), input, commentNodes);
+};
+const declaration_member_method_private_name$380$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'declaration.member.method.private_name', 'method.private_name'>,
 		declaration_member_method_private_name$Slots
@@ -91132,7 +91267,15 @@ const declaration_member_method_private_name$380 = (
 		async: (spelled.$modifiers ?? []).includes('async')
 	});
 };
-const declaration_member_method_special$380 = (
+const declaration_member_method_private_name$380 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'declaration.member.method.private_name', 'method.private_name'>,
+		declaration_member_method_private_name$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_private_name$380$body(input), input, commentNodes);
+};
+const declaration_member_method_special$380$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'declaration.member.method.special', 'special'>,
 		declaration_member_method_special$Slots
@@ -91200,7 +91343,15 @@ const declaration_member_method_special$380 = (
 		async: (input.$modifiers ?? []).includes('async')
 	});
 };
-const declaration_member_method_special$380$1 = (
+const declaration_member_method_special$380 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'declaration.member.method.special', 'special'>,
+		declaration_member_method_special$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_special$380$body(input), input, commentNodes);
+};
+const declaration_member_method_special$380$1$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'declaration.member.method.special', 'special'>,
 		declaration_member_method_special$Slots
@@ -91271,7 +91422,15 @@ const declaration_member_method_special$380$1 = (
 		async: (input.$modifiers ?? []).includes('async')
 	});
 };
-const declaration_member_method_static$380 = (
+const declaration_member_method_special$380$1 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'declaration.member.method.special', 'special'>,
+		declaration_member_method_special$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_special$380$1$body(input), input, commentNodes);
+};
+const declaration_member_method_static$380$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'declaration.member.method.static', 'static'>,
 		declaration_member_method_static$Slots
@@ -91343,7 +91502,15 @@ const declaration_member_method_static$380 = (
 		async: (input.$modifiers ?? []).includes('async')
 	});
 };
-const declaration_member_method_static_private_name$380 = (
+const declaration_member_method_static$380 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'declaration.member.method.static', 'static'>,
+		declaration_member_method_static$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_static$380$body(input), input, commentNodes);
+};
+const declaration_member_method_static_private_name$380$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'declaration.member.method.static.private_name', 'static.private_name'>,
 		declaration_member_method_static_private_name$Slots
@@ -91425,7 +91592,15 @@ const declaration_member_method_static_private_name$380 = (
 		async: (spelled.$modifiers ?? []).includes('async')
 	});
 };
-const declaration_parameter$204 = (
+const declaration_member_method_static_private_name$380 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'declaration.member.method.static.private_name', 'static.private_name'>,
+		declaration_member_method_static_private_name$Slots
+	>
+): ReturnType<typeof b.methodDeclaration> => {
+	return commentedBuild(declaration_member_method_static_private_name$380$body(input), input, commentNodes);
+};
+const declaration_parameter$204$body = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.parameter', 'parameter'>, declaration_parameter$Slots>
 ): ReturnType<typeof b.defaultParameter> => {
 	refuseUnheld('declaration.parameter', input, ['default', 'name'], [], [], declaration_parameter$lacked);
@@ -91437,7 +91612,12 @@ const declaration_parameter$204 = (
 				: declaration_parameter$204_default(input.default)
 	});
 };
-const declaration_parameter$205 = (
+const declaration_parameter$204 = (
+	input: ArmInput<PathInput<PythonMap, 'declaration.parameter', 'parameter'>, declaration_parameter$Slots>
+): ReturnType<typeof b.defaultParameter> => {
+	return commentedBuild(declaration_parameter$204$body(input), input, commentNodes);
+};
+const declaration_parameter$205$body = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.parameter', 'parameter'>, declaration_parameter$Slots>
 ): ReturnType<typeof b.typedDefaultParameter> => {
 	refuseUnheld('declaration.parameter', input, ['default', 'name', 'type'], [], [], declaration_parameter$lacked);
@@ -91450,7 +91630,12 @@ const declaration_parameter$205 = (
 				: declaration_parameter$205_default(input.default)
 	});
 };
-const declaration_parameter$228 = (
+const declaration_parameter$205 = (
+	input: ArmInput<PathInput<PythonMap, 'declaration.parameter', 'parameter'>, declaration_parameter$Slots>
+): ReturnType<typeof b.typedDefaultParameter> => {
+	return commentedBuild(declaration_parameter$205$body(input), input, commentNodes);
+};
+const declaration_parameter$228$body = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.parameter', 'parameter'>, declaration_parameter$Slots>
 ): ReturnType<typeof b.typedParameter> => {
 	refuseUnheld('declaration.parameter', input, ['name', 'type'], [], [], declaration_parameter$lacked);
@@ -91459,7 +91644,12 @@ const declaration_parameter$228 = (
 		type: input.type === undefined ? missing('declaration.parameter.type') : declaration_parameter$228_type(input.type)
 	});
 };
-const declaration_type_class$180 = (
+const declaration_parameter$228 = (
+	input: ArmInput<PathInput<PythonMap, 'declaration.parameter', 'parameter'>, declaration_parameter$Slots>
+): ReturnType<typeof b.typedParameter> => {
+	return commentedBuild(declaration_parameter$228$body(input), input, commentNodes);
+};
+const declaration_type_class$180$body = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.type.class', 'class' | 'type.class'>, declaration_type_class$Slots>
 ): ReturnType<typeof b.classDefinition> => {
 	refuseUnheld(
@@ -91515,7 +91705,12 @@ const declaration_type_class$180 = (
 					)
 	});
 };
-const declaration_type_parameter$331 = (
+const declaration_type_class$180 = (
+	input: ArmInput<PathInput<PythonMap, 'declaration.type.class', 'class' | 'type.class'>, declaration_type_class$Slots>
+): ReturnType<typeof b.classDefinition> => {
+	return commentedBuild(declaration_type_class$180$body(input), input, commentNodes);
+};
+const declaration_type_parameter$331$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'declaration.type_parameter', 'type_parameter'>,
 		declaration_type_parameter$Slots
@@ -91543,7 +91738,15 @@ const declaration_type_parameter$331 = (
 		throw new Error('declaration.type_parameter.bounds holds one value, not ' + (input.bounds ?? []).length);
 	throw noFormBuildsError('python', 'declaration.type_parameter', input, []);
 };
-const declaration_type_parameter_parameters$333 = (
+const declaration_type_parameter$331 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'declaration.type_parameter', 'type_parameter'>,
+		declaration_type_parameter$Slots
+	>
+): ReturnType<typeof b.typeParamTypeVar> => {
+	return commentedBuild(declaration_type_parameter$331$body(input), input, commentNodes);
+};
+const declaration_type_parameter_parameters$333$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'declaration.type_parameter.parameters', 'parameters'>,
 		declaration_type_parameter_parameters$Slots
@@ -91562,7 +91765,15 @@ const declaration_type_parameter_parameters$333 = (
 		default: input.default === undefined ? undefined : declaration_type_parameter_parameters$333_default(input.default)
 	});
 };
-const declaration_type_parameter_variadic$332 = (
+const declaration_type_parameter_parameters$333 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'declaration.type_parameter.parameters', 'parameters'>,
+		declaration_type_parameter_parameters$Slots
+	>
+): ReturnType<typeof b.typeParamParamSpec> => {
+	return commentedBuild(declaration_type_parameter_parameters$333$body(input), input, commentNodes);
+};
+const declaration_type_parameter_variadic$332$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'declaration.type_parameter.variadic', 'variadic'>,
 		declaration_type_parameter_variadic$Slots
@@ -91581,7 +91792,15 @@ const declaration_type_parameter_variadic$332 = (
 		default: input.default === undefined ? undefined : declaration_type_parameter_variadic$332_default(input.default)
 	});
 };
-const declaration_type_type_alias$179 = (
+const declaration_type_parameter_variadic$332 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'declaration.type_parameter.variadic', 'variadic'>,
+		declaration_type_parameter_variadic$Slots
+	>
+): ReturnType<typeof b.typeParamTypeVarTuple> => {
+	return commentedBuild(declaration_type_parameter_variadic$332$body(input), input, commentNodes);
+};
+const declaration_type_type_alias$179$body = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
 ): ReturnType<typeof b.typeAliasStatement> => {
 	refuseUnheld(
@@ -91617,7 +91836,12 @@ const declaration_type_type_alias$179 = (
 				: declaration_type_type_alias$179_value(input.value)
 	});
 };
-const declaration_variable$302 = (
+const declaration_type_type_alias$179 = (
+	input: ArmInput<PathInput<PythonMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
+): ReturnType<typeof b.typeAliasStatement> => {
+	return commentedBuild(declaration_type_type_alias$179$body(input), input, commentNodes);
+};
+const declaration_variable$302$body = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
 ): ReturnType<typeof b.assignmentUntyped> => {
 	refuseUnheld('declaration.variable', input, ['name', 'value'], [], [], declaration_variable$lacked);
@@ -91629,7 +91853,12 @@ const declaration_variable$302 = (
 			input.value === undefined ? missing('declaration.variable.value') : declaration_variable$302_value(input.value)
 	});
 };
-const declaration_variable$303 = (
+const declaration_variable$302 = (
+	input: ArmInput<PathInput<PythonMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
+): ReturnType<typeof b.assignmentUntyped> => {
+	return commentedBuild(declaration_variable$302$body(input), input, commentNodes);
+};
+const declaration_variable$303$body = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
 ): ReturnType<typeof b.assignmentUninitialized> => {
 	refuseUnheld('declaration.variable', input, ['name', 'type'], [], [], declaration_variable$lacked);
@@ -91640,7 +91869,12 @@ const declaration_variable$303 = (
 		type: input.type === undefined ? missing('declaration.variable.type') : declaration_variable$303_type(input.type)
 	});
 };
-const declaration_variable$304 = (
+const declaration_variable$303 = (
+	input: ArmInput<PathInput<PythonMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
+): ReturnType<typeof b.assignmentUninitialized> => {
+	return commentedBuild(declaration_variable$303$body(input), input, commentNodes);
+};
+const declaration_variable$304$body = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
 ): ReturnType<typeof b.assignmentTyped> => {
 	refuseUnheld('declaration.variable', input, ['name', 'type', 'value'], [], [], declaration_variable$lacked);
@@ -91653,7 +91887,12 @@ const declaration_variable$304 = (
 			input.value === undefined ? missing('declaration.variable.value') : declaration_variable$304_value(input.value)
 	});
 };
-const element_comparator_comparison_equal$312 = (
+const declaration_variable$304 = (
+	input: ArmInput<PathInput<PythonMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
+): ReturnType<typeof b.assignmentTyped> => {
+	return commentedBuild(declaration_variable$304$body(input), input, commentNodes);
+};
+const element_comparator_comparison_equal$312$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'element.comparator.comparison.equal', 'equal'>,
 		element_comparator_comparison_equal$Slots
@@ -91662,7 +91901,15 @@ const element_comparator_comparison_equal$312 = (
 	refuseUnheld('element.comparator.comparison.equal', input, ['right']);
 	return { primaryExpression: element_comparator_comparison_equal$312_right(input.right), operators: 116 };
 };
-const element_comparator_comparison_greater$312 = (
+const element_comparator_comparison_equal$312 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'element.comparator.comparison.equal', 'equal'>,
+		element_comparator_comparison_equal$Slots
+	>
+) => {
+	return commentedBuild(element_comparator_comparison_equal$312$body(input), input, commentNodes);
+};
+const element_comparator_comparison_greater$312$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'element.comparator.comparison.greater', 'greater'>,
 		element_comparator_comparison_greater$Slots
@@ -91671,7 +91918,15 @@ const element_comparator_comparison_greater$312 = (
 	refuseUnheld('element.comparator.comparison.greater', input, ['right']);
 	return { primaryExpression: element_comparator_comparison_greater$312_right(input.right), operators: 119 };
 };
-const element_comparator_comparison_greater_equal$312 = (
+const element_comparator_comparison_greater$312 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'element.comparator.comparison.greater', 'greater'>,
+		element_comparator_comparison_greater$Slots
+	>
+) => {
+	return commentedBuild(element_comparator_comparison_greater$312$body(input), input, commentNodes);
+};
+const element_comparator_comparison_greater_equal$312$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'element.comparator.comparison.greater_equal', 'greater_equal'>,
 		element_comparator_comparison_greater_equal$Slots
@@ -91680,7 +91935,15 @@ const element_comparator_comparison_greater_equal$312 = (
 	refuseUnheld('element.comparator.comparison.greater_equal', input, ['right']);
 	return { primaryExpression: element_comparator_comparison_greater_equal$312_right(input.right), operators: 118 };
 };
-const element_comparator_comparison_less$312 = (
+const element_comparator_comparison_greater_equal$312 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'element.comparator.comparison.greater_equal', 'greater_equal'>,
+		element_comparator_comparison_greater_equal$Slots
+	>
+) => {
+	return commentedBuild(element_comparator_comparison_greater_equal$312$body(input), input, commentNodes);
+};
+const element_comparator_comparison_less$312$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'element.comparator.comparison.less', 'less'>,
 		element_comparator_comparison_less$Slots
@@ -91689,7 +91952,15 @@ const element_comparator_comparison_less$312 = (
 	refuseUnheld('element.comparator.comparison.less', input, ['right']);
 	return { primaryExpression: element_comparator_comparison_less$312_right(input.right), operators: 114 };
 };
-const element_comparator_comparison_less_equal$312 = (
+const element_comparator_comparison_less$312 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'element.comparator.comparison.less', 'less'>,
+		element_comparator_comparison_less$Slots
+	>
+) => {
+	return commentedBuild(element_comparator_comparison_less$312$body(input), input, commentNodes);
+};
+const element_comparator_comparison_less_equal$312$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'element.comparator.comparison.less_equal', 'less_equal'>,
 		element_comparator_comparison_less_equal$Slots
@@ -91698,7 +91969,15 @@ const element_comparator_comparison_less_equal$312 = (
 	refuseUnheld('element.comparator.comparison.less_equal', input, ['right']);
 	return { primaryExpression: element_comparator_comparison_less_equal$312_right(input.right), operators: 115 };
 };
-const element_comparator_comparison_not_equal$312 = (
+const element_comparator_comparison_less_equal$312 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'element.comparator.comparison.less_equal', 'less_equal'>,
+		element_comparator_comparison_less_equal$Slots
+	>
+) => {
+	return commentedBuild(element_comparator_comparison_less_equal$312$body(input), input, commentNodes);
+};
+const element_comparator_comparison_not_equal$312$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'element.comparator.comparison.not_equal', 'not_equal'>,
 		element_comparator_comparison_not_equal$Slots
@@ -91707,7 +91986,15 @@ const element_comparator_comparison_not_equal$312 = (
 	refuseUnheld('element.comparator.comparison.not_equal', input, ['right']);
 	return { primaryExpression: element_comparator_comparison_not_equal$312_right(input.right), operators: 117 };
 };
-const element_comparator_comparison_not_equal_legacy$312 = (
+const element_comparator_comparison_not_equal$312 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'element.comparator.comparison.not_equal', 'not_equal'>,
+		element_comparator_comparison_not_equal$Slots
+	>
+) => {
+	return commentedBuild(element_comparator_comparison_not_equal$312$body(input), input, commentNodes);
+};
+const element_comparator_comparison_not_equal_legacy$312$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'element.comparator.comparison.not_equal.legacy', 'legacy'>,
 		element_comparator_comparison_not_equal_legacy$Slots
@@ -91716,13 +92003,26 @@ const element_comparator_comparison_not_equal_legacy$312 = (
 	refuseUnheld('element.comparator.comparison.not_equal.legacy', input, ['right']);
 	return { primaryExpression: element_comparator_comparison_not_equal_legacy$312_right(input.right), operators: 120 };
 };
-const element_comparator_identity_is$312 = (
+const element_comparator_comparison_not_equal_legacy$312 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'element.comparator.comparison.not_equal.legacy', 'legacy'>,
+		element_comparator_comparison_not_equal_legacy$Slots
+	>
+) => {
+	return commentedBuild(element_comparator_comparison_not_equal_legacy$312$body(input), input, commentNodes);
+};
+const element_comparator_identity_is$312$body = (
 	input: ArmInput<PathInput<PythonMap, 'element.comparator.identity.is', 'is'>, element_comparator_identity_is$Slots>
 ) => {
 	refuseUnheld('element.comparator.identity.is', input, ['right']);
 	return { primaryExpression: element_comparator_identity_is$312_right(input.right), operators: 60 };
 };
-const element_comparator_identity_is_not$312 = (
+const element_comparator_identity_is$312 = (
+	input: ArmInput<PathInput<PythonMap, 'element.comparator.identity.is', 'is'>, element_comparator_identity_is$Slots>
+) => {
+	return commentedBuild(element_comparator_identity_is$312$body(input), input, commentNodes);
+};
+const element_comparator_identity_is_not$312$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'element.comparator.identity.is_not', 'is_not'>,
 		element_comparator_identity_is_not$Slots
@@ -91731,7 +92031,15 @@ const element_comparator_identity_is_not$312 = (
 	refuseUnheld('element.comparator.identity.is_not', input, ['right']);
 	return { primaryExpression: element_comparator_identity_is_not$312_right(input.right), operators: 216 };
 };
-const element_comparator_membership_in$312 = (
+const element_comparator_identity_is_not$312 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'element.comparator.identity.is_not', 'is_not'>,
+		element_comparator_identity_is_not$Slots
+	>
+) => {
+	return commentedBuild(element_comparator_identity_is_not$312$body(input), input, commentNodes);
+};
+const element_comparator_membership_in$312$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'element.comparator.membership.in', 'in'>,
 		element_comparator_membership_in$Slots
@@ -91740,7 +92048,15 @@ const element_comparator_membership_in$312 = (
 	refuseUnheld('element.comparator.membership.in', input, ['right']);
 	return { primaryExpression: element_comparator_membership_in$312_right(input.right), operators: 25 };
 };
-const element_comparator_membership_not_in$312 = (
+const element_comparator_membership_in$312 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'element.comparator.membership.in', 'in'>,
+		element_comparator_membership_in$Slots
+	>
+) => {
+	return commentedBuild(element_comparator_membership_in$312$body(input), input, commentNodes);
+};
+const element_comparator_membership_not_in$312$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'element.comparator.membership.not_in', 'not_in'>,
 		element_comparator_membership_not_in$Slots
@@ -91749,7 +92065,15 @@ const element_comparator_membership_not_in$312 = (
 	refuseUnheld('element.comparator.membership.not_in', input, ['right']);
 	return { primaryExpression: element_comparator_membership_not_in$312_right(input.right), operators: 215 };
 };
-const element_pair$240 = (
+const element_comparator_membership_not_in$312 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'element.comparator.membership.not_in', 'not_in'>,
+		element_comparator_membership_not_in$Slots
+	>
+) => {
+	return commentedBuild(element_comparator_membership_not_in$312$body(input), input, commentNodes);
+};
+const element_pair$240$body = (
 	input: ArmInput<PathInput<PythonMap, 'element.pair', 'pair'>, element_pair$Slots>
 ): ReturnType<typeof b.pair> => {
 	refuseUnheld('element.pair', input, ['key', 'value']);
@@ -91758,7 +92082,12 @@ const element_pair$240 = (
 		value: input.value === undefined ? missing('element.pair.value') : element_pair$240_value(input.value)
 	});
 };
-const element_resource$170 = (
+const element_pair$240 = (
+	input: ArmInput<PathInput<PythonMap, 'element.pair', 'pair'>, element_pair$Slots>
+): ReturnType<typeof b.pair> => {
+	return commentedBuild(element_pair$240$body(input), input, commentNodes);
+};
+const element_resource$170$body = (
 	input: ArmInput<PathInput<PythonMap, 'element.resource'>, element_resource$Slots>
 ): ReturnType<typeof b.withItem> => {
 	refuseUnheld('element.resource', input, ['target', 'value']);
@@ -91776,7 +92105,12 @@ const element_resource$170 = (
 		);
 	throw noFormBuildsError('python', 'element.resource', input, []);
 };
-const element_spread$174 = (
+const element_resource$170 = (
+	input: ArmInput<PathInput<PythonMap, 'element.resource'>, element_resource$Slots>
+): ReturnType<typeof b.withItem> => {
+	return commentedBuild(element_resource$170$body(input), input, commentNodes);
+};
+const element_spread$174$body = (
 	input: ArmInput<PathInput<PythonMap, 'element.spread', 'spread'>, element_spread$Slots>
 ): ReturnType<typeof b.listSplat> => {
 	refuseUnheld('element.spread', input, ['expression']);
@@ -91786,13 +92120,23 @@ const element_spread$174 = (
 			: element_spread$174_expression(input.expression)
 	);
 };
-const element_spread_map$175 = (
+const element_spread$174 = (
+	input: ArmInput<PathInput<PythonMap, 'element.spread', 'spread'>, element_spread$Slots>
+): ReturnType<typeof b.listSplat> => {
+	return commentedBuild(element_spread$174$body(input), input, commentNodes);
+};
+const element_spread_map$175$body = (
 	input: ArmInput<PathInput<PythonMap, 'element.spread.map', 'map' | 'spread.map'>, element_spread_map$Slots>
 ): ReturnType<typeof b.dictionarySplat> => {
 	refuseUnheld('element.spread.map', input, ['expression']);
 	return b.dictionarySplat(element_spread_map$175_expression(input.expression));
 };
-const element_spread_parenthesized$182 = (
+const element_spread_map$175 = (
+	input: ArmInput<PathInput<PythonMap, 'element.spread.map', 'map' | 'spread.map'>, element_spread_map$Slots>
+): ReturnType<typeof b.dictionarySplat> => {
+	return commentedBuild(element_spread_map$175$body(input), input, commentNodes);
+};
+const element_spread_parenthesized$182$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'element.spread.parenthesized', 'parenthesized' | 'spread.parenthesized'>,
 		element_spread_parenthesized$Slots
@@ -91801,7 +92145,15 @@ const element_spread_parenthesized$182 = (
 	refuseUnheld('element.spread.parenthesized', input, ['expression']);
 	return b.parenthesizedListSplat(element_spread_parenthesized$182_expression(input.expression));
 };
-const expression_assignment$149 = (
+const element_spread_parenthesized$182 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'element.spread.parenthesized', 'parenthesized' | 'spread.parenthesized'>,
+		element_spread_parenthesized$Slots
+	>
+): ReturnType<typeof b.parenthesizedListSplat> => {
+	return commentedBuild(element_spread_parenthesized$182$body(input), input, commentNodes);
+};
+const expression_assignment$149$body = (
 	input: ArmInput<PathInput<PythonMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
 ): ReturnType<typeof b.namedExpression> => {
 	refuseUnheld('expression.assignment', input, ['left', 'right'], [], [], expression_assignment$lacked);
@@ -91811,7 +92163,12 @@ const expression_assignment$149 = (
 			input.right === undefined ? missing('expression.assignment.right') : expression_assignment$149_right(input.right)
 	});
 };
-const expression_assignment_compound_add$220 = (
+const expression_assignment$149 = (
+	input: ArmInput<PathInput<PythonMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
+): ReturnType<typeof b.namedExpression> => {
+	return commentedBuild(expression_assignment$149$body(input), input, commentNodes);
+};
+const expression_assignment_compound_add$220$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.assignment.compound.add', 'compound.add'>,
 		expression_assignment_compound_add$Slots
@@ -91831,7 +92188,15 @@ const expression_assignment_compound_add$220 = (
 		operator: 77
 	});
 };
-const expression_assignment_compound_bitwise_and$220 = (
+const expression_assignment_compound_add$220 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.assignment.compound.add', 'compound.add'>,
+		expression_assignment_compound_add$Slots
+	>
+): ReturnType<typeof b.augmentedAssignment> => {
+	return commentedBuild(expression_assignment_compound_add$220$body(input), input, commentNodes);
+};
+const expression_assignment_compound_bitwise_and$220$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
 		expression_assignment_compound_bitwise_and$Slots
@@ -91851,7 +92216,15 @@ const expression_assignment_compound_bitwise_and$220 = (
 		operator: 87
 	});
 };
-const expression_assignment_compound_bitwise_or$220 = (
+const expression_assignment_compound_bitwise_and$220 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
+		expression_assignment_compound_bitwise_and$Slots
+	>
+): ReturnType<typeof b.augmentedAssignment> => {
+	return commentedBuild(expression_assignment_compound_bitwise_and$220$body(input), input, commentNodes);
+};
+const expression_assignment_compound_bitwise_or$220$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
 		expression_assignment_compound_bitwise_or$Slots
@@ -91871,7 +92244,15 @@ const expression_assignment_compound_bitwise_or$220 = (
 		operator: 89
 	});
 };
-const expression_assignment_compound_bitwise_xor$220 = (
+const expression_assignment_compound_bitwise_or$220 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
+		expression_assignment_compound_bitwise_or$Slots
+	>
+): ReturnType<typeof b.augmentedAssignment> => {
+	return commentedBuild(expression_assignment_compound_bitwise_or$220$body(input), input, commentNodes);
+};
+const expression_assignment_compound_bitwise_xor$220$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
 		expression_assignment_compound_bitwise_xor$Slots
@@ -91891,7 +92272,15 @@ const expression_assignment_compound_bitwise_xor$220 = (
 		operator: 88
 	});
 };
-const expression_assignment_compound_divide$220 = (
+const expression_assignment_compound_bitwise_xor$220 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
+		expression_assignment_compound_bitwise_xor$Slots
+	>
+): ReturnType<typeof b.augmentedAssignment> => {
+	return commentedBuild(expression_assignment_compound_bitwise_xor$220$body(input), input, commentNodes);
+};
+const expression_assignment_compound_divide$220$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.assignment.compound.divide', 'compound.divide'>,
 		expression_assignment_compound_divide$Slots
@@ -91911,7 +92300,15 @@ const expression_assignment_compound_divide$220 = (
 		operator: 80
 	});
 };
-const expression_assignment_compound_exponent$220 = (
+const expression_assignment_compound_divide$220 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.assignment.compound.divide', 'compound.divide'>,
+		expression_assignment_compound_divide$Slots
+	>
+): ReturnType<typeof b.augmentedAssignment> => {
+	return commentedBuild(expression_assignment_compound_divide$220$body(input), input, commentNodes);
+};
+const expression_assignment_compound_exponent$220$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.assignment.compound.exponent', 'compound.exponent'>,
 		expression_assignment_compound_exponent$Slots
@@ -91931,7 +92328,15 @@ const expression_assignment_compound_exponent$220 = (
 		operator: 84
 	});
 };
-const expression_assignment_compound_floor_divide$220 = (
+const expression_assignment_compound_exponent$220 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.assignment.compound.exponent', 'compound.exponent'>,
+		expression_assignment_compound_exponent$Slots
+	>
+): ReturnType<typeof b.augmentedAssignment> => {
+	return commentedBuild(expression_assignment_compound_exponent$220$body(input), input, commentNodes);
+};
+const expression_assignment_compound_floor_divide$220$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.assignment.compound.floor_divide', 'compound.floor_divide'>,
 		expression_assignment_compound_floor_divide$Slots
@@ -91951,7 +92356,15 @@ const expression_assignment_compound_floor_divide$220 = (
 		operator: 82
 	});
 };
-const expression_assignment_compound_matrix_multiply$220 = (
+const expression_assignment_compound_floor_divide$220 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.assignment.compound.floor_divide', 'compound.floor_divide'>,
+		expression_assignment_compound_floor_divide$Slots
+	>
+): ReturnType<typeof b.augmentedAssignment> => {
+	return commentedBuild(expression_assignment_compound_floor_divide$220$body(input), input, commentNodes);
+};
+const expression_assignment_compound_matrix_multiply$220$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.assignment.compound.matrix_multiply', 'compound.matrix_multiply'>,
 		expression_assignment_compound_matrix_multiply$Slots
@@ -91971,7 +92384,15 @@ const expression_assignment_compound_matrix_multiply$220 = (
 		operator: 81
 	});
 };
-const expression_assignment_compound_modulo$220 = (
+const expression_assignment_compound_matrix_multiply$220 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.assignment.compound.matrix_multiply', 'compound.matrix_multiply'>,
+		expression_assignment_compound_matrix_multiply$Slots
+	>
+): ReturnType<typeof b.augmentedAssignment> => {
+	return commentedBuild(expression_assignment_compound_matrix_multiply$220$body(input), input, commentNodes);
+};
+const expression_assignment_compound_modulo$220$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
 		expression_assignment_compound_modulo$Slots
@@ -91991,7 +92412,15 @@ const expression_assignment_compound_modulo$220 = (
 		operator: 83
 	});
 };
-const expression_assignment_compound_multiply$220 = (
+const expression_assignment_compound_modulo$220 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
+		expression_assignment_compound_modulo$Slots
+	>
+): ReturnType<typeof b.augmentedAssignment> => {
+	return commentedBuild(expression_assignment_compound_modulo$220$body(input), input, commentNodes);
+};
+const expression_assignment_compound_multiply$220$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
 		expression_assignment_compound_multiply$Slots
@@ -92011,7 +92440,15 @@ const expression_assignment_compound_multiply$220 = (
 		operator: 79
 	});
 };
-const expression_assignment_compound_shift_left$220 = (
+const expression_assignment_compound_multiply$220 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
+		expression_assignment_compound_multiply$Slots
+	>
+): ReturnType<typeof b.augmentedAssignment> => {
+	return commentedBuild(expression_assignment_compound_multiply$220$body(input), input, commentNodes);
+};
+const expression_assignment_compound_shift_left$220$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
 		expression_assignment_compound_shift_left$Slots
@@ -92031,7 +92468,15 @@ const expression_assignment_compound_shift_left$220 = (
 		operator: 86
 	});
 };
-const expression_assignment_compound_shift_right$220 = (
+const expression_assignment_compound_shift_left$220 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
+		expression_assignment_compound_shift_left$Slots
+	>
+): ReturnType<typeof b.augmentedAssignment> => {
+	return commentedBuild(expression_assignment_compound_shift_left$220$body(input), input, commentNodes);
+};
+const expression_assignment_compound_shift_right$220$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
 		expression_assignment_compound_shift_right$Slots
@@ -92051,7 +92496,15 @@ const expression_assignment_compound_shift_right$220 = (
 		operator: 85
 	});
 };
-const expression_assignment_compound_subtract$220 = (
+const expression_assignment_compound_shift_right$220 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
+		expression_assignment_compound_shift_right$Slots
+	>
+): ReturnType<typeof b.augmentedAssignment> => {
+	return commentedBuild(expression_assignment_compound_shift_right$220$body(input), input, commentNodes);
+};
+const expression_assignment_compound_subtract$220$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
 		expression_assignment_compound_subtract$Slots
@@ -92071,13 +92524,26 @@ const expression_assignment_compound_subtract$220 = (
 		operator: 78
 	});
 };
-const expression_await$260 = (
+const expression_assignment_compound_subtract$220 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
+		expression_assignment_compound_subtract$Slots
+	>
+): ReturnType<typeof b.augmentedAssignment> => {
+	return commentedBuild(expression_assignment_compound_subtract$220$body(input), input, commentNodes);
+};
+const expression_await$260$body = (
 	input: ArmInput<PathInput<PythonMap, 'expression.await', 'await'>, expression_await$Slots>
 ): ReturnType<typeof b.await> => {
 	refuseUnheld('expression.await', input, ['expression']);
 	return b.await(expression_await$260_expression(input.expression));
 };
-const expression_binary_arithmetic_add$213 = (
+const expression_await$260 = (
+	input: ArmInput<PathInput<PythonMap, 'expression.await', 'await'>, expression_await$Slots>
+): ReturnType<typeof b.await> => {
+	return commentedBuild(expression_await$260$body(input), input, commentNodes);
+};
+const expression_binary_arithmetic_add$213$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.arithmetic.add', 'add' | 'arithmetic.add'>,
 		expression_binary_arithmetic_add$Slots
@@ -92096,7 +92562,15 @@ const expression_binary_arithmetic_add$213 = (
 		operator: 47
 	});
 };
-const expression_binary_arithmetic_divide$213 = (
+const expression_binary_arithmetic_add$213 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.binary.arithmetic.add', 'add' | 'arithmetic.add'>,
+		expression_binary_arithmetic_add$Slots
+	>
+): ReturnType<typeof b.binaryOperator> => {
+	return commentedBuild(expression_binary_arithmetic_add$213$body(input), input, commentNodes);
+};
+const expression_binary_arithmetic_divide$213$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide' | 'divide'>,
 		expression_binary_arithmetic_divide$Slots
@@ -92115,7 +92589,15 @@ const expression_binary_arithmetic_divide$213 = (
 		operator: 53
 	});
 };
-const expression_binary_arithmetic_exponent$213 = (
+const expression_binary_arithmetic_divide$213 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide' | 'divide'>,
+		expression_binary_arithmetic_divide$Slots
+	>
+): ReturnType<typeof b.binaryOperator> => {
+	return commentedBuild(expression_binary_arithmetic_divide$213$body(input), input, commentNodes);
+};
+const expression_binary_arithmetic_exponent$213$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.arithmetic.exponent', 'arithmetic.exponent' | 'exponent'>,
 		expression_binary_arithmetic_exponent$Slots
@@ -92134,7 +92616,15 @@ const expression_binary_arithmetic_exponent$213 = (
 		operator: 35
 	});
 };
-const expression_binary_arithmetic_floor_divide$213 = (
+const expression_binary_arithmetic_exponent$213 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.binary.arithmetic.exponent', 'arithmetic.exponent' | 'exponent'>,
+		expression_binary_arithmetic_exponent$Slots
+	>
+): ReturnType<typeof b.binaryOperator> => {
+	return commentedBuild(expression_binary_arithmetic_exponent$213$body(input), input, commentNodes);
+};
+const expression_binary_arithmetic_floor_divide$213$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'arithmetic.floor_divide' | 'floor_divide'>,
 		expression_binary_arithmetic_floor_divide$Slots
@@ -92153,7 +92643,15 @@ const expression_binary_arithmetic_floor_divide$213 = (
 		operator: 55
 	});
 };
-const expression_binary_arithmetic_modulo$213 = (
+const expression_binary_arithmetic_floor_divide$213 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.binary.arithmetic.floor_divide', 'arithmetic.floor_divide' | 'floor_divide'>,
+		expression_binary_arithmetic_floor_divide$Slots
+	>
+): ReturnType<typeof b.binaryOperator> => {
+	return commentedBuild(expression_binary_arithmetic_floor_divide$213$body(input), input, commentNodes);
+};
+const expression_binary_arithmetic_modulo$213$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo' | 'modulo'>,
 		expression_binary_arithmetic_modulo$Slots
@@ -92172,7 +92670,15 @@ const expression_binary_arithmetic_modulo$213 = (
 		operator: 54
 	});
 };
-const expression_binary_arithmetic_multiply$213 = (
+const expression_binary_arithmetic_modulo$213 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo' | 'modulo'>,
+		expression_binary_arithmetic_modulo$Slots
+	>
+): ReturnType<typeof b.binaryOperator> => {
+	return commentedBuild(expression_binary_arithmetic_modulo$213$body(input), input, commentNodes);
+};
+const expression_binary_arithmetic_multiply$213$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply' | 'multiply'>,
 		expression_binary_arithmetic_multiply$Slots
@@ -92191,7 +92697,15 @@ const expression_binary_arithmetic_multiply$213 = (
 		operator: 8
 	});
 };
-const expression_binary_arithmetic_subtract$213 = (
+const expression_binary_arithmetic_multiply$213 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply' | 'multiply'>,
+		expression_binary_arithmetic_multiply$Slots
+	>
+): ReturnType<typeof b.binaryOperator> => {
+	return commentedBuild(expression_binary_arithmetic_multiply$213$body(input), input, commentNodes);
+};
+const expression_binary_arithmetic_subtract$213$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract' | 'subtract'>,
 		expression_binary_arithmetic_subtract$Slots
@@ -92210,7 +92724,15 @@ const expression_binary_arithmetic_subtract$213 = (
 		operator: 48
 	});
 };
-const expression_binary_bitwise_and$213 = (
+const expression_binary_arithmetic_subtract$213 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract' | 'subtract'>,
+		expression_binary_arithmetic_subtract$Slots
+	>
+): ReturnType<typeof b.binaryOperator> => {
+	return commentedBuild(expression_binary_arithmetic_subtract$213$body(input), input, commentNodes);
+};
+const expression_binary_bitwise_and$213$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.bitwise.and', 'and' | 'bitwise.and'>,
 		expression_binary_bitwise_and$Slots
@@ -92229,7 +92751,15 @@ const expression_binary_bitwise_and$213 = (
 		operator: 56
 	});
 };
-const expression_binary_bitwise_or$213 = (
+const expression_binary_bitwise_and$213 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.binary.bitwise.and', 'and' | 'bitwise.and'>,
+		expression_binary_bitwise_and$Slots
+	>
+): ReturnType<typeof b.binaryOperator> => {
+	return commentedBuild(expression_binary_bitwise_and$213$body(input), input, commentNodes);
+};
+const expression_binary_bitwise_or$213$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.bitwise.or', 'bitwise.or' | 'or'>,
 		expression_binary_bitwise_or$Slots
@@ -92248,7 +92778,15 @@ const expression_binary_bitwise_or$213 = (
 		operator: 44
 	});
 };
-const expression_binary_bitwise_xor$213 = (
+const expression_binary_bitwise_or$213 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.binary.bitwise.or', 'bitwise.or' | 'or'>,
+		expression_binary_bitwise_or$Slots
+	>
+): ReturnType<typeof b.binaryOperator> => {
+	return commentedBuild(expression_binary_bitwise_or$213$body(input), input, commentNodes);
+};
+const expression_binary_bitwise_xor$213$body = (
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
 ): ReturnType<typeof b.binaryOperator> => {
 	refuseUnheld('expression.binary.bitwise.xor', input, ['left', 'right']);
@@ -92264,7 +92802,12 @@ const expression_binary_bitwise_xor$213 = (
 		operator: 57
 	});
 };
-const expression_binary_comparison_chain$217 = (
+const expression_binary_bitwise_xor$213 = (
+	input: ArmInput<PathInput<PythonMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
+): ReturnType<typeof b.binaryOperator> => {
+	return commentedBuild(expression_binary_bitwise_xor$213$body(input), input, commentNodes);
+};
+const expression_binary_comparison_chain$217$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.comparison.chain', 'chain'>,
 		expression_binary_comparison_chain$Slots
@@ -92284,7 +92827,15 @@ const expression_binary_comparison_chain$217 = (
 		)
 	});
 };
-const expression_binary_comparison_equal$217 = (
+const expression_binary_comparison_chain$217 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.binary.comparison.chain', 'chain'>,
+		expression_binary_comparison_chain$Slots
+	>
+): ReturnType<typeof b.comparisonOperator> => {
+	return commentedBuild(expression_binary_comparison_chain$217$body(input), input, commentNodes);
+};
+const expression_binary_comparison_equal$217$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.comparison.equal', 'equal'>,
 		expression_binary_comparison_equal$Slots
@@ -92307,7 +92858,15 @@ const expression_binary_comparison_equal$217 = (
 		]
 	});
 };
-const expression_binary_comparison_greater$217 = (
+const expression_binary_comparison_equal$217 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.binary.comparison.equal', 'equal'>,
+		expression_binary_comparison_equal$Slots
+	>
+): ReturnType<typeof b.comparisonOperator> => {
+	return commentedBuild(expression_binary_comparison_equal$217$body(input), input, commentNodes);
+};
+const expression_binary_comparison_greater$217$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.comparison.greater', 'greater'>,
 		expression_binary_comparison_greater$Slots
@@ -92330,7 +92889,15 @@ const expression_binary_comparison_greater$217 = (
 		]
 	});
 };
-const expression_binary_comparison_greater_equal$217 = (
+const expression_binary_comparison_greater$217 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.binary.comparison.greater', 'greater'>,
+		expression_binary_comparison_greater$Slots
+	>
+): ReturnType<typeof b.comparisonOperator> => {
+	return commentedBuild(expression_binary_comparison_greater$217$body(input), input, commentNodes);
+};
+const expression_binary_comparison_greater_equal$217$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
 		expression_binary_comparison_greater_equal$Slots
@@ -92353,7 +92920,15 @@ const expression_binary_comparison_greater_equal$217 = (
 		]
 	});
 };
-const expression_binary_comparison_less$217 = (
+const expression_binary_comparison_greater_equal$217 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
+		expression_binary_comparison_greater_equal$Slots
+	>
+): ReturnType<typeof b.comparisonOperator> => {
+	return commentedBuild(expression_binary_comparison_greater_equal$217$body(input), input, commentNodes);
+};
+const expression_binary_comparison_less$217$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.comparison.less', 'less'>,
 		expression_binary_comparison_less$Slots
@@ -92376,7 +92951,15 @@ const expression_binary_comparison_less$217 = (
 		]
 	});
 };
-const expression_binary_comparison_less_equal$217 = (
+const expression_binary_comparison_less$217 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.binary.comparison.less', 'less'>,
+		expression_binary_comparison_less$Slots
+	>
+): ReturnType<typeof b.comparisonOperator> => {
+	return commentedBuild(expression_binary_comparison_less$217$body(input), input, commentNodes);
+};
+const expression_binary_comparison_less_equal$217$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
 		expression_binary_comparison_less_equal$Slots
@@ -92399,7 +92982,15 @@ const expression_binary_comparison_less_equal$217 = (
 		]
 	});
 };
-const expression_binary_comparison_not_equal$217 = (
+const expression_binary_comparison_less_equal$217 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
+		expression_binary_comparison_less_equal$Slots
+	>
+): ReturnType<typeof b.comparisonOperator> => {
+	return commentedBuild(expression_binary_comparison_less_equal$217$body(input), input, commentNodes);
+};
+const expression_binary_comparison_not_equal$217$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
 		expression_binary_comparison_not_equal$Slots
@@ -92422,7 +93013,15 @@ const expression_binary_comparison_not_equal$217 = (
 		]
 	});
 };
-const expression_binary_comparison_not_equal_legacy$217 = (
+const expression_binary_comparison_not_equal$217 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
+		expression_binary_comparison_not_equal$Slots
+	>
+): ReturnType<typeof b.comparisonOperator> => {
+	return commentedBuild(expression_binary_comparison_not_equal$217$body(input), input, commentNodes);
+};
+const expression_binary_comparison_not_equal_legacy$217$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.comparison.not_equal.legacy', 'legacy'>,
 		expression_binary_comparison_not_equal_legacy$Slots
@@ -92445,7 +93044,15 @@ const expression_binary_comparison_not_equal_legacy$217 = (
 		]
 	});
 };
-const expression_binary_identity_is$217 = (
+const expression_binary_comparison_not_equal_legacy$217 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.binary.comparison.not_equal.legacy', 'legacy'>,
+		expression_binary_comparison_not_equal_legacy$Slots
+	>
+): ReturnType<typeof b.comparisonOperator> => {
+	return commentedBuild(expression_binary_comparison_not_equal_legacy$217$body(input), input, commentNodes);
+};
+const expression_binary_identity_is$217$body = (
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.identity.is', 'is'>, expression_binary_identity_is$Slots>
 ): ReturnType<typeof b.comparisonOperator> => {
 	refuseUnheld('expression.binary.identity.is', input, ['left', 'right']);
@@ -92462,7 +93069,12 @@ const expression_binary_identity_is$217 = (
 		]
 	});
 };
-const expression_binary_identity_is_not$217 = (
+const expression_binary_identity_is$217 = (
+	input: ArmInput<PathInput<PythonMap, 'expression.binary.identity.is', 'is'>, expression_binary_identity_is$Slots>
+): ReturnType<typeof b.comparisonOperator> => {
+	return commentedBuild(expression_binary_identity_is$217$body(input), input, commentNodes);
+};
+const expression_binary_identity_is_not$217$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.identity.is_not', 'is_not'>,
 		expression_binary_identity_is_not$Slots
@@ -92482,7 +93094,15 @@ const expression_binary_identity_is_not$217 = (
 		]
 	});
 };
-const expression_binary_logical_and$212 = (
+const expression_binary_identity_is_not$217 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.binary.identity.is_not', 'is_not'>,
+		expression_binary_identity_is_not$Slots
+	>
+): ReturnType<typeof b.comparisonOperator> => {
+	return commentedBuild(expression_binary_identity_is_not$217$body(input), input, commentNodes);
+};
+const expression_binary_logical_and$212$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>,
 		expression_binary_logical_and$Slots
@@ -92501,7 +93121,15 @@ const expression_binary_logical_and$212 = (
 		operator: 50
 	});
 };
-const expression_binary_logical_or$212 = (
+const expression_binary_logical_and$212 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.binary.logical.and', 'logical.and'>,
+		expression_binary_logical_and$Slots
+	>
+): ReturnType<typeof b.booleanOperator> => {
+	return commentedBuild(expression_binary_logical_and$212$body(input), input, commentNodes);
+};
+const expression_binary_logical_or$212$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>,
 		expression_binary_logical_or$Slots
@@ -92520,7 +93148,15 @@ const expression_binary_logical_or$212 = (
 		operator: 51
 	});
 };
-const expression_binary_matrix_multiply$213 = (
+const expression_binary_logical_or$212 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.binary.logical.or', 'logical.or'>,
+		expression_binary_logical_or$Slots
+	>
+): ReturnType<typeof b.booleanOperator> => {
+	return commentedBuild(expression_binary_logical_or$212$body(input), input, commentNodes);
+};
+const expression_binary_matrix_multiply$213$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.matrix_multiply', 'binary.matrix_multiply' | 'matrix_multiply'>,
 		expression_binary_matrix_multiply$Slots
@@ -92539,7 +93175,15 @@ const expression_binary_matrix_multiply$213 = (
 		operator: 52
 	});
 };
-const expression_binary_membership_in$217 = (
+const expression_binary_matrix_multiply$213 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.binary.matrix_multiply', 'binary.matrix_multiply' | 'matrix_multiply'>,
+		expression_binary_matrix_multiply$Slots
+	>
+): ReturnType<typeof b.binaryOperator> => {
+	return commentedBuild(expression_binary_matrix_multiply$213$body(input), input, commentNodes);
+};
+const expression_binary_membership_in$217$body = (
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
 ): ReturnType<typeof b.comparisonOperator> => {
 	refuseUnheld('expression.binary.membership.in', input, ['left', 'right']);
@@ -92559,7 +93203,12 @@ const expression_binary_membership_in$217 = (
 		]
 	});
 };
-const expression_binary_membership_not_in$217 = (
+const expression_binary_membership_in$217 = (
+	input: ArmInput<PathInput<PythonMap, 'expression.binary.membership.in', 'in'>, expression_binary_membership_in$Slots>
+): ReturnType<typeof b.comparisonOperator> => {
+	return commentedBuild(expression_binary_membership_in$217$body(input), input, commentNodes);
+};
+const expression_binary_membership_not_in$217$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.binary.membership.not_in', 'not_in'>,
 		expression_binary_membership_not_in$Slots
@@ -92579,7 +93228,15 @@ const expression_binary_membership_not_in$217 = (
 		]
 	});
 };
-const expression_binary_shift_left$213 = (
+const expression_binary_membership_not_in$217 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.binary.membership.not_in', 'not_in'>,
+		expression_binary_membership_not_in$Slots
+	>
+): ReturnType<typeof b.comparisonOperator> => {
+	return commentedBuild(expression_binary_membership_not_in$217$body(input), input, commentNodes);
+};
+const expression_binary_shift_left$213$body = (
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
 ): ReturnType<typeof b.binaryOperator> => {
 	refuseUnheld('expression.binary.shift.left', input, ['count', 'operand']);
@@ -92595,7 +93252,12 @@ const expression_binary_shift_left$213 = (
 		operator: 58
 	});
 };
-const expression_binary_shift_right$213 = (
+const expression_binary_shift_left$213 = (
+	input: ArmInput<PathInput<PythonMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
+): ReturnType<typeof b.binaryOperator> => {
+	return commentedBuild(expression_binary_shift_left$213$body(input), input, commentNodes);
+};
+const expression_binary_shift_right$213$body = (
 	input: ArmInput<PathInput<PythonMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
 ): ReturnType<typeof b.binaryOperator> => {
 	refuseUnheld('expression.binary.shift.right', input, ['count', 'operand']);
@@ -92611,7 +93273,12 @@ const expression_binary_shift_right$213 = (
 		operator: 9
 	});
 };
-const expression_call$227 = (
+const expression_binary_shift_right$213 = (
+	input: ArmInput<PathInput<PythonMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
+): ReturnType<typeof b.binaryOperator> => {
+	return commentedBuild(expression_binary_shift_right$213$body(input), input, commentNodes);
+};
+const expression_call$227$body = (
 	input: ArmInput<PathInput<PythonMap, 'expression.call', 'call'>, expression_call$Slots>
 ): ReturnType<typeof b.call> => {
 	refuseUnheld('expression.call', input, ['arguments', 'callee']);
@@ -92634,7 +93301,12 @@ const expression_call$227 = (
 				: expression_call$227_arguments(input.arguments)
 	});
 };
-const expression_call_member$227 = (
+const expression_call$227 = (
+	input: ArmInput<PathInput<PythonMap, 'expression.call', 'call'>, expression_call$Slots>
+): ReturnType<typeof b.call> => {
+	return commentedBuild(expression_call$227$body(input), input, commentNodes);
+};
+const expression_call_member$227$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.call.member', 'call.member' | 'member'>,
 		expression_call_member$Slots
@@ -92658,7 +93330,15 @@ const expression_call_member$227 = (
 			: expression_call_member$227_arguments(input.arguments)
 	});
 };
-const expression_collection_list$236 = (
+const expression_call_member$227 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.call.member', 'call.member' | 'member'>,
+		expression_call_member$Slots
+	>
+): ReturnType<typeof b.call> => {
+	return commentedBuild(expression_call_member$227$body(input), input, commentNodes);
+};
+const expression_collection_list$236$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.collection.list', 'collection.list'>,
 		expression_collection_list$Slots
@@ -92676,7 +93356,15 @@ const expression_collection_list$236 = (
 				)
 	);
 };
-const expression_collection_map$239 = (
+const expression_collection_list$236 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.collection.list', 'collection.list'>,
+		expression_collection_list$Slots
+	>
+): ReturnType<typeof b.list> => {
+	return commentedBuild(expression_collection_list$236$body(input), input, commentNodes);
+};
+const expression_collection_map$239$body = (
 	input: ArmInput<PathInput<PythonMap, 'expression.collection.map', 'collection.map'>, expression_collection_map$Slots>
 ): ReturnType<typeof b.dictionary> => {
 	refuseUnheld('expression.collection.map', input, ['elements']);
@@ -92691,7 +93379,12 @@ const expression_collection_map$239 = (
 				)
 	);
 };
-const expression_collection_set$237 = (
+const expression_collection_map$239 = (
+	input: ArmInput<PathInput<PythonMap, 'expression.collection.map', 'collection.map'>, expression_collection_map$Slots>
+): ReturnType<typeof b.dictionary> => {
+	return commentedBuild(expression_collection_map$239$body(input), input, commentNodes);
+};
+const expression_collection_set$237$body = (
 	input: ArmInput<PathInput<PythonMap, 'expression.collection.set', 'collection.set'>, expression_collection_set$Slots>
 ): ReturnType<typeof b.set> => {
 	refuseUnheld('expression.collection.set', input, ['elements']);
@@ -92706,7 +93399,12 @@ const expression_collection_set$237 = (
 		)
 	);
 };
-const expression_collection_tuple$238 = (
+const expression_collection_set$237 = (
+	input: ArmInput<PathInput<PythonMap, 'expression.collection.set', 'collection.set'>, expression_collection_set$Slots>
+): ReturnType<typeof b.set> => {
+	return commentedBuild(expression_collection_set$237$body(input), input, commentNodes);
+};
+const expression_collection_tuple$238$body = (
 	input: ArmInput<PathInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
 ): ReturnType<typeof b.tuple> => {
 	refuseUnheld('expression.collection.tuple', input, ['elements']);
@@ -92721,7 +93419,12 @@ const expression_collection_tuple$238 = (
 				)
 	);
 };
-const expression_collection_tuple_bare$187 = (
+const expression_collection_tuple$238 = (
+	input: ArmInput<PathInput<PythonMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
+): ReturnType<typeof b.tuple> => {
+	return commentedBuild(expression_collection_tuple$238$body(input), input, commentNodes);
+};
+const expression_collection_tuple_bare$187$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.collection.tuple.bare', 'bare'>,
 		expression_collection_tuple_bare$Slots
@@ -92746,7 +93449,15 @@ const expression_collection_tuple_bare$187 = (
 				)
 			);
 };
-const expression_collection_tuple_bare$269 = (
+const expression_collection_tuple_bare$187 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.collection.tuple.bare', 'bare'>,
+		expression_collection_tuple_bare$Slots
+	>
+): ReturnType<typeof b.expressionList> => {
+	return commentedBuild(expression_collection_tuple_bare$187$body(input), input, commentNodes);
+};
+const expression_collection_tuple_bare$269$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.collection.tuple.bare', 'bare'>,
 		expression_collection_tuple_bare$269$Slots
@@ -92771,7 +93482,15 @@ const expression_collection_tuple_bare$269 = (
 				)
 			);
 };
-const expression_collection_tuple_bare$305$148 = (
+const expression_collection_tuple_bare$269 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.collection.tuple.bare', 'bare'>,
+		expression_collection_tuple_bare$269$Slots
+	>
+): ReturnType<typeof b.subscripts> => {
+	return commentedBuild(expression_collection_tuple_bare$269$body(input), input, commentNodes);
+};
+const expression_collection_tuple_bare$305$148$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.collection.tuple.bare', 'bare'>,
 		expression_collection_tuple_bare$305$148$Slots
@@ -92796,7 +93515,15 @@ const expression_collection_tuple_bare$305$148 = (
 				)
 			);
 };
-const expression_comprehension_generator$244 = (
+const expression_collection_tuple_bare$305$148 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.collection.tuple.bare', 'bare'>,
+		expression_collection_tuple_bare$305$148$Slots
+	>
+): ReturnType<typeof b.expressionStatement.tuple> => {
+	return commentedBuild(expression_collection_tuple_bare$305$148$body(input), input, commentNodes);
+};
+const expression_comprehension_generator$244$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.comprehension.generator', 'generator'>,
 		expression_comprehension_generator$Slots
@@ -92815,7 +93542,15 @@ const expression_comprehension_generator$244 = (
 		)
 	});
 };
-const expression_comprehension_list$241 = (
+const expression_comprehension_generator$244 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.comprehension.generator', 'generator'>,
+		expression_comprehension_generator$Slots
+	>
+): ReturnType<typeof b.generatorExpression> => {
+	return commentedBuild(expression_comprehension_generator$244$body(input), input, commentNodes);
+};
+const expression_comprehension_list$241$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>,
 		expression_comprehension_list$Slots
@@ -92834,7 +93569,15 @@ const expression_comprehension_list$241 = (
 		)
 	});
 };
-const expression_comprehension_map$242 = (
+const expression_comprehension_list$241 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.comprehension.list', 'comprehension.list'>,
+		expression_comprehension_list$Slots
+	>
+): ReturnType<typeof b.listComprehension> => {
+	return commentedBuild(expression_comprehension_list$241$body(input), input, commentNodes);
+};
+const expression_comprehension_map$242$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>,
 		expression_comprehension_map$Slots
@@ -92853,7 +93596,15 @@ const expression_comprehension_map$242 = (
 		)
 	});
 };
-const expression_comprehension_set$243 = (
+const expression_comprehension_map$242 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.comprehension.map', 'comprehension.map'>,
+		expression_comprehension_map$Slots
+	>
+): ReturnType<typeof b.dictionaryComprehension> => {
+	return commentedBuild(expression_comprehension_map$242$body(input), input, commentNodes);
+};
+const expression_comprehension_set$243$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>,
 		expression_comprehension_set$Slots
@@ -92872,7 +93623,15 @@ const expression_comprehension_set$243 = (
 		)
 	});
 };
-const expression_conditional$249 = (
+const expression_comprehension_set$243 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.comprehension.set', 'comprehension.set'>,
+		expression_comprehension_set$Slots
+	>
+): ReturnType<typeof b.setComprehension> => {
+	return commentedBuild(expression_comprehension_set$243$body(input), input, commentNodes);
+};
+const expression_conditional$249$body = (
 	input: ArmInput<PathInput<PythonMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
 ): ReturnType<typeof b.conditionalExpression> => {
 	refuseUnheld('expression.conditional', input, ['alternative', 'condition', 'consequence']);
@@ -92882,7 +93641,12 @@ const expression_conditional$249 = (
 		alternative: expression_conditional$249_alternative(input.alternative)
 	});
 };
-const expression_interpolation$253 = (
+const expression_conditional$249 = (
+	input: ArmInput<PathInput<PythonMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
+): ReturnType<typeof b.conditionalExpression> => {
+	return commentedBuild(expression_conditional$249$body(input), input, commentNodes);
+};
+const expression_interpolation$253$body = (
 	input: ArmInput<PathInput<PythonMap, 'expression.interpolation', 'interpolation'>, expression_interpolation$253$Slots>
 ): ReturnType<typeof b.interpolation> => {
 	refuseUnheld('expression.interpolation', input, ['conversion', 'expression', 'formatSpec'], ['debug']);
@@ -92896,7 +93660,12 @@ const expression_interpolation$253 = (
 		debug: (input.$modifiers ?? []).includes('debug')
 	});
 };
-const expression_interpolation$379 = (
+const expression_interpolation$253 = (
+	input: ArmInput<PathInput<PythonMap, 'expression.interpolation', 'interpolation'>, expression_interpolation$253$Slots>
+): ReturnType<typeof b.interpolation> => {
+	return commentedBuild(expression_interpolation$253$body(input), input, commentNodes);
+};
+const expression_interpolation$379$body = (
 	input: ArmInput<PathInput<PythonMap, 'expression.interpolation', 'interpolation'>, expression_interpolation$379$Slots>
 ): ReturnType<typeof b.formatExpression> => {
 	refuseUnheld('expression.interpolation', input, ['conversion', 'expression', 'formatSpec'], ['debug']);
@@ -92910,19 +93679,34 @@ const expression_interpolation$379 = (
 		debug: (input.$modifiers ?? []).includes('debug')
 	});
 };
-const expression_interpolation_conversion$66 = (
+const expression_interpolation$379 = (
+	input: ArmInput<PathInput<PythonMap, 'expression.interpolation', 'interpolation'>, expression_interpolation$379$Slots>
+): ReturnType<typeof b.formatExpression> => {
+	return commentedBuild(expression_interpolation$379$body(input), input, commentNodes);
+};
+const expression_interpolation_conversion$66$body = (
 	input: PathInput<PythonMap, 'expression.interpolation.conversion'>
 ): ReturnType<typeof b.typeConversion> => {
 	refuseUnheld('expression.interpolation.conversion', input, ['$value']);
 	return b.typeConversion(typeof input === 'string' ? input : input.$value);
 };
-const expression_interpolation_format$257 = (
+const expression_interpolation_conversion$66 = (
+	input: PathInput<PythonMap, 'expression.interpolation.conversion'>
+): ReturnType<typeof b.typeConversion> => {
+	return commentedBuild(expression_interpolation_conversion$66$body(input), input, commentNodes);
+};
+const expression_interpolation_format$257$body = (
 	input: ArmInput<PathInput<PythonMap, 'expression.interpolation.format'>, expression_interpolation_format$Slots>
 ): ReturnType<typeof b.formatSpecifier> => {
 	refuseUnheld('expression.interpolation.format', input, ['elements']);
 	return b.formatSpecifier(...(input.elements ?? []).map(expression_interpolation_format$257_elements));
 };
-const expression_lambda$218 = (
+const expression_interpolation_format$257 = (
+	input: ArmInput<PathInput<PythonMap, 'expression.interpolation.format'>, expression_interpolation_format$Slots>
+): ReturnType<typeof b.formatSpecifier> => {
+	return commentedBuild(expression_interpolation_format$257$body(input), input, commentNodes);
+};
+const expression_lambda$218$body = (
 	input: ArmInput<PathInput<PythonMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 ): ReturnType<typeof b.lambda> => {
 	refuseUnheld('expression.lambda', input, ['body', 'parameters'], [], [], expression_lambda$lacked);
@@ -92944,7 +93728,12 @@ const expression_lambda$218 = (
 		body: input.body === undefined ? missing('expression.lambda.body') : expression_lambda$218_body(input.body)
 	});
 };
-const expression_member$224 = (
+const expression_lambda$218 = (
+	input: ArmInput<PathInput<PythonMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
+): ReturnType<typeof b.lambda> => {
+	return commentedBuild(expression_lambda$218$body(input), input, commentNodes);
+};
+const expression_member$224$body = (
 	input: ArmInput<PathInput<PythonMap, 'expression.member', 'member'>, expression_member$Slots>
 ): ReturnType<typeof b.attribute> => {
 	refuseUnheld('expression.member', input, ['object', 'property'], ['privateName']);
@@ -92956,13 +93745,23 @@ const expression_member$224 = (
 		property: expression_member$224_property(spelled.property)
 	});
 };
-const expression_parenthesized$245 = (
+const expression_member$224 = (
+	input: ArmInput<PathInput<PythonMap, 'expression.member', 'member'>, expression_member$Slots>
+): ReturnType<typeof b.attribute> => {
+	return commentedBuild(expression_member$224$body(input), input, commentNodes);
+};
+const expression_parenthesized$245$body = (
 	input: ArmInput<PathInput<PythonMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
 ): ReturnType<typeof b.parenthesizedExpression> => {
 	refuseUnheld('expression.parenthesized', input, ['expression']);
 	return b.parenthesizedExpression(expression_parenthesized$245_expression(input.expression));
 };
-const expression_slice$226 = (
+const expression_parenthesized$245 = (
+	input: ArmInput<PathInput<PythonMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
+): ReturnType<typeof b.parenthesizedExpression> => {
+	return commentedBuild(expression_parenthesized$245$body(input), input, commentNodes);
+};
+const expression_slice$226$body = (
 	input: ArmInput<PathInput<PythonMap, 'expression.slice', 'slice'>, expression_slice$Slots>
 ): ReturnType<typeof b.slice> => {
 	refuseUnheld('expression.slice', input, ['start', 'step', 'stop']);
@@ -92972,7 +93771,12 @@ const expression_slice$226 = (
 		expression: input.step === undefined ? undefined : expression_slice$226_step(input.step)
 	});
 };
-const expression_subscript$225 = (
+const expression_slice$226 = (
+	input: ArmInput<PathInput<PythonMap, 'expression.slice', 'slice'>, expression_slice$Slots>
+): ReturnType<typeof b.slice> => {
+	return commentedBuild(expression_slice$226$body(input), input, commentNodes);
+};
+const expression_subscript$225$body = (
 	input: ArmInput<PathInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
 ): ReturnType<typeof b.subscript> => {
 	refuseUnheld('expression.subscript', input, ['index', 'object']);
@@ -92982,7 +93786,12 @@ const expression_subscript$225 = (
 			input.index === undefined ? missing('expression.subscript.index') : expression_subscript$225_index(input.index)
 	});
 };
-const expression_unary_bitwise_not$214 = (
+const expression_subscript$225 = (
+	input: ArmInput<PathInput<PythonMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
+): ReturnType<typeof b.subscript> => {
+	return commentedBuild(expression_subscript$225$body(input), input, commentNodes);
+};
+const expression_unary_bitwise_not$214$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>,
 		expression_unary_bitwise_not$Slots
@@ -92991,45 +93800,84 @@ const expression_unary_bitwise_not$214 = (
 	refuseUnheld('expression.unary.bitwise_not', input, ['argument']);
 	return b.unaryOperator({ argument: expression_unary_bitwise_not$214_argument(input.argument), operator: 59 });
 };
-const expression_unary_negation$214 = (
+const expression_unary_bitwise_not$214 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'expression.unary.bitwise_not', 'bitwise_not'>,
+		expression_unary_bitwise_not$Slots
+	>
+): ReturnType<typeof b.unaryOperator> => {
+	return commentedBuild(expression_unary_bitwise_not$214$body(input), input, commentNodes);
+};
+const expression_unary_negation$214$body = (
 	input: ArmInput<PathInput<PythonMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
 ): ReturnType<typeof b.unaryOperator> => {
 	refuseUnheld('expression.unary.negation', input, ['argument']);
 	return b.unaryOperator({ argument: expression_unary_negation$214_argument(input.argument), operator: 48 });
 };
-const expression_unary_not$211 = (
+const expression_unary_negation$214 = (
+	input: ArmInput<PathInput<PythonMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
+): ReturnType<typeof b.unaryOperator> => {
+	return commentedBuild(expression_unary_negation$214$body(input), input, commentNodes);
+};
+const expression_unary_not$211$body = (
 	input: ArmInput<PathInput<PythonMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
 ): ReturnType<typeof b.notOperator> => {
 	refuseUnheld('expression.unary.not', input, ['argument']);
 	return b.notOperator(expression_unary_not$211_argument(input.argument));
 };
-const expression_unary_plus$214 = (
+const expression_unary_not$211 = (
+	input: ArmInput<PathInput<PythonMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
+): ReturnType<typeof b.notOperator> => {
+	return commentedBuild(expression_unary_not$211$body(input), input, commentNodes);
+};
+const expression_unary_plus$214$body = (
 	input: ArmInput<PathInput<PythonMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
 ): ReturnType<typeof b.unaryOperator> => {
 	refuseUnheld('expression.unary.plus', input, ['argument']);
 	return b.unaryOperator({ argument: expression_unary_plus$214_argument(input.argument), operator: 47 });
 };
-const expression_yield$223 = (
+const expression_unary_plus$214 = (
+	input: ArmInput<PathInput<PythonMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
+): ReturnType<typeof b.unaryOperator> => {
+	return commentedBuild(expression_unary_plus$214$body(input), input, commentNodes);
+};
+const expression_yield$223$body = (
 	input: ArmInput<PathInput<PythonMap, 'expression.yield', 'yield'>, expression_yield$Slots>
 ): ReturnType<typeof b.yield> => {
 	refuseUnheld('expression.yield', input, ['expression']);
 	return b.yield(input.expression === undefined ? undefined : expression_yield$223_expression(input.expression));
 };
-const expression_yield_delegate$223 = (
+const expression_yield$223 = (
+	input: ArmInput<PathInput<PythonMap, 'expression.yield', 'yield'>, expression_yield$Slots>
+): ReturnType<typeof b.yield> => {
+	return commentedBuild(expression_yield$223$body(input), input, commentNodes);
+};
+const expression_yield_delegate$223$body = (
 	input: ArmInput<PathInput<PythonMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
 ): ReturnType<typeof b.yield> => {
 	refuseUnheld('expression.yield.delegate', input, ['expression']);
 	return b.yield.fromClause(expression_yield_delegate$223_expression(input.expression));
 };
-const file$134 = (input: ArmInput<PathInput<PythonMap, 'file'>, file$Slots>): ReturnType<typeof b.module> => {
+const expression_yield_delegate$223 = (
+	input: ArmInput<PathInput<PythonMap, 'expression.yield.delegate', 'delegate'>, expression_yield_delegate$Slots>
+): ReturnType<typeof b.yield> => {
+	return commentedBuild(expression_yield_delegate$223$body(input), input, commentNodes);
+};
+const file$134$body = (input: ArmInput<PathInput<PythonMap, 'file'>, file$Slots>): ReturnType<typeof b.module> => {
 	refuseUnheld('file', input, ['statements']);
 	return b.module(...(input.statements ?? []).map(file$134_statements));
 };
-const identifier$1 = (input: PathInput<PythonMap, 'identifier'>): ReturnType<typeof b.identifier> => {
+const file$134 = (input: ArmInput<PathInput<PythonMap, 'file'>, file$Slots>): ReturnType<typeof b.module> => {
+	return commentedBuild(file$134$body(input), input, commentNodes);
+};
+const identifier$1$body = (input: PathInput<PythonMap, 'identifier'>): ReturnType<typeof b.identifier> => {
 	refuseUnheld('identifier', input, ['$value']);
 	return b.identifier(typeof input === 'string' ? input : input.$value);
 };
-const identifier_qualified$188 = (
+const identifier$1 = (input: PathInput<PythonMap, 'identifier'>): ReturnType<typeof b.identifier> => {
+	return commentedBuild(identifier$1$body(input), input, commentNodes);
+};
+const identifier_qualified$188$body = (
 	input: ArmInput<PathInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$188$Slots>
 ): Built$DottedName.Bound => {
 	refuseUnheld('identifier.qualified', input, ['name', 'qualifier']);
@@ -93038,7 +93886,12 @@ const identifier_qualified$188 = (
 		name: identifier_qualified$188_name(input.name)
 	});
 };
-const identifier_qualified$234 = (
+const identifier_qualified$188 = (
+	input: ArmInput<PathInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$188$Slots>
+): Built$DottedName.Bound => {
+	return commentedBuild(identifier_qualified$188$body(input), input, commentNodes);
+};
+const identifier_qualified$234$body = (
 	input: ArmInput<PathInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$234$Slots>
 ): ReturnType<typeof b.memberType> => {
 	refuseUnheld('identifier.qualified', input, ['name', 'qualifier']);
@@ -93050,7 +93903,12 @@ const identifier_qualified$234 = (
 		name: identifier_qualified$234_name(input.name)
 	});
 };
-const identifier_qualified$314 = (
+const identifier_qualified$234 = (
+	input: ArmInput<PathInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$234$Slots>
+): ReturnType<typeof b.memberType> => {
+	return commentedBuild(identifier_qualified$234$body(input), input, commentNodes);
+};
+const identifier_qualified$314$body = (
 	input: ArmInput<PathInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$314$Slots>
 ): SupertypeSurface<DottedName$314, BoundByKindId> => {
 	refuseUnheld('identifier.qualified', input, ['name', 'qualifier']);
@@ -93062,7 +93920,12 @@ const identifier_qualified$314 = (
 		name: identifier_qualified$314_name(input.name)
 	});
 };
-const identifier_qualified$315 = (
+const identifier_qualified$314 = (
+	input: ArmInput<PathInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$314$Slots>
+): SupertypeSurface<DottedName$314, BoundByKindId> => {
+	return commentedBuild(identifier_qualified$314$body(input), input, commentNodes);
+};
+const identifier_qualified$315$body = (
 	input: ArmInput<PathInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$315_316$Slots>
 ): Built$DottedName.Bound => {
 	refuseUnheld('identifier.qualified', input, ['name', 'qualifier']);
@@ -93071,13 +93934,23 @@ const identifier_qualified$315 = (
 		name: identifier_qualified$315_name(input.name)
 	});
 };
-const identifier_qualified$316 = (
+const identifier_qualified$315 = (
+	input: ArmInput<PathInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$315_316$Slots>
+): Built$DottedName.Bound => {
+	return commentedBuild(identifier_qualified$315$body(input), input, commentNodes);
+};
+const identifier_qualified$316$body = (
 	input: ArmInput<PathInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$315_316$Slots>
 ): SupertypeSurface<DottedName$316, BoundByKindId> => {
 	refuseUnheld('identifier.qualified', input, ['name']);
 	return b.dottedName({ name: identifier_qualified$316_name(input.name) });
 };
-const identifier_qualified$325 = (
+const identifier_qualified$316 = (
+	input: ArmInput<PathInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$315_316$Slots>
+): SupertypeSurface<DottedName$316, BoundByKindId> => {
+	return commentedBuild(identifier_qualified$316$body(input), input, commentNodes);
+};
+const identifier_qualified$325$body = (
 	input: ArmInput<PathInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$325$Slots>
 ): SupertypeSurface<DottedName$325, BoundByKindId> => {
 	refuseUnheld('identifier.qualified', input, ['name', 'qualifier']);
@@ -93089,25 +93962,42 @@ const identifier_qualified$325 = (
 		name: identifier_qualified$325_name(input.name)
 	});
 };
-const literal_boolean_false$70 = (input: PathInput<PythonMap, 'literal.boolean.false', 'false'>) => {
+const identifier_qualified$325 = (
+	input: ArmInput<PathInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$325$Slots>
+): SupertypeSurface<DottedName$325, BoundByKindId> => {
+	return commentedBuild(identifier_qualified$325$body(input), input, commentNodes);
+};
+const literal_boolean_false$70$body = (input: PathInput<PythonMap, 'literal.boolean.false', 'false'>) => {
 	refuseUnheld('literal.boolean.false', input, ['$value']);
 	refuseOtherValue('literal.boolean.false', input, false);
 	return 70;
 };
-const literal_boolean_true$69 = (input: PathInput<PythonMap, 'literal.boolean.true', 'true'>) => {
+const literal_boolean_false$70 = (input: PathInput<PythonMap, 'literal.boolean.false', 'false'>) => {
+	return commentedBuild(literal_boolean_false$70$body(input), input, commentNodes);
+};
+const literal_boolean_true$69$body = (input: PathInput<PythonMap, 'literal.boolean.true', 'true'>) => {
 	refuseUnheld('literal.boolean.true', input, ['$value']);
 	refuseOtherValue('literal.boolean.true', input, true);
 	return 69;
 };
-const literal_ellipsis$63 = (input: PathInput<PythonMap, 'literal.ellipsis', 'ellipsis'>) => {
+const literal_boolean_true$69 = (input: PathInput<PythonMap, 'literal.boolean.true', 'true'>) => {
+	return commentedBuild(literal_boolean_true$69$body(input), input, commentNodes);
+};
+const literal_ellipsis$63$body = (input: PathInput<PythonMap, 'literal.ellipsis', 'ellipsis'>) => {
 	refuseUnheld('literal.ellipsis', input);
 	return 63;
 };
-const literal_null$71 = (input: PathInput<PythonMap, 'literal.null', 'null'>) => {
+const literal_ellipsis$63 = (input: PathInput<PythonMap, 'literal.ellipsis', 'ellipsis'>) => {
+	return commentedBuild(literal_ellipsis$63$body(input), input, commentNodes);
+};
+const literal_null$71$body = (input: PathInput<PythonMap, 'literal.null', 'null'>) => {
 	refuseUnheld('literal.null', input);
 	return 71;
 };
-const literal_number_float$102 = (
+const literal_null$71 = (input: PathInput<PythonMap, 'literal.null', 'null'>) => {
+	return commentedBuild(literal_null$71$body(input), input, commentNodes);
+};
+const literal_number_float$102$body = (
 	input: PathInput<PythonMap, 'literal.number.float', 'float'>
 ): ReturnType<typeof b.floatPoint> => {
 	refuseUnheld('literal.number.float', input, ['$value'], ['imaginary']);
@@ -93134,7 +94024,12 @@ const literal_number_float$102 = (
 		imaginary: (input.$modifiers ?? []).includes('imaginary') ? 'j' : undefined
 	});
 };
-const literal_number_float_leading_point$103 = (
+const literal_number_float$102 = (
+	input: PathInput<PythonMap, 'literal.number.float', 'float'>
+): ReturnType<typeof b.floatPoint> => {
+	return commentedBuild(literal_number_float$102$body(input), input, commentNodes);
+};
+const literal_number_float_leading_point$103$body = (
 	input: PathInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
 ): ReturnType<typeof b.floatLeadingPoint> => {
 	refuseUnheld('literal.number.float.leading_point', input, ['$value'], ['imaginary']);
@@ -93161,7 +94056,12 @@ const literal_number_float_leading_point$103 = (
 		imaginary: (input.$modifiers ?? []).includes('imaginary') ? 'j' : undefined
 	});
 };
-const literal_number_float_scientific$104 = (
+const literal_number_float_leading_point$103 = (
+	input: PathInput<PythonMap, 'literal.number.float.leading_point', 'leading_point'>
+): ReturnType<typeof b.floatLeadingPoint> => {
+	return commentedBuild(literal_number_float_leading_point$103$body(input), input, commentNodes);
+};
+const literal_number_float_scientific$104$body = (
 	input: PathInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
 ): ReturnType<typeof b.floatScientific> => {
 	refuseUnheld('literal.number.float.scientific', input, ['$value'], ['imaginary']);
@@ -93179,82 +94079,147 @@ const literal_number_float_scientific$104 = (
 		imaginary: (input.$modifiers ?? []).includes('imaginary') ? 'j' : undefined
 	});
 };
-const literal_number_integer$101 = (
+const literal_number_float_scientific$104 = (
+	input: PathInput<PythonMap, 'literal.number.float.scientific', 'scientific'>
+): ReturnType<typeof b.floatScientific> => {
+	return commentedBuild(literal_number_float_scientific$104$body(input), input, commentNodes);
+};
+const literal_number_integer$101$body = (
 	input: PathInput<PythonMap, 'literal.number.integer', 'integer'>
 ): ReturnType<typeof b.integerDecimal.plain> => {
 	refuseUnheld('literal.number.integer', input, ['$value']);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.integerDecimal.plain(value) : b.integerDecimal.plain(value);
 };
-const literal_number_integer_big$99 = (
+const literal_number_integer$101 = (
+	input: PathInput<PythonMap, 'literal.number.integer', 'integer'>
+): ReturnType<typeof b.integerDecimal.plain> => {
+	return commentedBuild(literal_number_integer$101$body(input), input, commentNodes);
+};
+const literal_number_integer_big$99$body = (
 	input: PathInput<PythonMap, 'literal.number.integer.big', 'big'>
 ): ReturnType<typeof b.integerDecimalLong> => {
 	refuseUnheld('literal.number.integer.big', input, ['$value']);
 	return b.integerDecimalLong(input.$value);
 };
-const literal_number_integer_big_binary$95 = (
+const literal_number_integer_big$99 = (
+	input: PathInput<PythonMap, 'literal.number.integer.big', 'big'>
+): ReturnType<typeof b.integerDecimalLong> => {
+	return commentedBuild(literal_number_integer_big$99$body(input), input, commentNodes);
+};
+const literal_number_integer_big_binary$95$body = (
 	input: PathInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
 ): ReturnType<typeof b.integerBinaryLong> => {
 	refuseUnheld('literal.number.integer.big.binary', input, ['$value']);
 	return b.integerBinaryLong(input.$value);
 };
-const literal_number_integer_big_hex$91 = (
+const literal_number_integer_big_binary$95 = (
+	input: PathInput<PythonMap, 'literal.number.integer.big.binary', 'big.binary'>
+): ReturnType<typeof b.integerBinaryLong> => {
+	return commentedBuild(literal_number_integer_big_binary$95$body(input), input, commentNodes);
+};
+const literal_number_integer_big_hex$91$body = (
 	input: PathInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
 ): ReturnType<typeof b.integerHexLong> => {
 	refuseUnheld('literal.number.integer.big.hex', input, ['$value']);
 	return b.integerHexLong(input.$value);
 };
-const literal_number_integer_big_octal$93 = (
+const literal_number_integer_big_hex$91 = (
+	input: PathInput<PythonMap, 'literal.number.integer.big.hex', 'big.hex'>
+): ReturnType<typeof b.integerHexLong> => {
+	return commentedBuild(literal_number_integer_big_hex$91$body(input), input, commentNodes);
+};
+const literal_number_integer_big_octal$93$body = (
 	input: PathInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
 ): ReturnType<typeof b.integerOctalLong> => {
 	refuseUnheld('literal.number.integer.big.octal', input, ['$value']);
 	return b.integerOctalLong(input.$value);
 };
-const literal_number_integer_binary$96 = (
+const literal_number_integer_big_octal$93 = (
+	input: PathInput<PythonMap, 'literal.number.integer.big.octal', 'big.octal'>
+): ReturnType<typeof b.integerOctalLong> => {
+	return commentedBuild(literal_number_integer_big_octal$93$body(input), input, commentNodes);
+};
+const literal_number_integer_binary$96$body = (
 	input: PathInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
 ): ReturnType<typeof b.integerBinaryPlain> => {
 	refuseUnheld('literal.number.integer.binary', input, ['$value']);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.integerBinaryPlain(value) : b.integerBinaryPlain(value);
 };
-const literal_number_integer_hex$92 = (
+const literal_number_integer_binary$96 = (
+	input: PathInput<PythonMap, 'literal.number.integer.binary', 'integer.binary'>
+): ReturnType<typeof b.integerBinaryPlain> => {
+	return commentedBuild(literal_number_integer_binary$96$body(input), input, commentNodes);
+};
+const literal_number_integer_hex$92$body = (
 	input: PathInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
 ): ReturnType<typeof b.integerHexPlain> => {
 	refuseUnheld('literal.number.integer.hex', input, ['$value']);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.integerHexPlain(value) : b.integerHexPlain(value);
 };
-const literal_number_integer_imaginary$100 = (
+const literal_number_integer_hex$92 = (
+	input: PathInput<PythonMap, 'literal.number.integer.hex', 'integer.hex'>
+): ReturnType<typeof b.integerHexPlain> => {
+	return commentedBuild(literal_number_integer_hex$92$body(input), input, commentNodes);
+};
+const literal_number_integer_imaginary$100$body = (
 	input: PathInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
 ): ReturnType<typeof b.integerDecimalImaginary> => {
 	refuseUnheld('literal.number.integer.imaginary', input, ['$value']);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.integerDecimalImaginary(value) : b.integerDecimalImaginary(value);
 };
-const literal_number_integer_octal$94 = (
+const literal_number_integer_imaginary$100 = (
+	input: PathInput<PythonMap, 'literal.number.integer.imaginary', 'imaginary'>
+): ReturnType<typeof b.integerDecimalImaginary> => {
+	return commentedBuild(literal_number_integer_imaginary$100$body(input), input, commentNodes);
+};
+const literal_number_integer_octal$94$body = (
 	input: PathInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
 ): ReturnType<typeof b.integerOctalPlain> => {
 	refuseUnheld('literal.number.integer.octal', input, ['$value']);
 	const value = input.$value;
 	return typeof value === 'bigint' ? b.integerOctalPlain(value) : b.integerOctalPlain(value);
 };
-const literal_number_negative$295$190 = (
+const literal_number_integer_octal$94 = (
+	input: PathInput<PythonMap, 'literal.number.integer.octal', 'integer.octal'>
+): ReturnType<typeof b.integerOctalPlain> => {
+	return commentedBuild(literal_number_integer_octal$94$body(input), input, commentNodes);
+};
+const literal_number_negative$295$190$body = (
 	input: PathInput<PythonMap, 'literal.number.negative', 'negative'>
 ): ReturnType<typeof b.simplePattern.negative> => {
 	refuseUnheld('literal.number.negative', input, ['value']);
 	return b.simplePattern.negative(literal_number_negative$295$190_value(input.value));
 };
-const literal_string$251 = (input: PathInput<PythonMap, 'literal.string', 'string'>): ReturnType<typeof b.string> => {
+const literal_number_negative$295$190 = (
+	input: PathInput<PythonMap, 'literal.number.negative', 'negative'>
+): ReturnType<typeof b.simplePattern.negative> => {
+	return commentedBuild(literal_number_negative$295$190$body(input), input, commentNodes);
+};
+const literal_string$251$body = (
+	input: PathInput<PythonMap, 'literal.string', 'string'>
+): ReturnType<typeof b.string> => {
 	refuseUnheld('literal.string', input, ['elements']);
 	return b.string({ contents: (input.elements ?? []).map(literal_string$251_elements) });
 };
-const literal_string_bytes$251 = (
+const literal_string$251 = (input: PathInput<PythonMap, 'literal.string', 'string'>): ReturnType<typeof b.string> => {
+	return commentedBuild(literal_string$251$body(input), input, commentNodes);
+};
+const literal_string_bytes$251$body = (
 	input: PathInput<PythonMap, 'literal.string.bytes', 'bytes'>
 ): ReturnType<typeof b.string> => {
 	refuseUnheld('literal.string.bytes', input, ['elements']);
 	return b.string({ contents: (input.elements ?? []).map(literal_string_bytes$251_elements), prefix: 'b' });
 };
-const literal_string_bytes_multiline$251 = (
+const literal_string_bytes$251 = (
+	input: PathInput<PythonMap, 'literal.string.bytes', 'bytes'>
+): ReturnType<typeof b.string> => {
+	return commentedBuild(literal_string_bytes$251$body(input), input, commentNodes);
+};
+const literal_string_bytes_multiline$251$body = (
 	input: PathInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
 ): ReturnType<typeof b.string> => {
 	refuseUnheld('literal.string.bytes.multiline', input, ['elements']);
@@ -93263,7 +94228,12 @@ const literal_string_bytes_multiline$251 = (
 		{ quote: '"""' }
 	);
 };
-const literal_string_bytes_raw$251 = (
+const literal_string_bytes_multiline$251 = (
+	input: PathInput<PythonMap, 'literal.string.bytes.multiline', 'bytes.multiline'>
+): ReturnType<typeof b.string> => {
+	return commentedBuild(literal_string_bytes_multiline$251$body(input), input, commentNodes);
+};
+const literal_string_bytes_raw$251$body = (
 	input: PathInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
 ): ReturnType<typeof b.string> => {
 	refuseUnheld('literal.string.bytes.raw', input, ['$value']);
@@ -93273,7 +94243,12 @@ const literal_string_bytes_raw$251 = (
 		prefix: 'rb'
 	});
 };
-const literal_string_bytes_raw_multiline$251 = (
+const literal_string_bytes_raw$251 = (
+	input: PathInput<PythonMap, 'literal.string.bytes.raw', 'bytes.raw'>
+): ReturnType<typeof b.string> => {
+	return commentedBuild(literal_string_bytes_raw$251$body(input), input, commentNodes);
+};
+const literal_string_bytes_raw_multiline$251$body = (
 	input: PathInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
 ): ReturnType<typeof b.string> => {
 	refuseUnheld('literal.string.bytes.raw.multiline', input, ['$value']);
@@ -93286,7 +94261,12 @@ const literal_string_bytes_raw_multiline$251 = (
 		{ quote: '"""' }
 	);
 };
-const literal_string_concatenated$250 = (
+const literal_string_bytes_raw_multiline$251 = (
+	input: PathInput<PythonMap, 'literal.string.bytes.raw.multiline', 'bytes.raw.multiline'>
+): ReturnType<typeof b.string> => {
+	return commentedBuild(literal_string_bytes_raw_multiline$251$body(input), input, commentNodes);
+};
+const literal_string_concatenated$250$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'literal.string.concatenated', 'concatenated'>,
 		literal_string_concatenated$Slots
@@ -93302,28 +94282,51 @@ const literal_string_concatenated$250 = (
 		)
 	);
 };
-const literal_string_escape$105 = (
+const literal_string_concatenated$250 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'literal.string.concatenated', 'concatenated'>,
+		literal_string_concatenated$Slots
+	>
+): ReturnType<typeof b.concatenatedString> => {
+	return commentedBuild(literal_string_concatenated$250$body(input), input, commentNodes);
+};
+const literal_string_escape$105$body = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceUnicodeFixed> => {
 	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	const text = typeof input === 'string' ? input : input.$value;
 	return b.escapeSequenceUnicodeFixed(text);
 };
-const literal_string_escape$106 = (
+const literal_string_escape$105 = (
+	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
+): ReturnType<typeof b.escapeSequenceUnicodeFixed> => {
+	return commentedBuild(literal_string_escape$105$body(input), input, commentNodes);
+};
+const literal_string_escape$106$body = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceUnicodeWide> => {
 	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	const text = typeof input === 'string' ? input : input.$value;
 	return b.escapeSequenceUnicodeWide(text);
 };
-const literal_string_escape$107 = (
+const literal_string_escape$106 = (
+	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
+): ReturnType<typeof b.escapeSequenceUnicodeWide> => {
+	return commentedBuild(literal_string_escape$106$body(input), input, commentNodes);
+};
+const literal_string_escape$107$body = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceHex> => {
 	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	const text = typeof input === 'string' ? input : input.$value;
 	return b.escapeSequenceHex(text);
 };
-const literal_string_escape$108 = (
+const literal_string_escape$107 = (
+	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
+): ReturnType<typeof b.escapeSequenceHex> => {
+	return commentedBuild(literal_string_escape$107$body(input), input, commentNodes);
+};
+const literal_string_escape$108$body = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceOctal> => {
 	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
@@ -93331,34 +94334,59 @@ const literal_string_escape$108 = (
 	if (typeof text !== 'string') return unbuilt('literal.string.escape.$value', text);
 	return b.escapeSequenceOctal(text);
 };
-const literal_string_escape$109 = (
+const literal_string_escape$108 = (
+	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
+): ReturnType<typeof b.escapeSequenceOctal> => {
+	return commentedBuild(literal_string_escape$108$body(input), input, commentNodes);
+};
+const literal_string_escape$109$body = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceLineBreak> => {
 	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	const text = typeof input === 'string' ? input : input.$value;
 	return b.escapeSequenceLineBreak(text);
 };
-const literal_string_escape$110 = (
+const literal_string_escape$109 = (
+	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
+): ReturnType<typeof b.escapeSequenceLineBreak> => {
+	return commentedBuild(literal_string_escape$109$body(input), input, commentNodes);
+};
+const literal_string_escape$110$body = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceSimple> => {
 	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	const text = typeof input === 'string' ? input : input.$value;
 	return b.escapeSequenceSimple(text);
 };
-const literal_string_escape$111 = (
+const literal_string_escape$110 = (
+	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
+): ReturnType<typeof b.escapeSequenceSimple> => {
+	return commentedBuild(literal_string_escape$110$body(input), input, commentNodes);
+};
+const literal_string_escape$111$body = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceNamed> => {
 	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	const text = typeof input === 'string' ? input : input.$value;
 	return b.escapeSequenceNamed(text);
 };
-const literal_string_escape$127 = (
+const literal_string_escape$111 = (
+	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
+): ReturnType<typeof b.escapeSequenceNamed> => {
+	return commentedBuild(literal_string_escape$111$body(input), input, commentNodes);
+};
+const literal_string_escape$127$body = (
 	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeInterpolation> => {
 	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	return b.escapeInterpolation(typeof input === 'string' ? input : input.$value);
 };
-const literal_string_interpolated$251 = (
+const literal_string_escape$127 = (
+	input: PathInput<PythonMap, 'literal.string.escape', 'escape'>
+): ReturnType<typeof b.escapeInterpolation> => {
+	return commentedBuild(literal_string_escape$127$body(input), input, commentNodes);
+};
+const literal_string_interpolated$251$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'literal.string.interpolated', 'interpolated'>,
 		literal_string_interpolated$Slots
@@ -93367,7 +94395,15 @@ const literal_string_interpolated$251 = (
 	refuseUnheld('literal.string.interpolated', input, ['elements']);
 	return b.string({ contents: (input.elements ?? []).map(literal_string_interpolated$251_elements), prefix: 'f' });
 };
-const literal_string_interpolated_deferred$251 = (
+const literal_string_interpolated$251 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'literal.string.interpolated', 'interpolated'>,
+		literal_string_interpolated$Slots
+	>
+): ReturnType<typeof b.string> => {
+	return commentedBuild(literal_string_interpolated$251$body(input), input, commentNodes);
+};
+const literal_string_interpolated_deferred$251$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
 		literal_string_interpolated_deferred$Slots
@@ -93379,7 +94415,15 @@ const literal_string_interpolated_deferred$251 = (
 		prefix: 't'
 	});
 };
-const literal_string_interpolated_deferred_multiline$251 = (
+const literal_string_interpolated_deferred$251 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'literal.string.interpolated.deferred', 'deferred'>,
+		literal_string_interpolated_deferred$Slots
+	>
+): ReturnType<typeof b.string> => {
+	return commentedBuild(literal_string_interpolated_deferred$251$body(input), input, commentNodes);
+};
+const literal_string_interpolated_deferred_multiline$251$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
 		literal_string_interpolated_deferred_multiline$Slots
@@ -93391,7 +94435,15 @@ const literal_string_interpolated_deferred_multiline$251 = (
 		{ quote: '"""' }
 	);
 };
-const literal_string_interpolated_deferred_raw$251 = (
+const literal_string_interpolated_deferred_multiline$251 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'literal.string.interpolated.deferred.multiline', 'deferred.multiline'>,
+		literal_string_interpolated_deferred_multiline$Slots
+	>
+): ReturnType<typeof b.string> => {
+	return commentedBuild(literal_string_interpolated_deferred_multiline$251$body(input), input, commentNodes);
+};
+const literal_string_interpolated_deferred_raw$251$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
 		literal_string_interpolated_deferred_raw$Slots
@@ -93403,7 +94455,15 @@ const literal_string_interpolated_deferred_raw$251 = (
 		prefix: 'rt'
 	});
 };
-const literal_string_interpolated_deferred_raw_multiline$251 = (
+const literal_string_interpolated_deferred_raw$251 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'literal.string.interpolated.deferred.raw', 'deferred.raw'>,
+		literal_string_interpolated_deferred_raw$Slots
+	>
+): ReturnType<typeof b.string> => {
+	return commentedBuild(literal_string_interpolated_deferred_raw$251$body(input), input, commentNodes);
+};
+const literal_string_interpolated_deferred_raw_multiline$251$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
 		literal_string_interpolated_deferred_raw_multiline$Slots
@@ -93418,7 +94478,15 @@ const literal_string_interpolated_deferred_raw_multiline$251 = (
 		{ quote: '"""' }
 	);
 };
-const literal_string_interpolated_multiline$251 = (
+const literal_string_interpolated_deferred_raw_multiline$251 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'literal.string.interpolated.deferred.raw.multiline', 'deferred.raw.multiline'>,
+		literal_string_interpolated_deferred_raw_multiline$Slots
+	>
+): ReturnType<typeof b.string> => {
+	return commentedBuild(literal_string_interpolated_deferred_raw_multiline$251$body(input), input, commentNodes);
+};
+const literal_string_interpolated_multiline$251$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
 		literal_string_interpolated_multiline$Slots
@@ -93430,7 +94498,15 @@ const literal_string_interpolated_multiline$251 = (
 		{ quote: '"""' }
 	);
 };
-const literal_string_interpolated_raw$251 = (
+const literal_string_interpolated_multiline$251 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'literal.string.interpolated.multiline', 'interpolated.multiline'>,
+		literal_string_interpolated_multiline$Slots
+	>
+): ReturnType<typeof b.string> => {
+	return commentedBuild(literal_string_interpolated_multiline$251$body(input), input, commentNodes);
+};
+const literal_string_interpolated_raw$251$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
 		literal_string_interpolated_raw$Slots
@@ -93439,7 +94515,15 @@ const literal_string_interpolated_raw$251 = (
 	refuseUnheld('literal.string.interpolated.raw', input, ['elements']);
 	return b.string({ contents: (input.elements ?? []).map(literal_string_interpolated_raw$251_elements), prefix: 'rf' });
 };
-const literal_string_interpolated_raw_multiline$251 = (
+const literal_string_interpolated_raw$251 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
+		literal_string_interpolated_raw$Slots
+	>
+): ReturnType<typeof b.string> => {
+	return commentedBuild(literal_string_interpolated_raw$251$body(input), input, commentNodes);
+};
+const literal_string_interpolated_raw_multiline$251$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
 		literal_string_interpolated_raw_multiline$Slots
@@ -93451,13 +94535,26 @@ const literal_string_interpolated_raw_multiline$251 = (
 		{ quote: '"""' }
 	);
 };
-const literal_string_multiline$251 = (
+const literal_string_interpolated_raw_multiline$251 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'literal.string.interpolated.raw.multiline', 'interpolated.raw.multiline'>,
+		literal_string_interpolated_raw_multiline$Slots
+	>
+): ReturnType<typeof b.string> => {
+	return commentedBuild(literal_string_interpolated_raw_multiline$251$body(input), input, commentNodes);
+};
+const literal_string_multiline$251$body = (
 	input: PathInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
 ): ReturnType<typeof b.string> => {
 	refuseUnheld('literal.string.multiline', input, ['elements']);
 	return b.string({ contents: (input.elements ?? []).map(literal_string_multiline$251_elements) }, { quote: '"""' });
 };
-const literal_string_raw$251 = (
+const literal_string_multiline$251 = (
+	input: PathInput<PythonMap, 'literal.string.multiline', 'string.multiline'>
+): ReturnType<typeof b.string> => {
+	return commentedBuild(literal_string_multiline$251$body(input), input, commentNodes);
+};
+const literal_string_raw$251$body = (
 	input: PathInput<PythonMap, 'literal.string.raw', 'string.raw'>
 ): ReturnType<typeof b.string> => {
 	refuseUnheld('literal.string.raw', input, ['$value']);
@@ -93467,7 +94564,12 @@ const literal_string_raw$251 = (
 		prefix: 'r'
 	});
 };
-const literal_string_raw_multiline$251 = (
+const literal_string_raw$251 = (
+	input: PathInput<PythonMap, 'literal.string.raw', 'string.raw'>
+): ReturnType<typeof b.string> => {
+	return commentedBuild(literal_string_raw$251$body(input), input, commentNodes);
+};
+const literal_string_raw_multiline$251$body = (
 	input: PathInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
 ): ReturnType<typeof b.string> => {
 	refuseUnheld('literal.string.raw.multiline', input, ['$value']);
@@ -93480,19 +94582,34 @@ const literal_string_raw_multiline$251 = (
 		{ quote: '"""' }
 	);
 };
-const literal_string_text$126 = (
+const literal_string_raw_multiline$251 = (
+	input: PathInput<PythonMap, 'literal.string.raw.multiline', 'string.raw.multiline'>
+): ReturnType<typeof b.string> => {
+	return commentedBuild(literal_string_raw_multiline$251$body(input), input, commentNodes);
+};
+const literal_string_text$126$body = (
 	input: PathInput<PythonMap, 'literal.string.text', 'text'>
 ): ReturnType<typeof b.stringFragment> => {
 	refuseUnheld('literal.string.text', input, ['$value'], [], [], literal_string_text$lacked);
 	return b.stringFragment(typeof input === 'string' ? input : input.$value);
 };
-const literal_string_unicode$251 = (
+const literal_string_text$126 = (
+	input: PathInput<PythonMap, 'literal.string.text', 'text'>
+): ReturnType<typeof b.stringFragment> => {
+	return commentedBuild(literal_string_text$126$body(input), input, commentNodes);
+};
+const literal_string_unicode$251$body = (
 	input: PathInput<PythonMap, 'literal.string.unicode', 'unicode'>
 ): ReturnType<typeof b.string> => {
 	refuseUnheld('literal.string.unicode', input, ['elements']);
 	return b.string({ contents: (input.elements ?? []).map(literal_string_unicode$251_elements), prefix: 'u' });
 };
-const pattern_declaration_variable$191 = (
+const literal_string_unicode$251 = (
+	input: PathInput<PythonMap, 'literal.string.unicode', 'unicode'>
+): ReturnType<typeof b.string> => {
+	return commentedBuild(literal_string_unicode$251$body(input), input, commentNodes);
+};
+const pattern_declaration_variable$191$body = (
 	input: ArmInput<PathInput<PythonMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
 ): ReturnType<typeof b.caseAsPattern> => {
 	refuseUnheld('pattern.declaration.variable', input, ['name', 'pattern']);
@@ -93504,7 +94621,12 @@ const pattern_declaration_variable$191 = (
 		identifier: pattern_declaration_variable$191_name(input.name)
 	});
 };
-const pattern_element_pair$194 = (
+const pattern_declaration_variable$191 = (
+	input: ArmInput<PathInput<PythonMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
+): ReturnType<typeof b.caseAsPattern> => {
+	return commentedBuild(pattern_declaration_variable$191$body(input), input, commentNodes);
+};
+const pattern_element_pair$194$body = (
 	input: ArmInput<PathInput<PythonMap, 'pattern.element.pair', 'pair'>, pattern_element_pair$Slots>
 ): ReturnType<typeof b.keyValuePattern> => {
 	refuseUnheld('pattern.element.pair', input, ['key', 'value']);
@@ -93527,31 +94649,56 @@ const pattern_element_pair$194 = (
 			input.value === undefined ? missing('pattern.element.pair.value') : pattern_element_pair$194_value(input.value)
 	});
 };
-const pattern_element_spread$206 = (
+const pattern_element_pair$194 = (
+	input: ArmInput<PathInput<PythonMap, 'pattern.element.pair', 'pair'>, pattern_element_pair$Slots>
+): ReturnType<typeof b.keyValuePattern> => {
+	return commentedBuild(pattern_element_pair$194$body(input), input, commentNodes);
+};
+const pattern_element_spread$206$body = (
 	input: ArmInput<PathInput<PythonMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$206_300$Slots>
 ): SupertypeSurface<ListSplatPattern, BoundByKindId> => {
 	refuseUnheld('pattern.element.spread', input, ['pattern']);
 	return b.spreadPattern(pattern_element_spread$206_pattern(input.pattern));
 };
-const pattern_element_spread$300 = (
+const pattern_element_spread$206 = (
+	input: ArmInput<PathInput<PythonMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$206_300$Slots>
+): SupertypeSurface<ListSplatPattern, BoundByKindId> => {
+	return commentedBuild(pattern_element_spread$206$body(input), input, commentNodes);
+};
+const pattern_element_spread$300$body = (
 	input: ArmInput<PathInput<PythonMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$206_300$Slots>
 ): SupertypeSurface<SplatPatternList, BoundByKindId> => {
 	refuseUnheld('pattern.element.spread', input, ['pattern']);
 	return b.spreadPattern(pattern_element_spread$300_pattern(input.pattern));
 };
-const pattern_element_spread_map$207 = (
+const pattern_element_spread$300 = (
+	input: ArmInput<PathInput<PythonMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$206_300$Slots>
+): SupertypeSurface<SplatPatternList, BoundByKindId> => {
+	return commentedBuild(pattern_element_spread$300$body(input), input, commentNodes);
+};
+const pattern_element_spread_map$207$body = (
 	input: ArmInput<PathInput<PythonMap, 'pattern.element.spread.map', 'map'>, pattern_element_spread_map$Slots>
 ): Built$MapSpreadPattern.Bound => {
 	refuseUnheld('pattern.element.spread.map', input, ['pattern']);
 	return b.mapSpreadPattern(pattern_element_spread_map$207_pattern(input.pattern));
 };
-const pattern_element_spread_map$301 = (
+const pattern_element_spread_map$207 = (
+	input: ArmInput<PathInput<PythonMap, 'pattern.element.spread.map', 'map'>, pattern_element_spread_map$Slots>
+): Built$MapSpreadPattern.Bound => {
+	return commentedBuild(pattern_element_spread_map$207$body(input), input, commentNodes);
+};
+const pattern_element_spread_map$301$body = (
 	input: ArmInput<PathInput<PythonMap, 'pattern.element.spread.map', 'map'>, pattern_element_spread_map$301$Slots>
 ): SupertypeSurface<SplatPatternDictionary, BoundByKindId> => {
 	refuseUnheld('pattern.element.spread.map', input, ['pattern']);
 	return b.mapSpreadPattern(pattern_element_spread_map$301_pattern(input.pattern));
 };
-const pattern_element_struct_field$195 = (
+const pattern_element_spread_map$301 = (
+	input: ArmInput<PathInput<PythonMap, 'pattern.element.spread.map', 'map'>, pattern_element_spread_map$301$Slots>
+): SupertypeSurface<SplatPatternDictionary, BoundByKindId> => {
+	return commentedBuild(pattern_element_spread_map$301$body(input), input, commentNodes);
+};
+const pattern_element_struct_field$195$body = (
 	input: ArmInput<PathInput<PythonMap, 'pattern.element.struct.field', 'field'>, pattern_element_struct_field$Slots>
 ): ReturnType<typeof b.keywordPattern> => {
 	refuseUnheld(
@@ -93582,7 +94729,12 @@ const pattern_element_struct_field$195 = (
 		member: pattern_element_struct_field$195_member(input.member)
 	});
 };
-const pattern_expression_binary_arithmetic_add$197 = (
+const pattern_element_struct_field$195 = (
+	input: ArmInput<PathInput<PythonMap, 'pattern.element.struct.field', 'field'>, pattern_element_struct_field$Slots>
+): ReturnType<typeof b.keywordPattern> => {
+	return commentedBuild(pattern_element_struct_field$195$body(input), input, commentNodes);
+};
+const pattern_expression_binary_arithmetic_add$197$body = (
 	input: PathInput<PythonMap, 'pattern.expression.binary.arithmetic.add', 'add'>
 ): ReturnType<typeof b.complexPattern> => {
 	refuseUnheld('pattern.expression.binary.arithmetic.add', input, ['left', 'right'], ['negative']);
@@ -93593,7 +94745,12 @@ const pattern_expression_binary_arithmetic_add$197 = (
 		negative: (input.$modifiers ?? []).includes('negative')
 	});
 };
-const pattern_expression_binary_arithmetic_subtract$197 = (
+const pattern_expression_binary_arithmetic_add$197 = (
+	input: PathInput<PythonMap, 'pattern.expression.binary.arithmetic.add', 'add'>
+): ReturnType<typeof b.complexPattern> => {
+	return commentedBuild(pattern_expression_binary_arithmetic_add$197$body(input), input, commentNodes);
+};
+const pattern_expression_binary_arithmetic_subtract$197$body = (
 	input: PathInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract', 'subtract'>
 ): ReturnType<typeof b.complexPattern> => {
 	refuseUnheld('pattern.expression.binary.arithmetic.subtract', input, ['left', 'right'], ['negative']);
@@ -93604,7 +94761,12 @@ const pattern_expression_binary_arithmetic_subtract$197 = (
 		negative: (input.$modifiers ?? []).includes('negative')
 	});
 };
-const pattern_expression_binary_logical_or$192 = (
+const pattern_expression_binary_arithmetic_subtract$197 = (
+	input: PathInput<PythonMap, 'pattern.expression.binary.arithmetic.subtract', 'subtract'>
+): ReturnType<typeof b.complexPattern> => {
+	return commentedBuild(pattern_expression_binary_arithmetic_subtract$197$body(input), input, commentNodes);
+};
+const pattern_expression_binary_logical_or$192$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'pattern.expression.binary.logical.or', 'or'>,
 		pattern_expression_binary_logical_or$Slots
@@ -93620,7 +94782,15 @@ const pattern_expression_binary_logical_or$192 = (
 		)
 	);
 };
-const pattern_expression_call_construct$196 = (
+const pattern_expression_binary_logical_or$192 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'pattern.expression.binary.logical.or', 'or'>,
+		pattern_expression_binary_logical_or$Slots
+	>
+): ReturnType<typeof b.unionPattern> => {
+	return commentedBuild(pattern_expression_binary_logical_or$192$body(input), input, commentNodes);
+};
+const pattern_expression_call_construct$196$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'pattern.expression.call.construct', 'construct'>,
 		pattern_expression_call_construct$Slots
@@ -93658,7 +94828,15 @@ const pattern_expression_call_construct$196 = (
 					)
 	});
 };
-const pattern_expression_collection_list$203 = (
+const pattern_expression_call_construct$196 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'pattern.expression.call.construct', 'construct'>,
+		pattern_expression_call_construct$Slots
+	>
+): ReturnType<typeof b.classPattern> => {
+	return commentedBuild(pattern_expression_call_construct$196$body(input), input, commentNodes);
+};
+const pattern_expression_collection_list$203$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'pattern.expression.collection.list', 'list'>,
 		pattern_expression_collection_list$203_321$Slots
@@ -93676,7 +94854,15 @@ const pattern_expression_collection_list$203 = (
 				)
 	);
 };
-const pattern_expression_collection_list$321 = (
+const pattern_expression_collection_list$203 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'pattern.expression.collection.list', 'list'>,
+		pattern_expression_collection_list$203_321$Slots
+	>
+): ReturnType<typeof b.listPattern> => {
+	return commentedBuild(pattern_expression_collection_list$203$body(input), input, commentNodes);
+};
+const pattern_expression_collection_list$321$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'pattern.expression.collection.list', 'list'>,
 		pattern_expression_collection_list$203_321$Slots
@@ -93694,7 +94880,15 @@ const pattern_expression_collection_list$321 = (
 				)
 	);
 };
-const pattern_expression_collection_map$193 = (
+const pattern_expression_collection_list$321 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'pattern.expression.collection.list', 'list'>,
+		pattern_expression_collection_list$203_321$Slots
+	>
+): ReturnType<typeof b.caseListPattern> => {
+	return commentedBuild(pattern_expression_collection_list$321$body(input), input, commentNodes);
+};
+const pattern_expression_collection_map$193$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'pattern.expression.collection.map', 'map'>,
 		pattern_expression_collection_map$Slots
@@ -93712,7 +94906,15 @@ const pattern_expression_collection_map$193 = (
 				)
 	);
 };
-const pattern_expression_collection_tuple$202 = (
+const pattern_expression_collection_map$193 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'pattern.expression.collection.map', 'map'>,
+		pattern_expression_collection_map$Slots
+	>
+): ReturnType<typeof b.dictPattern> => {
+	return commentedBuild(pattern_expression_collection_map$193$body(input), input, commentNodes);
+};
+const pattern_expression_collection_tuple$202$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>,
 		pattern_expression_collection_tuple$202_322$Slots
@@ -93730,7 +94932,15 @@ const pattern_expression_collection_tuple$202 = (
 				)
 	);
 };
-const pattern_expression_collection_tuple$322 = (
+const pattern_expression_collection_tuple$202 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>,
+		pattern_expression_collection_tuple$202_322$Slots
+	>
+): ReturnType<typeof b.tuplePattern> => {
+	return commentedBuild(pattern_expression_collection_tuple$202$body(input), input, commentNodes);
+};
+const pattern_expression_collection_tuple$322$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>,
 		pattern_expression_collection_tuple$202_322$Slots
@@ -93748,7 +94958,15 @@ const pattern_expression_collection_tuple$322 = (
 				)
 	);
 };
-const pattern_expression_collection_tuple_bare$221 = (
+const pattern_expression_collection_tuple$322 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>,
+		pattern_expression_collection_tuple$202_322$Slots
+	>
+): ReturnType<typeof b.caseTuplePattern> => {
+	return commentedBuild(pattern_expression_collection_tuple$322$body(input), input, commentNodes);
+};
+const pattern_expression_collection_tuple_bare$221$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'pattern.expression.collection.tuple.bare', 'bare'>,
 		pattern_expression_collection_tuple_bare$Slots
@@ -93773,7 +94991,15 @@ const pattern_expression_collection_tuple_bare$221 = (
 				)
 			);
 };
-const pattern_expression_collection_tuple_bare$280 = (
+const pattern_expression_collection_tuple_bare$221 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'pattern.expression.collection.tuple.bare', 'bare'>,
+		pattern_expression_collection_tuple_bare$Slots
+	>
+): SupertypeSurface<PatternList, BoundByKindId> => {
+	return commentedBuild(pattern_expression_collection_tuple_bare$221$body(input), input, commentNodes);
+};
+const pattern_expression_collection_tuple_bare$280$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'pattern.expression.collection.tuple.bare', 'bare'>,
 		pattern_expression_collection_tuple_bare$Slots
@@ -93798,7 +95024,15 @@ const pattern_expression_collection_tuple_bare$280 = (
 				)
 			);
 };
-const pattern_expression_parenthesized$323 = (
+const pattern_expression_collection_tuple_bare$280 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'pattern.expression.collection.tuple.bare', 'bare'>,
+		pattern_expression_collection_tuple_bare$Slots
+	>
+): SupertypeSurface<CasePatternList, BoundByKindId> => {
+	return commentedBuild(pattern_expression_collection_tuple_bare$280$body(input), input, commentNodes);
+};
+const pattern_expression_parenthesized$323$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized'>,
 		pattern_expression_parenthesized$Slots
@@ -93807,7 +95041,15 @@ const pattern_expression_parenthesized$323 = (
 	refuseUnheld('pattern.expression.parenthesized', input, ['pattern']);
 	return b.caseParenthesizedPattern(pattern_expression_parenthesized$323_pattern(input.pattern));
 };
-const pattern_expression_parenthesized$334 = (
+const pattern_expression_parenthesized$323 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized'>,
+		pattern_expression_parenthesized$Slots
+	>
+): ReturnType<typeof b.caseParenthesizedPattern> => {
+	return commentedBuild(pattern_expression_parenthesized$323$body(input), input, commentNodes);
+};
+const pattern_expression_parenthesized$334$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized'>,
 		pattern_expression_parenthesized$Slots
@@ -93816,11 +95058,22 @@ const pattern_expression_parenthesized$334 = (
 	refuseUnheld('pattern.expression.parenthesized', input, ['pattern']);
 	return b.parenthesizedPattern(pattern_expression_parenthesized$334_pattern(input.pattern));
 };
-const pattern_wildcard$287 = (input: PathInput<PythonMap, 'pattern.wildcard'>) => {
+const pattern_expression_parenthesized$334 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'pattern.expression.parenthesized', 'parenthesized'>,
+		pattern_expression_parenthesized$Slots
+	>
+): ReturnType<typeof b.parenthesizedPattern> => {
+	return commentedBuild(pattern_expression_parenthesized$334$body(input), input, commentNodes);
+};
+const pattern_wildcard$287$body = (input: PathInput<PythonMap, 'pattern.wildcard'>) => {
 	refuseUnheld('pattern.wildcard', input);
 	return 287;
 };
-const statement_assert$147 = (
+const pattern_wildcard$287 = (input: PathInput<PythonMap, 'pattern.wildcard'>) => {
+	return commentedBuild(pattern_wildcard$287$body(input), input, commentNodes);
+};
+const statement_assert$147$body = (
 	input: ArmInput<PathInput<PythonMap, 'statement.assert', 'assert'>, statement_assert$Slots>
 ): ReturnType<typeof b.assertStatement> => {
 	refuseUnheld('statement.assert', input, ['condition', 'message']);
@@ -93829,25 +95082,44 @@ const statement_assert$147 = (
 		message: input.message === undefined ? undefined : statement_assert$147_message(input.message)
 	});
 };
-const statement_break$155 = (input: PathInput<PythonMap, 'statement.break'>) => {
+const statement_assert$147 = (
+	input: ArmInput<PathInput<PythonMap, 'statement.assert', 'assert'>, statement_assert$Slots>
+): ReturnType<typeof b.assertStatement> => {
+	return commentedBuild(statement_assert$147$body(input), input, commentNodes);
+};
+const statement_break$155$body = (input: PathInput<PythonMap, 'statement.break'>) => {
 	refuseUnheld('statement.break', input);
 	return 155;
 };
-const statement_continue$156 = (input: PathInput<PythonMap, 'statement.continue'>) => {
+const statement_break$155 = (input: PathInput<PythonMap, 'statement.break'>) => {
+	return commentedBuild(statement_break$155$body(input), input, commentNodes);
+};
+const statement_continue$156$body = (input: PathInput<PythonMap, 'statement.continue'>) => {
 	refuseUnheld('statement.continue', input);
 	return 156;
 };
-const statement_delete$152 = (
+const statement_continue$156 = (input: PathInput<PythonMap, 'statement.continue'>) => {
+	return commentedBuild(statement_continue$156$body(input), input, commentNodes);
+};
+const statement_delete$152$body = (
 	input: ArmInput<PathInput<PythonMap, 'statement.delete', 'delete'>, statement_delete$Slots>
 ): ReturnType<typeof b.deleteStatement> => {
 	refuseUnheld('statement.delete', input, ['targets']);
 	return b.deleteStatement(statement_delete$152_targets(input.targets));
 };
-const statement_empty$154 = (input: PathInput<PythonMap, 'statement.empty'>) => {
+const statement_delete$152 = (
+	input: ArmInput<PathInput<PythonMap, 'statement.delete', 'delete'>, statement_delete$Slots>
+): ReturnType<typeof b.deleteStatement> => {
+	return commentedBuild(statement_delete$152$body(input), input, commentNodes);
+};
+const statement_empty$154$body = (input: PathInput<PythonMap, 'statement.empty'>) => {
 	refuseUnheld('statement.empty', input);
 	return 154;
 };
-const statement_exec$178 = (
+const statement_empty$154 = (input: PathInput<PythonMap, 'statement.empty'>) => {
+	return commentedBuild(statement_empty$154$body(input), input, commentNodes);
+};
+const statement_exec$178$body = (
 	input: ArmInput<PathInput<PythonMap, 'statement.exec', 'exec'>, statement_exec$Slots>
 ): ReturnType<typeof b.execStatement> => {
 	refuseUnheld('statement.exec', input, ['code', 'globals', 'locals']);
@@ -93861,7 +95133,12 @@ const statement_exec$178 = (
 				locals: input.locals === undefined ? undefined : statement_exec$178_locals(input.locals)
 			});
 };
-const statement_global$176 = (
+const statement_exec$178 = (
+	input: ArmInput<PathInput<PythonMap, 'statement.exec', 'exec'>, statement_exec$Slots>
+): ReturnType<typeof b.execStatement> => {
+	return commentedBuild(statement_exec$178$body(input), input, commentNodes);
+};
+const statement_global$176$body = (
 	input: PathInput<PythonMap, 'statement.global', 'global'>
 ): ReturnType<typeof b.globalStatement> => {
 	refuseUnheld('statement.global', input, ['names']);
@@ -93870,7 +95147,12 @@ const statement_global$176 = (
 		...atLeast('statement.global.names', 1, (input.names ?? []).map(statement_global$176_names))
 	);
 };
-const statement_if$157 = (
+const statement_global$176 = (
+	input: PathInput<PythonMap, 'statement.global', 'global'>
+): ReturnType<typeof b.globalStatement> => {
+	return commentedBuild(statement_global$176$body(input), input, commentNodes);
+};
+const statement_if$157$body = (
 	input: ArmInput<PathInput<PythonMap, 'statement.if', 'if'>, statement_if$157_158$Slots>
 ): ReturnType<typeof b.ifStatement> => {
 	refuseUnheld('statement.if', input, ['alternative', 'condition', 'statements']);
@@ -93913,7 +95195,12 @@ const statement_if$157 = (
 				)
 	});
 };
-const statement_if$158 = (
+const statement_if$157 = (
+	input: ArmInput<PathInput<PythonMap, 'statement.if', 'if'>, statement_if$157_158$Slots>
+): ReturnType<typeof b.ifStatement> => {
+	return commentedBuild(statement_if$157$body(input), input, commentNodes);
+};
+const statement_if$158$body = (
 	input: ArmInput<PathInput<PythonMap, 'statement.if', 'if'>, statement_if$157_158$Slots>
 ): ReturnType<typeof b.elifClause> => {
 	refuseUnheld('statement.if', input, ['alternative', 'condition', 'statements']);
@@ -93956,7 +95243,12 @@ const statement_if$158 = (
 				)
 	});
 };
-const statement_import$137 = (
+const statement_if$158 = (
+	input: ArmInput<PathInput<PythonMap, 'statement.if', 'if'>, statement_if$157_158$Slots>
+): ReturnType<typeof b.elifClause> => {
+	return commentedBuild(statement_if$158$body(input), input, commentNodes);
+};
+const statement_import$137$body = (
 	input: ArmInput<PathInput<PythonMap, 'statement.import', 'import'>, statement_import$Slots>
 ): ReturnType<typeof b.importStatement> => {
 	refuseUnheld('statement.import', input, ['names'], ['lazy']);
@@ -93966,7 +95258,12 @@ const statement_import$137 = (
 		lazy: (input.$modifiers ?? []).includes('lazy')
 	});
 };
-const statement_import_from$141 = (
+const statement_import$137 = (
+	input: ArmInput<PathInput<PythonMap, 'statement.import', 'import'>, statement_import$Slots>
+): ReturnType<typeof b.importStatement> => {
+	return commentedBuild(statement_import$137$body(input), input, commentNodes);
+};
+const statement_import_from$141$body = (
 	input: ArmInput<PathInput<PythonMap, 'statement.import.from', 'from'>, statement_import_from$Slots>
 ): ReturnType<typeof b.importFromStatement> => {
 	refuseUnheld('statement.import.from', input, ['module', 'names'], ['lazy']);
@@ -93986,7 +95283,12 @@ const statement_import_from$141 = (
 		lazy: (input.$modifiers ?? []).includes('lazy')
 	});
 };
-const statement_import_future$140 = (
+const statement_import_from$141 = (
+	input: ArmInput<PathInput<PythonMap, 'statement.import.from', 'from'>, statement_import_from$Slots>
+): ReturnType<typeof b.importFromStatement> => {
+	return commentedBuild(statement_import_from$141$body(input), input, commentNodes);
+};
+const statement_import_future$140$body = (
 	input: ArmInput<PathInput<PythonMap, 'statement.import.future', 'future'>, statement_import_future$Slots>
 ): ReturnType<typeof b.futureImportStatement> => {
 	refuseUnheld('statement.import.future', input, ['names']);
@@ -93997,7 +95299,12 @@ const statement_import_future$140 = (
 		)
 	);
 };
-const statement_loop_for_each$163 = (
+const statement_import_future$140 = (
+	input: ArmInput<PathInput<PythonMap, 'statement.import.future', 'future'>, statement_import_future$Slots>
+): ReturnType<typeof b.futureImportStatement> => {
+	return commentedBuild(statement_import_future$140$body(input), input, commentNodes);
+};
+const statement_loop_for_each$163$body = (
 	input: ArmInput<PathInput<PythonMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
 ): ReturnType<typeof b.forStatement> => {
 	refuseUnheld('statement.loop.for_each', input, ['alternative', 'iterable', 'statements', 'target'], ['async']);
@@ -94035,7 +95342,12 @@ const statement_loop_for_each$163 = (
 		async: (input.$modifiers ?? []).includes('async')
 	});
 };
-const statement_loop_while$164 = (
+const statement_loop_for_each$163 = (
+	input: ArmInput<PathInput<PythonMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
+): ReturnType<typeof b.forStatement> => {
+	return commentedBuild(statement_loop_for_each$163$body(input), input, commentNodes);
+};
+const statement_loop_while$164$body = (
 	input: ArmInput<PathInput<PythonMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
 ): ReturnType<typeof b.whileStatement> => {
 	refuseUnheld('statement.loop.while', input, ['alternative', 'condition', 'statements']);
@@ -94065,7 +95377,12 @@ const statement_loop_while$164 = (
 				)
 	});
 };
-const statement_match$160 = (
+const statement_loop_while$164 = (
+	input: ArmInput<PathInput<PythonMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
+): ReturnType<typeof b.whileStatement> => {
+	return commentedBuild(statement_loop_while$164$body(input), input, commentNodes);
+};
+const statement_match$160$body = (
 	input: ArmInput<PathInput<PythonMap, 'statement.match', 'match'>, statement_match$Slots>
 ): ReturnType<typeof b.matchStatement> => {
 	refuseUnheld('statement.match', input, ['arms', 'subject']);
@@ -94080,7 +95397,12 @@ const statement_match$160 = (
 			: b.matchBlock(statement_match$160_arms$item(arms$first), ...arms$rest.map(statement_match$160_arms$item))
 	});
 };
-const statement_nonlocal$177 = (
+const statement_match$160 = (
+	input: ArmInput<PathInput<PythonMap, 'statement.match', 'match'>, statement_match$Slots>
+): ReturnType<typeof b.matchStatement> => {
+	return commentedBuild(statement_match$160$body(input), input, commentNodes);
+};
+const statement_nonlocal$177$body = (
 	input: PathInput<PythonMap, 'statement.nonlocal', 'nonlocal'>
 ): ReturnType<typeof b.nonlocalStatement> => {
 	refuseUnheld('statement.nonlocal', input, ['names']);
@@ -94089,7 +95411,12 @@ const statement_nonlocal$177 = (
 		...atLeast('statement.nonlocal.names', 1, (input.names ?? []).map(statement_nonlocal$177_names))
 	);
 };
-const statement_print$285 = (
+const statement_nonlocal$177 = (
+	input: PathInput<PythonMap, 'statement.nonlocal', 'nonlocal'>
+): ReturnType<typeof b.nonlocalStatement> => {
+	return commentedBuild(statement_nonlocal$177$body(input), input, commentNodes);
+};
+const statement_print$285$body = (
 	input: ArmInput<PathInput<PythonMap, 'statement.print', 'print'>, statement_print$Slots>
 ): ReturnType<typeof b.printStatementChevron> => {
 	refuseUnheld('statement.print', input, ['arguments', 'destination'], ['suppressNewline']);
@@ -94119,7 +95446,12 @@ const statement_print$285 = (
 		)
 	});
 };
-const statement_print$286 = (
+const statement_print$285 = (
+	input: ArmInput<PathInput<PythonMap, 'statement.print', 'print'>, statement_print$Slots>
+): ReturnType<typeof b.printStatementChevron> => {
+	return commentedBuild(statement_print$285$body(input), input, commentNodes);
+};
+const statement_print$286$body = (
 	input: ArmInput<PathInput<PythonMap, 'statement.print', 'print'>, statement_print$Slots>
 ): ReturnType<typeof b.printStatementPlain> => {
 	refuseUnheld('statement.print', input, ['arguments'], ['suppressNewline']);
@@ -94139,7 +95471,12 @@ const statement_print$286 = (
 				)
 	);
 };
-const statement_resource$168 = (
+const statement_print$286 = (
+	input: ArmInput<PathInput<PythonMap, 'statement.print', 'print'>, statement_print$Slots>
+): ReturnType<typeof b.printStatementPlain> => {
+	return commentedBuild(statement_print$286$body(input), input, commentNodes);
+};
+const statement_resource$168$body = (
 	input: ArmInput<PathInput<PythonMap, 'statement.resource', 'resource'>, statement_resource$Slots>
 ): ReturnType<typeof b.withStatement> => {
 	refuseUnheld('statement.resource', input, ['resources', 'statements'], ['async'], [], statement_resource$lacked);
@@ -94172,7 +95509,12 @@ const statement_resource$168 = (
 		async: (input.$modifiers ?? []).includes('async')
 	});
 };
-const statement_return$151 = (
+const statement_resource$168 = (
+	input: ArmInput<PathInput<PythonMap, 'statement.resource', 'resource'>, statement_resource$Slots>
+): ReturnType<typeof b.withStatement> => {
+	return commentedBuild(statement_resource$168$body(input), input, commentNodes);
+};
+const statement_return$151$body = (
 	input: ArmInput<PathInput<PythonMap, 'statement.return', 'return'>, statement_return$Slots>
 ): ReturnType<typeof b.returnStatement> => {
 	refuseUnheld('statement.return', input, ['expression'], [], [], statement_return$lacked);
@@ -94180,7 +95522,12 @@ const statement_return$151 = (
 		input.expression === undefined ? undefined : statement_return$151_expression(input.expression)
 	);
 };
-const statement_throw$153 = (
+const statement_return$151 = (
+	input: ArmInput<PathInput<PythonMap, 'statement.return', 'return'>, statement_return$Slots>
+): ReturnType<typeof b.returnStatement> => {
+	return commentedBuild(statement_return$151$body(input), input, commentNodes);
+};
+const statement_throw$153$body = (
 	input: ArmInput<PathInput<PythonMap, 'statement.throw', 'throw'>, statement_throw$Slots>
 ): ReturnType<typeof b.raiseStatement> => {
 	refuseUnheld('statement.throw', input, ['cause', 'expression']);
@@ -94189,7 +95536,12 @@ const statement_throw$153 = (
 		cause: input.cause === undefined ? undefined : statement_throw$153_cause(input.cause)
 	});
 };
-const statement_try$165 = (
+const statement_throw$153 = (
+	input: ArmInput<PathInput<PythonMap, 'statement.throw', 'throw'>, statement_throw$Slots>
+): ReturnType<typeof b.raiseStatement> => {
+	return commentedBuild(statement_throw$153$body(input), input, commentNodes);
+};
+const statement_try$165$body = (
 	input: ArmInput<PathInput<PythonMap, 'statement.try', 'try'>, statement_try$Slots>
 ): ReturnType<typeof b.tryStatement> => {
 	refuseUnheld('statement.try', input, ['alternative', 'finalizer', 'handlers', 'statements']);
@@ -94225,7 +95577,12 @@ const statement_try$165 = (
 				)
 	});
 };
-const type_constrained$233 = (
+const statement_try$165 = (
+	input: ArmInput<PathInput<PythonMap, 'statement.try', 'try'>, statement_try$Slots>
+): ReturnType<typeof b.tryStatement> => {
+	return commentedBuild(statement_try$165$body(input), input, commentNodes);
+};
+const type_constrained$233$body = (
 	input: ArmInput<PathInput<PythonMap, 'type.constrained', 'constrained'>, type_constrained$Slots>
 ): ReturnType<typeof b.constrainedType> => {
 	refuseUnheld('type.constrained', input, ['baseType', 'constraint']);
@@ -94234,13 +95591,23 @@ const type_constrained$233 = (
 		constraint: type_constrained$233_constraint(input.constraint)
 	});
 };
-const type_element_spread$230 = (
+const type_constrained$233 = (
+	input: ArmInput<PathInput<PythonMap, 'type.constrained', 'constrained'>, type_constrained$Slots>
+): ReturnType<typeof b.constrainedType> => {
+	return commentedBuild(type_constrained$233$body(input), input, commentNodes);
+};
+const type_element_spread$230$body = (
 	input: ArmInput<PathInput<PythonMap, 'type.element.spread', 'spread'>, type_element_spread$Slots>
 ): ReturnType<typeof b.splatType> => {
 	refuseUnheld('type.element.spread', input, ['type']);
 	return b.splatType(type_element_spread$230_type(input.type));
 };
-const type_expression_binary_logical_or$232 = (
+const type_element_spread$230 = (
+	input: ArmInput<PathInput<PythonMap, 'type.element.spread', 'spread'>, type_element_spread$Slots>
+): ReturnType<typeof b.splatType> => {
+	return commentedBuild(type_element_spread$230$body(input), input, commentNodes);
+};
+const type_expression_binary_logical_or$232$body = (
 	input: ArmInput<PathInput<PythonMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 ): ReturnType<typeof b.unionType> => {
 	refuseUnheld('type.expression.binary.logical.or', input, ['types']);
@@ -94253,7 +95620,12 @@ const type_expression_binary_logical_or$232 = (
 		)
 	);
 };
-const type_expression_instantiation$231 = (
+const type_expression_binary_logical_or$232 = (
+	input: ArmInput<PathInput<PythonMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
+): ReturnType<typeof b.unionType> => {
+	return commentedBuild(type_expression_binary_logical_or$232$body(input), input, commentNodes);
+};
+const type_expression_instantiation$231$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'type.expression.instantiation', 'instantiation'>,
 		type_expression_instantiation$Slots
@@ -94277,7 +95649,15 @@ const type_expression_instantiation$231 = (
 		)
 	});
 };
-const type_expression_instantiation_nullable$231 = (
+const type_expression_instantiation$231 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'type.expression.instantiation', 'instantiation'>,
+		type_expression_instantiation$Slots
+	>
+): ReturnType<typeof b.genericType> => {
+	return commentedBuild(type_expression_instantiation$231$body(input), input, commentNodes);
+};
+const type_expression_instantiation_nullable$231$body = (
 	input: ArmInput<
 		PathInput<PythonMap, 'type.expression.instantiation.nullable', 'nullable'>,
 		type_expression_instantiation_nullable$Slots
@@ -94295,23 +95675,45 @@ const type_expression_instantiation_nullable$231 = (
 		type: b.identifier('Optional')
 	});
 };
-const type_primitive_boolean$229 = (input: PathInput<PythonMap, 'type.primitive.boolean'>): Built$Type.Bound => {
+const type_expression_instantiation_nullable$231 = (
+	input: ArmInput<
+		PathInput<PythonMap, 'type.expression.instantiation.nullable', 'nullable'>,
+		type_expression_instantiation_nullable$Slots
+	>
+): ReturnType<typeof b.genericType> => {
+	return commentedBuild(type_expression_instantiation_nullable$231$body(input), input, commentNodes);
+};
+const type_primitive_boolean$229$body = (input: PathInput<PythonMap, 'type.primitive.boolean'>): Built$Type.Bound => {
 	refuseUnheld('type.primitive.boolean', input);
 	return b.type(b.identifier('bool'));
 };
-const type_primitive_floating_float64$229 = (
+const type_primitive_boolean$229 = (input: PathInput<PythonMap, 'type.primitive.boolean'>): Built$Type.Bound => {
+	return commentedBuild(type_primitive_boolean$229$body(input), input, commentNodes);
+};
+const type_primitive_floating_float64$229$body = (
 	input: PathInput<PythonMap, 'type.primitive.floating.float64'>
 ): Built$Type.Bound => {
 	refuseUnheld('type.primitive.floating.float64', input);
 	return b.type(b.identifier('float'));
 };
-const type_primitive_integral$229 = (input: PathInput<PythonMap, 'type.primitive.integral'>): Built$Type.Bound => {
+const type_primitive_floating_float64$229 = (
+	input: PathInput<PythonMap, 'type.primitive.floating.float64'>
+): Built$Type.Bound => {
+	return commentedBuild(type_primitive_floating_float64$229$body(input), input, commentNodes);
+};
+const type_primitive_integral$229$body = (input: PathInput<PythonMap, 'type.primitive.integral'>): Built$Type.Bound => {
 	refuseUnheld('type.primitive.integral', input);
 	return b.type(b.identifier('int'));
 };
-const type_primitive_string$229 = (input: PathInput<PythonMap, 'type.primitive.string'>): Built$Type.Bound => {
+const type_primitive_integral$229 = (input: PathInput<PythonMap, 'type.primitive.integral'>): Built$Type.Bound => {
+	return commentedBuild(type_primitive_integral$229$body(input), input, commentNodes);
+};
+const type_primitive_string$229$body = (input: PathInput<PythonMap, 'type.primitive.string'>): Built$Type.Bound => {
 	refuseUnheld('type.primitive.string', input);
 	return b.type(b.identifier('str'));
+};
+const type_primitive_string$229 = (input: PathInput<PythonMap, 'type.primitive.string'>): Built$Type.Bound => {
+	return commentedBuild(type_primitive_string$229$body(input), input, commentNodes);
 };
 const argument_named = (
 	input: ArmInput<PathInput<PythonMap, 'argument.named'>, argument_named$Slots>
@@ -96112,18 +97514,47 @@ const type_primitive_string = (input: PathInput<PythonMap, 'type.primitive.strin
 const literal_boolean = (input: PathInput<PythonMap, 'literal.boolean'>) => {
 	refuseOtherPath('literal.boolean', input);
 	refuseUnheld('literal.boolean', input, ['$value']);
-	if (input.$value === true) return literal_boolean_true({ $path: 'literal.boolean.true', $value: input.$value });
-	if (input.$value === false) return literal_boolean_false({ $path: 'literal.boolean.false', $value: input.$value });
+	if (input.$value === true)
+		return literal_boolean_true({ $path: 'literal.boolean.true', $value: input.$value, $trivia: input.$trivia });
+	if (input.$value === false)
+		return literal_boolean_false({ $path: 'literal.boolean.false', $value: input.$value, $trivia: input.$trivia });
 	throw noFormBuildsError('python', 'literal.boolean', input, []);
 };
 const literal_number = (input: PathInput<PythonMap, 'literal.number'>) => {
 	refuseOtherPath('literal.number', input);
 	refuseUnheld('literal.number', input, ['$value']);
 	if (typeof input.$value === 'bigint' || Number.isSafeInteger(input.$value))
-		return literal_number_integer({ $path: 'literal.number.integer', $value: input.$value });
+		return literal_number_integer({ $path: 'literal.number.integer', $value: input.$value, $trivia: input.$trivia });
 	if (typeof input.$value === 'number')
-		return literal_number_float({ $path: 'literal.number.float', $value: input.$value });
+		return literal_number_float({ $path: 'literal.number.float', $value: input.$value, $trivia: input.$trivia });
 	throw noFormBuildsError('python', 'literal.number', input, []);
+};
+const commentNodes = (comment: any) => {
+	if (comment.$path === undefined) return [comment];
+	switch (comment.$path) {
+		case 'comment.line':
+			return [comment_line(comment)];
+		case 'comment.block':
+			return commentLines(comment.$value).map((line: string) => {
+				return comment_line({ $path: 'comment.line', $value: line });
+			});
+		case 'comment.line.doc':
+			return [comment_line({ $path: 'comment.line', $value: comment.$value })];
+		case 'comment.block.doc':
+			return commentLines(comment.$value).map((line: string) => {
+				return comment_line({ $path: 'comment.line', $value: line });
+			});
+		case 'comment.line.doc.inner':
+			return [comment_line({ $path: 'comment.line', $value: comment.$value })];
+		case 'comment.block.doc.inner':
+			return commentLines(comment.$value).map((line: string) => {
+				return comment_line({ $path: 'comment.line', $value: line });
+			});
+		case 'comment.html':
+			return [comment_line({ $path: 'comment.line', $value: comment.$value })];
+		default:
+			return unbuilt('$trivia', comment);
+	}
 };
 export const portableBuild = {
 	argument: { named: argument_named },

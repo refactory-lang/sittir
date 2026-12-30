@@ -139,6 +139,7 @@ export interface ParsedRecords {
 	readonly read: number;
 	readonly allocation: number;
 	readonly errors: readonly ErrorRegion[];
+	readonly extras: boolean;
 }
 
 const FEWEST_ROWS_SWEPT = 1024;
@@ -569,6 +570,7 @@ export class Arena {
 	readonly #parsedChunks: (WritableWords | Uint8Array | undefined)[] = [];
 	readonly #roots = new Map<number, RouteRoot>();
 	readonly #errors = new Map<number, readonly unknown[]>();
+	readonly #bare = new Set<number>();
 	readonly #allocations: number[] = [];
 	readonly #pool = new Map<string, number>();
 	readonly #poolTexts: (string[] | undefined)[] = [];
@@ -845,6 +847,10 @@ export class Arena {
 	#forgetMoved(from: number): void {
 		for (let n = from; n < this.#movedCount; n++) this.#moved[n] = undefined;
 		this.#movedCount = from;
+	}
+
+	get building(): boolean {
+		return this.#scopes > 0;
 	}
 
 	refuseUpdateInBuild(): void {
@@ -1585,6 +1591,7 @@ export class Arena {
 		const read = readOfLink(start);
 		if (read === undefined) return;
 		this.#errors.delete(read[0]);
+		this.#bare.delete(read[0]);
 		this.drop(read[0], this.format.held.side);
 	}
 
@@ -3629,7 +3636,7 @@ export class Arena {
 
 	/** The root of `source`, parsed: a handle on the record its read left in this arena, with the source's error regions as `$errors`. No tree outlives the call. */
 	parse(source: string | object, options?: ParseOptions, file?: { readonly text?: string }): object {
-		const { root, errors, source: entry, length, read, allocation } = this.#parse(source, options);
+		const { root, errors, extras, source: entry, length, read, allocation } = this.#parse(source, options);
 		if (root === null) throw new Error("the source's root has no record, so the arena holds no node of it");
 		const start = startOf(root, this.#allocationOf(root), this.#unread.scope, [read, allocation]);
 		const sources = chunkOf(entry, this.format);
@@ -3645,6 +3652,7 @@ export class Arena {
 		if (this.#commits.length > 0) this.#recordMinted(root, this.#chunk(root, 1));
 		const regions = Object.freeze(errors);
 		if (regions.length > 0) this.#errors.set(read, regions);
+		if (!extras) this.#bare.add(read);
 		return this.#documentView(root, start, regions);
 	}
 
@@ -3658,6 +3666,11 @@ export class Arena {
 	}
 
 	/** The ERROR and MISSING regions of the source of `read`: none for a source that parsed cleanly, nor once the read is given back. */
+	holdsExtrasOf(read: ReadIdentity | undefined): boolean {
+		if (read === undefined || this.#allocations[chunkOf(read[0], this.format)] !== read[1]) return true;
+		return !this.#bare.has(read[0]);
+	}
+
 	errorsOf(read: ReadIdentity | undefined): readonly unknown[] {
 		if (read === undefined || this.#allocations[chunkOf(read[0], this.format)] !== read[1]) return NO_ERRORS;
 		return this.#errors.get(read[0]) ?? NO_ERRORS;

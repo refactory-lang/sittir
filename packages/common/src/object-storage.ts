@@ -322,6 +322,10 @@ export class ObjectStorage {
 		}
 	}
 
+	get building(): boolean {
+		return this.#scopes > 0;
+	}
+
 	refuseUpdateInBuild(): void {
 		if (this.#scopes > 0) throw new Error(UPDATE_IN_BUILD);
 	}

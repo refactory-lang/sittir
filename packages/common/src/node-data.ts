@@ -123,6 +123,13 @@ export function parseErrorsOf(node: object): readonly ErrorRegion[] | undefined 
 	return tree.arena.errorsOf(tree.arena.readOfView(node)) as readonly ErrorRegion[];
 }
 
+export function mayHoldExtras(node: object): boolean {
+	const tree = treeOf(node);
+	const at = coordinateOf(node);
+	if (tree?.arena === undefined || at === undefined || !('$node' in at)) return tree?.holdsExtras?.() ?? true;
+	return tree.arena.holdsExtrasOf(tree.arena.readOfView(node));
+}
+
 /** The trivia a node owns: its layout's, read or written. */
 export function triviaOf(node: object): NodeLayout['trivia'] {
 	return layoutIn(node)?.trivia;

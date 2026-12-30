@@ -1735,6 +1735,25 @@ impl<G: EngineGrammar> ParsedTree<G> {
     pub fn error_regions(&self) -> Vec<ErrorRegion> {
         error_regions(&mut self.tree_nodes())
     }
+
+    /// Whether the source holds an extra, such as a comment.
+    #[must_use]
+    pub fn holds_extras(&self) -> bool {
+        let mut cursor = self.tree().walk();
+        loop {
+            if cursor.node().is_extra() {
+                return true;
+            }
+            if cursor.goto_first_child() {
+                continue;
+            }
+            while !cursor.goto_next_sibling() {
+                if !cursor.goto_parent() {
+                    return false;
+                }
+            }
+        }
+    }
 }
 
 
@@ -2739,6 +2758,7 @@ impl<G: EngineGrammar> Engine<G> {
         };
         let refused = |writer: crate::arena::ParsedWriter<'_>, refusal: crate::arena::HydrateError| Self::given_back(refusal.describe(&G::kind_name), writer.abandon(entry));
         let mut ctx = crate::read::ReadCtx::new(source.as_bytes(), crate::types::TreeId(0), grammar.decided_kind()).with_read_options(&self.options).with_missing(&missing);
+        let mut extras = false;
         let root = if root.is_error() {
             let root = match crate::arena::hydrate_error(&mut tree.walk(), &ctx, grammar.surface_kinds(), G::WHITESPACE, &mut writer) {
                 Ok(root) => Some(root),
@@ -2755,13 +2775,14 @@ impl<G: EngineGrammar> Engine<G> {
             if let Some(kept) = kept {
                 kept.extend_from_slice(&placed);
             }
+            extras = !placed.is_empty();
             if let Err(refusal) = self.place_extras(&mut writer, placed, apart) {
                 return Err(Self::given_back(refusal.to_string(), writer.abandon(entry)));
             }
             writer.finish(entry, root).map_err(|refusal| refusal.to_string())?;
             root
         };
-        Ok(ParsedRecords { root, source: entry, read, allocation, errors })
+        Ok(ParsedRecords { root, source: entry, read, allocation, errors, extras })
     }
 
     /// Parses `source` twice, as a tree and as the records a read of it
@@ -2804,8 +2825,8 @@ impl<G: EngineGrammar> Engine<G> {
 /// What an arena parse leaves: the root's record, none for a root its
 /// reader writes none for, the source's entry, the read's own side record,
 /// whose one count the root's holder gives back with the root's, the
-/// allocation identity of the chunk that holds it, and the parse's `ERROR`
-/// and `MISSING` regions.
+/// allocation identity of the chunk that holds it, the parse's `ERROR`
+/// and `MISSING` regions, and whether the read placed any extra.
 #[cfg(feature = "arena")]
 #[derive(Debug)]
 pub struct ParsedRecords {
@@ -2814,6 +2835,7 @@ pub struct ParsedRecords {
     pub read: crate::arena::Address,
     pub allocation: crate::arena::AllocationIdentity,
     pub errors: Vec<ErrorRegion>,
+    pub extras: bool,
 }
 
 #[cfg(feature = "arena")]

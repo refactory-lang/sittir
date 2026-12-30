@@ -1,4 +1,12 @@
+import { setSides } from '../sides.ts';
+import { TRIVIA_SIDES } from '../trivia.ts';
+import type { TriviaSideName } from '../read.ts';
+import { isLeafLiteral } from '../handle.ts';
+import { afterBuild } from '../engine-scope.ts';
+import { handleOf } from '../utils.ts';
 import { literalValueIs, statedTextOf } from './facts.ts';
+import { itemsAt, rowsOf } from './project-values.ts';
+import { hasKind } from './slot-values.ts';
 
 interface SlotTemplate {
 	readonly slot: string;
@@ -98,7 +106,7 @@ export function refuseUnheld(
 	if (typeof structure !== 'object' || structure === null) return;
 	for (const key in structure) {
 		const value = (structure as Readonly<Record<string, unknown>>)[key];
-		if (value === undefined || key === '$path') continue;
+		if (value === undefined || key === '$path' || key === '$trivia') continue;
 		if (value === null) unbuilt(`${owner}.${key}`, value);
 		if (key === '$modifiers') {
 			const modifier = [value as string | readonly string[]].flat().find((name) => !modifiers.includes(name));
@@ -111,6 +119,62 @@ export function refuseUnheld(
 		}
 	}
 }
+
+type Sides = Partial<Record<TriviaSideName, readonly unknown[]>>;
+type Built = { readonly $type: number };
+type CommentNodes = (comment: unknown) => readonly unknown[];
+type Updatable = { $update(change: (draft: { readonly $trivia: { with(sides: Sides): void } }) => void): void };
+
+const childrenOf = (node: Built): readonly Built[] => rowsOf(node).flatMap((row) => itemsAt(node, row).filter(hasKind));
+
+const innerHolder = (node: Built, takes: (kind: number) => boolean): Built | undefined => {
+	const children = childrenOf(node);
+	if (children.length === 0) return takes(node.$type) ? node : undefined;
+	for (let at = children.length - 1; at >= 0; at--) {
+		const found = innerHolder(children[at]!, takes);
+		if (found !== undefined) return found;
+	}
+	return undefined;
+};
+
+export const commentLines = (text: string | undefined): readonly string[] => (text ?? '').split(/\r?\n/);
+
+const notComments = (given: unknown): never => {
+	throw new Error(`$trivia takes comment structures on leading, trailing and inner, not ${JSON.stringify(given)}`);
+};
+
+const sidesGiven = (trivia: unknown): Sides => {
+	if (typeof trivia !== 'object' || trivia === null || Array.isArray(trivia)) return notComments(trivia);
+	for (const [side, entries] of Object.entries(trivia)) {
+		if (entries === undefined) continue;
+		if (!(TRIVIA_SIDES as readonly string[]).includes(side) || !Array.isArray(entries) || entries.some((entry) => typeof entry !== 'object' || entry === null)) return notComments(trivia);
+	}
+	return trivia as Sides;
+};
+
+export const commentedBuild = <N>(node: N, input: unknown, comment: CommentNodes): N => {
+	const given = typeof input === 'object' && input !== null ? (input as { readonly $trivia?: unknown }).$trivia : undefined;
+	if (given === undefined) return node;
+	const trivia = sidesGiven(given);
+	const nodesOf = (side: TriviaSideName): unknown[] => (trivia[side] ?? []).flatMap(comment);
+	if (isLeafLiteral(node)) {
+		const leading = [...nodesOf('leading'), ...nodesOf('inner')];
+		const trailing = nodesOf('trailing');
+		const sides = { ...(leading.length > 0 && { leading }), ...(trailing.length > 0 && { trailing }) };
+		afterBuild(() => (node as unknown as Updatable).$update((draft) => draft.$trivia.with(sides)));
+		return node;
+	}
+	const built = node as N & Built;
+	const handle = handleOf(built)!;
+	const { innerKinds, kindName } = handle.current.trivia;
+	const inner = nodesOf('inner');
+	const holder = inner.length === 0 ? undefined : innerHolder(built, (kind) => innerKinds.has(kindName(kind)!));
+	const leading = [...nodesOf('leading'), ...(holder === undefined ? inner : [])];
+	const trailing = nodesOf('trailing');
+	if (holder !== undefined) setSides(holder, handle, { inner });
+	setSides(built, handle, { ...(leading.length > 0 && { leading }), ...(trailing.length > 0 && { trailing }) });
+	return node;
+};
 
 export function refuseOtherValue(path: string, structure: string | { readonly $value?: unknown }, own: boolean | number | string): void {
 	const value = typeof structure === 'string' ? structure : structure.$value;

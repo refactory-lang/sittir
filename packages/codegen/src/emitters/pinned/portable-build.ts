@@ -74,7 +74,17 @@ class NamesUnwritten extends Error {
 const sameSlots = (a: NarrowedSlots, b: NarrowedSlots): boolean =>
 	a.size === b.size && [...a].every(([key, slots]) => b.get(key)?.size === slots.size && [...slots].every((slot) => b.get(key)!.has(slot)));
 
-const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'atLeast', 'decimalSpelling', 'holdsNone', 'literalValueIs', 'noFormBuildsError', 'partIs', 'refuseOtherPath', 'refuseOtherValue', 'refuseUnheld', 'respelled', 'spelledFrom', 'spelledValueIs', 'statedTextOf', 'statesOnly', 'textIsOneOf', 'textMatches', 'unbuilt', 'unrouted', 'unset'];
+const COMMENT_FORMS: Readonly<Record<string, readonly string[]>> = {
+	'comment.line': ['comment.line'],
+	'comment.block': ['comment.block', 'comment.line'],
+	'comment.line.doc': ['comment.line.doc', 'comment.block.doc', 'comment.line'],
+	'comment.block.doc': ['comment.block.doc', 'comment.line'],
+	'comment.line.doc.inner': ['comment.line.doc.inner', 'comment.line.doc', 'comment.block.doc', 'comment.line'],
+	'comment.block.doc.inner': ['comment.block.doc.inner', 'comment.block.doc', 'comment.line'],
+	'comment.html': ['comment.html', 'comment.line']
+};
+
+const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'atLeast', 'commentLines', 'commentedBuild', 'decimalSpelling', 'holdsNone', 'literalValueIs', 'noFormBuildsError', 'partIs', 'refuseOtherPath', 'refuseOtherValue', 'refuseUnheld', 'respelled', 'spelledFrom', 'spelledValueIs', 'statedTextOf', 'statesOnly', 'textIsOneOf', 'textMatches', 'unbuilt', 'unrouted', 'unset'];
 
 export function emitPortableModule(builders: B, input: PortableEmitInput<PortableBuildTable>, pin: string, kinds: PinnedKinds): { readonly program: Built<B['program']>; readonly diagnostics: readonly PortableEmitDiagnostic[] } {
 	const t = pinnedGapsOf(builders, pin);
@@ -87,6 +97,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const undefinedType = t.literalType(t.undefined);
 	const kinded = union([numberType, shaped('$type', numberType)]);
 	const { table } = input;
+	const carriesComments = Object.keys(COMMENT_FORMS).some((path) => table.paths[path]?.root === true);
 	const found: (readonly [diagnostic: PortableEmitDiagnostic, scope: string | undefined])[] = [];
 	const fail = (message: string): never => {
 		throw new Unfit(message);
@@ -2209,9 +2220,21 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	}
 
 	const writeArm = (name: string, path: string, arm: PortableBuildArm): void => {
-		const [statements, type, returns] = tracked(name, () => [[...unheldGuards(path, arm), ...preluded(() => armBody(path, arm, () => id(uses('input'))))], armParamType(path, arm), armReturnType(arm)] as const);
+		const comments = carriesComments && !path.startsWith('comment.');
+		const [statements, type, returns] = tracked(name, () => {
+			if (comments) for (const helper of ['commentedBuild', 'commentNodes']) uses(helper);
+			return [[...unheldGuards(path, arm), ...preluded(() => armBody(path, arm, () => id(uses('input'))))], armParamType(path, arm), armReturnType(arm)] as const;
+		});
 		const parameter = deps.get(name)!.has('input') ? 'input' : '_input';
-		armFunctions.set(name, [constant(name, arrow(parameter, type, block(...statements), returns))]);
+		if (!comments) {
+			armFunctions.set(name, [constant(name, arrow(parameter, type, block(...statements), returns))]);
+			return;
+		}
+		const body = `${name}$body`;
+		armFunctions.set(name, [
+			constant(body, arrow(parameter, type, block(...statements), returns)),
+			constant(name, arrow('input', type, block(ret(call(id('commentedBuild'), call(id(body), id('input')), id('input'), id('commentNodes')))), returns))
+		]);
 	};
 
 	const writeFirst = (first: Unwritten): void => {
@@ -2322,7 +2345,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	};
 	const valueChoice = (path: string, build: PortableValueBuild, value: Primary): Statement[] => {
 		const given = dot(value, '$value');
-		const built = (target: string): Consequence => ret(call(id(uses(identifierOf(target))), obj([['$path', str(target)], ['$value', given]])));
+		const built = (target: string): Consequence => ret(call(id(uses(identifierOf(target))), obj([['$path', str(target)], ['$value', given], ...(carriesComments ? [['$trivia', dot(value, '$trivia')] as const] : [])])));
 		const whole = binary(typeIs(given, 'bigint'), '||', call(dot(id('Number'), 'isSafeInteger'), given));
 		return [
 			otherPathGuard(path, value),
@@ -2416,6 +2439,22 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			tracked(identifierOf(path), () => rooted(path, pathInputType(path), valueChoice(path, build, id('input'))));
 		}
 	} while (settle() || grew);
+	const commentNodes: Statement[] = [];
+	if (carriesComments)
+		tracked('commentNodes', () => {
+			const comment = id('comment');
+			const cases = Object.entries(COMMENT_FORMS).flatMap(([form, chain]) => {
+				const target = chain.find((path) => roots.includes(identifierOf(path)));
+				if (target === undefined) return [];
+				const built = (value: Expression) => call(id(uses(identifierOf(target))), obj([['$path', str(target)], ['$value', value]]));
+				const lined = target === 'comment.line' && form.startsWith('comment.block');
+				const spread = () => call(dot(call(id(uses('commentLines')), dot(comment, '$value')), 'map'), arrow('line', stringType, block(ret(built(id('line'))))));
+				const nodes = lined ? spread() : t.array(target === form ? call(id(uses(identifierOf(target))), comment) : built(dot(comment, '$value')));
+				return [t.switchCase({ labels: str(form), statements: [ret(nodes)] })];
+			});
+			const choice = t.switchStatement({ value: paren(dot(comment, '$path')), body: t.switchBody(...cases, t.switchDefault({ statements: [unbuilt('$trivia', comment)] })) });
+			commentNodes.push(constant('commentNodes', arrow('comment', kinds.AnyKeyword as never, block(when(binary(dot(comment, '$path'), '===', id('undefined')), ret(t.array(comment))), choice))));
+		});
 	for (const [key, slots] of settled) deps.set(`${key}$Slots`, new Set([...slots].flatMap((slot) => [...(slotItems.get(key)?.get(slot) ?? []), ...[unheld.get(key)?.get(slot) ?? []].flat().map((group) => `${group}$Slots`)])));
 	const live = new Set(roots);
 	for (const name of live) for (const next of deps.get(name) ?? []) live.add(next);
@@ -2498,6 +2537,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 						...kept(lackedFunctions),
 						...kept(armFunctions),
 						...pathFunctions,
+						...(live.has('commentNodes') ? commentNodes : []),
 						exported
 					]
 	});
