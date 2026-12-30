@@ -964,7 +964,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			...route.path.map((step, i) => [step.owner, i === 0 ? undefined : slotOf(route.path![i - 1]!.owner, route.path![i - 1]!.slot)] as const),
 			...descent.flatMap((seat) => admitted(seat.slot).map((kind) => [kind, seat.slot] as const))
 		];
-		const emptiable = passed.some(([kind, holder]) => {
+		const emptiable = (route.list === true || route.readsAsList === true) && passed.some(([kind, holder]) => {
 			const node = nodeOf(kind);
 			return node !== undefined && standsEmpty(node, { nodeMap }, holder);
 		});

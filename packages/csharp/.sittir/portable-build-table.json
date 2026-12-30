@@ -2914,7 +2914,6 @@
 								}
 							],
 							"multiple": false,
-							"emptiable": true,
 							"seats": [
 								{
 									"at": [
@@ -3002,7 +3001,6 @@
 								}
 							],
 							"multiple": false,
-							"emptiable": true,
 							"list": false,
 							"seats": [
 								{
@@ -3044,7 +3042,6 @@
 								}
 							],
 							"multiple": false,
-							"emptiable": true,
 							"list": false,
 							"seats": [
 								{
@@ -135514,7 +135511,6 @@
 								}
 							],
 							"multiple": false,
-							"emptiable": true,
 							"list": false,
 							"seats": [
 								{
@@ -136267,7 +136263,6 @@
 								}
 							],
 							"multiple": false,
-							"emptiable": true,
 							"list": false,
 							"seats": [
 								{
@@ -137037,7 +137032,6 @@
 								}
 							],
 							"multiple": false,
-							"emptiable": true,
 							"list": false,
 							"seats": [
 								{
@@ -137824,7 +137818,6 @@
 								}
 							],
 							"multiple": false,
-							"emptiable": true,
 							"list": false,
 							"seats": [
 								{
@@ -138638,7 +138631,6 @@
 								}
 							],
 							"multiple": false,
-							"emptiable": true,
 							"list": false,
 							"seats": [
 								{
@@ -139424,7 +139416,6 @@
 								}
 							],
 							"multiple": false,
-							"emptiable": true,
 							"list": false,
 							"seats": [
 								{
@@ -140238,7 +140229,6 @@
 								}
 							],
 							"multiple": false,
-							"emptiable": true,
 							"list": false,
 							"seats": [
 								{
@@ -141025,7 +141015,6 @@
 								}
 							],
 							"multiple": false,
-							"emptiable": true,
 							"list": false,
 							"seats": [
 								{
@@ -141813,7 +141802,6 @@
 								}
 							],
 							"multiple": false,
-							"emptiable": true,
 							"list": false,
 							"seats": [
 								{
@@ -142584,7 +142572,6 @@
 								}
 							],
 							"multiple": false,
-							"emptiable": true,
 							"list": false,
 							"seats": [
 								{
@@ -143376,7 +143363,6 @@
 								}
 							],
 							"multiple": false,
-							"emptiable": true,
 							"list": false,
 							"seats": [
 								{
@@ -144146,7 +144132,6 @@
 								}
 							],
 							"multiple": false,
-							"emptiable": true,
 							"list": false,
 							"seats": [
 								{
@@ -144938,7 +144923,6 @@
 								}
 							],
 							"multiple": false,
-							"emptiable": true,
 							"list": false,
 							"seats": [
 								{
@@ -145709,7 +145693,6 @@
 								}
 							],
 							"multiple": false,
-							"emptiable": true,
 							"list": false,
 							"seats": [
 								{
@@ -146481,7 +146464,6 @@
 								}
 							],
 							"multiple": false,
-							"emptiable": true,
 							"list": false,
 							"seats": [
 								{
@@ -147251,7 +147233,6 @@
 								}
 							],
 							"multiple": false,
-							"emptiable": true,
 							"list": false,
 							"seats": [
 								{
@@ -148038,7 +148019,6 @@
 								}
 							],
 							"multiple": false,
-							"emptiable": true,
 							"list": false,
 							"seats": [
 								{
@@ -148852,7 +148832,6 @@
 								}
 							],
 							"multiple": false,
-							"emptiable": true,
 							"list": false,
 							"seats": [
 								{
@@ -149638,7 +149617,6 @@
 								}
 							],
 							"multiple": false,
-							"emptiable": true,
 							"list": false,
 							"seats": [
 								{
@@ -150452,7 +150430,6 @@
 								}
 							],
 							"multiple": false,
-							"emptiable": true,
 							"list": false,
 							"seats": [
 								{
@@ -151239,7 +151216,6 @@
 								}
 							],
 							"multiple": false,
-							"emptiable": true,
 							"list": false,
 							"seats": [
 								{
@@ -200932,7 +200908,6 @@
 								}
 							],
 							"multiple": true,
-							"emptiable": true,
 							"seats": [
 								{
 									"at": [
@@ -206176,7 +206151,6 @@
 								}
 							],
 							"multiple": false,
-							"emptiable": true,
 							"list": false,
 							"seats": [
 								{
@@ -208083,7 +208057,6 @@
 							}
 						],
 						"multiple": false,
-						"emptiable": true,
 						"seats": [
 							{
 								"at": [
@@ -211023,7 +210996,6 @@
 								}
 							],
 							"multiple": false,
-							"emptiable": true,
 							"list": false,
 							"seats": [
 								{
@@ -216305,7 +216277,6 @@
 								}
 							],
 							"multiple": false,
-							"emptiable": true,
 							"list": false,
 							"seats": [
 								{
@@ -216825,7 +216796,6 @@
 								}
 							],
 							"multiple": false,
-							"emptiable": true,
 							"list": false,
 							"seats": [
 								{

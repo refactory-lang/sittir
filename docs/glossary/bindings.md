@@ -374,7 +374,7 @@ Whether a path relative to the vocabulary directory is a source the reader reads
 
 ### `packages/codegen/src/bindings/vocabulary.ts::vocabularySources`
 
-Every vocabulary source (`isVocabularySource`), as posix paths relative to the directory, in codepoint order. The reader, the bindings hash and the generated-output manifest all take the vocabulary from this one list, so the staleness stamp covers exactly what the reader reads.
+Every vocabulary source (`isVocabularySource`), as posix paths relative to the directory, in codepoint order. The reader, the bindings hash and the generated-output manifest all take the vocabulary's sources from this one list, so the staleness stamp covers exactly what the reader reads. The manifest adds `EMPTY_LISTS_KEPT_APART`.
 
 ### `packages/codegen/src/bindings/vocabulary.ts::modifierSegment`
 
@@ -2103,7 +2103,7 @@ By path, the list slots whose `[]` some grammar tells apart from no slot, as `vo
 
 ### `packages/codegen/src/bindings/vocabulary.ts::EMPTY_LISTS_KEPT_APART`
 
-The vocabulary file that states `Vocabulary::emptyListsKeptApart`. `tool vocabulary-features --write` generates it from every grammar's build table, and `--check` fails when it is out of date, so a grammar change that adds or removes an empty form is followed by the tool and one more codegen.
+The vocabulary file that states `Vocabulary::emptyListsKeptApart`. `tool vocabulary-features --write` generates it from every grammar's build table, and `--check` fails when it is out of date, so a grammar change that adds or removes an empty form is followed by the tool and one more codegen. Codegen output depends on it, so the generated-output manifest counts it as a source of every bound grammar. `grammar.bindings.ts` does not, so the bindings hash leaves it out.
 
 ### `packages/codegen/src/bindings/vocabulary.ts::VocabularyKind`
 
