@@ -229,6 +229,10 @@ Lists what crosses a sub-grammar boundary in the vocabulary plan: an alias whose
 
 What one language with a portable surface does at the vocabulary's paths: the features it composes, the paths its `portableBuild` has a function at (`built`), and the paths whose guard answers true for some bare text (`takingText`).
 
+### `packages/tools/src/vocabulary/builds.ts::LanguagePaths::emptyListsKeptApart`
+
+By path, the list slots this language's build table tells apart from no slot, read from its generated table.
+
 ### `packages/tools/src/vocabulary/builds.ts::WithheldBuild`
 
 A path some language that composes it does not build, with those languages, and whether any language builds it.
@@ -248,6 +252,10 @@ Reads each language's built paths from its generated `portable/build.ts`, and as
 ### `packages/tools/src/vocabulary/builds.ts::withheldBuilds`
 
 The kind paths a contract may not offer to build. A language composes a path when it has each of the path's gates.
+
+### `packages/tools/src/vocabulary/builds.ts::keptApartReport`
+
+The union over every language of the list slots each tells apart from no slot (`emptyListsKeptApart`), by path, sorted: what `empty-lists-kept-apart.json` holds.
 
 ### `packages/tools/src/vocabulary/builds.ts::withheldReport`
 

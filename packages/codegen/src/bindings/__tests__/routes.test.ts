@@ -1032,6 +1032,8 @@ describe("keptKinds over a modifier capture", () => {
 		modifiers: new Set(["marked"]),
 		synonyms: { levels: new Map(), modifiers: new Map() },
 		slots: (path) => (path === "declaration.function" ? new Map([["marked", { optional: true, modifier: true }]]) : new Map()),
+		slotsOfEveryComposition: (path) => (path === "declaration.function" ? new Map([["marked", { optional: true, modifier: true }]]) : new Map()),
+		emptyListsKeptApart: new Map(),
 		featuresOf: () => new Set(),
 		composedAs: () => KEPT_VOCABULARY
 	};
@@ -3179,6 +3181,8 @@ describe('vocabularyDiagnostics', () => {
 		kinds: new Map([declared('expression'), declared('expression.call', 'callee')]),
 		synonyms: { levels: new Map([['expression', new Map([['call', ['invocation']]])]]), modifiers: new Map() },
 		slots: (path) => vocabulary.kinds.get(path)?.own ?? new Map(),
+		slotsOfEveryComposition: (path) => vocabulary.kinds.get(path)?.own ?? new Map(),
+		emptyListsKeptApart: new Map(),
 		composedAs: () => vocabulary
 	};
 	const diagnosticsOf = async (bindings: string) =>
