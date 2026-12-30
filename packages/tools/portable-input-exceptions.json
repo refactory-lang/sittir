@@ -31,6 +31,14 @@
 				"statement.import.from.names, a list of two": [
 					"statement.import.from.names has no route that seats the text \"*\""
 				]
+			},
+			"a comment on a lone leaf: the leaf holds none until it is placed in a node": {
+				"identifier, a read": [
+					"identifier holds no comments until it is placed: put it in a node first"
+				],
+				"literal.number.integer, a read": [
+					"integer_decimal_plain holds no comments until it is placed: put it in a node first"
+				]
 			}
 		},
 		"onlyBuild": {
@@ -260,6 +268,26 @@
 				],
 				"expression.call.callee, a number": [
 					"expression.call.callee builds no integer number"
+				]
+			},
+			"an inner comment on a node with content: refused as the direct API refuses it": {
+				"file.statements, a string": [
+					"trivia: source_file is not empty; attach to a child with leading/trailing"
+				],
+				"file.statements, a number": [
+					"trivia: source_file is not empty; attach to a child with leading/trailing"
+				],
+				"file.statements, a boolean": [
+					"trivia: source_file is not empty; attach to a child with leading/trailing"
+				],
+				"macro.group.brace.tokens, a string": [
+					"trivia: delim_token_tree_brace is not empty; attach to a child with leading/trailing"
+				],
+				"macro.group.brace.tokens, a number": [
+					"trivia: delim_token_tree_brace is not empty; attach to a child with leading/trailing"
+				],
+				"macro.group.brace.tokens, a boolean": [
+					"trivia: delim_token_tree_brace is not empty; attach to a child with leading/trailing"
 				]
 			}
 		},
@@ -890,6 +918,11 @@
 				],
 				"statement.loop.counted.initializers, a list of two": [
 					"statement.loop.counted.initializers holds one value, not 2"
+				]
+			},
+			"a comment on a lone leaf: the leaf holds none until it is placed in a node": {
+				"identifier, a read": [
+					"identifier holds no comments until it is placed: put it in a node first"
 				]
 			}
 		},
