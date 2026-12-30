@@ -466,9 +466,13 @@ Per path and slot, the arm names of each path the slot reads by its arms (`MapAr
 
 The tails of the paths one slot admits: for each admitted path, its shortest dot-suffix that no other admitted path ends with or is, when that is shorter than the path itself. A path the slot takes only as text (one that isn't `viewed`, such as Python's `type.primitive.string` in an annotation) is given by no `$path` there, so it has no tail and makes no other path's suffix ambiguous: `string` still names `literal.string`. A slot admitting one path has no tails, and a path that is another admitted path's suffix (`x` beside `a.x`) keeps only its full name, as `a.x` does. Rust's return `expression` gives `expression.binary.arithmetic.add` the tail `arithmetic.add`, since `expression.assignment.compound.add` also ends with `add`.
 
+### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::spellingsOf`
+
+One slot's tails by admitted path: every `$path` other than its own that names it there.
+
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::mapTailsOf`
 
-Derives `MapTails` once, from the exact sets (`tailsOf` over each slot's paths), beside `mapDecidedOf`. A tail that is the full name of another path in the grammar fails generation with `portable-emit-tail-is-path`, on every path, so a `$path` that names a path always means that path.
+Derives `MapTails` once, from the exact sets (`tailsOf` over each slot's paths), beside `mapDecidedOf`. A slot that takes a family's default form also takes it by the head's path (`headOf`), so `identifier.simple` has the spellings `simple` and `identifier`, and in a slot of its own `identifier` alone. No other path of the slot gets the head as its tail: rust's `macro.identifier.metavariable.identifier` is `metavariable.identifier` beside a plain name. `slots` holds the slots that take tails, and `every` all the grammar's slots: a slot only in `every`, as the name of python's special methods, whose text the map narrows, takes the head's path and no other tail. A tail that is the full name of another path in the grammar fails generation with `portable-emit-tail-is-path`, on every path, so a `$path` that names a path always means that path.
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::MapTails`
 

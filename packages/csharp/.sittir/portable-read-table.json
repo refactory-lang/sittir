@@ -7107,6 +7107,17 @@
 				"also": []
 			}
 		},
+		"identifier.simple": {
+			"ids": [
+				1
+			],
+			"structurePaths": {
+				"under": [
+					"identifier.simple"
+				],
+				"also": []
+			}
+		},
 		"identifier.super": {
 			"ids": [
 				44
@@ -9329,7 +9340,7 @@
 	"entries": {
 		"1": [
 			{
-				"path": "identifier",
+				"path": "identifier.simple",
 				"within": [],
 				"test": []
 			}

@@ -648,6 +648,8 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return { kinds: [1, 188, 234, 314, 315, 316, 325] };
 		case 'identifier.qualified':
 			return { kinds: [188, 234, 314, 315, 316, 325] };
+		case 'identifier.simple':
+			return { kinds: [1] };
 		case 'literal':
 			return {
 				kinds: [

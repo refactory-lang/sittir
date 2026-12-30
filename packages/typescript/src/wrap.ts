@@ -7890,7 +7890,7 @@ function viewImportTypeAttributes(data: RecordPosition, tree: TreeHandle): T.Imp
 	return node as unknown as T.ImportTypeAttributes.Parsed;
 }
 
-function viewImportType$source(this: RecordHandle) {
+function viewImportType$module(this: RecordHandle) {
 	return viewSlot<T.String>(this, 2);
 }
 function viewImportType$attributes(this: RecordHandle) {
@@ -7922,7 +7922,7 @@ function viewImportType(data: RecordPosition, tree: TreeHandle): T.ImportType.Pa
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		source: viewImportType$source,
+		module: viewImportType$module,
 		attributes: viewImportType$attributes,
 		qualifier: viewImportType$qualifier,
 		typeArguments: viewImportType$typeArguments,
@@ -7940,7 +7940,7 @@ function viewImportType(data: RecordPosition, tree: TreeHandle): T.ImportType.Pa
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		source: O.$with$source,
+		module: O.$with$module,
 		attributes: O.$with$attributes,
 		qualifier: O.$with$qualifier,
 		typeArguments: O.$with$typeArguments,

@@ -40,7 +40,7 @@ export interface TextPaths {
 		readonly 'clause.case.label.default': string;
 		readonly 'clause.import.wildcard': string;
 		readonly 'expression.meta': string;
-		readonly identifier: string;
+		readonly 'identifier.simple': string;
 		readonly 'statement.break': string;
 		readonly 'statement.continue': string;
 	};

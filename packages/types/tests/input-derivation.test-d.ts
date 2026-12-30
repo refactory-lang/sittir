@@ -4,18 +4,18 @@ type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ?
 type Expect<T extends true> = T;
 type Admits<I, T> = [T] extends [I] ? true : false;
 
-interface Fixture<I extends object = { readonly identifier: string }> extends V.GrammarMap {
+interface Fixture<I extends object = { readonly 'identifier.simple': string }> extends V.GrammarMap {
 	readonly features: V.PythonFeatures;
 	readonly overrides: {
 		readonly 'declaration.constant': {
-			readonly name: V.Read<Fixture<I>, 'identifier'>;
+			readonly name: V.Read<Fixture<I>, 'identifier.simple'>;
 			readonly $forms:
 				| V.Form<'name' | 'value', 'type'>
 				| V.Form<'name' | 'type', 'value'>
 				| V.Form<'name' | 'type' | 'value'>;
 		};
 		readonly 'expression.binary': {
-			readonly left: V.Read<Fixture<I>, 'literal.number.integer'> | V.Read<Fixture<I>, 'identifier'>;
+			readonly left: V.Read<Fixture<I>, 'literal.number.integer'> | V.Read<Fixture<I>, 'identifier.simple'>;
 			readonly operator: '+' | '-';
 			readonly $forms:
 				| V.Form<'left', never, { readonly left: V.Read<Fixture<I>, 'literal.number.integer'> }>
@@ -33,7 +33,7 @@ export type FixtureFits = V.Assert<V.Fits<Fixture>>;
 type Constant = V.InputOf<V.Declaration.Constant<Fixture>, Fixture>;
 type Binary = V.InputOf<V.Expression.Binary<Fixture>, Fixture>;
 
-declare const name: V.Read<Fixture, 'identifier'>;
+declare const name: V.Read<Fixture, 'identifier.simple'>;
 declare const integer: V.Read<Fixture, 'literal.number.integer'>;
 declare const type: NonNullable<V.Declaration.Constant<Fixture>['type']>;
 
@@ -78,7 +78,7 @@ interface Misnarrowed extends V.GrammarMap {
 	readonly overrides: {
 		readonly 'expression.binary': {
 			readonly left: V.Read<Misnarrowed, 'literal.number.integer'>;
-			readonly $forms: V.Form<'left', never, { readonly left: V.Read<Misnarrowed, 'identifier'> }>;
+			readonly $forms: V.Form<'left', never, { readonly left: V.Read<Misnarrowed, 'identifier.simple'> }>;
 		};
 	};
 	readonly inputs: {};
@@ -110,12 +110,12 @@ interface Decides extends V.GrammarMap {
 	readonly features: V.PythonFeatures;
 	readonly overrides: {
 		readonly 'clause.catch': {
-			readonly name: V.Read<Decides, 'identifier'>;
+			readonly name: V.Read<Decides, 'identifier.simple'>;
 			readonly statements: V.Read<Decides, 'statement.block'>;
 		};
 		readonly 'statement.block': { readonly statements: V.Read<Decides, 'statement.return'> | V.Read<Decides, 'statement.block'> };
 	};
-	readonly inputs: { readonly identifier: string };
+	readonly inputs: { readonly 'identifier.simple': string };
 	readonly decided: { readonly 'clause.catch': { readonly statements: 'statement.block' } };
 }
 
@@ -145,12 +145,12 @@ interface Parted extends V.GrammarMap {
 	readonly features: V.PythonFeatures;
 	readonly overrides: {
 		readonly 'clause.catch': {
-			readonly name: V.Read<Parted, 'identifier'>;
+			readonly name: V.Read<Parted, 'identifier.simple'>;
 			readonly statements: V.Read<Parted, 'statement.block'>;
 		};
 		readonly 'statement.block': { readonly statements: V.Read<Parted, 'statement.return'> | V.Read<Parted, 'statement.block'> };
 	};
-	readonly inputs: { readonly identifier: string };
+	readonly inputs: { readonly 'identifier.simple': string };
 	readonly nodes: { readonly 'statement.block': BlockNode; readonly 'statement.return': ReturnNode };
 	readonly narrowings: { readonly 'statement.block': { readonly statements: { readonly 'statement.block': never } } };
 	readonly wrappers: {};
