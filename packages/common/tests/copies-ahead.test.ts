@@ -154,3 +154,36 @@ describe('the comments the items of a list carry', () => {
 		expect(censusOf(root)).toEqual(before);
 	});
 });
+
+describe('the comments on both sides of a copied node', () => {
+	const sided = (engine: any): any => named(engine, 'x').$trivia.with({ leading: [engine.build.lineComment(' before')], trailing: [engine.build.lineComment(' after'), engine.build.lineComment(' last')] });
+	const PRINTED = '// before\nfn y() {}// after\n// last\n';
+
+	it('stand beside the copy, each its own', async () => {
+		using engine = await opened();
+		const node = sided(engine);
+		const copy = node.$with.name(engine.build.identifier('y'));
+		expect(String(copy).replace(/\s/g, '')).toBe(PRINTED.replace(/\s/g, ''));
+		const places = (of: any): number[] => [...of.$trivia.leading(), ...of.$trivia.trailing()].map((entry) => arenaRefOf(entry)!.at!);
+		expect(places(copy)).toHaveLength(3);
+		expect(new Set([...places(node), ...places(copy)]).size).toBe(6);
+	});
+
+	it.each([1, 2])('leave nothing behind when the row of side %i has no room', async (last) => {
+		using engine = await opened();
+		const node = sided(engine);
+		const name = engine.build.identifier('y');
+		const before = censusOf(node);
+		const run = Arena.prototype.run;
+		let runs = 0;
+		const spy = vi.spyOn(Arena.prototype, 'run').mockImplementation(function (this: Arena, length) {
+			if (++runs === last) throw new Error('no room');
+			return run.call(this, length);
+		});
+		expect(() => node.$with.name(name)).toThrow('no room');
+		spy.mockRestore();
+		expect(runs).toBe(last);
+		expect(censusOf(node)).toEqual(before);
+		expect(String(node.$with.name(name)).replace(/\s/g, '')).toBe(PRINTED.replace(/\s/g, ''));
+	});
+});
